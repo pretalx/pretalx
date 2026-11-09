@@ -680,7 +680,9 @@ class EventWizard(
 
     def get_context_data(self, *args, **kwargs):
         result = super().get_context_data(*args, **kwargs)
-        result["submit_buttons"] = [Button(label=_("Next step"), icon=None)]
+        is_last = self.steps.current == self.steps.last
+        label = _("Create event") if is_last else _("Next step")
+        result["submit_buttons"] = [Button(label=label, icon=None)]
         if step := result["wizard"]["steps"].prev:
             result["submit_buttons_extra"] = [
                 Button(
