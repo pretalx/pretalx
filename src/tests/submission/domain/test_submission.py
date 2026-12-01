@@ -875,6 +875,13 @@ def test_collect_content_fields_lists_model_fields_and_answers(
     )
     AnswerFactory(question=questions[2], answer="My answer", submission=submission)
     AnswerFactory(question=questions[3], answer="", submission=submission)
+    AnswerFactory(
+        question=QuestionFactory(
+            event=event, target="submission", question="Gone?", active=False
+        ),
+        answer="hidden",
+        submission=submission,
+    )
 
     with django_assert_num_queries(1):
         fields = list(_collect_content_fields(submission))
@@ -910,7 +917,9 @@ def test_content_for_mail_placeholder_uses_custom_labels_in_recipient_locale():
     ]
 
     with override("en"):
-        result = _content_for_mail_placeholder(submission, locale="de")
+        result = _content_for_mail_placeholder(
+            submission, speaker=SpeakerFactory(event=event), locale="de"
+        )
 
     expected = (
         "**Titel**: My Talk\n\n**Erzähl mehr**: An abstract\n\n**Sprache**: en\n\n"
@@ -918,6 +927,81 @@ def test_content_for_mail_placeholder_uses_custom_labels_in_recipient_locale():
     )
     assert result.plain == expected
     assert result.html == expected
+
+
+def test_content_for_mail_placeholder_appends_speaker_profile_section():
+    event = EventFactory(timezone="Europe/Berlin")
+    submission = SubmissionFactory(event=event, title="My Talk")
+    speaker = SpeakerFactory(event=event, name="Jane Doe", biography="I build things")
+    other_speaker = SpeakerFactory(event=event)
+    CfPFlow(event).update_field_config("profile", "biography", label="About you")
+    pronouns, vegan, cv, arrival, hiking = (
+        QuestionFactory(event=event, variant=variant, target="speaker", question=q)
+        for variant, q in (
+            ("string", "Pronouns?"),
+            ("boolean", "Vegan?"),
+            ("file", "CV?"),
+            ("datetime", "Arrival?"),
+            ("boolean", "Hiking?"),
+        )
+    )
+    AnswerFactory(question=pronouns, answer="she/her", speaker=speaker, submission=None)
+    AnswerFactory(question=hiking, answer="maybe", speaker=speaker, submission=None)
+    AnswerFactory(
+        question=QuestionFactory(
+            event=event, target="speaker", question="Gone?", active=False
+        ),
+        answer="hidden",
+        speaker=speaker,
+        submission=None,
+    )
+    AnswerFactory(
+        question=arrival,
+        answer="2026-05-01T10:00:00+00:00",
+        speaker=speaker,
+        submission=None,
+    )
+    AnswerFactory(question=vegan, answer="False", speaker=speaker, submission=None)
+    AnswerFactory(
+        question=cv,
+        answer_file=SimpleUploadedFile("cv.pdf", b"content"),
+        speaker=speaker,
+        submission=None,
+    )
+    AnswerFactory(
+        question=pronouns, answer="they/them", speaker=other_speaker, submission=None
+    )
+
+    result = _content_for_mail_placeholder(submission, speaker=speaker, locale="en")
+
+    assert result.plain == (
+        "**Proposal title**: My Talk\n\n**Language**: en\n\n"
+        "**About you**: I build things\n\n**Pronouns?**: she/her\n\n**Vegan?**: No"
+        "\n\n**Arrival?**: 2026-05-01 12:00\n\n**Hiking?**: -"
+    )
+
+
+def test_content_for_mail_placeholder_skips_file_answer_of_retyped_question():
+    submission = SubmissionFactory(title="My Talk")
+    event = submission.event
+    speaker = SpeakerFactory(event=event)
+    question = QuestionFactory(
+        event=event, variant="file", target="speaker", question="CV?"
+    )
+    answer = AnswerFactory(
+        question=question,
+        answer_file=SimpleUploadedFile("cv.pdf", b"content"),
+        speaker=speaker,
+        submission=None,
+    )
+    answer.answer = "file://" + answer.answer_file.name
+    answer.save()
+    question.variant = "string"
+    question.save()
+
+    result = _content_for_mail_placeholder(submission, speaker=speaker, locale="en")
+
+    assert result.plain == "**Proposal title**: My Talk\n\n**Language**: en"
 
 
 def test_notify_speaker_added_drafts_notification():
