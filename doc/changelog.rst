@@ -9,6 +9,7 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
+- :feature:`cfp` The confirmation email sent after submitting a proposal now also contains the speaker's biography and their answers to custom speaker fields.
 - :feature:`cfp` Organisers can now limit how many proposals a speaker can submit.
 - :feature:`orga:submission,2912` Organisers can now filter the session and review lists by whether a session has internal notes.
 - :feature:`orga:submission,2514` If your CfP asks for resources, you can now filter the session and review lists by whether a session has resources. This also allows you to send emails to speakers who have uploaded no resources for their sessions.

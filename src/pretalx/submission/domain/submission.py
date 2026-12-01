@@ -460,7 +460,7 @@ def send_initial_mails(submission, *, person):
         context_kwargs={"user": Recipient(speaker), "submission": submission},
         safe_extra_context={
             "full_submission_content": _content_for_mail_placeholder(
-                submission, locale=locale
+                submission, speaker=speaker, locale=locale
             )
         },
         locale=locale,
@@ -569,19 +569,9 @@ def remove_speaker(submission, speaker, *, orga=True, user=None):
 
 
 def _collect_content_fields(submission):
-    """Yield ``(field_name, field_value)`` strings for every non-empty
-    model field and custom-question answer on a submission. Used to build
-    the ``{full_submission_content}`` mail placeholder sent to speakers and
-    organisers."""
+    """Builds the full_submission_content placeholder for confirmation emails."""
     base_url = submission.event.custom_domain or settings.SITE_URL
     cfp_flow = submission.event.cfp_flow
-
-    def display(value):
-        if isinstance(value, bool):
-            return str(_("Yes") if value else _("No"))
-        if isinstance(value, FieldFile):
-            return base_url + value.url
-        return str(value)
 
     for field in (
         "title",
@@ -596,34 +586,81 @@ def _collect_content_fields(submission):
         value = getattr(submission, field, None)
         if not value:
             continue
-        meta = submission._meta.get_field(field)
-        label = cfp_flow.get_field_config(cfp_flow.STEP_INFO, field).get("label")
-        name = str(label) if label else str(meta.verbose_name or meta.name)
-        yield name, display(value)
-    for answer in submission.answers.select_related("question").order_by(
-        "question__position", "question_id"
+        yield (
+            _field_label(cfp_flow, cfp_flow.STEP_INFO, submission, field),
+            _display(value, base_url=base_url),
+        )
+    for answer in (
+        submission.answers.filter(question__active=True)
+        .select_related("question__event")
+        .order_by("question__position", "question_id")
     ):
-        if answer.question.variant == "boolean":
-            value = answer.boolean_answer
-        elif answer.answer_file:
-            value = answer.answer_file
-        else:
-            value = answer.answer or "-"
-        yield str(answer.question.question), display(value)
+        name, value = _answer_field(answer)
+        yield name, _display(value, base_url=base_url)
 
 
-def _content_for_mail_placeholder(submission, *, locale):
-    """Build the :class:`EmailAlternativeString` for the
-    ``{full_submission_content}`` placeholder: organiser-authored
-    field names in bold, values escaped as untrusted-plain."""
-    plain_parts = []
-    html_parts = []
+def _collect_profile_fields(speaker, *, cfp_flow):
+    if speaker.biography:
+        yield (
+            _field_label(cfp_flow, cfp_flow.STEP_PROFILE, speaker, "biography"),
+            speaker.biography,
+        )
+    for answer in (
+        speaker.answers.filter(question__active=True)
+        .exclude(question__variant="file")
+        .select_related("question__event")
+        .order_by("question__position", "question_id")
+    ):
+        if answer.answer_file:
+            continue
+        name, value = _answer_field(answer)
+        yield name, _display(value)
+
+
+def _field_label(cfp_flow, step, instance, field):
+    label = cfp_flow.get_field_config(step, field).get("label")
+    if label:
+        return str(label)
+    meta = instance._meta.get_field(field)
+    return str(meta.verbose_name or meta.name)
+
+
+def _display(value, *, base_url=None):
+    if isinstance(value, bool):
+        return str(_("Yes") if value else _("No"))
+    if isinstance(value, FieldFile):
+        return base_url + value.url
+    return str(value)
+
+
+def _answer_field(answer):
+    if answer.question.variant == "boolean":
+        value = answer.boolean_answer
+        if value is None:
+            value = "-"
+    elif answer.answer_file:
+        value = answer.answer_file
+    elif answer.question.variant in ("date", "datetime"):
+        value = answer.answer_string or "-"
+    else:
+        value = answer.answer or "-"
+    return str(answer.question.question), value
+
+
+def _content_for_mail_placeholder(submission, *, speaker, locale):
+    """Build the full_submission_content placeholder content"""
     with override(locale):
-        for name, value in _collect_content_fields(submission):
-            plain_parts.append(f"**{name}**: {escape_for_plain_body(value)}")
-            html_parts.append(f"**{name}**: {escape_for_html_body(value)}")
+        fields = [
+            *_collect_content_fields(submission),
+            *_collect_profile_fields(speaker, cfp_flow=submission.event.cfp_flow),
+        ]
     return EmailAlternativeString(
-        plain="\n\n".join(plain_parts), html="\n\n".join(html_parts)
+        plain="\n\n".join(
+            f"**{name}**: {escape_for_plain_body(value)}" for name, value in fields
+        ),
+        html="\n\n".join(
+            f"**{name}**: {escape_for_html_body(value)}" for name, value in fields
+        ),
     )
 
 
