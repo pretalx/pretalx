@@ -1,5 +1,7 @@
 # Báo cáo độ phủ nhánh (C2): 400 unit đầu tiên
 - Cách làm: nhóm các unit có trong 1 file vào và tạo bộ test qua 1 file test...py. Ví dụ: nhóm 2 unit is_agenda_visible, event_uses_feedback, tạo bộ test qua file "test_agenda_rules.py"
+- Đo C2 cho một function/method:
+uv run python reports\WHITE_BOX\measure_unit_branch_coverage.py <đường_dẫn_file_test> <đường_dẫn_file_nguồn> <tên_function>
 - Tổng số unit: **400**
 - Số unit có nhánh đo được: **337**
 - Số unit phủ toàn bộ nhánh đo được: **337**
