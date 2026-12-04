@@ -1,6060 +1,10191 @@
 # Đặc tả 400 unit — pretalx
 
-Tài liệu gộp 34 đợt đặc tả đơn vị của dự án pretalx (repo `mchienn/pretalx`), phục vụ bài tập Kiểm thử phần 1. Mã nguồn đặc tả: `src/pretalx/`. Số `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Mỗi quy tắc `Rn` ghi số dòng mã tương ứng để đối chiếu. Dòng kết thúc của hàm (trong tiêu đề và bảng tra cứu) là `end_lineno` của cây cú pháp (AST). Giá trị này trùng với `endline` của Radon 6.0.1; cột `line_end` trong CSV mẫu lệch so với giá trị này ở 66 hàm. Mục "Bảng tra cứu" liệt kê đủ 400 unit theo thứ tự `#`.
+Tài liệu đặc tả hộp đen cho 400 unit trong `reports/unit_branch_sample_400.csv` (repo `mchienn/pretalx`). Mã unit `U001`–`U400` là số thứ tự của dòng trong CSV, trùng với tiền tố mã test case hộp đen (ví dụ `U038-BB-07` là test case của unit `U038`).
 
-**Quy ước:** `CC` là độ phức tạp vòng được Radon tính từ các điểm quyết định trong hàm, ví dụ `if`, `for`, `while`, `except` và một số biểu thức điều kiện. Đây không phải số nhánh đã chạy trong thực nghiệm, cũng không phải báo cáo độ bao phủ nhánh C2. CC trong bảng được lấy từ đầu ra của Radon (`reports/unit_branch_sample_400.csv`) và có thể dùng để chọn unit phức tạp; độ bao phủ C2 phải được xác định bằng test chạy và công cụ đo coverage.
+## Quy ước
 
-## Mục lục theo đợt
+Mỗi unit có hai phần **bắt buộc** và một phần **tùy chọn**.
 
-| Đợt | Nội dung |
+**1. Input**: tất cả dữ liệu mà unit đọc vào, kể cả dữ liệu không nằm trong tham số.
+
+| Cột | Ý nghĩa |
 |---|---|
-| 1 | Các unit U-01 đến U-07 (`cfp/forms.py`, `schedule/validators/slot.py`) |
-| 2 | nhóm CfP (16 unit trong mẫu 400) |
-| 3 | `common/tables/table.py` (13 unit trong mẫu 400) |
-| 4 | `common/tables/columns.py` và `export.py` (13 unit trong mẫu 400) |
-| 5 | bộ lọc bảng và bảng ban tổ chức (18 unit trong mẫu 400) |
-| 6 | `orga/views/cfp.py` và `review.py` (20 unit trong mẫu 400) |
-| 7 | `orga/views/` (submission, schedule, speaker, exports) (18 unit trong mẫu 400) |
-| 8 | `common/views/generic.py` và `mixins.py` (17 unit trong mẫu 400) |
-| 9 | `common/forms/` (19 unit trong mẫu 400) |
-| 10 | `submission/` (16 unit trong mẫu 400) |
-| 11 | `schedule/` (22 unit trong mẫu 400) |
-| 12 | `mail/` và `person/` (16 unit trong mẫu 400) |
-| 13 | phần còn lại của `mail/` và `person/` (30 unit trong mẫu 400) |
-| 14 | `api/` (24 unit trong mẫu 400) |
-| 15 | `common/` (25 unit CC 2–4 trong mẫu 400) |
-| 16 | 25 unit CC thấp còn lại trong mẫu 400 |
-| 17 | 22 unit CC thấp còn lại trong mẫu 400 |
-| 18 | 18 unit CC 6–7 còn lại trong mẫu 400 |
-| 19 | 16 unit CC 7–9 còn lại trong mẫu 400 |
-| 20 | 12 unit CC 9–10 còn lại trong mẫu 400 |
-| 21 | 8 unit CC 8–11 còn lại trong mẫu 400 |
-| 22 | 4 unit CC 11–12 còn lại trong mẫu 400 |
-| 23 | 4 unit CC 12–13 trong mẫu 400 |
-| 24 | 4 unit CC 13–14 còn lại trong mẫu 400 |
-| 25 | 3 unit CC 14 trong mẫu 400 |
-| 26 | 3 unit CC 15–16 còn lại trong mẫu 400 |
-| 27 | 4 unit CC 17 còn lại trong mẫu 400 |
-| 28 | 4 unit CC 19 còn lại trong mẫu 400 |
-| 29 | `render_diff` (CC 20) |
-| 30 | `nav_typeahead` (CC 22) |
-| 31 | `change_row` (CC 25) |
-| 32 | `form_media` (CC 26) |
-| 33 | `SubmissionOrgaForm.__init__` (CC 30) |
-| 34 | `copy_event_data` (CC 33) |
+| Tên | Tên tham số hoặc tên dữ liệu đọc vào |
+| Nguồn | Chủ yếu: `tham số`; `self` (thuộc tính của đối tượng); `request` (dữ liệu của HTTP request); `DB` (dữ liệu trong cơ sở dữ liệu); `cấu hình` (thiết lập hoặc cờ tính năng của sự kiện); `môi trường` (thời gian hiện tại, ngôn ngữ đang dùng, settings). Các nguồn khác (`form`, `JSON`, phiên, cache, tín hiệu plugin…) được ghi trực tiếp |
+| Kiểu | Kiểu Python hoặc kiểu đối tượng |
+| Miền giá trị | Các giá trị mà unit phân biệt. Đây là cơ sở để chia lớp tương đương và chọn biên cho kiểm thử hộp đen |
 
-## Bảng tra cứu 400 unit
+**2. Output**: mỗi dòng nêu một điều kiện của Input và kết quả tương ứng. Kết quả có thể là giá trị trả về, ngoại lệ, hoặc thay đổi trạng thái (ghi DB, gửi mail, sửa đối tượng). Các dòng được viết sao cho mọi tổ hợp đầu vào đều rơi vào đúng một dòng. Nếu nhiều dòng cùng thỏa, dòng **đứng trước được ưu tiên**.
 
-| # | Hàm | Vị trí | CC | Đợt |
-|---|---|---|---|---|
-| 1 | `SpeakerProfileForm.__init__` | `person/interfaces/forms/profile.py:31-150` | 38 | 12 |
-| 2 | `copy_event_data` | `event/domain/event.py:154-336` | 33 | 34 |
-| 3 | `SubmissionOrgaForm.__init__` | `submission/interfaces/forms/submission.py:320-417` | 30 | 33 |
-| 4 | `build_widget_data` | `schedule/interfaces/widget.py:9-145` | 29 | 11 |
-| 5 | `_deserialize_changes` | `schedule/domain/changes.py:63-163` | 28 | 11 |
-| 6 | `ReviewTable.__init__` | `orga/tables/submission.py:606-709` | 27 | 5 |
-| 7 | `form_media` | `common/templatetags/form_media.py:33-93` | 26 | 32 |
-| 8 | `SubmissionContent.form_valid` | `orga/views/submission.py:675-746` | 26 | 7 |
-| 9 | `SubmitWizard.dispatch` | `cfp/views/wizard.py:51-112` | 25 | 2 |
-| 10 | `change_row` | `common/templatetags/history.py:64-141` | 25 | 31 |
-| 11 | `TableExportForm.__init__` | `common/forms/exports.py:27-105` | 24 | 9 |
-| 12 | `bulk_create_drafts` | `mail/domain/queue.py:62-151` | 24 | 12 |
-| 13 | `WriteSessionMailForm.clean` | `mail/interfaces/forms/compose.py:169-248` | 24 | 12 |
-| 14 | `ScheduleData.data` | `schedule/interfaces/exporters.py:65-147` | 23 | 11 |
-| 15 | `nav_typeahead` | `orga/views/typeahead.py:84-224` | 22 | 30 |
-| 16 | `TablePreferencesForm.__init__` | `common/forms/tables.py:25-90` | 21 | 9 |
-| 17 | `render_diff` | `common/text/diff.py:88-155` | 20 | 29 |
-| 18 | `get_mail_context` | `mail/domain/context.py:85-121` | 20 | 12 |
-| 19 | `merge_speaker_profiles` | `person/domain/profile.py:172-244` | 20 | 12 |
-| 20 | `draw_grid_for_day` | `agenda/views/ascii.py:185-234` | 19 | 28 |
-| 21 | `ApiPermission._has_permission` | `api/permissions.py:29-85` | 19 | 14 |
-| 22 | `resolve_log_changes` | `common/log.py:193-251` | 19 | 28 |
-| 23 | `XLSXSerializer.render` | `common/tables/export.py:249-331` | 19 | 4 |
-| 24 | `check_access_permissions` | `event/validators/organiser.py:9-74` | 19 | 28 |
-| 25 | `missing_questions_for_speaker` | `submission/domain/queries/question.py:137-182` | 19 | 28 |
-| 26 | `InfoStep.done` | `cfp/flow/steps.py:218-287` | 18 | 2 |
-| 27 | `QuestionColumn.value` | `common/tables/columns.py:527-557` | 18 | 4 |
-| 28 | `get_talk_warnings` | `schedule/domain/warnings.py:20-135` | 18 | 11 |
-| 29 | `SubmissionsEditView.form_valid` | `cfp/views/user.py:582-630` | 17 | 2 |
-| 30 | `TableExportForm._get_columns` | `common/forms/exports.py:139-161` | 17 | 9 |
-| 31 | `EventMiddleware.__call__` | `common/middleware/event.py:59-112` | 17 | 27 |
-| 32 | `LogMixin.log_action` | `common/models/mixins.py:71-120` | 17 | 27 |
-| 33 | `PretalxTable._apply_ordering` | `common/tables/table.py:435-501` | 17 | 3 |
-| 34 | `etag_cache_page` | `common/views/cache.py:87-137` | 17 | 27 |
-| 35 | `orga_events` | `orga/context_processors.py:23-82` | 17 | 27 |
-| 36 | `ReviewTable._load_all_scores` | `orga/tables/submission.py:770-817` | 17 | 5 |
-| 37 | `SpeakerMergeForm.__init__` | `person/interfaces/forms/profile.py:250-316` | 17 | 12 |
-| 38 | `Submission.editable` | `submission/models/submission.py:353-393` | 17 | 10 |
-| 39 | `talk_card` | `agenda/views/ascii.py:41-108` | 16 | 26 |
-| 40 | `SubmitWizard.done` | `cfp/views/wizard.py:114-161` | 16 | 2 |
-| 41 | `ProfilePictureField.clean` | `common/forms/fields.py:291-350` | 16 | 9 |
-| 42 | `CfPEditorMixin._build_field_data` | `orga/views/cfp.py:975-1026` | 16 | 6 |
-| 43 | `FrabJsonExporter._get_data` | `schedule/interfaces/exporters.py:199-313` | 16 | 11 |
-| 44 | `ProfilePictureWidget.get_context` | `common/forms/widgets.py:747-786` | 15 | 9 |
-| 45 | `activitylog_object_parts` | `common/log.py:504-560` | 15 | 26 |
-| 46 | `Command.handle` | `common/management/commands/shell.py:59-141` | 15 | 26 |
-| 47 | `ActionsColumn.render` | `common/tables/columns.py:376-418` | 15 | 4 |
-| 48 | `build_changelog` | `schedule/domain/changelog.py:11-62` | 15 | 11 |
-| 49 | `set_submission_state` | `submission/domain/submission.py:190-265` | 15 | 10 |
-| 50 | `TalkSlotViewSet.get_queryset` | `api/views/schedule.py:312-379` | 14 | 14 |
-| 51 | `get_font_css` | `common/fonts.py:63-101` | 14 | 24 |
-| 52 | `process_image` | `common/image.py:124-184` | 14 | 24 |
-| 53 | `EventDashboardView.get_attention_items` | `orga/views/dashboard.py:205-297` | 14 | 25 |
-| 54 | `UserSettings.post` | `orga/views/person.py:81-128` | 14 | 25 |
-| 55 | `ReviewDashboard.post` | `orga/views/review.py:143-212` | 14 | 6 |
-| 56 | `calculate_schedule_changes` | `schedule/domain/changes.py:166-243` | 14 | 11 |
-| 57 | `_handle_submission_move` | `schedule/domain/changes.py:246-286` | 14 | 11 |
-| 58 | `apply_uploaded_options` | `submission/domain/question.py:42-90` | 14 | 25 |
-| 59 | `draw_dt_line` | `agenda/views/ascii.py:127-182` | 13 | 23 |
-| 60 | `AnswerViewSet.perform_create` | `api/views/question.py:285-323` | 13 | 14 |
-| 61 | `RequestRequire.__init__` | `cfp/forms.py:103-158` | 13 | 23 |
-| 62 | `FormLoggingMixin.form_valid` | `common/views/generic.py:134-168` | 13 | 8 |
-| 63 | `AsyncFileDownloadMixin._check_task_status` | `common/views/mixins.py:587-630` | 13 | 8 |
-| 64 | `QuestionView.form_valid` | `orga/views/cfp.py:415-462` | 13 | 6 |
-| 65 | `EventDashboardView.get_context_data` | `orga/views/dashboard.py:314-466` | 13 | 24 |
-| 66 | `create_submission` | `submission/domain/submission.py:36-103` | 13 | 10 |
-| 67 | `SubmissionOrgaForm._configure_attendee_signup_required` | `submission/interfaces/forms/submission.py:419-454` | 13 | 24 |
-| 68 | `Answer.answer_string` | `submission/models/question.py:533-556` | 13 | 10 |
-| 69 | `ProfileView.post` | `cfp/views/user.py:141-199` | 12 | 2 |
-| 70 | `HierarkeyMixin.save` | `common/forms/mixins.py:113-147` | 12 | 9 |
-| 71 | `ProfilePictureWidget.picture_options` | `common/forms/widgets.py:700-745` | 12 | 9 |
-| 72 | `SessionMiddleware.process_response` | `common/middleware/domains.py:29-69` | 12 | 22 |
-| 73 | `LogMixin.get_instance_data` | `common/models/mixins.py:128-169` | 12 | 22 |
-| 74 | `XLSXSerializer.format_value` | `common/tables/export.py:226-247` | 12 | 4 |
-| 75 | `log_initial` | `common/text/console.py:91-136` | 12 | 22 |
-| 76 | `update_check` | `common/update_check.py:65-118` | 12 | 23 |
-| 77 | `save_draft` | `mail/domain/queue.py:25-59` | 12 | 12 |
-| 78 | `resolve_envelope` | `mail/domain/smtp.py:102-127` | 12 | 12 |
-| 79 | `MailSettingsForm.clean` | `mail/interfaces/forms/config.py:92-146` | 12 | 12 |
-| 80 | `User.get_permissions_for_event` | `person/models/user.py:334-371` | 12 | 12 |
-| 81 | `_serialize_changes` | `schedule/domain/changes.py:16-60` | 12 | 11 |
-| 82 | `_overlapping_pks` | `schedule/domain/warnings.py:239-261` | 12 | 11 |
-| 83 | `available_submission_types_for_submitter` | `submission/domain/submission.py:685-724` | 12 | 10 |
-| 84 | `ReviewScoreCategoryForm.clean` | `submission/interfaces/forms/review.py:196-219` | 12 | 23 |
-| 85 | `widget_data` | `agenda/views/widget.py:85-127` | 11 | 21 |
-| 86 | `ReviewViewSet.get_queryset` | `api/views/review.py:109-161` | 11 | 14 |
-| 87 | `check_system_email` | `common/checks.py:119-158` | 11 | 21 |
-| 88 | `Command.build_cfp_stage` | `common/management/commands/create_test_event.py:168-229` | 11 | 21 |
-| 89 | `EventMiddleware._handle_domain` | `common/middleware/event.py:186-228` | 11 | 21 |
-| 90 | `PretalxTable.order_by` | `common/tables/table.py:306-335` | 11 | 3 |
-| 91 | `PretalxTable._set_columns` | `common/tables/table.py:385-413` | 11 | 3 |
-| 92 | `PretalxTable._merge_ordering` | `common/tables/table.py:518-528` | 11 | 3 |
-| 93 | `PretalxTable.configure` | `common/tables/table.py:530-578` | 11 | 3 |
-| 94 | `shortlink_view` | `common/views/shortlink.py:18-46` | 11 | 22 |
-| 95 | `_scan_markdown_state` | `mail/domain/preview.py:27-41` | 11 | 12 |
-| 96 | `send_draft` | `mail/domain/send.py:53-108` | 11 | 12 |
-| 97 | `MailDetailForm.save` | `mail/interfaces/forms/queued_mail.py:48-76` | 11 | 12 |
-| 98 | `QuestionView.base_search_url` | `orga/views/cfp.py:362-381` | 11 | 6 |
-| 99 | `BulkTagging.post` | `orga/views/review.py:409-450` | 11 | 6 |
-| 100 | `get_all_talk_warnings` | `schedule/domain/warnings.py:171-236` | 11 | 11 |
-| 101 | `get_line_parts` | `agenda/views/ascii.py:111-124` | 10 | 20 |
-| 102 | `ScheduleView.get` | `agenda/views/schedule.py:143-172` | 10 | 20 |
-| 103 | `get_font_definitions` | `common/fonts.py:23-60` | 10 | 20 |
-| 104 | `Command.handle` | `common/management/commands/init.py:56-128` | 10 | 20 |
-| 105 | `EventPluginSignal._is_active` | `common/signals.py:40-58` | 10 | 20 |
-| 106 | `EventForm.__init__` | `event/interfaces/forms/event.py:191-248` | 10 | 20 |
-| 107 | `PreferencesView.post` | `orga/views/person.py:185-235` | 10 | 20 |
-| 108 | `questions_for_user` | `submission/domain/queries/question.py:53-90` | 10 | 21 |
-| 109 | `_resolve_fonts` | `submission/interfaces/cards.py:165-201` | 10 | 21 |
-| 110 | `QuestionOrgaForm.clean_options` | `submission/interfaces/forms/question.py:463-482` | 10 | 21 |
-| 111 | `SubmissionInfoForm._prefill_initial` | `submission/interfaces/forms/submission.py:78-94` | 10 | 21 |
-| 112 | `AnswerSerializer.validate` | `api/serializers/question.py:274-297` | 9 | 14 |
-| 113 | `SubmissionSerializer.get_resources` | `api/serializers/submission.py:280-289` | 9 | 14 |
-| 114 | `generic_event_prefetch` | `common/domain/queries/log.py:14-45` | 9 | 19 |
-| 115 | `EnhancedSelectMixin.create_option` | `common/forms/widgets.py:311-328` | 9 | 9 |
-| 116 | `settings_snapshot` | `common/log.py:152-174` | 9 | 19 |
-| 117 | `EventMiddleware._select_locale` | `common/middleware/event.py:269-294` | 9 | 19 |
-| 118 | `RejectInvalidInputMiddleware.process_request` | `common/middleware/security.py:31-52` | 9 | 19 |
-| 119 | `form_errors` | `common/templatetags/form_errors.py:28-52` | 9 | 20 |
-| 120 | `Event.clean` | `event/models/event.py:465-481` | 9 | 20 |
-| 121 | `filter_recipients` | `mail/domain/smtp.py:79-99` | 9 | 12 |
-| 122 | `serialize_slot` | `orga/views/schedule.py:243-277` | 9 | 7 |
-| 123 | `QuestionAnswerFilter.filter` | `submission/interfaces/filters.py:120-136` | 9 | 20 |
-| 124 | `QuestionOrgaForm._get_pending_option_count` | `submission/interfaces/forms/question.py:484-496` | 9 | 20 |
-| 125 | `ReviewScoreCategoryForm.save` | `submission/interfaces/forms/review.py:221-239` | 9 | 20 |
-| 126 | `SpeakerSerializer.get_answers` | `api/serializers/speaker.py:67-79` | 8 | 14 |
-| 127 | `SubmissionViewSet.get_queryset` | `api/views/submission.py:258-295` | 8 | 14 |
-| 128 | `CfPFlow.__init__` | `cfp/flow/flow.py:45-65` | 8 | 2 |
-| 129 | `CfPFlow.update_field_config` | `cfp/flow/flow.py:149-168` | 8 | 2 |
-| 130 | `LocaleSet.get` | `cfp/views/locale.py:17-42` | 8 | 2 |
-| 131 | `parse_attributes` | `common/components.py:91-113` | 8 | 19 |
-| 132 | `get_language_from_query` | `common/middleware/locale.py:22-38` | 8 | 19 |
-| 133 | `_remap_filter` | `common/receivers.py:65-83` | 8 | 19 |
-| 134 | `EventPluginSignal.send` | `common/signals.py:60-89` | 8 | 19 |
-| 135 | `CSVSerializer.format_value` | `common/tables/export.py:136-148` | 8 | 4 |
-| 136 | `QuestionColumnMixin._load_all_answers` | `common/tables/table.py:77-105` | 8 | 3 |
-| 137 | `PretalxTable.has_event_permission` | `common/tables/table.py:163-171` | 8 | 3 |
-| 138 | `PretalxTable.as_values` | `common/tables/table.py:249-258` | 8 | 3 |
-| 139 | `CRUDView.get_url_pattern` | `common/views/generic.py:629-640` | 8 | 8 |
-| 140 | `post_create_event` | `event/domain/event.py:54-84` | 8 | 19 |
-| 141 | `EventWizardPluginForm.__init__` | `event/interfaces/forms/event.py:701-735` | 8 | 19 |
-| 142 | `get_used_placeholders` | `mail/domain/placeholders.py:372-384` | 8 | 12 |
-| 143 | `CfPEditorMixin._get_ordered_field_keys` | `orga/views/cfp.py:961-973` | 8 | 6 |
-| 144 | `TalkUpdate.patch` | `orga/views/schedule.py:385-415` | 8 | 7 |
-| 145 | `_signup_capacity_warnings` | `schedule/domain/warnings.py:138-168` | 8 | 11 |
-| 146 | `reorder_speakers` | `submission/domain/submission.py:526-550` | 8 | 10 |
-| 147 | `get_option_count_help_text` | `submission/validators/question.py:11-28` | 8 | 19 |
-| 148 | `SpeakerView.get_context_data` | `agenda/views/speaker.py:72-98` | 7 | 18 |
-| 149 | `CfPFormMixin._update_cfp_texts` | `cfp/forms.py:77-90` | 7 | 18 |
-| 150 | `PretalxCeleryExceptionReporter.get_extra_intro` | `common/exceptions.py:89-99` | 7 | 18 |
-| 151 | `JsonSubfieldMixin.__init__` | `common/forms/mixins.py:42-56` | 7 | 9 |
-| 152 | `FunctionOrderMixin.__init__` | `common/tables/columns.py:62-85` | 7 | 4 |
-| 153 | `TemplateColumn.render` | `common/tables/columns.py:174-216` | 7 | 4 |
-| 154 | `ActionsColumn._render_button` | `common/tables/columns.py:330-354` | 7 | 4 |
-| 155 | `ChoiceFilter._grouped_choices` | `common/tables/filters.py:311-321` | 7 | 5 |
-| 156 | `TableFilterSet.values` | `common/tables/filters.py:507-522` | 7 | 5 |
-| 157 | `task_cleanup_file` | `common/tasks.py:55-88` | 7 | 18 |
-| 158 | `datetimerange` | `common/templatetags/datetimerange.py:49-74` | 7 | 18 |
-| 159 | `daterange_es` | `common/text/daterange.py:37-59` | 7 | 18 |
-| 160 | `Button.__init__` | `common/ui.py:23-55` | 7 | 18 |
-| 161 | `OrgaTableMixin.get_paginate_by` | `common/views/generic.py:672-686` | 7 | 8 |
-| 162 | `OrgaTableMixin.get_table_pagination` | `common/views/generic.py:712-728` | 7 | 8 |
-| 163 | `AsyncFileDownloadMixin.handle_async_download` | `common/views/mixins.py:548-566` | 7 | 8 |
-| 164 | `AsyncTaskProgressMixin._check_task_progress` | `common/views/mixins.py:719-748` | 7 | 8 |
-| 165 | `custom_domain_points_to_site` | `event/validators/event.py:114-146` | 7 | 18 |
-| 166 | `ReviewAssignmentForm.__init__` | `orga/forms/review.py:36-70` | 7 | 18 |
-| 167 | `AddSpeakerForm.__init__` | `orga/forms/submission.py:96-133` | 7 | 19 |
-| 168 | `AddSpeakerForm._resolve_speaker` | `orga/forms/submission.py:241-257` | 7 | 19 |
-| 169 | `QuestionView.get_context_data` | `orga/views/cfp.py:383-413` | 7 | 6 |
-| 170 | `EventLive.post` | `orga/views/event.py:229-253` | 7 | 19 |
-| 171 | `BulkReview.post` | `orga/views/review.py:342-375` | 7 | 6 |
-| 172 | `TalkList.post` | `orga/views/schedule.py:311-338` | 7 | 7 |
-| 173 | `UserEventPreferences._retrieve_parent` | `person/models/preferences.py:46-71` | 7 | 12 |
-| 174 | `merged_speaker_availabilities` | `schedule/domain/availability.py:24-53` | 7 | 11 |
-| 175 | `build_slot_vevent` | `schedule/domain/ical.py:25-51` | 7 | 11 |
-| 176 | `TalkSlot.clean` | `schedule/models/slot.py:138-154` | 7 | 11 |
-| 177 | `validate_slot_within_event` | `schedule/validators/slot.py:8-14` | 7 | 19 |
-| 178 | `InfoForm.clean_additional_speaker` | `submission/interfaces/forms/submission.py:284-308` | 7 | 19 |
-| 179 | `SpeakerOrgaSerializer.__init__` | `api/serializers/speaker.py:115-124` | 6 | 14 |
-| 180 | `SubmissionSerializer.get_tags` | `api/serializers/submission.py:269-277` | 6 | 14 |
-| 181 | `FeedbackViewSet.get_queryset` | `api/views/feedback.py:72-91` | 6 | 14 |
-| 182 | `RequestRequire.get_help_text` | `cfp/forms.py:161-181` | 6 | 17 |
-| 183 | `RequestRequire.validate_tag_count` | `cfp/forms.py:218-225` | 6 | 18 |
-| 184 | `TableExportForm._get_ordering` | `common/forms/exports.py:163-170` | 6 | 9 |
-| 185 | `LogMixin.delete` | `common/models/mixins.py:181-192` | 6 | 18 |
-| 186 | `PretalxTable._validate_ordering` | `common/tables/table.py:422-433` | 6 | 3 |
-| 187 | `validate_key` | `common/text/css.py:112-130` | 6 | 18 |
-| 188 | `validate_attendee_signup_settings` | `event/validators/event.py:26-39` | 6 | 18 |
-| 189 | `assert_rendered` | `mail/domain/render.py:24-42` | 6 | 13 |
-| 190 | `HtmlExportDownloadView.get` | `orga/views/exports.py:368-376` | 6 | 7 |
-| 191 | `create_speaker_profile` | `person/domain/profile.py:21-41` | 6 | 13 |
-| 192 | `shred_user` | `person/domain/user.py:105-131` | 6 | 13 |
-| 193 | `get_client_ip` | `person/interfaces/forms/auth.py:41-58` | 6 | 13 |
-| 194 | `update_review_phase` | `submission/domain/review.py:94-112` | 6 | 18 |
-| 195 | `QuestionsForm.save` | `submission/interfaces/forms/question.py:361-389` | 6 | 18 |
-| 196 | `SubmissionInfoForm._configure_submission_types` | `submission/interfaces/forms/submission.py:139-156` | 6 | 18 |
-| 197 | `SubmissionOrgaForm.clean` | `submission/interfaces/forms/submission.py:474-499` | 6 | 18 |
-| 198 | `Submission.active_resources` | `submission/models/submission.py:636-643` | 6 | 10 |
-| 199 | `Submission.requires_signup` | `submission/models/submission.py:684-694` | 6 | 10 |
-| 200 | `validate_option_count` | `submission/validators/question.py:31-38` | 6 | 18 |
-| 201 | `event_talk_urls` | `agenda/html_export.py:83-90` | 5 | 17 |
-| 202 | `ProfileStep.set_data` | `cfp/flow/steps.py:427-438` | 5 | 2 |
-| 203 | `RequestRequire.validate_field_length` | `cfp/forms.py:184-195` | 5 | 17 |
-| 204 | `I18nLabelMixin.id_for_label` | `common/forms/widgets.py:230-241` | 5 | 9 |
-| 205 | `TableExport.config` | `common/models/exports.py:65-73` | 5 | 17 |
-| 206 | `StaleTolerantGenericForeignKeyDescriptor.__get__` | `common/models/fields.py:44-54` | 5 | 17 |
-| 207 | `filters_to_querydict` | `common/tables/export.py:366-373` | 5 | 4 |
-| 208 | `PretalxTable._reflect_data_ordering` | `common/tables/table.py:277-288` | 5 | 3 |
-| 209 | `PretalxTable._is_model_field` | `common/tables/table.py:503-512` | 5 | 3 |
-| 210 | `task_process_image` | `common/tasks.py:18-30` | 5 | 17 |
-| 211 | `apply_date_edit` | `event/domain/event.py:361-391` | 5 | 17 |
-| 212 | `user_teams_in_organiser` | `event/domain/queries/team.py:54-67` | 5 | 17 |
-| 213 | `can_view_speaker_names` | `orga/rules.py:8-18` | 5 | 17 |
-| 214 | `QuestionView.order_handler` | `orga/views/cfp.py:261-277` | 5 | 6 |
-| 215 | `ReviewSubmission.form_valid` | `orga/views/review.py:679-691` | 5 | 6 |
-| 216 | `ReviewSubmission.post` | `orga/views/review.py:693-706` | 5 | 6 |
-| 217 | `ScheduleAvailabilities.get` | `orga/views/schedule.py:358-371` | 5 | 7 |
-| 218 | `SubmissionContent._formset` | `orga/views/submission.py:576-596` | 5 | 7 |
-| 219 | `SpeakerLoginInfoForm.clean` | `person/interfaces/forms/auth.py:185-200` | 5 | 13 |
-| 220 | `search_submissions` | `submission/domain/queries/submission.py:91-116` | 5 | 17 |
-| 221 | `ReviewForm.clean` | `submission/interfaces/forms/review.py:328-345` | 5 | 17 |
-| 222 | `validate_resource_link_xor_file` | `submission/validators/resource.py:8-14` | 5 | 17 |
-| 223 | `validate_unique_track_name` | `submission/validators/track.py:8-19` | 5 | 17 |
-| 224 | `is_agenda_visible` | `agenda/rules.py:39-46` | 4 | 17 |
-| 225 | `ScheduleMixin.get_object` | `agenda/views/schedule.py:59-72` | 4 | 17 |
-| 226 | `TiebreakerOrderingFilter.get_ordering` | `api/filters/ordering.py:11-18` | 4 | 14 |
-| 227 | `InfoStep.get_form_initial` | `cfp/flow/steps.py:65-75` | 4 | 2 |
-| 228 | `AvailabilitiesField._parse_availabilities_json` | `common/forms/fields.py:574-598` | 4 | 9 |
-| 229 | `JsonSubfieldMixin._apply_json_subfields` | `common/forms/mixins.py:58-67` | 4 | 9 |
-| 230 | `TablePreferencesForm._is_configurable` | `common/forms/tables.py:92-99` | 4 | 9 |
-| 231 | `settings_keys` | `common/log.py:96-106` | 4 | 15 |
-| 232 | `drop_sensitive_keys` | `common/models/mixins.py:29-36` | 4 | 15 |
-| 233 | `PretalxTable.export_columns` | `common/tables/table.py:241-247` | 4 | 3 |
-| 234 | `PretalxTable.current_ordering` | `common/tables/table.py:362-371` | 4 | 3 |
-| 235 | `task_generate_thumbnails` | `common/tasks.py:34-51` | 4 | 15 |
-| 236 | `times` | `common/templatetags/times.py:11-20` | 4 | 15 |
-| 237 | `detect_markdown` | `common/text/diff.py:32-36` | 4 | 15 |
-| 238 | `CRUDView.get_success_url` | `common/views/generic.py:455-460` | 4 | 8 |
-| 239 | `GenericVerifyView.render_result` | `common/views/verification.py:131-138` | 4 | 15 |
-| 240 | `build_session_mail_task_data` | `mail/domain/compose.py:37-51` | 4 | 13 |
-| 241 | `MailContext.render_placeholder` | `mail/domain/context.py:54-67` | 4 | 13 |
-| 242 | `_validate_safe_extra_context` | `mail/domain/context.py:124-139` | 4 | 13 |
-| 243 | `mail_backend_for_event` | `mail/domain/smtp.py:39-57` | 4 | 13 |
-| 244 | `MailTemplateForm.__init__` | `mail/interfaces/forms/template.py:19-29` | 4 | 13 |
-| 245 | `task_create_mails_for_template` | `mail/tasks.py:148-177` | 4 | 13 |
-| 246 | `SubmissionValuesMixin.get_filter_options` | `orga/tables/submission.py:178-183` | 4 | 5 |
-| 247 | `ReviewTable.get_can_see_all_reviews` | `orga/tables/submission.py:712-715` | 4 | 5 |
-| 248 | `get_field_label` | `orga/views/cfp.py:839-847` | 4 | 6 |
-| 249 | `MailDetail.form_valid` | `orga/views/mails.py:329-348` | 4 | 17 |
-| 250 | `Anonymise.form_valid` | `orga/views/submission.py:888-897` | 4 | 7 |
-| 251 | `is_only_reviewer` | `person/rules.py:29-35` | 4 | 13 |
-| 252 | `is_deletable_speaker_profile` | `person/rules.py:45-55` | 4 | 13 |
-| 253 | `Availability.union` | `schedule/models/availability.py:144-161` | 4 | 11 |
-| 254 | `set_pending_state` | `submission/domain/submission.py:407-419` | 4 | 10 |
-| 255 | `SubmissionCard.draw` | `submission/interfaces/cards.py:107-162` | 4 | 17 |
-| 256 | `_build_datetime` | `submission/interfaces/forms/question.py:193-210` | 4 | 17 |
-| 257 | `version_prefix` | `agenda/views/widget.py:65-71` | 3 | 16 |
-| 258 | `AnswerCreateSerializer.__init__` | `api/serializers/question.py:338-353` | 3 | 14 |
-| 259 | `TalkSlotOrgaSerializer.validate_description` | `api/serializers/schedule.py:136-141` | 3 | 14 |
-| 260 | `QuestionViewSet.icon` | `api/views/question.py:138-146` | 3 | 14 |
-| 261 | `RoomViewSet.get_unversioned_serializer_class` | `api/views/room.py:62-65` | 3 | 14 |
-| 262 | `TemplateFlowStep.get_context_data` | `cfp/flow/base.py:113-126` | 3 | 2 |
-| 263 | `ProfileView.profile_form` | `cfp/views/user.py:103-115` | 3 | 2 |
-| 264 | `SubmissionConfirmView.dispatch` | `cfp/views/user.py:336-343` | 3 | 2 |
-| 265 | `SubmissionsEditView.signup_enabled` | `cfp/views/user.py:499-504` | 3 | 2 |
-| 266 | `check_admin_email` | `common/checks.py:103-115` | 3 | 15 |
-| 267 | `check_pillow_webp` | `common/checks.py:247-266` | 3 | 15 |
-| 268 | `PretalxAdminEmailHandler.emit` | `common/exceptions.py:110-114` | 3 | 15 |
-| 269 | `CssField.has_changed` | `common/forms/fields.py:238-242` | 3 | 9 |
-| 270 | `DateTimeField.to_python` | `common/forms/fields.py:377-386` | 3 | 9 |
-| 271 | `add_attribute` | `common/forms/widgets.py:28-33` | 3 | 9 |
-| 272 | `Command.build_room` | `common/management/commands/create_test_event.py:134-144` | 3 | 15 |
-| 273 | `_score_prefix` | `common/receivers.py:29-33` | 3 | 15 |
-| 274 | `generate_script_tag` | `common/templatetags/vite.py:27-33` | 3 | 15 |
-| 275 | `get_database_info` | `common/update_check.py:35-46` | 3 | 15 |
-| 276 | `error_view` | `common/views/errors.py:106-123` | 3 | 15 |
-| 277 | `OrgaTableMixin.get_queryset` | `common/views/generic.py:662-670` | 3 | 8 |
-| 278 | `ActionConfirmMixin.action_back_url` | `common/views/mixins.py:435-441` | 3 | 8 |
-| 279 | `ActionConfirmMixin.get_context_data` | `common/views/mixins.py:449-458` | 3 | 8 |
-| 280 | `LargeResultSetPaginator.page` | `common/views/pagination.py:56-63` | 3 | 15 |
-| 281 | `_is_samesite_referer` | `common/views/redirect.py:17-28` | 3 | 15 |
-| 282 | `EventWizardOrganiserForm.submitted_organiser` | `event/interfaces/forms/event.py:504-512` | 3 | 16 |
-| 283 | `can_change_any_organiser_settings` | `event/rules.py:67-70` | 3 | 16 |
-| 284 | `render_to_mail` | `mail/domain/render.py:61-102` | 3 | 13 |
-| 285 | `MailSettingsForm.__init__` | `mail/interfaces/forms/config.py:86-90` | 3 | 13 |
-| 286 | `SubmissionValuesMixin._anonymisable` | `orga/tables/submission.py:131-134` | 3 | 5 |
-| 287 | `TestMailView.post` | `orga/views/admin.py:69-106` | 3 | 16 |
-| 288 | `VerifyView.get_success_url` | `orga/views/auth.py:83-87` | 3 | 16 |
-| 289 | `QuestionView.get_generic_title` | `orga/views/cfp.py:279-287` | 3 | 6 |
-| 290 | `TeamMemberDelete.post` | `orga/views/organiser.py:289-304` | 3 | 16 |
-| 291 | `OrganiserDetail.get_context_data` | `orga/views/organiser.py:336-343` | 3 | 16 |
-| 292 | `ReviewSubmission.qform` | `orga/views/review.py:622-631` | 3 | 6 |
-| 293 | `ReviewAssignment.form_type` | `orga/views/review.py:823-827` | 3 | 6 |
-| 294 | `RoomHide.perform_action` | `orga/views/schedule.py:550-558` | 3 | 7 |
-| 295 | `SpeakerCreate.form_valid` | `orga/views/speaker.py:81-91` | 3 | 7 |
-| 296 | `SubmissionDelete.action_text` | `orga/views/submission.py:337-346` | 3 | 7 |
-| 297 | `SubmissionSpeakersReorder.post` | `orga/views/submission.py:421-431` | 3 | 7 |
-| 298 | `set_verification_state` | `person/domain/verification.py:304-321` | 3 | 13 |
-| 299 | `UserForm._increment_rate_limit` | `person/interfaces/forms/auth.py:348-353` | 3 | 13 |
-| 300 | `UserForm._clean_register` | `person/interfaces/forms/auth.py:377-397` | 3 | 13 |
-| 301 | `SpeakerAvailabilityForm.save` | `person/interfaces/forms/profile.py:200-209` | 3 | 13 |
-| 302 | `get_full_notifications` | `schedule/domain/notifications.py:37-48` | 3 | 11 |
-| 303 | `TalkSlot.signup_status` | `schedule/models/slot.py:201-206` | 3 | 11 |
-| 304 | `redeem_access_code` | `submission/domain/access_code.py:24-36` | 3 | 16 |
-| 305 | `submission_state_facets` | `submission/domain/queries/submission.py:196-215` | 3 | 17 |
-| 306 | `SubmitterAccessCodeForm.__init__` | `submission/interfaces/forms/access_code.py:17-30` | 3 | 17 |
-| 307 | `_build_boolean` | `submission/interfaces/forms/question.py:70-78` | 3 | 17 |
-| 308 | `ReviewScoreCategory.clean` | `submission/models/review.py:60-65` | 3 | 10 |
-| 309 | `Submission.integer_uuid` | `submission/models/submission.py:508-529` | 3 | 10 |
-| 310 | `validate_speakers_within_limit` | `submission/validators/speaker.py:11-35` | 3 | 17 |
-| 311 | `event_uses_feedback` | `agenda/rules.py:88-90` | 2 | 16 |
-| 312 | `draw_ascii_schedule` | `agenda/views/ascii.py:249-252` | 2 | 16 |
-| 313 | `SignupMixin.dispatch` | `agenda/views/talk.py:319-326` | 2 | 16 |
-| 314 | `FeedbackWriteSerializer.__init__` | `api/serializers/feedback.py:26-30` | 2 | 14 |
-| 315 | `MailTemplateSerializer.validate_subject` | `api/serializers/mail.py:22-25` | 2 | 14 |
-| 316 | `AnswerOptionViewSet.get_queryset` | `api/views/question.py:184-194` | 2 | 14 |
-| 317 | `AnswerOptionViewSet.get_unversioned_serializer_class` | `api/views/question.py:196-199` | 2 | 14 |
-| 318 | `ScheduleViewSet.release` | `api/views/schedule.py:174-198` | 2 | 14 |
-| 319 | `SpeakerViewSet.can_change_submissions` | `api/views/speaker.py:95-98` | 2 | 14 |
-| 320 | `SpeakerViewSet.get_serializer_context` | `api/views/speaker.py:117-130` | 2 | 14 |
-| 321 | `TeamViewSet.invite` | `api/views/team.py:107-121` | 2 | 14 |
-| 322 | `EventStartpage.access_code` | `cfp/views/event.py:51-56` | 2 | 2 |
-| 323 | `DeleteAccountView.post` | `cfp/views/user.py:635-642` | 2 | 2 |
-| 324 | `ImageField.validate` | `common/forms/fields.py:181-185` | 2 | 9 |
-| 325 | `CssField.clean` | `common/forms/fields.py:214-220` | 2 | 9 |
-| 326 | `_save_image_as_webp` | `common/image.py:76-103` | 2 | 15 |
-| 327 | `get_thumbnail_field_name` | `common/image.py:187-191` | 2 | 15 |
-| 328 | `SessionValidityMiddleware.__call__` | `common/middleware/security.py:64-65` | 2 | 15 |
-| 329 | `SessionValidityMiddleware.login_url` | `common/middleware/security.py:95-97` | 2 | 15 |
-| 330 | `CachedFile.session_key_for_request` | `common/models/file.py:44-46` | 2 | 15 |
-| 331 | `ActivityLog.json_data` | `common/models/log.py:62-64` | 2 | 15 |
-| 332 | `ColourColumn.value` | `common/tables/columns.py:145-148` | 2 | 4 |
-| 333 | `QuestionColumn.apply_custom_ordering` | `common/tables/columns.py:497-507` | 2 | 4 |
-| 334 | `TableSerializer.__init__` | `common/tables/export.py:47-49` | 2 | 4 |
-| 335 | `render_export` | `common/tables/export.py:414-421` | 2 | 4 |
-| 336 | `TableFilter.field` | `common/tables/filters.py:125-126` | 2 | 5 |
-| 337 | `TableFilter.template_name` | `common/tables/filters.py:133-135` | 2 | 5 |
-| 338 | `BooleanFilter.get_pills` | `common/tables/filters.py:403-404` | 2 | 5 |
-| 339 | `TableFilterSet.filtered_count` | `common/tables/filters.py:602-605` | 2 | 5 |
-| 340 | `title_segment` | `common/templatetags/page_title.py:10-13` | 2 | 15 |
-| 341 | `render_markdown_plaintext` | `common/templatetags/rich_text.py:377-382` | 2 | 15 |
-| 342 | `_channel_luminance` | `common/ui.py:112-113` | 2 | 15 |
-| 343 | `CreateOrUpdateView.get_log_action` | `common/views/generic.py:190-191` | 2 | 8 |
-| 344 | `CRUDView.permission_object` | `common/views/generic.py:520-523` | 2 | 8 |
-| 345 | `CRUDView.get_back_button` | `common/views/generic.py:540-541` | 2 | 8 |
-| 346 | `OrgaTableMixin._clamp_page_size` | `common/views/generic.py:688-693` | 2 | 8 |
-| 347 | `OrgaTableMixin.get_table_kwargs` | `common/views/generic.py:704-710` | 2 | 8 |
-| 348 | `Filterable.filterset` | `common/views/mixins.py:84-94` | 2 | 8 |
-| 349 | `EventForm._init_attendee_signup_fields` | `event/interfaces/forms/event.py:250-268` | 2 | 16 |
-| 350 | `BaseEventExtraLinkFormSet.save_new` | `event/interfaces/forms/event.py:429-434` | 2 | 16 |
-| 351 | `TrustedPlainMailTextPlaceholder.render` | `mail/domain/placeholders.py:165-166` | 2 | 13 |
-| 352 | `BaseRichMailTextPlaceholder.explanation` | `mail/domain/placeholders.py:196-197` | 2 | 13 |
-| 353 | `render_template_to_mail` | `mail/domain/render.py:119-148` | 2 | 13 |
-| 354 | `deliver_payload` | `mail/domain/smtp.py:202-238` | 2 | 13 |
-| 355 | `expire_stale_mails_periodic` | `mail/receivers.py:15-20` | 2 | 13 |
-| 356 | `task_send_outbox_mails` | `mail/tasks.py:181-199` | 2 | 13 |
-| 357 | `ReviewAssignImportForm.clean_import_file` | `orga/forms/review.py:243-249` | 2 | 16 |
-| 358 | `RemoveSpeakerForm.__init__` | `orga/forms/submission.py:45-48` | 2 | 16 |
-| 359 | `AddSpeakerForm._render_invite` | `orga/forms/submission.py:135-154` | 2 | 16 |
-| 360 | `add_html_below_session_pages` | `orga/receivers.py:37-45` | 2 | 16 |
-| 361 | `SubmitterAccessCodeTable.render_maximum_uses` | `orga/tables/cfp.py:77-78` | 2 | 5 |
-| 362 | `SubmitterAccessCodeTable.value_submission_types` | `orga/tables/cfp.py:83-86` | 2 | 5 |
-| 363 | `TrackTable.__init__` | `orga/tables/cfp.py:181-185` | 2 | 5 |
-| 364 | `SpeakerInformationTable.__init__` | `orga/tables/speaker.py:63-67` | 2 | 5 |
-| 365 | `SpeakerTable.value_has_arrived` | `orga/tables/speaker.py:285-288` | 2 | 5 |
-| 366 | `SpeakerTable.render_speaker_type` | `orga/tables/speaker.py:318-321` | 2 | 5 |
-| 367 | `ReviewTable._raw_score` | `orga/tables/submission.py:506-507` | 2 | 5 |
-| 368 | `RecoverView.dispatch` | `orga/views/auth.py:126-131` | 2 | 16 |
-| 369 | `CfPTextDetail.form_valid` | `orga/views/cfp.py:158-179` | 2 | 6 |
-| 370 | `QuestionView.target_tables` | `orga/views/cfp.py:250-251` | 2 | 6 |
-| 371 | `AccessCodeView.get_context_data` | `orga/views/cfp.py:766-774` | 2 | 6 |
-| 372 | `EventReviewSettings.scores_formset` | `orga/views/event.py:423-439` | 2 | 16 |
-| 373 | `TableExportView.get_queryset` | `orga/views/exports.py:58-64` | 2 | 7 |
-| 374 | `TableExportView.table_picker_form` | `orga/views/exports.py:91-94` | 2 | 7 |
-| 375 | `ExportDownloadMixin.get_async_download_filename` | `orga/views/exports.py:205-210` | 2 | 7 |
-| 376 | `ReviewDashboard.can_accept_submissions` | `orga/views/review.py:102-107` | 2 | 6 |
-| 377 | `BulkReview._build_row` | `orga/views/review.py:300-308` | 2 | 6 |
-| 378 | `SpeakerDetail.mails` | `orga/views/speaker.py:162-170` | 2 | 7 |
-| 379 | `SpeakerInvite.get_object` | `orga/views/speaker.py:276-280` | 2 | 7 |
-| 380 | `SubmissionDelete.action_object_name` | `orga/views/submission.py:331-334` | 2 | 7 |
-| 381 | `UserForm.__init__` | `person/interfaces/forms/auth.py:281-303` | 2 | 13 |
-| 382 | `SpeakerProfileForm.clean_locale` | `person/interfaces/forms/profile.py:155-156` | 2 | 13 |
-| 383 | `ProfilePictureMixin.avatar_url` | `person/models/picture.py:42-50` | 2 | 13 |
-| 384 | `validate_username` | `person/models/user.py:63-69` | 2 | 13 |
-| 385 | `User.get_initials` | `person/models/user.py:204-205` | 2 | 13 |
-| 386 | `active_schedule_pks` | `schedule/domain/room.py:35-39` | 2 | 11 |
-| 387 | `Schedule.previous_schedule` | `schedule/models/schedule.py:114-118` | 2 | 11 |
-| 388 | `TalkSlot.event` | `schedule/models/slot.py:157-158` | 2 | 11 |
-| 389 | `TalkSlot.frab_slug` | `schedule/models/slot.py:233-241` | 2 | 11 |
-| 390 | `talks_for_event` | `submission/domain/queries/submission.py:178-185` | 2 | 16 |
-| 391 | `recalculate_event_scores` | `submission/domain/review.py:47-51` | 2 | 16 |
-| 392 | `propagate_default_duration` | `submission/domain/submission_type.py:9-13` | 2 | 16 |
-| 393 | `question_scope_filters` | `submission/interfaces/filters.py:261-287` | 2 | 16 |
-| 394 | `ResourcesFilter.filter` | `submission/interfaces/filters.py:392-396` | 2 | 16 |
-| 395 | `_locale_choices` | `submission/interfaces/filters.py:406-411` | 2 | 16 |
-| 396 | `CfP.tag_limits` | `submission/models/cfp.py:208-210` | 2 | 10 |
-| 397 | `SubmissionType.default_duration_display` | `submission/models/type.py:87-91` | 2 | 10 |
-| 398 | `reviewer_can_create_tags` | `submission/rules.py:12-17` | 2 | 10 |
-| 399 | `can_be_removed` | `submission/rules.py:81-82` | 2 | 10 |
-| 400 | `can_view_reviewer_names` | `submission/rules.py:114-118` | 2 | 10 |
+**3. Tùy chọn**: mục đích, tiền điều kiện, tác dụng phụ, ghi chú. Phần ghi chú có thể nêu điểm bất thường phát hiện được khi đọc mã.
 
----
+Đặc tả mô tả unit **làm gì** (quan hệ giữa vào và ra). Nó không mô tả unit **làm như thế nào**, nên không ghi số dòng hay tên biến cục bộ trong Input và Output. Vị trí mã nguồn chỉ ghi ở dòng tiêu đề để tra cứu.
 
-## Đợt 1 (U-01 đến U-07)
+Ký hiệu:
+- "rỗng" nghĩa là giá trị falsy (`None`, `""`, `[]`, `0`) khi unit xử lý chúng như nhau.
+- "—" nghĩa là không áp dụng.
+- Chuỗi thông báo được rút gọn bằng "…" khi nội dung đầy đủ không cần thiết để phân biệt kết quả.
 
-Nguồn mã: repo mchienn/pretalx, đã đối chiếu md5 với `pretalx_scope.zip`. Số dòng là số dòng trong `src/pretalx/...`.
-Các unit được chọn từ `reports/unit_branch_sample_400.csv`.
+## Chỉ mục
 
----
+| Mã | Unit | Tệp | CC |
+|---|---|---|---|
+| [U001](#u001) | `SpeakerProfileForm.__init__` | `person/interfaces/forms/profile.py` | 38 |
+| [U002](#u002) | `copy_event_data` | `event/domain/event.py` | 33 |
+| [U003](#u003) | `SubmissionOrgaForm.__init__` | `submission/interfaces/forms/submission.py` | 30 |
+| [U004](#u004) | `build_widget_data` | `schedule/interfaces/widget.py` | 29 |
+| [U005](#u005) | `_deserialize_changes` | `schedule/domain/changes.py` | 28 |
+| [U006](#u006) | `ReviewTable.__init__` | `orga/tables/submission.py` | 27 |
+| [U007](#u007) | `form_media` | `common/templatetags/form_media.py` | 26 |
+| [U008](#u008) | `SubmissionContent.form_valid` | `orga/views/submission.py` | 26 |
+| [U009](#u009) | `SubmitWizard.dispatch` | `cfp/views/wizard.py` | 25 |
+| [U010](#u010) | `change_row` | `common/templatetags/history.py` | 25 |
+| [U011](#u011) | `TableExportForm.__init__` | `common/forms/exports.py` | 24 |
+| [U012](#u012) | `bulk_create_drafts` | `mail/domain/queue.py` | 24 |
+| [U013](#u013) | `WriteSessionMailForm.clean` | `mail/interfaces/forms/compose.py` | 24 |
+| [U014](#u014) | `ScheduleData.data` | `schedule/interfaces/exporters.py` | 23 |
+| [U015](#u015) | `nav_typeahead` | `orga/views/typeahead.py` | 22 |
+| [U016](#u016) | `TablePreferencesForm.__init__` | `common/forms/tables.py` | 21 |
+| [U017](#u017) | `render_diff` | `common/text/diff.py` | 20 |
+| [U018](#u018) | `get_mail_context` | `mail/domain/context.py` | 20 |
+| [U019](#u019) | `merge_speaker_profiles` | `person/domain/profile.py` | 20 |
+| [U020](#u020) | `draw_grid_for_day` | `agenda/views/ascii.py` | 19 |
+| [U021](#u021) | `ApiPermission._has_permission` | `api/permissions.py` | 19 |
+| [U022](#u022) | `resolve_log_changes` | `common/log.py` | 19 |
+| [U023](#u023) | `XLSXSerializer.render` | `common/tables/export.py` | 19 |
+| [U024](#u024) | `check_access_permissions` | `event/validators/organiser.py` | 19 |
+| [U025](#u025) | `missing_questions_for_speaker` | `submission/domain/queries/question.py` | 19 |
+| [U026](#u026) | `InfoStep.done` | `cfp/flow/steps.py` | 18 |
+| [U027](#u027) | `QuestionColumn.value` | `common/tables/columns.py` | 18 |
+| [U028](#u028) | `get_talk_warnings` | `schedule/domain/warnings.py` | 18 |
+| [U029](#u029) | `SubmissionsEditView.form_valid` | `cfp/views/user.py` | 17 |
+| [U030](#u030) | `TableExportForm._get_columns` | `common/forms/exports.py` | 17 |
+| [U031](#u031) | `EventMiddleware.__call__` | `common/middleware/event.py` | 17 |
+| [U032](#u032) | `LogMixin.log_action` | `common/models/mixins.py` | 17 |
+| [U033](#u033) | `PretalxTable._apply_ordering` | `common/tables/table.py` | 17 |
+| [U034](#u034) | `etag_cache_page` | `common/views/cache.py` | 17 |
+| [U035](#u035) | `orga_events` | `orga/context_processors.py` | 17 |
+| [U036](#u036) | `ReviewTable._load_all_scores` | `orga/tables/submission.py` | 17 |
+| [U037](#u037) | `SpeakerMergeForm.__init__` | `person/interfaces/forms/profile.py` | 17 |
+| [U038](#u038) | `Submission.editable` | `submission/models/submission.py` | 17 |
+| [U039](#u039) | `talk_card` | `agenda/views/ascii.py` | 16 |
+| [U040](#u040) | `SubmitWizard.done` | `cfp/views/wizard.py` | 16 |
+| [U041](#u041) | `ProfilePictureField.clean` | `common/forms/fields.py` | 16 |
+| [U042](#u042) | `CfPEditorMixin._build_field_data` | `orga/views/cfp.py` | 16 |
+| [U043](#u043) | `FrabJsonExporter._get_data` | `schedule/interfaces/exporters.py` | 16 |
+| [U044](#u044) | `ProfilePictureWidget.get_context` | `common/forms/widgets.py` | 15 |
+| [U045](#u045) | `activitylog_object_parts` | `common/log.py` | 15 |
+| [U046](#u046) | `Command.handle` | `common/management/commands/shell.py` | 15 |
+| [U047](#u047) | `ActionsColumn.render` | `common/tables/columns.py` | 15 |
+| [U048](#u048) | `build_changelog` | `schedule/domain/changelog.py` | 15 |
+| [U049](#u049) | `set_submission_state` | `submission/domain/submission.py` | 15 |
+| [U050](#u050) | `TalkSlotViewSet.get_queryset` | `api/views/schedule.py` | 14 |
+| [U051](#u051) | `get_font_css` | `common/fonts.py` | 14 |
+| [U052](#u052) | `process_image` | `common/image.py` | 14 |
+| [U053](#u053) | `EventDashboardView.get_attention_items` | `orga/views/dashboard.py` | 14 |
+| [U054](#u054) | `UserSettings.post` | `orga/views/person.py` | 14 |
+| [U055](#u055) | `ReviewDashboard.post` | `orga/views/review.py` | 14 |
+| [U056](#u056) | `calculate_schedule_changes` | `schedule/domain/changes.py` | 14 |
+| [U057](#u057) | `_handle_submission_move` | `schedule/domain/changes.py` | 14 |
+| [U058](#u058) | `apply_uploaded_options` | `submission/domain/question.py` | 14 |
+| [U059](#u059) | `draw_dt_line` | `agenda/views/ascii.py` | 13 |
+| [U060](#u060) | `AnswerViewSet.perform_create` | `api/views/question.py` | 13 |
+| [U061](#u061) | `RequestRequire.__init__` | `cfp/forms.py` | 13 |
+| [U062](#u062) | `FormLoggingMixin.form_valid` | `common/views/generic.py` | 13 |
+| [U063](#u063) | `AsyncFileDownloadMixin._check_task_status` | `common/views/mixins.py` | 13 |
+| [U064](#u064) | `QuestionView.form_valid` | `orga/views/cfp.py` | 13 |
+| [U065](#u065) | `EventDashboardView.get_context_data` | `orga/views/dashboard.py` | 13 |
+| [U066](#u066) | `create_submission` | `submission/domain/submission.py` | 13 |
+| [U067](#u067) | `SubmissionOrgaForm._configure_attendee_signup_required` | `submission/interfaces/forms/submission.py` | 13 |
+| [U068](#u068) | `Answer.answer_string` | `submission/models/question.py` | 13 |
+| [U069](#u069) | `ProfileView.post` | `cfp/views/user.py` | 12 |
+| [U070](#u070) | `HierarkeyMixin.save` | `common/forms/mixins.py` | 12 |
+| [U071](#u071) | `ProfilePictureWidget.picture_options` | `common/forms/widgets.py` | 12 |
+| [U072](#u072) | `SessionMiddleware.process_response` | `common/middleware/domains.py` | 12 |
+| [U073](#u073) | `LogMixin.get_instance_data` | `common/models/mixins.py` | 12 |
+| [U074](#u074) | `XLSXSerializer.format_value` | `common/tables/export.py` | 12 |
+| [U075](#u075) | `log_initial` | `common/text/console.py` | 12 |
+| [U076](#u076) | `update_check` | `common/update_check.py` | 12 |
+| [U077](#u077) | `save_draft` | `mail/domain/queue.py` | 12 |
+| [U078](#u078) | `resolve_envelope` | `mail/domain/smtp.py` | 12 |
+| [U079](#u079) | `MailSettingsForm.clean` | `mail/interfaces/forms/config.py` | 12 |
+| [U080](#u080) | `User.get_permissions_for_event` | `person/models/user.py` | 12 |
+| [U081](#u081) | `_serialize_changes` | `schedule/domain/changes.py` | 12 |
+| [U082](#u082) | `_overlapping_pks` | `schedule/domain/warnings.py` | 12 |
+| [U083](#u083) | `available_submission_types_for_submitter` | `submission/domain/submission.py` | 12 |
+| [U084](#u084) | `ReviewScoreCategoryForm.clean` | `submission/interfaces/forms/review.py` | 12 |
+| [U085](#u085) | `widget_data` | `agenda/views/widget.py` | 11 |
+| [U086](#u086) | `ReviewViewSet.get_queryset` | `api/views/review.py` | 11 |
+| [U087](#u087) | `check_system_email` | `common/checks.py` | 11 |
+| [U088](#u088) | `Command.build_cfp_stage` | `common/management/commands/create_test_event.py` | 11 |
+| [U089](#u089) | `EventMiddleware._handle_domain` | `common/middleware/event.py` | 11 |
+| [U090](#u090) | `PretalxTable.order_by` | `common/tables/table.py` | 11 |
+| [U091](#u091) | `PretalxTable._set_columns` | `common/tables/table.py` | 11 |
+| [U092](#u092) | `PretalxTable._merge_ordering` | `common/tables/table.py` | 11 |
+| [U093](#u093) | `PretalxTable.configure` | `common/tables/table.py` | 11 |
+| [U094](#u094) | `shortlink_view` | `common/views/shortlink.py` | 11 |
+| [U095](#u095) | `_scan_markdown_state` | `mail/domain/preview.py` | 11 |
+| [U096](#u096) | `send_draft` | `mail/domain/send.py` | 11 |
+| [U097](#u097) | `MailDetailForm.save` | `mail/interfaces/forms/queued_mail.py` | 11 |
+| [U098](#u098) | `QuestionView.base_search_url` | `orga/views/cfp.py` | 11 |
+| [U099](#u099) | `BulkTagging.post` | `orga/views/review.py` | 11 |
+| [U100](#u100) | `get_all_talk_warnings` | `schedule/domain/warnings.py` | 11 |
+| [U101](#u101) | `get_line_parts` | `agenda/views/ascii.py` | 10 |
+| [U102](#u102) | `ScheduleView.get` | `agenda/views/schedule.py` | 10 |
+| [U103](#u103) | `get_font_definitions` | `common/fonts.py` | 10 |
+| [U104](#u104) | `Command.handle` | `common/management/commands/init.py` | 10 |
+| [U105](#u105) | `EventPluginSignal._is_active` | `common/signals.py` | 10 |
+| [U106](#u106) | `EventForm.__init__` | `event/interfaces/forms/event.py` | 10 |
+| [U107](#u107) | `PreferencesView.post` | `orga/views/person.py` | 10 |
+| [U108](#u108) | `questions_for_user` | `submission/domain/queries/question.py` | 10 |
+| [U109](#u109) | `_resolve_fonts` | `submission/interfaces/cards.py` | 10 |
+| [U110](#u110) | `QuestionOrgaForm.clean_options` | `submission/interfaces/forms/question.py` | 10 |
+| [U111](#u111) | `SubmissionInfoForm._prefill_initial` | `submission/interfaces/forms/submission.py` | 10 |
+| [U112](#u112) | `AnswerSerializer.validate` | `api/serializers/question.py` | 9 |
+| [U113](#u113) | `SubmissionSerializer.get_resources` | `api/serializers/submission.py` | 9 |
+| [U114](#u114) | `generic_event_prefetch` | `common/domain/queries/log.py` | 9 |
+| [U115](#u115) | `EnhancedSelectMixin.create_option` | `common/forms/widgets.py` | 9 |
+| [U116](#u116) | `settings_snapshot` | `common/log.py` | 9 |
+| [U117](#u117) | `EventMiddleware._select_locale` | `common/middleware/event.py` | 9 |
+| [U118](#u118) | `RejectInvalidInputMiddleware.process_request` | `common/middleware/security.py` | 9 |
+| [U119](#u119) | `form_errors` | `common/templatetags/form_errors.py` | 9 |
+| [U120](#u120) | `Event.clean` | `event/models/event.py` | 9 |
+| [U121](#u121) | `filter_recipients` | `mail/domain/smtp.py` | 9 |
+| [U122](#u122) | `serialize_slot` | `orga/views/schedule.py` | 9 |
+| [U123](#u123) | `QuestionAnswerFilter.filter` | `submission/interfaces/filters.py` | 9 |
+| [U124](#u124) | `QuestionOrgaForm._get_pending_option_count` | `submission/interfaces/forms/question.py` | 9 |
+| [U125](#u125) | `ReviewScoreCategoryForm.save` | `submission/interfaces/forms/review.py` | 9 |
+| [U126](#u126) | `SpeakerSerializer.get_answers` | `api/serializers/speaker.py` | 8 |
+| [U127](#u127) | `SubmissionViewSet.get_queryset` | `api/views/submission.py` | 8 |
+| [U128](#u128) | `CfPFlow.__init__` | `cfp/flow/flow.py` | 8 |
+| [U129](#u129) | `CfPFlow.update_field_config` | `cfp/flow/flow.py` | 8 |
+| [U130](#u130) | `LocaleSet.get` | `cfp/views/locale.py` | 8 |
+| [U131](#u131) | `parse_attributes` | `common/components.py` | 8 |
+| [U132](#u132) | `get_language_from_query` | `common/middleware/locale.py` | 8 |
+| [U133](#u133) | `_remap_filter` | `common/receivers.py` | 8 |
+| [U134](#u134) | `EventPluginSignal.send` | `common/signals.py` | 8 |
+| [U135](#u135) | `CSVSerializer.format_value` | `common/tables/export.py` | 8 |
+| [U136](#u136) | `QuestionColumnMixin._load_all_answers` | `common/tables/table.py` | 8 |
+| [U137](#u137) | `PretalxTable.has_event_permission` | `common/tables/table.py` | 8 |
+| [U138](#u138) | `PretalxTable.as_values` | `common/tables/table.py` | 8 |
+| [U139](#u139) | `CRUDView.get_url_pattern` | `common/views/generic.py` | 8 |
+| [U140](#u140) | `post_create_event` | `event/domain/event.py` | 8 |
+| [U141](#u141) | `EventWizardPluginForm.__init__` | `event/interfaces/forms/event.py` | 8 |
+| [U142](#u142) | `get_used_placeholders` | `mail/domain/placeholders.py` | 8 |
+| [U143](#u143) | `CfPEditorMixin._get_ordered_field_keys` | `orga/views/cfp.py` | 8 |
+| [U144](#u144) | `TalkUpdate.patch` | `orga/views/schedule.py` | 8 |
+| [U145](#u145) | `_signup_capacity_warnings` | `schedule/domain/warnings.py` | 8 |
+| [U146](#u146) | `reorder_speakers` | `submission/domain/submission.py` | 8 |
+| [U147](#u147) | `get_option_count_help_text` | `submission/validators/question.py` | 8 |
+| [U148](#u148) | `SpeakerView.get_context_data` | `agenda/views/speaker.py` | 7 |
+| [U149](#u149) | `CfPFormMixin._update_cfp_texts` | `cfp/forms.py` | 7 |
+| [U150](#u150) | `PretalxCeleryExceptionReporter.get_extra_intro` | `common/exceptions.py` | 7 |
+| [U151](#u151) | `JsonSubfieldMixin.__init__` | `common/forms/mixins.py` | 7 |
+| [U152](#u152) | `FunctionOrderMixin.__init__` | `common/tables/columns.py` | 7 |
+| [U153](#u153) | `TemplateColumn.render` | `common/tables/columns.py` | 7 |
+| [U154](#u154) | `ActionsColumn._render_button` | `common/tables/columns.py` | 7 |
+| [U155](#u155) | `ChoiceFilter._grouped_choices` | `common/tables/filters.py` | 7 |
+| [U156](#u156) | `TableFilterSet.values` | `common/tables/filters.py` | 7 |
+| [U157](#u157) | `task_cleanup_file` | `common/tasks.py` | 7 |
+| [U158](#u158) | `datetimerange` | `common/templatetags/datetimerange.py` | 7 |
+| [U159](#u159) | `daterange_es` | `common/text/daterange.py` | 7 |
+| [U160](#u160) | `Button.__init__` | `common/ui.py` | 7 |
+| [U161](#u161) | `OrgaTableMixin.get_paginate_by` | `common/views/generic.py` | 7 |
+| [U162](#u162) | `OrgaTableMixin.get_table_pagination` | `common/views/generic.py` | 7 |
+| [U163](#u163) | `AsyncFileDownloadMixin.handle_async_download` | `common/views/mixins.py` | 7 |
+| [U164](#u164) | `AsyncTaskProgressMixin._check_task_progress` | `common/views/mixins.py` | 7 |
+| [U165](#u165) | `custom_domain_points_to_site` | `event/validators/event.py` | 7 |
+| [U166](#u166) | `ReviewAssignmentForm.__init__` | `orga/forms/review.py` | 7 |
+| [U167](#u167) | `AddSpeakerForm.__init__` | `orga/forms/submission.py` | 7 |
+| [U168](#u168) | `AddSpeakerForm._resolve_speaker` | `orga/forms/submission.py` | 7 |
+| [U169](#u169) | `QuestionView.get_context_data` | `orga/views/cfp.py` | 7 |
+| [U170](#u170) | `EventLive.post` | `orga/views/event.py` | 7 |
+| [U171](#u171) | `BulkReview.post` | `orga/views/review.py` | 7 |
+| [U172](#u172) | `TalkList.post` | `orga/views/schedule.py` | 7 |
+| [U173](#u173) | `UserEventPreferences._retrieve_parent` | `person/models/preferences.py` | 7 |
+| [U174](#u174) | `merged_speaker_availabilities` | `schedule/domain/availability.py` | 7 |
+| [U175](#u175) | `build_slot_vevent` | `schedule/domain/ical.py` | 7 |
+| [U176](#u176) | `TalkSlot.clean` | `schedule/models/slot.py` | 7 |
+| [U177](#u177) | `validate_slot_within_event` | `schedule/validators/slot.py` | 7 |
+| [U178](#u178) | `InfoForm.clean_additional_speaker` | `submission/interfaces/forms/submission.py` | 7 |
+| [U179](#u179) | `SpeakerOrgaSerializer.__init__` | `api/serializers/speaker.py` | 6 |
+| [U180](#u180) | `SubmissionSerializer.get_tags` | `api/serializers/submission.py` | 6 |
+| [U181](#u181) | `FeedbackViewSet.get_queryset` | `api/views/feedback.py` | 6 |
+| [U182](#u182) | `RequestRequire.get_help_text` | `cfp/forms.py` | 6 |
+| [U183](#u183) | `RequestRequire.validate_tag_count` | `cfp/forms.py` | 6 |
+| [U184](#u184) | `TableExportForm._get_ordering` | `common/forms/exports.py` | 6 |
+| [U185](#u185) | `LogMixin.delete` | `common/models/mixins.py` | 6 |
+| [U186](#u186) | `PretalxTable._validate_ordering` | `common/tables/table.py` | 6 |
+| [U187](#u187) | `validate_key` | `common/text/css.py` | 6 |
+| [U188](#u188) | `validate_attendee_signup_settings` | `event/validators/event.py` | 6 |
+| [U189](#u189) | `assert_rendered` | `mail/domain/render.py` | 6 |
+| [U190](#u190) | `HtmlExportDownloadView.get` | `orga/views/exports.py` | 6 |
+| [U191](#u191) | `create_speaker_profile` | `person/domain/profile.py` | 6 |
+| [U192](#u192) | `shred_user` | `person/domain/user.py` | 6 |
+| [U193](#u193) | `get_client_ip` | `person/interfaces/forms/auth.py` | 6 |
+| [U194](#u194) | `update_review_phase` | `submission/domain/review.py` | 6 |
+| [U195](#u195) | `QuestionsForm.save` | `submission/interfaces/forms/question.py` | 6 |
+| [U196](#u196) | `SubmissionInfoForm._configure_submission_types` | `submission/interfaces/forms/submission.py` | 6 |
+| [U197](#u197) | `SubmissionOrgaForm.clean` | `submission/interfaces/forms/submission.py` | 6 |
+| [U198](#u198) | `Submission.active_resources` | `submission/models/submission.py` | 6 |
+| [U199](#u199) | `Submission.requires_signup` | `submission/models/submission.py` | 6 |
+| [U200](#u200) | `validate_option_count` | `submission/validators/question.py` | 6 |
+| [U201](#u201) | `event_talk_urls` | `agenda/html_export.py` | 5 |
+| [U202](#u202) | `ProfileStep.set_data` | `cfp/flow/steps.py` | 5 |
+| [U203](#u203) | `RequestRequire.validate_field_length` | `cfp/forms.py` | 5 |
+| [U204](#u204) | `I18nLabelMixin.id_for_label` | `common/forms/widgets.py` | 5 |
+| [U205](#u205) | `TableExport.config` | `common/models/exports.py` | 5 |
+| [U206](#u206) | `StaleTolerantGenericForeignKeyDescriptor.__get__` | `common/models/fields.py` | 5 |
+| [U207](#u207) | `filters_to_querydict` | `common/tables/export.py` | 5 |
+| [U208](#u208) | `PretalxTable._reflect_data_ordering` | `common/tables/table.py` | 5 |
+| [U209](#u209) | `PretalxTable._is_model_field` | `common/tables/table.py` | 5 |
+| [U210](#u210) | `task_process_image` | `common/tasks.py` | 5 |
+| [U211](#u211) | `apply_date_edit` | `event/domain/event.py` | 5 |
+| [U212](#u212) | `user_teams_in_organiser` | `event/domain/queries/team.py` | 5 |
+| [U213](#u213) | `can_view_speaker_names` | `orga/rules.py` | 5 |
+| [U214](#u214) | `QuestionView.order_handler` | `orga/views/cfp.py` | 5 |
+| [U215](#u215) | `ReviewSubmission.form_valid` | `orga/views/review.py` | 5 |
+| [U216](#u216) | `ReviewSubmission.post` | `orga/views/review.py` | 5 |
+| [U217](#u217) | `ScheduleAvailabilities.get` | `orga/views/schedule.py` | 5 |
+| [U218](#u218) | `SubmissionContent._formset` | `orga/views/submission.py` | 5 |
+| [U219](#u219) | `SpeakerLoginInfoForm.clean` | `person/interfaces/forms/auth.py` | 5 |
+| [U220](#u220) | `search_submissions` | `submission/domain/queries/submission.py` | 5 |
+| [U221](#u221) | `ReviewForm.clean` | `submission/interfaces/forms/review.py` | 5 |
+| [U222](#u222) | `validate_resource_link_xor_file` | `submission/validators/resource.py` | 5 |
+| [U223](#u223) | `validate_unique_track_name` | `submission/validators/track.py` | 5 |
+| [U224](#u224) | `is_agenda_visible` | `agenda/rules.py` | 4 |
+| [U225](#u225) | `ScheduleMixin.get_object` | `agenda/views/schedule.py` | 4 |
+| [U226](#u226) | `TiebreakerOrderingFilter.get_ordering` | `api/filters/ordering.py` | 4 |
+| [U227](#u227) | `InfoStep.get_form_initial` | `cfp/flow/steps.py` | 4 |
+| [U228](#u228) | `AvailabilitiesField._parse_availabilities_json` | `common/forms/fields.py` | 4 |
+| [U229](#u229) | `JsonSubfieldMixin._apply_json_subfields` | `common/forms/mixins.py` | 4 |
+| [U230](#u230) | `TablePreferencesForm._is_configurable` | `common/forms/tables.py` | 4 |
+| [U231](#u231) | `settings_keys` | `common/log.py` | 4 |
+| [U232](#u232) | `drop_sensitive_keys` | `common/models/mixins.py` | 4 |
+| [U233](#u233) | `PretalxTable.export_columns` | `common/tables/table.py` | 4 |
+| [U234](#u234) | `PretalxTable.current_ordering` | `common/tables/table.py` | 4 |
+| [U235](#u235) | `task_generate_thumbnails` | `common/tasks.py` | 4 |
+| [U236](#u236) | `times` | `common/templatetags/times.py` | 4 |
+| [U237](#u237) | `detect_markdown` | `common/text/diff.py` | 4 |
+| [U238](#u238) | `CRUDView.get_success_url` | `common/views/generic.py` | 4 |
+| [U239](#u239) | `GenericVerifyView.render_result` | `common/views/verification.py` | 4 |
+| [U240](#u240) | `build_session_mail_task_data` | `mail/domain/compose.py` | 4 |
+| [U241](#u241) | `MailContext.render_placeholder` | `mail/domain/context.py` | 4 |
+| [U242](#u242) | `_validate_safe_extra_context` | `mail/domain/context.py` | 4 |
+| [U243](#u243) | `mail_backend_for_event` | `mail/domain/smtp.py` | 4 |
+| [U244](#u244) | `MailTemplateForm.__init__` | `mail/interfaces/forms/template.py` | 4 |
+| [U245](#u245) | `task_create_mails_for_template` | `mail/tasks.py` | 4 |
+| [U246](#u246) | `SubmissionValuesMixin.get_filter_options` | `orga/tables/submission.py` | 4 |
+| [U247](#u247) | `ReviewTable.get_can_see_all_reviews` | `orga/tables/submission.py` | 4 |
+| [U248](#u248) | `get_field_label` | `orga/views/cfp.py` | 4 |
+| [U249](#u249) | `MailDetail.form_valid` | `orga/views/mails.py` | 4 |
+| [U250](#u250) | `Anonymise.form_valid` | `orga/views/submission.py` | 4 |
+| [U251](#u251) | `is_only_reviewer` | `person/rules.py` | 4 |
+| [U252](#u252) | `is_deletable_speaker_profile` | `person/rules.py` | 4 |
+| [U253](#u253) | `Availability.union` | `schedule/models/availability.py` | 4 |
+| [U254](#u254) | `set_pending_state` | `submission/domain/submission.py` | 4 |
+| [U255](#u255) | `SubmissionCard.draw` | `submission/interfaces/cards.py` | 4 |
+| [U256](#u256) | `_build_datetime` | `submission/interfaces/forms/question.py` | 4 |
+| [U257](#u257) | `version_prefix` | `agenda/views/widget.py` | 3 |
+| [U258](#u258) | `AnswerCreateSerializer.__init__` | `api/serializers/question.py` | 3 |
+| [U259](#u259) | `TalkSlotOrgaSerializer.validate_description` | `api/serializers/schedule.py` | 3 |
+| [U260](#u260) | `QuestionViewSet.icon` | `api/views/question.py` | 3 |
+| [U261](#u261) | `RoomViewSet.get_unversioned_serializer_class` | `api/views/room.py` | 3 |
+| [U262](#u262) | `TemplateFlowStep.get_context_data` | `cfp/flow/base.py` | 3 |
+| [U263](#u263) | `ProfileView.profile_form` | `cfp/views/user.py` | 3 |
+| [U264](#u264) | `SubmissionConfirmView.dispatch` | `cfp/views/user.py` | 3 |
+| [U265](#u265) | `SubmissionsEditView.signup_enabled` | `cfp/views/user.py` | 3 |
+| [U266](#u266) | `check_admin_email` | `common/checks.py` | 3 |
+| [U267](#u267) | `check_pillow_webp` | `common/checks.py` | 3 |
+| [U268](#u268) | `PretalxAdminEmailHandler.emit` | `common/exceptions.py` | 3 |
+| [U269](#u269) | `CssField.has_changed` | `common/forms/fields.py` | 3 |
+| [U270](#u270) | `DateTimeField.to_python` | `common/forms/fields.py` | 3 |
+| [U271](#u271) | `add_attribute` | `common/forms/widgets.py` | 3 |
+| [U272](#u272) | `Command.build_room` | `common/management/commands/create_test_event.py` | 3 |
+| [U273](#u273) | `_score_prefix` | `common/receivers.py` | 3 |
+| [U274](#u274) | `generate_script_tag` | `common/templatetags/vite.py` | 3 |
+| [U275](#u275) | `get_database_info` | `common/update_check.py` | 3 |
+| [U276](#u276) | `error_view` | `common/views/errors.py` | 3 |
+| [U277](#u277) | `OrgaTableMixin.get_queryset` | `common/views/generic.py` | 3 |
+| [U278](#u278) | `ActionConfirmMixin.action_back_url` | `common/views/mixins.py` | 3 |
+| [U279](#u279) | `ActionConfirmMixin.get_context_data` | `common/views/mixins.py` | 3 |
+| [U280](#u280) | `LargeResultSetPaginator.page` | `common/views/pagination.py` | 3 |
+| [U281](#u281) | `_is_samesite_referer` | `common/views/redirect.py` | 3 |
+| [U282](#u282) | `EventWizardOrganiserForm.submitted_organiser` | `event/interfaces/forms/event.py` | 3 |
+| [U283](#u283) | `can_change_any_organiser_settings` | `event/rules.py` | 3 |
+| [U284](#u284) | `render_to_mail` | `mail/domain/render.py` | 3 |
+| [U285](#u285) | `MailSettingsForm.__init__` | `mail/interfaces/forms/config.py` | 3 |
+| [U286](#u286) | `SubmissionValuesMixin._anonymisable` | `orga/tables/submission.py` | 3 |
+| [U287](#u287) | `TestMailView.post` | `orga/views/admin.py` | 3 |
+| [U288](#u288) | `VerifyView.get_success_url` | `orga/views/auth.py` | 3 |
+| [U289](#u289) | `QuestionView.get_generic_title` | `orga/views/cfp.py` | 3 |
+| [U290](#u290) | `TeamMemberDelete.post` | `orga/views/organiser.py` | 3 |
+| [U291](#u291) | `OrganiserDetail.get_context_data` | `orga/views/organiser.py` | 3 |
+| [U292](#u292) | `ReviewSubmission.qform` | `orga/views/review.py` | 3 |
+| [U293](#u293) | `ReviewAssignment.form_type` | `orga/views/review.py` | 3 |
+| [U294](#u294) | `RoomHide.perform_action` | `orga/views/schedule.py` | 3 |
+| [U295](#u295) | `SpeakerCreate.form_valid` | `orga/views/speaker.py` | 3 |
+| [U296](#u296) | `SubmissionDelete.action_text` | `orga/views/submission.py` | 3 |
+| [U297](#u297) | `SubmissionSpeakersReorder.post` | `orga/views/submission.py` | 3 |
+| [U298](#u298) | `set_verification_state` | `person/domain/verification.py` | 3 |
+| [U299](#u299) | `UserForm._increment_rate_limit` | `person/interfaces/forms/auth.py` | 3 |
+| [U300](#u300) | `UserForm._clean_register` | `person/interfaces/forms/auth.py` | 3 |
+| [U301](#u301) | `SpeakerAvailabilityForm.save` | `person/interfaces/forms/profile.py` | 3 |
+| [U302](#u302) | `get_full_notifications` | `schedule/domain/notifications.py` | 3 |
+| [U303](#u303) | `TalkSlot.signup_status` | `schedule/models/slot.py` | 3 |
+| [U304](#u304) | `redeem_access_code` | `submission/domain/access_code.py` | 3 |
+| [U305](#u305) | `submission_state_facets` | `submission/domain/queries/submission.py` | 3 |
+| [U306](#u306) | `SubmitterAccessCodeForm.__init__` | `submission/interfaces/forms/access_code.py` | 3 |
+| [U307](#u307) | `_build_boolean` | `submission/interfaces/forms/question.py` | 3 |
+| [U308](#u308) | `ReviewScoreCategory.clean` | `submission/models/review.py` | 3 |
+| [U309](#u309) | `Submission.integer_uuid` | `submission/models/submission.py` | 3 |
+| [U310](#u310) | `validate_speakers_within_limit` | `submission/validators/speaker.py` | 3 |
+| [U311](#u311) | `event_uses_feedback` | `agenda/rules.py` | 2 |
+| [U312](#u312) | `draw_ascii_schedule` | `agenda/views/ascii.py` | 2 |
+| [U313](#u313) | `SignupMixin.dispatch` | `agenda/views/talk.py` | 2 |
+| [U314](#u314) | `FeedbackWriteSerializer.__init__` | `api/serializers/feedback.py` | 2 |
+| [U315](#u315) | `MailTemplateSerializer.validate_subject` | `api/serializers/mail.py` | 2 |
+| [U316](#u316) | `AnswerOptionViewSet.get_queryset` | `api/views/question.py` | 2 |
+| [U317](#u317) | `AnswerOptionViewSet.get_unversioned_serializer_class` | `api/views/question.py` | 2 |
+| [U318](#u318) | `ScheduleViewSet.release` | `api/views/schedule.py` | 2 |
+| [U319](#u319) | `SpeakerViewSet.can_change_submissions` | `api/views/speaker.py` | 2 |
+| [U320](#u320) | `SpeakerViewSet.get_serializer_context` | `api/views/speaker.py` | 2 |
+| [U321](#u321) | `TeamViewSet.invite` | `api/views/team.py` | 2 |
+| [U322](#u322) | `EventStartpage.access_code` | `cfp/views/event.py` | 2 |
+| [U323](#u323) | `DeleteAccountView.post` | `cfp/views/user.py` | 2 |
+| [U324](#u324) | `ImageField.validate` | `common/forms/fields.py` | 2 |
+| [U325](#u325) | `CssField.clean` | `common/forms/fields.py` | 2 |
+| [U326](#u326) | `_save_image_as_webp` | `common/image.py` | 2 |
+| [U327](#u327) | `get_thumbnail_field_name` | `common/image.py` | 2 |
+| [U328](#u328) | `SessionValidityMiddleware.__call__` | `common/middleware/security.py` | 2 |
+| [U329](#u329) | `SessionValidityMiddleware.login_url` | `common/middleware/security.py` | 2 |
+| [U330](#u330) | `CachedFile.session_key_for_request` | `common/models/file.py` | 2 |
+| [U331](#u331) | `ActivityLog.json_data` | `common/models/log.py` | 2 |
+| [U332](#u332) | `ColourColumn.value` | `common/tables/columns.py` | 2 |
+| [U333](#u333) | `QuestionColumn.apply_custom_ordering` | `common/tables/columns.py` | 2 |
+| [U334](#u334) | `TableSerializer.__init__` | `common/tables/export.py` | 2 |
+| [U335](#u335) | `render_export` | `common/tables/export.py` | 2 |
+| [U336](#u336) | `TableFilter.field` | `common/tables/filters.py` | 2 |
+| [U337](#u337) | `TableFilter.template_name` | `common/tables/filters.py` | 2 |
+| [U338](#u338) | `BooleanFilter.get_pills` | `common/tables/filters.py` | 2 |
+| [U339](#u339) | `TableFilterSet.filtered_count` | `common/tables/filters.py` | 2 |
+| [U340](#u340) | `title_segment` | `common/templatetags/page_title.py` | 2 |
+| [U341](#u341) | `render_markdown_plaintext` | `common/templatetags/rich_text.py` | 2 |
+| [U342](#u342) | `_channel_luminance` | `common/ui.py` | 2 |
+| [U343](#u343) | `CreateOrUpdateView.get_log_action` | `common/views/generic.py` | 2 |
+| [U344](#u344) | `CRUDView.permission_object` | `common/views/generic.py` | 2 |
+| [U345](#u345) | `CRUDView.get_back_button` | `common/views/generic.py` | 2 |
+| [U346](#u346) | `OrgaTableMixin._clamp_page_size` | `common/views/generic.py` | 2 |
+| [U347](#u347) | `OrgaTableMixin.get_table_kwargs` | `common/views/generic.py` | 2 |
+| [U348](#u348) | `Filterable.filterset` | `common/views/mixins.py` | 2 |
+| [U349](#u349) | `EventForm._init_attendee_signup_fields` | `event/interfaces/forms/event.py` | 2 |
+| [U350](#u350) | `BaseEventExtraLinkFormSet.save_new` | `event/interfaces/forms/event.py` | 2 |
+| [U351](#u351) | `TrustedPlainMailTextPlaceholder.render` | `mail/domain/placeholders.py` | 2 |
+| [U352](#u352) | `BaseRichMailTextPlaceholder.explanation` | `mail/domain/placeholders.py` | 2 |
+| [U353](#u353) | `render_template_to_mail` | `mail/domain/render.py` | 2 |
+| [U354](#u354) | `deliver_payload` | `mail/domain/smtp.py` | 2 |
+| [U355](#u355) | `expire_stale_mails_periodic` | `mail/receivers.py` | 2 |
+| [U356](#u356) | `task_send_outbox_mails` | `mail/tasks.py` | 2 |
+| [U357](#u357) | `ReviewAssignImportForm.clean_import_file` | `orga/forms/review.py` | 2 |
+| [U358](#u358) | `RemoveSpeakerForm.__init__` | `orga/forms/submission.py` | 2 |
+| [U359](#u359) | `AddSpeakerForm._render_invite` | `orga/forms/submission.py` | 2 |
+| [U360](#u360) | `add_html_below_session_pages` | `orga/receivers.py` | 2 |
+| [U361](#u361) | `SubmitterAccessCodeTable.render_maximum_uses` | `orga/tables/cfp.py` | 2 |
+| [U362](#u362) | `SubmitterAccessCodeTable.value_submission_types` | `orga/tables/cfp.py` | 2 |
+| [U363](#u363) | `TrackTable.__init__` | `orga/tables/cfp.py` | 2 |
+| [U364](#u364) | `SpeakerInformationTable.__init__` | `orga/tables/speaker.py` | 2 |
+| [U365](#u365) | `SpeakerTable.value_has_arrived` | `orga/tables/speaker.py` | 2 |
+| [U366](#u366) | `SpeakerTable.render_speaker_type` | `orga/tables/speaker.py` | 2 |
+| [U367](#u367) | `ReviewTable._raw_score` | `orga/tables/submission.py` | 2 |
+| [U368](#u368) | `RecoverView.dispatch` | `orga/views/auth.py` | 2 |
+| [U369](#u369) | `CfPTextDetail.form_valid` | `orga/views/cfp.py` | 2 |
+| [U370](#u370) | `QuestionView.target_tables` | `orga/views/cfp.py` | 2 |
+| [U371](#u371) | `AccessCodeView.get_context_data` | `orga/views/cfp.py` | 2 |
+| [U372](#u372) | `EventReviewSettings.scores_formset` | `orga/views/event.py` | 2 |
+| [U373](#u373) | `TableExportView.get_queryset` | `orga/views/exports.py` | 2 |
+| [U374](#u374) | `TableExportView.table_picker_form` | `orga/views/exports.py` | 2 |
+| [U375](#u375) | `ExportDownloadMixin.get_async_download_filename` | `orga/views/exports.py` | 2 |
+| [U376](#u376) | `ReviewDashboard.can_accept_submissions` | `orga/views/review.py` | 2 |
+| [U377](#u377) | `BulkReview._build_row` | `orga/views/review.py` | 2 |
+| [U378](#u378) | `SpeakerDetail.mails` | `orga/views/speaker.py` | 2 |
+| [U379](#u379) | `SpeakerInvite.get_object` | `orga/views/speaker.py` | 2 |
+| [U380](#u380) | `SubmissionDelete.action_object_name` | `orga/views/submission.py` | 2 |
+| [U381](#u381) | `UserForm.__init__` | `person/interfaces/forms/auth.py` | 2 |
+| [U382](#u382) | `SpeakerProfileForm.clean_locale` | `person/interfaces/forms/profile.py` | 2 |
+| [U383](#u383) | `ProfilePictureMixin.avatar_url` | `person/models/picture.py` | 2 |
+| [U384](#u384) | `validate_username` | `person/models/user.py` | 2 |
+| [U385](#u385) | `User.get_initials` | `person/models/user.py` | 2 |
+| [U386](#u386) | `active_schedule_pks` | `schedule/domain/room.py` | 2 |
+| [U387](#u387) | `Schedule.previous_schedule` | `schedule/models/schedule.py` | 2 |
+| [U388](#u388) | `TalkSlot.event` | `schedule/models/slot.py` | 2 |
+| [U389](#u389) | `TalkSlot.frab_slug` | `schedule/models/slot.py` | 2 |
+| [U390](#u390) | `talks_for_event` | `submission/domain/queries/submission.py` | 2 |
+| [U391](#u391) | `recalculate_event_scores` | `submission/domain/review.py` | 2 |
+| [U392](#u392) | `propagate_default_duration` | `submission/domain/submission_type.py` | 2 |
+| [U393](#u393) | `question_scope_filters` | `submission/interfaces/filters.py` | 2 |
+| [U394](#u394) | `ResourcesFilter.filter` | `submission/interfaces/filters.py` | 2 |
+| [U395](#u395) | `_locale_choices` | `submission/interfaces/filters.py` | 2 |
+| [U396](#u396) | `CfP.tag_limits` | `submission/models/cfp.py` | 2 |
+| [U397](#u397) | `SubmissionType.default_duration_display` | `submission/models/type.py` | 2 |
+| [U398](#u398) | `reviewer_can_create_tags` | `submission/rules.py` | 2 |
+| [U399](#u399) | `can_be_removed` | `submission/rules.py` | 2 |
+| [U400](#u400) | `can_view_reviewer_names` | `submission/rules.py` | 2 |
 
-### U-01 `RequestRequire.validate_field_length`
+## Đặc tả
 
-| Mục | Nội dung |
+<a id="u001"></a>
+
+### U001 `SpeakerProfileForm.__init__`
+`person/interfaces/forms/profile.py:31-150` · phương thức · CC 38
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | có 1 ngôn ngữ; > 1 ngôn ngữ |
+| `instance` | kwargs | `SpeakerProfile` hoặc `None` | không có; mới; đã lưu (có / không có tên, ảnh, tiểu sử, tài khoản) |
+| `name` | tham số | str hoặc `None` | — |
+| `with_email`, `essential_only`, `is_orga` | tham số | bool | True; False |
+| ngôn ngữ tài khoản | DB | str | thuộc / không thuộc ngôn ngữ sự kiện |
+| cấu hình trường CfP | DB | dict | có; không |
+| tiểu sử ở hồ sơ khác của người dùng | DB | list | rỗng; có |
+| dữ liệu gắn | tham số | — | không; hợp lệ; lỗi ở `availabilities` |
+
+**Output**: form hồ sơ diễn giả
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/cfp/forms.py:184-195` (`@staticmethod`) |
-| Mục đích | Kiểm tra độ dài văn bản người dùng nhập có nằm trong giới hạn ban tổ chức đặt cho trường CfP không. Đây là validator của Django gắn vào trường. |
-| Đầu vào | `value: str \| None`; `min_length: int \| None`; `max_length: int \| None`; `count_in: "chars" \| "words"` (không có kiểu trong chữ ký, giá trị được truyền bởi `partial(...)` tại dòng 124–129) |
-| Tiền điều kiện | `min_length ≤ max_length` khi cả hai truthy. Code không kiểm tra điều này (xem Ghi chú). |
-| Đầu ra | `None` khi hợp lệ. |
-| Ngoại lệ | `forms.ValidationError` khi vi phạm (dòng 195). `KeyError` khi `count_in` không thuộc `{"chars","words"}` và hàm đi vào nhánh tạo thông báo lỗi, khi đó `get_help_text` hoặc tra cứu `errors[count_in]` có thể ném `KeyError` (dòng 187–194). Nếu giá trị không vi phạm giới hạn, validator trả về bình thường dù `count_in` lạ; trong trường hợp này `count_length()` hiện cũng dùng nhánh đếm từ. |
-| Tác dụng phụ | Không. |
-| Quy tắc nghiệp vụ | **R1.** Độ dài được đếm bằng `count_length(value, count_in)` (dòng 185). **R2.** Lỗi khi `min_length` truthy và `min_length > length`, hoặc `max_length` truthy và `max_length < length` (dòng 186). Giá trị 0 coi như không có giới hạn. **R3.** Thông điệp = câu hướng dẫn từ `get_help_text("", min, max, count_in)` (dòng 187–189) + " " + "You wrote N characters." hoặc "You wrote N words." (dòng 190–194). **R4.** Giới hạn đúng bằng biên là hợp lệ (so sánh nghiêm ngặt). |
-| Trường hợp biên | `len = min` và `len = max` không lỗi; `len = min-1` và `len = max+1` lỗi. `value = None` đếm là 0. Chuỗi chỉ có khoảng trắng đếm là 0. |
-| Phụ thuộc | `count_length`, `get_help_text`, `forms.ValidationError`. |
-
-**Ghi chú.**
-- Quy tắc đếm thực tế: `count_length` đổi `\r\n` thành `\n`, bỏ whitespace đầu/cuối; chế độ `"chars"` dùng `len()` trên chuỗi Unicode đã chuẩn hóa ký tự xuống dòng, nên ký tự Unicode là code point và xuống dòng đếm một ký tự. Chế độ `"words"` dùng các token được tách bởi whitespace (`\S+`) rồi chỉ đếm token có ít nhất một ký tự thỏa biểu thức alphanumeric Unicode (dấu câu/từ chỉ chứa `_` không được đếm).
-- Nếu `min_length > max_length`, hàm vẫn chạy và sẽ luôn báo lỗi với mọi giá trị không rỗng. Đây là tiền điều kiện chưa được kiểm tra (thông điệp lấy từ `get_help_text`, xem U-02).
-- `count_in` không hợp lệ không làm `count_length` ném `KeyError`; nó đi vào nhánh đếm từ. `KeyError` chỉ xuất hiện ở nhánh vi phạm giới hạn, khi tạo thông báo bằng `get_help_text` hoặc tra cứu mapping `"chars"`/`"words"`.
+| Trường `name` | Giá trị đầu: tên hồ sơ, không có thì `name`, không có thì tên tài khoản; khóa khi chỉ đọc |
+| Có `with_email`, có `instance`, không `essential_only` | Có trường email; tài khoản có email thì làm placeholder và gợi ý "để trống để dùng email tài khoản" |
+| Còn lại | Không có trường email |
+| `is_orga`, không `essential_only`, có `instance`, sự kiện > 1 ngôn ngữ | Có trường ngôn ngữ; lựa chọn đầu "Automatic (<ngôn ngữ tài khoản, không hợp lệ thì của sự kiện>)" |
+| Còn lại | Không có trường ngôn ngữ |
+| Có trường ảnh | Gắn tài khoản, ảnh hiện tại (chỉ khi hồ sơ đã lưu), chỉ cho tải lên nếu `is_orga` |
+| Có cấu hình trường | Sắp thứ tự trường theo cấu hình |
+| Không | Đặt nhãn trường theo CfP |
+| Có tài khoản, không `is_orga`, không chỉ đọc, tiểu sử trống, có tiểu sử ở hồ sơ khác | Ô tiểu sử kèm gợi ý từ hồ sơ khác |
+| Không `is_orga` | Không có trường ghi chú nội bộ |
+| Dữ liệu gắn có lỗi ở `availabilities` | Dữ liệu lịch rảnh bị thay bằng giá trị ban đầu |
 
 ---
 
-### U-02 `RequestRequire.get_help_text`
+<a id="u002"></a>
 
-| Mục | Nội dung |
+### U002 `copy_event_data`
+`event/domain/event.py:153-336` · hàm · CC 33
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | sự kiện đích; có / chưa có phòng |
+| `source` | tham số | `Event` | sự kiện nguồn với cấu hình và dữ liệu |
+| `skip_attributes` | tham số | tập tên thuộc tính hoặc `None` | — |
+| `teams` | tham số | iterable `Team` | rỗng; có (giới hạn track có / không trong nguồn) |
+| dữ liệu nguồn | DB | — | liên kết, mẫu thư (tự tạo / không), loại bài (có loại mặc định), track, tag, phòng (hiển thị / ẩn) và lịch rảnh, câu hỏi và lựa chọn, thông tin diễn giả, giai đoạn review (có / không có ngày), hạng mục điểm, cài đặt (giá trị `file://` / khác), tùy chọn người dùng, CfP |
+
+**Output** (sự kiện đích được ghi đè)
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/cfp/forms.py:161-181` (`@staticmethod`) |
-| Mục đích | Sinh câu hướng dẫn độ dài hiển thị cho người dùng, ví dụ "Please write between 2 and 5 characters.", ghép sau một đoạn văn bản có sẵn. |
-| Đầu vào | `text` (chuỗi tiền tố hoặc rỗng, có thể là `None`); `min_length`, `max_length`: int hoặc `None`; `count_in`: mặc định `"chars"`. |
-| Tiền điều kiện | `count_in ∈ {"chars","words"}` khi có ít nhất một giới hạn truthy. |
-| Đầu ra | Chuỗi đã `strip()` (dòng 181). Khi không có giới hạn, trả về `text` nguyên trạng (dòng 163), kể cả `None`. |
-| Ngoại lệ | `KeyError` khi có giới hạn và `count_in` lạ (dòng 178). |
-| Tác dụng phụ | Không. |
-| Quy tắc nghiệp vụ | **R1.** Nếu cả `min_length` và `max_length` đều falsy: trả về `text` (dòng 162–163). **R2.** Nếu `text` truthy, thêm một dấu cách vào sau (dòng 164). **R3.** Khóa thông điệp = `"min"` nếu min truthy, cộng `"max"` nếu max truthy, cộng `count_in` (dòng 177–180). Có 6 thông điệp: minmax/min/max × chars/words. **R4.** Trả về `(text + message).strip()` (dòng 181). |
-| Trường hợp biên | `min=0`, `max=0` được coi như không có giới hạn (trả về sớm). `min=2`, `max=None` dùng thông điệp "at least". `text=None` và không có giới hạn trả về `None`. |
-| Phụ thuộc | `gettext_lazy`. |
+| Luôn luôn | 14 thuộc tính cấu hình (ngôn ngữ, màu, múi giờ, email, plugin, cờ tính năng, các nhóm cài đặt, văn bản trang chủ / nổi bật) được chép, trừ thuộc tính trong `skip_attributes` |
+| Luôn luôn | Chép liên kết bổ sung, track, tag, câu hỏi (kèm lựa chọn, track, loại bài theo bản mới), thông tin diễn giả, tùy chọn người dùng |
+| Luôn luôn | Mẫu thư của đích bị xóa; chép mẫu thư không tự tạo của nguồn |
+| Luôn luôn | Loại bài của đích (trừ loại mặc định) bị xóa; chép loại bài của nguồn; loại mặc định của nguồn thành mặc định của đích, loại mặc định cũ bị xóa |
+| Có `teams` | Mỗi nhóm được thêm sự kiện đích; giới hạn track được ánh xạ sang track mới (track không ánh xạ được bị bỏ) |
+| Đích chưa có phòng | Chép các phòng hiển thị của nguồn và lịch rảnh, dời theo độ lệch ngày bắt đầu |
+| Luôn luôn | Giai đoạn review của đích bị xóa; chép từ nguồn, ở trạng thái không kích hoạt, ngày (nếu có) dời theo độ lệch |
+| Luôn luôn | Hạng mục điểm của đích bị xóa; chép từ nguồn kèm điểm và track |
+| Luôn luôn | Chép cài đặt trừ giá trị `file://`; chép dữ liệu CfP (trừ `skip_attributes`) |
+| Luôn luôn | Gửi tín hiệu sao chép sự kiện kèm các bảng ánh xạ; khởi tạo phần còn thiếu của sự kiện đích |
+| Câu hỏi / thông tin tham chiếu track hoặc loại không được chép | `KeyError` |
 
 ---
 
-### U-03 `RequestRequire.validate_tag_count`
+<a id="u003"></a>
 
-| Mục | Nội dung |
+### U003 `SubmissionOrgaForm.__init__`
+`submission/interfaces/forms/submission.py:320-417` · phương thức · CC 30
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | có / không có tag; có / không có track hoạt động; 1 / nhiều ngôn ngữ nội dung; tính năng `present_multiple_times` bật / tắt |
+| `anonymise` | tham số | bool | False; True |
+| `instance` | kwargs | `Submission` hoặc `None` | mới; đã lưu (trạng thái được chấp nhận / khác; có / không có slot trong lịch nháp); dữ liệu ẩn danh có / không |
+| `initial` | kwargs | dict hoặc `None` | — |
+| loại bài của sự kiện | DB | — | 1; nhiều |
+
+**Output**: form bài phía ban tổ chức
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/cfp/forms.py:218-225` (`@staticmethod`) |
-| Mục đích | Kiểm tra số thẻ (tag) người dùng chọn có nằm trong giới hạn ban tổ chức đặt cho trường `tags`. |
-| Đầu vào | `value`: danh sách, queryset hoặc `None`; `min_number`, `max_number`: int hoặc `None`. |
-| Tiền điều kiện | `min_number ≤ max_number` khi cả hai truthy (không được kiểm trong code). |
-| Đầu ra | `None` khi hợp lệ. |
-| Ngoại lệ | `forms.ValidationError`. |
-| Tác dụng phụ | `len(value)` đánh giá queryset nếu `value` là queryset. |
-| Quy tắc nghiệp vụ | **R1.** `count = len(value)` nếu `value` truthy, ngược lại `0` (dòng 219). **R2.** Lỗi khi `min_number` truthy và `min_number > count`, hoặc `max_number` truthy và `max_number < count` (dòng 220). **R3.** Thông điệp = câu từ `get_tag_help_text("", min, max)` (dòng 221) + " You selected N tags." (dòng 222–224). **R4.** Giới hạn đúng bằng biên là hợp lệ. Giá trị 0 coi như không có giới hạn. |
-| Trường hợp biên | `value=None` → `count=0`; `min=1` gây lỗi. `count = min` và `count = max` hợp lệ. `min=0` không gây lỗi ở phía min. |
-| Phụ thuộc | `get_tag_help_text`. |
+| Bài đã lưu có slot trong lịch nháp | Giá trị đầu `room`, `start`, `end` lấy từ slot sớm nhất |
+| `anonymise` | Giá trị đầu mỗi trường: giá trị ẩn danh nếu khác rỗng, không thì giá trị gốc, không thì `""`; form gắn với bài trống mới |
+| Bài mới, không `anonymise` | Có trường `state` (bỏ lựa chọn `DRAFT`, mặc định `SUBMITTED`) |
+| Còn lại | Không có trường `state` |
+| Bài mới (gồm cả chế độ `anonymise`) hoặc ở trạng thái được chấp nhận | Thêm trường `room` (phòng hiển thị), `start`, `end` (không bắt buộc) |
+| Sự kiện không có tag | Không có trường `tags`; có tag thì `tags` không bắt buộc, chỉ tag của sự kiện |
+| Tính năng `present_multiple_times` tắt | Không có `slot_count` |
+| Không có track hoạt động | Không có `track`; có thì chỉ track của sự kiện |
+| 1 ngôn ngữ nội dung | Không có `content_locale`; nhiều thì lựa chọn là ngôn ngữ nội dung |
+| Thời lượng không bắt buộc và > 1 loại bài | Thêm gợi ý thời lượng mặc định |
+| Luôn luôn | Loại bài chỉ của sự kiện; tóm tắt 2 dòng; cấu hình trường đăng ký khán giả (U067) |
+
+**Tùy chọn**
+
+- `anonymise=True` mà không có `instance` gây lỗi thuộc tính.
+- Giá trị ẩn danh rỗng / `False` / `0` bị coi như không có.
 
 ---
 
-### U-04 `RequestRequire.get_tag_help_text`
+<a id="u004"></a>
 
-| Mục | Nội dung |
+### U004 `build_widget_data`
+`schedule/interfaces/widget.py:9-145` · hàm · CC 29
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `schedule` | tham số | `Schedule` | — |
+| `all_talks` | tham số | bool | False (chỉ slot hiển thị); True (mọi slot) |
+| `filter_updated` | tham số | datetime hoặc `None` | `None`; có |
+| `all_rooms` | tham số | bool | False; True |
+| `include_blockers` | tham số | bool | False (bỏ slot chặn); True |
+| tính năng `attendee_signup` | DB | bool | — |
+| CfP yêu cầu `do_not_record` / ảnh | DB | bool | — |
+| mỗi slot | DB | `TalkSlot` | có / không có phòng; giờ nghỉ; bài có thời lượng hoặc đủ giờ đầu–cuối; bài không có cả hai |
+| mỗi diễn giả | DB | — | có / không có ảnh |
+
+**Output**: dict `{talks, version, schedule_id, timezone, event_start, event_end, tracks, tags, rooms, speakers}`
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/cfp/forms.py:198-215` (`@staticmethod`) |
-| Mục đích | Sinh câu hướng dẫn số thẻ, ví dụ "Please select between 1 and 3 tags.". |
-| Đầu vào | `text`; `min_number`, `max_number`: int hoặc `None`. |
-| Tiền điều kiện | Không kiểm tra. Mong đợi `min_number ≤ max_number`. |
-| Đầu ra | Chuỗi đã `strip()`, hoặc `text` nguyên trạng khi không có giới hạn (dòng 199–200). |
-| Ngoại lệ | Không. |
-| Tác dụng phụ | Không. |
-| Quy tắc nghiệp vụ | **R1.** Không có giới hạn truthy: trả về `text` (dòng 199–200). **R2.** `text` truthy thì thêm dấu cách (dòng 201). **R3.** Cả hai đặt và bằng nhau: "exactly {count} tags" (dòng 203–206). **R4.** Cả hai đặt và khác nhau: "between {min} and {max} tags" (dòng 207–210). **R5.** Chỉ min: "at least {min} tags" (dòng 211–212). **R6.** Chỉ max: "at most {max} tags" (dòng 213–214). |
-| Trường hợp biên | `min == max` dùng "exactly". `min = 0` không tính là có giới hạn. `min > max` không báo lỗi và tạo ra câu vô nghĩa "between 5 and 2 tags" (xem Ghi chú). |
-
-**Ghi chú.** Thiếu kiểm tra `min ≤ max`, như đã nêu cho U-01. Unit này không có số `#` trong mẫu 400 (giống U-07); đặc tả để đối chiếu.
+| Bài không có thời lượng và thiếu giờ đầu hoặc cuối | Không đưa vào `talks` |
+| Bài | `talks` có `{code, id, title, abstract, speakers (mã), track, start, end, room, duration, updated, content_locale, content_lang, tags}` |
+| — `all_talks` | Thêm `state` |
+| — CfP yêu cầu `do_not_record` | Thêm `do_not_record` |
+| — Bật `attendee_signup` | Thêm `signup_status` |
+| Giờ nghỉ / slot khác | `talks` có `{id, title (mô tả), start, end, room, slot_type}` |
+| `tracks` | Track của các bài đưa vào (bỏ `None`), sắp theo vị trí: `{id, name, description, color}` |
+| `tags` | Tag công khai của các bài, sắp theo tên không phân biệt hoa thường: `{id, name, color}` |
+| `rooms` | Phòng có slot (mọi phòng của lịch nếu `all_rooms`), theo thứ tự phòng của lịch: `{id, name, description}` |
+| `speakers` | Diễn giả của các bài: `{code, name, avatar, avatar_thumbnail_default, avatar_thumbnail_tiny}`; ảnh chỉ có khi CfP yêu cầu ảnh (thumbnail chỉ khi có ảnh), còn lại `None` |
 
 ---
 
-### U-05 `CfPFormMixin._update_cfp_texts`
+<a id="u005"></a>
 
-| Mục | Nội dung |
+### U005 `_deserialize_changes`
+`schedule/domain/changes.py:63-163` · hàm · CC 28
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `serialized` | tham số | dict (dạng của U081) | danh sách rỗng / có |
+| mã bài | serialized | str hoặc `None` | có trong sự kiện; không có; `None` |
+| id slot | serialized | int | tồn tại; không |
+| id phòng cũ / mới | serialized | int hoặc `None` | có trong sự kiện; không; `None` |
+| giờ cũ / mới | serialized | str ISO hoặc `None` | — |
+| `event` | tham số | `Event` | — |
+
+**Output**: dict thay đổi với đối tượng thật
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/cfp/forms.py:77-90` |
-| Mục đích | Áp nhãn và help text do ban tổ chức cấu hình vào một trường của form CfP. |
-| Đầu vào | `field_name: str`. Dùng `self.fields` và `self.field_configuration` (dict khóa → cấu hình, được tạo trong `__init__`). |
-| Tiền điều kiện | `self.field_configuration` là dict (dòng 56–59) hoặc `None`. |
-| Đầu ra | Không (`None`). |
-| Ngoại lệ | Không trong hàm. `rich_text` có thể ném lỗi nếu đầu vào không hợp lệ (không kiểm chứng được từ ZIP). |
-| Tác dụng phụ | Đặt `field.original_help_text`; có thể đặt `field.help_text` và `field.label`. |
-| Quy tắc nghiệp vụ | **R1.** Không có trường hoặc không có cấu hình: thoát (dòng 78–80). **R2.** `original_help_text` lấy từ `help_text` của cấu hình, mặc định `""` (dòng 81–82). **R3.** Nếu `original_help_text` không rỗng: `help_text = rich_text(original + " " + added_help_text)` (dòng 83–88). **R4.** Nếu rỗng: `help_text` giữ nguyên (xem Ghi chú). **R5.** Nếu cấu hình có `label` không rỗng: ghi đè `label` (dòng 89–90). |
-| Trường hợp biên | Không có `label` thì giữ nhãn gốc. `label=""` không ghi đè. `added_help_text` chưa được gán (khi chạy riêng mixin) được lấy bằng `getattr(..., "")`. |
-
-**Ghi chú.** Khi cấu hình không có `help_text`, `original_help_text` được đặt là `""` nhưng `help_text` của Django vẫn giữ nguyên. Cần xác nhận đây là chủ ý.
+| Luôn luôn | Giữ `count`, `action` |
+| Slot mới / hủy tìm thấy | Đưa slot vào danh sách; gắn bài nếu tìm thấy theo mã |
+| Slot mới / hủy không tìm thấy | Bỏ qua |
+| Mục đổi có bài tìm thấy | `{submission, old_start, new_start (datetime hoặc None), old_room, new_room (Room hoặc None), new_info, new_slot (hoặc None)}` |
+| Mục đổi không có bài | Bỏ qua |
 
 ---
 
-### U-06 `validate_slot_within_event`
+<a id="u006"></a>
 
-| Mục | Nội dung |
+### U006 `ReviewTable.__init__`
+`orga/tables/submission.py:606-709` · phương thức (khởi tạo) · CC 27
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event`, `user` | tham số (`kwargs`) | `Event`, `User` hoặc rỗng | thiếu một; đủ |
+| `aggregate_method` | tham số / DB | str hoặc `None` | `None` (lấy từ cài đặt review, không có sự kiện thì `mean`); `median`; `mean` |
+| `can_see_all_reviews`, `is_reviewer`, `can_view_speakers`, `can_accept_submissions` | tham số / quyền DB | bool hoặc `None` | `None` (tự tính); True; False |
+| `independent_categories` | tham số / DB | list hoặc `None` | rỗng; có hạng mục độc lập đang bật |
+| bài ở trạng thái `SUBMITTED` | DB | — | có; không |
+| `for_export`, bộ lọc `tags` | self | — | đang xuất / không; lọc tag / không |
+
+**Output** (cột của bảng)
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/schedule/validators/slot.py:8-14` |
-| Mục đích | Kiểm tra một thời điểm lịch trình nằm trong khoảng thời gian của sự kiện. |
-| Đầu vào | `value: datetime \| None` (vị trí); `event` (chỉ truyền bằng từ khóa), có `datetime_from` và `datetime_to`, mỗi cái có thể `None`. |
-| Tiền điều kiện | Cùng loại aware hoặc naive khi so sánh. Code không kiểm tra điều này (xem Ghi chú). |
-| Đầu ra | `None` khi hợp lệ. |
-| Ngoại lệ | `ValidationError` khi ngoài khoảng. `TypeError` khi lẫn aware và naive (không được bảo vệ). |
-| Tác dụng phụ | Không. |
-| Quy tắc nghiệp vụ | **R1.** `value` hoặc `event` falsy: thoát, không lỗi (dòng 9–10). **R2.** `datetime_from` có giá trị và `value < datetime_from`: lỗi "Scheduled times cannot be before the event starts." (dòng 11–12). **R3.** `datetime_to` có giá trị và `value > datetime_to`: lỗi "Scheduled times cannot be after the event ends." (dòng 13–14). **R4.** `value` đúng bằng biên là hợp lệ. **R5.** Biên `None` bị bỏ qua. |
-| Trường hợp biên | `value = from - 1 giây` lỗi; `value = from` không lỗi; `value = to` không lỗi; `value = to + 1 giây` lỗi. `datetime_from = None` hoặc `datetime_to = None` bỏ qua một phía. |
-
-**Ghi chú.** Hàm chỉ kiểm tra một thời điểm. Mã nguồn có hai nhóm phía gọi:
-- `TalkSlot.clean()` gọi validator tại `schedule/models/slot.py:144`.
-- `SubmissionOrgaForm.clean_start()` gọi validator tại `submission/interfaces/forms/submission.py:466`; `SubmissionOrgaForm.clean_end()` gọi tại `submission/interfaces/forms/submission.py:471`.
-Nhờ vậy phía gọi thường kiểm tra cả hai mốc.
+| Quyền là `None` | Tự tính: xem mọi review (quyền `list_all_review`); là người review (quyền tạo review hoặc đã có review); xem diễn giả (quyền xem danh sách diễn giả); chấp nhận bài (quyền chấp nhận/từ chối và có bài `SUBMITTED`); thiếu sự kiện/người dùng thì False |
+| Mỗi hạng mục độc lập | Thêm cột `independent_score_<pk>` |
+| Được chấp nhận bài | Thêm cột `actions` (không sắp xếp, không xuất) |
+| Xem mọi review và `median` | Ẩn `mean_score` |
+| Xem mọi review và khác `median` | Ẩn `median_score` |
+| Không xem mọi review | Ẩn cả `mean_score` và `median_score` |
+| Không là người review | Ẩn `user_score` |
+| Không xem diễn giả | Ẩn `speakers` |
+| Không xuất và không lọc theo tag | Ẩn `tags` |
 
 ---
 
-### U-07 `validate_slot_time_range`
+<a id="u007"></a>
 
-*Lưu ý: unit này không nằm trong mẫu 400 (`CC = 4`). Đặc tả để đối chiếu.*
+### U007 `form_media`
+`common/templatetags/form_media.py:32-93` · hàm (tag template) · CC 26
 
-| Mục | Nội dung |
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| khóa `__form_media_only_once` | ngữ cảnh | bool | đã có (tag đã chạy); chưa |
+| các mục trong ngữ cảnh | ngữ cảnh | — | formset (có form / rỗng); form; `Media`; list/set form (tên `extra_forms` / tên khác); list rỗng; list phần tử không phải form; giá trị khác |
+| `always_base` | tham số | bool | True; False |
+| `table_media` | tham số | bool | True; False |
+| `table`, `filterset` | ngữ cảnh | — | có / không; bảng có `filterset`, `configuration_form`, `exportable` |
+| `extra_js`, `extra_css` | tham số | str phẩy ngăn cách hoặc rỗng | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
 |---|---|
-| Vị trí | `src/pretalx/schedule/validators/slot.py:17-19` |
-| Mục đích | Đảm bảo thời điểm kết thúc không đứng trước thời điểm bắt đầu. |
-| Đầu vào | `start`, `end`: `datetime \| None` (chỉ từ khóa). |
-| Tiền điều kiện | Cùng loại aware hoặc naive khi cả hai có giá trị. |
-| Đầu ra | `None` khi hợp lệ. |
-| Ngoại lệ | `ValidationError` khi `start > end`. `TypeError` khi lẫn aware và naive. |
-| Quy tắc nghiệp vụ | **R1.** `start` hoặc `end` falsy: không kiểm tra (dòng 18). **R2.** `start > end`: lỗi "The end time has to be after the start time." (dòng 18–19). **R3.** `start == end` được chấp nhận (mã không báo lỗi), nhưng thông điệp lại ngụ ý là lỗi. Cần quyết định sản phẩm. |
-| Trường hợp biên | Cả hai `None`: hợp lệ. `start = end`: hợp lệ theo mã. |
-
-## Đợt 2 — nhóm CfP (16 unit trong mẫu 400)
-
-Nguồn mã: repo mchienn/pretalx (`src/pretalx/...`). Số `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Số dòng là dòng trong file mã. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
-
----
-
-### #9 `SubmitWizard.dispatch` — `src/pretalx/cfp/views/wizard.py:51-112` (CC 25)
-
-- **Mục đích:** Định tuyến một yêu cầu tới đúng bước của quy trình nộp bài CfP, kiểm tra điều kiện được phép nộp và xử lý lưu nháp.
-- **Decorator:** `@transaction.atomic` (dòng 50).
-- **Đầu vào:** `request` (có `event`, `user`, `method`, `GET`, `POST`); `kwargs["step"]` là định danh bước.
-- **Tiền điều kiện:** `request.event.cfp_flow` đã được dựng; có `request.user`.
-- **Đầu ra:** `HttpResponse` (từ `handler` hoặc `result`), hoặc `redirect`, hoặc kết quả của `self.done(...)`.
-- **Ngoại lệ:** `Http404` khi `step` sau vòng lặp có `is_before` (dòng 79–80). Điều này xảy ra khi bước yêu cầu không nằm trong các bước áp dụng được và phần tử cuối của `cfp_flow.steps` là bước áp dụng được (xem R5).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu có `access_code` trong GET và mã hợp lệ (`is_valid`), gắn vào `request.access_code`; ngược lại để `None` (dòng 54–59).
-  - **R2.** Nếu không có mã hợp lệ và CfP không mở không cần mã: báo "Proposals are closed" và chuyển về `cfp:event.start` (dòng 60–67).
-  - **R3.** Nếu `submission_limit_message` trả về nội dung: báo lỗi và chuyển về danh sách bài của người dùng (dòng 68–70).
-  - **R4.** Duyệt các bước áp dụng được. Bước nào trước bước đích thì đánh dấu `is_before` và lưu `resolved_url`. Dừng khi gặp bước có định danh bằng `kwargs["step"]` (dòng 72–78).
-  - **R5.** Sau vòng lặp, nếu `step` có `is_before` thì trả 404 (dòng 79–80). Biến `step` là phần tử cuối đã duyệt của `cfp_flow.steps`, là danh sách đầy đủ, kể cả bước không áp dụng được (dòng 72). Khi bước đích không nằm trong các bước áp dụng được, vòng lặp chạy hết danh sách. Nếu phần tử cuối là bước áp dụng được thì nó đã bị đánh dấu `is_before` (dòng 77) và có 404. Nếu phần tử cuối là bước không áp dụng được thì nó bị `continue` ở dòng 73–74 và chưa được đánh dấu, nên không có 404.
-  - **R6.** Gọi phương thức HTTP tương ứng của bước (`get`/`post`); nếu bước không có phương thức đó thì dùng `http_method_not_allowed` (dòng 81–82).
-  - **R7.** POST có `action=draft`, hoặc bước `user` với `?draft=1`: nếu bước chưa hoàn thành (form lỗi) thì trả lại `result`; nếu hợp lệ thì gọi `done(draft=True)` với danh sách bước gồm: các bước đánh dấu `is_before`, bước đích, và bước `user` (dòng 84–105). Bước `user` được đưa vào danh sách ngay cả khi không phải bước đích.
-  - **R8.** GET, hoặc bước còn bước áp dụng tiếp theo, hoặc bước chưa hoàn thành: trả `result`, kèm CSP nếu bước có cập nhật (dòng 106–111).
-  - **R9.** Các trường hợp còn lại: gọi `self.done(request)` (dòng 112).
-- **Trường hợp biên:**
-  - Bước đích không có trong các bước áp dụng được, và phần tử cuối của `cfp_flow.steps` là bước áp dụng được → 404 (R5).
-  - Bước đích không áp dụng được và phần tử cuối của `cfp_flow.steps` cũng không áp dụng được: không có 404, `handler` lấy từ chính phần tử cuối đó, không phải bước đích. Cần kiểm chứng bằng test.
-  - `cfp_flow.steps` rỗng: `step` là `None` (dòng 71), `getattr(step, "is_before", False)` là `False`, nên không có 404 và `handler` là `http_method_not_allowed`. Trường hợp này chưa kiểm chứng ở tầng gọi.
-  - Nháp ở bước `user` không có `?draft=1` đi theo nhánh thường.
-- **Phụ thuộc:** `request.event.cfp_flow.steps`, `submission_limit_message`, `messages`, `redirect`, `reverse`, `Http404`.
-
----
-
-### #26 `InfoStep.done` — `src/pretalx/cfp/flow/steps.py:218-287` (CC 18)
-
-- **Mục đích:** Lưu bước thông tin bài nói: tạo mới bài hoặc cập nhật bài đã có, lưu tài nguyên đính kèm rồi hiển thị thông báo phù hợp.
-- **Đầu vào:** `request`; `draft: bool = False`.
-- **Tiền điều kiện:** `get_form(from_storage=True)` đọc được dữ liệu đã lưu trong session.
-- **Đầu ra:** `None` (gán `request.submission`, dòng 287).
-- **Ngoại lệ:** không có `raise` trực tiếp.
-- **Tác dụng phụ:** tạo hoặc sửa `Submission`, gửi thư (qua `create_submission` / `submit_draft`), xóa hoặc lưu `Resource`, gửi thông báo `messages`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu có `access_code` trên request, gắn vào `form.instance.access_code`. Việc tiêu thụ mã được hoãn sang `create_submission` / `submit_draft` để bản nháp không dùng mã (dòng 223–226).
-  - **R2.** Gọi `form.is_valid()` ở dòng 221 nhưng không dùng kết quả. Hàm giả định dữ liệu trong phiên đã hợp lệ từ các bước trước. Hành vi khi form không hợp lệ chưa được kiểm chứng: nếu form là `ModelForm`, `form.save()` ném `ValueError` khi form có lỗi.
-  - **R3.** Bài mới (`_state.adding`): gán sự kiện, trạng thái `DRAFT` nếu `draft` ngược lại `SUBMITTED`, rồi tạo bài bằng `create_submission` với người nộp là người dùng hiện tại. Thư khởi tạo chỉ gửi khi không phải nháp (dòng 228–242).
-  - **R4.** Bài đã có: lưu form (dòng 244). Nếu không phải nháp và bài đang là `DRAFT` thì gọi `submit_draft`; ngược lại gọi `apply_invite_addresses` (dòng 245–249).
-  - **R5.** Nếu tài nguyên được bật: với mỗi form tài nguyên trong formset hợp lệ: nếu `DELETE` và form có `pk` thì xóa (dòng 257–259); nếu có thay đổi thì lưu (dòng 260–266). Bài mới phải được gắn trước khi lưu tài nguyên (dòng 251–266).
-  - **R6.** Thông báo thành công: mặc định là "Congratulations…" (dòng 268–271). Nếu email người dùng chưa xác minh: nháp là "Your draft has been saved. Confirm…", bài nộp là "…Confirm your email address…" (dòng 272–280).
-  - **R7.** Email không ở trạng thái UNVERIFIED và `draft` đúng: "Your draft was saved…" (dòng 281–284). Nhánh này là `elif draft:` nằm sau nhánh kiểm tra `UNVERIFIED`, nên điều kiện thực là "không phải UNVERIFIED" kèm cờ `draft`.
-- **Trường hợp biên:** bài mới với `draft=True` không gửi thư; email chưa xác minh chọn thông báo theo `draft`; hành vi với form không hợp lệ chưa được kiểm chứng (R2).
-- **Phụ thuộc:** `create_submission`, `submit_draft`, `apply_invite_addresses`, `get_resource_formset`, `EmailVerificationState`.
-
----
-
-### #29 `SubmissionsEditView.form_valid` — `src/pretalx/cfp/views/user.py:582-630` (CC 17)
-
-- **Mục đích:** Lưu bài đã chỉnh sửa của người nộp, ghi nhật ký thay đổi khi có khác biệt, và xử lý yêu cầu chuyển nháp thành bài nộp.
-- **Decorator:** `@transaction.atomic` (dòng 581).
-- **Đầu vào:** `form` (form bài nói đã hợp lệ).
-- **Đầu ra:** `HttpResponse` (`self.get(...)` khi formset lỗi, hoặc `redirect`).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Formset có mặt nhưng không hợp lệ: render lại trang bằng `self.get` (dòng 583–584).
-  - **R2.** Lưu trạng thái cũ (dữ liệu bài và câu trả lời) trước khi lưu (dòng 586–590).
-  - **R3.** Lưu form, câu trả lời, formset (dòng 592–594).
-  - **R4.** Điều kiện ghi nhật ký (dòng 596–600): bài không ở trạng thái `DRAFT`, `not form.instance._state.adding`, và có thay đổi ở form, câu trả lời hoặc formset. Khi đó áp dụng `apply_field_changes` và ghi nhật ký `pretalx.submission.update` với dữ liệu cũ và mới.
-  - **R5.** Vế `not form.instance._state.adding` nằm sau `form.save()` (dòng 592). Theo Django, `_state.adding` là `False` sau khi lưu, nên vế này gần như luôn đúng ở thời điểm này và không phân biệt được bài mới với bài đã có. Cần xác nhận bằng test.
-  - **R6.** Bài đang là `DRAFT` và `action == "dedraft"`: nếu đã có thông báo giới hạn nộp thì báo lưu thành công và báo lỗi giới hạn rồi quay về bài của người dùng (dòng 614–621). Ngược lại chuyển tới trang khởi động lại CfP với mã bài, kèm `access_code` nếu có (dòng 622–628).
-  - **R7.** Các trường hợp còn lại: báo lưu thành công và chuyển về trang bài của người dùng (dòng 629–630).
-- **Trường hợp biên:** bài nháp không đổi gì với `action` khác `dedraft` vẫn rơi vào R7.
-
----
-
-### #40 `SubmitWizard.done` — `src/pretalx/cfp/views/wizard.py:114-161` (CC 16)
-
-- **Mục đích:** Hoàn tất quy trình nộp bài: kiểm tra trùng lặp, kiểm tra từng bước còn thiếu, khóa đồng thời rồi lưu kết quả từng bước.
-- **Đầu vào:** `request`; `draft: bool = False`; `steps` (danh sách bước, mặc định toàn bộ `cfp_flow.steps`).
-- **Đầu ra:** `redirect` (tới bước còn thiếu, hoặc tới danh sách bài). Hàm không trả về bài nộp.
-- **Ngoại lệ:** ném lại mọi `Exception` khi lưu, sau khi xóa khóa (dòng 156–158).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu session có `code`, người dùng đã đăng nhập và đã có bài không phải nháp với mã đó: chuyển tới danh sách bài để tránh nộp trùng (dòng 115–126).
-  - **R2.** Với mỗi bước áp dụng được: nếu chưa hoàn thành thì chuyển đến bước đó (kèm `draft=1` nếu là nháp); các bước hoàn thành được ghi vào `valid_steps` (dòng 131–136).
-  - **R3.** Nếu không phải nháp: đặt khóa `cfp_submit:<session>:<tmpid>` trong 60 giây. Nếu không đặt được (đang có lượt nộp khác) thì chuyển tới danh sách bài (dòng 138–142).
-  - **R4.** Gọi `done` của bước `user`. Nếu không phải nháp và vượt giới hạn nộp thì xóa khóa, báo lỗi, chuyển thành nháp (dòng 146–152).
-  - **R5.** Gọi `done(draft=draft)` cho các bước đã hoàn thành, trừ bước `user` (dòng 153–155).
-  - **R6.** Lỗi khi lưu: xóa khóa rồi ném lại (dòng 156–158).
-  - **R7.** Thành công: lưu mã bài vào session và chuyển tới danh sách bài (dòng 159–161).
-- **Trường hợp biên:** khi `draft=True` không đặt khóa, nên không bị chặn bởi lượt nộp khác.
-
----
-
-### #69 `ProfileView.post` — `src/pretalx/cfp/views/user.py:141-199` (CC 12)
-
-- **Mục đích:** Xử lý các form trên trang hồ sơ: hủy đổi email, thông tin đăng nhập, hồ sơ diễn giả, và câu hỏi tùy chỉnh. Ghi nhật ký khi có thay đổi.
-- **Decorator:** `@transaction.atomic` (dòng 140).
-- **Đầu ra:** `redirect` tới trang hồ sơ, hoặc `super().get(...)` khi không có form nào được gửi.
-- **Quy tắc nghiệp vụ:** bốn nhánh, kiểm tra theo thứ tự.
-  - **R1.** `form == "cancel_email_change"`: hủy yêu cầu đổi email, báo thành công, chuyển về trang hồ sơ (dòng 142–145).
-  - **R2.** Form đăng nhập được gửi và hợp lệ: lưu. Nếu đã yêu cầu đổi email thì báo đã gửi xác nhận. Nếu `contact_email` thay đổi thì ghi nhật ký với dữ liệu hồ sơ trước và sau (dòng 146–166).
-  - **R3.** Form hồ sơ hợp lệ: lưu. Nếu có thay đổi thì ghi nhật ký (dòng 167–182).
-  - **R4.** Form câu hỏi hợp lệ: lưu. Nếu có thay đổi thì ghi nhật ký với câu trả lời trước và sau (dòng 183–194).
-  - **R5.** Không form nào hợp lệ: `super().get(...)` (dòng 195–196).
-  - **R6.** Các nhánh có lưu: báo "saved" và chuyển về trang hồ sơ (dòng 198–199).
-- **Trường hợp biên:** thay đổi không liên quan đến `contact_email` không ghi nhật ký ở R2.
+| Tag đã chạy trong ngữ cảnh | `""` |
+| Còn lại | `forms.Media` gộp; đánh dấu ngữ cảnh đã chạy |
+| Formset có form | Cộng media của form đầu, thêm media chuẩn của form và formset |
+| Formset rỗng | Cộng media của form mẫu (lỗi bị bỏ qua), thêm media chuẩn |
+| Form / `Media` | Cộng media |
+| List form tên `extra_forms` | Cộng media mọi form trong list |
+| List form tên khác | Cộng media của phần tử đầu |
+| `always_base`, hoặc media có JS / CSS | Thêm media form chuẩn vào đầu |
+| `table_media` và có `filterset` (ngữ cảnh hoặc bảng) | Cộng media bộ lọc |
+| `table_media` và có bảng | Cộng media bảng; media form cấu hình nếu có; media form xuất và form cột nếu bảng xuất được |
+| `extra_js` | Mỗi file thêm thành script `defer` |
+| `extra_css` | Mỗi file thêm vào nhóm CSS `all` |
+
+---
+
+<a id="u008"></a>
+
+### U008 `SubmissionContent.form_valid`
+`orga/views/submission.py:674-746` · phương thức · CC 26
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | tham số | form bài | bài mới; bài đã có (có / không thay đổi) |
+| form diễn giả mới | self | form hoặc `None` | không có; hợp lệ (có / không có dữ liệu diễn giả); không hợp lệ |
+| form câu hỏi | self | form | hợp lệ (có / không thay đổi); không hợp lệ |
+| formset tài nguyên | self | formset hoặc `None` | không có; hợp lệ (có / không thay đổi); không hợp lệ |
+| thông tin lịch của form | form | dict hoặc `None` | có; không |
+| tạo bài | — | — | thành công; `SubmissionError` |
+| thêm diễn giả | — | — | thành công; `SendMailException` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Form diễn giả không hợp lệ | Hiển thị lại form |
+| Form câu hỏi không hợp lệ | Thông báo lỗi lưu; hiển thị lại trang |
+| Bài đã có, formset không hợp lệ | Thông báo lỗi lưu; hiển thị lại trang |
+| Bài mới, tạo lỗi | Thông báo lỗi; hiển thị lại form; không lưu gì thêm |
+| Bài mới, thành công | Tạo bài (kèm tag); chuyển hướng tới trang thành công |
+| — Có dữ liệu diễn giả | Thêm diễn giả vào bài; lỗi gửi thư thì báo lỗi nhưng vẫn tiếp tục |
+| Bài đã có | Lưu bài; lưu formset tài nguyên nếu có |
+| — Có thay đổi ở form / câu trả lời / formset | Ghi nhật ký `pretalx.submission.update` kèm dữ liệu cũ và mới |
+| Luôn luôn (khi lưu thành công) | Có thông tin lịch thì đặt slot trong lịch nháp; lưu câu trả lời; có thông báo theo hành động thì báo thành công |
+
+---
+
+<a id="u009"></a>
+
+### U009 `SubmitWizard.dispatch`
+`cfp/views/wizard.py:50-112` · phương thức · CC 25
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `?access_code=` | request (GET) | str | không có; mã có thật và còn hiệu lực; mã không tồn tại hoặc hết hiệu lực |
+| CfP mở không cần mã | cấu hình | bool | True; False |
+| giới hạn số bài của người dùng | DB | — | chưa đạt; đã đạt |
+| `kwargs["step"]` | URL | str | định danh một bước áp dụng được; bước không áp dụng được hoặc không tồn tại |
+| `request.method` | request | str | GET; POST; khác |
+| `POST["action"]` | request | str | `"draft"`; khác |
+| `?draft=` | request (GET) | str | `"1"` (chỉ có ý nghĩa ở bước `user`); khác |
+| bước hiện tại đã hoàn thành | session | bool | dữ liệu bước hợp lệ; chưa |
+| còn bước áp dụng được phía sau | cấu hình | bool | có; không (bước cuối) |
+
+**Output** (xét theo thứ tự)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có mã hợp lệ và CfP không mở cho người không có mã | Thông báo "Proposals are closed"; chuyển về trang bắt đầu CfP |
+| Người dùng đã đạt giới hạn số bài | Thông báo lỗi giới hạn; chuyển về danh sách bài của người dùng |
+| Bước trên URL không nằm trong các bước áp dụng được (và bước cuối của flow là bước áp dụng được) | `Http404` |
+| POST, lưu nháp (`action=draft`, hoặc bước `user` có `?draft=1`), bước chưa hoàn thành | Trang của bước kèm lỗi form |
+| POST, lưu nháp, bước đã hoàn thành | Hoàn tất ở chế độ nháp (U040) với các bước đứng trước, bước hiện tại và bước `user` |
+| GET, hoặc còn bước phía sau, hoặc bước chưa hoàn thành | Phản hồi của bước (trang form hoặc chuyển sang bước sau) |
+| POST ở bước cuối, đã hoàn thành | Hoàn tất nộp bài (U040) |
+| Có mã hợp lệ | Mã được gắn vào `request.access_code` cho các bước dùng |
 
+**Tùy chọn**
+- Toàn bộ thao tác chạy trong một transaction.
+- Ghi chú: nếu bước trên URL không áp dụng được và bước cuối của flow cũng không áp dụng được, không có 404 và bước cuối được dùng để xử lý request.
+
+---
+
+<a id="u010"></a>
+
+### U010 `change_row`
+`common/templatetags/history.py:63-141` · hàm (tag template) · CC 25
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| sự kiện | ngữ cảnh (request) | `Event` hoặc rỗng | có (dùng ngôn ngữ sự kiện); không (ngôn ngữ hiện tại) |
+| `field` | tham số | str | tên trường |
+| `change` | tham số | dict (U022) | có `question`; có `label`; có `old_display` / `new_display`; trường model / form là boolean; có lựa chọn; giá trị list / tuple; giá trị dict đa ngôn ngữ; giá trị khác; trường file |
+| `log.content_object` | tham số | đối tượng | có / không có `get_<field>_display` |
+
+**Output**: dict `{rows, field}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có câu hỏi | Nhãn = nội dung câu hỏi |
+| Không câu hỏi | Nhãn = `label`, không có thì tên trường; viết hoa chữ đầu |
+| Có `old_display` / `new_display` | Một dòng; giá trị hiển thị lấy từ đó (thiếu bên nào thì dùng giá trị thô) |
+| Trường boolean | Một dòng; giá trị hiển thị dạng boolean |
+| Có lựa chọn | Một dòng; giá trị hiển thị = nhãn của lựa chọn |
+| Giá trị list / tuple | Một dòng; giá trị hiển thị dạng danh sách |
+| Đối tượng có `get_<field>_display` | Một dòng; giá trị hiển thị theo hàm đó |
+| Giá trị dict | Một dòng cho mỗi ngôn ngữ (hợp hai bên), có `language` và `diff_data`; bên không phải dict được gói vào ngôn ngữ duy nhất của bên kia hoặc ngôn ngữ hiện tại; dòng đầu có nhãn và `rowspan` = số ngôn ngữ |
+| Hai dict đều rỗng | `IndexError` |
+| Còn lại | Một dòng có `diff_data`; trường file thì `preformatted` = True và diff dạng định dạng sẵn, còn lại diff Markdown |
+
+---
+
+<a id="u011"></a>
+
+### U011 `TableExportForm.__init__`
+`common/forms/exports.py:27-105` · phương thức (khởi tạo) · CC 24
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event`, `user`, `table_class` | tham số | — | — |
+| `table` | tham số | bảng hoặc `None` | `None` (tự dựng bảng); bảng đang hiển thị |
+| `require_name` | tham số | bool | True; False |
+| `can_save` | tham số | bool | True; False |
+| `data` (form được gửi) | tham số | dict hoặc không có | không có (form trống); có, kèm / không kèm `save`, `serializer`, `filters` |
+| `self.instance` | tham số | cấu hình xuất đã lưu hoặc mới | mới; đã lưu (có định dạng và tùy chọn đã lưu) |
+| định dạng xuất của sự kiện | cấu hình | dict định dạng → serializer | mỗi định dạng có các trường tùy chọn riêng |
+
+**Output** (cấu trúc của form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `require_name` = False và `can_save` = True | Có thêm ô "Save export" |
+| `require_name` = True, hoặc form trống, hoặc đang lưu (form được gửi có `save`) | Trường `name` bắt buộc; ngược lại không bắt buộc |
+| Luôn luôn | Trường `serializer` liệt kê các định dạng xuất, mặc định là định dạng đã lưu hoặc `csv` |
+| Mỗi định dạng | Thêm các trường tùy chọn `<định dạng>_<tên>`. Giá trị đã lưu hợp lệ dùng làm giá trị khởi tạo |
+| Form được gửi, trường tùy chọn của định dạng không được chọn | Trường đó không bắt buộc |
+| `table` = `None` hoặc form được gửi | Dựng bộ lọc; dùng giá trị mặc định của bộ lọc khi dữ liệu đến từ trang danh sách hoặc là cấu hình mới |
+| Có `table` và form trống | Không dựng bộ lọc |
+| Luôn luôn | Xác định cột xuất (U030), thứ tự (U184) và form chọn cột |
+
+---
+
+<a id="u012"></a>
+
+### U012 `bulk_create_drafts`
+`mail/domain/queue.py:62-151` · hàm · CC 24
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `template` | tham số | `MailTemplate` | — |
+| `recipients` | tham số | list dict | rỗng; mỗi phần tử có `speaker_id` hoặc `user_id`, có / không có `submission_id`, `slot_id` |
+| diễn giả, bài, slot | DB | — | thuộc sự kiện của mẫu / không tìm thấy |
+| render mẫu | — | — | thành công; `SendMailException` |
+| `progress` | tham số | hàm hoặc `None` | — |
+
+**Output**: `(danh sách thư đã lưu, số lần render lỗi)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có `progress` | Gọi `progress(i, tổng)` cho mỗi người nhận |
+| Không tìm được diễn giả | Bỏ qua người nhận |
+| Ngôn ngữ thư | Ngôn ngữ của diễn giả, hoặc ngôn ngữ email của bài nếu có bài |
+| Render lỗi | Tăng số lỗi, bỏ qua |
+| Nhiều người nhận cùng (diễn giả, tiêu đề, nội dung) | Gộp thành 1 thư, gắn mọi bài liên quan |
+| Luôn luôn | Lưu các thư nháp trong một transaction (U077); chỉ thư được lưu nằm trong kết quả |
+
+---
+
+<a id="u013"></a>
+
+### U013 `WriteSessionMailForm.clean`
+`mail/interfaces/forms/compose.py:169-248` · phương thức · CC 24
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bộ lọc bài | form | — | có; không |
+| `submissions` (mã bài chọn thêm) | form | list | rỗng; có |
+| `speakers` (diễn giả chọn thêm) | form | list | rỗng; có |
+| lịch hiện tại | DB | `Schedule` hoặc rỗng | có (bài có / không có slot hiển thị); không |
+| `managed_recipients` | form | str | `exclude`; `only`; khác |
+| email của diễn giả | DB | — | có; không |
+
+**Output**: dữ liệu đã làm sạch, kèm các danh sách trên form
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không bộ lọc, không bài, không diễn giả | `ValidationError` "Please select at least one filter or specific proposals/speakers as recipients." |
+| Bài (lọc ∪ chọn thêm) có slot hiển thị trong lịch hiện tại | Mỗi slot × mỗi diễn giả là một người nhận `{submission, slot, speaker}` |
+| Bài không có slot | Mỗi diễn giả là một người nhận `{submission, speaker}` |
+| Diễn giả chọn thêm | Mỗi người một mục `{speaker}` |
+| `exclude` | Chỉ giữ diễn giả có tài khoản |
+| `only` | Chỉ giữ diễn giả không có tài khoản |
+| Diễn giả không có email | Vào `unreachable_recipients` (mỗi người một lần) |
+| Luôn luôn | Tính thêm cảnh báo placeholder cần bài và placeholder liên kết tài khoản |
+
+---
+
+<a id="u014"></a>
+
+### U014 `ScheduleData.data`
+`schedule/interfaces/exporters.py:64-147` · thuộc tính (cached) · CC 23
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `with_accepted` | self | bool | True (mọi slot); False (chỉ slot hiển thị) |
+| `talks_filter` | self | `Q` hoặc `None` | — |
+| `with_breaks` | self | bool | True; False |
+| `with_resources`, `with_tags`, tính năng `attendee_signup` | self / DB | bool | (chỉ ảnh hưởng dữ liệu nạp kèm) |
+| khoảng ngày sự kiện | DB | — | 1 ngày; nhiều ngày |
+| mỗi slot | DB | `TalkSlot` | thiếu giờ / phòng; giờ nghỉ; bài; bắt đầu trước 3 giờ sáng (ngày đầu / ngày khác); ngoài khoảng ngày |
+| phòng | DB | — | có / không có vị trí |
+
+**Output**: danh sách ngày `{index, start, end, first_start, last_end, rooms}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Một mục cho mỗi ngày của sự kiện; `start` = giờ bắt đầu ngày, `end` = 1 phút trước giờ bắt đầu ngày hôm sau |
+| Slot thiếu giờ hoặc phòng | Bỏ qua |
+| Giờ nghỉ, không `with_breaks` | Bỏ qua |
+| Bắt đầu trước 3 giờ sáng, không phải ngày đầu | Tính vào ngày hôm trước |
+| Ngày không thuộc sự kiện | Bỏ qua |
+| Còn lại | Thêm vào phòng của ngày (phòng mới gồm id, guid, tên, mô tả, vị trí); cập nhật `first_start` sớm nhất, `last_end` muộn nhất |
+| `rooms` | Danh sách phòng sắp theo vị trí, không có vị trí thì theo id |
+
+---
+
+<a id="u015"></a>
+
+### U015 `nav_typeahead`
+`orga/views/typeahead.py:83-224` · hàm view · CC 22
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `query` | request (GET) | str | rỗng; 1–2 ký tự; ≥ 3 ký tự; có ký tự cần escape JSON (`"`, `\`) |
+| `organiser` | request (GET) | id hoặc thiếu | thiếu; tổ chức người dùng thuộc về; khác |
+| `page` | request (GET) | str số nguyên | thiếu (1); số nguyên ≥ 1; ≤ 0; không phải số (về 1) |
+| người dùng | request | `User` | email / tên chứa `query` hay không; là quản trị viên hay không; có quyền sửa bài ở sự kiện nào không |
+| dữ liệu | DB | — | số kết quả quanh mốc `offset + 20` |
+
+**Output**: `JsonResponse`
+
+| Điều kiện | Kết quả |
+|---|---|
+| `query` rỗng | `{"results": ≤ 5 sự kiện mới nhất, "has_more_events": (có > 5), "pagination": {"more": false}}` |
+| Còn lại | `{"results": [...], "pagination": {"more": tổng ≥ offset + 20}}` |
+| — Thứ tự nhóm | Người dùng hiện tại (nếu email / tên chứa `query`), tổ chức, sự kiện, bài, tài khoản (quản trị), diễn giả; mỗi nhóm một trang 20 mục theo `page` |
+| — Tổ chức | Tổ chức người dùng thuộc về, tên / slug chứa `query` (hoặc đúng `organiser` khi người dùng khớp) |
+| — Sự kiện | Sự kiện người dùng có quyền, khớp tên / slug / tên miền / tổ chức |
+| — Bài, diễn giả | Chỉ khi `query` ≥ 3 ký tự; bài chỉ ở sự kiện người dùng được sửa bài; diễn giả phải có bài |
+| — Tài khoản | Chỉ khi người dùng là quản trị viên |
+| — Người dùng khớp và có `organiser` hợp lệ | Tổ chức đó đứng ở vị trí thứ hai |
+| — Mục khớp chính xác | Đứng trước các mục khác; khóa `exact` bị xóa khỏi kết quả |
+
+**Tùy chọn**
+
+- Biên phân trang: tổng đúng bằng `offset + 20` vẫn cho `more = true`.
+- `page ≤ 0` cho offset âm, kết quả cắt lát không đúng trang (mã không chặn).
+
+---
+
+<a id="u016"></a>
+
+### U016 `TablePreferencesForm.__init__`
+`common/forms/tables.py:25-90` · phương thức (khởi tạo) · CC 21
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `table` | tham số | bảng hoặc rỗng | rỗng; có bảng |
+| các cột của bảng | tham số | dict | mỗi cột: cấu hình được / không (U230); hiển thị / ẩn; sắp xếp được / không; kiểu số / không |
+| `export` | tham số | bool | True (form cho xuất dữ liệu); False |
+| `selected` | tham số | list tên cột hoặc `None` | `None` (dùng trạng thái hiển thị của cột); danh sách cụ thể |
+| `ordering` | tham số | list hoặc `None` | `None` (dùng thứ tự hiện tại của bảng); danh sách tên cột, có thể có tiền tố `-` |
+| cột mặc định của bảng | tham số | list hoặc không có | `default_columns`; `Meta.fields`; không có |
+
+**Output** (trạng thái của form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bảng | `ValueError` "No table provided to TablePreferencesForm" |
+| Cột không cấu hình được | Không xuất hiện ở đâu |
+| `selected` = `None` | Cột đang hiển thị vào `shown_columns`, còn lại vào `hidden_columns` |
+| `selected` là danh sách | Cột có trong danh sách vào `shown_columns` (sắp theo thứ tự trong danh sách), còn lại vào `hidden_columns` |
+| Luôn luôn | `hidden_columns` sắp theo thứ tự gốc của bảng; mỗi cột có `name`, `label`, `order` |
+| Cột sắp xếp được | Vào `sort_choices` (sắp theo nhãn), kèm cờ `numeric` |
+| `ordering` = `None` | `sort_levels` lấy từ thứ tự hiện tại của bảng |
+| `ordering` là danh sách | Mỗi phần tử thành `{column, direction}`; tiền tố `-` là `desc`, không có là `asc` |
+| Luôn luôn | `sort_levels` chỉ giữ cột sắp xếp được, tối đa `MAX_SORT_LEVELS` mức |
+| Luôn luôn | `default_columns` = cột mặc định của bảng, nếu không có thì `Meta.fields`, nếu không có thì các cột đang hiển thị; chỉ giữ tên cột có trong form |
+
+---
+
+<a id="u017"></a>
+
+### U017 `render_diff`
+`common/text/diff.py:88-155` · hàm · CC 20
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `old_value`, `new_value` | tham số | bất kỳ | `None`; `""`; chuỗi (có / không có Markdown); không phải chuỗi (số, list, …) |
+| `threshold` | tham số | int hoặc `None` | `None`; cả hai chuỗi ngắn hơn ngưỡng; ít nhất một chuỗi dài bằng / hơn ngưỡng |
+| `markdown` | tham số | bool | True; False |
+
+**Output**: dict
+
+| Điều kiện | Kết quả |
+|---|---|
+| Hai giá trị đều là chuỗi khác rỗng và (không có ngưỡng hoặc một chuỗi đạt ngưỡng) | `is_diff` = True; `old_html` có các đoạn bị xóa bọc `<del>`, `new_html` có các đoạn thêm bọc `<ins>`, đoạn chung được escape (so khác biệt theo từ) |
+| — `markdown` và một trong hai chuỗi có Markdown | Hai HTML trên được render Markdown |
+| Còn lại | `is_diff` = False |
+| — `markdown` = False | Chỉ có `is_diff` |
+| — `markdown` = True | Thêm `old_html` / `new_html` (Markdown đã render) cho bên nào có Markdown |
+
+---
+
+<a id="u018"></a>
+
+### U018 `get_mail_context`
+`mail/domain/context.py:85-121` · hàm · CC 20
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `safe_extra_context` | tham số | dict hoặc rỗng | rỗng; giá trị kiểu cho phép (có `UrlString`); kiểu không cho phép |
+| `**kwargs` | tham số | dict | giá trị `None`; có `submission` không có `slot` (slot của bài có / không có giờ và phòng); có `user` (có / không có tài khoản) |
+| placeholder đăng ký | tín hiệu | list | đủ / thiếu ngữ cảnh yêu cầu; cần / không cần tài khoản |
+
+**Output**: `MailContext`
+
+| Điều kiện | Kết quả |
+|---|---|
+| `safe_extra_context` có giá trị không an toàn | `TypeError` (U242) |
+| Luôn luôn | Bỏ tham số `None` |
+| Có bài, không có slot, slot của bài có giờ và phòng | Thêm `slot` vào ngữ cảnh |
+| Placeholder thiếu ngữ cảnh | Không có trong kết quả |
+| Placeholder cần tài khoản, người dùng không có tài khoản | Giá trị = `""` |
+| Placeholder đủ ngữ cảnh khác | Được đăng ký để render sau |
+| Có `safe_extra_context` | Thêm vào giá trị; `UrlString` đổi thành URL đầy đủ đã đánh dấu an toàn |
+
+---
+
+<a id="u019"></a>
+
+### U019 `merge_speaker_profiles`
+`person/domain/profile.py:171-244` · hàm · CC 20
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `merged`, `survivor` | tham số | `SpeakerProfile` | — |
+| `choices` | tham số | dict | mỗi trường / `picture` / `availability` / `question_<id>`: `merged`; khác; thiếu |
+| ghi chú nội bộ hai hồ sơ | DB | str | rỗng / có ở mỗi bên |
+| đã đến (`has_arrived`) | DB | bool | mỗi bên True / False |
+| ảnh đại diện | DB | — | có / không ở mỗi bên |
+| câu trả lời của `merged` | DB | list | `survivor` đã / chưa có câu trả lời cùng câu hỏi |
+| vai trò diễn giả của `merged` | DB | list | bài `survivor` đã / chưa có |
+| `user` | tham số | `User` hoặc `None` | — |
+
+**Output**: `survivor` đã cập nhật; `merged` bị xóa; ghi nhật ký `pretalx.speaker.merge`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Trường hồ sơ chọn `merged` | Lấy giá trị của `merged` |
+| `merged` có ghi chú nội bộ | Nối vào ghi chú `survivor` (cách hai dòng), hoặc chép nếu `survivor` trống |
+| `merged` đã đến, `survivor` chưa | `survivor` đã đến |
+| `picture` = `merged` và `merged` có ảnh | `survivor` dùng ảnh của `merged`; ảnh cũ của `survivor` được đánh dấu để dọn |
+| Còn lại | Ảnh của `merged` (nếu có) được đánh dấu để dọn |
+| `availability` = `merged` | Xóa lịch rảnh `survivor`; chuyển lịch của `merged` sang |
+| Còn lại | Xóa lịch rảnh `merged` |
+| Câu trả lời: chọn `merged`, hoặc không chọn và `survivor` chưa có | Thay / chuyển câu trả lời sang `survivor` |
+| Câu trả lời: còn lại | Xóa câu trả lời của `merged` |
+| Vai trò trên bài `survivor` đã có | Xóa vai trò |
+| Vai trò khác | Chuyển sang `survivor` |
+| Luôn luôn | Chuyển phản hồi và thư đã gửi sang `survivor` |
+
+---
+
+<a id="u020"></a>
+
+### U020 `draw_grid_for_day`
+`agenda/views/ascii.py:185-234` · hàm · CC 19
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `day["rooms"]` | tham số | list dict `{name, talks}` | không phòng nào có bài; có bài |
+| `day["first_start"]`, `day["last_end"]` | tham số | datetime, tùy chọn | có; không có (tự tính từ các bài) |
+| `talk.start`, `talk.local_end` | tham số | datetime | các bài trong ngày |
+| `col_width` | tham số | int, mặc định 20 | độ rộng cột |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bài nào trong mọi phòng | `None` |
+| Có bài | Chuỗi nhiều dòng. Dòng 1: 8 khoảng trắng + `"| "` + tên các phòng (đệm đến `col_width - 2`, ngăn bởi `" | "`). Sau đó mỗi mốc 5 phút từ giờ bắt đầu đến giờ kết thúc là một dòng do `draw_dt_line` vẽ; các mốc :00 và :30 có nhãn giờ |
+| Thiếu `first_start` / `last_end` | Dùng giờ bắt đầu sớm nhất / giờ kết thúc muộn nhất của các bài |
+
+**Tùy chọn**
+- Ghi chú: nếu hai bài chồng nhau trong cùng phòng, mỗi mốc chỉ lấy bài đầu tiên thỏa điều kiện.
+
+---
+
+<a id="u021"></a>
+
+### U021 `ApiPermission._has_permission`
+`api/permissions.py:29-85` · phương thức · CC 19
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.auth` (token) | request | `UserApiToken` hoặc `None` | có token; không có |
+| `request.event` | request | `Event` hoặc `None` | có; không |
+| `request.organiser` | request | `Organiser` hoặc `None` | có; không |
+| `token.all_events`, `token.limit_events` | DB | bool, tập sự kiện | token dùng cho mọi sự kiện; chỉ một số sự kiện (có / không chứa sự kiện đang truy cập) |
+| vai trò người dùng | DB | — | chỉ là reviewer và không được xem tên diễn giả; trường hợp khác |
+| các sự kiện của tổ chức | DB | tập sự kiện | không có sự kiện; token bao phủ hết; còn sự kiện chưa bao phủ |
+| `view.endpoint`, `view.action` | self (view) | str | có / không có endpoint; hành động (`log` được coi như `retrieve`) |
+| quyền endpoint của token | DB | bool | có; không |
+| `view.detail`, `obj` | tham số | bool, đối tượng | endpoint chi tiết chưa có đối tượng; trường hợp khác |
+| `view.permission_map` | self (view) | dict hoặc rỗng | có quyền cho hành động; không có (dùng quyền mặc định của model) |
+| quyền người dùng | DB | bool | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có token, có sự kiện, token không dùng cho mọi sự kiện và không chứa sự kiện này | `False` |
+| Có token, có sự kiện, người dùng chỉ là reviewer và không được xem tên diễn giả | `False` |
+| Có token, không có sự kiện, có tổ chức, token không dùng cho mọi sự kiện, và (tổ chức chưa có sự kiện, hoặc còn sự kiện token chưa bao phủ) | `False` |
+| Có token, view có endpoint, token không có quyền với endpoint và hành động này | `False` |
+| Endpoint chi tiết nhưng chưa có đối tượng | `True` (DRF sẽ kiểm tra lại khi có đối tượng) |
+| Còn lại | Kết quả `user.has_perm(quyền cần thiết, đối tượng quyền)`. Quyền cần thiết lấy từ `permission_map` của view, nếu không có thì lấy quyền mặc định của model theo hành động |
+
+---
+
+<a id="u022"></a>
+
+### U022 `resolve_log_changes`
+`common/log.py:193-251` · hàm · CC 19
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `activitylog.data` | DB | dict hoặc rỗng | rỗng; không có `changes`; có `changes` |
+| `activitylog.content_object` | DB | đối tượng hoặc rỗng | rỗng (đã bị xóa); có |
+| mỗi thay đổi `{old, new}` | DB | dict | cả hai rỗng; ít nhất một khác rỗng |
+| tên khóa của thay đổi | DB | str | `question-<pk>`; trường thuộc form cài đặt của đối tượng (gồm `locales`, `content_locales`); có dấu `.`; tên trường của model (khóa ngoại, nhiều-nhiều, quan hệ ngược, trường thường); không phải trường của model |
+| `activitylog.event` | DB | `Event` hoặc rỗng | có (câu hỏi tồn tại / không); không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có dữ liệu, không có `changes`, hoặc đối tượng đã bị xóa | `None` |
+| Thay đổi có `old` và `new` đều rỗng | Bỏ qua khóa đó |
+| Còn lại | Dict tên khóa → thông tin hiển thị (bản sao của `{old, new}` cộng các khóa dưới đây) |
+| `question-<pk>` và câu hỏi tồn tại trong sự kiện | Thêm `question` và `label` = nội dung câu hỏi |
+| `question-<pk>` không tìm được câu hỏi | Không thêm nhãn |
+| Trường của form cài đặt | Thêm `form_field`, `label` = nhãn của trường; với `locales` / `content_locales` thêm `choices` = mã → tên ngôn ngữ |
+| Khóa có dấu chấm | `label` = phần sau dấu chấm cuối, `_` thành khoảng trắng, viết hoa chữ đầu |
+| Trường quan hệ ngược / nhiều-nhiều ngược | `label` = tên số nhiều của model liên quan |
+| Trường thường | `field` và `label` = tên hiển thị của trường |
+| Khóa ngoại | Thêm `old_display`, `new_display` là đối tượng được tham chiếu |
+| Nhiều-nhiều | Thêm `old_display`, `new_display` là danh sách đối tượng được tham chiếu |
+| Không phải trường của model | `label` = nhãn bổ sung định sẵn cho khóa, nếu không có thì khóa viết hoa chữ đầu |
+
+---
+
+<a id="u023"></a>
+
+### U023 `XLSXSerializer.render`
+`common/tables/export.py:249-331` · phương thức · CC 19
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `table.export_name` | tham số | str hoặc rỗng | — |
+| dữ liệu `table.as_values()` | tham số | dòng tiêu đề + các dòng | không có dòng dữ liệu; có |
+| mỗi ô sau U074 | — | — | `None`; chuỗi URL `http(s)://`; chuỗi có `\n`; chuỗi khác; bool; `datetime` / `date` / `time`; số |
+| `file` | tham số | đối tượng ghi được | — |
+
+**Output** (file `.xlsx` được ghi)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Workbook có tiêu đề = `export_name`, tác giả `pretalx`; một sheet; dòng 1 là tiêu đề in đậm, cố định và lặp khi in; in ngang, vừa 1 trang ngang; bộ lọc tự động phủ từ tiêu đề tới dòng cuối |
+| Ô `None` | Để trống |
+| Chuỗi là URL | Ghi thành liên kết; nếu ghi liên kết lỗi thì ghi chuỗi thường |
+| Chuỗi có `\n` | Ghi có định dạng xuống dòng |
+| bool | Ô checkbox |
+| `datetime` / `date` / `time` | Ô ngày giờ, định dạng `yyyy-mm-dd hh:mm` / `yyyy-mm-dd` / `hh:mm` |
+| Số | Ô số |
+| Độ rộng nội dung cột > 64 px | Đặt độ rộng cột theo nội dung lớn nhất (tính cả tiêu đề + 16 px), tối đa 500 px |
+| Không có dòng dữ liệu | Chỉ có dòng tiêu đề |
+
+---
+
+<a id="u024"></a>
+
+### U024 `check_access_permissions`
+`event/validators/organiser.py:9-74` · hàm · CC 19
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `organiser` | tham số | `Organiser` | — |
+| `exclude_team` | tham số | `Team` hoặc `None` | `None`; nhóm cần giả định đã xóa |
+| nhóm có thành viên của tổ chức | DB | list | quyền: sửa nhóm, tạo sự kiện, sửa cài đặt tổ chức, sửa cài đặt sự kiện; phạm vi: tất cả sự kiện / giới hạn |
+| sự kiện của tổ chức | DB | list | rỗng; có |
+
+**Output**: list cảnh báo `(mã, thông điệp)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không nhóm nào (có thành viên, trừ `exclude_team`) có quyền sửa nhóm | `ValidationError` "There must be at least one team with the permission to change teams, …" |
+| Có sự kiện không nhóm nào truy cập được | `ValidationError` "… Currently, nobody has access to <tên sự kiện>." |
+| Không nhóm nào có quyền tạo sự kiện | Cảnh báo `no_can_create_events` |
+| Không nhóm nào có quyền sửa cài đặt tổ chức | Cảnh báo `no_can_change_organiser_settings` |
+| Mỗi sự kiện mà các nhóm truy cập được đều không có quyền sửa cài đặt sự kiện | Cảnh báo `no_can_change_event_settings` kèm tên sự kiện |
+| Không vấn đề | `[]` |
+
+---
+
+<a id="u025"></a>
+
+### U025 `missing_questions_for_speaker`
+`submission/domain/queries/question.py:137-182` · hàm · CC 19
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `speaker` | tham số | `SpeakerProfile` | có / không có bài trong `submissions` |
+| `submissions` | tham số | QuerySet | — |
+| `questions` | tham số | list | câu hỏi bài; câu hỏi diễn giả; đích khác |
+| áp dụng của câu hỏi | DB | — | áp dụng / không cho bài (theo loại, track…) |
+| câu trả lời | DB | — | không có; có nhưng chưa trả lời; đã trả lời |
+
+**Output**: list câu hỏi còn thiếu (mỗi câu tối đa một lần)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Câu hỏi bài: có ít nhất một bài áp dụng mà thiếu / chưa trả lời | Có trong kết quả |
+| Câu hỏi diễn giả áp dụng cho ít nhất một bài, diễn giả thiếu / chưa trả lời | Có trong kết quả |
+| Còn lại (kể cả diễn giả không có bài) | Không có |
+
+---
+
+<a id="u026"></a>
+
+### U026 `InfoStep.done`
+`cfp/flow/steps.py:218-287` · phương thức · CC 18
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| dữ liệu bước thông tin | session | dữ liệu form đã lưu | — |
+| `draft` | tham số | bool, mặc định False | True (lưu nháp); False (nộp) |
+| `request.access_code` | request | mã truy cập hoặc `None` | có; không |
+| bài trong form | DB | `Submission` | bài mới; bài đã có ở trạng thái nháp; bài đã có ở trạng thái khác |
+| `additional_speaker` | session | list email | rỗng; có email |
+| `tags` | session | list tag | rỗng; có tag |
+| tài nguyên đính kèm | session | formset | tính năng tài nguyên tắt; bật, formset hợp lệ (mỗi form: xóa / sửa / không đổi); formset không hợp lệ |
+| trạng thái xác minh email | DB | enum | chưa xác minh; trạng thái khác |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có mã truy cập | Gắn mã vào bài (chưa tính là đã dùng mã) |
+| Bài mới, `draft` = True | Tạo bài ở trạng thái nháp, người dùng hiện tại là diễn giả, gửi lời mời cho `additional_speaker`, không gửi thư xác nhận nộp bài |
+| Bài mới, `draft` = False | Tạo bài ở trạng thái đã nộp, gửi lời mời và thư xác nhận nộp bài |
+| Bài đã có ở trạng thái nháp, `draft` = False | Lưu thay đổi và chuyển nháp thành bài đã nộp |
+| Bài đã có, trường hợp khác | Lưu thay đổi, gửi lời mời cho các email mới |
+| Tài nguyên bật và formset hợp lệ | Xóa tài nguyên được đánh dấu xóa (nếu đã lưu); lưu tài nguyên có thay đổi và gắn vào bài |
+| Email chưa xác minh, `draft` = True | Thông báo "Your draft has been saved. Confirm your email address to continue." |
+| Email chưa xác minh, `draft` = False | Thông báo "Congratulations, you've submitted your proposal! Confirm your email address to continue." |
+| Email đã xác minh, `draft` = True | Thông báo "Your draft was saved. You can continue to edit it as long as the CfP is open." |
+| Email đã xác minh, `draft` = False | Thông báo "Congratulations, you've submitted your proposal! You can continue to make changes …" |
+| Luôn luôn | `request.submission` được gán bằng bài vừa lưu |
+
+---
+
+<a id="u027"></a>
+
+### U027 `QuestionColumn.value`
+`common/tables/columns.py:527-557` · phương thức · CC 18
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| câu trả lời của dòng | DB (qua bảng) | `Answer` hoặc rỗng | không có; có |
+| loại câu hỏi | DB | str | `multiple_choice`; `boolean`; `file`; `date`; `datetime`; `number`; loại khác |
+| `answer` | DB | str | ISO hợp lệ / không; số hữu hạn; `NaN` / `Infinity`; không phải số |
+| file trả lời | DB | file hoặc rỗng | có; không |
+| múi giờ sự kiện | DB | tz | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có câu trả lời | `None` |
+| `multiple_choice` | List chuỗi các lựa chọn đã chọn |
+| `boolean` | Giá trị bool của câu trả lời |
+| `file` không có file | `None` |
+| `file` có file | URL tuyệt đối = URL gốc của sự kiện + URL file |
+| `date` / `datetime` không phải ISO | Chuỗi câu trả lời, hoặc `None` nếu rỗng |
+| `date` hợp lệ | Đối tượng `date` |
+| `datetime` hợp lệ không có múi giờ | `datetime` gắn múi giờ sự kiện |
+| `datetime` hợp lệ có múi giờ | `datetime` giữ nguyên |
+| `number` là số hữu hạn | `Decimal` |
+| `number` không phải số hoặc vô hạn / NaN, và loại khác | Chuỗi câu trả lời, hoặc `None` nếu rỗng |
+
+---
+
+<a id="u028"></a>
+
+### U028 `get_talk_warnings`
+`schedule/domain/warnings.py:20-135` · hàm · CC 18
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `talk` | tham số | `TalkSlot` | đủ giờ, bài, phòng; thiếu một trong số đó |
+| `schedule` dùng lịch rảnh phòng | tham số | bool | True; False |
+| lịch rảnh phòng (`room_avails` hoặc của phòng) | tham số / DB | list | rỗng; có khoảng bao slot; không khoảng nào bao slot |
+| trùng phòng (`room_overlap_ids` hoặc truy vấn) | tham số / DB | — | trùng; không |
+| `with_speakers` | tham số | bool | True (mặc định); False |
+| lịch rảnh mỗi diễn giả | DB | list | rỗng; bao slot; không bao slot |
+| trùng lịch mỗi diễn giả (`speaker_overlaps_by_talk` hoặc truy vấn) | tham số / DB | — | trùng; không |
+
+**Output**: list cảnh báo `{type, message, url[, speaker]}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Thiếu giờ, bài hoặc phòng | `[]` |
+| Luôn luôn | Gồm cảnh báo sức chứa đăng ký (U145) |
+| Dùng lịch rảnh phòng, phòng có lịch rảnh không bao slot | `room`: "Room "<tên>" is not available at the scheduled time." |
+| Có slot khác cùng phòng chồng giờ | `room_overlap`: "Another session in the same room overlaps with this one." |
+| `with_speakers`, diễn giả có lịch rảnh không bao slot | `speaker`: "<tên> is not available at the scheduled time." |
+| Diễn giả có slot khác chồng giờ | `speaker`: "<tên> is scheduled for another session at the same time." |
+
+---
+
+<a id="u029"></a>
+
+### U029 `SubmissionsEditView.form_valid`
+`cfp/views/user.py:581-630` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | tham số | form bài đã hợp lệ | có / không có thay đổi |
+| `self.formset` | self | formset tài nguyên hoặc rỗng | không có; có và hợp lệ; có và không hợp lệ |
+| `self.qform` | self | form câu hỏi | có / không có thay đổi |
+| trạng thái bài | DB | enum | nháp; trạng thái khác |
+| `POST["action"]` | request | str, mặc định `"submit"` | `"dedraft"`; giá trị khác |
+| `self.submission_limit_message` | self | str hoặc rỗng | đã đạt giới hạn số bài; chưa |
+| mã truy cập của bài | DB | mã hoặc `None` | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Formset có và không hợp lệ | Hiển thị lại trang, không lưu gì |
+| Các trường hợp còn lại | Lưu bài, câu trả lời và tài nguyên |
+| Bài không phải nháp và có thay đổi ở bài, câu trả lời hoặc tài nguyên | Áp các thay đổi trường; ghi nhật ký `pretalx.submission.update` với dữ liệu cũ và mới; thông báo "đã lưu"; chuyển về trang bài của người dùng |
+| Bài là nháp, `action` = `"dedraft"`, đã đạt giới hạn số bài | Thông báo "đã lưu" và thông báo lỗi giới hạn; chuyển về trang bài |
+| Bài là nháp, `action` = `"dedraft"`, chưa đạt giới hạn | Chuyển tới trang nộp lại bài (`cfp:event.cfp.restart`), kèm `?access_code=<mã>` nếu bài có mã truy cập |
+| Còn lại | Thông báo "đã lưu"; chuyển về trang bài của người dùng |
+
+**Tùy chọn**
+- Toàn bộ thao tác chạy trong một transaction.
+
+---
+
+<a id="u030"></a>
+
+### U030 `TableExportForm._get_columns`
+`common/forms/exports.py:139-161` · phương thức · CC 17
+
+**Input** (xét theo thứ tự ưu tiên)
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `columns` trong dữ liệu gửi lên | request | list tên cột | có; không có |
+| cột của cấu hình đã lưu | DB | list | cấu hình đã lưu; cấu hình mới |
+| `self.live_table` | self | bool | xuất từ bảng đang hiển thị; không |
+| cột đã lưu trong tùy chọn người dùng | DB | list | có; không |
+| các cột của bảng | self | dict | mỗi cột: hiển thị / ẩn; được phép / không được phép xuất; cột `code` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Form được gửi có `columns` | Lấy danh sách được gửi |
+| Có cấu hình đã lưu | Lấy cột đã lưu |
+| Xuất từ bảng đang hiển thị | Lấy các cột đang hiển thị |
+| Người dùng có tùy chọn cột | Lấy cột trong tùy chọn |
+| Danh sách lấy được rỗng | Dùng cột xuất mặc định của bảng |
+| Luôn luôn | Chỉ giữ cột được phép xuất (không bị miễn, không bị loại khỏi xuất, không phải `code`), giữ thứ tự |
+
+---
+
+<a id="u031"></a>
+
+### U031 `EventMiddleware.__call__`
+`common/middleware/event.py:59-112` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| đường dẫn | request | str | không khớp URL nào; khớp URL ban tổ chức (`orga`, hoặc plugin dưới `/orga/`); khớp URL `agenda`; dưới `/api/`; khác |
+| tên miền | request | str | tên miền chính; tên miền riêng của sự kiện; tên miền không khớp |
+| sự kiện từ URL | DB | `Event` hoặc không có | có; không |
+| URL của plugin | request | — | plugin ẩn; plugin hiển thị và đã bật cho sự kiện; hiển thị nhưng chưa bật |
+| phản hồi từ view | — | — | có / không có header `Access-Control-Allow-Origin` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đường dẫn không khớp URL nào | Gắn sự kiện từ đường dẫn (để hiển thị trang lỗi theo giao diện sự kiện), rồi ném `Resolver404` |
+| Cần chuyển hướng theo tên miền | Trả về phản hồi chuyển hướng |
+| URL plugin hiển thị nhưng plugin chưa bật cho sự kiện | `Http404` |
+| URL ban tổ chức và bước kiểm tra riêng trả về phản hồi | Trả phản hồi đó (đã cập nhật CSP) |
+| Có sự kiện | Xử lý request trong phạm vi sự kiện |
+| Không có sự kiện | Xử lý request bình thường |
+| URL `agenda` thuộc `export`, `event.css`, `widget.messages`, hoặc URL dưới `/api/` (ngoài agenda), và phản hồi chưa có header CORS | Thêm `Access-Control-Allow-Origin: *` |
+| Luôn luôn | Gắn vào request: `host`, `port`, `is_orga_url`, `event`, ngôn ngữ đã chọn; cập nhật CSP của phản hồi |
+
+---
+
+<a id="u032"></a>
+
+### U032 `LogMixin.log_action`
+`common/models/mixins.py:71-120` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| trạng thái đối tượng | self | — | chưa lưu; khóa chính không phải số nguyên; đã lưu với khóa số |
+| `action` | tham số | str | bắt đầu `.` (có / không có `log_prefix`); tên đầy đủ |
+| `data` | tham số | dict, giá trị khác, hoặc `None` | `None` / rỗng; dict (có khóa nhạy cảm, giá trị rỗng / không); không phải dict |
+| `old_data`, `new_data` | tham số | dict hoặc `None` | cả hai `None`; có, không khác biệt; có khác biệt |
+| `person`, `orga`, `content_object` | tham số | — | `content_object` có / không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đối tượng chưa lưu hoặc khóa không phải số | `None`, không ghi |
+| `action` bắt đầu `.` và lớp không có tiền tố | `None`, không ghi |
+| `action` bắt đầu `.` và có tiền tố | Tên hành động = tiền tố + `action` |
+| Có dữ liệu cũ/mới nhưng không khác biệt và không có `data` | `None`, không ghi |
+| Có khác biệt | `data["changes"]` = các khác biệt (đã bỏ khóa nhạy cảm) |
+| `data` khác rỗng nhưng không phải dict | `TypeError` "Logged data should always be a dictionary, …" |
+| Khóa nhạy cảm có giá trị khác rỗng | Giá trị thay bằng `"********"`; giá trị rỗng giữ nguyên |
+| Còn lại | Tạo và trả `ActivityLog`: người thực hiện, đối tượng (`content_object` hoặc chính nó), hành động, `data` đã chuẩn hóa JSON, cờ `is_orga_action`, sự kiện |
+
+---
+
+<a id="u033"></a>
+
+### U033 `PretalxTable._apply_ordering`
+`common/tables/table.py:435-501` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `queryset` | tham số | QuerySet | — |
+| `ordering` | tham số | list chuỗi | rỗng; có trường `-` / không |
+| mỗi cột trong `ordering` | self | — | không có trong bảng; cột sắp xếp theo hàm (có ánh xạ hàm); cột có sắp xếp tùy chỉnh (ví dụ cột câu hỏi); cột có `order_by` (khóa có / không có `-`); trường của model; không sắp xếp được |
+
+**Output**: QuerySet
+
+| Điều kiện | Kết quả |
+|---|---|
+| `ordering` rỗng | `queryset` không đổi |
+| Cột không có trong bảng / không sắp xếp được | Bỏ qua |
+| Cột sắp xếp theo hàm | Thêm annotation và khóa sắp xếp của cột |
+| Cột có sắp xếp tùy chỉnh | Thêm annotation và khóa sắp xếp của cột (U333) |
+| Cột có `order_by` | Mỗi khóa đổi chiều theo yêu cầu: giảm dần → có `-`, tăng dần → bỏ `-` |
+| Trường của model | Thêm tên trường, có `-` nếu giảm dần |
+| Có ít nhất một khóa | Queryset sắp theo các khóa trên rồi `pk` (một lần gọi) |
+| Không có khóa nào | Queryset không đổi thứ tự |
+
+---
+
+<a id="u034"></a>
+
+### U034 `etag_cache_page`
+`common/views/cache.py:87-137` · hàm · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `timeout`, `server_timeout` | tham số | int | `server_timeout` rỗng (dùng `timeout`); có |
+| `key_prefix` | tham số | str hoặc hàm | — |
+| ETag yêu cầu (`If-None-Match`) | request | str hoặc rỗng | không có; trùng ETag đã lưu; khác |
+| khóa cache, ETag đã lưu, phản hồi đã cache | cache | — | có; không |
+| phản hồi của `handler` | tham số | `HttpResponse` | nên cache / không nên cache |
+| `headers` | tham số | dict | header thêm vào phản hồi |
+
+**Output**: `HttpResponse` (đã gắn header cache theo `timeout` và `headers`)
+
+| Điều kiện | Kết quả |
+|---|---|
+| ETag yêu cầu trùng ETag đã lưu | 304 Not Modified |
+| Có phản hồi đã cache | Phản hồi đã cache |
+| Phản hồi mới không nên cache | Phản hồi mới, không có ETag |
+| Chưa có ETag (hoặc ETag yêu cầu khác ETag đã lưu) | Tính ETag từ phản hồi mới và lưu vào cache |
+| ETag yêu cầu trùng ETag vừa tính | 304 Not Modified |
+| Còn lại | Phản hồi mới có header `ETag: "<etag>"` |
+
+---
+
+<a id="u035"></a>
+
+### U035 `orga_events`
+`orga/context_processors.py:23-82` · hàm (context processor) · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| đường dẫn | request | str | bắt đầu `/orga/`; khác |
+| người dùng | request | `User` | không có / ẩn danh; đã đăng nhập |
+| `request.event` | request | `Event` hoặc rỗng | không có; có (có / không có tên miền riêng; công khai / không) |
+| quyền | DB | — | xem sự kiện; xem lịch phía ban tổ chức |
+| phiên con trong phiên | request | str | chưa có; có nhưng không còn tồn tại; còn |
+| phản hồi các tín hiệu điều hướng, `html_head` | plugin | — | — |
+
+**Output**: dict ngữ cảnh
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không phải `/orga/` | `{}` |
+| Chưa đăng nhập | `{"settings"}` |
+| Không có sự kiện | `settings` + `nav_global` (mục điều hướng toàn cục khác rỗng) |
+| Có sự kiện | `settings`, `nav_event` (gộp các list phản hồi), `nav_settings`, `nav_settings_expanded` (đường dẫn trùng một mục cài đặt), `html_head`, `pagination_sizes` = `[50, 100, 250]` |
+| Có tên miền riêng và (sự kiện chưa công khai mà có quyền xem, hoặc có quyền xem lịch) | `new_session` = khóa phiên con cho tên miền riêng; tạo mới (liên kết với phiên hiện tại) nếu chưa có hoặc không còn tồn tại |
+
+---
+
+<a id="u036"></a>
+
+### U036 `ReviewTable._load_all_scores`
+`orga/tables/submission.py:770-817` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bài trong bảng | self | list | rỗng; có |
+| hạng mục độc lập | self | list | — |
+| review và điểm | DB | — | điểm thuộc / không thuộc hạng mục độc lập |
+| `self.can_see_all_reviews` | self | bool | True; False |
+| `self.aggregate_method` | self | str | `median`; khác |
+| `self.request_user` | self | `User` | — |
+
+**Output** (`self._scores_cache`: id bài → (id hạng mục → điểm))
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bài | `{}` |
+| Xem mọi review | Với mỗi bài và hạng mục độc lập: trung vị (`median`) hoặc trung bình (khác) của mọi điểm, làm tròn 1 chữ số |
+| Không xem mọi review | Chỉ điểm hạng mục độc lập trong review của chính người xem |
+
+---
+
+<a id="u037"></a>
+
+### U037 `SpeakerMergeForm.__init__`
+`person/interfaces/forms/profile.py:250-316` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `merged`, `survivor` | tham số | `SpeakerProfile` | — |
+| giá trị các trường hồ sơ | DB | — | rỗng / có ở mỗi bên; `locale` có / không có tên hiển thị |
+| ảnh đại diện | DB | — | có ở ít nhất một bên; không bên nào |
+| lịch rảnh | DB | list | có ở ít nhất một bên; không bên nào |
+| câu hỏi diễn giả đang hoạt động và câu trả lời | DB | — | có ở ít nhất một bên; không bên nào |
+
+**Output**: `self.items` (danh sách mục so sánh)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Mỗi trường hồ sơ gộp được | Một mục (luôn có); giá trị rỗng thành `""`; ngôn ngữ hiện bằng tên; tiểu sử kiểu `markdown`, còn lại `text` |
+| Có ảnh ở ít nhất một bên | Mục `picture` |
+| Có lịch rảnh ở ít nhất một bên | Mục `availability` |
+| Mỗi câu hỏi có câu trả lời ở ít nhất một bên | Mục `question_<id>` (bên thiếu là `""`) |
+| Câu hỏi không có câu trả lời ở cả hai | Không có mục |
+
+---
+
+<a id="u038"></a>
+
+### U038 `Submission.editable`
+`submission/models/submission.py:352-393` · thuộc tính (cached) · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| sự kiện của bài | DB | — | chưa gắn (bài chưa lưu); có |
+| hạn chót (loại bài, không thì CfP) | DB | datetime hoặc `None` | `None`; chưa qua; đã qua |
+| trạng thái | DB | str | `DRAFT`; `SUBMITTED`; nhóm được chấp nhận; khác |
+| mã truy cập | DB | — | không có; còn hiệu lực thời gian; hết hiệu lực |
+| track / loại bài yêu cầu mã | DB | bool | — |
+| tính năng `speakers_can_edit_submissions` | DB | bool | — |
+| giai đoạn review đang hoạt động | DB | — | không có; cho / không cho diễn giả sửa |
+
+**Output**: bool (hoặc giá trị falsy)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Bài chưa có sự kiện | `True` |
+| Nháp, track hoặc loại bài yêu cầu mã mà không có mã còn hiệu lực | `False` |
+| Nháp, còn lại | Đúng khi còn hạn hoặc có mã còn hiệu lực |
+| Không phải nháp, tính năng tắt | `False` |
+| `SUBMITTED` | Đúng khi còn hạn hoặc giai đoạn review cho diễn giả sửa (ngược lại falsy, có thể là `None`) |
+| Khác | Đúng khi thuộc nhóm được chấp nhận |
+
+---
+
+<a id="u039"></a>
+
+### U039 `talk_card`
+`agenda/views/ascii.py:41-108` · hàm (generator) · CC 16
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `talk` | tham số | `TalkSlot` | có `submission`; không có `submission` (slot khác như giải lao) |
+| `talk.duration` | DB | int (phút) | quyết định chiều cao thẻ `h = duration // 5 - 1`. Các ngưỡng của `h`: ≤ 4 / > 4; ≤ 5 / > 5 |
+| tiêu đề | DB | str | lấy `submission.title`, hoặc `description` nếu không có bài. Ngắn (vừa số dòng tối đa); dài hơn số dòng tối đa |
+| tên diễn giả | DB | str | rỗng; ngắn; dài hơn độ rộng |
+| `submission.content_locale` | DB | str | mã ngôn ngữ |
+| `col_width` | tham số | int | độ rộng cột; vùng chữ = `col_width - 4` |
+
+**Output**
+
+Kết quả là dãy chuỗi, mỗi chuỗi dài `col_width` ký tự (không tính mã màu ANSI). Tổng số dòng là `h + 1` khi nội dung không vượt quá chiều cao.
+
+| Điều kiện | Kết quả |
+|---|---|
+| `h > 4` | Dòng đầu là dòng trống |
+| Luôn luôn | Các dòng tiêu đề, in đậm, ngắt theo vùng chữ. Số dòng tiêu đề tối đa là 1 nếu `h ≤ 5`, ngược lại là `h - 4` |
+| Tiêu đề dài hơn số dòng tối đa | Dòng tiêu đề cuối chứa phần còn lại, bị cắt và kết thúc bằng `…` |
+| Còn hơn 2 dòng sau tiêu đề | Thêm một dòng trống |
+| Có bài, có tên diễn giả, còn ≤ 3 dòng sau tiêu đề | Một dòng chứa tên diễn giả (màu vàng) và mã ngôn ngữ ở cuối dòng. Tên dài hơn `vùng chữ - 4` bị cắt kèm `…` |
+| Có bài, có tên diễn giả, còn > 3 dòng sau tiêu đề | Dòng tên diễn giả (cắt kèm `…` nếu dài hơn vùng chữ); thêm dòng trống nếu còn > 4 dòng; rồi dòng mã ngôn ngữ căn phải |
+| Có bài, tên diễn giả rỗng | Chỉ dòng mã ngôn ngữ căn phải |
+| Không có bài | Không có dòng diễn giả và dòng ngôn ngữ |
+| Luôn luôn | Lấp dòng trống cho đủ chiều cao |
+
+**Tùy chọn**
+- Mục đích: dựng thẻ ASCII cho một bài trong lịch dạng văn bản.
+- Ký tự điều khiển trong tiêu đề và tên được loại bỏ trước khi hiển thị.
+
+---
+
+<a id="u040"></a>
+
+### U040 `SubmitWizard.done`
+`cfp/views/wizard.py:114-161` · phương thức · CC 16
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `draft` | tham số | bool, mặc định False | True; False |
+| `steps` | tham số | list bước hoặc `None` | `None` (dùng mọi bước của flow); danh sách cụ thể |
+| mã bài trong session | session | str hoặc rỗng | không có; trỏ tới bài đã nộp (không phải nháp) của người dùng; trường hợp khác |
+| `request.user` | request | `User` | đã đăng nhập; vô danh |
+| trạng thái hoàn thành của từng bước | session | bool | mọi bước áp dụng được đã hoàn thành; có bước chưa |
+| khóa chống nộp đồng thời | cache | — | chưa có; đã có (đang có lượt nộp khác) |
+| giới hạn số bài | DB | — | chưa đạt; đã đạt |
+| lỗi khi lưu | — | — | không lỗi; có ngoại lệ |
+
+**Output** (xét theo thứ tự)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Session có mã của bài người dùng đã nộp | Chuyển về danh sách bài, không lưu gì (tránh nộp trùng) |
+| Có bước áp dụng được chưa hoàn thành | Chuyển tới bước đó, kèm `?draft=1` nếu đang lưu nháp |
+| Không phải nháp và khóa nộp đang bị giữ | Chuyển về danh sách bài, không lưu gì |
+| Không phải nháp và người dùng đã đạt giới hạn số bài | Thông báo lỗi giới hạn; bài được lưu ở dạng nháp |
+| Có ngoại lệ khi lưu | Giải phóng khóa và ném lại ngoại lệ |
+| Còn lại | Lưu dữ liệu của bước `user` trước, rồi của các bước còn lại; ghi mã bài vào session; chuyển về danh sách bài |
+
+**Tùy chọn**
+- Khóa chống nộp đồng thời có thời hạn 60 giây và chỉ đặt khi không phải nháp.
+
+---
+
+<a id="u041"></a>
+
+### U041 `ProfilePictureField.clean`
+`common/forms/fields.py:291-350` · phương thức · CC 16
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | dict `{action, file}` hoặc khác | không phải dict; dict |
+| `action` | tham số | str, mặc định `"keep"` | `keep`; `remove`; `select_<pk>`; `upload`; giá trị khác |
+| `file` | tham số | file tải lên hoặc rỗng | rỗng; có |
+| phần mở rộng, kiểu MIME của file | tham số | str | là ảnh JPG/PNG/GIF/WebP; không phải |
+| kích thước file | tham số | int (byte) | ≤ 10 MB; > 10 MB |
+| `self.required` | self | bool | True; False |
+| `self.current_picture` | self | ảnh hiện tại hoặc rỗng | có; không |
+| `self.upload_only` | self | bool | True; False |
+| ảnh theo `<pk>` | DB | `ProfilePicture` | thuộc người dùng; không tồn tại hoặc của người khác |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `value` không phải dict | `None` |
+| `keep`, bắt buộc và chưa có ảnh | `ValidationError` "Please provide a profile picture!" (`required`) |
+| `keep`, trường hợp khác | `None` (giữ nguyên ảnh) |
+| `remove`, bắt buộc | `ValidationError` "Please provide a profile picture!" |
+| `remove`, không bắt buộc | `False` (xóa ảnh) |
+| `select_<pk>` khi chỉ cho tải lên, hoặc `<pk>` không phải số, hoặc ảnh không thuộc người dùng | `ValidationError` "Invalid picture selection." |
+| `select_<pk>` hợp lệ | Đối tượng ảnh đã chọn |
+| `upload` không có file | `ValidationError` "No file was uploaded." |
+| `upload`, phần mở rộng hoặc kiểu MIME không phải ảnh được phép | `ValidationError` "Please upload an image file (JPG, PNG, GIF, or WebP)." |
+| `upload`, file lớn hơn 10 MB | `ValidationError` "Please do not upload files larger than 10 MB!" |
+| `upload`, nội dung không phải ảnh hợp lệ | `ValidationError` |
+| `upload` hợp lệ | Chính file đó |
+| `action` khác các giá trị trên | `None` |
+
+**Tùy chọn**
+- Biên kích thước: đúng 10 MB hợp lệ; 10 MB + 1 byte lỗi.
+
+---
+
+<a id="u042"></a>
+
+### U042 `CfPEditorMixin._build_field_data`
+`orga/views/cfp.py:975-1026` · phương thức · CC 16
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `key` | tham số | str | — |
+| cài đặt trường trong CfP | DB | dict | có; không (dùng mặc định); `visibility` `do_not_ask` / `optional` / `required` |
+| `auto_required` | tham số | tập | chứa / không chứa `key` |
+| lý do tự ẩn | self | str hoặc rỗng | — |
+| `fields_config` | tham số | list | có nhãn / gợi ý tùy chỉnh (chuỗi hoặc dict ngôn ngữ); không |
+| `form` | tham số | form hoặc `None` | có / không có trường `key` |
+
+**Output**: dict dữ liệu trường hoặc `None`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không bắt buộc tự động, `do_not_ask`, không có lý do tự ẩn | `None` |
+| Bắt buộc tự động | `required` = True |
+| `do_not_ask` (có lý do tự ẩn) | `required` = `None` |
+| Còn lại | `required` = (`visibility` == `required`) |
+| Có nhãn tùy chỉnh | `label` = nhãn tùy chỉnh; trường form (nếu có) nhận nhãn đó |
+| Không | `label` = U248 |
+| Có gợi ý tùy chỉnh và có trường form | Trường form nhận gợi ý đã render |
+| Luôn luôn | Dict có `key`, `help_text`, `min_length`, `max_length`, `max`, `is_question` = False, `form_field`, `default_value`, `auto_hidden_reason`, `is_auto_required` |
+
+---
+
+<a id="u043"></a>
+
+### U043 `FrabJsonExporter._get_data`
+`schedule/interfaces/exporters.py:199-313` · phương thức · CC 16
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| sự kiện, lịch, metadata | self | — | — |
+| phòng xuất | self | list | mô tả rỗng; có |
+| dữ liệu theo ngày | self (U014) | list | — |
+| mỗi bài | DB | `Submission` | có / không có ảnh; có / không có track |
+| mỗi diễn giả | DB | — | có / không có ảnh; CfP có / không yêu cầu ảnh |
+| tài nguyên công khai | DB | list | có link; tệp |
+
+**Output**: dict định dạng Frab
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `url`, `version`, `base_url`, `conference` (mã, tên, ngày đầu / cuối, số ngày, khung "00:05", múi giờ, màu, `rooms`, `tracks`, `days`) |
+| Phòng | `{name, slug, guid, description (rỗng → None), capacity}` |
+| Ngày | `{index, date, day_start, day_end, rooms: {tên phòng: [bài]}}` |
+| Bài | `{guid, code, id, logo, date, start, end, duration, room, slug, url, title, subtitle: "", track, type, language, abstract, description, recording_license: "", do_not_record, persons, links, feedback_url, origin_url, attachments}` |
+| — Không có ảnh / track | `logo` / `track` = `None` |
+| Diễn giả | `{code, name, avatar, biography, public_name, guid, url}`; `avatar` chỉ có khi diễn giả có ảnh và CfP yêu cầu ảnh, còn lại `None` |
+| Tài nguyên có link | Vào `links` |
+| Tài nguyên là tệp | Vào `attachments` |
+
+---
+
+<a id="u044"></a>
+
+### U044 `ProfilePictureWidget.get_context`
+`common/forms/widgets.py:747-786` · phương thức · CC 15
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `name`, `attrs` | tham số | str, dict | `attrs` có / không có `id` |
+| `value` | tham số | dict `{action}` hoặc khác | không phải dict; `action` rỗng / `keep` / `upload`; `remove`; `select_<pk>` (pk có / không có trong danh sách ảnh) |
+| `self.stored_filename` | self | str hoặc rỗng | có file tạm đã tải lên; không |
+| `self.is_required` | self | bool | True; False |
+| danh sách ảnh | self | kết quả U071 | — |
+
+**Output** (các khóa trong `context["widget"]`)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `widget_id` = `attrs["id"]` nếu có, ngược lại `name` |
+| `action` rỗng / `keep` / `upload` | `action` = `"upload"` nếu có file tạm, ngược lại `"keep"` |
+| `action` = `remove` | `current_picture` = `None` |
+| `action` = `select_<pk>` và có ảnh khớp | `current_picture` = ảnh đó (`pk`, `url`, `thumbnail_url`); trong `other_pictures` chỉ ảnh đó có `is_current` = True |
+| `action` = `select_<pk>` và không có ảnh khớp | Giữ nguyên danh sách ảnh |
+| `action` = `upload` | `stored_filename` = tên file tạm; các trường hợp khác là `None` |
+| Trường không bắt buộc và (có ảnh hiện tại hoặc có file tạm) | `can_remove` = True; ngược lại False |
+| Luôn luôn | Có thêm `current_picture`, `other_pictures` |
+
+---
+
+<a id="u045"></a>
+
+### U045 `activitylog_object_parts`
+`common/log.py:504-560` · hàm · CC 15
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `activitylog.content_object` | DB | đối tượng | `Submission`; `SubmissionComment`; `Review`; `Question`; `AnswerOption`; `Answer` (có / không gắn bài); `CfP`; `MailTemplate`; `QueuedMail`; `SpeakerProfile`; `Event`; loại khác (có / không có URL chung) |
+
+**Output**: bộ ba `(text, url, link_text)`; chuỗi do người dùng nhập đều được escape HTML
+
+| Điều kiện | Kết quả |
+|---|---|
+| `Submission` | Nhãn loại bài; URL trang bài phía ban tổ chức; tiêu đề bài |
+| `SubmissionComment` | Nhãn loại bài; URL trang bình luận + `#comment-<pk>`; tiêu đề bài |
+| `Review` | Nhãn loại bài; URL trang review của bài; tiêu đề bài |
+| `Question` | "Custom field"; URL câu hỏi; nội dung câu hỏi |
+| `AnswerOption` | "Custom field"; URL câu hỏi chứa lựa chọn; nội dung câu hỏi |
+| `Answer` | "Response to custom field"; URL bài nếu có bài, ngược lại URL câu hỏi; nội dung câu hỏi |
+| `CfP` | `""`; URL trang văn bản CfP; "Call for Proposals" |
+| `MailTemplate` | "Email template"; URL mẫu thư; tiêu đề thư |
+| `QueuedMail` | "Email"; URL thư; tiêu đề thư |
+| `SpeakerProfile` | "Speaker"; URL hồ sơ phía ban tổ chức; tên hiển thị |
+| `Event` | "Event"; URL trang quản trị sự kiện; tên sự kiện |
+| Loại khác có URL chung | `""`; URL đó; chuỗi biểu diễn của đối tượng |
+| Loại khác không có URL | `("", "", "")` |
+| `link_text` rỗng | `link_text` = `url` |
+
+---
+
+<a id="u046"></a>
+
+### U046 `Command.handle` (lệnh `shell`)
+`common/management/commands/shell.py:59-141` · phương thức · CC 15
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| chế độ không tương tác | tham số dòng lệnh | bool | có (`-c` hoặc stdin không phải terminal); không |
+| `print_sql` | tham số dòng lệnh | bool | bật; tắt |
+| `unsafe_disable_scopes` | tham số dòng lệnh | bool | bật; tắt |
+| `event` | tham số dòng lệnh | str | không có; slug có thật (không phân biệt hoa thường); slug không có |
+| `no_startup` | tham số dòng lệnh | bool | bật; tắt |
+| biến `PYTHONSTARTUP` | môi trường | str | đã có; chưa có |
+| `interface` | tham số dòng lệnh | str | `bpython`; `python`; khác (dùng IPython nếu cài) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không tương tác | Mức chi tiết đặt về 0 |
+| `print_sql` bật | Mọi câu SQL được in ra |
+| `unsafe_disable_scopes` bật | Mở shell không giới hạn phạm vi sự kiện |
+| Không có `event` | In lỗi "Call this command with an --event or disable scoping with --unsafe-disable-scopes!"; thoát -1 |
+| Slug không tồn tại | In lỗi "Event not found!"; thoát -1 |
+| `no_startup`, hoặc đã có `PYTHONSTARTUP`, hoặc không tương tác | Mở shell trong phạm vi sự kiện, không tạo file khởi động |
+| Còn lại | Tạo file khởi động tạm gán biến `event`; in `event` và giá trị theo kiểu IPython hoặc Python; mở shell trong phạm vi sự kiện |
+| Sau khi shell kết thúc (kể cả lỗi) | Xóa biến `PYTHONSTARTUP` và file khởi động tạm |
+
+---
+
+<a id="u047"></a>
+
+### U047 `ActionsColumn.render`
+`common/tables/columns.py:376-418` · phương thức · CC 15
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.actions` | self | list | rỗng; có |
+| `record.pk` | tham số | int hoặc rỗng | rỗng; có |
+| người dùng | `table.user` hoặc request | `User` hoặc rỗng | quyết định thao tác nào hiển thị |
+| mỗi thao tác hiển thị | self | dict | `destructive`; `as_button` (mặc định True); `in_menu` (mặc định True); có / không `label`, `title` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có thao tác hoặc bản ghi không có `pk` | `""` |
+| Thao tác `destructive` | Vào nhóm mục nguy hiểm của menu (văn bản = nhãn hoặc tiêu đề); không thành nút |
+| Thao tác `as_button` | Thêm nút (U154) |
+| Thao tác `in_menu` có tiêu đề hoặc nhãn | Thêm mục menu |
+| Có mục menu hoặc mục nguy hiểm | Thêm menu thả xuống (biểu tượng `…`); có `<hr>` ngăn khi có cả hai nhóm |
+| Luôn luôn (khi qua dòng đầu) | HTML an toàn `<div class="action-column">` chứa các nút rồi menu; rỗng bên trong nếu không có thao tác hiển thị |
+
+---
+
+<a id="u048"></a>
+
+### U048 `build_changelog`
+`schedule/domain/changelog.py:11-62` · hàm · CC 15
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `limit` | tham số | int hoặc `None` | `None` / 0; ≥ 1 (nhỏ hơn / bằng / lớn hơn số lịch) |
+| lịch đã phát hành | DB | list | rỗng; có |
+
+**Output**: list lịch (mới nhất trước)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có lịch phát hành | `[]` |
+| Có `limit` | Tối đa `limit` lịch |
+| Không | Tất cả lịch |
+| — Mỗi lịch | Có lịch trước đó (lịch kế tiếp trong danh sách, kể cả lịch thứ `limit + 1`; lịch cuối cùng thì `None`) và danh sách slot hiển thị có phòng, giờ, bài (kèm phòng, bài) |
+
+---
+
+<a id="u049"></a>
+
+### U049 `set_submission_state`
+`submission/domain/submission.py:190-265` · hàm · CC 15
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission` | tham số | `Submission` | trạng thái hiện tại |
+| `new_state` | tham số | str | bằng trạng thái hiện tại; `SUBMITTED` từ nháp / chưa có; `REJECTED` / `CANCELED` / `WITHDRAWN`; `ACCEPTED` (từ `CONFIRMED` / từ trạng thái khác); khác |
+| `person`, `orga`, `from_pending` | tham số | — | — |
+| plugin | tín hiệu | — | từ chối; không |
+
+**Output**: `None`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Trạng thái không đổi | Chỉ xóa trạng thái chờ |
+| Không phải lần nộp đầu, plugin từ chối | `SubmissionError` |
+| Còn lại | Đặt trạng thái mới, xóa trạng thái chờ, lưu; đồng bộ slot; gửi tín hiệu đổi trạng thái (cũ = `None` nếu là nháp) |
+| — Sang `REJECTED` / `CANCELED` / `WITHDRAWN` | Bỏ đánh dấu nổi bật |
+| — Trạng thái cũ hoặc mới thuộc nhóm được chấp nhận | Làm mới thay đổi lịch chưa phát hành (khi commit) |
+| — Không phải lần nộp đầu | Ghi nhật ký theo trạng thái mới, kèm trạng thái cũ và `from_pending` |
+| — Sang `REJECTED`, hoặc `ACCEPTED` không từ `CONFIRMED` | Gửi thư quyết định |
+
+---
+
+<a id="u050"></a>
+
+### U050 `TalkSlotViewSet.get_queryset`
+`api/views/schedule.py:312-379` · phương thức · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self | `Event` hoặc `None` | có; không |
+| `self.is_orga` | self | bool | người dùng là ban tổ chức; không |
+| `self.action` | self | str | `"list"`; hành động khác |
+| tham số `expand` | request | danh sách trường | rỗng; có `submission` hoặc `submission.*`; có `submission.track` / `submission.submission_type` |
+| tham số lọc | request | — | có ít nhất một tham số lọc; không có |
+| lịch hiện tại | DB | `Schedule` hoặc `None` | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện | Queryset mặc định của view |
+| Ban tổ chức | Tập gốc là mọi slot của mọi lịch thuộc sự kiện |
+| Không phải ban tổ chức | Tập gốc là các slot công khai |
+| Hành động `list`, không có tham số lọc nào | Chỉ giữ slot thuộc lịch hiện tại (không có lịch hiện tại thì rỗng) |
+| Hành động `list` có tham số lọc, hoặc hành động khác | Giữ nguyên tập gốc |
+| Có `expand` | Nạp kèm bài, diễn giả, tag, tài nguyên, track, loại bài; tập bản ghi không đổi |
+
+---
+
+<a id="u051"></a>
+
+### U051 `get_font_css`
+`common/fonts.py:63-101` · hàm · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `display_settings["heading_font"]` | cấu hình | str | rỗng; tên font có sẵn; tên không có |
+| `display_settings["text_font"]` | cấu hình | str | rỗng; tên font có sẵn; tên không có |
+| font có sẵn của sự kiện | cấu hình / môi trường | dict | rỗng; có font |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Cả hai font đều rỗng | `""` |
+| Sự kiện không có font nào | `""` |
+| Không font nào được chọn có trong danh sách font | `""` |
+| Còn lại | Các khối `@font-face` của font được chọn (U103, nếu có), rồi khối `:root { … }` |
+| Font tiêu đề hợp lệ | `:root` có `--font-family-title: "<font>", var(--font-fallback);` |
+| Font văn bản hợp lệ | `:root` có `--font-family: "<font>", var(--font-fallback);` |
+
+---
+
+<a id="u052"></a>
+
+### U052 `process_image`
+`common/image.py:124-184` · hàm · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `image` | tham số | file ảnh của model | đọc lỗi; đọc được nhưng rỗng hoặc định dạng không cho phép; ảnh hợp lệ |
+| kiểu trường | DB | `ImageField` hoặc trường file khác | — |
+| các trường ảnh thu nhỏ trên model | DB | — | có / không có trường; trường có / không có file |
+| hướng xoay EXIF | tham số | int | 5–8 (ảnh xoay 90°); giá trị khác |
+| kích thước tối đa | môi trường | `IMAGE_DEFAULT_MAX_WIDTH`, `_HEIGHT` | — |
+| đuôi file gốc | tham số | str | `.webp`; đuôi khác |
+| `generate_thumbnail` | tham số | bool | True; False |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đọc ảnh lỗi | Ghi log lỗi, giữ nguyên file |
+| Ảnh rỗng / định dạng không cho phép, trường không phải `ImageField` | Không làm gì |
+| Ảnh rỗng / định dạng không cho phép, trường là `ImageField` | Xóa file ảnh và các ảnh thu nhỏ đang có, cập nhật bản ghi; lỗi khi xóa chỉ ghi log |
+| Ảnh hợp lệ | Thu nhỏ để vừa kích thước tối đa (đảo chiều rộng / cao nếu ảnh xoay 90°), xoay theo EXIF, bỏ metadata, lưu thành `.webp` (U326) |
+| Lưu WebP thất bại vì file đã bị thay | Dừng, không xóa file gốc, không tạo ảnh thu nhỏ |
+| Lưu thành công và đuôi gốc không phải `.webp` | Xóa file gốc (lỗi bị bỏ qua) |
+| Lưu thành công và `generate_thumbnail` = True | Tạo ảnh thu nhỏ cho mọi kích thước |
+
+---
+
+<a id="u053"></a>
+
+### U053 `EventDashboardView.get_attention_items`
+`orga/views/dashboard.py:205-297` · phương thức · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `can_change_settings` | tham số | bool | True; False |
+| sự kiện công khai | DB | bool | — |
+| CfP đang mở, rào cản mã truy cập | DB | — | không; mọi track cần mã (`track`); mọi loại bài cần mã |
+| `self.reviews_missing` | self | int | 0; > 0 |
+| `counts["pending"]`, `counts["accepted"]` | tham số | int | 0; > 0 |
+| quyền xem hộp thư đi, số thư chờ | DB | — | không quyền; 0; > 0 |
+
+**Output**: list mục cần chú ý (theo thứ tự)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có quyền cài đặt và sự kiện chưa công khai | Mục `{"type": "live"}` |
+| Có quyền, CfP mở, mọi track cần mã | Cảnh báo "Your CfP is open, but every track requires an access code, …", liên kết tới trang track |
+| Có quyền, CfP mở, rào cản khác | Cảnh báo "Your CfP is open, but nobody can submit a proposal without an access code.", liên kết tới loại bài |
+| Có bài chờ review | Mục đếm, liên kết "Review now" |
+| Có bài thay đổi đang chờ | Mục đếm, liên kết danh sách bài lọc theo trạng thái chờ (trừ nháp) |
+| Có bài chấp nhận chưa xác nhận | Mục đếm, liên kết danh sách bài `accepted` |
+| Có quyền và có thư chờ | Mục đếm, liên kết hộp thư đi |
+
+---
+
+<a id="u054"></a>
+
+### U054 `UserSettings.post`
+`orga/views/person.py:80-128` · phương thức · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | request (POST) | str | `cancel_email_change`; khác |
+| form đăng nhập / hồ sơ / token | request | — | được gửi và hợp lệ; được gửi nhưng không hợp lệ; không gửi |
+| người dùng là ban tổ chức | DB | bool | — |
+| `tokenupgrade`, `revoke` | request (POST) | id token | không có; token của người dùng; id lạ |
+
+**Output** (xét lần lượt, nhánh đầu tiên khớp được thực hiện)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `cancel_email_change` | Hủy yêu cầu đổi email; thông báo đã hủy; chuyển hướng |
+| Form đăng nhập hợp lệ | Lưu; "saved"; nếu đổi email thì báo đã gửi email xác nhận; chuyển hướng |
+| Form hồ sơ hợp lệ | Lưu; "saved"; ghi nhật ký `pretalx.user.profile.update`; chuyển hướng |
+| Form token hợp lệ và là ban tổ chức | Tạo token; hiển thị token một lần; ghi nhật ký `pretalx.user.token.create`; chuyển hướng |
+| `tokenupgrade` có giá trị | Nếu là token của người dùng: nâng cấp, "The API token has been upgraded."; luôn chuyển hướng |
+| `revoke` có giá trị | Nếu là token của người dùng: thu hồi, "The API token was revoked."; luôn chuyển hướng |
+| Không nhánh nào khớp | Thông báo lỗi lưu; hiển thị lại trang |
+
+---
+
+<a id="u055"></a>
+
+### U055 `ReviewDashboard.post`
+`orga/views/review.py:142-212` · phương thức · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| các khóa POST | request | dict | `s-<mã>` = `accept` / `reject`; khóa / giá trị khác |
+| bài theo mã | DB | — | ở trạng thái `SUBMITTED`; không tìm thấy / trạng thái khác |
+| quyền trên bài | DB | bool | có; không |
+| chế độ chờ (`pending`) | request | bool | True; False |
+| diễn giả của bài | DB | — | có / không có tài khoản |
+
+**Output**: trang bảng review, kèm thông báo
+
+| Điều kiện | Kết quả |
+|---|---|
+| Khóa / giá trị không hợp lệ | Bỏ qua |
+| Bài không tìm thấy hoặc không có quyền | Đếm lỗi |
+| Chế độ chờ | Đặt trạng thái chờ (chấp nhận / từ chối) cho bài |
+| Không chế độ chờ | Đổi trạng thái bài ngay (do ban tổ chức) |
+| — Có diễn giả không có tài khoản | Cảnh báo "The following speakers have no account and were not emailed automatically: <tên>" |
+| Có ≥ 1 bài đổi | "Success! <a> proposals were accepted, <r> proposals were rejected." (+ "We were unable to change the state of <e> proposals." nếu có lỗi) |
+| Không bài nào đổi | Lỗi "We were unable to change the state of all <e> proposals." |
+
+---
+
+<a id="u056"></a>
+
+### U056 `calculate_schedule_changes`
+`schedule/domain/changes.py:166-243` · hàm · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `schedule` | tham số | `Schedule` | có / không có lịch trước |
+| slot (bài, phòng, giờ) lịch cũ / mới | DB | — | giống nhau; chỉ ở lịch cũ; chỉ ở lịch mới |
+| bài | DB | — | chỉ ở lịch cũ; chỉ ở lịch mới; ở cả hai |
+
+**Output**: dict `{count, action, new_talks, canceled_talks, moved_talks}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có lịch trước | `action = "create"`, các danh sách rỗng, `count = 0` |
+| Còn lại | `action = "update"` |
+| — Bài chỉ ở lịch cũ | Các slot của bài vào `canceled_talks` |
+| — Bài chỉ ở lịch mới | Các slot của bài vào `new_talks` |
+| — Bài ở cả hai, có slot khác nhau | Phân loại theo U057 |
+| — Slot giống hệt | Không thay đổi |
+| — `count` | Tổng độ dài ba danh sách |
+
+---
+
+<a id="u057"></a>
+
+### U057 `_handle_submission_move`
+`schedule/domain/changes.py:246-286` · hàm · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission` | tham số | `Submission` | — |
+| `old_slots`, `new_slots` | tham số | dict slot | số slot của bài (sau khi bỏ các slot trùng phòng + giờ): cũ > mới; cũ = mới; cũ < mới |
+
+**Output**: `(new, canceled, moved)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Slot trùng (phòng, giờ) ở hai bên | Không xuất hiện ở đâu |
+| Cũ nhiều hơn mới | Phần dư (đầu danh sách cũ) vào `canceled` |
+| Mới nhiều hơn cũ | Phần dư (đầu danh sách mới) vào `new` |
+| Các cặp còn lại | Vào `moved`: `{submission, old_start, new_start, old_room, new_room, new_info (thông tin diễn giả của phòng mới), new_slot}` |
+
+---
+
+<a id="u058"></a>
+
+### U058 `apply_uploaded_options`
+`submission/domain/question.py:42-90` · hàm · CC 14
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `question` | tham số | `Question` | sự kiện một / nhiều ngôn ngữ |
+| `options` | tham số | list (str hoặc i18n) | rỗng; có |
+| `replace` | tham số | bool | True; False |
+| lựa chọn hiện có | DB | — | trùng / không trùng; cùng / khác vị trí |
+
+**Output**: `None`
+
+| Điều kiện | Kết quả |
+|---|---|
+| `options` rỗng | Không làm gì |
+| `replace` | Xóa mọi câu trả lời và lựa chọn của câu hỏi; tạo lại theo thứ tự, vị trí từ 1 |
+| Còn lại | So khớp theo chuỗi (i18n nếu lựa chọn đầu là i18n và sự kiện nhiều ngôn ngữ, không thì theo ngôn ngữ mặc định) |
+| — Lựa chọn mới | Tạo với vị trí theo thứ tự và mã định danh duy nhất |
+| — Đã có, khác vị trí | Cập nhật vị trí |
+| — Đã có, cùng vị trí | Không đổi |
+| — Lựa chọn hiện có không nằm trong danh sách | Giữ nguyên |
+
+---
+
+<a id="u059"></a>
+
+### U059 `draw_dt_line`
+`agenda/views/ascii.py:127-182` · hàm · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `dt` | tham số | datetime | mốc thời gian của dòng |
+| `is_tick` | tham số | bool | True (mốc :00 hoặc :30); False |
+| `starting_events`, `running_events`, `ending_events` | tham số | dict phòng → slot hoặc `None` | mỗi phòng: có / không có bài bắt đầu, đang chạy, kết thúc tại `dt` |
+| `rooms` | tham số | list tên phòng | 1 phòng; ≥ 2 phòng |
+| `col_width` | tham số | int | độ rộng cột |
+| `cards_by_id` | tham số | dict id slot → iterator dòng thẻ | phải còn dòng cho mỗi bài đang chạy |
+
+**Output**
+
+Kết quả là một chuỗi, gồm phần nhãn rồi lần lượt phần của từng phòng.
+
+| Điều kiện | Kết quả |
+|---|---|
+| `is_tick` = True | Mở đầu bằng `"HH:MM --"`, ký tự lấp là `-` |
+| `is_tick` = False | Mở đầu bằng 8 khoảng trắng, ký tự lấp là khoảng trắng |
+| Phòng đầu có bài bắt đầu hoặc kết thúc | Ký tự giao nhau + `─` × `col_width` |
+| Phòng đầu có bài đang chạy | `│` + dòng tiếp theo của thẻ bài đó |
+| Phòng đầu trống | Ký tự lấp × (`col_width` + 1) |
+| Mỗi cặp phòng liền kề | Ký tự nối (theo U101), rồi: dòng tiếp theo của thẻ nếu phòng phải có bài đang chạy; `─` × `col_width` nếu phòng phải có bài bắt đầu/kết thúc; ký tự lấp × `col_width` nếu trống |
+| Phòng cuối có bài bắt đầu hoặc kết thúc / đang chạy / trống | Kết thúc bằng ký tự giao nhau / `│` / ký tự lấp |
+| Iterator thẻ của bài đang chạy đã hết dòng | Ngoại lệ `StopIteration` |
+
+---
+
+<a id="u060"></a>
+
+### U060 `AnswerViewSet.perform_create`
+`api/views/question.py:284-323` · phương thức · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `question` | tham số (`validated_data`) | `Question` | kiểu chọn một; chọn nhiều; file; kiểu khác |
+| `submission`, `speaker`, `review` | tham số | đối tượng hoặc `None` | đối tượng đích là cái đầu tiên có giá trị theo thứ tự này |
+| `options` | tham số | list | rỗng; ≥ 1 phần tử |
+| `answer_file`, `answer` | tham số | file / str | có; không |
+| câu trả lời hiện có | DB | `Answer` hoặc `None` | chưa có; có, cùng giá trị; có, khác giá trị |
+| `request.user` | request | `User` | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Câu hỏi chọn một | Giá trị lưu là lựa chọn đầu tiên, hoặc rỗng nếu không có |
+| Câu hỏi chọn nhiều | Giá trị lưu là toàn bộ danh sách lựa chọn |
+| Câu hỏi kiểu file | Giá trị lưu là `answer_file`, nếu không có thì `answer` |
+| Kiểu khác | Giá trị lưu là `answer` |
+| Luôn luôn | Câu trả lời được tạo mới hoặc cập nhật trong DB, và được gán vào `serializer.instance` |
+| Chưa có câu trả lời cũ | Ghi nhật ký `.update` (người thực hiện, `orga=True`) với dữ liệu mới `{"question-<pk>": giá trị mới}`, không có dữ liệu cũ |
+| Có câu trả lời cũ và giá trị thay đổi | Ghi nhật ký `.update` có cả dữ liệu cũ và mới |
+| Có câu trả lời cũ và giá trị không đổi | Không ghi nhật ký |
+
+**Tùy chọn**
+- Toàn bộ thao tác chạy trong một transaction.
+
+---
+
+<a id="u061"></a>
+
+### U061 `RequestRequire.__init__`
+`cfp/forms.py:103-158` · phương thức (khởi tạo) · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `Meta.request_require` | self | danh sách tên trường | — |
+| `visibility` của mỗi trường | cấu hình CfP (mặc định theo `default_fields`) | str | `"do_not_ask"`; `"optional"`; `"required"` |
+| `min_length`, `max_length` của mỗi trường | cấu hình CfP | int hoặc rỗng | cả hai rỗng; chỉ min; chỉ max; cả hai |
+| `count_length_in` | cấu hình CfP | str | `"chars"`; `"words"` |
+| `tag_limits` | cấu hình CfP | cặp (min, max) | cả hai rỗng; có ít nhất một giới hạn |
+| help text sẵn có của trường `tags` | self | str | rỗng; có |
+
+**Output** (thay đổi tập trường của form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `visibility` = `"do_not_ask"` | Trường bị xóa khỏi form |
+| Trường không có trong form | Bỏ qua |
+| `visibility` = `"required"` / `"optional"` | Trường bắt buộc / không bắt buộc |
+| Có `min_length` hoặc `max_length` | Widget có thuộc tính `data-minlength`, `data-maxlength` (giới hạn nào có giá trị), `data-count-in`; trường có thêm validator kiểm tra độ dài (U203); help text được nối thêm câu giới hạn (U182) |
+| Có trường `tags` và có giới hạn số thẻ | Thêm validator kiểm tra số thẻ (U183); help text = help text gốc + câu giới hạn số thẻ |
+| Có trường `tags`, không có giới hạn, có help text gốc | Help text trở về giá trị gốc |
+
+**Tùy chọn**
+- Ghi chú: trường không nằm trong `default_fields()` gây `KeyError`, kể cả khi đã có trong cấu hình CfP.
+
+---
+
+<a id="u062"></a>
+
+### U062 `FormLoggingMixin.form_valid`
+`common/views/generic.py:134-168` · phương thức · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | tham số | form | có / không có thay đổi |
+| `skip_logging` | tham số | bool | True; False |
+| lớp cha có `form_valid` | self | bool | có; không (dùng `_save_form`) |
+| `self.object` | self | đối tượng | rỗng; mới tạo; đã lưu; có / không có `get_instance_data`, `log_action` |
+| thông báo theo hành động | self | dict | có thông báo cho hành động hiện tại / không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Form được lưu; trả kết quả lưu (lớp cha hoặc `_save_form`) |
+| `skip_logging` | Không thông báo, không ghi nhật ký |
+| Có thông báo cho hành động | Thêm thông báo thành công |
+| Form có thay đổi và đối tượng có `log_action` | Ghi nhật ký với hành động của view |
+| — Đối tượng đã lưu trước đó và có `get_instance_data` | Nhật ký kèm dữ liệu cũ (đọc lại từ DB trước khi lưu) và dữ liệu mới |
+| — Đối tượng mới | Nhật ký không kèm dữ liệu cũ / mới |
+| Form không thay đổi | Không ghi nhật ký |
+
+---
+
+<a id="u063"></a>
+
+### U063 `AsyncFileDownloadMixin._check_task_status`
+`common/views/mixins.py:587-630` · phương thức · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `async_id` | tham số | str | — |
+| trạng thái tác vụ | Celery | — | chưa xong; xong thất bại; xong thành công |
+| kết quả tác vụ (id file) | Celery | — | rỗng; id không hợp lệ; file hợp lệ thuộc phiên; file không thuộc phiên / không có nội dung |
+| header `HX-Request` | request | str | có (HTMX); không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Thành công chỉ khi tác vụ xong, không lỗi, và file tồn tại, có nội dung, thuộc phiên |
+| HTMX, chưa xong | Fragment chờ (spinner) |
+| HTMX, thành công | Fragment thành công có `download_url` = `<path>?cached_file=<id>` |
+| HTMX, xong nhưng không thành công | Fragment lỗi có `back_url` |
+| Không HTMX, thành công | Phản hồi tải file |
+| Không HTMX, xong nhưng không thành công | Thông báo "Export failed. Please try again."; chuyển hướng tới trang lỗi |
+| Không HTMX, chưa xong | Trang chờ |
+
+---
+
+<a id="u064"></a>
+
+### U064 `QuestionView.form_valid`
+`orga/views/cfp.py:415-462` · phương thức · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| câu hỏi | form | `Question` | tạo mới; sửa |
+| `variant` | form | str | `choices` / `multiple_choice`; khác |
+| `options` (file lựa chọn) | form | file hoặc rỗng | có; không |
+| formset lựa chọn | self | formset | không đổi; có dòng thay đổi; hợp lệ / không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Biến thể có lựa chọn, có file lựa chọn và có dòng lựa chọn thay đổi | Thông báo "You cannot change the options and upload an option file at the same time."; hiển thị lại form |
+| Biến thể có lựa chọn, không có file, formset không hợp lệ | Hiển thị lại form |
+| Còn lại | Lưu câu hỏi (gắn sự kiện) |
+| Biến thể có lựa chọn, không có file | Lưu thêm các lựa chọn từ formset |
+| Tạo mới | Ghi nhật ký `.create` |
+| Sửa | Ghi nhật ký `.update` kèm dữ liệu cũ và mới |
+
+---
+
+<a id="u065"></a>
+
+### U065 `EventDashboardView.get_context_data`
+`orga/views/dashboard.py:314-466` · phương thức · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ngày hôm nay so với sự kiện | môi trường / DB | date | trước ngày bắt đầu; sau ngày kết thúc; đang diễn ra (1 ngày / nhiều ngày) |
+| số slot, bài theo trạng thái | DB | int | 0; > 0 |
+| số diễn giả | DB | int | 0 (dùng số người nộp); > 0 |
+| số thư đã gửi | DB | int | — |
+| quyền sửa sự kiện | DB | bool | — |
+| sự kiện công khai | DB | bool | — |
+
+**Output**: dict ngữ cảnh
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `tiles` gồm các ô CfP, ô thư đã gửi (ưu tiên 80), ô review, ô plugin; sắp theo ưu tiên (thiếu hoặc 0 tính là 100) |
+| Trước sự kiện | Ô "days until event start" (ưu tiên 10) |
+| Sau sự kiện | Ô "days since event end" (ưu tiên 80) |
+| Đang diễn ra nhiều ngày | `running_day`, `running_day_total` |
+| Có slot hoặc bài chấp nhận | Ô "sessions" = số slot, hoặc chấp nhận + xác nhận; chú giải confirmed / unconfirmed |
+| Có bài | Ô "proposals" kèm chú giải accepted / rejected |
+| Có diễn giả | Ô "speakers" (ưu tiên 56) |
+| Không có | Ô "submitters" (ưu tiên 60) |
+| Có quyền sửa và sự kiện chưa công khai | `activation_blockers` = danh sách rào cản công khai; ngược lại `[]` |
+| Luôn luôn | `attention_items` theo U053 |
+
+---
+
+<a id="u066"></a>
+
+### U066 `create_submission`
+`submission/domain/submission.py:36-103` · hàm · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission` | tham số | `Submission` | trạng thái `DRAFT`; `SUBMITTED`; khác; mới / đã lưu; có / không có ảnh; có / không có mã truy cập |
+| `user` | tham số | `User` | — |
+| `orga` | tham số | bool | — |
+| `speakers`, `tags`, `invite_addresses` | tham số | tuple | rỗng; có |
+| `send_initial_mails` | tham số | bool | False; True |
+| plugin | tín hiệu | — | từ chối (`SubmissionError`); không |
+
+**Output**: `submission`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Trạng thái không phải `DRAFT` / `SUBMITTED` và plugin từ chối | `SubmissionError` |
+| Còn lại | Lưu bài (nếu mới); đồng bộ slot; đặt tag nếu có; thêm diễn giả; ghi nhật ký `.create` (bỏ qua nếu nháp); xử lý lời mời |
+| — Không phải nháp | Gửi tín hiệu đổi trạng thái (cũ = `None`) |
+| — Có ảnh | Xử lý ảnh |
+| — Có mã truy cập, không phải nháp | Dùng một lượt mã (U304) |
+| — `send_initial_mails` | Xếp hàng thư xác nhận |
+
+---
+
+<a id="u067"></a>
+
+### U067 `SubmissionOrgaForm._configure_attendee_signup_required`
+`submission/interfaces/forms/submission.py:419-454` · phương thức · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tính năng `attendee_signup` | DB | bool | tắt; bật |
+| trường `attendee_signup_required` | form | — | có; không |
+| track / loại bài của bài | DB | — | có / không; có / không yêu cầu đăng ký |
+| bài | self | `Submission` | mới; đã lưu với giá trị `True` / `False` / `None` |
+
+**Output**: form đã cấu hình
+
+| Điều kiện | Kết quả |
+|---|---|
+| Tính năng tắt | Bỏ trường |
+| Không có trường | Không đổi |
+| Còn lại | Lựa chọn `unknown` "Default (currently: <Requires signup / No signup>)", `true` "Requires signup", `false` "No signup"; mặc định là "Requires signup" khi track hoặc loại bài yêu cầu đăng ký |
+| — Bài đã lưu, giá trị `True` | Giá trị đầu `"true"` |
+| — Bài đã lưu, giá trị `False` | Giá trị đầu `"false"` |
+| — Còn lại | Giá trị đầu `"unknown"` |
+
+---
+
+<a id="u068"></a>
+
+### U068 `Answer.answer_string`
+`submission/models/question.py:532-556` · thuộc tính · CC 13
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| kiểu câu hỏi | DB | str | `number` / `string` / `text` / `url`; `boolean`; `date`; `datetime`; `file`; lựa chọn |
+| `answer` | DB | str | rỗng; ISO hợp lệ (có / không múi giờ); không hợp lệ |
+| `boolean_answer` | DB | bool hoặc `None` | True; False; `None` |
+| tệp | DB | — | có; không |
+| lựa chọn đã chọn | DB | list | — |
+
+**Output**: str
+
+| Điều kiện | Kết quả |
+|---|---|
+| Kiểu văn bản / số / URL | `answer`, rỗng thì `""` |
+| `boolean` | "Yes" / "No" / `""` |
+| `date` hợp lệ | Ngày định dạng ngắn |
+| `datetime` hợp lệ | Ngày giờ ngắn theo múi giờ sự kiện (không có múi giờ thì coi là giờ sự kiện) |
+| `date` / `datetime` không hợp lệ | `answer` nguyên bản |
+| `file` | URL tệp, không có thì `""` |
+| Lựa chọn | Các lựa chọn nối bằng ", " |
+
+---
+
+<a id="u069"></a>
+
+### U069 `ProfileView.post`
+`cfp/views/user.py:140-199` · phương thức (view) · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `POST["form"]` | request | str | `"cancel_email_change"`; tên form khác |
+| form đăng nhập | request | form | không được gửi; gửi và hợp lệ; gửi và không hợp lệ. Khi hợp lệ: có / không yêu cầu đổi email; có / không đổi `contact_email` |
+| form hồ sơ | request | form | tương tự; hợp lệ thì có / không có thay đổi |
+| form câu hỏi | request | form | tương tự; hợp lệ thì có / không có thay đổi |
+
+**Output** (xét theo thứ tự)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `form` = `"cancel_email_change"` | Hủy yêu cầu đổi email; thông báo đã hủy; chuyển về trang hồ sơ |
+| Form đăng nhập được gửi và hợp lệ | Lưu. Nếu có yêu cầu đổi email: thông báo đã gửi thư xác nhận tới email mới. Nếu đổi `contact_email`: ghi nhật ký `pretalx.user.profile.update` |
+| Form hồ sơ được gửi và hợp lệ | Lưu. Nếu có thay đổi: ghi nhật ký cập nhật hồ sơ |
+| Form câu hỏi được gửi và hợp lệ | Lưu câu trả lời. Nếu có thay đổi: ghi nhật ký với câu trả lời cũ và mới |
+| Ba trường hợp lưu ở trên | Thông báo "đã lưu" và chuyển về trang hồ sơ |
+| Không form nào hợp lệ | Hiển thị lại trang hồ sơ kèm lỗi của form |
+
+**Tùy chọn**
+- Toàn bộ thao tác chạy trong một transaction.
+
+---
+
+<a id="u070"></a>
+
+### U070 `HierarkeyMixin.save`
+`common/forms/mixins.py:113-147` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `Meta.hierarkey_fields` | self | list tên cài đặt | — |
+| giá trị đã làm sạch của mỗi cài đặt | self | — | file mới tải lên; file đã lưu (không đổi); rỗng ở trường file; `None`; giá trị thường bằng / khác giá trị đang lưu |
+| file cũ của cài đặt | DB / storage | file hoặc không có | có; không; xóa file lỗi `OSError` |
+
+**Output** (cài đặt của sự kiện và file trong storage)
+
+| Điều kiện | Kết quả |
+|---|---|
+| File mới tải lên | Xóa file cũ nếu có; lưu file mới với tên mới; ghi cài đặt trỏ tới file mới |
+| File đã lưu, không đổi | Không thay đổi |
+| Trường file và giá trị rỗng | Xóa file cũ nếu có; xóa cài đặt |
+| Giá trị `None` | Xóa cài đặt |
+| Giá trị khác giá trị đang lưu | Ghi giá trị mới |
+| Giá trị bằng giá trị đang lưu | Không ghi |
+| Xóa file cũ bị lỗi | Ghi log lỗi, tiếp tục xử lý |
+
+---
+
+<a id="u071"></a>
+
+### U071 `ProfilePictureWidget.picture_options`
+`common/forms/widgets.py:699-745` · thuộc tính (cached) · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.current_picture` | self | ảnh hoặc rỗng | rỗng; có nhưng không có file; có file |
+| `self.user` | self | `User` hoặc rỗng | có; không |
+| `self.upload_only` | self | bool | True; False |
+| các ảnh của người dùng | DB | list `ProfilePicture` | rỗng; có ảnh (chỉ xét ảnh có file) |
+| số sự kiện dùng mỗi ảnh | DB | int | 0; 1; > 1 |
+| ảnh thu nhỏ | DB | URL hoặc rỗng | có; không |
+
+**Output**: dict `{current_picture, other_pictures}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có ảnh hiện tại có file | `current_picture` = `{pk, url, thumbnail_url}`; `thumbnail_url` là ảnh thu nhỏ, không có thì dùng `url` |
+| Không có | `current_picture` = `None` |
+| Không có người dùng, hoặc chỉ cho tải lên | `other_pictures` = `[]` |
+| Còn lại | `other_pictures` = mọi ảnh có file của người dùng, mới cập nhật trước; mỗi ảnh có `pk`, `url`, `thumbnail_url`, `label`, `is_current` |
+| Ảnh dùng ở đúng 1 sự kiện | `label` = tên sự kiện đó |
+| Ảnh dùng ở > 1 sự kiện | `label` = "<n> events" |
+| Ảnh không dùng ở sự kiện nào | `label` = `""` |
+| Ảnh trùng ảnh hiện tại | `is_current` truthy |
+
+---
+
+<a id="u072"></a>
+
+### U072 `SessionMiddleware.process_response`
+`common/middleware/domains.py:29-69` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.session` | request | phiên hoặc không có | không có thuộc tính phiên; có |
+| cookie phiên trong request | request | — | có; không |
+| trạng thái phiên | request | — | rỗng / không rỗng; đã truy cập / chưa; đã sửa / chưa |
+| `SESSION_SAVE_EVERY_REQUEST` | môi trường | bool | True; False |
+| hết hạn khi đóng trình duyệt | request | bool | True; False |
+| `response.status_code` | tham số | int | 500; khác |
+| lưu phiên | DB | — | thành công; `UpdateError` (phiên đã bị xóa) |
+
+**Output** (phản hồi được sửa và trả về)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Request không có phiên | Phản hồi không đổi |
+| Có cookie phiên và phiên rỗng | Xóa cookie phiên; dừng |
+| Phiên đã được truy cập | Thêm `Cookie` vào header `Vary` |
+| Phiên đã sửa hoặc cấu hình lưu mỗi request, và mã phản hồi khác 500 | Lưu phiên (tạo phiên mới nếu gặp `UpdateError`); đặt cookie phiên với tên miền phù hợp, `secure` khi dùng HTTPS, `max_age`/`expires` theo thời hạn phiên (không đặt nếu phiên hết hạn khi đóng trình duyệt) |
+| Mã phản hồi 500 | Không lưu phiên, không đặt cookie |
+
+---
+
+<a id="u073"></a>
+
+### U073 `LogMixin.get_instance_data`
+`common/models/mixins.py:128-169` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| các trường của model | self | — | trường bị loại (`created`, `updated`, `is_active`, `last_login`, `user`, `event`, `code`, tên nhạy cảm, tên chứa `thumbnail`, `auto_now`, `auto_now_add`); khóa ngoại; `FileField`; `UUIDField`; trường khác |
+| giá trị mỗi trường | self | — | rỗng; có giá trị |
+
+**Output**: dict tên trường → giá trị
+
+| Điều kiện | Kết quả |
+|---|---|
+| Trường bị loại | Không có trong dict |
+| Khóa ngoại | Giá trị khóa (id), không nạp đối tượng |
+| `FileField` | Tên file; `None` nếu không có file |
+| `UUIDField` | Chuỗi UUID; `None` nếu rỗng |
+| Trường khác | Giá trị đã chuyển sang dạng ghi nhật ký được |
+
+**Tùy chọn**
+- Ghi chú: không xét quan hệ nhiều-nhiều.
+
+---
+
+<a id="u074"></a>
+
+### U074 `XLSXSerializer.format_value`
+`common/tables/export.py:226-247` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | bất kỳ | list / tuple / set (phần tử bool, `None`, khác); `datetime`; `date` năm < 1900 / ≥ 1900; `time`; `None`; bool, int, float, `Decimal`; kiểu khác |
+| `self.options["list_delimiter"]` | self | str | như U135 |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| list / tuple / set | Chuỗi nối các phần tử bằng dấu phân cách; phần tử bool → `"Yes"`/`"No"`, `None` → `""`, phần tử khác định dạng đệ quy |
+| `datetime` | Đổi sang múi giờ sự kiện trước khi xét tiếp |
+| `date` / `datetime` năm < 1900 | Chuỗi ISO |
+| `None`, bool, số, `date`, `time` | Giữ nguyên kiểu |
+| Còn lại | `str(value)` |
+
+---
+
+<a id="u075"></a>
+
+### U075 `log_initial`
+`common/text/console.py:91-136` · hàm · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| UID tiến trình | môi trường | int | 0 (root); khác; hệ điều hành không có `geteuid` |
+| `CONFIG_FILES` | cấu hình | list | không có / rỗng; có |
+| `DATABASES["default"]` | cấu hình | dict | có `NAME`, `ENGINE`; rỗng |
+| `PLUGINS` | cấu hình | list | rỗng; ngắn (1 dòng); dài (> 92 ký tự) |
+| `DEBUG` | cấu hình | bool | True; False |
+
+**Output** (in ra terminal)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Chạy với quyền root | In đậm "You are running pretalx as root, why?" |
+| Không có `geteuid` | Bỏ qua kiểm tra root |
+| Không có `CONFIG_FILES` | Không in gì thêm |
+| Còn lại | In một hộp gồm logo bên trái và các dòng: phiên bản (đậm), Settings, Database `<tên> (<backend>)`, Logging, Python, Source |
+| Có plugin | Thêm dòng `Plugins:` (ngắt dòng ở 92 ký tự, dòng sau thụt 11 khoảng trắng) |
+| `DEBUG` | Thêm dòng đậm "DEVELOPMENT MODE, DO NOT USE IN PRODUCTION!" |
+
+---
+
+<a id="u076"></a>
+
+### U076 `update_check`
+`common/update_check.py:63-118` · hàm (tác vụ nền) · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `update_check_enabled` | DB (cài đặt toàn cục) | bool | True; False |
+| `update_check_id` | DB | str | có; chưa có |
+| tham số dòng lệnh | môi trường | list | chứa `runserver` / `devserver`; không |
+| số sự kiện, danh sách plugin | DB / môi trường | — | — |
+| phản hồi máy chủ cập nhật | mạng | — | lỗi kết nối; mã ≠ 200; 200 với JSON (có / không có bản cập nhật cho pretalx hoặc plugin) |
+| `update_check_result` trước đó | DB | dict | trùng / khác kết quả mới |
+
+**Output** (cài đặt toàn cục và email)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Tắt kiểm tra | Không làm gì |
+| Chưa có mã | Tạo mã UUID hex và lưu |
+| Chạy server phát triển | Lưu thời điểm; kết quả `{"error": "development"}`; không gửi request |
+| Lỗi kết nối | Lưu thời điểm; kết quả `{"error": "unavailable"}` |
+| Mã ≠ 200 | Lưu thời điểm; kết quả `{"error": "http_error"}` |
+| Mã 200 | Lưu thời điểm; `update_check_result_warning` = có bản cập nhật (pretalx hoặc plugin bất kỳ); kết quả = JSON nhận được |
+| Có bản cập nhật và kết quả khác lần trước | Gửi email thông báo cập nhật |
+| Luôn luôn (khi gửi) | Payload gồm mã, phiên bản, phiên bản Python, thông tin CSDL, số sự kiện (tổng, công khai), plugin và phiên bản |
+
+---
+
+<a id="u077"></a>
+
+### U077 `save_draft`
+`mail/domain/queue.py:25-59` · hàm · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `mail` | tham số | `QueuedMail` chưa lưu | có / không có `to` sẵn |
+| `to` | tham số | str hoặc `None` | — |
+| `to_speakers` | tham số | iterable hoặc `None` | `None`; có diễn giả có / không có email hiệu lực |
+| `submissions` | tham số | iterable hoặc rỗng | — |
+| `attachments` | tham số | list hoặc `None` | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Diễn giả không có email | Ghi nhật ký `pretalx.mail.skipped` (kèm tiêu đề) cho diễn giả đó, cảnh báo log, loại khỏi danh sách |
+| `to` khác `None` | Ghi đè `mail.to` |
+| Không có `to` và không còn diễn giả | `None`, không lưu |
+| `attachments` khác `None` | Ghi đè tệp đính kèm |
+| Còn lại | Lưu thư mới ở trạng thái nháp; gắn diễn giả và bài; trả `mail` |
+
+---
+
+<a id="u078"></a>
+
+### U078 `resolve_envelope`
+`mail/domain/smtp.py:102-127` · hàm · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` hoặc `None` | `None`; có |
+| `reply_to` | tham số | list, chuỗi phẩy ngăn cách, hoặc rỗng | — |
+| cài đặt mail của sự kiện | DB | dict | `smtp_use_custom`; `mail_from` (rỗng / có); `reply_to` (rỗng / có) |
+| `event.email`, `event.name` | DB | str | — |
+| `MAIL_FROM` | cấu hình | str | — |
+
+**Output**: `(người gửi, list reply_to, backend)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `reply_to` đổi thành list, bỏ phần tử rỗng |
+| Không có sự kiện | Người gửi = `"pretalx" <MAIL_FROM>`; backend mặc định |
+| Có sự kiện | Backend theo U243; người gửi hiển thị tên sự kiện |
+| — Dùng SMTP riêng và có `mail_from` | Địa chỉ gửi = `mail_from` |
+| — Còn lại | Địa chỉ gửi = `MAIL_FROM` |
+| — `reply_to` rỗng | Dùng `reply_to` của cài đặt sự kiện |
+| — Vẫn rỗng và địa chỉ gửi là `MAIL_FROM` | `reply_to` = [email của sự kiện] (kèm tên sự kiện) |
+
+---
+
+<a id="u079"></a>
+
+### U079 `MailSettingsForm.clean`
+`mail/interfaces/forms/config.py:92-146` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `smtp_password` | form | str | chuỗi giữ chỗ; rỗng (có / không có `smtp_username`); mật khẩu mới |
+| `smtp_use_custom` | form | bool | True; False |
+| `smtp_host` | form | str | rỗng; host cục bộ (`127.0.0.1`, `::1`, `[::1]`, `localhost`, `localhost.localdomain`); host khác |
+| `mail_from` | form | str | rỗng; có |
+| `smtp_use_tls`, `smtp_use_ssl` | form | bool | cả hai; một; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Mật khẩu là chuỗi giữ chỗ, hoặc rỗng mà có tên đăng nhập | Giữ mật khẩu đã lưu |
+| Không dùng SMTP riêng | Không kiểm tra thêm |
+| Thiếu `smtp_host` | Lỗi bắt buộc ở `smtp_host` |
+| Thiếu `mail_from` | Lỗi "You have to provide a sender address if you use a custom SMTP server." |
+| Bật cả TLS và SSL | Lỗi ở `smtp_use_tls` "You can activate either SSL or STARTTLS security, but not both …" |
+| Không mã hóa và host không cục bộ (kể cả rỗng) | Lỗi ở `smtp_host` "You have to activate either SSL or STARTTLS security if you use a non-local mailserver …" |
+
+---
+
+<a id="u080"></a>
+
+### U080 `User.get_permissions_for_event`
+`person/models/user.py:334-371` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| bộ nhớ đệm quyền của sự kiện | self | dict | chưa có; có `permissions` |
+| là quản trị viên | self | bool | True; False |
+| các nhóm của người dùng | DB | list | khác tổ chức; cùng tổ chức (mọi sự kiện / có / không có sự kiện này); reviewer (giới hạn / không giới hạn track); không phải reviewer |
+
+**Output**: `set` quyền
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đã có trong bộ nhớ đệm | Tập quyền đã lưu |
+| Còn lại | Hợp quyền của các nhóm áp dụng cho sự kiện; cộng thêm tạo sự kiện, đổi nhóm, đổi thiết lập tổ chức / sự kiện, đổi bài nếu là quản trị viên (không có quyền review); lưu vào bộ nhớ đệm |
+| — Có nhóm reviewer không giới hạn track | Bộ nhớ đệm ghi nhóm reviewer là "tất cả" |
+| — Chỉ có nhóm reviewer giới hạn track | Bộ nhớ đệm ghi danh sách các nhóm đó |
+
+---
+
+<a id="u081"></a>
+
+### U081 `_serialize_changes`
+`schedule/domain/changes.py:16-60` · hàm · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `changes` | tham số | dict `count`, `action`, `new_talks`, `canceled_talks`, `moved_talks` | danh sách rỗng / có |
+| bài của slot mới / hủy | changes | — | có; `None` |
+| mỗi mục đổi: bài, giờ cũ / mới, phòng cũ / mới, slot mới | changes | — | có; `None` (từng trường) |
+
+**Output**: dict JSON được
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Giữ `count`, `action` |
+| Slot mới / hủy | `{id, submission_code}` (mã bài hoặc `None`) |
+| Mục đổi | `{submission_code, old_start, new_start (ISO hoặc None), old_room, new_room (pk hoặc None), new_info, new_slot_id (hoặc None)}` |
+
+---
+
+<a id="u082"></a>
+
+### U082 `_overlapping_pks`
+`schedule/domain/warnings.py:239-261` · generator · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `entries` | tham số | list `(pk, start, end)` | rỗng; có cặp chồng nhau; chỉ chạm mép; tách rời |
+| `subset_pks` | tham số | set hoặc `None` | `None`; có |
+
+**Output**: generator pk (hai khoảng chồng khi `start_a < end_b` và `start_b < end_a`)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `subset_pks` = `None` | Với mỗi cặp chồng nhau: cả hai pk (có thể lặp nếu chồng nhiều cặp) |
+| Có `subset_pks` | Mỗi pk trong tập chồng với ít nhất một mục khác: một lần |
+| Chỉ chạm mép (`end_a == start_b`) | Không tính là chồng |
+
+---
+
+<a id="u083"></a>
+
+### U083 `available_submission_types_for_submitter`
+`submission/domain/submission.py:685-724` · hàm · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | CfP mở / đóng; hạn chung chưa đặt / chưa qua / đã qua |
+| `access_code` | tham số | mã hoặc `None` | `None`; mã có loại bài riêng; mã không có loại bài riêng |
+| `instance` | tham số | `Submission` hoặc `None` | `None` / chưa lưu; đã lưu ở `SUBMITTED`; đã lưu ở trạng thái khác |
+| loại bài | DB | — | yêu cầu / không yêu cầu mã; hạn riêng chưa qua / đã qua / chưa đặt |
+
+**Output**: `(QuerySet loại bài, giới hạn bởi mã)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Bài đã lưu, không ở `SUBMITTED` hoặc CfP đóng | `(chỉ loại hiện tại, False)` |
+| Mã có loại bài riêng | `(các loại của mã, True)` |
+| Mã không có loại bài riêng | `(các loại không yêu cầu mã, False)` |
+| Không mã, hạn chung chưa đặt / chưa qua | `(loại không yêu cầu mã, trừ loại đã qua hạn riêng, False)` |
+| Không mã, hạn chung đã qua | `(loại không yêu cầu mã còn hạn riêng, False)` |
+| — Bài đã lưu | Luôn kèm loại hiện tại |
+
+---
+
+<a id="u084"></a>
+
+### U084 `ReviewScoreCategoryForm.clean`
+`submission/interfaces/forms/review.py:196-219` · phương thức · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| các trường `value_<id>` | form | số hoặc `None` | `None`; khác nhau; có giá trị trùng |
+| nhãn của điểm mới `label_<id>` | form | str | rỗng (điểm bị bỏ qua); có |
+
+**Output**: dữ liệu đã làm sạch
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có giá trị trùng (không tính `None` và điểm mới không có nhãn) | Lỗi "A score cannot be used twice in the same review category." ở từng trường trùng và lỗi chung |
+| Còn lại | Không thêm lỗi |
+
+---
+
+<a id="u085"></a>
+
+### U085 `widget_data`
+`agenda/views/widget.py:74-127` · hàm (view) · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.method` | request | str | `OPTIONS`; khác |
+| quyền `schedule.view_widget_schedule` | DB | bool | có; không |
+| quyền `schedule.orga_view_schedule` | DB | bool | có; không |
+| `version` | tham số, hoặc `?v=` | str | rỗng; `"wip"`; phiên bản có thật; phiên bản không có |
+| lịch hiện tại của sự kiện | DB | `Schedule` hoặc `None` | có; `None` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Phương thức `OPTIONS` | JSON rỗng `{}`, kèm header CORS |
+| Không có quyền xem widget | `Http404` |
+| `version` = `"wip"` và không có quyền xem lịch của ban tổ chức | `Http404` |
+| `version` = `"wip"` và có quyền | JSON dữ liệu của lịch đang soạn, gồm mọi bài |
+| `version` khớp một lịch (không phân biệt hoa thường) | JSON dữ liệu của lịch đó |
+| `version` rỗng hoặc không khớp, có lịch hiện tại | JSON dữ liệu của lịch hiện tại |
+| Không xác định được lịch nào | `Http404` |
+| Mọi phản hồi JSON | Có header `Access-Control-Allow-Origin: *` và `Access-Control-Allow-Headers` |
+
+**Tùy chọn**
+- Tác dụng phụ: phản hồi được cache (1 phút phía trình duyệt, 5 phút phía máy chủ) khi lịch công khai và có phiên bản.
+
+---
+
+<a id="u086"></a>
+
+### U086 `ReviewViewSet.get_queryset`
+`api/views/review.py:109-161` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self | `Event` hoặc `None` | có; không (khi sinh tài liệu API) |
+| `request.user` | request | `User` | vô danh; đã đăng nhập |
+| bài người dùng được xem | DB | tập `Submission` | — |
+| tham số `expand` | request | danh sách trường | rỗng; bắt đầu bằng `submission`; `scores.category`; `submission.speakers`; `submission.track`; `submission.submission_type`; `user`; `submission.tags`; `submission.assigned_reviewers` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện, hoặc người dùng vô danh | Queryset rỗng |
+| Còn lại | Queryset review của các bài người dùng được xem trong sự kiện, có kèm điểm, sắp tăng theo `pk`. Tập bản ghi không phụ thuộc `expand`; `expand` chỉ quyết định dữ liệu liên quan được nạp kèm |
+
+---
+
+<a id="u087"></a>
+
+### U087 `check_system_email`
+`common/checks.py:118-158` · hàm (Django system check) · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `app_configs` | tham số | list hoặc `None` | rỗng; có giá trị |
+| `MAILERS["default"]["OPTIONS"]` | môi trường | dict hoặc không có | không có (không dùng SMTP); có |
+| `host`, `port` trong OPTIONS | môi trường | str / int | rỗng; có giá trị |
+| `use_tls`, `use_ssl` trong OPTIONS | môi trường | bool | không bật; bật một; bật cả hai |
+| `settings.MAIL_FROM` | môi trường | str | rỗng; địa chỉ có `@`; chuỗi không chứa địa chỉ có `@` |
+
+**Output** (danh sách thông báo; các dòng dưới có thể cùng xuất hiện)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `app_configs` có giá trị | `[]` |
+| Có trường thiếu trong `mail.host`, `mail.port` (chỉ xét khi có OPTIONS), `mail.from` | WARNING `pretalx.W003` "Missing email configuration: <các trường thiếu, ngăn bởi dấu phẩy>" |
+| Bật cả `use_tls` và `use_ssl` | ERROR `pretalx.E002` "Both mail.tls and mail.ssl are set, …" |
+| `MAIL_FROM` có giá trị nhưng phần địa chỉ không có `@` | ERROR `pretalx.E003` "MAIL_FROM is set but does not contain a valid email address." |
+| Không vi phạm gì | `[]` |
+
+---
+
+<a id="u088"></a>
+
+### U088 `Command.build_cfp_stage`
+`common/management/commands/create_test_event.py:168-229` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| số ngẫu nhiên | môi trường (Faker, `random`) | int | số bài talk 40–65; số workshop 13–20; số diễn giả từ tổng/1.8 đến tổng/1.1; số liên kết thêm 5–15 |
+| hạn chót CfP | DB | datetime | trước hoặc sau thời điểm hiện tại |
+| thời điểm hiện tại | môi trường | datetime | — |
+| loại bài `talk`, `workshop` | DB | `SubmissionType` | phải tồn tại |
+
+**Output** (dữ liệu được tạo trong DB)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Tạo 53–85 bài: số talk và workshop như đã chọn ngẫu nhiên, thứ tự xáo trộn |
+| Luôn luôn | Tạo số diễn giả như đã chọn; một số diễn giả có nhiều bài |
+| Luôn luôn | Thời điểm nộp không muộn hơn `min(hiện tại, hạn chót)`: khoảng 10% trong 7–20 ngày trước mốc đó, 5% trong 3–7 ngày, 5% trong 1–3 ngày, phần còn lại trong ngày cuối |
+| Luôn luôn | Thêm 5–15 lần gán một diễn giả ngẫu nhiên vào một bài ngẫu nhiên |
+| Thiếu loại bài `talk` hoặc `workshop` | Ngoại lệ `DoesNotExist` |
+
+---
+
+<a id="u089"></a>
+
+### U089 `EventMiddleware._handle_domain`
+`common/middleware/event.py:186-228` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tên URL | tham số `url` | str | thuộc danh sách cho phép mọi tên miền; khác |
+| đường dẫn | request | str | bắt đầu `/api/`; bắt đầu `/orga`; khác |
+| `host`, `port` của request | request | str | trùng tên miền / cổng mặc định (`SITE_NETLOC`); khác; là host cục bộ |
+| `DEBUG` | cấu hình | bool | True; False |
+| `request.event` | request | `Event` hoặc rỗng | có; không |
+| sự kiện gắn với tên miền riêng | DB | queryset | rỗng; có sự kiện công khai; chỉ có sự kiện không công khai |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Tên URL cho phép mọi tên miền, hoặc đường dẫn `/api/` | `None` (cho đi tiếp) |
+| Luôn luôn (khi qua dòng trên) | `request.uses_custom_domain` = True khi không ở tên miền mặc định, không DEBUG và không phải host cục bộ; ngược lại False |
+| Có sự kiện | Kết quả của `_handle_event_domain` |
+| Không có sự kiện, không dùng tên miền riêng | `None` |
+| Tên miền riêng, đường dẫn `/orga` | Chuyển hướng tới cùng đường dẫn trên `SITE_URL` |
+| Tên miền riêng có sự kiện công khai | Gắn `request.custom_domain_events`; chuyển hướng tới trang chính của sự kiện công khai đầu tiên |
+| Tên miền riêng có sự kiện nhưng không công khai | Gắn `request.custom_domain_events`; `None` |
+| Tên miền riêng không khớp sự kiện nào | `DisallowedHost("Unknown host: <host>")` |
+
+---
+
+<a id="u090"></a>
+
+### U090 `PretalxTable.order_by` (setter)
+`common/tables/table.py:305-335` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str (phẩy ngăn cách), list/tuple, hoặc `None` | `None`; tên cột sắp xếp được; tên không tồn tại / không sắp xếp được; 1 cột; nhiều cột |
+| `self._ordering_applied` | self | bool | True; False |
+| `self._order_by` hiện tại | self | tuple | < 2 mức; ≥ 2 mức |
+
+**Output** (`self._order_by`)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `_ordering_applied` = False | Dùng setter mặc định của django_tables2 (có sắp xếp lại dữ liệu) |
+| `_ordering_applied` = True | Không sắp xếp lại dữ liệu; chỉ đổi giá trị hiển thị |
+| — `value` = `None` | `_order_by` rỗng |
+| — Luôn luôn | Chỉ giữ cột có trong bảng và sắp xếp được |
+| — Còn đúng 1 cột hợp lệ và thứ tự cũ có ≥ 2 mức | Cột mới làm mức chính, nối các mức phụ cũ không trùng cột, tối đa `MAX_SORT_LEVELS` mức |
+| — Còn lại | `_order_by` = các cột hợp lệ |
+
+---
+
+<a id="u091"></a>
+
+### U091 `PretalxTable._set_columns`
+`common/tables/table.py:385-413` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `selected_columns` | tham số | list tên cột | rỗng; tên có trong bảng; tên không tồn tại; cột chỉ dùng khi xuất |
+| `self.for_export` | self | bool | True; False |
+| `self.exempt_columns` | self | list | cột luôn hiển thị |
+| cột `pk`, `actions` | self | — | có / không có trong bảng |
+
+**Output** (trạng thái bảng)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Cột hợp lệ = cột được chọn có trong bảng, và (đang xuất hoặc không phải cột chỉ dùng khi xuất) |
+| Cột hợp lệ hoặc cột miễn trừ | Hiện |
+| Cột khác | Ẩn |
+| Luôn luôn | `sequence` = cột hợp lệ theo thứ tự chọn, rồi các cột còn lại |
+| Có cột `pk` | `pk` đứng đầu |
+| Có cột `actions` | `actions` đứng cuối |
+| Luôn luôn | Xóa cache `export_columns` |
+
+---
+
+<a id="u092"></a>
+
+### U092 `PretalxTable._merge_ordering`
+`common/tables/table.py:518-528` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `new_ordering` | tham số | list hoặc `None` | `None` / rỗng; 1 mức; ≥ 2 mức; có phần tử rỗng |
+| `saved_ordering` | tham số | list hoặc `None` | `None` / rỗng; 1 mức; ≥ 2 mức; có phần tử rỗng |
+
+**Output**: list (phần tử rỗng đã bị bỏ)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Một trong hai rỗng | `new_ordering` đã lọc |
+| Mới có ≥ 2 mức, hoặc đã lưu chỉ có 1 mức | `new_ordering`, tối đa `MAX_SORT_LEVELS` mức |
+| Mới có 1 mức, đã lưu có ≥ 2 mức | `[mức mới, các mức đã lưu từ mức thứ 2]`, tối đa `MAX_SORT_LEVELS` mức |
+
+---
+
+<a id="u093"></a>
+
+### U093 `PretalxTable.configure`
+`common/tables/table.py:530-578` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| header `HX-Pretalx-Print` | request | str | có; không |
+| tham số `print` | request | list tên cột | rỗng; có tên hợp lệ / không |
+| người dùng | request | `User` | đã đăng nhập; ẩn danh |
+| tham số thứ tự trên URL | request | list | không có; có (hợp lệ / không) |
+| tùy chọn đã lưu: thứ tự, cột, số dòng | DB | — | có; không; thứ tự chứa cột đã bị xóa |
+| `self.default_columns` | self | list | — |
+
+**Output**: số dòng mỗi trang (`page_size`) hoặc `None`, kèm thay đổi trạng thái
+
+| Điều kiện | Kết quả |
+|---|---|
+| Ẩn danh | Không đọc / lưu tùy chọn; trả `None` |
+| Đăng nhập, có thứ tự trên URL | Gộp với thứ tự đã lưu (U092), lọc hợp lệ (U186); nếu còn hợp lệ thì lưu lại vào tùy chọn |
+| Đăng nhập, không có thứ tự trên URL | Dùng thứ tự đã lưu sau khi lọc hợp lệ |
+| Đăng nhập | Trả `page_size` đã lưu (có thể `None`) |
+| Có header in và tham số `print` hợp lệ | Cột hiển thị = các cột in đó |
+| Còn lại | Cột = cột đã lưu, không có thì cột mặc định |
+| Có thứ tự hợp lệ | Dữ liệu được sắp theo thứ tự đó (U033); `_order_by` cập nhật; `_ordering_applied` = True |
+
+---
+
+<a id="u094"></a>
+
+### U094 `shortlink_view`
+`common/views/shortlink.py:17-46` · hàm (view) · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `code` | tham số (URL) | str | mã bài nộp; mã hồ sơ diễn giả; mã người dùng; không khớp |
+| quyền của người dùng hiện tại | DB | — | quyền ban tổ chức xem bài; xem bài công khai; quản trị người dùng; xem hồ sơ (ban tổ chức / công khai); là chủ hồ sơ; không có |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Bài nộp + quyền ban tổ chức | Chuyển tới trang bài phía ban tổ chức |
+| Bài nộp + quyền xem công khai | Chuyển tới trang công khai của bài |
+| Hồ sơ diễn giả (mới nhất trước) + quyền quản trị tài khoản của hồ sơ | Chuyển tới trang quản trị người dùng |
+| Hồ sơ + quyền ban tổ chức xem hồ sơ | Chuyển tới trang hồ sơ phía ban tổ chức |
+| Hồ sơ của chính người dùng | Chuyển tới trang người dùng của sự kiện |
+| Hồ sơ + quyền xem công khai | Chuyển tới trang công khai của diễn giả |
+| Mã người dùng + quyền quản trị | Chuyển tới trang quản trị người dùng |
+| Còn lại | `Http404` |
+
+---
+
+<a id="u095"></a>
+
+### U095 `_scan_markdown_state`
+`mail/domain/preview.py:27-41` · hàm · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | str | rỗng; có `` ` ``, `](`, `)`, xuống dòng |
+| `state` | tham số | trạng thái | văn bản; trong mã; trong đích liên kết |
+
+**Output**: trạng thái sau khi đọc hết `text`
+
+| Điều kiện | Kết quả |
+|---|---|
+| `text` rỗng | `state` ban đầu |
+| Gặp xuống dòng | Về trạng thái văn bản |
+| Trong mã, gặp `` ` `` | Về văn bản |
+| Trong đích liên kết, gặp `)` | Về văn bản |
+| Ở văn bản, gặp `` ` `` | Vào trạng thái mã |
+| Ở văn bản, gặp `(` ngay sau `]` | Vào trạng thái đích liên kết |
+| Ký tự khác | Giữ trạng thái |
+
+---
+
+<a id="u096"></a>
+
+### U096 `send_draft`
+`mail/domain/send.py:53-108` · hàm · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `mail` | tham số | `QueuedMail` | chưa lưu; trạng thái `SENT` / `SENDING`; nháp |
+| `mail.event` | DB | `Event` hoặc rỗng | có; không (thư hệ thống) |
+| xử lý tín hiệu trước gửi | plugin | — | không làm gì; tự gửi (đặt `sent` / trạng thái) |
+| hàng đợi tác vụ | môi trường | — | đưa vào được; lỗi `OSError` / `OperationalError` |
+| `requestor`, `orga` | tham số | `User` hoặc `None`, bool | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Thư chưa lưu | `RuntimeError("send_draft requires a persisted mail")` |
+| Thư `SENT` / `SENDING` | `ValidationError` "This email has been sent already. It cannot be sent again." |
+| Có sự kiện | Gửi tín hiệu trước gửi (lỗi của plugin không làm hỏng luồng) |
+| Plugin đã gửi thư | Nếu có `sent` mà chưa `SENT` thì đặt `SENT` và lưu; dừng |
+| Còn lại | Trạng thái = `SENDING`, xóa thông tin lỗi cũ, lưu; đưa tác vụ gửi vào hàng đợi |
+| Đưa vào hàng đợi lỗi | Thư bị đánh dấu thất bại; dừng |
+| Đưa vào hàng đợi được | Ghi nhật ký `pretalx.mail.sent` (người nhận + email); có sự kiện thì gửi tín hiệu sau gửi |
+
+---
+
+<a id="u097"></a>
+
+### U097 `MailDetailForm.save`
+`mail/interfaces/forms/queued_mail.py:48-76` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| trường thay đổi | form | list | không đổi; đổi `text`; đổi `to` |
+| `to` mới | form | str phẩy ngăn cách | rỗng; có địa chỉ trùng email diễn giả của sự kiện; địa chỉ lạ; trùng lặp / khác hoa thường / khoảng trắng |
+
+**Output**: thư đã lưu
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đổi `text` | Xóa bản HTML đã lưu (`text_html` = `None`) trước khi lưu |
+| Luôn luôn | Lưu thư |
+| Đổi `to` | Địa chỉ chuẩn hóa (bỏ khoảng trắng, chữ thường, bỏ trùng); địa chỉ khớp diễn giả → thêm diễn giả vào người nhận và bỏ khỏi `to`; `to` = các địa chỉ còn lại (hoặc `""`); lưu lại |
+
+---
+
+<a id="u098"></a>
+
+### U098 `QuestionView.base_search_url`
+`orga/views/cfp.py:361-381` · thuộc tính (cached) · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.object` | self | `Question` hoặc rỗng | rỗng; đối tượng `reviewer`; `submission`; `speaker` |
+| `role` | request (GET) | str | `accepted`; `confirmed`; khác / rỗng |
+| `track`, `submission_type` | request (GET) | str | rỗng; có |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có câu hỏi hoặc câu hỏi cho người review | `None` |
+| Câu hỏi về bài | `"<URL bài>?"` + (`role=accepted` → `state=accepted&state=confirmed&`; `role=confirmed` → `state=confirmed&`) + `track=<…>&` nếu có + `submission_type=<…>&` nếu có + `question_<id>=` |
+| Câu hỏi về diễn giả | `"<URL diễn giả>?question_<id>="` |
+
+---
+
+<a id="u099"></a>
+
+### U099 `BulkTagging.post`
+`orga/views/review.py:408-450` · phương thức · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| form tag (`tags`, `action`) | request | — | không hợp lệ; `action` = `add`; khác (xóa) |
+| khóa `s-<mã>` = `on` | request (POST) | — | không có; có |
+| bài theo mã | DB | — | trong phạm vi view / không |
+| `next` hợp lệ | request | str | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Form tag không hợp lệ | Thông báo lỗi; hiển thị lại trang |
+| Không chọn bài | Cảnh báo "No proposals were selected."; hiển thị lại trang |
+| `add` | Thêm tag cho các bài; "Added tags to <n> proposals." (nếu n > 0) |
+| Khác | Gỡ tag khỏi các bài; "Removed tags from <n> proposals." (nếu n > 0) |
+| Có `next` | Chuyển hướng tới `next` |
+| Không | Hiển thị lại trang |
+
+---
+
+<a id="u100"></a>
+
+### U100 `get_all_talk_warnings`
+`schedule/domain/warnings.py:171-236` · hàm · CC 11
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `schedule` | tham số | `Schedule` | không / có slot có bài, giờ, phòng |
+| `filter_updated` | tham số | datetime hoặc `None` | `None` (quét toàn bộ); có (chỉ slot cập nhật từ thời điểm đó) |
+| tính năng `attendee_signup` | DB | bool | — |
+| CfP yêu cầu lịch rảnh | DB | bool | — |
+
+**Output**: dict `{slot: [cảnh báo]}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có slot cần xét | `{}` |
+| Còn lại | Mỗi slot cần xét có cảnh báo (theo U028) thì có mặt; slot không cảnh báo thì không |
+| — Quét toàn bộ | Phát hiện chồng giờ cả với giờ nghỉ |
+| — Có `filter_updated` | Phát hiện chồng giờ của các slot đã cập nhật với mọi slot khác trong lịch |
+| — CfP yêu cầu lịch rảnh | Có xét lịch rảnh diễn giả |
+
+---
+
+<a id="u101"></a>
+
+### U101 `get_line_parts`
+`agenda/views/ascii.py:111-124` · hàm · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `start1`, `end1`, `run1` | tham số | slot hoặc `None` | có bài bắt đầu / kết thúc / đang chạy ở phòng trái; `None` |
+| `start2`, `end2`, `run2` | tham số | slot hoặc `None` | tương tự cho phòng phải |
+| `fill_char` | tham số | str 1 ký tự | `"-"` hoặc `" "` |
+
+**Output**
+
+Kết quả là danh sách gồm đúng một ký tự nối giữa hai phòng. Thứ tự ưu tiên từ trên xuống.
+
+| Điều kiện | Kết quả |
+|---|---|
+| `run1` có và (`start2` hoặc `end2` có) | `["├"]` |
+| `run2` có và (`start1` hoặc `end1` có) | `["┤"]` |
+| Có ít nhất một trong `start1`, `start2`, `end1`, `end2` | Ký tự giao nhau tương ứng với tổ hợp các điểm đầu/cuối đó |
+| `run1` hoặc `run2` có | `["│"]` (ký tự dọc) |
+| Tất cả rỗng | `[fill_char]` |
+
+---
+
+<a id="u102"></a>
+
+### U102 `ScheduleView.get`
+`agenda/views/schedule.py:143-172` · phương thức · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| header `Accept` | request | str | rỗng; `*/*`; có `text/html`; có `text/plain`; có `application/xml` hoặc `text/xml`; có `application/json`; giá trị khác |
+| `self.is_html_export` | self | bool | chỉ True khi chạy lệnh xuất HTML |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đang xuất HTML tĩnh | Trang HTML |
+| `Accept` rỗng hoặc đúng `*/*` | Lịch dạng văn bản |
+| Chấp nhận `text/html` (kể cả qua `*/*` trong danh sách) | Trang HTML |
+| Chấp nhận `text/plain` | Lịch dạng văn bản |
+| Chấp nhận `application/xml` hoặc `text/xml` | Chuyển hướng 303 tới URL xuất Frab XML |
+| Chấp nhận `application/json` | Chuyển hướng 303 tới URL xuất Frab JSON |
+| Còn lại | Trang HTML |
+
+---
+
+<a id="u103"></a>
+
+### U103 `get_font_definitions`
+`common/fonts.py:23-60` · hàm · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `fonts` | tham số | dict tên font → dict biến thể | — |
+| `selected_fonts` | tham số | iterable tên font | rỗng; tên có trong `fonts`; tên không có |
+| mỗi biến thể | tham số | tên biến thể → dict định dạng, hoặc giá trị khác | `regular`; `italic`; `bold`; `bolditalic`; giá trị không phải dict |
+| định dạng của biến thể | tham số | dict định dạng → đường dẫn | có ít nhất một trong `woff2`, `woff`, `truetype`; không có cái nào |
+
+**Output**
+
+Kết quả là một chuỗi gồm các khối `@font-face`, mỗi dòng cách nhau bằng xuống dòng.
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có font nào hợp lệ | `""` |
+| Tên font không có trong `fonts` | Bỏ qua |
+| Biến thể không phải dict, hoặc không có định dạng nào trong ba định dạng | Bỏ qua |
+| Mỗi biến thể hợp lệ | Một khối: `font-family: "<tên>"`; `font-style: italic` cho `italic`/`bolditalic`, `normal` cho biến thể khác; `font-weight: bold` cho `bold`/`bolditalic`, `normal` cho biến thể khác; `src:` liệt kê các định dạng có mặt theo thứ tự woff2, woff, truetype dạng `url('<static>') format('<định dạng>')`; `font-display: swap` |
+
+---
+
+<a id="u104"></a>
+
+### U104 `Command.handle` (lệnh `init`)
+`common/management/commands/init.py:55-128` · phương thức · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `options["interactive"]` | tham số dòng lệnh | bool | tương tác; không tương tác |
+| biến môi trường `DJANGO_SUPERUSER_EMAIL` và biến tên, slug tổ chức | môi trường | str | đủ; thiếu ít nhất một (chỉ xét khi không tương tác) |
+| tên, slug tổ chức | bàn phím hoặc biến môi trường | str | hợp lệ; slug không hợp lệ hoặc đã tồn tại |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không tương tác và thiếu biến môi trường | In lỗi "You must provide the environment variable …"; thoát với mã -1 |
+| Luôn luôn (nếu không thoát) | Tạo tài khoản quản trị qua `createsuperuser` |
+| Slug hợp lệ | Tạo tổ chức và nhóm, quản trị viên vừa tạo là thành viên; in URL tạo sự kiện và URL quản lý nhóm |
+| Slug không hợp lệ, chế độ tương tác | In lỗi, hỏi lại slug |
+| Slug không hợp lệ, không tương tác | In lỗi; thoát với mã -1 |
+
+**Tùy chọn**
+- Toàn bộ chạy trong một transaction.
+- Ghi chú: danh sách biến bắt buộc ghi `DJANGO_SUPERUSER_EMAIL` hai lần.
+
+---
+
+<a id="u105"></a>
+
+### U105 `EventPluginSignal._is_active`
+`common/signals.py:39-58` · phương thức tĩnh · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `sender` | tham số | `Event` hoặc rỗng | rỗng; sự kiện không bật plugin; sự kiện có danh sách plugin |
+| module của `receiver` | tham số | str | thuộc `CORE_MODULES`; thuộc ứng dụng plugin đã đăng ký (ở cấp module bất kỳ); không thuộc ứng dụng nào |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Receiver thuộc module lõi | `True` |
+| Có sự kiện nhưng không bật plugin nào | `False` |
+| Có sự kiện, tìm được ứng dụng của receiver và ứng dụng nằm trong plugin của sự kiện | `True` |
+| Có sự kiện, ứng dụng không trong danh sách hoặc không tìm được | Giá trị falsy |
+| Không có sự kiện | `False` |
+
+---
+
+<a id="u106"></a>
+
+### U106 `EventForm.__init__`
+`event/interfaces/forms/event.py:191-248` · phương thức (khởi tạo) · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `is_administrator` | tham số | bool | True; False (mặc định) |
+| cờ `show_featured` của sự kiện | DB | str | `never`; khác |
+| tên miền riêng | DB | str | có; rỗng |
+| ngôn ngữ hệ thống | cấu hình | — | hiển thị; ẩn nhưng do plugin bật; ẩn |
+| phông chữ có sẵn | plugin / môi trường | list | rỗng; có |
+| cờ `use_tracks` | DB | bool | xem U349 |
+
+**Output** (cấu hình các trường của form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Gợi ý tên miền riêng có hướng dẫn trỏ CNAME về `SITE_HOST`; gợi ý `show_featured` có liên kết trang nổi bật; gợi ý ngày kết thúc nhắc về việc dời slot |
+| Luôn luôn | Giá trị đầu của `locales`, `content_locales` lấy từ sự kiện; lựa chọn `locales` gồm ngôn ngữ hiển thị hoặc do plugin bật |
+| `show_featured` = `never` | Bỏ trường `featured_sessions_text` |
+| Có tên miền riêng | Tiền tố hiển thị của slug = `"<tên miền>/"` |
+| Không phải quản trị viên | Slug bị khóa, gợi ý "Please contact your administrator …" |
+| Có phông chữ | Trường phông tiêu đề / nội dung có lựa chọn mặc định (Titillium Web / Muli) + các phông sắp theo tên |
+| Không có phông | Bỏ hai trường phông |
+| Luôn luôn | Cấu hình các trường đăng ký khán giả (U349) |
+
+---
+
+<a id="u107"></a>
+
+### U107 `PreferencesView.post`
+`orga/views/person.py:185-235` · phương thức · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| thân request | request | JSON | không phải JSON; JSON hợp lệ |
+| `table_name` | JSON | str | thiếu / rỗng; có |
+| `reset` | JSON | bool | True; False / thiếu |
+| `columns` | JSON | list hoặc khác | thiếu / `null`; list; không phải list |
+| `ordering` | JSON | list hoặc khác | thiếu / `null`; list rỗng; list khác rỗng; không phải list |
+
+**Output**: `JsonResponse`
+
+| Điều kiện | Kết quả |
+|---|---|
+| JSON không hợp lệ | 400 `{"error": "Invalid JSON"}` |
+| Thiếu `table_name` | 400 `{"error": "table_name is required"}` |
+| `reset` | Xóa tùy chọn cột và thứ tự của bảng; `{"success": true}` |
+| `columns` không phải list | 400 `{"error": "columns must be a list"}` |
+| `ordering` không phải list | 400 `{"error": "ordering must be a list"}` |
+| Còn lại | Lưu `columns` nếu có; `ordering` khác rỗng thì lưu, rỗng thì xóa; `{"success": true}` |
+| Lỗi `ValueError` / `KeyError` / `AttributeError` | 500 `{"error": "<thông điệp>"}` |
+
+---
+
+<a id="u108"></a>
+
+### U108 `questions_for_user`
+`submission/domain/queries/question.py:53-90` · hàm · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` | vô danh; đăng nhập |
+| quyền trong `event` | DB | — | reviewer không có quyền sửa bài (được / không được xem tên diễn giả); `update_question`; `orga_list_question`; `list_question`; không quyền nào |
+| giới hạn nhóm của câu hỏi | DB | — | không giới hạn; thuộc nhóm của người dùng; nhóm khác |
+
+**Output**: QuerySet câu hỏi (không trùng)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Reviewer giới hạn, được xem tên | Câu hỏi đang hoạt động hiển thị cho reviewer hoặc dành cho reviewer |
+| Reviewer giới hạn, không được xem tên | Câu hỏi công khai |
+| `update_question` hoặc `orga_list_question` | Mọi câu hỏi |
+| `list_question` | Câu hỏi công khai |
+| Không quyền nào | Rỗng |
+| — Lọc nhóm | Vô danh: chỉ câu hỏi không giới hạn nhóm; đăng nhập: không giới hạn hoặc thuộc nhóm của mình |
+
+---
+
+<a id="u109"></a>
+
+### U109 `_resolve_fonts`
+`submission/interfaces/cards.py:165-201` · hàm · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` hoặc `None` | `None`; có |
+| font tiêu đề / văn bản của sự kiện | DB | str | rỗng; không có trong danh sách font; có |
+| kiểu font đăng ký được | plugin | set | có / không `regular`, `bold`, `italic` |
+
+**Output**: `(font tiêu đề, font văn bản, font nghiêng)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện | `("Titillium-Bold", "Muli", "Muli-Italic")` |
+| Font tiêu đề hợp lệ, đăng ký được `regular` | Tiêu đề = `<tên>`, hoặc `<tên>-Bold` nếu có `bold` |
+| Font văn bản hợp lệ, đăng ký được `regular` | Văn bản = `<tên>`; nghiêng = `<tên>-Italic` nếu có `italic`, không thì `<tên>` |
+| Còn lại | Giữ font mặc định tương ứng |
+
+---
+
+<a id="u110"></a>
+
+### U110 `QuestionOrgaForm.clean_options`
+`submission/interfaces/forms/question.py:463-482` · phương thức · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tệp `options` | form | file hoặc rỗng | không có; không đọc được / không phải UTF-8; JSON list các object; JSON không phải list; JSON list có phần tử không phải object; văn bản thường |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có tệp | `None` |
+| Không đọc được | `ValidationError` "Could not read file." |
+| JSON list các object | List chuỗi đa ngôn ngữ |
+| Còn lại | List các dòng (đã bỏ khoảng trắng, bỏ dòng rỗng) |
+
+---
+
+<a id="u111"></a>
+
+### U111 `SubmissionInfoForm._prefill_initial`
+`submission/interfaces/forms/submission.py:78-94` · phương thức · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `initial` | tham số | dict | có / không có `submission_type` |
+| `instance` | tham số | `Submission` hoặc `None` | `None`; có (có / không có loại bài, ngôn ngữ) |
+| `self.access_code` | self | mã hoặc `None` | `None`; có (có / không có loại bài, track) |
+
+**Output**: `None`; `initial` được bổ sung
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bài hoặc bài chưa có loại | `submission_type` = loại đầu của mã, không thì giá trị sẵn có, không thì loại mặc định của CfP |
+| Không có bài và có mã | `track` = track đầu của mã (có thể `None`) |
+| Không có bài hoặc bài chưa có ngôn ngữ | `content_locale` = ngôn ngữ sự kiện |
+
+---
+
+<a id="u112"></a>
+
+### U112 `AnswerSerializer.validate`
+`api/serializers/question.py:274-297` · phương thức (validator) · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `data` | tham số | dict | có / không có `options`; có / không có `answer_file` |
+| câu hỏi | `data["question"]` hoặc câu hỏi của instance | `Question` | kiểu nhiều lựa chọn; kiểu file; kiểu khác |
+| `question.min_options`, `max_options` | DB | int hoặc `None` | số lựa chọn dưới min; trong khoảng; trên max |
+| `question.allowed_file_types` | DB | danh sách loại file | — |
+| phần mở rộng của `answer_file` | tham số | str | thuộc danh sách cho phép (so sánh chữ thường); không thuộc |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Câu hỏi nhiều lựa chọn, có `options`, số lựa chọn ngoài [min, max] | `ValidationError` gắn ở trường `options` |
+| Câu hỏi kiểu file, có `answer_file`, phần mở rộng không được phép | `ValidationError` ở `answer_file`: "This file type is not allowed for this question, it has to be one of: …" |
+| Còn lại | Trả về `data` |
+
+---
+
+<a id="u113"></a>
+
+### U113 `SubmissionSerializer.get_resources`
+`api/serializers/submission.py:279-289` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj.resources` | DB | list `Resource` | rỗng; có tài nguyên có URL; tài nguyên không có URL; công khai; nội bộ |
+| `resource.link` | DB | str hoặc rỗng | dùng để sắp xếp |
+| `context["public_resources"]` | self (context) | bool, mặc định True | True; False |
+| tham số `expand` có `resources` | request | — | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Tài nguyên không có URL | Luôn bị loại |
+| `public_resources` = True | Chỉ giữ tài nguyên công khai |
+| Luôn luôn | Sắp tăng dần theo `link` (rỗng coi là `""`, đứng đầu) |
+| Không mở rộng `resources` | Danh sách pk |
+| Có mở rộng `resources` | Dữ liệu serialize |
+
+---
+
+<a id="u114"></a>
+
+### U114 `generic_event_prefetch`
+`common/domain/queries/log.py:14-45` · hàm · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| các model đã đăng ký | môi trường | danh sách model Django | model có khóa ngoại tên `event` / `submission` / `question` trỏ đúng tới `Event` / `Submission` / `Question`; model không có; model có khóa ngoại `user` trỏ tới `User` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Một `GenericPrefetch("content_object", …)` gồm một queryset cho mỗi model có ít nhất một khóa ngoại đủ điều kiện |
+| Model có khóa `event` / `submission` / `question` | Queryset của model nạp kèm cấu hình CfP qua khóa đó |
+| Model đủ điều kiện có thêm khóa `user` | Queryset nạp kèm người dùng |
+| Model không có khóa đủ điều kiện | Không có trong kết quả, kể cả khi có khóa `user` |
+
+**Tùy chọn**
+- Tác dụng phụ: nạp trước content type của các model đủ điều kiện vào cache.
+
+---
+
+<a id="u115"></a>
+
+### U115 `EnhancedSelectMixin.create_option`
+`common/forms/widgets.py:311-328` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | giá trị lựa chọn | rỗng; có `instance` (đối tượng model); không có `instance` |
+| `self.description_field` | self | tên thuộc tính hoặc rỗng | rỗng; có (giá trị trên đối tượng rỗng / khác rỗng) |
+| `self.color_field` | self | tên thuộc tính, hàm, hoặc rỗng | rỗng; tên thuộc tính (giá trị rỗng / khác rỗng); hàm |
+
+**Output** (dict lựa chọn của widget)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Lựa chọn chuẩn của Django |
+| Có `instance`, có trường mô tả và giá trị khác rỗng | Thêm `data-description` |
+| Có `instance`, có trường màu và giá trị khác rỗng | Thêm `data-color` |
+| Không có `instance` và `color_field` là hàm | Thêm `data-color` = kết quả gọi hàm với `value` |
+| Các trường hợp khác | Không thêm thuộc tính |
+
+---
+
+<a id="u116"></a>
+
+### U116 `settings_snapshot`
+`common/log.py:152-174` · hàm · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj` | tham số | đối tượng model | — |
+| dữ liệu nhật ký của `obj` | DB | dict | — |
+| `forms` | tham số | các lớp form | sinh danh sách khóa `đường_dẫn.tên` (U231) |
+| mỗi `đường_dẫn` | — | — | là một cột JSON trong dữ liệu của `obj`; không phải (đọc qua thuộc tính, ví dụ `settings`) |
+| mỗi `tên` trong cột JSON | DB | — | có giá trị; không có (dùng giá trị mặc định của trường) |
+
+**Output**: dict dữ liệu của `obj` sau khi bổ sung
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đường dẫn là cột JSON và có khóa `tên` | `data["<đường_dẫn>.<tên>"]` = giá trị trong cột |
+| Đường dẫn là cột JSON, không có khóa | `data["<đường_dẫn>.<tên>"]` = giá trị mặc định của khóa đó |
+| Đường dẫn không phải cột JSON | `data["<đường_dẫn>.<tên>"]` = giá trị thuộc tính, đã chuyển sang dạng ghi được vào nhật ký |
+| Luôn luôn | Mỗi cột JSON đã được tách khóa thì loại các khóa đó khỏi cột (không ghi trùng) |
+
+---
+
+<a id="u117"></a>
+
+### U117 `EventMiddleware._select_locale`
+`common/middleware/event.py:269-294` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.event` | request | `Event` hoặc rỗng | có (dùng ngôn ngữ và múi giờ của sự kiện); không |
+| ngôn ngữ theo tham số `lang`, người dùng, cookie, trình duyệt, sự kiện | request / DB | str hoặc rỗng | mỗi nguồn có / không có ngôn ngữ hợp lệ |
+| `LANGUAGE_CODE`, `LANGUAGES_INFORMATION`, `TIME_ZONE` | cấu hình | — | — |
+| người dùng | request | `User` | đã đăng nhập; ẩn danh |
+| tên múi giờ | DB / cấu hình | str | hợp lệ; không tồn tại |
+
+**Output** (tác dụng lên request)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có sự kiện | Ngôn ngữ hỗ trợ = ngôn ngữ của sự kiện; ngược lại = mọi ngôn ngữ hệ thống |
+| Luôn luôn | Kích hoạt ngôn ngữ của nguồn đầu tiên có kết quả theo thứ tự: `lang` → người dùng → cookie → trình duyệt → sự kiện → `LANGUAGE_CODE`; `request.LANGUAGE_CODE` = ngôn ngữ đang kích hoạt |
+| Có sự kiện | Múi giờ = múi giờ sự kiện |
+| Không có sự kiện, người dùng đã đăng nhập | Múi giờ = múi giờ người dùng |
+| Còn lại | Múi giờ = `TIME_ZONE` |
+| Múi giờ hợp lệ | Kích hoạt múi giờ; `request.timezone` = tên múi giờ |
+| Múi giờ không tồn tại | Bỏ qua lỗi; không đặt `request.timezone`, giữ múi giờ đang kích hoạt |
+
+---
+
+<a id="u118"></a>
+
+### U118 `RejectInvalidInputMiddleware.process_request`
+`common/middleware/security.py:31-52` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| đường dẫn | request | str | có / không có `\x00` |
+| chuỗi truy vấn | request | str | có `\x00`; có `%00`; sạch |
+| phương thức | request | str | `POST`; khác |
+| content type | request | str | `application/x-www-form-urlencoded`; khác (ví dụ multipart) |
+| khóa và giá trị POST | request | str | có / không có `\x00` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đường dẫn có `\x00`, hoặc truy vấn có `\x00` / `%00` | `BadRequest("Invalid characters in input.")` |
+| POST form-urlencoded có khóa hoặc giá trị chứa `\x00` | `BadRequest("Invalid characters in input.")` |
+| Còn lại (kể cả multipart có `\x00`) | `None`, request đi tiếp |
+
+---
+
+<a id="u119"></a>
+
+### U119 `form_errors`
+`common/templatetags/form_errors.py:27-52` · hàm (tag template) · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `*forms` | tham số | form, formset, hoặc list lồng nhau | đã hiển thị tóm tắt / chưa; formset; form thường |
+| lỗi của mỗi form | tham số | — | lỗi chung; lỗi trường ẩn; lỗi trường thường |
+| `fields` | tham số | bool | True; False |
+
+**Output**: dict `{errors, field_errors}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Form đã hiển thị tóm tắt | Bỏ qua |
+| Luôn luôn | Mỗi form còn lại được đánh dấu đã hiển thị |
+| Formset | `errors` nhận lỗi chung của formset |
+| Form thường | `errors` nhận lỗi chung và lỗi các trường ẩn |
+| `fields` = True | `field_errors` = các trường có lỗi của mọi form còn lại |
+| `fields` = False | `field_errors` = `[]` |
+
+---
+
+<a id="u120"></a>
+
+### U120 `Event.clean`
+`event/models/event.py:465-481` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `slug` | self | str | rỗng; có chữ hoa; trùng sự kiện khác; duy nhất |
+| `date_from`, `date_to` | self | `date` hoặc rỗng | thiếu một; `from` ≤ `to`; `from` > `to` |
+| `locale`, `locales` | self | str, list | thiếu; `locale` thuộc `locales`; không thuộc |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có slug | Slug chuyển thành chữ thường |
+| Slug trùng sự kiện khác | Lỗi kiểm tra slug |
+| `date_from` > `date_to` | `ValidationError` ở `date_from` |
+| `locale` không thuộc `locales` | `ValidationError` ở `locale` "Your default language needs to be one of your active languages." |
+| Còn lại | Không lỗi |
+
+---
+
+<a id="u121"></a>
+
+### U121 `filter_recipients`
+`mail/domain/smtp.py:79-99` · hàm · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `to` | tham số | str hoặc list | chuỗi; list có phần tử rỗng; địa chỉ thuộc tên miền debug (`localhost`, `example.org`, `example.com`); địa chỉ thường |
+| `DEBUG` | cấu hình | bool | True; False |
+| backend mặc định | cấu hình | str | `locmem` (test); khác |
+
+**Output**: list địa chỉ
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Chuỗi đổi thành list 1 phần tử; bỏ phần tử rỗng |
+| Không `DEBUG` và backend không phải `locmem` | Bỏ địa chỉ kết thúc bằng tên miền debug |
+| Còn lại | Giữ mọi địa chỉ khác rỗng |
+
+---
+
+<a id="u122"></a>
+
+### U122 `serialize_slot`
+`orga/views/schedule.py:243-277` · hàm · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `slot` | tham số | `TalkSlot` | không có bài (giờ nghỉ); có bài |
+| bài | DB | `Submission` | có / không có track; có / không có thời lượng |
+| phòng, giờ bắt đầu / kết thúc | DB | — | có; rỗng |
+| `warnings` | tham số | list hoặc `None` | — |
+
+**Output**: dict
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bài | Dữ liệu giờ nghỉ của slot |
+| Có bài | Dữ liệu giờ nghỉ, ghi đè / bổ sung: `id`, `title`, `speakers` (tên theo thứ tự), `submission_type`, `track` (`{name, color}` hoặc `None`), `state`, `description`, `abstract`, `notes`, `duration` (của bài, không có thì mặc định của loại bài), `content_locale`, `do_not_record`, `room` (id hoặc `None`), `start`/`end` (ISO theo giờ địa phương hoặc `None`), `url`, `warnings` (hoặc `[]`) |
+
+---
+
+<a id="u123"></a>
+
+### U123 `QuestionAnswerFilter.filter`
+`submission/interfaces/filters.py:120-136` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `qs` | tham số | QuerySet | — |
+| `value` | tham số | list | giá trị cụ thể; `ANSWERED`; `UNANSWERED`; kết hợp |
+| câu hỏi có lựa chọn | self | bool | True; False |
+
+**Output**: QuerySet (hợp các điều kiện)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Giá trị cụ thể, câu hỏi có lựa chọn | Đối tượng có câu trả lời chọn một trong các lựa chọn |
+| Giá trị cụ thể, câu hỏi tự do | Đối tượng có câu trả lời đúng bằng một trong các giá trị |
+| `ANSWERED` | Đối tượng có câu trả lời có lựa chọn hoặc nội dung khác rỗng |
+| `UNANSWERED` | Đối tượng không có câu trả lời |
+| `value` rỗng | Không lọc điều kiện nào thêm |
+
+---
+
+<a id="u124"></a>
+
+### U124 `QuestionOrgaForm._get_pending_option_count`
+`submission/interfaces/forms/question.py:484-496` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| câu hỏi đã lưu | self | bool | có (đếm lựa chọn hiện có); chưa (0) |
+| tệp lựa chọn tải lên | form | list | không có; có |
+| `options_replace` | form | bool | True; False |
+| formset lựa chọn | self | formset hoặc `None` | không có; không hợp lệ; hợp lệ (dòng có / không có nội dung, có / không đánh dấu xóa) |
+
+**Output**: int
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có tải lên, thay thế | Số lựa chọn tải lên |
+| Có tải lên, không thay thế | Số hiện có + số tải lên |
+| Formset không có hoặc không hợp lệ | Số hiện có |
+| Còn lại | Số dòng formset có nội dung và không bị xóa |
+
+---
+
+<a id="u125"></a>
+
+### U125 `ReviewScoreCategoryForm.save`
+`submission/interfaces/forms/review.py:221-239` · phương thức · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| điểm hiện có | form | list | trường liên quan có / không thay đổi; giá trị rỗng / có |
+| điểm mới | form | list | có / không có giá trị; có / không có nhãn |
+
+**Output**: hạng mục đã lưu
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Lưu hạng mục |
+| Điểm hiện có thay đổi, giá trị rỗng | Xóa điểm |
+| Điểm hiện có thay đổi, có giá trị | Cập nhật giá trị và nhãn |
+| Điểm hiện có không đổi | Giữ nguyên |
+| Điểm mới có giá trị và nhãn | Tạo điểm |
+| Điểm mới thiếu giá trị hoặc nhãn | Không tạo |
+
+---
+
+<a id="u126"></a>
+
+### U126 `SpeakerSerializer.get_answers`
+`api/serializers/speaker.py:66-79` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj` | tham số | hồ sơ diễn giả | có các câu trả lời đã nạp sẵn |
+| `context["questions"]` | self (context) | list `Question` | không có / rỗng; có câu hỏi dành cho diễn giả; chỉ có câu hỏi dành cho đối tượng khác |
+| tham số `expand` có `answers` | request | — | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có câu hỏi trong context | `[]` |
+| Không mở rộng `answers` | Danh sách pk các câu trả lời của diễn giả cho câu hỏi dành cho diễn giả (có trong context), sắp theo vị trí câu hỏi |
+| Có mở rộng `answers` | Dữ liệu serialize đầy đủ của cùng tập câu trả lời đó, cùng thứ tự |
+
+---
+
+<a id="u127"></a>
+
+### U127 `SubmissionViewSet.get_queryset`
+`api/views/submission.py:258-295` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self | `Event` hoặc `None` | có; không |
+| tham số `expand` | request | — | có / không có `speakers`, `answers`, `speakers.answers` |
+| `self.can_change_submissions` | self | bool | có quyền sửa bài; không |
+| `cfp.request_availabilities` | cấu hình | bool | True; False |
+| cờ `attendee_signup` | cấu hình | bool | True; False |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện | Queryset mặc định của view |
+| Có sự kiện | Queryset các bài người dùng được xem, sắp theo mã bài |
+| Bật cờ `attendee_signup` | Mỗi bài có thêm thông tin trạng thái đăng ký khán giả |
+| Có quyền sửa bài | Nạp kèm review, người review được gán, lời mời |
+| Mở rộng `speakers`, có quyền sửa bài, CfP thu thập lịch rảnh | Nạp kèm lịch rảnh của diễn giả |
+
+---
+
+<a id="u128"></a>
+
+### U128 `CfPFlow.__init__`
+`cfp/flow/flow.py:45-65` · phương thức (khởi tạo) · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `event.cfp.settings["flow"]` | cấu hình | dict | cấu hình tùy biến các bước |
+| bước do plugin đăng ký | tín hiệu `cfp_steps` | danh sách lớp bước, hoặc exception | không có plugin; plugin trả lớp bước; plugin lỗi |
+
+**Output** (trạng thái của đối tượng)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `self.config` là cấu hình đã chuẩn hóa. `steps_dict` chứa các bước mặc định cùng bước của plugin, sắp tăng theo độ ưu tiên, khóa là định danh bước |
+| Luôn luôn | Các bước được nối thành chuỗi: mỗi bước biết bước trước và bước sau; bước đầu không có bước trước, bước cuối không có bước sau |
+| Plugin trả về exception | Ghi cảnh báo, bỏ qua plugin đó, không ném lỗi |
+| Hai bước trùng định danh | Bước đứng sau (ưu tiên lớn hơn) ghi đè trong `steps_dict` |
+
+---
+
+<a id="u129"></a>
+
+### U129 `CfPFlow.update_field_config`
+`cfp/flow/flow.py:149-168` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `step_id` | tham số | str | bước đã có trong cấu hình; bước chưa có |
+| `field_key` | tham số | str | trường đã có cấu hình trong bước; chưa có |
+| `label` | tham số | str hoặc `None` | rỗng; có giá trị |
+| `help_text` | tham số | str hoặc `None` | rỗng; có giá trị |
+| `self.config` | self | dict cấu hình flow | — |
+
+**Output** (cấu hình được lưu lại)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Bước chưa có trong cấu hình | Tạo cấu hình rỗng cho bước đó trước khi xử lý |
+| Trường đã có cấu hình | Ghi `label` nếu `label` khác rỗng; ghi `help_text` nếu `help_text` khác rỗng; giá trị rỗng giữ nguyên giá trị cũ |
+| Trường chưa có cấu hình | Thêm vào cuối danh sách trường của bước một mục `{"key": field_key}`, kèm `label` / `help_text` nếu khác rỗng |
+| Luôn luôn | Cấu hình mới được lưu vào cài đặt CfP của sự kiện |
+
+**Tùy chọn**
+- Ghi chú: hàm chỉ sao chép nông cấu hình, nên các dict lồng bên trong của `self.config` cũng bị sửa theo.
+
+---
+
+<a id="u130"></a>
+
+### U130 `LocaleSet.get`
+`cfp/views/locale.py:17-42` · phương thức (view) · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `?locale=` | request (GET) | str | thuộc danh sách ngôn ngữ hệ thống; không thuộc; không có |
+| `?next=` | request (GET) | str | URL hợp lệ để quay lại; không có |
+| `request.user` | request | `User` | đã đăng nhập; vô danh |
+| hồ sơ diễn giả ở sự kiện hiện tại | DB | `SpeakerProfile` hoặc không có | có; không có; request không gắn sự kiện |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Chuyển hướng tới URL `next` (đã bỏ tham số `locale`), mặc định `/` |
+| `locale` không hợp lệ hoặc không có | Không lưu gì, không đặt cookie |
+| `locale` hợp lệ | Đặt cookie ngôn ngữ = `locale`, thời hạn 10 năm |
+| `locale` hợp lệ, người dùng đã đăng nhập | Lưu `locale` vào tài khoản |
+| `locale` hợp lệ, đã đăng nhập, có hồ sơ diễn giả ở sự kiện | Lưu thêm `locale` vào hồ sơ diễn giả |
+
+---
+
+<a id="u131"></a>
+
+### U131 `parse_attributes`
+`common/components.py:91-113` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `token` | tham số | token template `{% tên a=b c=d %}` | không có thuộc tính; các phần tử dạng `tên=giá_trị` |
+| mỗi phần tử thuộc tính | tham số | str | đúng dạng `tên=giá_trị`; thiếu `=`; có `=` nhưng giá trị rỗng |
+| `props` | tham số | tập tên thuộc tính cho phép | tên thuộc / không thuộc `props` |
+| `slots` | tham số | tập tên slot, mặc định rỗng | rỗng; có |
+| `parser` | tham số | parser template | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có thuộc tính | `{}` |
+| Một phần tử không đúng dạng `tên=giá_trị` (thiếu `=` hoặc giá trị rỗng) | `TemplateSyntaxError` "{% tên %} takes attribute=value pairs, but got '…'." |
+| Tên không thuộc `props` | `TemplateSyntaxError` "… got an unknown attribute '…'. Accepted attributes: <danh sách hoặc none>." kèm " Slots: …." nếu có slot |
+| Một tên xuất hiện hai lần | `TemplateSyntaxError` "… got the attribute '…' twice." |
+| Mọi thuộc tính hợp lệ | Dict tên → biểu thức template đã biên dịch từ giá trị |
+
+---
+
+<a id="u132"></a>
+
+### U132 `get_language_from_query`
+`common/middleware/locale.py:22-38` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tham số `lang` | request (query) | str | không có / rỗng; có trong `supported` (không phân biệt hoa thường); mã hợp lệ theo `validate_language`; cùng tiền tố với một mã hỗ trợ (ví dụ `de-at` khi hỗ trợ `de`); không khớp |
+| `supported` | tham số | list mã ngôn ngữ | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có `lang` | `None` |
+| `lang` (chữ thường) có trong `supported` | Trả mã đó; ghi vào `request.COOKIES` dưới tên cookie ngôn ngữ |
+| `validate_language` trả mã | Trả mã đó; ghi cookie |
+| Có mã hỗ trợ bằng tiền tố hoặc bắt đầu bằng `<tiền tố>-` | Trả mã đầu tiên như vậy; ghi cookie |
+| Không khớp | `None`, không ghi cookie |
+
+---
+
+<a id="u133"></a>
+
+### U133 `_remap_filter`
+`common/receivers.py:65-83` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `param` | tham số | str | `track`; `submission_type`; `tags`; bắt đầu tiền tố câu hỏi; khác |
+| `values` | tham số | list | — |
+| các bảng ánh xạ id cũ → id mới | tham số | dict | câu hỏi có / không ánh xạ được; câu hỏi có / không có bảng lựa chọn |
+
+**Output**: cặp `(tham số mới, giá trị mới)`; giá trị luôn được đổi sang chuỗi
+
+| Điều kiện | Kết quả |
+|---|---|
+| `track` / `submission_type` / `tags` | Giữ tên tham số; giá trị được ánh xạ theo bảng tương ứng |
+| Tham số câu hỏi không ánh xạ được | `(None, [])` |
+| Câu hỏi ánh xạ được, không có bảng lựa chọn | Tham số mới; giữ giá trị |
+| Câu hỏi ánh xạ được, có bảng lựa chọn | Tham số mới; giá trị lựa chọn được ánh xạ |
+| Tham số khác | Giữ nguyên tham số và giá trị |
+
+---
+
+<a id="u134"></a>
+
+### U134 `EventPluginSignal.send`
+`common/signals.py:60-89` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `sender` | tham số | `Event`, rỗng, hoặc kiểu khác | — |
+| các receiver đã kết nối | self | list | rỗng; sender đã ghi nhận là không có receiver; có |
+| trạng thái hoạt động của mỗi receiver | — | bool | theo U105 |
+| `**named` | tham số | dict | truyền cho receiver |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `sender` khác rỗng và không phải `Event` | `ValueError("Sender needs to be an event.")` |
+| Không có receiver | `[]` |
+| Còn lại | List `(receiver, phản hồi)` của các receiver đang hoạt động, sắp theo tên module rồi tên hàm |
+
+---
+
+<a id="u135"></a>
+
+### U135 `CSVSerializer.format_value`
+`common/tables/export.py:136-148` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | bất kỳ | `None`; bool; list / tuple / set; `datetime`; `date` / `time`; kiểu khác |
+| `self.options["list_delimiter"]` | self | str | khóa có trong bảng dấu phân cách; không có (mặc định xuống dòng) |
+
+**Output**: `str`
+
+| Điều kiện | Kết quả |
+|---|---|
+| `None` | `""` |
+| bool | `"Yes"` / `"No"` (đã dịch) |
+| list / tuple / set | Các phần tử định dạng đệ quy, nối bằng dấu phân cách |
+| `datetime` | Chuỗi ISO theo múi giờ sự kiện |
+| `date` / `time` | Chuỗi ISO |
+| Còn lại | `str(value)` |
+
+---
+
+<a id="u136"></a>
+
+### U136 `QuestionColumnMixin._load_all_answers`
+`common/tables/table.py:77-105` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| các dòng của bảng | self | list | rỗng; có |
+| các cột câu hỏi | self | list | không có; có |
+| câu trả lời | DB | `Answer` | thuộc dòng và câu hỏi của bảng / không |
+
+**Output** (`self._answers_cache`)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có dòng | `{}` |
+| Còn lại | Dict 2 tầng: id đối tượng của dòng → (id câu hỏi → câu trả lời); chỉ gồm câu trả lời của các dòng hiện có cho các câu hỏi có cột |
+
+---
+
+<a id="u137"></a>
+
+### U137 `PretalxTable.has_event_permission`
+`common/tables/table.py:163-171` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `permission` | tham số | str hoặc rỗng | rỗng; tên đầy đủ có `.`; tên ngắn |
+| `self.event` | self | `Event` hoặc rỗng | — |
+| `self.user` | self | `User` hoặc rỗng | rỗng; chưa lưu (không `pk`); có |
+| `Meta.model` | self | lớp model | không có; không có `get_perm`; có |
+| quyền của người dùng | DB | — | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Thiếu quyền, sự kiện, người dùng, hoặc người dùng không có `pk` | `False` |
+| Tên ngắn và model không có / không có `get_perm` | `False` |
+| Còn lại | `True` nếu người dùng có quyền (tên đầy đủ, hoặc tên ngắn đổi qua model) trên sự kiện; ngược lại `False` |
+
+---
+
+<a id="u138"></a>
+
+### U138 `PretalxTable.as_values`
+`common/tables/table.py:249-258` · phương thức (generator) · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `exclude_columns` | tham số | iterable tên cột hoặc `None` | `None`; có tên cột trong bảng; có tên không tồn tại |
+| cột xuất | self | list | theo U233 |
+| các dòng | self | list | rỗng; có; bản ghi có / không có `code` |
+
+**Output**: generator các list
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Phần tử đầu: `["ID", tiêu đề các cột xuất không bị loại]` |
+| Mỗi dòng | `[mã định danh, giá trị từng ô của các cột trên]` |
+| Bản ghi có `code` khác rỗng | Mã định danh = `code` |
+| Bản ghi không có `code` | Mã định danh = `pk` |
+| Không có dòng | Chỉ có dòng tiêu đề |
+
+---
+
+<a id="u139"></a>
+
+### U139 `CRUDView.get_url_pattern`
+`common/views/generic.py:628-640` · phương thức lớp · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `url_base` | tham số | str | — |
+| `action` | tham số | str | `list`; `create`; `detail`; `update`; `delete`; khác |
+| `detail_is_update`, `path_converter`, `lookup_field` | lớp | — | `detail_is_update` True / False |
+
+**Output** (`<k>` = `<path_converter:lookup_field>`)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `list` | `"<base>/"` |
+| `create` | `"<base>/new/"` |
+| `detail`, hoặc `update` khi `detail_is_update` | `"<base>/<k>/"` |
+| `update` | `"<base>/<k>/edit/"` |
+| `delete` | `"<base>/<k>/delete/"` |
+| Khác | `None` |
+
+---
+
+<a id="u140"></a>
+
+### U140 `post_create_event`
+`event/domain/event.py:53-84` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | có / không có logo |
+| `user` | tham số | `User` | có / không có nhóm của tổ chức với quyền tất cả sự kiện + sửa cài đặt + sửa bài |
+| `deadline` | tham số | `datetime` hoặc `None` | — |
+| `display_settings` | tham số | dict hoặc rỗng | rỗng; mọi giá trị rỗng; có giá trị khác rỗng |
+
+**Output** (thay đổi DB, trong transaction)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có `deadline` | Hạn CfP = `deadline` theo múi giờ sự kiện |
+| Có giá trị hiển thị khác rỗng | Ghi các khóa đó vào cài đặt hiển thị và lưu |
+| Có logo | Xử lý ảnh logo |
+| Người dùng chưa có quyền đầy đủ | Tạo nhóm "Team <tên sự kiện>" (sửa cài đặt, sửa bài), thêm người dùng, giới hạn nhóm ở sự kiện này |
+| Đã có quyền | Không tạo nhóm |
+
+---
+
+<a id="u141"></a>
+
+### U141 `EventWizardPluginForm.__init__`
+`event/interfaces/forms/event.py:701-735` · phương thức (khởi tạo) · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| plugin đã cài theo nhóm | môi trường | dict nhóm → list plugin | rỗng; có |
+| `copy_from_event` | tham số | `Event` hoặc `None` | `None`; có (plugin còn / không còn cài) |
+
+**Output** (trường của form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có plugin | Form không có trường `plugins` |
+| Có plugin | Trường `plugins` (không bắt buộc) với lựa chọn nhóm theo danh mục |
+| Có sự kiện nguồn | Giá trị đầu = plugin của sự kiện nguồn còn được cài |
+| Không có | Giá trị đầu rỗng |
+
+---
+
+<a id="u142"></a>
+
+### U142 `get_used_placeholders`
+`mail/domain/placeholders.py:372-384` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | bất kỳ | rỗng; chuỗi (có / không có `{tên}`); đối tượng có `data` (ví dụ chuỗi đa ngôn ngữ); dict ngôn ngữ → chuỗi; kiểu khác |
+
+**Output**: tập tên placeholder
+
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | `set()` |
+| Chuỗi | Tên trong các cặp `{…}` (bỏ `{}` rỗng) |
+| Đối tượng có `data` khác rỗng | Kết quả của `data` |
+| Dict | Hợp kết quả của mọi giá trị |
+| Còn lại | `set()` |
+
+---
+
+<a id="u143"></a>
+
+### U143 `CfPEditorMixin._get_ordered_field_keys`
+`orga/views/cfp.py:961-973` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `fields_config` | tham số | list dict | rỗng; có (mục có / không có `key`) |
+| `step_fields` | tham số | iterable khóa | — |
+| `always_required` | tham số | tập hoặc `None` | — |
+
+**Output**: list khóa
+
+| Điều kiện | Kết quả |
+|---|---|
+| `fields_config` rỗng | Các khóa của `step_fields` theo thứ tự |
+| Có cấu hình | Khóa theo thứ tự cấu hình (bỏ mục không có `key`) |
+| — Khóa của bước chưa có trong cấu hình, thuộc `always_required` | Chèn lên đầu |
+| — Khóa chưa có, không bắt buộc | Thêm vào cuối |
+
+---
+
+<a id="u144"></a>
+
+### U144 `TalkUpdate.patch`
+`orga/views/schedule.py:385-415` · phương thức · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `start` | JSON | str ISO hoặc thiếu | thiếu; có |
+| `room` | JSON | id hoặc thiếu | thiếu (dùng phòng hiện tại); phòng hiển thị; phòng không hợp lệ |
+| `end`, `duration` | JSON | — | thiếu; có |
+| `title` | JSON | str | rỗng; có |
+| slot | DB | `TalkSlot` | có bài; giờ nghỉ |
+| yêu cầu lịch rảnh của CfP | DB | bool | — |
+
+**Output**: `JsonResponse`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có `start`, không có phòng hợp lệ | 400 `{"error": "Room unavailable."}` |
+| Có `start` | Dời slot tới giờ / phòng mới |
+| — Giờ nghỉ có `title` khác rỗng | Cập nhật mô tả |
+| Không có `start` | Gỡ slot khỏi lịch |
+| Luôn luôn (khi không lỗi) | Đưa tác vụ cập nhật thay đổi lịch vào hàng đợi; trả dữ liệu slot (U122) kèm cảnh báo (có xét lịch rảnh diễn giả nếu CfP yêu cầu) |
+
+---
+
+<a id="u145"></a>
+
+### U145 `_signup_capacity_warnings`
+`schedule/domain/warnings.py:138-168` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tính năng `attendee_signup` | DB | bool | tắt; bật |
+| phòng / sức chứa phòng | DB | — | không có phòng; sức chứa rỗng / 0; có |
+| bài yêu cầu đăng ký (annotate hoặc tính) | DB | bool | True; False |
+| sức chứa đăng ký của bài | DB | int hoặc `None` | `None`; ≤ sức chứa phòng; > sức chứa phòng |
+
+**Output**: list
+
+| Điều kiện | Kết quả |
+|---|---|
+| Tính năng tắt, không có phòng, hoặc phòng không có sức chứa | `[]` |
+| Bài không yêu cầu đăng ký | `[]` |
+| Sức chứa đăng ký `None` hoặc ≤ sức chứa phòng | `[]` |
+| Còn lại | `[{type: "signup_room_too_small", message: "Room "<tên>" has less space (<phòng>) than the session’s signup capacity (<bài>).", url}]` |
+
+---
+
+<a id="u146"></a>
+
+### U146 `reorder_speakers`
+`submission/domain/submission.py:526-550` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission` | tham số | `Submission` | — |
+| `role_ids` | tham số | list str | rỗng; mọi id thuộc bài; có id không thuộc bài; cùng thứ tự cũ; khác thứ tự |
+| `person`, `orga` | tham số | — | — |
+
+**Output**: `None`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có id không thuộc bài | `ValueError` "Unknown speaker role: '<id>'" |
+| Còn lại | Vị trí mỗi vai trò = chỉ số trong `role_ids`; lưu vị trí |
+| — Thứ tự tên diễn giả đổi | Ghi nhật ký `pretalx.submission.speakers.reorder` với thứ tự cũ và mới |
+| — Không đổi | Không ghi nhật ký |
+
+---
+
+<a id="u147"></a>
+
+### U147 `get_option_count_help_text`
+`submission/validators/question.py:11-28` · hàm · CC 8
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | str | rỗng; có |
+| `min_number`, `max_number` | tham số | int hoặc `None` | `None` / 0; ≥ 1; min = max; min ≠ max |
+
+**Output**: str (đã strip)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có min lẫn max | `text` nguyên vẹn |
+| Có cả hai, bằng nhau | "<text> Please select exactly <n> options." |
+| Có cả hai, khác nhau | "<text> Please select between <min> and <max> options." |
+| Chỉ min | "<text> Please select at least <min> options." |
+| Chỉ max | "<text> Please select at most <max> options." |
+
+---
+
+<a id="u148"></a>
+
+### U148 `SpeakerView.get_context_data`
+`agenda/views/speaker.py:72-98` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| câu trả lời công khai của diễn giả | DB | list `Answer` | rỗng; có câu trả lời |
+| `answer.question.variant` | DB | enum | thuộc nhóm trả lời ngắn; nhóm khác |
+| `answer.question.show_icon` | DB | bool | True; False |
+| `self.speaker.avatar_url` | DB | str | rỗng; có ảnh |
+| `event.cfp.request_avatar` | cấu hình | bool | True; False |
+| `request.user` | request | `User` | — |
+
+**Output** (các khóa thêm vào dict ngữ cảnh)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Câu trả lời thuộc nhóm ngắn và câu hỏi bật biểu tượng | Vào `icon_answers` |
+| Câu trả lời thuộc nhóm ngắn, không bật biểu tượng | Vào `short_answers` |
+| Câu trả lời thuộc nhóm khác | Vào `long_answers` |
+| Có ảnh và CfP bật ảnh đại diện | `show_avatar` truthy, ngược lại falsy |
+| `show_avatar` truthy, hoặc có `short_answers`, hoặc có `icon_answers` | `show_sidebar` truthy, ngược lại falsy |
+| Luôn luôn | `signed_up_codes` = mã các bài mà người dùng đã đăng ký tham dự |
+
+---
+
+<a id="u149"></a>
+
+### U149 `CfPFormMixin._update_cfp_texts`
+`cfp/forms.py:77-90` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `field_name` | tham số | str | trường có trong form; không có |
+| `self.field_configuration` | self | dict tên trường → cấu hình, hoặc rỗng | rỗng; có nhưng không có mục cho trường; có mục cho trường |
+| `help_text` trong cấu hình | cấu hình | str | rỗng; có giá trị |
+| `label` trong cấu hình | cấu hình | str | rỗng; có giá trị |
+| `field.added_help_text` | self | str | không có; có (ví dụ câu giới hạn độ dài) |
+
+**Output** (thuộc tính của trường)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Trường không có trong form, hoặc không có cấu hình | Không thay đổi gì |
+| Cấu hình không có `help_text` | `original_help_text` = `""`; `help_text` giữ nguyên |
+| Cấu hình có `help_text` | `original_help_text` = help text cấu hình; `help_text` = help text cấu hình + " " + `added_help_text`, dạng rich text |
+| Cấu hình có `label` khác rỗng | `label` của trường được thay bằng nhãn cấu hình |
+
+---
+
+<a id="u150"></a>
+
+### U150 `PretalxCeleryExceptionReporter.get_extra_intro`
+`common/exceptions.py:89-99` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.celery_args` | self | bộ giá trị hoặc rỗng | rỗng; không đủ hai phần tử; đúng hai phần tử (`args`, `kwargs`) |
+| `args` | self | iterable hoặc giá trị đơn | rỗng; có phần tử |
+| `kwargs` | self | dict | rỗng; có khóa |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `celery_args` rỗng hoặc không đúng hai phần tử | `""` |
+| `args` khác rỗng | Thêm dòng `"\nTask args: <các phần tử nối bằng ', '>"` |
+| `kwargs` khác rỗng | Thêm dòng `"\nTask kwargs: <kwargs>"` |
+| Cả hai rỗng | `""` |
+
+**Tùy chọn**
+- Ghi chú: `args` là chuỗi sẽ bị nối từng ký tự; `args` chứa phần tử không phải chuỗi gây `TypeError`.
+
+---
+
+<a id="u151"></a>
+
+### U151 `JsonSubfieldMixin.__init__`
+`common/forms/mixins.py:42-56` · phương thức (khởi tạo) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj` | tham số (từ khóa) | đối tượng model hoặc không có | có; không |
+| `self.instance` | self | đối tượng hoặc rỗng | đã có; chưa có |
+| `self.obj` | self | đối tượng hoặc không có | có; không |
+| `Meta.json_fields` | self | dict tên trường → tên trường JSON | — |
+| dữ liệu trong trường JSON | DB | dict hoặc rỗng | có khóa của trường con; không có |
+
+**Output** (trạng thái của form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Form chưa có `instance` và có `obj` | `instance` = `obj` |
+| Form chưa có `instance`, không có `obj`, có `self.obj` | `instance` = `self.obj` |
+| Dữ liệu JSON có khóa của trường con | Giá trị khởi tạo của trường con = giá trị trong JSON |
+| Không có khóa | Giá trị khởi tạo = giá trị mặc định của trường JSON trên model (theo khóa đó) |
+
+---
+
+<a id="u152"></a>
+
+### U152 `FunctionOrderMixin.__init__`
+`common/tables/columns.py:62-85` · phương thức (khởi tạo) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `order_by` | tham số | dict, list/tuple, một phần tử, hoặc rỗng | rỗng / `None`; dict; một chuỗi; một biểu thức; list gồm chuỗi và biểu thức (có thể bọc một hay nhiều lớp `Transform`) |
+
+**Output** (trạng thái cột)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `order_by` rỗng | `order_function_lookup` = `{}`; lớp cha nhận `order_by` như cũ |
+| Dict | `order_function_lookup` = bản sao dict; lớp cha nhận danh sách khóa |
+| Một phần tử không phải list/tuple | Được bọc thành tuple rồi xử lý như danh sách |
+| Phần tử là chuỗi | Giữ nguyên trong danh sách |
+| Phần tử là biểu thức | Lấy tên trường gốc (bỏ qua các lớp `Transform`); `order_function_lookup[tên]` = biểu thức; danh sách nhận tên trường |
+
+---
+
+<a id="u153"></a>
+
+### U153 `TemplateColumn.render`
+`common/tables/columns.py:174-216` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `record`, `value` | tham số | bản ghi, giá trị ô | — |
+| `table.context` | tham số | dict, `Context`, hoặc rỗng | rỗng; dict; `Context` |
+| `bound_column`, `bound_row` | tham số | cột, dòng | — |
+| `self.template_context` | self | dict | rỗng; giá trị là hàm; giá trị thường |
+| `self.extra_context` | self | dict | — |
+| `self.template_code` / `self.template_name` | self | str | có mã template; chỉ có tên template |
+| kết quả render | — | str | chỉ có khoảng trắng; có nội dung |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Template được render với ngữ cảnh gồm: `table`, các khóa của `template_context` (hàm thì gọi với `(record, table)`), bản ghi dưới tên đối tượng ngữ cảnh, `default`, `column`, `record`, `value`, `row_counter`, `extra_context` |
+| Luôn luôn | Nội dung luôn được escape khi render; chế độ escape cũ của ngữ cảnh được khôi phục sau đó |
+| Có `template_code` | Render từ chuỗi mã |
+| Không có | Render từ template theo tên (đã cache) |
+| Kết quả rỗng sau khi bỏ khoảng trắng | `self.placeholder` |
+| Còn lại | Chuỗi HTML đã render |
+
+---
+
+<a id="u154"></a>
+
+### U154 `ActionsColumn._render_button`
+`common/tables/columns.py:330-354` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `action` | tham số | dict | có / không `title`; có / không `icon`; `color` |
+| `record` | tham số | bản ghi | dùng để tính lớp và thuộc tính phụ |
+| `url` | tham số | str hoặc `None` | `None`; URL |
+| `label` | tham số | str hoặc rỗng | rỗng; có |
+
+**Output**: chuỗi HTML
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có `label` | Lớp `btn btn-sm btn-<color>` + lớp phụ; nội dung có nhãn đã escape |
+| Không có `label` | Lớp `table-action` + lớp phụ |
+| Có `title` và có `label` | Thuộc tính `title="<title>"` |
+| Có `title`, không có `label` | Thuộc tính `aria-label`, `data-toggle="tooltip"`, `data-tooltip`, `data-placement="left"` |
+| Không có `title` | Không có thuộc tính tiêu đề |
+| Có `icon` | Biểu tượng đứng đầu nội dung |
+| `url` = `None` | `<button type="button" …>` |
+| Có `url` | `<a href="<url đã escape>" …>` |
+
+---
+
+<a id="u155"></a>
+
+### U155 `ChoiceFilter._grouped_choices`
+`common/tables/filters.py:311-321` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.choices` | self | list lựa chọn `(value, label, group)` | rỗng; không nhóm; cùng nhóm liền nhau; cùng nhóm không liền nhau |
+
+**Output**: list
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có lựa chọn | `[]` |
+| Lựa chọn không có nhóm | Phần tử `(value, label)` |
+| Có nhóm, trùng nhóm của phần tử ngay trước | Thêm `(value, label)` vào nhóm đó |
+| Có nhóm, khác nhóm trước hoặc là phần tử đầu | Phần tử mới `(tên nhóm, [(value, label)])` |
+
+---
+
+<a id="u156"></a>
+
+### U156 `TableFilterSet.values`
+`common/tables/filters.py:506-522` · thuộc tính (cached) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.apply_initials` | self | bool | True; False |
+| `self.data` | request | `QueryDict` | không có tham số lọc nào; có |
+| mỗi bộ lọc | self | — | tham số có trong dữ liệu / không; bộ lọc khả dụng / không |
+
+**Output**: dict tên bộ lọc → giá trị
+
+| Điều kiện | Kết quả |
+|---|---|
+| `apply_initials` và không có tham số nào | Áp giá trị khởi tạo vào dữ liệu trước khi đọc |
+| Có tham số của bộ lọc nhưng bộ lọc không khả dụng | Giá trị = kết quả đọc từ dữ liệu rỗng (bỏ qua tham số) |
+| Còn lại | Giá trị = kết quả đọc từ dữ liệu |
+| Luôn luôn | Gán giá trị vào `value` của từng bộ lọc |
+
+---
+
+<a id="u157"></a>
+
+### U157 `task_cleanup_file`
+`common/tasks.py:54-88` · hàm (tác vụ nền) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `model` | tham số | str | `Answer`, `Cachedfile`, `Event`, `Profilepicture`, `Resource`, `Speakerinformation`, `Submission`, `User`; tên khác |
+| `pk`, `field` | tham số | — | bản ghi còn / đã xóa |
+| `path` | tham số | str | trùng file bản ghi đang dùng; khác; file còn / không còn trên đĩa |
+| xóa file | môi trường | — | thành công; `OSError` |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `model` không trong danh sách | Không làm gì |
+| Bản ghi còn và trường file vẫn trỏ tới `path` | Không xóa |
+| File tại `path` không còn | Không làm gì |
+| Còn lại | Xóa file khỏi kho lưu trữ |
+| Xóa lỗi | Ghi log "Deleting file … failed.", không ném lỗi |
+
+---
+
+<a id="u158"></a>
+
+### U158 `datetimerange`
+`common/templatetags/datetimerange.py:48-74` · hàm (filter template) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `start` | tham số | `datetime` hoặc rỗng | — |
+| `end` | tham số | `datetime` hoặc rỗng | rỗng; cùng ngày với `start` (theo múi giờ hiện tại); khác ngày |
+| múi giờ hiện tại | môi trường | tz | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Cả hai rỗng | `""` |
+| Không có `end` | Ngày giờ ngắn của `start` |
+| Cùng ngày | `<span class="timerange-block">ngày giờ bắt đầu–giờ kết thúc</span>` (dấu `–` không khoảng trắng) |
+| Khác ngày | `<span class="timerange-block">ngày giờ bắt đầu – ngày giờ kết thúc</span>` |
+
+---
+
+<a id="u159"></a>
+
+### U159 `daterange_es`
+`common/text/daterange.py:37-59` · hàm · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `date_from`, `date_to` | tham số | `date` | cùng ngày; cùng tháng khác ngày; cùng năm khác tháng; khác năm |
+| ngôn ngữ hiện tại | môi trường | — | tiếng Tây Ban Nha (tên tháng) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Cùng ngày | Ngày theo `DATE_FORMAT` |
+| Cùng tháng | `"<d1> - <d2> de <Tháng> de <năm>"` |
+| Cùng năm, khác tháng | `"<d1> de <Tháng1> - <d2> de <Tháng2> de <năm>"` |
+| Khác năm | `""` |
+
+---
+
+<a id="u160"></a>
+
+### U160 `Button.__init__`
+`common/ui.py:23-55` · phương thức (khởi tạo) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `label`, `color`, `size`, `_type` | tham số | str | rỗng (dùng mặc định của lớp); có |
+| `icon` | tham số | str hoặc `None` | `None`; `""`; có |
+| `name`, `value`, `extra_classes`, `_id` | tham số | — | bất kỳ |
+
+**Output** (thuộc tính của nút)
+
+| Điều kiện | Kết quả |
+|---|---|
+| `label` / `color` / `size` / `_type` khác rỗng | Dùng giá trị truyền vào |
+| Rỗng | Dùng mặc định của lớp |
+| `icon` khác rỗng | Dùng `icon` |
+| `icon` = `""` | Dùng icon mặc định của lớp |
+| `icon` = `None` | `None` (không có icon) |
+| Luôn luôn | `name`, `value`, `extra_classes`, `id` giữ nguyên; `template_context` liệt kê 9 khóa đưa vào template |
+
+---
+
+<a id="u161"></a>
+
+### U161 `OrgaTableMixin.get_paginate_by`
+`common/views/generic.py:672-686` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.table_class` | self | lớp hoặc rỗng | có; không |
+| `self._table_page_size` | self | int, rỗng, hoặc chưa đặt | chưa đặt; rỗng; có (ngoài / trong giới hạn) |
+| số dòng yêu cầu trên URL | request | int hoặc rỗng | — |
+| `self.paginate_by` | self | int hoặc rỗng | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có lớp bảng và chưa đặt `_table_page_size` | `None` (bảng tự phân trang) |
+| Còn lại | Giá trị đầu tiên khác rỗng theo thứ tự: số dòng yêu cầu → số đã lưu (giới hạn trong khoảng cho phép) → `paginate_by` → `DEFAULT_PAGINATION` |
+
+---
+
+<a id="u162"></a>
+
+### U162 `OrgaTableMixin.get_table_pagination`
+`common/views/generic.py:712-728` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `table.is_dragsort` | tham số | bool | True; False |
+| tham số `paginate` | request | str | `"0"`; khác |
+| `self.is_table_print` | self | bool | True; False |
+| cấu hình phân trang của lớp cha | self | dict hoặc False | — |
+| người dùng | request | `User` | đã đăng nhập; ẩn danh |
+| số dòng yêu cầu trên URL | request | int hoặc rỗng | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Bảng kéo thả | `False` |
+| Đang in và `paginate=0` | `False` |
+| Còn lại | Cấu hình phân trang của lớp cha |
+| Có phân trang, đã đăng nhập, có số dòng yêu cầu | Lưu số dòng vào tùy chọn `tables.<tên bảng>.page_size` của người dùng |
+
+---
+
+<a id="u163"></a>
+
+### U163 `AsyncFileDownloadMixin.handle_async_download`
+`common/views/mixins.py:548-566` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tham số `cached_file` | request | str | không có; id không hợp lệ; id không tồn tại; file tồn tại nhưng thuộc phiên khác / không có nội dung; file hợp lệ của phiên |
+| tham số `async_id` | request | str | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `cached_file` hợp lệ | Phản hồi tải file |
+| `cached_file` có nhưng không hợp lệ | Thông báo lỗi "Export file not found. Please try again."; chuyển hướng tới trang lỗi |
+| Có `async_id` | Kết quả kiểm tra tác vụ (U063) |
+| Không có cả hai | Bắt đầu tác vụ tải mới |
+
+---
+
+<a id="u164"></a>
+
+### U164 `AsyncTaskProgressMixin._check_task_progress`
+`common/views/mixins.py:719-748` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tham số `async_id` | request | str | phải có |
+| trạng thái tác vụ | Celery | — | chưa xong (`PROGRESS` có thông tin dict / trạng thái khác); xong thành công; xong thất bại |
+| header `HX-Request` | request | str | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Xong thành công | Xử lý kết quả; chuyển hướng tới URL thành công |
+| Xong thất bại | Thông báo lỗi; chuyển hướng tới URL lỗi |
+| — HTMX | Chuyển hướng kiểu HTMX |
+| — Không HTMX | Chuyển hướng thường |
+| Chưa xong | Ngữ cảnh gồm `async_id`, `back_url`, `async_task_title`; thêm các khóa tiến độ nếu trạng thái `PROGRESS` với thông tin dict |
+| — HTMX | Fragment tiến độ |
+| — Không HTMX | Trang tiến độ |
+
+---
+
+<a id="u165"></a>
+
+### U165 `custom_domain_points_to_site`
+`event/validators/event.py:114-146` · hàm · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str (URL `https://…`) | rỗng; có |
+| `SITE_HOST` | cấu hình | str | rỗng; có |
+| `custom_resolution` | tham số | (tên chuẩn, tập IP) hoặc `None` | `None` (tự phân giải, có thể lỗi); có |
+| phân giải DNS của `SITE_HOST` | mạng | — | thành công; lỗi |
+
+**Output**: `True` = không cần cảnh báo
+
+| Điều kiện | Kết quả |
+|---|---|
+| `value` rỗng hoặc `SITE_HOST` rỗng | `True` |
+| Không phân giải được tên miền riêng | `True` |
+| Không phân giải được `SITE_HOST` | Ghi log cảnh báo; `True` |
+| Cùng tên chuẩn (CNAME) hoặc có IP chung | `True` |
+| Còn lại | `False` |
+
+---
+
+<a id="u166"></a>
+
+### U166 `ReviewAssignmentForm.__init__`
+`orga/forms/review.py:36-70` · phương thức (khởi tạo) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `review_mapping` | tham số | dict hoặc rỗng | — |
+| `reviewers` | tham số | QuerySet hoặc `None` | `None`; có |
+| `submissions` | tham số | QuerySet hoặc `None` | `None`; có |
+| nhóm review của sự kiện | DB | list `Team` | giới hạn track / không giới hạn |
+
+**Output** (trạng thái form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `review_mapping` = giá trị truyền vào hoặc `{}` |
+| `reviewers` = `None` | Người review của sự kiện, theo tên |
+| `submissions` = `None` | Bài của sự kiện, theo tiêu đề |
+| Nhóm giới hạn track | Thành viên được thêm vào `reviewers_by_track[track]` cho từng track |
+| Nhóm không giới hạn | Thành viên được thêm vào `reviewers_by_track[None]` |
+
+---
+
+<a id="u167"></a>
+
+### U167 `AddSpeakerForm.__init__`
+`orga/forms/submission.py:96-133` · phương thức (khởi tạo) · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | số ngôn ngữ có tên < 2; ≥ 2 |
+| `submission` | tham số | `Submission` hoặc `None` | — |
+| `standalone` | tham số | bool | True; False |
+| form đã gửi | — | — | đã gửi (bound); chưa |
+| biến thể thư mời đã lưu | self | dict ngôn ngữ → `{subject, text}` | có cho ngôn ngữ sự kiện; không |
+
+**Output** (cấu hình form)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `created_profile` = False; ô chọn diễn giả tìm kiếm qua URL tìm diễn giả của sự kiện |
+| `standalone` | Không cho chọn diễn giả đã có (ghi chú "This speaker already exists."); mặc định gửi lời mời; mẫu = lời mời diễn giả độc lập |
+| Không `standalone` | Mẫu = lời mời diễn giả mới |
+| Sự kiện < 2 ngôn ngữ | Bỏ trường `locale` |
+| ≥ 2 ngôn ngữ | `locale` có lựa chọn các ngôn ngữ, mặc định ngôn ngữ sự kiện |
+| Form chưa gửi | Tiêu đề và nội dung thư mời mặc định = biến thể đã lưu, không có thì render từ mẫu (U359) |
+
+---
+
+<a id="u168"></a>
+
+### U168 `AddSpeakerForm._resolve_speaker`
+`orga/forms/submission.py:241-257` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `speaker` | form | `SpeakerProfile` hoặc khác | là hồ sơ; khác |
+| `email` | form | str | rỗng; trùng hồ sơ có sẵn trong sự kiện; mới |
+| `name`, `locale` | form | str | — |
+| `user` | tham số | `User` | người thực hiện |
+
+**Output**: `SpeakerProfile`
+
+| Điều kiện | Kết quả |
+|---|---|
+| `speaker` là hồ sơ | Hồ sơ đó |
+| Email trùng hồ sơ có sẵn | Hồ sơ có sẵn |
+| Còn lại | Hồ sơ mới (tên, email, ngôn ngữ; rỗng thành `None`), ghi nhật ký bởi `user`; `created_profile` = True |
+
+---
+
+<a id="u169"></a>
+
+### U169 `QuestionView.get_context_data`
+`orga/views/cfp.py:383-413` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ngữ cảnh lớp cha | self | dict | có / không có `form` |
+| `self.action` | self | str | `list`; `detail`; khác |
+| quyền tạo | self | bool | — |
+| `self.object` | self | `Question` hoặc rỗng | — |
+
+**Output**: dict ngữ cảnh
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có `form` | Thêm `formset` (lựa chọn của câu hỏi) |
+| `list` | Thêm `tablist` (nhãn theo đối tượng), `tables`; có quyền tạo thì thêm `create_url` |
+| Có câu hỏi | Thêm tóm tắt câu trả lời theo phạm vi bài và diễn giả; `grouped_answers_json` |
+| Có câu hỏi và `detail` | Thêm `base_search_url`, `filterset`, `filter_table_name` |
+
+---
+
+<a id="u170"></a>
+
+### U170 `EventLive.post`
+`orga/views/event.py:228-253` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `action` | request (POST) | str | `activate`; khác |
+| sự kiện công khai | DB | bool | True; False |
+| kết quả kích hoạt | — | — | có lỗi; thành công (kèm thông báo phụ) |
+
+**Output**: chuyển hướng tới trang quản trị sự kiện, kèm thông báo
+
+| Điều kiện | Kết quả |
+|---|---|
+| `activate`, đã công khai | "This event was already live." |
+| `activate`, chưa công khai, kích hoạt lỗi | Thông báo lỗi (các lỗi render Markdown); sự kiện vẫn ẩn |
+| `activate`, chưa công khai, thành công | Sự kiện công khai; "This event is now public." + các thông báo phụ |
+| Khác, đang ẩn | "This event was already hidden." |
+| Khác, đang công khai | Ẩn sự kiện; "This event is now hidden." |
+
+---
+
+<a id="u171"></a>
+
+### U171 `BulkReview.post`
+`orga/views/review.py:341-375` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `_submission` | request (POST) | str | mã bài trong danh sách; không có |
+| request HTMX | request | bool | có; không |
+| review sẵn có của người dùng | DB | `Review` hoặc rỗng | — |
+| dữ liệu form | request | — | hợp lệ (có / không thay đổi); không hợp lệ |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không tìm thấy bài, HTMX | 404 |
+| Không tìm thấy bài, thường | Thông báo lỗi lưu; chuyển hướng về trang hiện tại |
+| Hợp lệ | Lưu nếu có thay đổi |
+| — Thường | "saved"; chuyển hướng về trang hiện tại |
+| — HTMX | Fragment dòng với trạng thái `saved` |
+| Không hợp lệ, thường | Thông báo lỗi; chuyển hướng |
+| Không hợp lệ, HTMX | Fragment dòng với trạng thái `error` |
+
+---
+
+<a id="u172"></a>
+
+### U172 `TalkList.post`
+`orga/views/schedule.py:311-338` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `start` | JSON | str ISO hoặc thiếu | thiếu (dùng giờ bắt đầu sự kiện); có |
+| `end`, `duration` | JSON | str ISO, số | thiếu; có |
+| `room` | JSON | id hoặc `{id}` | thiếu; phòng hiển thị; phòng ẩn / không tồn tại |
+| `slot_type`, `title` | JSON | str | thiếu (`break`); có |
+
+**Output**: `JsonResponse`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có phòng hợp lệ | 400 `{"error": "Room unavailable."}` |
+| Còn lại | Tạo slot trong lịch nháp với loại, phòng, giờ, mô tả = `title`; đưa tác vụ cập nhật thay đổi lịch vào hàng đợi; trả dữ liệu slot |
+
+---
+
+<a id="u173"></a>
+
+### U173 `UserEventPreferences._retrieve_parent`
+`person/models/preferences.py:46-71` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `path` | tham số | str dạng `a.b.c` | 1 cấp; nhiều cấp |
+| `create` | tham số | bool | True; False (mặc định) |
+| khóa trung gian trong `preferences` | self | — | là dict; tồn tại nhưng không phải dict; không tồn tại |
+
+**Output**: `(dict cha, khóa cuối)`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Mọi khóa trung gian là dict | `(dict cha, khóa cuối)` |
+| Gặp khóa không phải dict, `create` | `TypeError` "Key '<đường dẫn>' is a leaf node; cannot assign new keys" |
+| Gặp khóa không phải dict, không `create` | `(None, khóa cuối)` |
+| Gặp khóa không tồn tại, `create` | Tạo dict rỗng và đi tiếp |
+| Gặp khóa không tồn tại, không `create` | `(None, khóa cuối)` |
+
+---
+
+<a id="u174"></a>
+
+### U174 `merged_speaker_availabilities`
+`schedule/domain/availability.py:24-53` · hàm · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `schedule` | tham số | `Schedule` | — |
+| slot có bài | DB | list | rỗng; có |
+| số diễn giả của bài có lịch rảnh | DB | int | 0; 1; ≥ 2 |
+
+**Output**: dict `{id slot: [Availability]}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không diễn giả nào có lịch rảnh | `[]` |
+| Một diễn giả có lịch rảnh | Hợp các khoảng rảnh của người đó |
+| Nhiều diễn giả có lịch rảnh | Giao các khoảng rảnh của họ |
+
+---
+
+<a id="u175"></a>
+
+### U175 `build_slot_vevent`
+`schedule/domain/ical.py:25-51` · hàm · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `slot` | tham số | `TalkSlot` | đủ giờ bắt đầu, giờ kết thúc, phòng, bài; thiếu một trong số đó |
+| `calendar` | tham số | `icalendar.Calendar` | — |
+| `creation_time` | tham số | datetime hoặc `None` | `None` (bây giờ, UTC); có |
+| `netloc` | tham số | str hoặc `None` | `None` (theo sự kiện); có |
+
+**Output**: `None`; `calendar` có thêm VEVENT
+
+| Điều kiện | Kết quả |
+|---|---|
+| Slot thiếu thông tin | Không thêm gì |
+| Còn lại | VEVENT: `summary` "<tiêu đề> - <tên diễn giả>", `dtstamp`, `location` tên phòng, `uid` `pretalx-<slug>-<mã><hậu tố slot>@<netloc>`, `dtstart` / `dtend` giờ địa phương, `description` tóm tắt, `url` trang công khai; chuỗi đã bỏ ký tự điều khiển |
+
+---
+
+<a id="u176"></a>
+
+### U176 `TalkSlot.clean`
+`schedule/models/slot.py:138-154` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `start`, `end` | self | datetime hoặc `None` | trong khoảng sự kiện; ngoài; `start > end` |
+| phòng | self | `Room` hoặc `None` | không có; hiển thị; ẩn |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có lỗi | `ValidationError` dict theo trường (gộp tất cả): `start` / `end` ngoài sự kiện (U177); `end` thêm lỗi thứ tự giờ; `room` = lỗi "phòng bị ẩn" |
+| Không lỗi | `None` |
+
+---
+
+<a id="u177"></a>
+
+### U177 `validate_slot_within_event`
+`schedule/validators/slot.py:8-14` · hàm · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | datetime hoặc `None` | `None`; `< from`; `= from`; trong khoảng; `= to`; `> to` |
+| `event` | tham số | `Event` hoặc `None` | `None`; có (`datetime_from` / `datetime_to` có hoặc `None`) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `value` hoặc `event` rỗng | `None` |
+| Có `from` và `value < from` | `ValidationError` "Scheduled times cannot be before the event starts." |
+| Có `to` và `value > to` | `ValidationError` "Scheduled times cannot be after the event ends." |
+| Còn lại (kể cả đúng bằng biên) | `None` |
+
 ---
+
+<a id="u178"></a>
+
+### U178 `InfoForm.clean_additional_speaker`
+`submission/interfaces/forms/submission.py:284-308` · phương thức · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `additional_speaker` | form | list email | rỗng; có |
+| bài | self | `Submission` | chưa lưu; đã lưu |
+| lời mời sẵn có của bài | DB | list email | email đã mời (so không phân biệt hoa thường) / chưa |
+| số diễn giả hiện có, số lời mời chờ | DB | int | — |
+| giới hạn diễn giả (U310) | DB | int | tổng ≤ giới hạn; > giới hạn |
 
-### #128 `CfPFlow.__init__` — `src/pretalx/cfp/flow/flow.py:45-65` (CC 8)
+**Output**: list email
 
-- **Mục đích:** Dựng danh sách bước CfP của một sự kiện: bước mặc định cộng bước do plugin đăng ký, sắp theo ưu tiên, rồi nối thành danh sách liên kết.
-- **Đầu vào:** `event`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy cấu hình `flow` từ `event.cfp.settings` và chuẩn hóa qua `get_config` (dòng 46–48).
-  - **R2.** Khởi tạo các bước mặc định (dòng 50).
-  - **R3.** Gửi tín hiệu `cfp_steps`. Phản hồi là exception thì ghi cảnh báo và bỏ qua. Phản hồi hợp lệ thì thêm các lớp bước (dòng 51–55).
-  - **R4.** Sắp các bước theo `priority` (dòng 56).
-  - **R5.** Lập `steps_dict` theo định danh, giữ thứ tự (dòng 57–59).
-  - **R6.** Nối các bước thành danh sách liên kết `_previous` / `_next` (dòng 60–65).
-- **Trường hợp biên:** plugin lỗi không làm hỏng việc dựng flow (R3). Bước trùng định danh: bước sau ghi đè trong `steps_dict` (dòng 59).
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | Danh sách rỗng |
+| Bài chưa lưu | Kiểm tra giới hạn với hiện có = 1, chờ = 0, thêm = số email |
+| Bài đã lưu | Kiểm tra giới hạn với hiện có, chờ thực tế, thêm = số email chưa được mời |
+| — Không có email mới | Không kiểm tra |
+| Vượt giới hạn | `ValidationError` (U310) |
+| Còn lại | Danh sách email |
 
 ---
 
-### #129 `CfPFlow.update_field_config` — `src/pretalx/cfp/flow/flow.py:149-168` (CC 8)
+<a id="u179"></a>
 
-- **Mục đích:** Cập nhật nhãn và help text của một trường trong cấu hình bước CfP, hoặc thêm mới cấu hình trường nếu chưa có.
-- **Đầu vào:** `step_id`, `field_key`, `label=None`, `help_text=None`.
-- **Tác dụng phụ:** ghi cấu hình qua `save_config`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Sao chép cấu hình bằng `self.config.copy()` và đảm bảo bước `step_id` tồn tại (dòng 150–151).
-  - **R2.** Tìm cấu hình trường theo `key` (dòng 153).
-  - **R3.** Trường đã có: chỉ ghi `label` nếu truthy, chỉ ghi `help_text` nếu truthy (dòng 155–159). Giá trị rỗng không xóa giá trị cũ.
-  - **R4.** Trường chưa có: tạo cấu hình mới với `key`, thêm `label` và `help_text` nếu truthy, rồi nối vào danh sách (dòng 160–166).
-  - **R5.** Lưu cấu hình (dòng 168).
-- **Trường hợp biên:** `label=""` trên trường có sẵn không thay đổi nhãn.
-- **Ghi chú:** `.copy()` chỉ sao chép nông. Các dict lồng bên trong (ví dụ `config["steps"][step_id]`) vẫn là đối tượng chung với `self.config`. Sửa phần lồng bên trong vẫn làm đổi `self.config`, dù hàm có sao chép.
+### U179 `SpeakerOrgaSerializer.__init__`
+`api/serializers/speaker.py:115-124` · phương thức (khởi tạo) · CC 6
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self (context) | `Event` hoặc `None` | có; không |
+| `self.fields` | self | dict trường | có / không có `avatar`, `availabilities` |
+| `cfp.request_avatar`, `cfp.require_avatar` | cấu hình | bool | không thu thập; thu thập tùy chọn; bắt buộc |
+| `cfp.request_availabilities`, `cfp.require_availabilities` | cấu hình | bool | tương tự |
 
-### #130 `LocaleSet.get` — `src/pretalx/cfp/views/locale.py:17-42` (CC 8)
+**Output** (thay đổi tập trường của serializer, xét riêng từng trường `avatar` và `availabilities`)
 
-- **Mục đích:** Đổi ngôn ngữ giao diện: lưu vào người dùng và hồ sơ diễn giả, đặt cookie ngôn ngữ, rồi chuyển về trang trước.
-- **Đầu vào:** `request` với tham số `locale` trong GET.
-- **Đầu ra:** `HttpResponseRedirect` tới `next` hoặc `/`.
-- **Tác dụng phụ:** lưu `user.locale`; lưu `profile.locale` nếu có hồ sơ diễn giả; đặt cookie có hạn 10 năm.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chuyển hướng về `next` (bỏ tham số `locale`), mặc định `/` (dòng 18).
-  - **R2.** Chỉ xử lý khi `locale` nằm trong `settings.LANGUAGES` (dòng 20–21). Giá trị khác bị bỏ qua.
-  - **R3.** Người dùng đã đăng nhập: lưu `locale` vào user. Nếu sự kiện có hồ sơ diễn giả thì lưu `locale` vào hồ sơ (dòng 22–28).
-  - **R4.** Đặt cookie ngôn ngữ với hạn 10 năm; dùng `datetime.now(UTC)` nếu có, nếu không thì `utcnow()` (dòng 30–41).
-- **Trường hợp biên:** locale không hợp lệ: không lưu, không đặt cookie, vẫn chuyển hướng.
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện, hoặc serializer không có trường đó | Không thay đổi |
+| CfP không thu thập trường đó | Trường bị xóa khỏi serializer |
+| CfP bắt buộc trường đó | Trường được đặt `required = True` |
+| CfP thu thập nhưng không bắt buộc | Giữ nguyên |
 
 ---
 
-### #202 `ProfileStep.set_data` — `src/pretalx/cfp/flow/steps.py:427-438` (CC 5)
+<a id="u180"></a>
 
-- **Mục đích:** Lưu hành động ảnh đại diện (`avatar_action`) vào session để widget dựng lại đúng trạng thái khi form được tạo lại.
-- **Đầu vào:** `data`.
-- **Tác dụng phụ:** ghi `cfp_session["data"][identifier]["avatar_action"]`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `super().set_data(data)` (dòng 428).
-  - **R2.** Chỉ xử lý khi request có và là POST (dòng 433).
-  - **R3.** Chỉ lưu khi `avatar_action` có giá trị và khác `"keep"` (dòng 434–435). `keep` không cần lưu.
-- **Trường hợp biên:** không có `avatar_action` trong POST: không lưu.
+### U180 `SubmissionSerializer.get_tags`
+`api/serializers/submission.py:268-277` · phương thức · CC 6
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj.tags` | DB | list `Tag` | rỗng; có tag công khai; có tag nội bộ |
+| `context["public_tags"]` | self (context) | bool, mặc định True | True; False |
+| tham số `expand` có `tags` | request | — | có; không |
 
-### #227 `InfoStep.get_form_initial` — `src/pretalx/cfp/flow/steps.py:65-75` (CC 4)
+**Output**
 
-- **Mục đích:** Điền giá trị ban đầu cho `submission_type` và `track` từ tham số URL.
-- **Đầu vào:** GET của request (`submission_type`, `track`).
-- **Đầu ra:** dict giá trị ban đầu.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi trường trong (`submission_type`, `track`): nếu có tham số thì lấy phần trước dấu `-` và chuyển thành số nguyên (dòng 68–71).
-  - **R2.** Tìm đối tượng cùng sự kiện với `pk` đó; nếu có thì đưa vào kết quả (dòng 72–74).
-  - **R3.** Lỗi `AttributeError`, `ValueError`, `TypeError` bị bỏ qua (dòng 70). Giá trị sai không làm lỗi trang.
-- **Trường hợp biên:** `track=abc` bỏ qua. `track=5-foo` dùng `5`. `track` của sự kiện khác bị bỏ qua.
+| Điều kiện | Kết quả |
+|---|---|
+| `public_tags` = True | Chỉ lấy các tag công khai |
+| `public_tags` = False | Lấy mọi tag |
+| Không mở rộng `tags` | Danh sách pk của các tag được lấy |
+| Có mở rộng `tags` | Dữ liệu serialize của các tag được lấy |
 
 ---
 
-### #262 `TemplateFlowStep.get_context_data` — `src/pretalx/cfp/flow/base.py:113-126` (CC 3)
+<a id="u181"></a>
 
-- **Mục đích:** Dựng ngữ cảnh cho template của bước CfP.
-- **Đầu vào:** `**kwargs`.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `setdefault` các khóa `step`, `event`, `prev_url`, `next_url`, `cfp_flow` (dòng 114–125). Giá trị đã truyền vào được giữ nguyên.
-  - **R2.** `cfp_flow` là danh sách các bước áp dụng được với request hiện tại (dòng 118–125).
-- **Ghi chú:** `kwargs.setdefault("prev_url", self.get_prev_url(...))` và `kwargs.setdefault("next_url", self.get_next_url(...))` đều tính giá trị trước khi gọi `setdefault`. Hai hàm `get_prev_url` và `get_next_url` luôn được gọi, kể cả khi `prev_url` hoặc `next_url` đã được truyền vào.
+### U181 `FeedbackViewSet.get_queryset`
+`api/views/feedback.py:72-91` · phương thức · CC 6
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.user` | request | `User` | vô danh; đã đăng nhập |
+| `self.event` | self | `Event` | — |
+| tham số `expand` | request | danh sách trường | rỗng; có `submission`; có `speaker`; có `submission.track` / `submission.submission_type` |
 
-### #263 `ProfileView.profile_form` — `src/pretalx/cfp/views/user.py:103-115` (CC 3)
+**Output**
 
-- **Mục đích:** Tạo form hồ sơ diễn giả cho trang hồ sơ.
-- **Decorator:** `@context`, `@cached_property`.
-- **Đầu ra:** `SpeakerProfileForm`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form được gắn dữ liệu POST và file chỉ khi `is_form_bound(request, "profile")` đúng (dòng 104, 113–114).
-  - **R2.** `read_only = not self.can_edit_speaker` (dòng 108).
-  - **R3.** `field_configuration` lấy từ cấu hình bước `profile` (dòng 110–112).
-  - **R4.** `with_email=False`, nên form không hiển thị email (dòng 109).
+| Điều kiện | Kết quả |
+|---|---|
+| Người dùng vô danh | Queryset rỗng |
+| Còn lại | Queryset phản hồi của các bài thuộc sự kiện. Tập bản ghi không phụ thuộc `expand`; `expand` chỉ quyết định dữ liệu liên quan được nạp kèm (bài, loại bài, track, người dùng và ảnh của diễn giả) |
 
 ---
 
-### #264 `SubmissionConfirmView.dispatch` — `src/pretalx/cfp/views/user.py:336-343` (CC 3)
+<a id="u182"></a>
 
-- **Mục đích:** Chặn người không được phép xác nhận bài nộp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Người dùng vô danh: chuyển tới đăng nhập (dòng 337–338).
-  - **R2.** Không có quyền `submission.is_speaker_submission` trên bài: hiển thị trang lỗi xác nhận (dòng 339–342).
-  - **R3.** Còn lại: chuyển cho `dispatch` của lớp cha (dòng 343).
+### U182 `RequestRequire.get_help_text`
+`cfp/forms.py:160-181` · phương thức tĩnh · CC 6
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | str hoặc `None` | rỗng; có giá trị |
+| `min_length` | tham số | int hoặc `None` | rỗng (`None` hoặc 0); ≥ 1 |
+| `max_length` | tham số | int hoặc `None` | rỗng (`None` hoặc 0); ≥ 1 |
+| `count_in` | tham số | str, mặc định `"chars"` | `"chars"`; `"words"`; giá trị khác |
 
-### #265 `SubmissionsEditView.signup_enabled` — `src/pretalx/cfp/views/user.py:499-504` (CC 3)
+**Output**
 
-- **Mục đích:** Cho biết bài có mở đăng ký khán giả trên trang chỉnh sửa hay không.
-- **Decorator:** `@context`, `@cached_property`. Giá trị được cache trên đối tượng view.
-- **Đầu ra:** giá trị truthy khi cả ba điều kiện đúng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Sự kiện bật feature flag `attendee_signup` (dòng 501).
-  - **R2.** Bài yêu cầu đăng ký `requires_signup` (dòng 502).
-  - **R3.** Trạng thái bài thuộc `SubmissionStates.accepted_states` (dòng 503).
-- **Ghi chú:** hàm trả về giá trị của biểu thức `and`, không phải bool thuần.
+| Điều kiện | Kết quả |
+|---|---|
+| `min_length` và `max_length` đều rỗng | Trả về `text` nguyên vẹn (kể cả `None`) |
+| Có giới hạn, `count_in` không phải `"chars"`/`"words"` | `KeyError` |
+| Có cả min và max | `text` + " " + "Please write between {min} and {max} characters." (hoặc "… words.") |
+| Chỉ có min | `text` + " " + "Please write at least {min} characters." (hoặc "… words.") |
+| Chỉ có max | `text` + " " + "Please write at most {max} characters." (hoặc "… words.") |
+| Có giới hạn, `text` rỗng | Chỉ có câu hướng dẫn, không có khoảng trắng đầu |
 
 ---
 
-### #322 `EventStartpage.access_code` — `src/pretalx/cfp/views/event.py:51-56` (CC 2)
+<a id="u183"></a>
 
-- **Mục đích:** Tìm mã truy cập người nộp từ tham số `access_code` trên URL.
-- **Decorator:** `@context`, `@cached_property`.
-- **Đầu ra:** một bản ghi `SubmitterAccessCode` khớp không phân biệt hoa thường (qua `.first()`, dòng 56), hoặc `None` khi không có tham số hoặc không tìm thấy mã.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có tham số `access_code`: trả `None` (dòng 52–53, nhánh `if code:` không đúng).
-  - **R2.** Có tham số: lọc `submitter_access_codes` của sự kiện hiện tại theo `code__iexact`, lấy bản ghi đầu tiên (dòng 54–56).
-  - **R3.** Có tham số nhưng không có mã nào khớp: trả `None`, vì `.first()` trả `None` khi queryset rỗng.
-- **Trường hợp biên:** mã khớp không phân biệt hoa thường. Nếu có nhiều mã khớp, chỉ trả mã đầu tiên theo thứ tự mặc định của queryset.
+### U183 `RequestRequire.validate_tag_count`
+`cfp/forms.py:217-225` · phương thức tĩnh (validator) · CC 6
 
----
+**Input**
 
-### #323 `DeleteAccountView.post` — `src/pretalx/cfp/views/user.py:635-642` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | list / queryset tag, hoặc `None` | số thẻ `n`; rỗng có `n` = 0 |
+| `min_number` | tham số | int hoặc `None` | rỗng (không giới hạn); ≥ 1 |
+| `max_number` | tham số | int hoặc `None` | rỗng (không giới hạn); ≥ 1 |
 
-- **Mục đích:** Xóa (vô hiệu hóa) tài khoản người dùng khi xác nhận rõ ràng.
-- **Đầu vào:** `request`, `event`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `really` trong POST: vô hiệu hóa tài khoản, đăng xuất, báo thành công, chuyển về trang gốc của sự kiện (dòng 636–640).
-  - **R2.** Không có `really`: báo lỗi yêu cầu tick hộp xác nhận, chuyển về trang tài khoản với `?really` (dòng 641–642).
-- **Tác dụng phụ:** `deactivate_user` vô hiệu hóa tài khoản; `logout` xóa session.
+**Output**
 
-## Đợt 3 — `common/tables/table.py` (13 unit trong mẫu 400)
+| Điều kiện | Kết quả |
+|---|---|
+| (min rỗng hoặc `n ≥ min`) và (max rỗng hoặc `n ≤ max`) | Không lỗi |
+| min có giá trị và `n < min`, hoặc max có giá trị và `n > max` | `ValidationError`: câu hướng dẫn số thẻ ("Please select between {min} and {max} tags.", "… exactly {n} tags.", "… at least …", "… at most …") + " You selected {n} tags." |
 
-Nguồn mã: `src/pretalx/common/tables/table.py` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Tùy chọn**
+- Biên: `n = min` và `n = max` hợp lệ; `n = min - 1` và `n = max + 1` lỗi.
 
 ---
 
-### #33 `PretalxTable._apply_ordering` — dòng 435-501 (CC 17)
+<a id="u184"></a>
 
-- **Mục đích:** Áp dụng sắp xếp nhiều cột lên queryset trong một lần `order_by`, xử lý được cả cột dựa trên hàm (`FunctionOrderMixin`) và cột có sắp xếp tùy chỉnh. Lý do: `django_tables2` dừng xử lý các cột sau khi gặp cột đã sửa queryset.
-- **Đầu vào:** `queryset`; `ordering`: danh sách trường, có tiền tố `-` cho giảm dần.
-- **Đầu ra:** queryset đã sắp xếp (hoặc nguyên trạng nếu không có thứ tự).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `ordering`: trả queryset nguyên trạng (dòng 453–454).
-  - **R2.** Với mỗi trường: tách tiền tố `-`; bỏ qua nếu tên cột không có trong `self.columns` (dòng 457–461).
-  - **R3.** Cột có `apply_function_ordering` và `order_function_lookup`: áp dụng annotation và thêm khóa sắp xếp (dòng 467–474).
-  - **R4.** Cột có `apply_custom_ordering`: dùng hàm riêng của cột (dòng 476–480).
-  - **R5.** Cột có `order_by` của `django_tables2`: với mỗi accessor, đổi chiều theo `descending` (thêm hoặc bỏ `-`) (dòng 481–489).
-  - **R6.** Cột không có các trường trên nhưng là trường của model: thêm trực tiếp, có `-` nếu giảm dần (dòng 490–492).
-  - **R7.** Cột không sắp xếp được thì bỏ qua (dòng 493).
-  - **R8.** Nếu có khóa sắp xếp: thêm `pk` làm khóa phụ rồi gọi `order_by` một lần (dòng 495–499).
-- **Trường hợp biên:** tên cột không tồn tại bị bỏ qua. Danh sách sau khi lọc rỗng thì queryset không đổi.
+### U184 `TableExportForm._get_ordering`
+`common/forms/exports.py:163-170` · phương thức · CC 6
 
----
+**Input**
 
-### #90 `PretalxTable.order_by` (setter) — dòng 306-335 (CC 11)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `ordering` trong dữ liệu gửi lên | request | list | có; không có |
+| thứ tự của cấu hình đã lưu | DB | list hoặc rỗng | cấu hình đã lưu; cấu hình mới |
+| `initial["ordering"]` | tham số | list hoặc rỗng | có; không |
 
-- **Mục đích:** Ghi đè setter `order_by` để không cho `django_tables2` sắp xếp lại khi đã áp dụng thứ tự tùy chỉnh.
-- **Đầu vào:** `value`: chuỗi (tách bằng dấu phẩy), danh sách, hoặc `None`.
-- **Tác dụng phụ:** đặt `self._order_by`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu `_ordering_applied` là đúng: chỉ cập nhật hiển thị (dòng 314–332).
-    - Chuẩn hóa `value` thành danh sách, tách chuỗi theo dấu phẩy (dòng 316–317).
-    - Chỉ giữ alias có tên cột tồn tại và `orderable` (dòng 318–322).
-    - Nếu chỉ còn một cột chính và có từ hai mức trở lên trước đó: giữ các mức thấp hơn không trùng tên cột, rồi cắt còn `MAX_SORT_LEVELS` (dòng 324–331).
-    - Gán `OrderByTuple(valid)` (dòng 332).
-  - **R2.** Nếu chưa áp dụng: gọi setter của lớp cha (dòng 333–335).
-- **Trường hợp biên:** `value=None` cho danh sách rỗng. Tên cột không hợp lệ bị loại. Số mức sắp xếp không vượt `MAX_SORT_LEVELS`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Form được gửi có `ordering` | Thứ tự được gửi |
+| Có cấu hình đã lưu | Thứ tự đã lưu |
+| Còn lại | Thứ tự trong giá trị khởi tạo, hoặc rỗng |
+| Luôn luôn | Danh sách được bảng chuẩn hóa (`table.resolve_ordering`) trước khi trả về |
+
 ---
 
-### #91 `PretalxTable._set_columns` — dòng 385-413 (CC 11)
+<a id="u185"></a>
 
-- **Mục đích:** Chọn cột hiển thị và thứ tự cột theo danh sách người dùng chọn, cộng với các cột bắt buộc.
-- **Đầu vào:** `selected_columns`: danh sách tên cột.
-- **Tác dụng phụ:** bật hoặc tắt cột, đặt `self.sequence`, xóa cache `export_columns`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Cột hợp lệ là cột có tên trong bảng, và (khi xuất hoặc cột không chỉ dành cho xuất) (dòng 387–392).
-  - **R2.** Cột hiển thị = cột hợp lệ đã chọn cộng với `exempt_columns` (dòng 393).
-  - **R3.** Hiện hoặc ẩn từng cột theo danh sách hiển thị (dòng 395–399).
-  - **R4.** Thứ tự: cột đã chọn trước, các cột còn lại sau (dòng 402–405).
-  - **R5.** `pk` luôn đứng đầu (dòng 407–409).
-  - **R6.** `actions` luôn đứng cuối (dòng 410–412).
-  - **R7.** Xóa cache `export_columns` (dòng 413).
-- **Trường hợp biên:** cột chỉ dùng cho xuất bị bỏ khi không ở chế độ xuất. Tên không tồn tại bị bỏ.
+### U185 `LogMixin.delete`
+`common/models/mixins.py:181-192` · phương thức · CC 6
 
----
+**Input**
 
-### #92 `PretalxTable._merge_ordering` — dòng 518-528 (CC 11)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `skip_log` | tham số | bool | True; False |
+| `log_kwargs` | tham số | dict hoặc `None` | — |
+| `self.log_parent` | self | đối tượng hoặc rỗng | rỗng; có nhưng không có `log_action`; có `log_action` |
+| `self.log_prefix` | self | str hoặc rỗng | rỗng; có |
 
-- **Mục đích:** Gộp thứ tự mới (do người dùng nhấn tiêu đề cột) với thứ tự đã lưu.
-- **Đầu vào:** `new_ordering`, `saved_ordering`: danh sách trường sắp xếp (có thể `None`).
-- **Đầu ra:** danh sách đã gộp, tối đa `MAX_SORT_LEVELS` mức.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ phần tử rỗng ở cả hai danh sách (dòng 522–523).
-  - **R2.** Một trong hai rỗng: trả thứ tự mới (dòng 524–525).
-  - **R3.** Thứ tự mới có từ hai mức trở lên, hoặc thứ tự đã lưu chỉ có một mức: trả thứ tự mới, cắt tối đa (dòng 526–527).
-  - **R4.** Các trường hợp còn lại: lấy mức chính mới, giữ các mức phụ đã lưu từ mức thứ hai (dòng 528).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Đối tượng bị xóa; trả kết quả xóa của Django |
+| Không `skip_log`, có cha có `log_action`, có tiền tố | Cha ghi nhật ký `"<tiền tố>.delete"` với `log_kwargs` (hoặc `{}`) |
+| Còn lại | Không ghi nhật ký |
+
 ---
 
-### #93 `PretalxTable.configure` — dòng 530-578 (CC 11)
+<a id="u186"></a>
 
-- **Mục đích:** Áp cấu hình cho bảng từ request: cột khi in, thứ tự do người dùng chọn (được lưu), cột đã lưu, số dòng mỗi trang.
-- **Đầu vào:** `request`.
-- **Đầu ra:** `page_size` (có thể `None`).
-- **Tác dụng phụ:** có thể lưu thứ tự vào `preferences`; đặt cột, thứ tự, `_order_by`, `_ordering_applied`; áp thứ tự lên `self.data.data`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Cột khi in chỉ được lấy khi có header `HX-Pretalx-Print`. Chỉ giữ tên cột có thật (dòng 536–542).
-  - **R2.** Người dùng đã đăng nhập: đọc thứ tự đã lưu, cột đã lưu và số dòng mỗi trang (dòng 546–548, 561–562).
-  - **R3.** Có tham số thứ tự trên URL: gộp với thứ tự đã lưu (xem `_merge_ordering`), kiểm tra hợp lệ, và lưu lại nếu còn hợp lệ (dòng 550–555).
-  - **R4.** Không có tham số: kiểm tra thứ tự đã lưu còn hợp lệ không (dòng 556–559).
-  - **R5.** Cột khi in ghi đè cột đã lưu (dòng 564–565).
-  - **R6.** Không có cột nào: dùng cột mặc định (dòng 566).
-  - **R7.** Đặt cột và nạp dữ liệu cột (dòng 567–568).
-  - **R8.** Có thứ tự hợp lệ: áp lên queryset và đặt cờ `_ordering_applied` (dòng 570–576).
-  - **R9.** Trả `page_size` (dòng 578).
-- **Trường hợp biên:** không đăng nhập thì không có thứ tự, cột hay số dòng đã lưu. Thứ tự đã lưu có cột không còn tồn tại (ví dụ câu hỏi đã xóa) thì bị loại.
+### U186 `PretalxTable._validate_ordering`
+`common/tables/table.py:422-433` · phương thức · CC 6
 
----
+**Input**
 
-### #136 `QuestionColumnMixin._load_all_answers` — dòng 77-105 (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `ordering` | tham số | list chuỗi hoặc rỗng | `None` / `[]`; trường sắp xếp được; không sắp xếp được; trùng cột (kể cả `x` và `-x`) |
+| cột sắp xếp được | self | tập tên | — |
 
-- **Mục đích:** Nạp trước toàn bộ câu trả lời cho các cột câu hỏi trong một lần truy vấn, lưu vào `_answers_cache` để tránh truy vấn lặp.
-- **Đầu ra:** không (`None`).
-- **Tác dụng phụ:** đặt `_answers_cache`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `pk` các dòng. Nếu thuộc tính dòng lỗi thì dùng `pk` của dữ liệu thô (dòng 78–84).
-  - **R2.** Không có dòng nào: cache rỗng, thoát (dòng 86–88).
-  - **R3.** Lấy các câu hỏi từ các cột là `QuestionColumn` (dòng 90–94).
-  - **R4.** Truy vấn `Answer` lọc theo trường khóa ngoại (lấy từ `_get_answer_filter_field`) và câu hỏi, nạp kèm `question` và `options` (dòng 95–100).
-  - **R5.** Lập cache hai tầng: khóa là giá trị khóa ngoại, bên trong là `question_id → answer` (dòng 101–105).
-- **Trường hợp biên:** không dòng nào hoặc không có cột câu hỏi thì cache rỗng.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `ordering` rỗng | Trả nguyên giá trị (`None` hoặc `[]`) |
+| Còn ít nhất một trường hợp lệ | List các trường hợp lệ, mỗi cột chỉ giữ lần xuất hiện đầu |
+| Không trường nào hợp lệ | `None` |
+
 ---
 
-### #137 `PretalxTable.has_event_permission` — dòng 163-171 (CC 8)
+<a id="u187"></a>
 
-- **Mục đích:** Kiểm tra người dùng có quyền trên sự kiện hiện tại cho một quyền cụ thể.
-- **Đầu vào:** `permission`: chuỗi, có thể là tên đầy đủ có dấu chấm hoặc tên ngắn.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trả `False` khi thiếu quyền, thiếu sự kiện, thiếu người dùng, hoặc người dùng không có `pk` (dòng 164–165).
-  - **R2.** Quyền không có dấu chấm: lấy `Meta.model`, nếu model không có `get_perm` thì trả `False`, nếu có thì đổi thành tên quyền đầy đủ (dòng 166–170).
-  - **R3.** Kiểm tra `user.has_perm(permission, event)` (dòng 171).
+### U187 `validate_key`
+`common/text/css.py:112-130` · hàm · CC 6
 
----
+**Input**
 
-### #138 `PretalxTable.as_values` — dòng 249-258 (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `key` | tham số | str | thuộc danh sách thuộc tính CSS cho phép; bắt đầu bằng `background` / `border` / `margin` / `padding`; khác |
+| `style[key]` | tham số | str | các giá trị cách nhau bằng dấu cách: từ khóa cho phép; khớp mẫu giá trị hợp lệ; không hợp lệ |
 
-- **Mục đích:** Sinh các dòng dữ liệu để xuất bảng: dòng tiêu đề, rồi từng dòng dữ liệu.
-- **Đầu vào:** `exclude_columns`: tập tên cột bỏ qua.
-- **Đầu ra:** generator các danh sách giá trị.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chuẩn hóa `exclude_columns` thành tập (dòng 250).
-  - **R2.** Lọc cột xuất, bỏ các cột trong `exclude_columns` (dòng 251).
-  - **R3.** Dòng đầu là `ID` và tiêu đề các cột (dòng 252).
-  - **R4.** Với mỗi dòng: ID là `code` nếu có, nếu không thì `pk` (dòng 254–256). Các ô tiếp theo lấy từ `get_cell_value`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Thuộc tính cho phép | Không lỗi |
+| Họ `background` / `border` / `margin` / `padding`, mọi giá trị hợp lệ | Không lỗi |
+| Họ trên, có giá trị không hợp lệ | `ValidationError` "“<value>” is not allowed as attribute of “<key>”" |
+| Thuộc tính khác | `ValidationError` "You are not allowed to include “<key>” keys in your CSS." |
+
 ---
 
-### #186 `PretalxTable._validate_ordering` — dòng 422-433 (CC 6)
+<a id="u188"></a>
 
-- **Mục đích:** Loại thứ tự sắp xếp không hợp lệ: cột không sắp xếp được, hoặc cột bị lặp.
-- **Đầu vào:** `ordering`: danh sách trường.
-- **Đầu ra:** danh sách hợp lệ, hoặc `None` nếu rỗng sau khi lọc.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có thứ tự: trả nguyên trạng (dòng 423–424).
-  - **R2.** Giữ trường có tên (bỏ tiền tố `-`) thuộc danh sách sắp xếp được và chưa xuất hiện (dòng 426–432).
-  - **R3.** Không còn trường nào: trả `None` (dòng 433).
-- **Trường hợp biên:** cột trùng giữ lần xuất hiện đầu. `-name` và `name` coi là cùng một cột.
+### U188 `validate_attendee_signup_settings`
+`event/validators/event.py:26-39` · hàm · CC 6
 
----
+**Input**
 
-### #208 `PretalxTable._reflect_data_ordering` — dòng 277-288 (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | bất kỳ | `None`; không phải dict; dict không có / rỗng `signup_domains`; `signup_domains` không phải list; list tên miền hợp lệ / có tên miền sai |
 
-- **Mục đích:** Đồng bộ thứ tự sắp xếp trong queryset với tiêu đề bảng, khi thứ tự do đã áp dụng.
-- **Tác dụng phụ:** đặt `self._order_by`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy thứ tự từ queryset (dòng 279–280).
-  - **R2.** Thứ tự rỗng hoặc khóa cuối không phải `pk`: thoát (dòng 281–282).
-  - **R3.** Lập ánh xạ alias → `order_by` của từng cột, rồi tách các đoạn thứ tự, bỏ `pk` cuối (dòng 283–288).
-  - **R4.** Lỗi `StopIteration` (không có đoạn nào) bị bỏ qua (dòng 287).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `None` | Hợp lệ |
+| Không phải dict | `ValidationError` mã `not_dict` |
+| `signup_domains` không có / rỗng | Hợp lệ |
+| `signup_domains` không phải list | `ValidationError` mã `domains_not_list` |
+| Có tên miền sai | Lỗi kiểm tra tên miền |
+| Còn lại | Hợp lệ |
+
 ---
 
-### #209 `PretalxTable._is_model_field` — dòng 503-512 (CC 5)
+<a id="u189"></a>
 
-- **Mục đích:** Cho biết tên trường có phải là trường thật của model của bảng để sắp xếp hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `Meta` hoặc `Meta.model`: `False` (dòng 505–506).
-  - **R2.** `Meta.model._meta.get_field(name)` thành công: `True`. Ném `FieldDoesNotExist`: `False` (dòng 507–512).
+### U189 `assert_rendered`
+`mail/domain/render.py:24-42` · hàm · CC 6
 
----
+**Input**
 
-### #233 `PretalxTable.export_columns` (cached_property) — dòng 241-247 (CC 4)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `subject`, `text` | tham số | chuỗi | `FormattedString`; `SafeString`; kiểu khác (kể cả `None`, str thường) |
+| `text_html` | tham số | chuỗi hoặc `None` | `None`; `FormattedString` / `SafeString`; kiểu khác |
 
-- **Mục đích:** Danh sách cột dùng cho xuất.
-- **Đầu ra:** danh sách cột.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ cột có `exclude_from_export` (dòng 245).
-  - **R2.** Bỏ các cột `pk`, `actions`, `code` (dòng 246).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `subject` hoặc `text` sai kiểu | `TypeError` "Mail <tên> must be a FormattedString or SafeString, got <kiểu>." |
+| `text_html` sai kiểu (khác `None`) | `TypeError` "Mail text_html must be a FormattedString or SafeString or None, got <kiểu>." |
+| Còn lại | Không lỗi |
+
 ---
+
+<a id="u190"></a>
 
-### #234 `PretalxTable.current_ordering` (property) — dòng 362-371 (CC 4)
+### U190 `HtmlExportDownloadView.get`
+`orga/views/exports.py:368-376` · phương thức · CC 6
 
-- **Mục đích:** Trả thứ tự hiện tại dưới dạng danh sách `{column, direction}` cho giao diện.
-- **Đầu ra:** danh sách dict. Không có thứ tự: `[]`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `order_by`: `[]` (dòng 363–364).
-  - **R2.** Trường có `-` đầu: `direction = "desc"`, các trường còn lại: `"asc"` (dòng 366–370). Tên cột không có `-`.
+**Input**
 
-## Đợt 4 — `common/tables/columns.py` và `export.py` (13 unit trong mẫu 400)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tham số `async_id` / `cached_file` | request | str | có; không |
+| id file xuất đã cache | cache sự kiện | str hoặc rỗng | không; có, file còn; có, file không còn |
 
-Nguồn mã: `src/pretalx/common/tables/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có tham số, file cache còn | Phản hồi tải file đó |
+| Không có tham số, id cache có nhưng file không còn | Xóa id khỏi cache; xử lý tải bất đồng bộ |
+| Còn lại | Xử lý tải bất đồng bộ (U163) |
+
 ---
 
-### #23 `XLSXSerializer.render` — `export.py:249-331` (CC 19)
+<a id="u191"></a>
 
-- **Mục đích:** Ghi bảng ra file Excel `.xlsx`: dòng tiêu đề in đậm, cố định dòng đầu, bộ lọc tự động, định dạng theo kiểu dữ liệu, và độ rộng cột tính theo nội dung.
-- **Đầu vào:** `table` (có `export_name`, `as_values()`); `file` (đối tượng ghi được).
-- **Đầu ra:** không (`None`). Ghi vào `file`.
-- **Tác dụng phụ:** tạo workbook xlsxwriter, đóng workbook ở cuối (dòng 331).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tạo workbook ở chế độ `constant_memory` với phông Calibri 11, căn trên, bỏ múi giờ (dòng 250–262).
-  - **R2.** Đặt tiêu đề workbook là `export_name` và tác giả là `pretalx` (dòng 263–265).
-  - **R3.** Một trang tính có tên lấy từ `sheet_name`. Cố định dòng 1, lặp dòng 1 khi in, in ngang, vừa một trang chiều rộng (dòng 266–271).
-  - **R4.** Tạo các định dạng: đậm, ngắt dòng, ô đánh dấu (checkbox), và định dạng ngày/giờ cho `datetime`, `date`, `time` (dòng 272–285).
-  - **R5.** Dòng 1 là tiêu đề, ghi đậm. Độ rộng ban đầu = độ rộng chữ tiêu đề + 16 px (dòng 287–295).
-  - **R6.** Với mỗi dòng dữ liệu, mỗi ô: qua `format_value`. Ô `None` bỏ qua (dòng 297–301).
-  - **R7.** Chuỗi: nếu là URL `http(s)://...` thì thử `write_url`; nếu `write_url` trả lỗi khác 0 hoặc không phải URL thì ghi chuỗi thường, có định dạng ngắt dòng nếu có `\n` (dòng 302–310).
-  - **R8.** `bool`: ghi bằng `write_boolean` với ô đánh dấu, văn bản đo độ rộng là `TRUE`/`FALSE` (dòng 311–313).
-  - **R9.** `date` hoặc `time`: ghi bằng `write_datetime` với định dạng tương ứng; độ rộng đo theo `strftime` (dòng 314–321).
-  - **R10.** Các kiểu còn lại (số): ghi bằng `write_number` (dòng 322–324).
-  - **R11.** Độ rộng mỗi cột lấy giá trị lớn nhất (dòng 325).
-  - **R12.** Đặt bộ lọc tự động trên toàn bảng (dòng 326).
-  - **R13.** Cột có độ rộng lớn hơn 64 thì đặt bằng độ rộng đó, giới hạn 500 px (dòng 327–330).
-- **Trường hợp biên:** bảng không có dòng dữ liệu thì `last_row = 0`, bộ lọc chỉ phủ dòng tiêu đề. `datetime` không được xử lý riêng ở R9 vì `isinstance(value, dt.date)` cũng đúng với `datetime`; định dạng chọn theo thứ tự `datetime`, `date`, `time` (dòng 277–285).
+### U191 `create_speaker_profile`
+`person/domain/profile.py:21-41` · hàm · CC 6
 
----
+**Input**
 
-### #27 `QuestionColumn.value` — `columns.py:527-557` (CC 18)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `name` | tham số | str hoặc `None` | rỗng / `None`; có |
+| `email` | tham số | str hoặc `None` | rỗng / `None`; có |
+| `locale` | tham số | str hoặc `None` | rỗng / `None`; có |
+| `log_user` | tham số | `User` hoặc `None` | — |
 
-- **Mục đích:** Trả giá trị câu trả lời của một câu hỏi cho một dòng, theo kiểu câu hỏi (variant).
-- **Đầu vào:** `record`, `table`.
-- **Đầu ra:** giá trị theo kiểu, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có câu trả lời: `None` (dòng 529–530).
-  - **R2.** `multiple_choice`: danh sách chuỗi của các lựa chọn (dòng 532–533).
-  - **R3.** `boolean`: `boolean_answer` (dòng 534–535).
-  - **R4.** `file`: không có file thì `None`; có thì ghép URL gốc của sự kiện với `answer_file.url` (dòng 536–539).
-  - **R5.** `date`/`datetime`: parse `answer` bằng `fromisoformat`. Lỗi `ValueError` thì trả `answer_string` hoặc `None` (dòng 540–544).
-  - **R6.** `date`: trả phần ngày (dòng 545–546).
-  - **R7.** `datetime` chưa có múi giờ: gắn múi giờ của sự kiện (dòng 547–549).
-  - **R8.** `number`: parse `Decimal(answer)`. Lỗi `InvalidOperation` thì `None`. Chỉ trả khi là số hữu hạn (dòng 550–556).
-  - **R9.** Các trường hợp còn lại, và kiểu `number` không hữu hạn: trả `answer_string` hoặc `None` (dòng 557).
-- **Trường hợp biên:** `datetime` không đúng định dạng ISO trả chuỗi thay vì lỗi. `number` là `NaN` hoặc `Infinity` rơi xuống R9.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có cả `name` lẫn `email` | `ValueError` |
+| Còn lại | Hồ sơ diễn giả mới (nguồn ban tổ chức); giá trị rỗng lưu thành `None`; ghi nhật ký `pretalx.speaker.create` với email và tên hiển thị |
+
 ---
 
-### #47 `ActionsColumn.render` — `columns.py:376-418` (CC 15)
+<a id="u192"></a>
 
-- **Mục đích:** Dựng HTML cho cột thao tác: nút trực tiếp cho các thao tác có nhãn, và menu thả xuống cho các thao tác còn lại. Thao tác phá hủy đặt vào nhóm riêng dưới menu.
-- **Đầu vào:** `record`, `table`.
-- **Đầu ra:** HTML an toàn (`mark_safe`), hoặc chuỗi rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có thao tác hoặc bản ghi không có `pk`: chuỗi rỗng (dòng 377–378).
-  - **R2.** Lấy `request` từ ngữ cảnh bảng, và người dùng từ bảng hoặc request (dòng 380–381).
-  - **R3.** Với mỗi thao tác hiển thị được với người dùng này: tạo URL.
-  - **R4.** Thao tác `destructive`: đưa vào nhóm nguy hiểm, bỏ qua các bước sau (dòng 389–393).
-  - **R5.** Thao tác `as_button` (mặc định đúng): thêm nút (dòng 394–395).
-  - **R6.** Thao tác `in_menu` (mặc định đúng) và có nhãn hoặc tiêu đề: thêm mục menu (dòng 396–397).
-  - **R7.** Có mục menu hoặc mục nguy hiểm: dựng menu thả xuống, có vạch ngăn nếu cả hai nhóm đều có (dòng 399–416).
-  - **R8.** Kết quả là `<div class="action-column">` gồm nút và menu (dòng 417–418).
-- **Trường hợp biên:** thao tác chỉ có nhóm nguy hiểm: không có vạch ngăn. Không có thao tác hiển thị được: chỉ còn `<div>` rỗng.
+### U192 `shred_user`
+`person/domain/user.py:104-131` · hàm · CC 6
 
----
+**Input**
 
-### #74 `XLSXSerializer.format_value` — `export.py:226-247` (CC 12)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` | — |
+| bài người dùng là diễn giả (kể cả đã ẩn) | DB | — | có; không |
+| nhóm của người dùng | DB | — | có; không |
+| câu trả lời của người dùng (tư cách diễn giả / thuộc bài của họ) | DB | — | có; không |
 
-- **Mục đích:** Chuyển một giá trị ô thành kiểu mà xlsxwriter ghi được.
-- **Đầu ra:** `None`, `bool`, `int`, `float`, `Decimal`, `date`, `time`, hoặc `str`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Danh sách, tuple hoặc set: nối các phần tử bằng dấu phân cách (mặc định xuống dòng). Phần tử `bool` đổi thành "Yes"/"No" đã dịch. Phần tử `None` thành chuỗi rỗng. Phần tử khác được định dạng đệ quy (dòng 227–237).
-  - **R2.** `datetime`: đổi sang múi giờ sự kiện (dòng 238–239).
-  - **R3.** `date` trước năm 1900: trả chuỗi ISO, vì Excel hiển thị ngày đó thành `###` (dòng 240–242).
-  - **R4.** `None` hoặc kiểu số, `bool`, `date`, `time`: trả nguyên giá trị (dòng 243–246).
-  - **R5.** Các kiểu còn lại: `str(value)` (dòng 247).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có bất kỳ bài / nhóm / câu trả lời nào | `UserDeletionError` (đề nghị vô hiệu hóa thay vì xóa) |
+| Còn lại | Xóa nhật ký về người dùng; bỏ liên kết người thực hiện ở nhật ký do họ tạo; xóa file; xóa từng câu trả lời review của họ; xóa phản hồi; gửi tín hiệu xóa; xóa tài khoản |
+
 ---
 
-### #135 `CSVSerializer.format_value` — `export.py:136-148` (CC 8)
+<a id="u193"></a>
 
-- **Mục đích:** Chuyển một giá trị ô thành chuỗi cho file CSV.
-- **Đầu ra:** `str`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `None` thành chuỗi rỗng (dòng 137–138).
-  - **R2.** `bool` thành "Yes"/"No" đã dịch (dòng 139–140).
-  - **R3.** Danh sách, tuple, set: nối các phần tử đã định dạng bằng dấu phân cách (dòng 141–143).
-  - **R4.** `datetime`: đổi múi giờ sự kiện rồi ghi ISO (dòng 144–145).
-  - **R5.** `date`, `time`: ghi ISO (dòng 146–147).
-  - **R6.** Các kiểu còn lại: `str(value)` (dòng 148).
-- **Khác với R1 của #74:** CSV không đổi `date` cũ, và `None` thành chuỗi rỗng ở mức đầu tiên.
+### U193 `get_client_ip`
+`person/interfaces/forms/auth.py:41-58` · hàm · CC 6
 
----
+**Input**
 
-### #152 `FunctionOrderMixin.__init__` — `columns.py:62-85` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `TRUSTED_PROXY_COUNT` (`count`) | settings | int | 0; ≥ 1 |
+| `X-Forwarded-For` | header | str | thiếu / rỗng; số mục khác rỗng < `count`; = `count`; > `count` |
+| `REMOTE_ADDR` | request | str hoặc `None` | — |
 
-- **Mục đích:** Chuẩn hóa tham số `order_by` của cột: tách các biểu thức tính toán thành tên trường phẳng để đưa cho lớp cha, và giữ ánh xạ tên trường → biểu thức.
-- **Đầu vào:** `order_by`: `dict`, danh sách/tuple, một phần tử, hoặc `None`.
-- **Tác dụng phụ:** đặt `self.order_function_lookup`; gọi `super().__init__`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `order_by` là `dict`: `order_function_lookup` là bản sao dict, và `order_by` thành danh sách các khóa (dòng 64–66).
-  - **R2.** `order_by` truthy không phải dict: bọc thành tuple nếu cần (dòng 67–69).
-  - **R3.** Với mỗi khóa: chuỗi thì giữ nguyên (dòng 72–74).
-  - **R4.** Biểu thức: bỏ qua các lớp `Transform` bọc ngoài để lấy biểu thức nguồn đầu tiên, lấy tên trường của nó, lưu vào `order_function_lookup`, và thêm tên trường vào danh sách (dòng 76–82).
-  - **R5.** Gọi `super().__init__` với danh sách đã chuẩn hóa (dòng 85).
-  - **R6.** `order_by` falsy (`None`, rỗng): không có ánh xạ, chỉ gọi lớp cha (dòng 67 không chạy).
-- **Trường hợp biên:** biểu thức bọc nhiều lớp `Transform` chỉ được lấy đến biểu thức gốc.
+**Output**: str hoặc `None`
 
+| Điều kiện | Kết quả |
+|---|---|
+| `count` > 0, có header, số mục ≥ `count` | Mục thứ `count` tính từ phải (đã bỏ khoảng trắng) |
+| Còn lại | `REMOTE_ADDR` |
+
 ---
 
-### #153 `TemplateColumn.render` — `columns.py:174-216` (CC 7)
+<a id="u194"></a>
 
-- **Mục đích:** Render ô bằng template, đưa thêm ngữ cảnh của bảng và bản ghi, luôn tự động escape.
-- **Đầu vào:** `record`, `table`, `value`, `bound_column`, `kwargs["bound_row"]`.
-- **Đầu ra:** chuỗi HTML, hoặc `self.placeholder` khi kết quả rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy ngữ cảnh từ `table.context`; gán `table`; chuyển sang `Context` nếu cần (dòng 179–182).
-  - **R2.** Với mỗi khóa trong `template_context`: nếu là hàm thì gọi với `(record, table)`, nếu không thì dùng giá trị (dòng 183–187).
-  - **R3.** Gán bản ghi vào tên đối tượng ngữ cảnh (dòng 188).
-  - **R4.** Thêm các biến `default`, `column`, `record`, `value`, `row_counter` và `extra_context` (dòng 190–197).
-  - **R5.** Trong khi render, bật tự động escape và khôi phục sau đó (dòng 199–201, 212–213).
-  - **R6.** Có `template_code`: render chuỗi đó. Không có: dùng template đã cache theo `template_name` (dòng 203–211).
-  - **R7.** Kết quả rỗng (sau khi bỏ khoảng trắng): trả `placeholder` (dòng 214–215).
+### U194 `update_review_phase`
+`submission/domain/review.py:94-112` · hàm · CC 6
 
----
+**Input**
 
-### #154 `ActionsColumn._render_button` — `columns.py:330-354` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| giai đoạn đang hoạt động | DB | `ReviewPhase` hoặc `None` | không có; còn trong thời hạn; ngoài thời hạn |
+| các giai đoạn của sự kiện | DB | list | có / không có giai đoạn trong thời hạn |
+| thời điểm hiện tại | hệ thống | datetime | — |
 
-- **Mục đích:** Dựng HTML một nút hoặc liên kết thao tác.
-- **Đầu vào:** `action` (dict), `record`, `url`, `label`.
-- **Đầu ra:** chuỗi HTML.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có nhãn: lớp CSS `btn btn-sm btn-{color}`. Không có nhãn: lớp `table-action` (dòng 332–335).
-  - **R2.** Có tiêu đề và có nhãn: thuộc tính `title`. Không nhãn: `aria-label`, tooltip (dòng 336–346).
-  - **R3.** Có biểu tượng: thêm biểu tượng. Có nhãn: thêm nhãn đã escape (dòng 347–349).
-  - **R4.** `url is None`: dựng `<button>`. Ngược lại: dựng `<a href>` với URL đã escape (dòng 352–354).
-- **Trường hợp biên:** không có nhãn và không có tiêu đề: không có thuộc tính tiêu đề. Chuỗi trong `css_class` và `url` đều escape.
+**Output**: `ReviewPhase` hoặc `None`
 
+| Điều kiện | Kết quả |
+|---|---|
+| Giai đoạn đang hoạt động còn hạn | Giai đoạn đó, không đổi gì |
+| Giai đoạn đang hoạt động hết hạn | Tắt giai đoạn đó, rồi xét tiếp |
+| Có giai đoạn đầu tiên trong thời hạn | Kích hoạt và trả giai đoạn đó |
+| Không có | `None` |
+
 ---
 
-### #207 `filters_to_querydict` — `export.py:366-373` (CC 5)
+<a id="u195"></a>
 
-- **Mục đích:** Chuyển dict bộ lọc thành `QueryDict` có thể chỉnh sửa.
-- **Đầu vào:** `filters`: dict hoặc `None`.
-- **Đầu ra:** `QueryDict` không bất biến.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `filters` là `None` thì coi như dict rỗng (dòng 368).
-  - **R2.** Giá trị là list hoặc tuple: `setlist` với các phần tử đổi thành chuỗi (dòng 369–370).
-  - **R3.** Giá trị khác: gán một chuỗi (dòng 371–372).
+### U195 `QuestionsForm.save`
+`submission/interfaces/forms/question.py:361-389` · phương thức · CC 6
 
----
+**Input**
 
-### #332 `ColourColumn.value` — `columns.py:145-148` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission`, `speaker`, `review` | tham số | đối tượng hoặc `None` | `None` (dùng giá trị của form); có (ghi đè cho lần gọi này) |
+| dữ liệu đã làm sạch | form | dict | rỗng; có câu hỏi đích bài / diễn giả / reviewer |
 
-- **Mục đích:** Lấy giá trị hiển thị của cột màu.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giá trị có thuộc tính `color`: trả `str(value)` (dòng 146–147).
-  - **R2.** Các trường hợp còn lại: trả nguyên giá trị (dòng 148).
+**Output**: `None`; câu trả lời được lưu
 
+| Điều kiện | Kết quả |
+|---|---|
+| Câu hỏi có đích không có đối tượng tương ứng | `ValueError` "Cannot save answer to question <pk>: no <đích> target object available." |
+| Còn lại | Lưu câu trả lời cho từng câu hỏi vào đối tượng đích; trường giữ câu trả lời mới |
+
 ---
 
-### #333 `QuestionColumn.apply_custom_ordering` — `columns.py:497-507` (CC 2)
+<a id="u196"></a>
 
-- **Mục đích:** Sắp xếp các dòng theo câu trả lời của một câu hỏi bằng annotation con.
-- **Đầu vào:** `queryset`, `is_descending`.
-- **Đầu ra:** `(queryset, [khóa_sắp_xếp])`.
-- **Tác dụng phụ:** thêm annotation vào queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tên trường khóa ngoại lấy từ `answer_field` của `target` câu hỏi, thêm `_id` (dòng 499).
-  - **R2.** Truy vấn con lấy `answer` của câu trả lời cho câu hỏi này, khớp với `pk` của dòng (dòng 500–502).
-  - **R3.** Annotation có tên `_question_{id}_answer` (dòng 504–505).
-  - **R4.** Khóa sắp xếp là tên annotation, có dấu `-` nếu giảm dần (dòng 506–507).
+### U196 `SubmissionInfoForm._configure_submission_types`
+`submission/interfaces/forms/submission.py:139-156` · phương thức · CC 6
 
----
+**Input**
 
-### #334 `TableSerializer.__init__` — `export.py:47-49` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| CfP yêu cầu thời lượng | DB | bool | True; False |
+| loại bài bị khóa | self | bool | True; False |
+| loại bài được chọn (U083) | — | QuerySet, bool | — |
+| trường `duration` | form | — | không có; bắt buộc; không bắt buộc |
 
-- **Mục đích:** Lưu sự kiện và hợp nhất tùy chọn xuất với tùy chọn mặc định.
-- **Đầu vào:** `event`, `options=None`.
-- **Tác dụng phụ:** đặt `self.event`, `self.options`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `options` = mặc định của sự kiện, ghi đè bằng `options` truyền vào (dòng 48–49). Khóa trùng: giá trị truyền vào thắng.
+**Output**: form đã cấu hình
 
+| Điều kiện | Kết quả |
+|---|---|
+| CfP yêu cầu thời lượng | Không hiện thời lượng mặc định trong lựa chọn loại bài |
+| Loại bài bị khóa | Trường loại bài chỉ có các loại được phép và bị vô hiệu hóa |
+| Còn lại | Gắn lựa chọn loại bài (theo giới hạn mã) |
+| — Có trường loại bài và trường thời lượng không bắt buộc | Thêm gợi ý thời lượng mặc định vào mô tả trường thời lượng |
+
 ---
+
+<a id="u197"></a>
 
-### #335 `render_export` — `export.py:414-421` (CC 2)
+### U197 `SubmissionOrgaForm.clean`
+`submission/interfaces/forms/submission.py:474-499` · phương thức · CC 6
 
-- **Mục đích:** Điểm vào để xuất một bảng theo cấu hình đã lưu.
-- **Đầu vào:** `event`, `user`, `config` (dict), `file`.
-- **Ngoại lệ:** `ExportError("unknown format")` khi không tìm được serializer (dòng 416–417).
-- **Tác dụng phụ:** ghi vào `file`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tìm lớp serializer theo `config["serializer"]`. Không có thì ném `ExportError` (dòng 415–417).
-  - **R2.** Tạo serializer với `serializer_options` từ cấu hình (dòng 418).
-  - **R3.** Trong múi giờ của sự kiện: dựng bảng xuất theo `event`, `user`, `config`, rồi gọi `serializer.export` (dòng 419–421).
+**Input**
 
-## Đợt 5 — bộ lọc bảng và bảng ban tổ chức (18 unit trong mẫu 400)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `start`, `end` | form | datetime hoặc rỗng | thứ tự hợp lệ; `start > end` |
+| `room` | form | `Room` hoặc rỗng | có; không |
 
-Nguồn mã: `src/pretalx/common/tables/filters.py`, `src/pretalx/orga/tables/submission.py`, `cfp.py`, `speaker.py` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Output**: dữ liệu (các lỗi có thể đồng thời)
 
+| Điều kiện | Kết quả |
+|---|---|
+| Thứ tự giờ không hợp lệ | Lỗi ở `end` |
+| Có phòng, không có giờ bắt đầu | Lỗi "You cannot assign a room without setting the start time as well." ở `room` |
+| Có giờ bắt đầu, không có phòng | Lỗi "You cannot set a start time without assigning the room as well." ở `start` |
+| Còn lại | Không lỗi |
+
 ---
 
-### #6 `ReviewTable.__init__` — `orga/tables/submission.py:606-709` (CC 27)
+<a id="u198"></a>
 
-- **Mục đích:** Khởi tạo bảng review: xác định quyền người xem (xem tất cả review, là reviewer, xem diễn giả, chấp nhận bài), thêm cột điểm độc lập và cột thao tác, rồi ẩn các cột người xem không được xem.
-- **Đầu vào:** `can_see_all_reviews`, `is_reviewer`, `can_view_speakers`, `can_accept_submissions`, `independent_categories`, `aggregate_method`, `request_user` (đều mặc định `None` để tự tính); `**kwargs` có `event`, `user`.
-- **Tác dụng phụ:** đặt các thuộc tính quyền; thêm cột vào `extra_columns`; sửa `self.exclude`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `request_user` là `request_user` truyền vào, hoặc `user` (dòng 620).
-  - **R2.** `has_user` = có sự kiện, có người dùng và người dùng có `pk` (dòng 621).
-  - **R3.** `aggregate_method` mặc định lấy từ cấu hình review của sự kiện, hoặc `"mean"` nếu không có sự kiện (dòng 622–625).
-  - **R4.** `can_see_all_reviews` mặc định tính bởi `get_can_see_all_reviews` (dòng 626–627).
-  - **R5.** `is_reviewer` mặc định đúng khi người dùng có quyền `create_review`, hoặc đã có review trong sự kiện (dòng 628–632).
-  - **R6.** `can_view_speakers` mặc định đúng khi có quyền `reviewer_list_speakerprofile` (dòng 633–636).
-  - **R7.** `can_accept_submissions` mặc định đúng khi có quyền `accept_or_reject_submission` và sự kiện có bài ở trạng thái `SUBMITTED` (dòng 637–642).
-  - **R8.** `independent_categories` mặc định là các hạng mục điểm độc lập đang bật của sự kiện, hoặc rỗng (dòng 643–648).
-  - **R9.** Với mỗi hạng mục độc lập, thêm cột `independent_score_<pk>` (dòng 656–668).
-  - **R10.** Nếu có thể chấp nhận bài, thêm cột `actions`: xuất khẩu bị loại, không sắp xếp (dòng 670–685).
-  - **R11.** Gọi `super().__init__` với các cột thêm (dòng 687–688).
-  - **R12.** Nếu xem được tất cả review: ẩn điểm trung bình hoặc trung vị tùy `aggregate_method`. Không xem được: ẩn cả hai (dòng 690–696).
-  - **R13.** Không phải reviewer: ẩn `user_score` (dòng 698–699).
-  - **R14.** Không xem được diễn giả: ẩn `speakers` (dòng 701–702).
-  - **R15.** Ẩn `tags` trừ khi đã bị ẩn sẵn, đang xuất, hoặc bộ lọc đã chọn `tags` (dòng 704–709).
-- **Trường hợp biên:** không có người dùng hoặc sự kiện thì mọi quyền là sai, không tính truy vấn.
+### U198 `Submission.active_resources`
+`submission/models/submission.py:635-643` · thuộc tính (cached) · CC 6
 
----
+**Input**
 
-### #36 `ReviewTable._load_all_scores` — `orga/tables/submission.py:770-817` (CC 17)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tài nguyên của bài | DB | list | có link; có tệp (tên khác / bằng `"None"`); không có cả hai |
 
-- **Mục đích:** Nạp điểm độc lập của các bài trong bảng vào `_scores_cache` theo một lần truy vấn.
-- **Tác dụng phụ:** đặt `_scores_cache`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `pk` các bài trong dòng hiện tại. Nếu thuộc tính lỗi thì dùng dữ liệu thô (dòng 771–777).
-  - **R2.** Không có bài: cache rỗng, thoát (dòng 779–781).
-  - **R3.** Lấy các review của các bài, nạp kèm điểm (dòng 783–786).
-  - **R4.** Người xem thấy tất cả review: gom điểm theo bài và hạng mục độc lập. Tính trung vị nếu `aggregate_method == "median"`, không thì trung bình (`fmean`). Làm tròn một chữ số thập phân (dòng 791–809).
-  - **R5.** Người xem chỉ thấy review của chính mình: lưu điểm của review đó theo bài (dòng 810–816).
-- **Trường hợp biên:** không có bài thì không truy vấn review.
+**Output**: list tài nguyên
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có link, hoặc có tệp tên khác `"None"` | Có trong danh sách |
+| Còn lại | Bị loại |
+| — Thứ tự | Theo link tăng dần (tài nguyên tệp xem link là `""`, đứng trước) |
+
 ---
 
-### #155 `ChoiceFilter._grouped_choices` — `common/tables/filters.py:311-321` (CC 7)
+<a id="u199"></a>
 
-- **Mục đích:** Gom các lựa chọn liên tiếp có cùng nhóm thành một mục nhóm trong danh sách chọn.
-- **Đầu ra:** danh sách, mỗi phần tử là `(nhóm, [(giá_trị, nhãn), ...])` hoặc `(giá_trị, nhãn)` khi không có nhóm.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nhóm của mỗi lựa chọn là `str(choice.group)` hoặc chuỗi rỗng (dòng 314).
-  - **R2.** Có nhóm và phần tử cuối cùng có cùng nhóm: thêm vào nhóm đó (dòng 315–316).
-  - **R3.** Có nhóm nhưng khác nhóm trước đó hoặc là phần tử đầu: tạo nhóm mới (dòng 317–318).
-  - **R4.** Không có nhóm: thêm lựa chọn đứng riêng (dòng 319–320).
-- **Trường hợp biên:** hai nhóm cùng tên nhưng không liền nhau sẽ tạo hai mục riêng.
+### U199 `Submission.requires_signup`
+`submission/models/submission.py:683-694` · thuộc tính (cached) · CC 6
 
----
+**Input**
 
-### #156 `TableFilterSet.values` — `common/tables/filters.py:507-522` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| giá trị annotate | self | bool hoặc `None` | có; `None` |
+| `attendee_signup_required` của bài | DB | bool hoặc `None` | True; False; `None` |
+| track | DB | — | không có; có (yêu cầu / không) |
+| loại bài | DB | — | chưa có; có (yêu cầu / không) |
 
-- **Mục đích:** Phân tích tham số từ request thành giá trị cho từng bộ lọc.
-- **Đầu ra:** dict `{tên_bộ_lọc: giá_trị}`.
-- **Tác dụng phụ:** đặt `table_filter.value`; có thể áp giá trị mặc định.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu bật `apply_initials` và không có tham số nào: áp giá trị khởi tạo (dòng 508–509).
-  - **R2.** Với mỗi bộ lọc: nếu có tham số của bộ lọc trong dữ liệu và bộ lọc không khả dụng thì thay dữ liệu bằng `QueryDict` rỗng (dòng 516–520). Lý do: không đánh giá lựa chọn một cách lười khi không cần.
-  - **R3.** Phân tích dữ liệu bằng `parse` rồi gán vào `value` và kết quả (dòng 521).
+**Output**: bool
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có giá trị annotate | Giá trị đó |
+| Bài có giá trị riêng | Giá trị đó |
+| Chưa có loại bài | Track yêu cầu đăng ký hay không |
+| Còn lại | Track hoặc loại bài yêu cầu đăng ký |
+
 ---
 
-### #246 `SubmissionValuesMixin.get_filter_options` — `orga/tables/submission.py:178-183` (CC 4)
+<a id="u200"></a>
 
-- **Mục đích:** Bổ sung tùy chọn bộ lọc theo vai trò người dùng.
-- **Đầu ra:** dict tùy chọn.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy tùy chọn từ lớp cha (dòng 179).
-  - **R2.** Thêm `can_view_speakers` (dòng 180).
-  - **R3.** Người dùng đã có `pk` và chỉ là reviewer của sự kiện: thêm `limit_tracks` là các track người đó được review (dòng 181–182).
+### U200 `validate_option_count`
+`submission/validators/question.py:31-38` · hàm · CC 6
 
----
+**Input**
 
-### #247 `ReviewTable.get_can_see_all_reviews` — `orga/tables/submission.py:712-715` (CC 4)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | list hoặc rỗng | rỗng; có (kể cả trùng lặp) |
+| `min_number`, `max_number` | tham số | int hoặc `None` | `None` / 0; có |
 
-- **Mục đích:** Cho biết người dùng có quyền xem mọi review của sự kiện hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thiếu sự kiện, thiếu người dùng, hoặc người dùng không có `pk`: `False` (dòng 713–714).
-  - **R2.** Còn lại: có quyền `list_all_review` trên sự kiện (dòng 715).
+**Output** (số lựa chọn = số phần tử khác nhau)
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có min và số lựa chọn < min | `ValidationError` "<hướng dẫn U147> You selected <n> options." |
+| Có max và số lựa chọn > max | `ValidationError` như trên |
+| Còn lại (kể cả đúng bằng biên) | `None` |
+
 ---
 
-### #286 `SubmissionValuesMixin._anonymisable` — `orga/tables/submission.py:131-134` (CC 3)
+<a id="u201"></a>
 
-- **Mục đích:** Trả giá trị thuộc tính, nhưng ẩn danh nếu người xem không được xem diễn giả và bài đã ẩn danh.
-- **Đầu vào:** `record`, `attribute`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Người xem không được xem diễn giả và bài đã ẩn danh: trả `record.get_anonymised(attribute)` (dòng 132–133).
-  - **R2.** Các trường hợp còn lại: trả `getattr(record, attribute)` (dòng 134).
+### U201 `event_talk_urls`
+`agenda/html_export.py:83-90` · hàm (generator) · CC 5
 
----
+**Input**
 
-### #336 `TableFilter.field` (property) — `common/tables/filters.py:125-126` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `event.talks` | DB | danh sách slot đã công bố | rỗng; 1 bài; nhiều bài |
+| `talk.public_resources` | DB | danh sách `Resource` | rỗng; có tài nguyên |
+| `resource.resource` | DB | file đính kèm hoặc rỗng | rỗng (tài nguyên chỉ là liên kết); có file và có URL; có file nhưng URL rỗng |
 
-- **Mục đích:** Tên trường thực tế của bộ lọc trong queryset.
-- **Đầu ra:** `self._field` nếu có, không thì `self.name`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `event.talks` rỗng | Generator không sinh phần tử nào |
+| Với mỗi bài | Sinh lần lượt: URL công khai của bài, URL iCal của bài, rồi URL file của từng tài nguyên công khai **có file và có URL** (theo thứ tự tài nguyên) |
+| Tài nguyên không có file, hoặc file không có URL | Bỏ qua tài nguyên đó |
+
+**Tùy chọn**
+- Mục đích: liệt kê các URL cần đưa vào bản xuất HTML tĩnh của lịch.
+
 ---
 
-### #337 `TableFilter.template_name` (property) — `common/tables/filters.py:133-135` (CC 2)
+<a id="u202"></a>
 
-- **Mục đích:** Chọn template hiển thị bộ lọc.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Điều khiển là `RANGE`: dùng `controls/range.html`. Các điều khiển khác: dùng `controls/widget.html` (dòng 134–135).
+### U202 `ProfileStep.set_data`
+`cfp/flow/steps.py:427-438` · phương thức · CC 5
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `data` | tham số | dict dữ liệu form | — |
+| `self.request` | self | request hoặc không có | không có; có, phương thức GET; có, POST |
+| `POST["avatar_action"]` | request | str | không có / rỗng; `"keep"`; giá trị khác (`upload`, `remove`, `select_<n>`) |
 
-### #338 `BooleanFilter.get_pills` — `common/tables/filters.py:403-404` (CC 2)
+**Output** (session CfP)
 
-- **Mục đích:** Hiển thị nhãn viên bộ lọc đúng/sai.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giá trị truthy chuyển thành chuỗi `"true"`, falsy thành `"false"`, rồi gọi lớp cha (dòng 404).
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `data` được lưu vào session như bước thông thường |
+| Request là POST và `avatar_action` khác rỗng, khác `"keep"` | Lưu thêm `avatar_action` vào dữ liệu của bước trong session |
+| Còn lại | Không lưu `avatar_action` |
 
 ---
 
-### #339 `TableFilterSet.filtered_count` (cached_property) — `common/tables/filters.py:602-605` (CC 2)
+<a id="u203"></a>
 
-- **Mục đích:** Số dòng sau khi lọc.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chưa có queryset đã lọc: `0` (dòng 603–604).
-  - **R2.** Còn lại: `count()` của queryset đã lọc (dòng 605).
+### U203 `RequestRequire.validate_field_length`
+`cfp/forms.py:183-195` · phương thức tĩnh (validator) · CC 5
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str hoặc `None` | độ dài `n` (đếm theo `count_in`; `None` và chuỗi chỉ có khoảng trắng có `n` = 0) |
+| `min_length` | tham số | int hoặc `None` | rỗng (không giới hạn); ≥ 1 |
+| `max_length` | tham số | int hoặc `None` | rỗng (không giới hạn); ≥ 1 |
+| `count_in` | tham số | str | `"chars"` (đếm ký tự, `\r\n` tính 1, bỏ khoảng trắng đầu cuối); `"words"` (đếm cụm có ít nhất một chữ hoặc số) |
 
-### #361 `SubmitterAccessCodeTable.render_maximum_uses` — `orga/tables/cfp.py:77-78` (CC 2)
+**Output**
 
-- **Mục đích:** Hiển thị số lần dùng tối đa của mã truy cập.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `maximum_uses` truthy: hiển thị số đó. Không có hoặc bằng 0: hiển thị `∞` (dòng 78).
-- **Trường hợp biên:** `maximum_uses = 0` hiển thị `∞`, không phải `0`.
+| Điều kiện | Kết quả |
+|---|---|
+| (min rỗng hoặc `n ≥ min`) và (max rỗng hoặc `n ≤ max`) | Không lỗi |
+| min có giá trị và `n < min` | `ValidationError`: câu hướng dẫn (U182) + " You wrote {n} characters." (hoặc "… words.") |
+| max có giá trị và `n > max` | `ValidationError`, cùng dạng thông báo |
+| Vi phạm giới hạn và `count_in` không phải `"chars"`/`"words"` | `KeyError` |
 
+**Tùy chọn**
+- Biên: `n = min` và `n = max` hợp lệ; `n = min - 1` và `n = max + 1` lỗi.
+- Ghi chú: không kiểm tra `min ≤ max`; nếu `min > max` thì mọi giá trị đều lỗi.
+
 ---
 
-### #362 `SubmitterAccessCodeTable.value_submission_types` — `orga/tables/cfp.py:83-86` (CC 2)
+<a id="u204"></a>
 
-- **Mục đích:** Giá trị dùng để xuất và sắp xếp cột loại bài áp dụng cho mã.
-- **Đầu ra:** danh sách tên các loại bài của mã.
+### U204 `I18nLabelMixin.id_for_label`
+`common/forms/widgets.py:230-241` · phương thức · CC 5
 
----
+**Input**
 
-### #363 `TrackTable.__init__` — `orga/tables/cfp.py:181-185` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `id_` | tham số | str hoặc rỗng | rỗng; có giá trị |
+| `self.locales` | self | list ngôn ngữ | — |
+| `self.enabled_locales` | self | tập ngôn ngữ đang bật | không ngôn ngữ nào trong `locales` được bật; có ít nhất một |
 
-- **Mục đích:** Ẩn cột đăng ký khán giả khi tính năng `attendee_signup` của sự kiện đang tắt.
-- **Tác dụng phụ:** thêm `attendee_signup_required` vào `self.exclude`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi khởi tạo lớp cha, rồi chuyển `exclude` thành danh sách có thể sửa (dòng 182–183).
-  - **R2.** Tính năng `attendee_signup` tắt: thêm cột vào danh sách ẩn (dòng 184–185).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `id_` rỗng | `""` |
+| Không ngôn ngữ nào trong `locales` đang bật | `""` |
+| Còn lại | `"<id_>_<i>"`, với `i` là vị trí (tính từ 0) của ngôn ngữ đầu tiên đang bật trong `locales` |
+
 ---
 
-### #364 `SpeakerInformationTable.__init__` — `orga/tables/speaker.py:63-67` (CC 2)
+<a id="u205"></a>
 
-- **Mục đích:** Ẩn cột `limit_tracks` khi sự kiện không có track đang hoạt động.
-- **Tác dụng phụ:** thêm `limit_tracks` vào `self.exclude`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi khởi tạo lớp cha, chuyển `exclude` thành danh sách có thể sửa (dòng 64–65).
-  - **R2.** Sự kiện không có track đang hoạt động: thêm `limit_tracks` vào danh sách ẩn (dòng 66–67).
+### U205 `TableExport.config`
+`common/models/exports.py:64-73` · thuộc tính · CC 5
 
----
+**Input**
 
-### #365 `SpeakerTable.value_has_arrived` — `orga/tables/speaker.py:285-288` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `table`, `serializer` | self (DB) | str | — |
+| `columns`, `ordering` | self (DB) | list hoặc `None` | `None`; list |
+| `filters`, `serializer_options` | self (DB) | dict hoặc `None` | `None`; dict |
 
-- **Mục đích:** Giá trị "đã đến" của diễn giả, dùng để xuất và sắp xếp.
-- **Đầu ra:** `None` hoặc `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Diễn giả không có bài được chấp nhận (`accepted_submission_count` falsy): `None` (dòng 286–287).
-  - **R2.** Còn lại: giá trị `has_arrived` (dòng 288).
-- **Trường hợp biên:** diễn giả không có bài được chấp nhận luôn có giá trị `None`, không phải `False`.
+**Output**: dict cấu hình
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `{table, columns, ordering, filters, serializer, serializer_options}`; `table`, `serializer` giữ nguyên |
+| Trường list / dict là `None` | Thành `[]` / `{}` |
+| Trường list / dict có giá trị | Bản sao (sửa bản sao không ảnh hưởng đối tượng) |
+
 ---
+
+<a id="u206"></a>
 
-### #366 `SpeakerTable.render_speaker_type` — `orga/tables/speaker.py:318-321` (CC 2)
+### U206 `StaleTolerantGenericForeignKeyDescriptor.__get__`
+`common/models/fields.py:44-54` · phương thức · CC 5
 
-- **Mục đích:** Hiển thị loại diễn giả: do ban tổ chức quản lý hay tự quản lý.
-- **Đầu ra:** chuỗi đã dịch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Hồ sơ được quản lý (`is_managed`): "Managed" (dòng 319–320).
-  - **R2.** Còn lại: "Self-managed" (dòng 321).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `instance` | tham số | đối tượng model hoặc `None` | `None` (truy cập qua lớp); có |
+| loại nội dung đích | DB | — | model đích đã bị gỡ (không còn); còn |
+| chế độ nạp của `instance` | self | — | `FETCH_RAISE`; khác |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Model đích đã bị gỡ | Cache của trường đặt `None`; trả `None` |
+| Chế độ nạp `FETCH_RAISE` | Tạm chuyển sang `FETCH_ONE` để đọc, trả đối tượng đích; sau đó (kể cả lỗi) khôi phục `FETCH_RAISE` |
+| Còn lại (kể cả `instance` = `None`) | Kết quả đọc thông thường |
+
 ---
+
+<a id="u207"></a>
 
-### #367 `ReviewTable._raw_score` — `orga/tables/submission.py:506-507` (CC 2)
+### U207 `filters_to_querydict`
+`common/tables/export.py:366-373` · hàm · CC 5
 
-- **Mục đích:** Chuyển điểm thô thành `Decimal` với một chữ số thập phân.
-- **Đầu vào:** `value`.
-- **Đầu ra:** `None` hoặc `Decimal`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `value is None`: `None` (dòng 507).
-  - **R2.** Còn lại: `Decimal` được định dạng với một chữ số thập phân (dòng 507).
-- **Trường hợp biên:** giá trị `0` không bị coi là thiếu, vì chỉ kiểm tra `is None`.
+**Input**
 
-## Đợt 6 — `orga/views/cfp.py` và `review.py` (20 unit trong mẫu 400)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `filters` | tham số | dict hoặc `None` | `None`; `{}`; giá trị là list / tuple; giá trị đơn |
 
-Nguồn mã: `src/pretalx/orga/views/cfp.py` và `review.py` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Output**: `QueryDict` sửa được
 
+| Điều kiện | Kết quả |
+|---|---|
+| `None` hoặc rỗng | `QueryDict` rỗng |
+| Giá trị là list / tuple | Khóa có nhiều giá trị, mỗi giá trị là chuỗi |
+| Giá trị đơn | Khóa có một giá trị chuỗi |
+
 ---
 
-### #42 `CfPEditorMixin._build_field_data` — `cfp.py:975-1026` (CC 16)
+<a id="u208"></a>
 
-- **Mục đích:** Dựng dữ liệu hiển thị cho một trường trong trình chỉnh sửa CfP của ban tổ chức: nhãn, help text, bắt buộc, độ dài, và trường form đã gắn nhãn tùy chỉnh.
-- **Đầu vào:** `key`, `fields_config` (danh sách cấu hình trường của bước), `step`, `form`, `auto_required` (tập khóa bắt buộc tự động).
-- **Đầu ra:** dict, hoặc `None` khi trường không được hỏi và không bị ẩn tự động.
-- **Tác dụng phụ:** đổi `label` và `help_text` của trường form nếu có nội dung tùy chỉnh đa ngôn ngữ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy lý do ẩn tự động và cờ bắt buộc tự động (dòng 976–977).
-  - **R2.** Lấy cấu hình trường từ `cfp.fields`, mặc định từ `default_fields()` (dòng 979–981). Mặc định visibility là `do_not_ask`.
-  - **R3.** Trường bắt buộc tự động: visibility thành `required` (dòng 983–984).
-  - **R4.** `do_not_ask` và không có lý do ẩn: trả `None`, trường không hiển thị (dòng 985–986).
-  - **R5.** Nhãn và help text tùy chỉnh lấy từ `fields_config`. Nếu là dict thì bọc thành `LazyI18nString` (dòng 988–995).
-  - **R6.** Nhãn: dùng nhãn tùy chỉnh nếu có nội dung đa ngôn ngữ, không thì `get_field_label` (dòng 997–1001).
-  - **R7.** Nếu form có trường này: gán nhãn và help text tùy chỉnh (đã render bằng `rich_text`) vào trường form (dòng 1003–1009).
-  - **R8.** `required`: `None` khi `do_not_ask`, ngược lại `visibility == "required"` (dòng 1015–1017).
-  - **R9.** Trả dict gồm `min_length`, `max_length`, `max`, `is_question=False`, `default_value`, `auto_hidden_reason`, `is_auto_required` (dòng 1011–1025).
-- **Trường hợp biên:** `do_not_ask` nhưng có lý do ẩn tự động: vẫn trả dict, `required=None`. Trường không có trong form: `form_field=None`.
+### U208 `PretalxTable._reflect_data_ordering`
+`common/tables/table.py:277-288` · phương thức · CC 5
 
----
+**Input**
 
-### #55 `ReviewDashboard.post` — `review.py:143-212` (CC 14)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| thứ tự của queryset dữ liệu | self | list | không có queryset / rỗng; khóa cuối không phải `pk`; khóa cuối là `pk` hoặc `-pk` |
+| `order_by` của các cột | self | — | ánh xạ alias → khóa sắp xếp |
 
-- **Mục đích:** Chấp nhận hoặc từ chối hàng loạt bài đang chờ được chọn trên bảng review.
-- **Đầu vào:** `request.POST` có các khóa `s-<mã bài>` với giá trị `accept` hoặc `reject`.
-- **Đầu ra:** `super().get(...)` (render lại trang), sau khi đặt thông báo.
-- **Tác dụng phụ:** đổi trạng thái bài (hoặc đặt trạng thái chờ); gửi thông báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ qua khóa không bắt đầu bằng `s-` hoặc giá trị không phải `accept`/`reject` (dòng 151–153).
-  - **R2.** Tìm bài có trạng thái `SUBMITTED` và mã đó. Không tìm thấy hoặc mã sai kiểu: đếm lỗi (dòng 155–164).
-  - **R3.** Không có quyền `accept_or_reject_submission` trên bài: đếm lỗi (dòng 165–169).
-  - **R4.** Đang ở chế độ chờ (`pending`): đặt trạng thái chờ. Không ở chế độ chờ: đổi trạng thái ngay với `orga=True`, và ghi nhận diễn giả chưa có tài khoản để báo sau (dòng 170–178).
-  - **R5.** Tăng bộ đếm theo giá trị (dòng 179).
-  - **R6.** Có diễn giả chưa có tài khoản: cảnh báo kèm danh sách tên (dòng 180–193).
-  - **R7.** Có ít nhất một bài được chấp nhận hoặc từ chối: thông báo thành công, kèm số lỗi nếu có (dòng 194–204).
-  - **R8.** Không có bài nào được đổi: thông báo lỗi với số bài không đổi được (dòng 205–211).
-- **Trường hợp biên:** số lỗi chỉ được ghi thêm khi có ít nhất một bài đổi thành công.
+**Output** (`self._order_by`)
 
+| Điều kiện | Kết quả |
+|---|---|
+| Thứ tự rỗng, hoặc khóa cuối không phải `pk` | Không đổi |
+| Khóa cuối là `pk` và các khóa trước khớp cột | `_order_by` = alias cột tương ứng với các khóa trước `pk` |
+| Không tách được đoạn nào | Không đổi |
+
 ---
 
-### #64 `QuestionView.form_valid` — `cfp.py:415-462` (CC 13)
+<a id="u209"></a>
 
-- **Mục đích:** Lưu câu hỏi tùy chỉnh (tạo mới hoặc sửa), kèm các lựa chọn khi biến thể là chọn từ danh sách, và ghi nhật ký.
-- **Đầu ra:** kết quả của `super().form_valid`, hoặc `form_invalid`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gán sự kiện cho câu hỏi. Ghi lại có phải tạo mới không (dòng 416–417).
-  - **R2.** Biến thể `choices` hoặc `multiple_choice`: lấy các dòng lựa chọn đã thay đổi và chưa bị đánh dấu xóa (dòng 419–425).
-  - **R3.** Vừa có file lựa chọn vừa có dòng lựa chọn thay đổi: báo lỗi và trả `form_invalid` (dòng 426–433).
-  - **R4.** Không có file lựa chọn: formset phải hợp lệ, nếu không thì `form_invalid`. Đặt `save_options=True` (dòng 434–437).
-  - **R5.** Sửa câu hỏi: lấy trạng thái cũ (dòng 440–444).
-  - **R6.** Lưu bằng lớp cha, không ghi nhật ký tự động (`skip_logging=True`) (dòng 446).
-  - **R7.** Nếu `save_options`: lưu formset lựa chọn gắn với câu hỏi (dòng 448–449).
-  - **R8.** Tạo mới: ghi nhật ký `.create`. Sửa: ghi nhật ký `.update` với dữ liệu cũ và mới (dòng 451–460).
-- **Trường hợp biên:** biến thể không phải chọn từ danh sách không chạy R2–R4, `save_options` vẫn là `False`.
+### U209 `PretalxTable._is_model_field`
+`common/tables/table.py:503-512` · phương thức · CC 5
 
----
+**Input**
 
-### #98 `QuestionView.base_search_url` — `cfp.py:362-381` (CC 11)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `field_name` | tham số | str | trường có trên model; không có |
+| `Meta.model` | self | lớp model | không có `Meta`; có `Meta` không có `model`; có |
 
-- **Mục đích:** Dựng URL tìm kiếm có sẵn bộ lọc câu hỏi, để chuyển tới danh sách bài hoặc diễn giả đã trả lời câu hỏi đó.
-- **Đầu ra:** chuỗi URL, hoặc `None` nếu không có đối tượng hoặc câu hỏi thuộc đối tượng `reviewer`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có đối tượng hoặc `target == "reviewer"`: `None` (dòng 363–364).
-  - **R2.** Đọc tham số `role`, `track`, `submission_type` từ GET (dòng 365–367).
-  - **R3.** Đối tượng là bài (`submission`): bắt đầu từ URL bài của ban tổ chức (dòng 368–369).
-  - **R4.** Vai trò `accepted` thêm bộ lọc trạng thái `accepted` và `confirmed`. Vai trò `confirmed` thêm `confirmed` (dòng 370–374).
-  - **R5.** Có `track` hoặc `submission_type`: thêm bộ lọc tương ứng (dòng 375–378).
-  - **R6.** Đối tượng là diễn giả (không phải bài): URL bắt đầu từ danh sách diễn giả, không có bộ lọc vai trò, track, loại bài (dòng 379–380).
-  - **R7.** Kết quả luôn kết thúc bằng `question_<id>=` (dòng 381).
-- **Trường hợp biên:** vai trò khác `accepted` và `confirmed` không đổi URL.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có `Meta` hoặc `Meta.model` | `False` |
+| Model có trường tên này | `True` |
+| Còn lại | `False` |
+
 ---
 
-### #99 `BulkTagging.post` — `review.py:409-450` (CC 11)
+<a id="u210"></a>
 
-- **Mục đích:** Thêm hoặc bỏ một nhóm thẻ cho các bài được chọn cùng lúc.
-- **Đầu ra:** `redirect` tới `next_url`, hoặc `super().get(...)`.
-- **Tác dụng phụ:** thêm hoặc xóa thẻ của các bài; gửi thông báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form thẻ không hợp lệ: báo lỗi và render lại (dòng 410–412).
-  - **R2.** Lấy thẻ và hành động (`add` hoặc khác) từ form (dòng 414–415).
-  - **R3.** Lấy mã bài từ các khóa `s-` có giá trị `on` (dòng 416–420).
-  - **R4.** Không chọn bài nào: cảnh báo "No proposals were selected." và render lại (dòng 422–424).
-  - **R5.** Với mỗi bài trong `self.submissions`: `add` thì thêm thẻ, khác thì xóa thẻ. Đếm số bài (dòng 426–433).
-  - **R6.** Có bài được xử lý: thông báo thành công, theo hành động (dòng 435–444).
-  - **R7.** Có `next_url` trong request: chuyển tới đó. Không có: render lại (dòng 446–450).
-- **Trường hợp biên:** không chọn bài nào thì không thay đổi thẻ.
+### U210 `task_process_image`
+`common/tasks.py:17-30` · hàm (tác vụ nền) · CC 5
 
----
+**Input**
 
-### #143 `CfPEditorMixin._get_ordered_field_keys` — `cfp.py:961-973` (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `model`, `pk`, `field` | tham số | str, int, str | trỏ tới ảnh có / không có |
+| `name` | tham số | str hoặc `None` | `None`; trùng tên ảnh hiện tại; khác |
+| `generate_thumbnail` | tham số | bool | — |
+| xử lý ảnh | — | — | thành công; lỗi `OSError` / `SyntaxError` / `ValueError` |
 
-- **Mục đích:** Xác định thứ tự các khóa trường trong một bước CfP: theo cấu hình đã lưu, các trường còn lại nối sau, và các trường bắt buộc luôn đứng đầu.
-- **Đầu vào:** `fields_config`, `step_fields` (tập khóa có trong bước), `always_required`.
-- **Đầu ra:** danh sách khóa.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `always_required` mặc định là tập rỗng (dòng 962).
-  - **R2.** Có cấu hình: lấy khóa theo thứ tự cấu hình, bỏ mục không có khóa (dòng 963–964).
-  - **R3.** Với mỗi khóa trong `step_fields` không có trong cấu hình: nếu thuộc `always_required` thì chèn lên đầu, không thì nối cuối (dòng 965–970).
-  - **R4.** Không có cấu hình: thứ tự là thứ tự của `step_fields` (dòng 971–972).
-- **Trường hợp biên:** khóa bắt buộc đã có trong cấu hình giữ vị trí cấu hình, không bị chèn lại.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không tìm được ảnh | Không làm gì |
+| `name` khác `None` và khác tên ảnh hiện tại | Không làm gì (ảnh đã bị thay) |
+| Còn lại | Ảnh được xử lý (U052) không giới hạn phạm vi sự kiện |
+| Xử lý lỗi | Ghi log "Could not process image …", không ném lỗi |
+
 ---
 
-### #169 `QuestionView.get_context_data` — `cfp.py:383-413` (CC 7)
+<a id="u211"></a>
 
-- **Mục đích:** Dựng ngữ cảnh trang câu hỏi: danh sách theo nhóm đối tượng, hoặc chi tiết kèm tóm tắt câu trả lời.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `form` trong kết quả: thêm `formset` (dòng 386–387).
-  - **R2.** Hành động `list`: thêm tab nhóm đối tượng, bảng, và `create_url` nếu có quyền tạo (dòng 389–395).
-  - **R3.** Không có đối tượng: trả ngữ cảnh hiện tại (dòng 397–398).
-  - **R4.** Có đối tượng: thêm tóm tắt câu trả lời theo phạm vi bài và diễn giả, và JSON của câu trả lời nhóm (dòng 400–408).
-  - **R5.** Hành động `detail`: thêm `base_search_url`, `filterset`, `filter_table_name` (dòng 409–412).
+### U211 `apply_date_edit`
+`event/domain/event.py:361-391` · hàm · CC 5
 
----
+**Input**
 
-### #171 `BulkReview.post` — `review.py:342-375` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | ngày mới |
+| `old_event` | tham số | `Event` | ngày cũ |
+| lịch WIP | DB | — | có / không có slot đã xếp giờ |
+| quan hệ ngày cũ / mới | — | — | dời cả hai đầu; chỉ đổi một đầu; dài hơn; ngắn hơn; không đổi |
 
-- **Mục đích:** Lưu điểm review của một bài từ bảng review hàng loạt, với phản hồi cho cả yêu cầu thường lẫn HTMX.
-- **Đầu ra:** `redirect` (yêu cầu thường), `HttpResponse 404` (HTMX không tìm thấy bài), hoặc `render` một dòng bảng.
-- **Tác dụng phụ:** lưu điểm review của người dùng với bài.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không tìm thấy bài theo `_submission`: HTMX thì 404, không thì báo lỗi và chuyển về trang hiện tại (dòng 345–349).
-  - **R2.** Lấy review hiện có của người dùng với bài, nạp kèm điểm (dòng 351–355). Không có thì tạo mới khi lưu.
-  - **R3.** Dựng form với dữ liệu POST (dòng 356).
-  - **R4.** Form hợp lệ: lưu nếu có thay đổi (dòng 358–360). Yêu cầu thường: thông báo và chuyển về trang hiện tại. HTMX: dòng có trạng thái `saved` (dòng 361–364).
-  - **R5.** Form không hợp lệ: yêu cầu thường thì báo lỗi và chuyển về, HTMX thì dòng có trạng thái `error` (dòng 365–369).
-  - **R6.** Trả dòng đã render (dòng 371–374).
+**Output** (thay đổi lịch WIP)
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có slot đã xếp giờ | Không làm gì |
+| Cả ngày bắt đầu và kết thúc đều đổi | Dời mọi slot theo độ lệch ngày bắt đầu |
+| Khoảng ngày mới ngắn hơn | Slot có ngày bắt đầu ngoài khoảng mới bị bỏ xếp lịch (giờ và phòng = `None`); lịch rảnh ngoài khoảng mới bị xóa |
+| Dài hơn hoặc bằng, chỉ đổi một đầu | Không làm gì |
+
 ---
 
-### #214 `QuestionView.order_handler` — `cfp.py:261-277` (CC 5)
+<a id="u212"></a>
 
-- **Mục đích:** Lưu thứ tự kéo-thả của câu hỏi trong một nhóm đối tượng.
-- **Đầu ra:** `self.list(...)`, hoặc `HttpResponseBadRequest`, hoặc `permission_denied()`, hoặc ném `Http404`.
-- **Ngoại lệ:** `Http404` khi nhóm đối tượng không hợp lệ (dòng 265–266).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có quyền cập nhật: từ chối (dòng 262–263).
-  - **R2.** Nhóm đối tượng (`target` trong GET) không nằm trong danh sách cho phép: 404 (dòng 264–266).
-  - **R3.** Có tham số `order` trong POST: phân tích thứ tự kéo-thả. Không phân tích được: 400 "Invalid order parameter" (dòng 267–270).
-  - **R4.** Sắp lại câu hỏi theo thứ tự đó trong nhóm đối tượng (dòng 271–276).
-  - **R5.** Trả danh sách (dòng 277).
+### U212 `user_teams_in_organiser`
+`event/domain/queries/team.py:54-67` · hàm · CC 5
 
----
+**Input**
 
-### #215 `ReviewSubmission.form_valid` — `review.py:679-691` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user.cached_teams` | tham số | list `Team` | rỗng; nhóm thuộc tổ chức khác; thuộc tổ chức |
+| `organiser` | tham số | `Organiser` | — |
+| `**filters` | tham số | dict trường → giá trị | rỗng; khớp; không khớp |
 
-- **Mục đích:** Lưu review của một bài, kèm câu hỏi review và thẻ nếu có.
-- **Đầu ra:** kết quả của `super().form_valid`, hoặc `form_invalid`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form câu hỏi không hợp lệ: báo lỗi và trả `form_invalid` (dòng 680–682).
-  - **R2.** Form thẻ có mặt nhưng không hợp lệ: báo lỗi và trả `form_invalid` (dòng 683–685).
-  - **R3.** Lưu review qua lớp cha (dòng 686).
-  - **R4.** Gắn review vào form câu hỏi rồi lưu (dòng 687–688).
-  - **R5.** Có form thẻ thì lưu (dòng 689–690).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | List các nhóm của người dùng thuộc `organiser` và khớp mọi điều kiện trong `filters` (không có `filters` thì chỉ lọc theo tổ chức) |
+
 ---
 
-### #216 `ReviewSubmission.post` — `review.py:693-706` (CC 5)
+<a id="u213"></a>
 
-- **Mục đích:** Xử lý hai nút phụ của trang review: "bỏ qua" (abstain) và "làm sau" (skip for now). Các trường hợp khác đi tới lưu thông thường.
-- **Đầu ra:** `redirect` tới trang tiếp theo, hoặc kết quả `super().post`.
-- **Tác dụng phụ:** `abstain` tạo review rỗng (nếu chưa có); `skip_for_now` ghi bài vào danh sách bỏ qua trong session.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `review_submit == "abstain"`: tạo review rỗng với người dùng và bài nếu chưa có, rồi chuyển tới trang tiếp theo (dòng 694–699).
-  - **R2.** `review_submit == "skip_for_now"`: thêm `pk` bài vào danh sách session `<slug>_ignored_reviews`, rồi chuyển tới trang tiếp theo (dòng 700–705).
-  - **R3.** Các trường hợp còn lại, kể cả mặc định `save`: gọi `super().post` (dòng 706).
-- **Trường hợp biên:** `review_submit` vắng mặt được coi là `save`.
+### U213 `can_view_speaker_names`
+`orga/rules.py:7-18` · hàm (predicate) · CC 5
 
----
+**Input**
 
-### #248 `get_field_label` — `cfp.py:839-847` (CC 4)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| nhóm review của người dùng trong sự kiện | DB | list `Team` | rỗng; mọi nhóm ép ẩn tên diễn giả; có nhóm không ép |
+| giai đoạn review đang bật | DB | `ReviewPhase` hoặc rỗng | không có; cho xem tên; không cho xem tên |
 
-- **Mục đích:** Lấy nhãn hiển thị cho một khóa trường CfP.
-- **Đầu vào:** `field_key`, `model`.
-- **Đầu ra:** chuỗi nhãn.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nhãn được cấu hình trong `cfp_field_labels()`: dùng nhãn đó (dòng 840–841).
-  - **R2.** Khóa là trường của `model`: dùng `verbose_name` (dòng 842–847).
-  - **R3.** Không phải trường của model: đổi `_` thành khoảng trắng và viết hoa chữ đầu mỗi từ (dòng 844–845).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có nhóm review và mọi nhóm đều ép ẩn tên | `False` |
+| Có giai đoạn review đang bật cho phép xem tên | `True` |
+| Còn lại | `False` |
+
 ---
 
-### #289 `QuestionView.get_generic_title` — `cfp.py:279-287` (CC 3)
+<a id="u214"></a>
 
-- **Mục đích:** Tiêu đề trang câu hỏi.
-- **Đầu vào:** `instance=None`.
-- **Đầu ra:** chuỗi đã dịch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `instance`: "Custom field" kèm câu hỏi trong dấu ngoặc (dòng 280–284).
-  - **R2.** Hành động `create`: "New custom field" (dòng 285–286).
-  - **R3.** Còn lại: "Custom fields" (dòng 287).
+### U214 `QuestionView.order_handler`
+`orga/views/cfp.py:261-277` · phương thức · CC 5
 
----
+**Input**
 
-### #292 `ReviewSubmission.qform` (cached_property) — `review.py:622-631` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| quyền cập nhật | self | bool | có; không |
+| `target` | request (GET) | str | thuộc danh sách đối tượng; không |
+| `order` | request (POST) | str | không có; hợp lệ; không phân tích được |
 
-- **Mục đích:** Form câu hỏi dành cho reviewer trên trang review.
-- **Đầu ra:** `QuestionsForm`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `target="reviewer"`, gắn sự kiện, người dùng, review hiện tại, và chế độ chỉ đọc (dòng 623–630).
-  - **R2.** Dữ liệu và file chỉ được gắn khi yêu cầu là POST (dòng 626–627).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có quyền | Phản hồi từ chối quyền |
+| `target` không hợp lệ | `Http404` |
+| `order` không phân tích được | 400 "Invalid order parameter" |
+| `order` hợp lệ | Sắp xếp lại câu hỏi của đối tượng theo thứ tự mới (ghi nhận người thực hiện); trả trang danh sách |
+| Không có `order` | Trang danh sách |
+
 ---
 
-### #293 `ReviewAssignment.form_type` (cached_property) — `review.py:823-827` (CC 3)
+<a id="u215"></a>
 
-- **Mục đích:** Loại form phân công review theo hướng: theo reviewer hay theo bài.
-- **Đầu ra:** `"reviewer"` hoặc `"submission"`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có tham số `direction`, hoặc giá trị không thuộc hai giá trị cho phép: `"reviewer"` (dòng 825–826).
-  - **R2.** Còn lại: trả đúng giá trị `direction` (dòng 827).
+### U215 `ReviewSubmission.form_valid`
+`orga/views/review.py:679-691` · phương thức · CC 5
 
----
+**Input**
 
-### #369 `CfPTextDetail.form_valid` — `cfp.py:158-179` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| form câu hỏi | self | form | hợp lệ; không |
+| form tag | self | form hoặc rỗng | không có; hợp lệ; không hợp lệ |
 
-- **Mục đích:** Lưu cài đặt văn bản CfP và các cài đặt sự kiện đi kèm, có ghi nhật ký cả hai.
-- **Đầu ra:** kết quả của `super().form_valid`, hoặc `form_invalid`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form phụ không hợp lệ: báo lỗi và trả `form_invalid`. Nhánh này không thể xảy ra qua POST vì form chỉ có trường boolean tùy chọn (dòng 159–161, đánh dấu `pragma: no cover`).
-  - **R2.** Báo lưu thành công (dòng 162).
-  - **R3.** Ghi nhật ký thay đổi của CfP (`pretalx.cfp.update`) và của sự kiện (`pretalx.event.update`) cho cả hai form (dòng 163–176).
-  - **R4.** Trong vùng ghi nhật ký: lưu form chính rồi lưu form phụ (dòng 177–178).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Form câu hỏi không hợp lệ | Thông báo lỗi lưu; hiển thị lại form |
+| Có form tag không hợp lệ | Thông báo lỗi lưu; hiển thị lại form |
+| Còn lại | Lưu review; lưu câu trả lời gắn với review; lưu tag nếu có form tag; kết quả của lớp cha |
+
 ---
 
-### #370 `QuestionView.target_tables` (cached_property) — `cfp.py:250-251` (CC 2)
+<a id="u216"></a>
 
-- **Mục đích:** Dựng bảng câu hỏi cho từng nhóm đối tượng được phép.
-- **Đầu ra:** dict `{slug: bảng}`.
+### U216 `ReviewSubmission.post`
+`orga/views/review.py:693-706` · phương thức · CC 5
 
----
+**Input**
 
-### #371 `AccessCodeView.get_context_data` — `cfp.py:766-774` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `review_submit` | request (POST) | str | `abstain`; `skip_for_now`; khác / thiếu (`save`) |
+| danh sách bỏ qua trong phiên | phiên | list | chưa có; có |
 
-- **Mục đích:** Thêm danh sách bài dùng mã truy cập vào trang chi tiết và trang cập nhật.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Hành động `detail` hoặc `update`: thêm `submissions`, loại bài nháp, sắp xếp diễn giả (dòng 768–773).
-  - **R2.** Các hành động khác: không thêm (dòng 774).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `abstain` | Tạo review rỗng nếu chưa có; chuyển hướng tới trang tiếp theo |
+| `skip_for_now` | Thêm bài vào danh sách `<slug>_ignored_reviews` trong phiên; chuyển hướng tới trang tiếp theo |
+| Còn lại | Xử lý lưu review bình thường |
+
 ---
+
+<a id="u217"></a>
 
-### #376 `ReviewDashboard.can_accept_submissions` (cached_property) — `review.py:102-107` (CC 2)
+### U217 `ScheduleAvailabilities.get`
+`orga/views/schedule.py:358-371` · phương thức · CC 5
 
-- **Mục đích:** Cho biết người dùng có thể chấp nhận hoặc từ chối bài trên bảng review hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Sự kiện có ít nhất một bài `SUBMITTED` (dòng 103–104).
-  - **R2.** Người dùng có quyền `accept_or_reject_submission` trên sự kiện (dòng 105–106).
-  - **R3.** Kết quả là `R1 and R2`.
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| phòng hiển thị | DB | list | rỗng; có |
+| lịch rảnh của diễn giả theo bài trong lịch nháp | DB | dict | rỗng; có |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | JSON `{"talks": {id bài: [khoảng rảnh]}, "rooms": {id phòng: [khoảng rảnh]}}` (dạng rút gọn) |
+
 ---
+
+<a id="u218"></a>
 
-### #377 `BulkReview._build_row` — `review.py:300-308` (CC 2)
+### U218 `SubmissionContent._formset`
+`orga/views/submission.py:575-596` · thuộc tính (cached) · CC 5
 
-- **Mục đích:** Dựng dữ liệu một dòng của bảng review hàng loạt.
-- **Đầu vào:** `submission`, `form`, `state="initial"`.
-- **Đầu ra:** dict gồm `submission`, `form`, `score_fields`, `state`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `score_fields` là danh sách trường điểm của form, theo từng hạng mục của `self.categories` (dòng 304–306).
-  - **R2.** `state` mặc định `"initial"` (dòng 307).
+**Input**
 
-## Đợt 7 — `orga/views/` (submission, schedule, speaker, exports) (18 unit trong mẫu 400)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tài nguyên được bật | self | bool | True; False |
+| phương thức request | request | str | `POST`; khác |
+| `self.submission` | self | `Submission` hoặc `None` | có; không |
 
-Nguồn mã: `src/pretalx/orga/views/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Tài nguyên không bật | `None` |
+| Còn lại | Formset tài nguyên (prefix `resource`, cho phép xóa, không có form trống) |
+| — POST | Gắn dữ liệu và file POST |
+| — Có bài | Danh sách tài nguyên của bài; không có bài thì rỗng |
+
 ---
 
-### #8 `SubmissionContent.form_valid` — `submission.py:675-746` (CC 26)
+<a id="u219"></a>
 
-- **Mục đích:** Lưu bài nộp từ phía ban tổ chức: tạo mới (kèm diễn giả và tags) hoặc cập nhật (kèm câu trả lời, tài nguyên và lịch), rồi ghi nhật ký thay đổi.
-- **Đầu vào:** `form` (form bài đã hợp lệ về cấu trúc).
-- **Đầu ra:** `redirect` tới trang thành công, hoặc kết quả `super().form_valid`, hoặc `form_invalid` / `self.get(...)`.
-- **Tác dụng phụ:** tạo hoặc sửa `Submission`, câu trả lời, `Resource`, slot WIP; gửi thư khi thêm diễn giả; ghi `ActivityLog`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form diễn giả mới có mặt nhưng không hợp lệ: `form_invalid` (dòng 677–679).
-  - **R2.** Form câu hỏi không hợp lệ: báo lỗi và render lại (dòng 680–682).
-  - **R3.** Bài đã tồn tại và formset tài nguyên không hợp lệ: báo lỗi và render lại (dòng 683–685).
-  - **R4.** Bài đã tồn tại: lấy dữ liệu cũ của bài và câu trả lời để ghi nhật ký (dòng 690–693).
-  - **R5.** Bài mới: gọi `create_submission` với `orga=True` và tags. `SubmissionError`: báo lỗi, đặt `object=None`, `form_invalid` (dòng 697–708). Thành công: chuyển tới trang thành công (dòng 709–710).
-  - **R6.** Bài đã tồn tại: lưu bằng lớp cha, không ghi nhật ký tự động (dòng 711–713).
-  - **R7.** Có thông tin lịch (`scheduling_kwargs` khác `None`): đặt slot WIP (dòng 714–715).
-  - **R8.** Lưu câu trả lời (dòng 716).
-  - **R9.** Bài mới có dữ liệu diễn giả: thêm diễn giả. `SendMailException`: báo lỗi nhưng vẫn tiếp tục (dòng 718–723).
-  - **R10.** Bài đã tồn tại có formset: lưu formset tài nguyên (dòng 724–727).
-  - **R11.** Có thông báo theo quyền: báo thành công (dòng 729–730).
-  - **R12.** Bài đã tồn tại và có thay đổi (form, câu trả lời hoặc formset): ghi nhật ký `pretalx.submission.update` (dòng 732–745).
-- **Trường hợp biên:** bài mới không ghi nhật ký ở R12. Bài mới gặp `SubmissionError` không lưu câu trả lời.
+### U219 `SpeakerLoginInfoForm.clean`
+`person/interfaces/forms/auth.py:185-200` · phương thức · CC 5
 
----
+**Input**
 
-### #122 `serialize_slot` — `schedule.py:243-277` (CC 9)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `email` | form | — | đổi; không đổi |
+| `password` | form | str | rỗng; có |
+| `old_password` | form | str | rỗng; có; đã có lỗi |
 
-- **Mục đích:** Chuyển một slot lịch thành dict JSON cho giao diện ban tổ chức. Slot không có bài thì chỉ trả dữ liệu giờ nghỉ.
-- **Đầu vào:** `slot`, `warnings=None`.
-- **Đầu ra:** dict.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Dữ liệu nền lấy từ `serialize_break(slot)` (dòng 244).
-  - **R2.** Slot không có bài: trả dữ liệu nền (dòng 277).
-  - **R3.** Có bài: dựng dict bài gồm tiêu đề, diễn giả đã sắp xếp (tên hiển thị), loại bài, track (tên và màu, hoặc `None`), trạng thái, mô tả, tóm tắt, ghi chú, thời lượng (lấy thời lượng bài, nếu không có thì thời lượng mặc định của loại bài), ngôn ngữ, cờ không ghi hình, phòng (pk hoặc `None`), giờ bắt đầu, giờ kết thúc, URL, và cảnh báo (dòng 246–275).
-  - **R4.** Giờ bắt đầu là `slot.local_start.isoformat()` khi `slot.start` có giá trị, không thì `None`. Giờ kết thúc là `slot.local_end.isoformat()` khi `slot.end` có giá trị, không thì `None` (dòng 271–272).
-  - **R5.** Kết quả là gộp `base_data` với `submission_data`, dữ liệu bài ghi đè khóa trùng (dòng 276).
+**Output**: dữ liệu đã làm sạch
 
+| Điều kiện | Kết quả |
+|---|---|
+| Đổi email hoặc có mật khẩu mới, `old_password` rỗng và chưa có lỗi | Lỗi `pw_current_required` ở `old_password` |
+| Còn lại | Không thêm lỗi |
+
 ---
 
-### #144 `TalkUpdate.patch` — `schedule.py:385-415` (CC 8)
+<a id="u220"></a>
 
-- **Mục đích:** Cập nhật vị trí slot (thời gian, phòng, thời lượng) hoặc bỏ slot khỏi lịch, trả về slot đã serialize kèm cảnh báo.
-- **Đầu vào:** `request.body` là JSON có `start`, `end`, `duration`, `room`, `title`.
-- **Đầu ra:** `JsonResponse`.
-- **Ngoại lệ:** `ValueError` từ `fromisoformat` hoặc `int` nếu dữ liệu sai (không được bắt ở đây).
-- **Tác dụng phụ:** `move_slot` hoặc `unschedule_slot`; có thể sửa mô tả talk không có bài; đặt công việc nền cập nhật thay đổi lịch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `start`: chọn phòng từ `room` hoặc phòng hiện tại (dòng 388–389).
-  - **R2.** Phòng không nằm trong danh sách phòng hiển thị: 400 với "Room unavailable." (dòng 390–392).
-  - **R3.** Di chuyển slot tới `start`, với `end` và `duration` nếu có (dòng 393–399).
-  - **R4.** Slot không có bài và `title` không rỗng: đặt mô tả là `title` và lưu (dòng 400–404).
-  - **R5.** Không có `start`: bỏ slot khỏi lịch (dòng 406–407).
-  - **R6.** Tính cảnh báo của slot theo cấu hình có lịch hẹn không (dòng 409–410).
-  - **R7.** Đặt công việc nền cập nhật thay đổi lịch chưa phát hành (dòng 411–413).
-  - **R8.** Trả slot đã serialize kèm cảnh báo (dòng 415).
-- **Trường hợp biên:** không có `start` thì `end`, `duration`, `room` bị bỏ qua. Slot không có bài và không có `title` không đổi mô tả.
+### U220 `search_submissions`
+`submission/domain/queries/submission.py:91-116` · hàm · CC 5
 
----
+**Input**
 
-### #172 `TalkList.post` — `schedule.py:311-338` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `qs` | tham số | QuerySet bài | — |
+| `query` | tham số | str | rỗng; có |
+| `can_view_speakers` | tham số | bool | True; False |
+| `fulltext` | tham số | bool | False; True |
 
-- **Mục đích:** Tạo một slot mới (mặc định là giờ nghỉ) trong lịch WIP.
-- **Đầu vào:** `request.body` JSON có `start`, `end`, `duration`, `room`, `slot_type`, `title`.
-- **Đầu ra:** `JsonResponse` giờ nghỉ đã serialize, hoặc 400.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giờ bắt đầu lấy từ `start` nếu có, nếu không dùng giờ bắt đầu sự kiện (dòng 313–317).
-  - **R2.** Giờ kết thúc và thời lượng lấy từ dữ liệu nếu có (dòng 318–319).
-  - **R3.** `room` có thể là số hoặc dict có `id`. Tìm phòng hiển thị theo `pk` (dòng 320–323).
-  - **R4.** Không có phòng: 400 "Room unavailable." (dòng 324–325).
-  - **R5.** Tạo slot trong lịch WIP với `slot_type` (mặc định `"break"`) và mô tả từ `title` (dòng 326–334).
-  - **R6.** Đặt công việc nền cập nhật thay đổi lịch chưa phát hành (dòng 335–337).
-  - **R7.** Trả giờ nghỉ đã serialize (dòng 338).
+**Output**: QuerySet
 
+| Điều kiện | Kết quả |
+|---|---|
+| `query` rỗng | `qs` nguyên vẹn |
+| Không được xem diễn giả | Tìm trên giá trị đã ẩn danh của các trường |
+| Còn lại | Bài có trường chứa `query` hoặc có diễn giả khớp (không tìm theo email) |
+| — Trường tìm | Mã, tiêu đề; thêm mô tả, tóm tắt, ghi chú, ghi chú nội bộ nếu `fulltext` |
+
 ---
 
-### #190 `HtmlExportDownloadView.get` — `exports.py:368-376` (CC 6)
+<a id="u221"></a>
 
-- **Mục đích:** Phục vụ file HTML đã xuất trước đó nếu còn, nếu không thì bắt đầu xuất bất đồng bộ.
-- **Đầu ra:** `HttpResponse` phục vụ file cache, hoặc kết quả `handle_async_download`.
-- **Tác dụng phụ:** xóa khóa cache `schedule_export_cached_file` nếu file không còn.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu GET có `async_id` hoặc `cached_file` thì bỏ qua cache, chuyển tới xử lý bất đồng bộ (dòng 369, 376).
-  - **R2.** Không có các tham số đó: lấy id file cache từ cache sự kiện (dòng 370–371).
-  - **R3.** Có id và `CachedFile` tồn tại với file: phục vụ file đó (dòng 372–374).
-  - **R4.** Có id nhưng file không tồn tại: xóa khóa cache (dòng 375).
+### U221 `ReviewForm.clean`
+`submission/interfaces/forms/review.py:328-345` · phương thức · CC 5
 
----
+**Input**
 
-### #217 `ScheduleAvailabilities.get` — `schedule.py:358-371` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| điểm mỗi hạng mục `score_<id>` | form | str hoặc `None` | `""`; `"-"`; `None`; điểm cụ thể |
+| hạng mục bắt buộc của sự kiện | DB | — | đủ / thiếu điểm |
 
-- **Mục đích:** Trả JSON về thời gian rảnh của các phòng hiển thị và của các diễn giả trong lịch WIP, để giao diện ban tổ chức kiểm tra xung đột.
-- **Đầu ra:** `JsonResponse` `{"talks": ..., "rooms": ...}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi phòng hiển thị: danh sách thời gian rảnh đầy đủ, serialize không có `allDay`/ID (dòng 361–364).
-  - **R2.** Với mỗi bài trong lịch WIP, lấy thời gian rảnh đã gộp của diễn giả (dòng 365–370).
-  - **R3.** Trả dict JSON (dòng 371).
+**Output**: dữ liệu đã làm sạch
 
+| Điều kiện | Kết quả |
+|---|---|
+| Điểm `"-"` | Đổi thành `""` |
+| Thiếu điểm bắt buộc (chỉ tính điểm cụ thể) | Lỗi chung của form |
+| Còn lại | Không thêm lỗi |
+
 ---
 
-### #218 `SubmissionContent._formset` (cached_property) — `submission.py:576-596` (CC 5)
+<a id="u222"></a>
 
-- **Mục đích:** Dựng formset tài nguyên của bài.
-- **Đầu ra:** `BaseModelFormSet` gắn với tài nguyên, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tài nguyên không được bật: `None` (dòng 577–578).
-  - **R2.** Dựng formset inline cho `Resource` với `ResourceForm`, cho phép xóa, không có form thêm sẵn (dòng 579–586).
-  - **R3.** Dữ liệu POST và file chỉ gắn khi yêu cầu là POST (dòng 588–589).
-  - **R4.** Queryset là tài nguyên của bài nếu có bài, nếu không là queryset rỗng. Prefix `resource` (dòng 590–595).
+### U222 `validate_resource_link_xor_file`
+`submission/validators/resource.py:8-14` · hàm · CC 5
 
----
+**Input**
 
-### #250 `Anonymise.form_valid` — `submission.py:888-897` (CC 4)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `link` | tham số | str hoặc rỗng | rỗng; có |
+| `resource` | tham số | file hoặc rỗng | rỗng; có |
 
-- **Mục đích:** Lưu trạng thái ẩn danh của bài và chuyển tới bài tiếp theo chưa ẩn danh nếu được yêu cầu.
-- **Đầu ra:** `redirect`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bài đã ẩn danh: thông báo "anonymisation has been updated". Chưa ẩn danh: thông báo "now marked as anonymised" (dòng 889–892).
-  - **R2.** Lưu form (dòng 893), báo thành công (dòng 894).
-  - **R3.** `action == "next"` và có bài chưa ẩn danh tiếp theo: chuyển tới trang ẩn danh của bài đó (dòng 895–896).
-  - **R4.** Các trường hợp còn lại: chuyển tới trang ẩn danh của bài hiện tại (dòng 897).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có cả hai | `ValidationError` "Please either provide a link or upload a file, you cannot do both!" |
+| Không có cả hai | `ValidationError` "Please provide a link or upload a file!" |
+| Đúng một | `None` |
+
 ---
 
-### #294 `RoomHide.perform_action` — `schedule.py:550-558` (CC 3)
+<a id="u223"></a>
 
-- **Mục đích:** Ẩn phòng khỏi trang công khai, có ghi nhật ký.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `hide_room` thành công: báo "The room has been hidden." (dòng 557–558).
-  - **R2.** `hide_room` ném `ValidationError` (phòng đang được dùng): báo lỗi `ROOM_IN_USE_ERROR` (dòng 555–556).
+### U223 `validate_unique_track_name`
+`submission/validators/track.py:8-19` · hàm · CC 5
 
----
+**Input**
 
-### #295 `SpeakerCreate.form_valid` — `speaker.py:81-91` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `track` | tham số | `Track` | chưa có sự kiện; chưa có tên; đủ |
+| track khác của sự kiện | DB | list | có / không có tên trùng (so chuỗi hiển thị) |
 
-- **Mục đích:** Tạo diễn giả mới từ form ban tổ chức.
-- **Đầu ra:** `redirect`, hoặc `form_invalid`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form không có dữ liệu diễn giả: chuyển về danh sách diễn giả, không tạo gì (dòng 82–83).
-  - **R2.** Tạo diễn giả trong giao dịch nguyên tử (dòng 84–86). `SendMailException`: thêm lỗi vào form rồi `form_invalid` (dòng 87–89).
-  - **R3.** Thành công: báo "The speaker has been created." và chuyển tới trang diễn giả (dòng 90–91).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Chưa có sự kiện hoặc tên | `None` |
+| Trùng tên với track khác | `ValidationError` `{"name": "You already have a track by this name!"}` |
+| Còn lại | `None` |
+
 ---
 
-### #296 `SubmissionDelete.action_text` (property) — `submission.py:337-346` (CC 3)
+<a id="u224"></a>
 
-- **Mục đích:** Nội dung cảnh báo trong hộp xác nhận xóa bài.
-- **Đầu ra:** chuỗi đã dịch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bài có slot trong lịch hiện tại: cảnh báo rằng các slot cũng sẽ bị xóa và gợi ý đặt trạng thái "withdrawn" (dòng 338–345).
-  - **R2.** Không có slot: cảnh báo xóa mặc định (dòng 346).
+### U224 `is_agenda_visible`
+`agenda/rules.py:38-46` · hàm (predicate quyền) · CC 4
 
----
+**Input**
 
-### #297 `SubmissionSpeakersReorder.post` — `submission.py:421-431` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` hoặc `None` | không được dùng |
+| `event` | tham số | đối tượng có thuộc tính `event` | `event.event` rỗng; có sự kiện |
+| `event.is_public` | DB | bool | True; False |
+| cờ `show_schedule` | cấu hình | bool | True; False |
+| `event.current_schedule` | DB | `Schedule` hoặc `None` | có lịch đã phát hành; `None` |
 
-- **Mục đích:** Sắp lại thứ tự diễn giả của bài theo danh sách vai trò gửi lên.
-- **Đầu ra:** `HttpResponse` 204 khi thành công, 400 khi lỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `order` rỗng hoặc vắng mặt: 400 (dòng 422–424).
-  - **R2.** Gọi `reorder_speakers` với danh sách id vai trò tách từ `order` theo dấu phẩy (dòng 425–428).
-  - **R3.** `ValueError`: 400 (dòng 429–430).
-  - **R4.** Thành công: 204 (dòng 431).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `event.event` rỗng | `False` |
+| Sự kiện không công khai | `False` |
+| Cờ `show_schedule` tắt | `False` |
+| Chưa có lịch phát hành | `False` |
+| Còn lại (công khai, bật cờ, có lịch) | `True` |
+
+**Tùy chọn**
+- Mục đích: quyết định trang lịch công khai có được hiển thị không.
+- Ghi chú: cả bốn điều kiện nằm trong một biểu thức `and`, nên coverage.py không ghi nhận nhánh (xem báo cáo C2).
+
 ---
 
-### #373 `TableExportView.get_queryset` — `exports.py:58-64` (CC 2)
+<a id="u225"></a>
 
-- **Mục đích:** Danh sách xuất đã lưu, chỉ gồm các bảng người dùng được phép xuất.
-- **Đầu ra:** queryset `table_exports`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tập tên lớp bảng mà người dùng được phép xuất (dòng 60–63).
-  - **R2.** Lọc `table_exports` theo tên bảng trong tập đó (dòng 64).
+### U225 `ScheduleMixin.get_object`
+`agenda/views/schedule.py:59-72` · phương thức · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.version` | self (từ URL) | str hoặc rỗng | rỗng; khớp một lịch (không phân biệt hoa thường); không khớp |
+| `request.event.schedules` | DB | các lịch của sự kiện | — |
+| `request.event.current_schedule` | DB | `Schedule` hoặc `None` | có; `None` |
 
-### #374 `TableExportView.table_picker_form` (cached_property) — `exports.py:91-94` (CC 2)
+**Output**
 
-- **Mục đích:** Form chọn bảng để xuất.
-- **Đầu ra:** `TablePickerForm` hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đã có lớp bảng xuất cố định: `None` (dòng 92–93).
-  - **R2.** Còn lại: form chọn với các lựa chọn xuất (dòng 94).
+| Điều kiện | Kết quả |
+|---|---|
+| Có `version` và tìm thấy lịch có phiên bản khớp | Lịch đó |
+| `version` rỗng, không tìm thấy, hoặc truy vấn lỗi | Lịch hiện tại của sự kiện |
+| Không có lịch nào theo hai cách trên | `None` |
+| Trả về một lịch | Thuộc tính `event` của lịch được gán bằng `request.event` |
 
 ---
 
-### #375 `ExportDownloadMixin.get_async_download_filename` — `exports.py:205-210` (CC 2)
+<a id="u226"></a>
 
-- **Mục đích:** Tên file tải về cho bản xuất bất đồng bộ.
-- **Đầu ra:** chuỗi `<slug_sự_kiện>_<tên>_<thời_điểm>.<phần_mở_rộng>`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tên lấy từ `get_export_name()` đã slugify, mặc định `"export"` nếu rỗng (dòng 206).
-  - **R2.** Thời điểm theo múi giờ sự kiện, định dạng `%Y-%m-%d_%H-%M` (dòng 207).
-  - **R3.** Phần mở rộng lấy từ `serializer.extension` (dòng 208–209).
+### U226 `TiebreakerOrderingFilter.get_ordering`
+`api/filters/ordering.py:11-18` · phương thức · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tham số sắp xếp | request (`?ordering=`) | list tên trường | rỗng; không chứa khóa chính; có chứa khóa chính (`pk`, tên hoặc `attname` của trường khóa chính, có thể có dấu `-`) |
+| `queryset.model` | tham số | model Django | xác định tên trường khóa chính |
 
-### #378 `SpeakerDetail.mails` (cached_property) — `speaker.py:162-170` (CC 2)
+**Output**
 
-- **Mục đích:** Danh sách thư đã gửi cho diễn giả, hiển thị trên trang chi tiết.
-- **Đầu ra:** queryset `queued_mails`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có quyền xem lịch sử: queryset rỗng (dòng 163–164).
-  - **R2.** Còn lại: thư đã gửi (`SENT`) gửi tới diễn giả này, loại trùng, sắp xếp theo thời điểm gửi giảm dần (dòng 165–169).
+| Điều kiện | Kết quả |
+|---|---|
+| Danh sách đã chứa khóa chính (bỏ qua dấu `-`) | Giữ nguyên danh sách |
+| Rỗng hoặc chưa có khóa chính | Danh sách + `"pk"` ở cuối |
 
 ---
+
+<a id="u227"></a>
+
+### U227 `InfoStep.get_form_initial`
+`cfp/flow/steps.py:65-75` · phương thức · CC 4
 
-### #379 `SpeakerInvite.get_object` — `speaker.py:276-280` (CC 2)
+**Input**
 
-- **Mục đích:** Chỉ cho mời diễn giả chưa có tài khoản.
-- **Đầu ra:** đối tượng diễn giả.
-- **Ngoại lệ:** `Http404` khi diễn giả đã có tài khoản (dòng 278–279).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `?submission_type=` | request (GET) | str | không có; `"<số>"` hoặc `"<số>-<chữ>"`; không bắt đầu bằng số |
+| `?track=` | request (GET) | str | tương tự |
+| loại bài, track theo pk | DB | đối tượng hoặc không có | thuộc sự kiện hiện tại; thuộc sự kiện khác; không tồn tại |
 
+**Output** (dict giá trị ban đầu của form, xét riêng từng tham số)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Tham số không có | Không thêm khóa |
+| Phần trước dấu `-` không đổi được sang số nguyên | Không thêm khóa, không báo lỗi |
+| Tìm được đối tượng cùng sự kiện có pk đó | Thêm khóa `submission_type` / `track` với đối tượng đó |
+| Không tìm được (pk không tồn tại hoặc thuộc sự kiện khác) | Không thêm khóa |
+
 ---
+
+<a id="u228"></a>
+
+### U228 `AvailabilitiesField._parse_availabilities_json`
+`common/forms/fields.py:574-598` · phương thức · CC 4
 
-### #380 `SubmissionDelete.action_object_name` (property) — `submission.py:331-334` (CC 2)
+**Input**
 
-- **Mục đích:** Tên bài hiển thị trong hộp xác nhận xóa.
-- **Đầu ra:** tiêu đề bài hoặc chuỗi rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Dùng hộp xác nhận: trả tiêu đề bài (dòng 332–333).
-  - **R2.** Còn lại: chuỗi rỗng (dòng 334).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `jsonavailabilities` | tham số | str | JSON không hợp lệ; JSON gốc không phải object; object không có `availabilities` hoặc `availabilities` không phải mảng; object có `availabilities` là mảng |
 
-## Đợt 8 — `common/views/generic.py` và `mixins.py` (17 unit trong mẫu 400)
+**Output**
 
-Nguồn mã: `src/pretalx/common/views/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Không phải JSON hợp lệ | `ValidationError` mã `invalid_json` |
+| Gốc không phải object | `ValidationError` mã `invalid_format` ("Should be object, but is …") |
+| `availabilities` thiếu hoặc không phải mảng | `ValidationError` mã `invalid_format` ("`availabilities` should be a list, but is …") |
+| Hợp lệ | Danh sách `availabilities` (có thể rỗng) |
 
 ---
 
-### #62 `FormLoggingMixin.form_valid` — `generic.py:134-168` (CC 13)
+<a id="u229"></a>
 
-- **Mục đích:** Lưu form và ghi nhật ký thay đổi (kèm dữ liệu cũ và mới) khi có thay đổi, trừ khi bỏ qua ghi nhật ký.
-- **Đầu vào:** `form`; `skip_logging=False`.
-- **Đầu ra:** kết quả của `super().form_valid` hoặc `_save_form`.
-- **Tác dụng phụ:** lưu đối tượng; ghi `ActivityLog`; có thể đặt thông báo thành công.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `_has_super` là `True` khi lớp cha có `form_valid` (dòng 135).
-  - **R2.** `skip_logging`: gọi lớp cha nếu có, không thì `_save_form`, không ghi nhật ký (dòng 137–140).
-  - **R3.** Đối tượng đã lưu trong DB (có `get_instance_data`, không đang thêm): lấy dữ liệu cũ từ bản ghi trong DB (dòng 143–149).
-  - **R4.** Lưu form (dòng 151).
-  - **R5.** Có thông báo theo hành động: báo thành công (dòng 153–155).
-  - **R6.** Form có thay đổi và đối tượng có `log_action`: lấy dữ liệu mới nếu có `get_instance_data` (dòng 157–160).
-  - **R7.** Chỉ đặt `old_data` và `new_data` khi cả hai khác `None` (dòng 162–165).
-  - **R8.** Ghi nhật ký với hành động từ `get_log_action` (dòng 167).
-- **Trường hợp biên:** đối tượng mới không có dữ liệu cũ, nên nhật ký không có `old_data`. Thông báo chỉ có khi hành động có trong `self.messages`.
+### U229 `JsonSubfieldMixin._apply_json_subfields`
+`common/forms/mixins.py:58-67` · phương thức · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `Meta.json_fields` | self | dict tên trường → tên trường JSON | — |
+| `self.cleaned_data` | self | dict | có / không có trường con |
+| trường JSON trên `instance` | self | dict hoặc rỗng | rỗng; có dữ liệu |
 
-### #63 `AsyncFileDownloadMixin._check_task_status` — `mixins.py:587-630` (CC 13)
+**Output**
 
-- **Mục đích:** Kiểm tra tác vụ xuất file bất đồng bộ và trả về trạng thái tương ứng: đang chờ, thành công (cho tải về), hoặc thất bại.
-- **Đầu vào:** `request`, `async_id`.
-- **Đầu ra:** `render` các fragment HTMX, hoặc `_serve_cached_file`, hoặc `redirect`, hoặc `render` trang chờ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy kết quả tác vụ; `is_ready` và `is_successful` lấy từ kết quả (dòng 588–590).
-  - **R2.** Tác vụ xong và thành công: lấy `CachedFile` theo `result.result`. Lỗi `ValueError`/`ValidationError` thì không có file (dòng 592–598). Chỉ coi là thành công khi file tồn tại và `allowed_for_session` (dòng 599–603).
-  - **R3.** Dựng ngữ cảnh gồm `async_id` và ngữ cảnh riêng của lớp (dòng 605).
-  - **R4.** Yêu cầu HTMX và đã xong, thành công: fragment `success` với `download_url` (dòng 607–615).
-  - **R5.** HTMX, đã xong, thất bại: fragment `error` với `back_url` (dòng 616–619).
-  - **R6.** HTMX, chưa xong: fragment spinner chờ (dòng 620–622).
-  - **R7.** Không phải HTMX, đã xong và thành công: phục vụ file (dòng 624–626).
-  - **R8.** Không phải HTMX, đã xong và thất bại: báo "Export failed. Please try again." và chuyển về trang lỗi (dòng 627–628).
-  - **R9.** Chưa xong: trang chờ (dòng 630).
+| Điều kiện | Kết quả |
+|---|---|
+| Trường con không có trong `cleaned_data` | Bỏ qua |
+| Trường con có trong `cleaned_data` | Ghi giá trị vào khóa tương ứng của trường JSON trên `instance` (tạo dict mới nếu đang rỗng) |
+| Luôn luôn | Trả về tập tên các trường JSON đã bị ghi (rỗng nếu không có) |
 
 ---
 
-### #139 `CRUDView.get_url_pattern` (classonlymethod) — `generic.py:629-640` (CC 8)
+<a id="u230"></a>
 
-- **Mục đích:** Dựng mẫu URL cho từng hành động CRUD.
-- **Đầu vào:** `url_base`, `action`.
-- **Đầu ra:** chuỗi mẫu URL, hoặc `None` với hành động không được liệt kê.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `list`: `<base>/` (dòng 630–631).
-  - **R2.** `create`: `<base>/new/` (dòng 632–633).
-  - **R3.** Các hành động còn lại cần khóa: `<base>/<converter:lookup_field>` (dòng 634).
-  - **R4.** `detail`, hoặc `update` khi `detail_is_update`: `<base>/<khóa>/` (dòng 635–636).
-  - **R5.** `update` khác: `<base>/<khóa>/edit/` (dòng 637–638).
-  - **R6.** `delete`: `<base>/<khóa>/delete/` (dòng 639–640).
-  - **R7.** Hành động khác: `None` (không có dòng `return` tương ứng).
+### U230 `TablePreferencesForm._is_configurable`
+`common/forms/tables.py:92-99` · phương thức · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `name` | tham số | str | thuộc danh sách cột miễn trừ của bảng; `"code"`; tên khác |
+| `column` | tham số | cột | có / không đánh dấu `exclude_from_export`; có / không đánh dấu `export_only` |
+| `self.export` | self | bool | True; False |
 
-### #161 `OrgaTableMixin.get_paginate_by` — `generic.py:672-686` (CC 7)
+**Output**
 
-- **Mục đích:** Trả số dòng mỗi trang cho danh sách có bảng, để tránh phân trang kép.
-- **Đầu ra:** số dòng mỗi trang, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `table_class` và chưa có `_table_page_size`: `None`, vì bảng tự phân trang (dòng 677–678).
-  - **R2.** Có `_table_page_size` đã lưu: giới hạn bằng `_clamp_page_size` (dòng 679–680).
-  - **R3.** Kết quả theo thứ tự ưu tiên: số yêu cầu trên URL, số đã lưu, `paginate_by`, `DEFAULT_PAGINATION` (dòng 681–685).
+| Điều kiện | Kết quả |
+|---|---|
+| Cột thuộc danh sách miễn trừ | `False` |
+| `export` = True | `True` khi cột không bị loại khỏi xuất và không phải `code`; ngược lại `False` |
+| `export` = False | `True` khi cột không phải cột chỉ dùng để xuất; ngược lại `False` |
 
 ---
 
-### #162 `OrgaTableMixin.get_table_pagination` — `generic.py:712-728` (CC 7)
+<a id="u231"></a>
 
-- **Mục đích:** Quyết định có phân trang bảng hay không, và lưu số dòng mỗi trang người dùng chọn.
-- **Đầu ra:** `bool`.
-- **Tác dụng phụ:** lưu `tables.<tên>.page_size` vào tùy chọn của người dùng khi có yêu cầu.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bảng sắp xếp kéo thả: không phân trang (dòng 713–715).
-  - **R2.** `paginate=0` khi đang in: không phân trang (dòng 716–717).
-  - **R3.** Lấy kết quả từ lớp cha (dòng 718).
-  - **R4.** Đang phân trang, người dùng đã đăng nhập và có số dòng trên URL: lưu số đó vào tùy chọn (dòng 719–727).
-  - **R5.** Trả kết quả từ R3 (dòng 728).
+### U231 `settings_keys`
+`common/log.py:96-106` · hàm · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `forms` | tham số | các lớp form | không có form; form có / không có `Meta.json_fields`; có / không có `Meta.hierarkey_fields` |
 
-### #163 `AsyncFileDownloadMixin.handle_async_download` — `mixins.py:548-566` (CC 7)
+**Output**
 
-- **Mục đích:** Điểm vào cho tải file xuất bất đồng bộ: phục vụ file đã có, kiểm tra tác vụ đang chạy, hoặc bắt đầu tác vụ mới.
-- **Đầu ra:** `HttpResponse` hoặc `redirect`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `cached_file`: tìm file. Hợp lệ (có file và đúng phiên) thì phục vụ (dòng 549–560).
-  - **R2.** File không tồn tại hoặc không hợp lệ: báo "Export file not found." và chuyển về trang lỗi (dòng 561–562).
-  - **R3.** Có `async_id`: kiểm tra trạng thái tác vụ (dòng 563–565).
-  - **R4.** Không có cả hai: bắt đầu tải bất đồng bộ (dòng 566).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có form | `[]` |
+| Mỗi cặp `tên → đường_dẫn` trong `json_fields` | Thêm `"<đường_dẫn>.<tên>"` |
+| Mỗi tên trong `hierarkey_fields` | Thêm `"settings.<tên>"` |
+| Luôn luôn | Giữ thứ tự: theo form, trong mỗi form các khóa JSON trước, khóa `settings` sau |
 
 ---
 
-### #164 `AsyncTaskProgressMixin._check_task_progress` — `mixins.py:719-748` (CC 7)
+<a id="u232"></a>
 
-- **Mục đích:** Hiển thị tiến độ tác vụ nền và chuyển hướng khi tác vụ xong.
-- **Đầu vào:** `request` có `async_id`.
-- **Đầu ra:** `htmx_redirect`, `redirect`, hoặc `render` fragment/trang tiến độ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tác vụ xong và thành công: xử lý kết quả và lấy URL thành công (dòng 723–726).
-  - **R2.** Tác vụ xong và thất bại: báo lỗi và lấy URL lỗi (dòng 727–729).
-  - **R3.** Tác vụ xong: HTMX thì `htmx_redirect`, không thì `redirect` (dòng 731–733).
-  - **R4.** Tác vụ chưa xong: ngữ cảnh gồm `async_id`, URL quay lại, tiêu đề (dòng 735–740).
-  - **R5.** Trạng thái `PROGRESS` và thông tin là dict: thêm vào ngữ cảnh (dòng 741–742).
-  - **R6.** HTMX: fragment tiến độ. Không phải: trang tiến độ (dòng 744–748).
+### U232 `drop_sensitive_keys`
+`common/models/mixins.py:29-36` · hàm · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `data` | tham số | bất kỳ | không phải dict (kể cả list); dict rỗng; dict có khóa nhạy cảm (theo `is_sensitive_key`); dict lồng nhau |
 
-### #238 `CRUDView.get_success_url` — `generic.py:455-460` (CC 4)
+**Output**
 
-- **Mục đích:** Xác định URL chuyển tới sau khi lưu thành công.
-- **Đầu ra:** URL.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `next_url`: dùng nó (dòng 456–457).
-  - **R2.** Hành động `delete`, hoặc `detail_is_update`: về danh sách (dòng 458–459).
-  - **R3.** Còn lại: chi tiết của đối tượng (dòng 460).
+| Điều kiện | Kết quả |
+|---|---|
+| Không phải dict | Trả nguyên `data` (list không được lọc bên trong) |
+| Dict | Dict mới bỏ mọi khóa nhạy cảm; giá trị là dict được lọc đệ quy |
 
 ---
 
-### #277 `OrgaTableMixin.get_queryset` — `generic.py:662-670` (CC 3)
+<a id="u233"></a>
 
-- **Mục đích:** Dùng queryset cơ sở của lớp bảng nếu lớp đó ghi đè nó.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lớp bảng có `base_queryset` và không phải phương thức mặc định của `PretalxTable`: gọi với sự kiện và người dùng (dòng 664–669).
-  - **R2.** Còn lại: queryset của lớp cha (dòng 670).
+### U233 `PretalxTable.export_columns`
+`common/tables/table.py:240-247` · thuộc tính (cached) · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| các cột | self | list | cột có `exclude_from_export`; cột tên `pk` / `actions` / `code`; cột khác |
 
-### #278 `ActionConfirmMixin.action_back_url` (property) — `mixins.py:435-441` (CC 3)
+**Output**
 
-- **Mục đích:** URL quay lại của trang xác nhận thao tác.
-- **Đầu ra:** URL.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có tham số `next`: dùng nó (dòng 436–437).
-  - **R2.** Có tham số `back`: dùng nó (dòng 438–439).
-  - **R3.** Mặc định: đi lên một cấp của đường dẫn hiện tại (dòng 440–441).
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | List cột theo thứ tự gốc, bỏ cột bị loại khỏi xuất và cột `pk`, `actions`, `code` |
 
 ---
 
-### #279 `ActionConfirmMixin.get_context_data` — `mixins.py:449-458` (CC 3)
+<a id="u234"></a>
 
-- **Mục đích:** Thêm nội dung và nút cho trang xác nhận thao tác.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi thuộc tính `action_text`, `action_title`, `action_object_name`: nếu là hàm thì gọi, không thì lấy giá trị (dòng 451–453).
-  - **R2.** Nút phụ là nút quay lại (dòng 454).
-  - **R3.** Nút chính có màu và nhãn xác nhận của lớp (dòng 455–457).
+### U234 `PretalxTable.current_ordering`
+`common/tables/table.py:361-371` · thuộc tính · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.order_by` | self | tuple chuỗi | rỗng; có trường tăng dần; có trường `-` giảm dần |
 
-### #343 `CreateOrUpdateView.get_log_action` — `generic.py:190-191` (CC 2)
+**Output**
 
-- **Mục đích:** Hành động nhật ký cho lần lưu.
-- **Đầu ra:** `".create"` hoặc `".update"`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `permission_action == "create"`: `.create`. Còn lại: `.update` (dòng 191).
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | `[]` |
+| Mỗi trường có `-` | `{"column": tên không có "-", "direction": "desc"}` |
+| Mỗi trường không có `-` | `{"column": tên, "direction": "asc"}` |
 
 ---
 
-### #344 `CRUDView.permission_object` (cached_property) — `generic.py:520-523` (CC 2)
+<a id="u235"></a>
 
-- **Mục đích:** Đối tượng dùng để kiểm tra quyền.
-- **Đầu ra:** đối tượng quyền.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `is_generic`: lấy đối tượng quyền chung (dòng 521–522).
-  - **R2.** Còn lại: lấy đối tượng quyền riêng của lớp (dòng 523).
+### U235 `task_generate_thumbnails`
+`common/tasks.py:33-51` · hàm (tác vụ nền) · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `model`, `pk`, `field` | tham số | str, int, str | trỏ tới ảnh có / không có |
+| tạo ảnh thu nhỏ cho mỗi kích thước | — | — | thành công; lỗi `OSError` / `SyntaxError` / `ValueError` |
 
-### #345 `CRUDView.get_back_button` — `generic.py:540-541` (CC 2)
+**Output**
 
-- **Mục đích:** Tạo nút quay lại cho trang CRUD.
-- **Đầu ra:** nút.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đích là `next_url`, nếu không có thì trang danh sách (dòng 541).
+| Điều kiện | Kết quả |
+|---|---|
+| Không tìm được ảnh | Không làm gì |
+| Còn lại | Tạo ảnh thu nhỏ cho mọi kích thước |
+| Một kích thước lỗi | Ghi log kích thước đó, tiếp tục kích thước sau |
 
 ---
 
-### #346 `OrgaTableMixin._clamp_page_size` — `generic.py:688-693` (CC 2)
+<a id="u236"></a>
 
-- **Mục đích:** Giới hạn số dòng mỗi trang trong ngưỡng cho phép.
-- **Đầu vào:** `size`.
-- **Đầu ra:** số đã giới hạn.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giới hạn tối đa (`max_page_size`, mặc định `settings.MAX_PAGINATION_LIMIT`): trả `min(giới_hạn, size)` (dòng 689–692).
-  - **R2.** Không có giới hạn: trả `size` (dòng 693).
+### U236 `times`
+`common/templatetags/times.py:10-20` · hàm (filter template) · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | bất kỳ | `None`; `1` / `"1"`; `2` / `"2"`; giá trị khác (0, 3, …) |
 
-### #347 `OrgaTableMixin.get_table_kwargs` — `generic.py:704-710` (CC 2)
+**Output** (đã dịch)
 
-- **Mục đích:** Thêm sự kiện, người dùng và bộ lọc vào tham số khởi tạo bảng.
-- **Đầu ra:** dict tham số.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy tham số của lớp cha, thêm `event` và `user` từ request, mặc định `None` (dòng 705–707).
-  - **R2.** Có `filterset`: thêm vào tham số (dòng 708–709).
+| Điều kiện | Kết quả |
+|---|---|
+| `None` | `""` |
+| `"1"` | "once" |
+| `"2"` | "twice" |
+| Còn lại | "<giá trị> times" |
 
 ---
 
-### #348 `Filterable.filterset` (cached_property) — `mixins.py:84-94` (CC 2)
+<a id="u237"></a>
 
-- **Mục đích:** Tạo bộ lọc bảng từ tham số GET.
-- **Đầu ra:** `TableFilterSet`, hoặc `None` khi không có bộ lọc nào.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có bộ lọc: `None` (dòng 86–88).
-  - **R2.** Có bộ lọc: dựng `TableFilterSet` với dữ liệu GET, ngữ cảnh, và `form_id` theo tên bảng lọc (dòng 89–93).
+### U237 `detect_markdown`
+`common/text/diff.py:32-36` · hàm · CC 4
 
-## Đợt 9 — `common/forms/` (19 unit trong mẫu 400)
+**Input**
 
-Nguồn mã: `src/pretalx/common/forms/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | bất kỳ | rỗng / `None`; không phải chuỗi; chuỗi có dấu hiệu Markdown (tiêu đề, danh sách, liên kết, nhấn mạnh, …); chuỗi thường |
 
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng hoặc không phải chuỗi | `False` |
+| Có ít nhất một dấu hiệu Markdown | `True` |
+| Còn lại | `False` |
+
 ---
 
-### #11 `TableExportForm.__init__` — `exports.py:27-105` (CC 24)
+<a id="u238"></a>
 
-- **Mục đích:** Dựng form xuất bảng: tùy chọn lưu xuất, tên, định dạng, tùy chọn của từng định dạng, bộ lọc, cột, thứ tự và form ưu tiên cột.
-- **Đầu vào:** `event`, `user`, `table_class` (bắt buộc từ khóa); `table=None`, `require_name=False`, `can_save=False`, `form_id=""`.
-- **Tác dụng phụ:** thêm các trường `save`, `serializer`, và trường tùy chọn `<định_dạng>_<tên>`; đặt `self.table`, `self.filterset`, `self.columns`, `self.ordering`, `self.columns_form`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thêm trường `save` khi không bắt buộc đặt tên và được phép lưu (dòng 43–50).
-  - **R2.** Xác định có đang lưu không: trường `save` có mặt, form đã gắn dữ liệu và giá trị `save` được gửi lên (dòng 51–56).
-  - **R3.** Trường `name` bắt buộc khi: bắt buộc đặt tên, hoặc form chưa gắn dữ liệu, hoặc đang lưu (dòng 57).
-  - **R4.** Trường `serializer` có các định dạng của sự kiện, mặc định là định dạng đã lưu hoặc `csv` (dòng 58–67).
-  - **R5.** Với mỗi định dạng, thêm các tùy chọn của nó. Có giá trị đã lưu hợp lệ thì dùng làm giá trị khởi tạo. Khi form gắn dữ liệu và định dạng được gửi không phải định dạng này, tùy chọn không bắt buộc (dòng 71–84).
-  - **R6.** Bảng: dùng `table` truyền vào, hoặc dựng bảng mới (dòng 86–87). `from_list_url` đúng khi gắn dữ liệu có `filters`. `fresh_config` đúng khi chưa gắn dữ liệu và chưa có bản ghi (dòng 88–89).
-  - **R7.** Bộ lọc chỉ dựng khi `table is None` hoặc form đã gắn dữ liệu. Bộ lọc áp dữ liệu lọc, và áp giá trị khởi tạo khi `from_list_url` hoặc `fresh_config` (dòng 93–100).
-  - **R8.** Tính cột, thứ tự, và form ưu tiên cột (dòng 101–104).
-- **Trường hợp biên:** bảng trực tiếp (`table` truyền vào) không dựng bộ lọc khi form chưa gắn dữ liệu.
+### U238 `CRUDView.get_success_url`
+`common/views/generic.py:455-460` · phương thức · CC 4
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.next_url` | self (request) | str hoặc rỗng | có; rỗng |
+| `self.action` | self | str | `delete`; khác |
+| `self.detail_is_update` | self | bool | True; False |
 
-### #16 `TablePreferencesForm.__init__` — `tables.py:25-90` (CC 21)
+**Output**
 
-- **Mục đích:** Dựng dữ liệu ưu tiên cột và sắp xếp của bảng: cột hiển thị, cột ẩn, lựa chọn sắp xếp, các mức sắp xếp và cột mặc định.
-- **Đầu vào:** `table` (bắt buộc từ khóa); `export=False`, `selected=None`, `ordering=None`.
-- **Ngoại lệ:** `ValueError` khi không có `table` (dòng 28–29).
-- **Tác dụng phụ:** đặt `shown_columns`, `hidden_columns`, `sort_choices`, `sort_levels`, `default_columns`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi cột, bỏ qua nếu không cấu hình được (dòng 44–46).
-  - **R2.** Mỗi cột có tên, nhãn, và thứ tự chuẩn. Cột hiển thị nếu có trong `selected`, hoặc theo `column.visible` khi `selected` là `None` (dòng 47–56).
-  - **R3.** Cột sắp xếp được thì thêm vào lựa chọn sắp xếp, kèm cờ số (dòng 57–59).
-  - **R4.** Nếu có `selected`: sắp cột hiển thị theo thứ tự đó. Cột ẩn sắp theo thứ tự chuẩn. Lựa chọn sắp xếp sắp theo nhãn (dòng 61–65).
-  - **R5.** `ordering` là `None`: lấy thứ tự hiện tại của bảng. Có giá trị: chuyển thành danh sách `{column, direction}` (dòng 66–75).
-  - **R6.** Chỉ giữ mức sắp xếp của cột số, tối đa `MAX_SORT_LEVELS` (dòng 76–80).
-  - **R7.** Cột mặc định là `default_columns` của bảng, hoặc `Meta.fields`, hoặc danh sách cột hiển thị. Chỉ giữ tên đã biết (dòng 82–90).
-- **Trường hợp biên:** cột không có trong `selected` được xếp vào danh sách ẩn.
+| Điều kiện | Kết quả |
+|---|---|
+| Có `next_url` | `next_url` |
+| `delete`, hoặc `detail_is_update` | URL trang danh sách |
+| Còn lại | URL trang chi tiết của đối tượng |
 
 ---
 
-### #30 `TableExportForm._get_columns` — `exports.py:139-161` (CC 17)
+<a id="u239"></a>
 
-- **Mục đích:** Xác định các cột được chọn để xuất.
-- **Đầu ra:** danh sách tên cột.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form gắn dữ liệu có `columns`: lấy danh sách đó (dòng 140–141).
-  - **R2.** Có bản ghi đã lưu: lấy cột đã lưu (dòng 142–143).
-  - **R3.** Bảng trực tiếp: lấy cột hiển thị của bảng (dòng 144–147).
-  - **R4.** Có ưu tiên người dùng: lấy cột đã lưu trong ưu tiên (dòng 148–149).
-  - **R5.** Còn lại: danh sách rỗng (dòng 150–151).
-  - **R6.** Danh sách rỗng: dùng cột xuất mặc định của bảng (dòng 152–153).
-  - **R7.** Chỉ giữ cột được phép xuất: không nằm trong `exempt_columns`, không bị `exclude_from_export`, và không phải `code` (dòng 154–161).
+### U239 `GenericVerifyView.render_result`
+`common/views/verification.py:131-138` · phương thức · CC 4
 
----
+**Input**
 
-### #41 `ProfilePictureField.clean` — `fields.py:291-350` (CC 16)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` hoặc rỗng | có; rỗng |
+| `kind` | tham số | str | `KIND_CHANGE` (đổi email); khác |
+| `error` | tham số | str hoặc rỗng | có lỗi; không |
 
-- **Mục đích:** Kiểm tra và chuyển giá trị ảnh đại diện (giữ, xóa, chọn ảnh đã có, hoặc tải lên).
-- **Đầu vào:** `value` (dict có `action` và `file`, hoặc giá trị khác); `initial=None`.
-- **Đầu ra:** `None` (giữ), `False` (xóa), đối tượng `ProfilePicture`, hoặc `UploadedFile`.
-- **Ngoại lệ:** `ValidationError` với các thông điệp tương ứng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giá trị không phải dict: `None` (dòng 292–293).
-  - **R2.** `action` mặc định `"keep"`. `keep`: bắt buộc thì phải có ảnh hiện tại, không thì lỗi "Please provide a profile picture!" (dòng 295–303).
-  - **R3.** `remove`: bắt buộc thì lỗi; không bắt buộc thì trả `False` (dòng 305–310).
-  - **R4.** `select_<pk>`: nếu chỉ cho tải lên thì lỗi "Invalid picture selection." (dòng 312–314). `pk` không phải số là lỗi (dòng 315–321). Ảnh không tồn tại hoặc không thuộc người dùng là lỗi (dòng 322–327). Thành công: trả ảnh đó.
-  - **R5.** `upload`: không có file là lỗi "No file was uploaded." (dòng 330–331).
-  - **R6.** Kiểm tra định dạng: phần mở rộng thuộc `IMAGE_EXTENSIONS` và kiểu MIME thuộc `ALLOWED_TYPES`. Không hợp lệ thì báo lỗi định dạng (dòng 332–341).
-  - **R7.** Kích thước vượt `MAX_SIZE` là lỗi (dòng 342–348).
-  - **R8.** Kiểm tra nội dung ảnh bằng `validate_image`, rồi trả file (dòng 349–350).
-- **Trường hợp biên:** `action` không thuộc các giá trị trên và không bắt đầu bằng `select_`: không rơi vào nhánh nào, hàm kết thúc không có `return` (xem Ghi chú).
+**Output**: trang kết quả với ngữ cảnh `error`, `kind`, `target_email`
 
-**Ghi chú.** Với `action` không rơi vào các nhánh đã liệt kê, hàm không trả về gì và không báo lỗi. Hàm trả `None` ngầm. Cần xác nhận đây là chủ ý.
+| Điều kiện | Kết quả |
+|---|---|
+| Không có người dùng, hoặc có lỗi | `target_email` = `None` |
+| Đổi email | `target_email` = email đang chờ xác nhận |
+| Khác | `target_email` = email hiện tại |
 
 ---
 
-### #44 `ProfilePictureWidget.get_context` — `widgets.py:747-786` (CC 15)
+<a id="u240"></a>
 
-- **Mục đích:** Dựng ngữ cảnh render widget ảnh đại diện: hành động hiện tại, ảnh hiện tại, danh sách ảnh khác.
-- **Đầu ra:** dict ngữ cảnh (đã cập nhật `context["widget"]`).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `widget_id` từ `attrs["id"]` hoặc `name` (dòng 749).
-  - **R2.** Lấy `action` từ giá trị dict. Nếu là `None`, rỗng, `keep` hoặc `upload` thì: `upload` khi có tên file đã lưu, không thì `keep` (dòng 750–752).
-  - **R3.** `remove`: ảnh hiện tại là `None` (dòng 754–755).
-  - **R4.** `select_<pk>`: tìm ảnh khác có `pk` khớp. Nếu có: đặt làm ảnh hiện tại (chỉ các khóa `pk`, `url`, `thumbnail_url`), đánh dấu `is_current` cho danh sách (dòng 756–772).
-  - **R5.** `stored_filename` chỉ có khi `action == "upload"` (dòng 773).
-  - **R6.** `can_remove` đúng khi trường không bắt buộc và có ảnh hiện tại hoặc tên file đã lưu (dòng 779–782).
-  - **R7.** Cập nhật ngữ cảnh widget với các giá trị trên và các tùy chọn ảnh (dòng 774–785).
+### U240 `build_session_mail_task_data`
+`mail/domain/compose.py:37-51` · hàm · CC 4
 
----
+**Input**
 
-### #70 `HierarkeyMixin.save` — `mixins.py:113-147` (CC 12)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `template` | tham số | `MailTemplate` | — |
+| `recipient_contexts` | tham số | list dict | rỗng; mỗi phần tử có `speaker`, có / không có `submission`, `slot` |
+| `skip_queue` | tham số | bool | — |
 
-- **Mục đích:** Lưu các giá trị đã thay đổi vào cài đặt của sự kiện (hierarkey), kể cả file tải lên và file bị xóa.
-- **Tác dụng phụ:** xóa hoặc lưu file trong `default_storage`; đặt hoặc xóa khóa cài đặt.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `save` của lớp cha (dòng 115).
-  - **R2.** Với mỗi trường trong `hierarkey_fields`:
-  - **R3.** File mới tải lên: xóa file cũ nếu có (lỗi `OSError` chỉ ghi log), lưu file mới theo tên đã tạo, và ghi giá trị vào cài đặt (dòng 119–131).
-  - **R4.** Giá trị là `File` đã có (không đổi): bỏ qua (dòng 132–134).
-  - **R5.** Trường là `FileField` và giá trị rỗng (file bị xóa): xóa file cũ rồi xóa khóa (dòng 135–143).
-  - **R6.** Giá trị `None`: xóa khóa (dòng 144–145).
-  - **R7.** Giá trị khác với giá trị hiện tại: ghi giá trị mới (dòng 146–147).
-- **Trường hợp biên:** giá trị bằng giá trị đã lưu không ghi lại.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `{"template_id", "recipients", "skip_queue"}` |
+| Mỗi ngữ cảnh | Phần tử `{"speaker_id"}`; thêm `submission_id` / `slot_id` nếu có bài / slot |
+
 ---
+
+<a id="u241"></a>
 
-### #71 `ProfilePictureWidget.picture_options` (cached_property) — `widgets.py:700-745` (CC 12)
+### U241 `MailContext.render_placeholder`
+`mail/domain/context.py:54-67` · phương thức · CC 4
 
-- **Mục đích:** Dựng danh sách ảnh hiện tại và ảnh khác của người dùng cho widget.
-- **Đầu ra:** dict `{"current_picture": ..., "other_pictures": [...]}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ảnh hiện tại: có khi ảnh có avatar. Ảnh thumbnail là `default`, nếu không có thì dùng URL gốc (dòng 701–710).
-  - **R2.** Danh sách ảnh khác: chỉ khi có người dùng và không ở chế độ chỉ tải lên (dòng 712–713).
-  - **R3.** Lấy ảnh có avatar của người dùng, đếm số sự kiện mà ảnh được dùng, sắp theo thời điểm cập nhật giảm dần (dòng 714–722).
-  - **R4.** Nhãn: 1 sự kiện thì tên sự kiện của diễn giả đầu tiên, nhiều sự kiện thì "N events", không có thì rỗng (dòng 727–734).
-  - **R5.** Mỗi ảnh có `pk`, `url`, `thumbnail_url`, `label`, `is_current` (dòng 735–744).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `placeholder` | tham số | placeholder | đã có trong cache; chưa |
+| kết quả render | — | — | thành công; `FieldFetchBlocked` / `DatabaseError`; lỗi khác |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đã có trong cache | Giá trị đã cache |
+| Render thành công | Giá trị; lưu vào cache |
+| `FieldFetchBlocked` / `DatabaseError` | Ném lại nguyên lỗi |
+| Lỗi khác | `MailPlaceholderError` "Placeholder '<id>' raised <Loại lỗi>: <thông điệp>" |
+
 ---
+
+<a id="u242"></a>
 
-### #115 `EnhancedSelectMixin.create_option` — `widgets.py:311-328` (CC 9)
+### U242 `_validate_safe_extra_context`
+`mail/domain/context.py:124-139` · hàm · CC 4
 
-- **Mục đích:** Thêm thuộc tính `data-description` và `data-color` cho lựa chọn trong ô chọn nâng cao.
-- **Đầu ra:** dict lựa chọn.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `create_option` của lớp cha (dòng 314–316).
-  - **R2.** Giá trị có `instance`: thêm `data-description` nếu trường mô tả có nội dung (dòng 318–321), thêm `data-color` nếu trường màu có nội dung (dòng 322–325).
-  - **R3.** Không có `instance` nhưng trường màu là hàm: thêm `data-color` bằng cách gọi hàm với giá trị (dòng 326–327).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `safe_extra_context` | tham số | dict hoặc rỗng | rỗng / `None`; mọi giá trị là `SafeString`, `EmailAlternativeString`, `UrlString`, int, float, `Decimal`; có giá trị kiểu khác (ví dụ str thường) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | Không lỗi |
+| Mọi giá trị thuộc kiểu cho phép | Không lỗi |
+| Có giá trị kiểu khác | `TypeError` "safe_extra_context['<khóa>'] must be a SafeString … got '<kiểu>'. …" |
+
 ---
+
+<a id="u243"></a>
 
-### #151 `JsonSubfieldMixin.__init__` — `mixins.py:42-56` (CC 7)
+### U243 `mail_backend_for_event`
+`mail/domain/smtp.py:39-57` · hàm · CC 4
 
-- **Mục đích:** Gán giá trị khởi tạo của các trường con JSON từ đối tượng.
-- **Đầu vào:** `obj` (từ khóa, tùy chọn).
-- **Tác dụng phụ:** đặt `self.instance`; đặt `initial` của các trường con.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `obj` từ kwargs (dòng 43).
-  - **R2.** Form chưa có `instance`: dùng `obj`, hoặc `self.obj` nếu có (dòng 45–49).
-  - **R3.** Với mỗi trường con và đường dẫn JSON của nó: nếu dữ liệu đã có khóa đó thì dùng giá trị đó (dòng 51–53). Không có: lấy giá trị mặc định của trường JSON trên model (dòng 54–56).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| cài đặt mail của sự kiện | DB | dict | `smtp_use_custom` True / False; host, port, tài khoản, mật khẩu, TLS, SSL |
+| `force_custom` | tham số | bool | True; False |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `smtp_use_custom` hoặc `force_custom` | `CustomSMTPBackend` với thông số của sự kiện; timeout 10 giây nếu `force_custom`, ngược lại 600 giây |
+| Còn lại | Backend mặc định toàn hệ thống |
+
 ---
+
+<a id="u244"></a>
 
-### #184 `TableExportForm._get_ordering` — `exports.py:163-170` (CC 6)
+### U244 `MailTemplateForm.__init__`
+`mail/interfaces/forms/template.py:19-29` · phương thức (khởi tạo) · CC 4
 
-- **Mục đích:** Xác định thứ tự sắp xếp cho form xuất.
-- **Đầu ra:** kết quả của `table.resolve_ordering`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form gắn dữ liệu có `ordering`: lấy danh sách đó (dòng 164–165).
-  - **R2.** Có bản ghi đã lưu: lấy thứ tự đã lưu (dòng 166–167).
-  - **R3.** Còn lại: lấy `ordering` trong giá trị khởi tạo, hoặc rỗng (dòng 168–169).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số hoặc thuộc tính lớp | `Event` hoặc rỗng | có; không |
+| mẫu thư (`instance`) | tham số | `MailTemplate` | đã gắn sự kiện; chưa |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện | `TypeError("MailTemplateForm requires `event`")` |
+| Còn lại | Form dùng ngôn ngữ của sự kiện; `subject` và `text` bắt buộc |
+| Mẫu chưa gắn sự kiện | Gắn sự kiện vào mẫu |
+
 ---
+
+<a id="u245"></a>
 
-### #204 `I18nLabelMixin.id_for_label` — `widgets.py:230-241` (CC 5)
+### U245 `task_create_mails_for_template`
+`mail/tasks.py:147-177` · hàm (tác vụ nền) · CC 4
 
-- **Mục đích:** Tạo id cho nhãn của trường đa ngôn ngữ, gắn với ngôn ngữ đầu tiên đang bật.
-- **Đầu ra:** chuỗi id, hoặc rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tìm vị trí của ngôn ngữ đầu tiên trong `locales` nằm trong `enabled_locales`, hoặc `None` (dòng 231–238).
-  - **R2.** Không có `id_` hoặc không có ngôn ngữ nào bật: rỗng (dòng 239–240).
-  - **R3.** Còn lại: `<id>_<vị_trí>` (dòng 241).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `template_id` | tham số | int | mẫu có thật |
+| `recipients` | tham số | list dict | như U012 |
+| `skip_queue` | tham số | bool | True; False |
+| gửi từng thư | — | — | thành công; lỗi |
+
+**Output**: dict `{count, render_failures, skip_queue}`
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Tạo thư nháp (U012) trong phạm vi sự kiện, có cập nhật tiến độ; `count` = số thư đã lưu |
+| `skip_queue` | Gửi ngay từng thư; thư lỗi được ghi log, không dừng các thư khác |
+
 ---
+
+<a id="u246"></a>
 
-### #228 `AvailabilitiesField._parse_availabilities_json` — `fields.py:574-598` (CC 4)
+### U246 `SubmissionValuesMixin.get_filter_options`
+`orga/tables/submission.py:177-183` · phương thức lớp · CC 4
 
-- **Mục đích:** Phân tích chuỗi JSON thời gian rảnh và kiểm tra cấu trúc.
-- **Đầu vào:** `jsonavailabilities` (chuỗi).
-- **Đầu ra:** danh sách `availabilities`.
-- **Ngoại lệ:** `ValidationError` với mã `invalid_json` hoặc `invalid_format`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không phân tích được JSON: lỗi `invalid_json` (dòng 575–582).
-  - **R2.** Gốc không phải object: lỗi `invalid_format` (dòng 583–588).
-  - **R3.** `availabilities` không phải danh sách: lỗi `invalid_format` (dòng 589–597).
-  - **R4.** Trả danh sách `availabilities` (dòng 598).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `user` | tham số | `User` hoặc rỗng | rỗng / chưa lưu; chỉ là người review; có vai trò khác |
+
+**Output**: dict tùy chọn bộ lọc
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Tùy chọn của lớp cha + `can_view_speakers` |
+| Người dùng đã lưu và chỉ là người review | Thêm `limit_tracks` = các track người đó được review |
+
 ---
+
+<a id="u247"></a>
 
-### #229 `JsonSubfieldMixin._apply_json_subfields` — `mixins.py:58-67` (CC 4)
+### U247 `ReviewTable.get_can_see_all_reviews`
+`orga/tables/submission.py:711-715` · phương thức lớp · CC 4
 
-- **Mục đích:** Ghi giá trị đã làm sạch của các trường con vào các trường JSON của đối tượng.
-- **Đầu ra:** tập các đường dẫn đã thay đổi.
-- **Tác dụng phụ:** sửa thuộc tính JSON của `instance`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trường con không có trong `cleaned_data`: bỏ qua (dòng 61–62).
-  - **R2.** Lấy dict JSON hiện tại, đặt giá trị mới, gán lại thuộc tính, và ghi nhận đường dẫn (dòng 63–66).
-  - **R3.** Trả tập đường dẫn (dòng 67).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` hoặc rỗng | — |
+| `user` | tham số | `User` hoặc rỗng | rỗng; chưa lưu; có (có / không có quyền `list_all_review`) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Thiếu sự kiện, người dùng, hoặc người dùng chưa lưu | `False` |
+| Còn lại | `True` nếu có quyền xem mọi review; ngược lại `False` |
+
 ---
+
+<a id="u248"></a>
 
-### #230 `TablePreferencesForm._is_configurable` — `tables.py:92-99` (CC 4)
+### U248 `get_field_label`
+`orga/views/cfp.py:839-847` · hàm · CC 4
 
-- **Mục đích:** Cho biết một cột có được đưa vào form ưu tiên hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Cột thuộc `exempt_columns`: `False` (dòng 93–94).
-  - **R2.** Đang xuất: cột được cấu hình khi không bị `exclude_from_export` và không phải `code` (dòng 96–98).
-  - **R3.** Không xuất: cột được cấu hình khi không phải `export_only` (dòng 99).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `field_key` | tham số | str | có nhãn CfP định sẵn; là trường của model; không |
+| `model` | tham số | lớp model | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có nhãn định sẵn | Nhãn đó |
+| Là trường của model | Tên hiển thị của trường |
+| Còn lại | Khóa đổi `_` thành khoảng trắng, viết hoa chữ đầu mỗi từ |
+
 ---
+
+<a id="u249"></a>
 
-### #269 `CssField.has_changed` — `fields.py:238-242` (CC 3)
+### U249 `MailDetail.form_valid`
+`orga/views/mails.py:329-348` · phương thức · CC 4
 
-- **Mục đích:** Cho biết giá trị CSS đã thay đổi so với giá trị ban đầu hay chưa.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trường bị vô hiệu hóa: `False` (dòng 239–240).
-  - **R2.** Có file tải lên hoặc phần văn bản khác phần văn bản ban đầu: `True` (dòng 241–242).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` (trường `form` trong dữ liệu) | request | str | `send`; khác / không có (`save`) |
+| lỗi cấu hình gửi thư | môi trường | list | rỗng; có |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Lưu thư (gắn sự kiện) |
+| `send`, có lỗi cấu hình | Thông báo từng lỗi; chuyển hướng tới trang thành công, không gửi |
+| `send`, không lỗi | Gửi thư (U096); "The email has been sent."; kết quả của lớp cha |
+| `save` | "The email has been saved. When you send it, the updated text will be used."; kết quả của lớp cha |
+
 ---
+
+<a id="u250"></a>
 
-### #270 `DateTimeField.to_python` — `fields.py:377-386` (CC 3)
+### U250 `Anonymise.form_valid`
+`orga/views/submission.py:888-897` · phương thức · CC 4
 
-- **Mục đích:** Chuyển giá trị thành `datetime` và kiểm tra không vượt phạm vi.
-- **Đầu ra:** `datetime` hoặc `None`.
-- **Ngoại lệ:** `ValidationError` "invalid" khi chuyển sang UTC gây `OverflowError` (dòng 381–385).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `to_python` của lớp cha (dòng 378).
-  - **R2.** Kết quả khác `None`: thử đổi sang UTC để kiểm tra phạm vi (dòng 379–385).
-  - **R3.** Trả kết quả (dòng 386).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bài đã ẩn danh | DB | bool | True; False |
+| `action` | request (POST) | str | `next`; khác / thiếu (`save`) |
+| bài tiếp theo chưa ẩn danh | DB | `Submission` hoặc `None` | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Lưu form; thông báo "The anonymisation has been updated." (đã ẩn danh) hoặc "This proposal is now marked as anonymised." (chưa) |
+| `next` và có bài tiếp theo | Chuyển hướng tới trang ẩn danh của bài tiếp theo |
+| Còn lại | Chuyển hướng tới trang ẩn danh của bài hiện tại |
+
 ---
+
+<a id="u251"></a>
 
-### #271 `add_attribute` — `widgets.py:28-33` (CC 3)
+### U251 `is_only_reviewer`
+`person/rules.py:28-35` · predicate · CC 4
 
-- **Mục đích:** Thêm một lớp CSS vào thuộc tính HTML.
-- **Đầu vào:** `attrs` (dict hoặc `None`), `attr` (tên thuộc tính), `css_class`.
-- **Đầu ra:** dict thuộc tính.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `attrs` là `None` thì thành dict rỗng (dòng 29).
-  - **R2.** Lấy giá trị hiện có, bỏ khoảng trắng, nối `css_class` với một dấu cách (dòng 30–31).
-  - **R3.** Ghi lại thuộc tính đã bỏ khoảng trắng đầu cuối (dòng 32–33).
-- **Trường hợp biên:** thuộc tính chưa có: kết quả là `css_class` (không có dấu cách thừa).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` | `None`; vô danh; đã đăng nhập |
+| `obj` | tham số | đối tượng có `event` | — |
+| quyền trong sự kiện | DB | set | có / không `is_reviewer`; có / không `can_change_submissions` |
+
+**Output**: bool
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có người dùng hoặc vô danh | `False` |
+| Có `is_reviewer` và không có `can_change_submissions` | `True` |
+| Còn lại | `False` |
+
 ---
+
+<a id="u252"></a>
 
-### #324 `ImageField.validate` — `fields.py:181-185` (CC 2)
+### U252 `is_deletable_speaker_profile`
+`person/rules.py:44-55` · predicate · CC 4
 
-- **Mục đích:** Kiểm tra ảnh khi có file tải lên mới.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `validate` của lớp cha (dòng 182).
-  - **R2.** Chỉ kiểm tra ảnh khi giá trị là `UploadedFile`, file đã lưu được bỏ qua (dòng 183–185).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj` | tham số | bất kỳ | không phải `SpeakerProfile`; hồ sơ không do ban tổ chức quản lý; hồ sơ do ban tổ chức quản lý |
+| số bài đã đếm sẵn | obj | int hoặc thiếu | thiếu; 0; > 0 |
+| bài của hồ sơ | DB | — | có; không |
+
+**Output**: bool
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không phải hồ sơ diễn giả, hoặc không do ban tổ chức quản lý | `False` |
+| Có số bài đếm sẵn | `True` khi bằng 0 |
+| Còn lại | `True` khi không có bài nào |
+
 ---
+
+<a id="u253"></a>
 
-### #325 `CssField.clean` — `fields.py:214-220` (CC 2)
+### U253 `Availability.union`
+`schedule/models/availability.py:143-161` · classmethod · CC 4
 
-- **Mục đích:** Làm sạch giá trị CSS và chỉ kiểm tra khi cần.
-- **Đầu ra:** giá trị đã làm sạch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đặt lại cờ `_needs_validation_tail` và gọi `clean` của lớp cha (dòng 215–216).
-  - **R2.** Cờ được đặt trong quá trình làm sạch: gọi `validate` và `run_validators` (dòng 217–219).
-  - **R3.** Trả giá trị (dòng 220).
+**Input**
 
-## Đợt 10 — `submission/` (16 unit trong mẫu 400)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `availabilities` | tham số | iterable `Availability` | rỗng; 1 khoảng; nhiều khoảng (chồng / chạm / tách rời) |
 
-Nguồn mã: `src/pretalx/submission/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
+**Output**: list `Availability` sắp theo giờ bắt đầu
 
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | `[]` |
+| Còn lại | Các khoảng chồng nhau được gộp; khoảng tách rời giữ riêng |
+
 ---
+
+<a id="u254"></a>
+
+### U254 `set_pending_state`
+`submission/domain/submission.py:407-419` · hàm · CC 4
+
+**Input**
 
-### #38 `Submission.editable` — `models/submission.py:353-393` (CC 17)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission` | tham số | `Submission` | trạng thái chờ cũ thuộc / không thuộc nhóm được chấp nhận |
+| `new_state` | tham số | str hoặc `None` | bằng trạng thái hiện tại; thuộc nhóm được chấp nhận; khác / `None` |
 
-- **Mục đích:** Cho biết diễn giả có được phép sửa bài nộp lúc này hay không, theo trạng thái bài, hạn chót, mã truy cập và cờ tính năng.
-- **Decorator:** `@cached_property`. Giá trị được tính một lần cho mỗi đối tượng. Để kiểm thử nhiều trạng thái, phải tạo đối tượng mới cho mỗi trường hợp.
-- **Đầu ra:** `bool`, hoặc `None` (xem R7).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bài chưa lưu (không truy cập được sự kiện): luôn sửa được (dòng 357–361).
-  - **R2.** Hạn chót là hạn của loại bài, nếu không có thì hạn chung của CfP. `deadline_open` đúng khi không có hạn hoặc chưa qua hạn (dòng 362–363).
-  - **R3.** Bài nháp: mã truy cập được tính khi bài có mã còn hiệu lực theo thời gian (dòng 371–375).
-  - **R4.** Track yêu cầu mã truy cập hoặc loại bài yêu cầu mã, mà bài không có mã: không sửa được (dòng 376–379).
-  - **R5.** Bài nháp còn lại: sửa được khi còn hạn hoặc có mã (dòng 383).
-  - **R6.** Bài không phải nháp và cờ `speakers_can_edit_submissions` tắt: không sửa được (dòng 385–386).
-  - **R7.** Bài đã nộp (`SUBMITTED`): trả `deadline_open or (event.active_review_phase and event.active_review_phase.speakers_can_change_submissions)` (dòng 388–392). Nếu không còn hạn và không có giai đoạn review đang hoạt động, biểu thức có thể trả `None` chứ không phải `False`.
-  - **R8.** Các trạng thái còn lại: sửa được khi trạng thái thuộc `accepted_states` (dòng 393). Biểu thức này trả `bool`.
-- **Trường hợp biên:**
-  - Hạn chót là `None` được coi như còn mở.
-  - Bài nháp có mã hết hiệu lực theo thời gian không được tính là có mã.
-  - Bài đã nộp không còn hạn và không có giai đoạn review: kết quả là `None`. Test nên dùng `assert not ...` thay vì `assert ... is False`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `new_state` bằng trạng thái hiện tại | `SubmissionError` "A proposal's pending state cannot be the same as its current state." |
+| Còn lại | Lưu trạng thái chờ mới |
+| — Trạng thái chờ cũ hoặc mới thuộc nhóm được chấp nhận | Đồng bộ slot |
+
 ---
+
+<a id="u255"></a>
+
+### U255 `SubmissionCard.draw`
+`submission/interfaces/cards.py:107-162` · phương thức · CC 4
+
+**Input**
 
-### #49 `set_submission_state` — `domain/submission.py:190-265` (CC 15)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bài | self | `Submission` | có / không có tóm tắt; có / không có ghi chú |
 
-- **Mục đích:** Chuyển trạng thái bài và lưu lại, kèm các tác dụng phụ: tín hiệu từ chối, xóa nổi bật khi từ chối, đồng bộ slot, ghi nhật ký, gửi thư quyết định.
-- **Đầu vào:** `submission`, `new_state`; bắt buộc từ khóa `person`, `orga`, `from_pending`.
-- **Ngoại lệ:** `SubmissionError` (lấy từ tín hiệu `before_submission_state_change`) khi có plugin từ chối.
-- **Tác dụng phụ:** lưu bài, cập nhật slot, đăng ký hành động `on_commit` để làm mới lịch chưa phát hành, ghi nhật ký, gửi thư, gửi tín hiệu `submission_state_change`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trạng thái không đổi: chỉ xóa trạng thái chờ rồi thoát (dòng 208–210).
-  - **R2.** Lần nộp đầu (chuyển từ nháp hoặc chưa có trạng thái sang `SUBMITTED`) không gửi tín hiệu từ chối (dòng 212–215).
-  - **R3.** Không phải lần nộp đầu: gửi tín hiệu `before_submission_state_change`; có lỗi `SubmissionError` thì ném ra (dòng 216–222).
-  - **R4.** Đặt trạng thái mới, xóa trạng thái chờ (dòng 224–225).
-  - **R5.** Chuyển sang `REJECTED`, `CANCELED`, hoặc `WITHDRAWN`: xóa cờ nổi bật (dòng 227–233).
-  - **R6.** Lưu các trường đã đổi, rồi đồng bộ slot (dòng 235–236).
-  - **R7.** Trạng thái cũ hoặc mới thuộc `accepted_states`: đăng ký làm mới lịch chưa phát hành khi transaction commit (dòng 237–243).
-  - **R8.** Không phải lần nộp đầu: ghi nhật ký với dữ liệu trạng thái cũ và trạng thái chờ (dòng 245–251).
-  - **R9.** Từ chối, hoặc chấp nhận từ trạng thái khác `CONFIRMED`: gửi thư quyết định. Chuyển từ `CONFIRMED` sang `ACCEPTED` không gửi thư (dòng 252–258).
-  - **R10.** Gửi tín hiệu `submission_state_change` với trạng thái cũ (bỏ qua khi cũ là nháp) (dòng 260–264).
+**Output**: nội dung vẽ lên canvas PDF
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Khung thẻ; tên loại bài (xoay 90°); mã QR tới lịch nhanh của bài; tiêu đề (≤ 200 ký tự); tên diễn giả cách nhau dấu phẩy; "<thời lượng> minutes, #<mã>, <ngôn ngữ>, <trạng thái>" |
+| Có tóm tắt | Thêm tóm tắt (≤ 140 ký tự) |
+| Có ghi chú | Thêm ghi chú (≤ 140 ký tự) |
+
 ---
+
+<a id="u256"></a>
+
+### U256 `_build_datetime`
+`submission/interfaces/forms/question.py:193-210` · hàm · CC 4
+
+**Input**
 
-### #66 `create_submission` — `domain/submission.py:36-103` (CC 13)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `question.min_datetime`, `question.max_datetime` | tham số | datetime hoặc `None` | có; không (từng cái) |
+| `initial` | tham số | str ISO hoặc rỗng | rỗng; có |
 
-- **Mục đích:** Lưu bài mới và áp dụng các tác dụng phụ khi tạo: diễn giả, tags, ảnh, mã truy cập, lời mời, thư khởi đầu.
-- **Đầu vào:** bắt buộc từ khóa `submission`, `user`; `orga=False`, `speakers=()`, `tags=()`, `invite_addresses=()`, `send_initial_mails=False`.
-- **Đầu ra:** `submission`.
-- **Ngoại lệ:** `SubmissionError` khi plugin từ chối trạng thái ban đầu.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trạng thái ban đầu không phải `SUBMITTED` hoặc `DRAFT`: gửi `before_submission_state_change`, ném lỗi nếu có plugin từ chối (dòng 67–80).
-  - **R2.** Bài mới: lưu (dòng 81–82).
-  - **R3.** Không phải nháp: gửi `submission_state_change` với trạng thái cũ `None` (dòng 83–86).
-  - **R4.** Đồng bộ slot. Có tags: đặt tags (dòng 87–89).
-  - **R5.** Thêm từng diễn giả, rồi ghi nhật ký `.create` (dòng 93–95). Ghi nhật ký riêng không tạo bản ghi `speakers.add`.
-  - **R6.** Có ảnh: xử lý ảnh (dòng 96–97).
-  - **R7.** Có mã truy cập và không phải nháp: đổi mã (dòng 98–99).
-  - **R8.** Áp dụng lời mời (dòng 100).
-  - **R9.** Có `send_initial_mails`: xếp hàng thư khởi đầu (dòng 101–102).
-- **Trường hợp biên:** bài nháp không đổi mã truy cập ở R7, và không ghi nhật ký `.create` (việc này do `log_action` tự bỏ qua khi bài là nháp).
+**Output**: `DateTimeField`
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có `min_datetime` | Widget có `min` (ISO) và trường có validator giới hạn dưới |
+| Có `max_datetime` | Widget có `max` (ISO) và trường có validator giới hạn trên |
+| Có `initial` | Giá trị đầu chuyển sang múi giờ sự kiện |
+| Không | Giá trị đầu `None` |
+
 ---
+
+<a id="u257"></a>
+
+### U257 `version_prefix`
+`agenda/views/widget.py:65-71` · hàm · CC 3
+
+**Input**
 
-### #68 `Answer.answer_string` — `models/question.py:533-556` (CC 13)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `version` | tham số | str hoặc `None` | rỗng; có giá trị |
+| `request.event.current_schedule` | DB | `Schedule` hoặc `None` | có; `None` |
+| `event` | tham số | — | không được dùng |
 
-- **Mục đích:** Chuỗi hiển thị của câu trả lời theo kiểu câu hỏi.
-- **Đầu ra:** `str`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểu `number`, `string`, `text`, `url`: trả `answer` hoặc chuỗi rỗng (dòng 534–535).
-  - **R2.** Kiểu `boolean`: "Yes" khi đúng, "No" khi sai, chuỗi rỗng khi không có (dòng 536–541).
-  - **R3.** Kiểu `date`: định dạng ngày ngắn (dòng 542–546).
-  - **R4.** Kiểu `datetime`: gắn múi giờ sự kiện nếu chưa có, đổi sang múi giờ sự kiện, định dạng ngày giờ ngắn (dòng 547–551).
-  - **R5.** Lỗi `ValueError` hoặc `OverflowError` khi phân tích ngày: trả `answer` gốc (dòng 552–553).
-  - **R6.** Kiểu `file`: URL của file, hoặc rỗng (dòng 554–555).
-  - **R7.** Các kiểu còn lại (chọn từ danh sách): nối nội dung các lựa chọn bằng ", " (dòng 556).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `version` rỗng và có lịch hiện tại | Phiên bản của lịch hiện tại |
+| Còn lại | `version` như truyền vào (có thể là `None`) |
+
+**Tùy chọn**
+- Mục đích: tạo tiền tố khóa cache, để cache tự hết hiệu lực khi phát hành lịch mới.
+
 ---
+
+<a id="u258"></a>
+
+### U258 `AnswerCreateSerializer.__init__`
+`api/serializers/question.py:338-353` · phương thức (khởi tạo) · CC 3
 
-### #83 `available_submission_types_for_submitter` — `domain/submission.py:685-724` (CC 12)
+**Input**
 
-- **Mục đích:** Danh sách loại bài người nộp được chọn khi tạo hoặc sửa.
-- **Đầu vào:** `event`; bắt buộc từ khóa `access_code=None`, `instance=None`.
-- **Đầu ra:** `(queryset loại bài, restricted_by_access_code)`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bài đã tồn tại mà không còn ở `SUBMITTED`, hoặc CfP đã đóng: chỉ trả loại bài hiện tại, không bị giới hạn bởi mã (dòng 696–701).
-  - **R2.** Mã truy cập có loại bài riêng: chỉ các loại đó, và đánh dấu bị giới hạn bởi mã (dòng 703–706).
-  - **R3.** Mã truy cập không có loại bài riêng: các loại không yêu cầu mã (dòng 707–712).
-  - **R4.** Không có mã: các loại không yêu cầu mã. Nếu hạn chung còn mở hoặc chưa đặt, bỏ loại đã quá hạn riêng. Nếu hạn chung đã qua, chỉ giữ loại còn hạn riêng (dòng 713–720).
-  - **R5.** Bài đã tồn tại: thêm loại hiện tại vào tập, để lựa chọn cũ không mất khi qua hạn (dòng 722–723).
-  - **R6.** Trả queryset loại bài và cờ giới hạn bởi mã (dòng 724).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `context["request"]` | tham số (context) | request hoặc không có | không có request; có request nhưng không có sự kiện; có request và sự kiện |
+| `request.user` | request | `User` | quyết định câu hỏi nào được xem |
 
+**Output** (thay đổi trạng thái serializer)
+
+| Điều kiện | Kết quả |
+|---|---|
+| Không có request, hoặc request không có sự kiện | Giữ nguyên tập lựa chọn mặc định |
+| Có request và sự kiện | Giới hạn lựa chọn: `question` là các câu hỏi người dùng được xem; `submission` là bài của sự kiện; `person` là người nộp của sự kiện (kể cả người chưa có bài); `review` là review của sự kiện; `options` là lựa chọn thuộc câu hỏi của sự kiện |
+
 ---
+
+<a id="u259"></a>
+
+### U259 `TalkSlotOrgaSerializer.validate_description`
+`api/serializers/schedule.py:136-141` · phương thức (validator) · CC 3
 
-### #146 `reorder_speakers` — `domain/submission.py:526-550` (CC 8)
+**Input**
 
-- **Mục đích:** Sắp lại vị trí các vai trò diễn giả của bài và ghi nhật ký nếu thứ tự thay đổi.
-- **Đầu vào:** `submission`; bắt buộc từ khóa `role_ids`; `person=None`, `orga=True`.
-- **Ngoại lệ:** `ValueError` khi có id vai trò không thuộc bài (dòng 533).
-- **Tác dụng phụ:** cập nhật `position` của các `SpeakerRole`; ghi nhật ký `pretalx.submission.speakers.reorder`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các vai trò của bài và tạo ánh xạ theo pk (dòng 527–529). Ghi lại thứ tự cũ dưới dạng danh sách tên hiển thị (dòng 528).
-  - **R2.** Với mỗi vị trí, pk phải thuộc bài. Không thuộc thì ném `ValueError` (dòng 531–533). Vai trò được gán vị trí theo chỉ số (dòng 534).
-  - **R3.** Lưu trường `position` của tất cả vai trò (dòng 535).
-  - **R4.** Tạo thứ tự mới theo danh sách `role_ids` (dòng 537–541).
-  - **R5.** Thứ tự không đổi: thoát, không ghi nhật ký (dòng 542–543).
-  - **R6.** Thứ tự đổi: ghi nhật ký với thứ tự cũ và mới (dòng 544–549).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str | mô tả mới |
+| `self.instance` | self | `TalkSlot` hoặc `None` | `None` (đang tạo mới); slot chưa gắn bài; slot đã gắn bài |
 
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đang sửa slot đã gắn bài | `ValidationError` "Description can only be edited if there is no submission associated with the slot. …" |
+| Còn lại | Trả về `value` |
+
 ---
+
+<a id="u260"></a>
+
+### U260 `QuestionViewSet.icon`
+`api/views/question.py:135-146` · phương thức (action) · CC 3
 
-### #198 `Submission.active_resources` — `models/submission.py:636-643` (CC 6)
+**Input**
 
-- **Mục đích:** Danh sách tài nguyên đang dùng của bài, sắp theo liên kết.
-- **Decorator:** `@cached_property`. Giá trị được cache trên đối tượng.
-- **Đầu ra:** danh sách `Resource`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giữ tài nguyên có liên kết, hoặc có file mà tên file không phải `"None"` (dòng 637–641).
-  - **R2.** Sắp theo liên kết, rỗng coi như `""` (dòng 642).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| câu hỏi theo URL | DB | `Question` | — |
+| `question.show_icon` | DB | bool | True; False |
+| `question.icon` | DB | str | có trong bộ biểu tượng nền tảng; không có |
 
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `show_icon` = False, hoặc biểu tượng không có trong bộ biểu tượng | HTTP 404 |
+| Còn lại | HTTP 200, nội dung SVG của biểu tượng, `Content-Type: image/svg+xml` |
+
 ---
+
+<a id="u261"></a>
+
+### U261 `RoomViewSet.get_unversioned_serializer_class`
+`api/views/room.py:62-65` · phương thức · CC 3
 
-### #199 `Submission.requires_signup` — `models/submission.py:684-694` (CC 6)
+**Input**
 
-- **Mục đích:** Cho biết bài có yêu cầu khán giả đăng ký hay không, theo thứ tự ưu tiên.
-- **Decorator:** `@cached_property`. Giá trị được cache trên đối tượng.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giá trị đã annotate sẵn: dùng giá trị đó (dòng 685–687).
-  - **R2.** Bài có cờ riêng `attendee_signup_required` khác `None`: dùng cờ đó (dòng 688–689).
-  - **R3.** Tính `track_requires` = bài có track và track yêu cầu đăng ký (dòng 690).
-  - **R4.** Chưa có loại bài: trả `track_requires` (dòng 691–693).
-  - **R5.** Còn lại: `track_requires` hoặc loại bài yêu cầu đăng ký (dòng 694).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.method` | request | str | phương thức an toàn (GET, HEAD, OPTIONS); phương thức khác |
+| quyền `update` trên phòng | DB | bool | có; không |
 
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Phương thức không an toàn, hoặc có quyền `update` | `RoomOrgaSerializer` (đầy đủ trường) |
+| Phương thức an toàn và không có quyền `update` | `RoomSerializer` (trường công khai) |
+
 ---
+
+<a id="u262"></a>
+
+### U262 `TemplateFlowStep.get_context_data`
+`cfp/flow/base.py:113-126` · phương thức · CC 3
 
-### #254 `set_pending_state` — `domain/submission.py:407-419` (CC 4)
+**Input**
 
-- **Mục đích:** Đặt trạng thái chờ cho bài (dùng khi chờ xác nhận).
-- **Đầu vào:** `submission`, `new_state`.
-- **Ngoại lệ:** `SubmissionError` khi trạng thái chờ trùng trạng thái hiện tại (dòng 408–411).
-- **Tác dụng phụ:** lưu `pending_state`; đồng bộ slot khi có chuyển đổi liên quan đến trạng thái được chấp nhận.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `new_state` bằng trạng thái hiện tại: ném `SubmissionError` (dòng 408–411).
-  - **R2.** Lưu trạng thái chờ mới (dòng 412–414).
-  - **R3.** Trạng thái chờ cũ hoặc mới thuộc `accepted_states`: đồng bộ slot (dòng 415–419).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `kwargs` | tham số | dict | có / không có sẵn các khóa `step`, `event`, `prev_url`, `next_url`, `cfp_flow` |
+| các bước CfP của sự kiện | cấu hình | list bước | mỗi bước áp dụng / không áp dụng được với request |
 
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Khóa đã có trong `kwargs` | Giữ nguyên giá trị truyền vào |
+| Khóa chưa có | `step` = bước hiện tại; `event` = sự kiện; `prev_url` / `next_url` = URL bước trước / sau; `cfp_flow` = danh sách các bước áp dụng được với request |
+
+**Tùy chọn**
+- Ghi chú: URL bước trước và sau luôn được tính, kể cả khi đã truyền vào.
+
 ---
+
+<a id="u263"></a>
 
-### #308 `ReviewScoreCategory.clean` — `models/review.py:60-65` (CC 3)
+### U263 `ProfileView.profile_form`
+`cfp/views/user.py:101-115` · thuộc tính (cached, đưa vào context) · CC 3
 
-- **Mục đích:** Kiểm tra khi hạng mục điểm bị đổi thành độc lập.
-- **Ngoại lệ:** `ValidationError` từ `validate_non_independent_category_remains` (dòng 65).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `clean` của lớp cha (dòng 61).
-  - **R2.** Hạng mục là độc lập và đã tồn tại trong DB: kiểm tra còn ít nhất một hạng mục không độc lập (dòng 62–65).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| form được gửi là `profile` | request (POST) | bool | có; không |
+| `self.can_edit_speaker` | self | bool | được sửa hồ sơ; không |
+| hồ sơ diễn giả của người dùng | DB | `SpeakerProfile` | — |
+| cấu hình trường của bước `profile` | cấu hình | dict | — |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `SpeakerProfileForm` của hồ sơ diễn giả, không có trường email, dùng cấu hình trường của bước `profile` |
+| Form `profile` được gửi | Form gắn dữ liệu POST và file |
+| Form khác được gửi, hoặc là GET | Form không gắn dữ liệu |
+| Không được sửa hồ sơ | Form ở chế độ chỉ đọc |
+
 ---
+
+<a id="u264"></a>
 
-### #309 `Submission.integer_uuid` — `models/submission.py:508-529` (CC 3)
+### U264 `SubmissionConfirmView.dispatch`
+`cfp/views/user.py:336-343` · phương thức · CC 3
 
-- **Mục đích:** Đổi mã bài thành số nguyên không âm, dùng khi nhập sang Engelsystem.
-- **Decorator:** `@cached_property`. Giá trị được cache trên đối tượng.
-- **Đầu ra:** `int`.
-- **Ngoại lệ:** `KeyError` khi mã có ký tự không thuộc bảng ký tự (dòng 528: `table[char]`).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bảng ký tự là `code_charset` cộng với các chữ số `1,2,4,5,6,0` để tương thích dữ liệu frab (dòng 513–521).
-  - **R2.** Đổi mã sang số theo cơ số bằng độ dài bảng, từ trái sang phải (dòng 525–528).
-- **Trường hợp biên:** mã có ký tự ngoài bảng ký tự gây `KeyError`. Mã rỗng cho `0`.
-- **Ghi chú:** theo chú thích trong mã, mã 6 ký tự với bảng 34 ký tự cho giá trị tối đa khoảng 2^30.52, vừa với số nguyên 32 bit có dấu. Ràng buộc này không được kiểm tra trong code.
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.user` | request | `User` | vô danh; đã đăng nhập |
+| quyền `submission.is_speaker_submission` trên bài | DB | bool | là diễn giả của bài; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Người dùng vô danh | Chuyển hướng tới trang đăng nhập |
+| Đã đăng nhập nhưng không phải diễn giả của bài | Trang lỗi xác nhận `user_submission_confirm_error.html` |
+| Là diễn giả của bài | Xử lý tiếp như view thông thường |
+
 ---
+
+<a id="u265"></a>
 
-### #396 `CfP.tag_limits` (property) — `models/cfp.py:208-210` (CC 2)
+### U265 `SubmissionsEditView.signup_enabled`
+`cfp/views/user.py:497-504` · thuộc tính (cached, đưa vào context) · CC 3
 
-- **Mục đích:** Giới hạn số tag tối thiểu và tối đa của CfP.
-- **Decorator:** `@property`.
-- **Đầu ra:** tuple `(min, max)`, có thể là `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy cấu hình trường `tags`, nếu không có thì dùng mặc định (dòng 209).
-  - **R2.** Trả `min` và `max` của cấu hình (dòng 210).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| cờ `attendee_signup` | cấu hình | bool | True; False |
+| `self.object.requires_signup` | DB | bool | True; False |
+| `self.object.state` | DB | enum | thuộc nhóm đã chấp nhận (accepted, confirmed); trạng thái khác |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Cờ tắt | Falsy |
+| Bài không yêu cầu đăng ký | Falsy |
+| Bài chưa được chấp nhận | Falsy |
+| Cả ba điều kiện đúng | Truthy |
+
 ---
+
+<a id="u266"></a>
 
-### #397 `SubmissionType.default_duration_display` (property) — `models/type.py:87-91` (CC 2)
+### U266 `check_admin_email`
+`common/checks.py:102-115` · hàm (Django system check) · CC 3
 
-- **Mục đích:** Nhãn hiển thị của thời lượng mặc định loại bài.
-- **Decorator:** `@property`.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có thời lượng mặc định: chuỗi rỗng (dòng 88–89).
-  - **R2.** Có: "<nhãn viết hoa chữ đầu>: <thời lượng dễ đọc>" (dòng 90–91).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `app_configs` | tham số | list hoặc `None` | rỗng (kiểm tra toàn hệ thống); có giá trị |
+| `settings.ADMINS` | môi trường | list | rỗng; có địa chỉ |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `app_configs` có giá trị | `[]` |
+| `ADMINS` rỗng | Một thông báo mức INFO, mã `pretalx.I002`: "You have not admin contact address configured …" |
+| Còn lại | `[]` |
+
 ---
+
+<a id="u267"></a>
 
-### #398 `reviewer_can_create_tags` — `submission/rules.py:12-17` (CC 2)
+### U267 `check_pillow_webp`
+`common/checks.py:246-266` · hàm (Django system check) · CC 3
 
-- **Mục đích:** Quy tắc quyền: reviewer được tạo tag khi giai đoạn review hiện tại cho phép.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giai đoạn review đang bật và giai đoạn đó có `can_tag_submissions == "create_tags"`: `True`, không thì `False` (dòng 14–16).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `app_configs` | tham số | list hoặc `None` | rỗng; có giá trị |
+| Pillow hỗ trợ WebP | môi trường | bool | có; không |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `app_configs` có giá trị | `[]` |
+| Pillow không hỗ trợ WebP | Một WARNING `pretalx.W005` "Pillow is installed without WebP support; …", kèm gợi ý cài lại Pillow |
+| Còn lại | `[]` |
+
 ---
+
+<a id="u268"></a>
 
-### #399 `can_be_removed` — `submission/rules.py:81-82` (CC 2)
+### U268 `PretalxAdminEmailHandler.emit`
+`common/exceptions.py:110-114` · phương thức · CC 3
 
-- **Mục đích:** Quy tắc quyền: bài có được xóa khỏi danh sách hay không.
-- **Đầu ra:** giá trị của biểu thức `and`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đối tượng rỗng (falsy): trả đối tượng đó, không phải `bool` (dòng 82).
-  - **R2.** Có đối tượng: đúng khi trạng thái khác `DRAFT` (dòng 82).
+**Input**
 
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `record` | tham số | `LogRecord` | không có `request`; có `request` với đường dẫn `/500`; đường dẫn khác |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Có request và đường dẫn là `/500` | Không gửi email, trả `None` |
+| Còn lại | Gửi email lỗi cho quản trị viên như handler mặc định |
+
 ---
+
+<a id="u269"></a>
 
-### #400 `can_view_reviewer_names` — `submission/rules.py:114-118` (CC 2)
+### U269 `CssField.has_changed`
+`common/forms/fields.py:238-242` · phương thức · CC 3
 
-- **Mục đích:** Quy tắc quyền: cho xem tên reviewer hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giai đoạn review đang bật và giai đoạn đó có `can_see_reviewer_names`: `True`, không thì `False` (dòng 115–117).
+**Input**
 
-## Đợt 11 — `schedule/` (22 unit trong mẫu 400)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.disabled` | self | bool | True; False |
+| `data` | tham số | cặp (file tải lên, văn bản) | có file; không có file |
+| `initial` | tham số | giá trị ban đầu | văn bản ban đầu giống / khác văn bản mới |
 
-Nguồn mã: `src/pretalx/schedule/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Trường bị vô hiệu hóa | `False` |
+| Có file tải lên | `True` |
+| Không có file, văn bản khác văn bản ban đầu | `True` |
+| Không có file, văn bản giống văn bản ban đầu | `False` |
+
 ---
+
+<a id="u270"></a>
+
+### U270 `DateTimeField.to_python`
+`common/forms/fields.py:377-386` · phương thức · CC 3
+
+**Input**
 
-### #4 `build_widget_data` — `interfaces/widget.py:9-145` (CC 29)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str hoặc datetime | rỗng; ngày giờ hợp lệ; ngày giờ hợp lệ nhưng đổi sang UTC bị tràn (ví dụ năm 1 hoặc năm 9999 ở múi giờ lệch); chuỗi sai định dạng |
 
-- **Mục đích:** Dựng dữ liệu JSON cho widget lịch công khai: các bài, track, tag, phòng, diễn giả.
-- **Đầu vào:** `schedule`; `all_talks=False`, `filter_updated=None`, `all_rooms=False`, `include_blockers=False`.
-- **Đầu ra:** dict gồm `talks`, `version`, `schedule_id`, `timezone`, `event_start`, `event_end`, `tracks`, `tags`, `rooms`, `speakers`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chọn slot: `all_talks` lấy tất cả, không thì chỉ slot hiển thị (dòng 16–18).
-  - **R2.** Không `include_blockers`: loại slot chặn (dòng 19–20).
-  - **R3.** `filter_updated`: chỉ lấy slot cập nhật sau mốc đó (dòng 21–22).
-  - **R4.** Nạp kèm bài, phòng, track, loại bài, diễn giả đã sắp xếp, tag; sắp theo thời điểm bắt đầu (dòng 23–37).
-  - **R5.** Bật tính năng đăng ký khán giả: gắn trạng thái đăng ký cho slot (dòng 34–36).
-  - **R6.** Danh sách phòng: tất cả phòng của lịch nếu `all_rooms`, không thì rỗng, rồi thêm phòng của các slot (dòng 38–39, 53–54).
-  - **R7.** Với slot có bài: bỏ qua nếu bài không có thời lượng và slot không có cả giờ bắt đầu lẫn kết thúc (dòng 56–57). Thêm track, diễn giả, tag công khai.
-  - **R8.** Dữ liệu slot có bài gồm mã, id, tiêu đề, tóm tắt, mã diễn giả, track, giờ theo múi giờ sự kiện, phòng, thời lượng, thời điểm cập nhật, ngôn ngữ, tag. Thêm `state` khi `all_talks`, `do_not_record` khi cấu hình cho phép, `signup_status` khi bật đăng ký (dòng 62–85).
-  - **R9.** Slot không có bài (giờ nghỉ): dữ liệu gồm id, tiêu đề, giờ bắt đầu và kết thúc, phòng, loại slot (dòng 88–97).
-  - **R10.** Track: bỏ `None`, sắp theo `position` (mặc định 0) (dòng 98–108).
-  - **R11.** Tag: sắp theo tên không phân biệt hoa thường (dòng 109–112).
-  - **R12.** Phòng: chỉ phòng trong tập đã chọn (dòng 113–117).
-  - **R13.** Diễn giả: ảnh đại diện (3 kích cỡ) chỉ khi cấu hình cho phép và có ảnh (dòng 118–144).
-- **Trường hợp biên:** slot có bài nhưng không có thời lượng và không có cả giờ bắt đầu lẫn kết thúc bị bỏ qua hoàn toàn (R7). Slot không có bài không chịu điều kiện này và luôn được đưa vào `talks` (R9).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | `None` |
+| Chuỗi sai định dạng | `ValidationError` (của trường datetime mặc định) |
+| Đổi sang UTC bị tràn | `ValidationError` mã `invalid` |
+| Hợp lệ | Đối tượng `datetime` |
+
 ---
+
+<a id="u271"></a>
+
+### U271 `add_attribute`
+`common/forms/widgets.py:28-33` · hàm · CC 3
+
+**Input**
 
-### #5 `_deserialize_changes` — `domain/changes.py:63-163` (CC 28)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `attrs` | tham số | dict hoặc `None` | `None`; dict không có `attr`; dict có `attr` rỗng; dict có `attr` khác rỗng (có thể có khoảng trắng thừa) |
+| `attr` | tham số | str | tên thuộc tính HTML, ví dụ `class` |
+| `css_class` | tham số | str | lớp cần thêm |
 
-- **Mục đích:** Chuyển dữ liệu thay đổi đã lưu (JSON) thành đối tượng thật: bài, slot, phòng, và thời gian.
-- **Đầu vào:** `serialized` (dict với `new_talks`, `canceled_talks`, `moved_talks`, `count`, `action`); `event`.
-- **Đầu ra:** dict thay đổi với đối tượng thật.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thu thập mã bài, id slot, id phòng cần tải từ dữ liệu (dòng 68–81).
-  - **R2.** Tải bài theo mã trong sự kiện, nạp kèm diễn giả (dòng 83–90). Tải slot theo id, nạp kèm bài, phòng, lịch (dòng 92–99). Tải phòng theo id trong sự kiện (dòng 101–105).
-  - **R3.** Slot mới và slot bị hủy: nếu tìm thấy slot, gắn bài nếu có (dòng 115–129).
-  - **R4.** Slot đổi: bắt buộc có bài (dòng 139). Lấy phòng cũ và mới nếu có (dòng 140–145). Thêm mục gồm bài, thời gian cũ và mới (chuyển từ chuỗi), phòng cũ và mới, thông tin mới, slot mới (dòng 147–161).
-  - **R5.** Slot đổi không có bài bị bỏ qua (dòng 139).
-- **Trường hợp biên:** mã bài không tồn tại trong sự kiện thì slot mới và hủy không có bài. Slot đổi không có bài không được thêm.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `attrs` = `None`, hoặc `attr` chưa có hay rỗng | Dict có `attrs[attr]` = `css_class` |
+| `attr` đã có giá trị | `attrs[attr]` = giá trị cũ (bỏ khoảng trắng đầu cuối) + " " + `css_class` |
+| Luôn luôn | Trả về dict (chính dict truyền vào nếu không phải `None`) |
+
 ---
+
+<a id="u272"></a>
+
+### U272 `Command.build_room`
+`common/management/commands/create_test_event.py:134-144` · phương thức · CC 3
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tên màu ngẫu nhiên | môi trường (Faker) | str | ví dụ `"DarkSlateBlue"`, `"Red"` |
+| chữ số ngẫu nhiên | môi trường (Faker) | int | 0–9 |
+| `self.event` | self | `Event` | — |
 
-### #14 `ScheduleData.data` (cached_property) — `interfaces/exporters.py:65-147` (CC 23)
+**Output**
 
-- **Mục đích:** Gom slot của lịch theo ngày và theo phòng, dùng cho các định dạng xuất lịch.
-- **Đầu ra:** các giá trị của dict theo ngày: `index`, `start`, `end`, `first_start`, `last_end`, `rooms` (danh sách phòng đã sắp xếp, mỗi phòng có danh sách slot).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tập slot: tất cả nếu `with_accepted`, không thì chỉ slot hiển thị. Lọc thêm theo `talks_filter` (dòng 69–73).
-  - **R2.** Nạp kèm bài, diễn giả, và tài nguyên/tag nếu cần. Bật đăng ký khán giả thì gắn trạng thái (dòng 74–90).
-  - **R3.** Mỗi ngày trong khoảng sự kiện có một mục. Ngày bắt đầu lúc `DAY_START_HOUR`, ngày kết thúc là ngày sau đó lúc `DAY_START_HOUR - 1:59` (dòng 91–109).
-  - **R4.** Bỏ qua slot không có giờ bắt đầu, không có phòng, hoặc không có bài khi không có giờ nghỉ (dòng 112–117).
-  - **R5.** Slot bắt đầu trước 3 giờ sáng và không thuộc ngày đầu tiên được tính vào ngày trước (dòng 118–120).
-  - **R6.** Slot thuộc ngày không có trong khoảng: bỏ qua (dòng 121–123).
-  - **R7.** Gom slot theo tên phòng. Phòng mới có id, guid, tên, mô tả, vị trí (dòng 124–134).
-  - **R8.** Giữ giờ bắt đầu sớm nhất và giờ kết thúc muộn nhất của ngày (dòng 135–138).
-  - **R9.** Phòng trong mỗi ngày sắp theo vị trí, không có vị trí thì theo id (dòng 140–146).
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Tạo và trả về một phòng của sự kiện. Tên = tên màu tách theo chữ hoa, nối bằng khoảng trắng, + " Room" (ví dụ `"Dark Slate Blue Room"`); vị trí = chữ số ngẫu nhiên |
 
 ---
 
-### #28 `get_talk_warnings` — `domain/warnings.py:20-135` (CC 18)
+<a id="u273"></a>
 
-- **Mục đích:** Trả danh sách cảnh báo của một slot: giới hạn sức chứa đăng ký, phòng không đủ giờ rảnh, trùng phòng, diễn giả không rảnh hoặc bị trùng lịch.
-- **Đầu vào:** `schedule`, `talk`; `with_speakers=True`, `room_avails=None`, `room_overlap_ids=None`, `speaker_overlaps_by_talk=None`.
-- **Đầu ra:** list các dict cảnh báo (có `type`, `message`, `url`, và `speaker` cho cảnh báo diễn giả).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thiếu giờ bắt đầu, bài, hoặc phòng: trả `[]` (dòng 37–38).
-  - **R2.** Thêm cảnh báo sức chứa đăng ký (dòng 40).
-  - **R3.** Lịch dùng giờ rảnh của phòng: nếu phòng có giờ rảnh mà không có khoảng nào bao trùm slot, cảnh báo `room` (dòng 43–60).
-  - **R4.** Trùng phòng: dùng tập đã tính sẵn nếu có, không thì truy vấn slot khác cùng phòng giao với thời gian của slot (dòng 61–73). Có trùng thì cảnh báo `room_overlap` (dòng 74–83).
-  - **R5.** Với mỗi diễn giả, khi bật kiểm tra giờ rảnh: nếu diễn giả có giờ rảnh mà không khoảng nào bao trùm slot thì cảnh báo `speaker` không rảnh (dòng 85–104).
-  - **R6.** Với mỗi diễn giả: trùng lịch với slot khác (dùng tập đã tính sẵn nếu có, không thì truy vấn) thì cảnh báo `speaker` trùng lịch (dòng 105–133).
-- **Trường hợp biên:** diễn giả không có giờ rảnh nào không bị cảnh báo ở R5.
+### U273 `_score_prefix`
+`common/receivers.py:29-33` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `name` | tham số | str | bắt đầu `score_`; bắt đầu `independent_score_`; khác |
 
-### #43 `FrabJsonExporter._get_data` — `interfaces/exporters.py:199-313` (CC 16)
+**Output**
 
-- **Mục đích:** Dựng dữ liệu JSON theo định dạng Frab cho lịch: thông tin hội nghị, phòng, track, ngày, và các bài kèm diễn giả, liên kết, tệp đính kèm.
-- **Đầu ra:** dict theo cấu trúc Frab.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Phần `conference` gồm mã sự kiện, tiêu đề, khoảng ngày, số ngày, khung giờ 5 phút, múi giờ, màu chính (dòng 205–213).
-  - **R2.** Danh sách phòng xuất khẩu, gồm tên, slug, guid, mô tả (hoặc `None` nếu rỗng), sức chứa (dòng 214–223).
-  - **R3.** Danh sách track của sự kiện (dòng 224–227).
-  - **R4.** Mỗi ngày: chỉ số, ngày, thời điểm đầu và cuối theo múi giờ sự kiện (dòng 228–233).
-  - **R5.** Với mỗi phòng trong ngày, mỗi slot có: guid, mã và id bài, logo (nếu có ảnh), thời gian, thời lượng, slug, URL, tiêu đề, track, loại bài, ngôn ngữ, tóm tắt, mô tả, cờ không ghi hình (dòng 236–264).
-  - **R6.** Diễn giả trong slot: mã, tên, ảnh đại diện chỉ khi có ảnh và cấu hình cho phép, tiểu sử, guid, URL (dòng 265–283).
-  - **R7.** Liên kết: tài nguyên có link (dòng 284–292). Tệp đính kèm: tài nguyên không có link (dòng 295–303).
+| Điều kiện | Kết quả |
+|---|---|
+| Bắt đầu `score_` | `"score_"` |
+| Bắt đầu `independent_score_` | `"independent_score_"` |
+| Còn lại | `None` |
 
 ---
 
-### #48 `build_changelog` — `domain/changelog.py:11-62` (CC 15)
+<a id="u274"></a>
 
-- **Mục đích:** Trả các lịch đã phát hành của sự kiện, đã nạp đầy đủ để hiển thị nhật ký thay đổi (feed Atom).
-- **Đầu vào:** `event`; `limit=None`.
-- **Đầu ra:** danh sách lịch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có lịch đã phát hành: trả danh sách rỗng (dòng 15–17).
-  - **R2.** Có `limit`: lấy `limit + 1` lịch đầu tiên, để có lịch trước của lịch cuối (dòng 18–19).
-  - **R3.** Mỗi lịch có `previous_schedule` là lịch liền sau trong danh sách (dòng 21–24).
-  - **R4.** Lấy slot của các lịch có phòng, thời gian bắt đầu, hiển thị, và bài (dòng 26–34).
-  - **R5.** Phòng và bài được nạp riêng theo khóa, không nạp kèm, để tránh truy vấn lặp (dòng 36–50).
-  - **R6.** Gắn phòng, bài, lịch vào từng slot, rồi gom slot theo lịch vào `scheduled_talks` (dòng 53–60).
-  - **R7.** Trả đúng `limit` lịch, hoặc tất cả (dòng 62).
+### U274 `generate_script_tag`
+`common/templatetags/vite.py:27-33` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `path` | tham số | str | đường dẫn file JS |
+| `attrs` | tham số | dict | rỗng; có thuộc tính |
+| `VITE_DEV_MODE` | cấu hình | bool | True; False |
+| `VITE_DEV_SERVER`, `STATIC_URL` | cấu hình | str | — |
 
-### #56 `calculate_schedule_changes` — `domain/changes.py:166-243` (CC 14)
+**Output**
 
-- **Mục đích:** So sánh lịch hiện tại với lịch đã phát hành trước đó, và tìm bài mới, bài bị hủy, bài đổi.
-- **Đầu vào:** `schedule`.
-- **Đầu ra:** dict `count`, `action`, `new_talks`, `canceled_talks`, `moved_talks`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có lịch trước: hành động `create`, không có thay đổi (dòng 175–177).
-  - **R2.** Khóa một slot là bộ (bài, phòng, giờ bắt đầu địa phương). Lập ánh xạ khóa → slot cho cả hai lịch (dòng 184–191).
-  - **R3.** Nhóm slot mới và cũ theo bài (dòng 193–204).
-  - **R4.** Slot chỉ có ở lịch cũ (đổi hoặc bị xóa): với bài không còn trong lịch mới, các slot đó thành bị hủy. Với bài còn, xử lý theo `_handle_submission_move` (dòng 206–221).
-  - **R5.** Slot chỉ có ở lịch mới (đổi hoặc mới): với bài chưa có trong lịch cũ, các slot đó thành bài mới. Với bài đã có, xử lý theo `_handle_submission_move` (dòng 223–235).
-  - **R6.** Mỗi bài chỉ xử lý một lần (dòng 210, 224).
-  - **R7.** `count` là tổng số bài mới, bị hủy, và đổi (dòng 237–241).
+| Điều kiện | Kết quả |
+|---|---|
+| `VITE_DEV_MODE` = True | `<script k="v" … src="<VITE_DEV_SERVER + path>"></script>` |
+| False | `<script k="v" … src="<STATIC_URL + path>"></script>` |
 
 ---
 
-### #57 `_handle_submission_move` — `domain/changes.py:246-286` (CC 14)
+<a id="u275"></a>
 
-- **Mục đích:** Với một bài, ghép các slot cũ và mới để phân loại thành đổi giờ/phòng, thêm mới, hoặc hủy.
-- **Đầu vào:** `submission`, `old_slots`, `new_slots` (dict).
-- **Đầu ra:** `(new, canceled, moved)`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các slot cũ và mới của bài (dòng 250–255).
-  - **R2.** Loại các slot có cùng (phòng, giờ bắt đầu) ở cả hai bên, vì chúng không đổi (dòng 256–263).
-  - **R3.** Chênh lệch số slot còn lại: nếu cũ nhiều hơn, các slot cũ dư thành bị hủy. Nếu mới nhiều hơn, các slot mới dư thành slot mới (dòng 264–272).
-  - **R4.** Ghép các cặp slot cũ và mới còn lại theo thứ tự thành đổi, kèm phòng và giờ cũ và mới (dòng 274–285).
-- **Trường hợp biên:** `zip(..., strict=True)` ở R4 chỉ được gọi khi hai danh sách có cùng độ dài sau R3.
+### U275 `get_database_info`
+`common/update_check.py:35-46` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| kết nối CSDL | môi trường | — | đọc được loại và phiên bản; lỗi |
 
-### #81 `_serialize_changes` — `domain/changes.py:16-60` (CC 12)
+**Output**
 
-- **Mục đích:** Chuyển dict thay đổi thành dạng JSON lưu được: bài và slot đổi thành mã và id, thời gian đổi thành chuỗi ISO, phòng đổi thành pk.
-- **Đầu ra:** dict đã serialize.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi bài mới và bài hủy: `id` và mã bài (hoặc `None`) (dòng 25–39).
-  - **R2.** Với mỗi slot đổi: mã bài, giờ cũ và mới dạng ISO hoặc `None`, phòng cũ và mới theo pk hoặc `None`, thông tin mới, id slot mới hoặc `None` (dòng 41–58).
+| Điều kiện | Kết quả |
+|---|---|
+| Đọc được | `{"type": <loại>, "version": "<các phần nối bằng .>"}` |
+| Lỗi | Ghi log debug; giá trị chưa đọc được giữ `"unknown"` |
 
 ---
 
-### #82 `_overlapping_pks` — `domain/warnings.py:239-261` (CC 12)
+<a id="u276"></a>
 
-- **Mục đích:** Sinh các pk của slot bị trùng thời gian.
-- **Đầu vào:** `entries`: danh sách `(pk, bắt_đầu, kết_thúc)`; `subset_pks`: tập pk cần kiểm tra, hoặc `None`.
-- **Đầu ra:** generator các pk.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `subset_pks is None`: so sánh mọi cặp. Cặp trùng thì sinh cả hai pk (dòng 246–252). Hai khoảng trùng khi bắt đầu của mỗi bên nhỏ hơn kết thúc của bên kia (dòng 249).
-  - **R2.** Có tập con: với mỗi pk trong tập, sinh pk đó một lần nếu nó trùng với bất kỳ slot nào khác (dòng 253–261).
+### U276 `error_view`
+`common/views/errors.py:106-123` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `status_code` | tham số | int | 4031; 500; 400; 403; 404; giá trị khác |
 
-### #100 `get_all_talk_warnings` — `domain/warnings.py:171-236` (CC 11)
+**Output**
 
-- **Mục đích:** Tính cảnh báo cho tất cả slot của lịch trong một lần, dùng tập trùng lặp đã tính sẵn để giảm truy vấn.
-- **Đầu vào:** `schedule`; `ids=None`, `filter_updated=None`.
-- **Đầu ra:** dict `{slot: [cảnh báo]}` chỉ gồm slot có cảnh báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy slot có bài, có giờ bắt đầu, có phòng (dòng 173–187). Bật đăng ký thì gắn trạng thái (dòng 188–189). Lọc theo `filter_updated` (dòng 190–191).
-  - **R2.** Giờ rảnh của các phòng hiển thị được nạp một lần (dòng 193–201).
-  - **R3.** Có slot: khi quét đầy đủ (không có `filter_updated`), thêm các slot nghỉ vào tập quét. Khi quét một phần, thêm các slot không thuộc tập đang xét (dòng 204–221).
-  - **R4.** Không có slot: tập trùng rỗng (dòng 222–223).
-  - **R5.** Với mỗi slot, tính cảnh báo bằng `get_talk_warnings` kèm giờ rảnh phòng và tập trùng đã tính sẵn. Chỉ giữ slot có cảnh báo (dòng 224–235).
+| Điều kiện | Kết quả |
+|---|---|
+| 4031 | Hàm xử lý lỗi CSRF |
+| 500 | Hàm xử lý lỗi 500 |
+| 400 / 403 / 404 | Hàm view gọi trang lỗi tương ứng với ngoại lệ `SuspiciousOperation` / `PermissionDenied` / `Http404` |
+| Giá trị khác | `KeyError` |
 
 ---
 
-### #145 `_signup_capacity_warnings` — `domain/warnings.py:138-168` (CC 8)
+<a id="u277"></a>
 
-- **Mục đích:** Cảnh báo khi phòng nhỏ hơn sức chứa đăng ký của bài.
-- **Đầu ra:** list cảnh báo (có thể rỗng).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trả `[]` khi tính năng đăng ký tắt, slot không có phòng, hoặc phòng không có sức chứa (dòng 139–144).
-  - **R2.** Lấy trạng thái bài yêu cầu đăng ký từ annotate, nếu không có thì tính từ bài (dòng 145–147). Không yêu cầu đăng ký: `[]` (dòng 148–149).
-  - **R3.** Sức chứa đăng ký của bài là `None`, hoặc sức chứa phòng không nhỏ hơn: `[]` (dòng 150–152).
-  - **R4.** Còn lại: cảnh báo `signup_room_too_small`, nêu tên phòng, sức chứa phòng, và sức chứa đăng ký (dòng 153–166).
+### U277 `OrgaTableMixin.get_queryset`
+`common/views/generic.py:662-670` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.table_class.base_queryset` | lớp bảng | phương thức | không có; là bản mặc định của `PretalxTable`; được lớp bảng ghi đè |
+| sự kiện, người dùng | request | — | — |
 
-### #174 `merged_speaker_availabilities` — `domain/availability.py:24-53` (CC 7)
+**Output**
 
-- **Mục đích:** Với mỗi slot có bài, tính giờ rảnh chung của các diễn giả.
-- **Đầu ra:** dict `{id_slot: [Availability]}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nạp giờ rảnh hợp lệ của mọi người trong sự kiện, gom theo người (dòng 31–33).
-  - **R2.** Với mỗi slot có bài: lấy giờ rảnh của từng diễn giả có giờ rảnh (dòng 42–46).
-  - **R3.** Một diễn giả có giờ rảnh: hợp của chúng (dòng 47–48).
-  - **R4.** Nhiều diễn giả có giờ rảnh: giao của chúng (dòng 49–50).
-  - **R5.** Không ai có giờ rảnh: danh sách rỗng (dòng 51–52).
+| Điều kiện | Kết quả |
+|---|---|
+| Lớp bảng ghi đè `base_queryset` | Queryset từ `base_queryset(event, user)` |
+| Còn lại | Queryset của lớp cha |
 
 ---
 
-### #175 `build_slot_vevent` — `domain/ical.py:25-51` (CC 7)
+<a id="u278"></a>
 
-- **Mục đích:** Thêm một VEVENT iCalendar cho slot.
-- **Đầu vào:** `slot`, `calendar`; `creation_time=None`, `netloc=None`.
-- **Tác dụng phụ:** thêm component vào `calendar`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Slot thiếu giờ bắt đầu, giờ kết thúc địa phương, phòng, hoặc bài: không làm gì (dòng 27–28).
-  - **R2.** Thời điểm tạo mặc định là bây giờ theo UTC. `netloc` mặc định lấy từ sự kiện (dòng 31–32).
-  - **R3.** Thêm các trường: tóm tắt (tiêu đề và tên diễn giả), dtstamp, địa điểm (tên phòng), uid (mã sự kiện, mã bài, hậu tố slot và netloc), giờ bắt đầu và kết thúc địa phương, mô tả (tóm tắt bài), URL công khai (dòng 34–50).
-  - **R4.** Các chuỗi đã loại ký tự điều khiển (dòng 37–39, 42, 49).
+### U278 `ActionConfirmMixin.action_back_url`
+`common/views/mixins.py:434-441` · thuộc tính · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tham số `next` hợp lệ | request | str hoặc rỗng | có; không |
+| tham số `back` | request | str hoặc rỗng | có; không |
+| đường dẫn hiện tại | request | str | — |
 
-### #176 `TalkSlot.clean` — `models/slot.py:138-154` (CC 7)
+**Output**
 
-- **Mục đích:** Kiểm tra slot khi lưu từ admin: giờ nằm trong sự kiện, thứ tự giờ, và phòng không bị ẩn.
-- **Ngoại lệ:** `ValidationError` với dict lỗi theo trường (`start`, `end`, `room`).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với `start` và `end`: kiểm tra nằm trong sự kiện. Lỗi được ghi theo tên trường (dòng 142–146).
-  - **R2.** Kiểm tra `start <= end`. Lỗi được nối vào lỗi của `end` (dòng 147–150).
-  - **R3.** Phòng bị ẩn: lỗi `ROOM_HIDDEN_ERROR` ở trường `room` (dòng 151–152).
-  - **R4.** Có lỗi thì ném `ValidationError` (dòng 153–154).
+| Điều kiện | Kết quả |
+|---|---|
+| Có `next` hợp lệ | URL `next` |
+| Có `back` | Giá trị `back` |
+| Còn lại | Đường dẫn hiện tại bỏ đoạn cuối (lên một cấp) |
 
 ---
 
-### #253 `Availability.union` (classmethod) — `models/availability.py:144-161` (CC 4)
+<a id="u279"></a>
 
-- **Mục đích:** Hợp các khoảng rảnh thành danh sách nhỏ nhất không chồng nhau.
-- **Đầu vào:** danh sách `Availability`.
-- **Đầu ra:** danh sách `Availability`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Danh sách rỗng: `[]` (dòng 148–149).
-  - **R2.** Sắp theo thời điểm bắt đầu. Với mỗi khoảng tiếp theo: nếu chồng với khoảng cuối đã có thì gộp, không thì thêm mới (dòng 151–159).
+### U279 `ActionConfirmMixin.get_context_data`
+`common/views/mixins.py:449-458` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `action_text`, `action_title`, `action_object_name` | self | giá trị hoặc hàm | là hàm; giá trị thường |
+| `action_confirm_color`, `action_confirm_label` | self | str | — |
 
-### #302 `get_full_notifications` — `domain/notifications.py:37-48` (CC 3)
+**Output**: dict ngữ cảnh
 
-- **Mục đích:** Thông báo cho một diễn giả khi xem như lịch hiện tại là lần đầu: mọi slot đều là "tạo mới".
-- **Đầu ra:** dict `{"create": ..., "update": []}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có lịch hiện tại, hoặc không có diễn giả: danh sách `create` rỗng (dòng 41–42).
-  - **R2.** Còn lại: các slot của lịch hiện tại có diễn giả đó trong `create` (dòng 43–47).
+| Điều kiện | Kết quả |
+|---|---|
+| Thuộc tính là hàm | Ngữ cảnh nhận kết quả gọi hàm |
+| Thuộc tính là giá trị | Ngữ cảnh nhận giá trị |
+| Luôn luôn | `submit_buttons_extra` = [nút quay lại]; `submit_buttons` = [nút có màu và nhãn xác nhận] |
 
 ---
 
-### #303 `TalkSlot.signup_status` (cached_property) — `models/slot.py:201-206` (CC 3)
+<a id="u280"></a>
 
-- **Mục đích:** Trạng thái đăng ký của slot.
-- **Đầu ra:** chuỗi hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giá trị đã annotate: dùng giá trị đó (dòng 202–203).
-  - **R2.** Không có bài: `None` (dòng 204–205).
-  - **R3.** Còn lại: trạng thái đăng ký của bài (dòng 206).
+### U280 `LargeResultSetPaginator.page`
+`common/views/pagination.py:56-63` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `number` | tham số | int / str | không hợp lệ; 1; > 1 |
+| `self.object_list` | self | QuerySet / list | số phần tử từ vị trí trang: 0; ≤ `per_page`; > `per_page` |
+| `self.per_page` | self | int | — |
 
-### #386 `active_schedule_pks` — `domain/room.py:35-39` (CC 2)
+**Output**
 
-- **Mục đích:** Danh sách pk của các lịch đang hoạt động: lịch WIP và lịch đã phát hành hiện tại.
-- **Đầu ra:** danh sách pk.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Luôn có pk lịch WIP (dòng 36).
-  - **R2.** Thêm pk lịch hiện tại nếu có (dòng 37–38).
+| Điều kiện | Kết quả |
+|---|---|
+| Số trang không hợp lệ | Ngoại lệ của `validate_number` |
+| Trang > 1 không có phần tử | `EmptyPage` |
+| Còn lại | Trang chứa tối đa `per_page` phần tử; `has_next` = True khi còn phần tử sau trang |
 
 ---
 
-### #387 `Schedule.previous_schedule` (cached_property) — `models/schedule.py:114-118` (CC 2)
+<a id="u281"></a>
 
-- **Mục đích:** Lịch phát hành ngay trước lịch này.
-- **Đầu ra:** `Schedule` hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các lịch khác của sự kiện (dòng 115).
-  - **R2.** Nếu lịch này đã phát hành: lấy lịch có thời điểm phát hành sớm hơn (dòng 116–117).
-  - **R3.** Sắp theo thời điểm phát hành giảm dần, lấy lịch đầu tiên (dòng 118).
+### U281 `_is_samesite_referer`
+`common/views/redirect.py:17-28` · hàm · CC 3
 
----
+**Input**
 
-### #388 `TalkSlot.event` (cached_property) — `models/slot.py:157-158` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| header `Referer` | request | str | không có; thiếu scheme hoặc host; cùng scheme và host với request; khác |
 
-- **Mục đích:** Sự kiện của slot.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có bài: sự kiện của bài. Không có: sự kiện của lịch (dòng 158).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Không có Referer | `False` |
+| Referer thiếu scheme hoặc host | `False` |
+| Scheme và host trùng request | `True` |
+| Còn lại | `False` |
 
-### #389 `TalkSlot.frab_slug` (cached_property) — `models/slot.py:233-241` (CC 2)
+---
 
-- **Mục đích:** Slug Frab của slot, dùng trong URL xuất.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thay khoảng trắng bằng `-`, đổi thành chữ thường, bỏ dấu và ký tự không phải ASCII, bỏ ký tự không hợp lệ theo regex, bỏ `-` đầu cuối (dòng 234–238).
-  - **R2.** Tiêu đề rỗng sau khi làm sạch: `<slug_sự_kiện>-<pk_bài><hậu_tố>` (dòng 239–241).
-  - **R3.** Còn lại: `<slug_sự_kiện>-<pk_bài><hậu_tố>-<tiêu_đề>` (dòng 240).
+<a id="u282"></a>
 
-## Đợt 12 — `mail/` và `person/` (16 unit trong mẫu 400)
+### U282 `EventWizardOrganiserForm.submitted_organiser`
+`event/interfaces/forms/event.py:503-512` · thuộc tính · CC 3
 
-Nguồn mã: `src/pretalx/mail/` và `src/pretalx/person/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| trạng thái form | self | — | chưa gửi (unbound); đã gửi |
+| giá trị `organiser` gửi lên | request (dữ liệu form) | str | id tổ chức hợp lệ trong lựa chọn; không hợp lệ / rỗng |
 
-### #1 `SpeakerProfileForm.__init__` — `person/interfaces/forms/profile.py:31-150` (CC 38)
+**Output**
 
-- **Mục đích:** Dựng form hồ sơ diễn giả: tên, email, ngôn ngữ, ảnh đại diện, tiểu sử (kèm gợi ý từ hồ sơ khác), và các trường nội bộ, tùy theo vai trò và cấu hình.
-- **Đầu vào:** `event` (bắt buộc từ khóa); `name=None`, `with_email=True`, `essential_only=False`, `is_orga=False`; `instance` (trong kwargs).
-- **Tác dụng phụ:** đặt `self.event`, `self.user`, `_show_email`, `_show_locale`; thay đổi `self.fields`, `self.initial`, `self.data` trong một số trường hợp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `_show_email` đúng khi có `with_email`, có `instance`, và không ở chế độ chỉ thiết yếu (dòng 46).
-  - **R2.** `_show_locale` đúng khi là ban tổ chức, không chỉ thiết yếu, có `instance`, và sự kiện có hơn một ngôn ngữ đặt tên (dòng 47–52).
-  - **R3.** Sau khi gọi lớp cha: nếu có trường `availabilities`, gắn sự kiện, `instance` và giá trị khởi tạo (dòng 56–60).
-  - **R4.** Tên khởi tạo: tên của `instance` nếu có, không thì `name` truyền vào, không thì tên người dùng (dòng 62–65). Trường tên được tạo lại từ `User` với giá trị khởi tạo và trạng thái chỉ đọc (dòng 66–72). Gọi `_update_cfp_texts("name")` (dòng 72).
-  - **R5.** Email: nếu `_show_email`, có email tài khoản thì đặt placeholder là email đó, và đặt help text nếu chưa có. Không `_show_email`: xóa trường email (dòng 74–84).
-  - **R6.** Ngôn ngữ: nếu `_show_locale`, đặt lựa chọn đầu tiên là "Tự động" kèm ngôn ngữ dự phòng (ngôn ngữ người dùng, nếu không hợp lệ thì ngôn ngữ sự kiện) (dòng 86–100). Không thì xóa trường (dòng 101–102).
-  - **R7.** Ảnh đại diện (nếu có trường): truyền người dùng, ảnh hiện tại (chỉ khi `instance` đã lưu), chế độ chỉ tải lên theo `is_orga`, và dựng dữ liệu widget (dòng 104–113).
-  - **R8.** Thứ tự và nhãn: nếu có cấu hình trường, sắp lại theo cấu hình (dòng 115–119). Không có cấu hình: đặt nhãn của từng trường theo `cfp_field_label` nếu có (dòng 120–123).
-  - **R9.** Tiểu sử: nếu có trường `biography`, có người dùng, không phải ban tổ chức, không chỉ đọc, và tiểu sử hiện tại trống, lấy các tiểu sử có nội dung từ hồ sơ khác làm gợi ý. Nếu có gợi ý thì thay widget bằng `BiographyWidget` (dòng 125–143).
-  - **R10.** Không phải ban tổ chức: xóa trường `internal_notes` (dòng 145–146).
-  - **R11.** Form đã gắn dữ liệu, không hợp lệ, và có lỗi ở `availabilities`: thay dữ liệu `availabilities` bằng giá trị khởi tạo để tránh hiển thị lỗi lặp lại (dòng 148–150).
+| Điều kiện | Kết quả |
+|---|---|
+| Form chưa gửi | `None` |
+| Giá trị hợp lệ | Đối tượng `Organiser` |
+| Không hợp lệ | `None` |
 
 ---
 
-### #12 `bulk_create_drafts` — `mail/domain/queue.py:62-151` (CC 24)
+<a id="u283"></a>
 
-- **Mục đích:** Render hàng loạt một mẫu thư cho danh sách người nhận, gộp các thư trùng (cùng diễn giả, tiêu đề, nội dung), và lưu các thư duy nhất dưới dạng nháp.
-- **Đầu vào:** `template`; `recipients` (danh sách dict); `progress=None` (hàm nhận `(i, tổng)`).
-- **Đầu ra:** `(saved_mails, render_failures)`.
-- **Tác dụng phụ:** tạo bản ghi `QueuedMail` ở trạng thái nháp trong một transaction.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nạp trước các diễn giả theo `speaker_id` (dòng 71–77) và theo `user_id` cho các mục không có `speaker_id` (dòng 78–84), các bài theo `submission_id` (dòng 86–92), và các slot theo `slot_id` (dòng 94–107), đều thuộc sự kiện.
-  - **R2.** Với mỗi người nhận, gọi `progress` nếu có (dòng 114–115). Tìm diễn giả theo `speaker_id` hoặc `user_id`. Không tìm thấy thì bỏ qua (dòng 116–121).
-  - **R3.** Ngữ cảnh gồm người dùng là `Recipient(speaker)`, và bài hoặc slot nếu có id (dòng 123–127).
-  - **R4.** Ngôn ngữ là ngôn ngữ hiệu lực của diễn giả, rồi được thay bằng ngôn ngữ email của bài nếu có bài (dòng 129–131).
-  - **R5.** Render mẫu thành thư. Lỗi `SendMailException` làm tăng số lỗi và bỏ qua người nhận (dòng 133–139).
-  - **R6.** Gộp theo khóa `(diễn giả, tiêu đề, nội dung)`. Mỗi nhóm giữ thư đầu tiên và danh sách bài liên quan (dòng 141–144).
-  - **R7.** Trong một transaction, lưu từng nhóm bằng `save_draft` với diễn giả và bài. Chỉ thư được lưu mới vào danh sách kết quả (dòng 146–150).
-- **Trường hợp biên:** người nhận không có bài thì danh sách bài của nhóm rỗng. Hai người nhận cùng diễn giả, tiêu đề và nội dung sẽ được gộp thành một thư.
+### U283 `can_change_any_organiser_settings`
+`event/rules.py:66-70` · hàm (predicate) · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user.is_administrator` | tham số | bool | True; False |
+| nhóm của người dùng | DB | list `Team` | rỗng; không nhóm nào có quyền sửa cài đặt tổ chức; có ít nhất một |
 
-### #13 `WriteSessionMailForm.clean` — `mail/interfaces/forms/compose.py:169-248` (CC 24)
+**Output**
 
-- **Mục đích:** Xác định danh sách người nhận của thư gửi theo bài, từ bộ lọc, bài chọn cụ thể, và diễn giả chọn cụ thể; đồng thời tính các cảnh báo về người nhận không có email.
-- **Đầu ra:** `cleaned_data`. Đặt `_recipients`, `unreachable_recipients`, `submissionless_placeholder_recipients`, `account_link_placeholders`, `account_link_recipients`.
-- **Ngoại lệ:** `ValidationError` khi không có bộ lọc, bài hay diễn giả nào được chọn (dòng 174–179).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có bộ lọc, không có bài và không có diễn giả chọn: lỗi "Please select at least one filter or specific proposals/speakers as recipients." (dòng 174–179).
-  - **R2.** Có bộ lọc: lấy các bài đã lọc, nạp kèm track, loại bài, diễn giả đã sắp xếp. Không có: rỗng (dòng 181–186).
-  - **R3.** Có bài chọn cụ thể: hợp với tập trên (dòng 188–194).
-  - **R4.** Có lịch hiện tại: nạp kèm các slot hiển thị của lịch (dòng 196–206).
-  - **R5.** Mỗi bài: nếu có slot hiện tại, mỗi slot × mỗi diễn giả là một người nhận có kèm slot. Không có slot: mỗi diễn giả một người nhận không kèm slot (dòng 208–222).
-  - **R6.** Có diễn giả chọn cụ thể: thêm mỗi diễn giả một người nhận (dòng 223–224).
-  - **R7.** Lọc theo `managed_recipients`: `exclude` giữ diễn giả có tài khoản, `only` giữ diễn giả không có tài khoản (dòng 226–231).
-  - **R8.** Với mỗi diễn giả chưa gặp: nếu không có email hiệu lực, thêm vào danh sách không liên lạc được (dòng 234–240).
-  - **R9.** Tính các placeholder không có bài và placeholder liên kết tài khoản, rồi trả `cleaned_data` (dòng 242–248).
-- **Trường hợp biên:** cùng một diễn giả có thể xuất hiện nhiều lần (một lần cho mỗi slot). Danh sách không liên lạc được chỉ chứa mỗi diễn giả một lần.
+| Điều kiện | Kết quả |
+|---|---|
+| Quản trị viên | `True` |
+| Có nhóm có quyền sửa cài đặt tổ chức | `True` |
+| Còn lại | `False` |
 
 ---
 
-### #18 `get_mail_context` — `mail/domain/context.py:85-121` (CC 20)
+<a id="u284"></a>
 
-- **Mục đích:** Xác định các placeholder thư đủ điều kiện từ các giá trị có sẵn, rồi trả về `MailContext`.
-- **Đầu vào:** `safe_extra_context=None`; `**kwargs` (giá trị có thể là `None`).
-- **Đầu ra:** `MailContext`.
-- **Ngoại lệ:** lỗi từ `_validate_safe_extra_context` khi giá trị không an toàn (dòng 90).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra `safe_extra_context` (dòng 90).
-  - **R2.** Chuyển các `UrlString` trong `safe_extra_context` thành chuỗi an toàn đã đánh dấu. Các giá trị khác giữ nguyên (dòng 91–99).
-  - **R3.** Bỏ các tham số có giá trị `None` (dòng 100).
-  - **R4.** Nếu có bài nhưng không có slot, và slot của bài có giờ bắt đầu và phòng, dùng slot đó làm ngữ cảnh `slot` (dòng 102–105).
-  - **R5.** Có `user` và người dùng đó không có tài khoản liên kết: đánh dấu làm giảm liên kết tài khoản (dòng 106).
-  - **R6.** Với mỗi placeholder đăng ký: nếu đủ mọi ngữ cảnh bắt buộc, và placeholder yêu cầu tài khoản và đang làm giảm liên kết, đặt giá trị rỗng. Ngược lại đăng ký placeholder (dòng 109–118).
-  - **R7.** Thêm `safe_extra_context` vào giá trị (dòng 119–120).
-  - **R8.** Trả `MailContext` với ngữ cảnh, placeholder đã đăng ký, và giá trị (dòng 121).
+### U284 `render_to_mail`
+`mail/domain/render.py:61-102` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `subject_template`, `text_template` | tham số | chuỗi / chuỗi đa ngôn ngữ | placeholder hợp lệ; placeholder không có trong ngữ cảnh |
+| `event` | tham số | `Event` hoặc `None` | — |
+| `locale` | tham số | str hoặc `None` | — |
+| `safe_extra_context`, `context_kwargs` | tham số | dict hoặc `None` | — |
 
-### #19 `merge_speaker_profiles` — `person/domain/profile.py:172-244` (CC 20)
+**Output**: `QueuedMail` chưa lưu
 
-- **Mục đích:** Gộp hồ sơ diễn giả `merged` vào `survivor` theo lựa chọn của ban tổ chức, rồi xóa hồ sơ bị gộp.
-- **Đầu vào:** `merged`, `survivor`; bắt buộc từ khóa `choices` (dict); `user=None`.
-- **Đầu ra:** `survivor`.
-- **Tác dụng phụ:** sửa và lưu hai hồ sơ, chuyển câu trả lời, vai trò, phản hồi và thư; xóa `merged`; ghi nhật ký `pretalx.speaker.merge`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi trường trong `MERGE_PROFILE_FIELDS` có lựa chọn `merged`: gán giá trị của `merged` cho `survivor` (dòng 175–177).
-  - **R2.** Ghi chú nội bộ: nếu `merged` có ghi chú, nối vào ghi chú của `survivor` bằng hai dòng trống, hoặc sao chép nếu `survivor` không có (dòng 179–186). Ghi nhật ký `internal_notes_merged`.
-  - **R3.** Nếu `merged` đã đến và `survivor` chưa, đặt `survivor` đã đến (dòng 187–189).
-  - **R4.** Ảnh đại diện: nếu lựa chọn là `merged` và `merged` có ảnh, đổi ảnh giữa hai hồ sơ, rồi gán ảnh cho người dùng của `survivor` (dòng 191–197). Ảnh bị bỏ được lưu lại để dọn dẹp file (dòng 198–200).
-  - **R5.** Lịch rảnh: nếu lựa chọn là `merged`, xóa lịch rảnh của `survivor` và chuyển lịch của `merged` sang. Không thì xóa lịch của `merged` (dòng 202–206).
-  - **R6.** Câu trả lời: với mỗi câu trả lời của `merged`, nếu lựa chọn là `merged`, hoặc không có lựa chọn và `survivor` chưa có câu trả lời cho câu hỏi đó, xóa câu trả lời cũ của `survivor` rồi chuyển câu trả lời sang. Ngược lại xóa câu trả lời đó (dòng 208–221).
-  - **R7.** Vai trò diễn giả: vai trò của `merged` trên bài mà `survivor` đã có thì xóa, không thì chuyển sang `survivor` (dòng 223–233).
-  - **R8.** Chuyển phản hồi và thư đã gửi sang `survivor` (dòng 235–239).
-  - **R9.** Xóa `merged`, lưu `survivor`, ghi nhật ký (dòng 241–243).
+| Điều kiện | Kết quả |
+|---|---|
+| Placeholder không thể điền | `SendMailException` "Experienced KeyError when rendering email text: …" |
+| Còn lại | Thư có `event`, `locale`; tiêu đề đã điền và cắt ngắn; nội dung thuần đã điền; nội dung HTML; chưa có người nhận |
 
 ---
 
-### #37 `SpeakerMergeForm.__init__` — `person/interfaces/forms/profile.py:250-316` (CC 17)
+<a id="u285"></a>
 
-- **Mục đích:** Tạo danh sách các mục so sánh giữa hai hồ sơ để ban tổ chức chọn giá trị khi gộp.
-- **Đầu vào:** `merged`, `survivor` (bắt buộc từ khóa); các tham số của lớp cha.
-- **Tác dụng phụ:** đặt `self.items` (danh sách mục so sánh); đặt `self.merged`, `self.survivor`, `self.event`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi trường trong `MERGE_PROFILE_FIELDS`: giá trị rỗng thành `""`. Ngôn ngữ đổi thành tên hiển thị (dòng 257–262). Thêm mục với nhãn từ `cfp_field_label` hoặc tên ngắn của trường, kiểu `markdown` cho tiểu sử và `text` cho các trường khác (dòng 263–273).
-  - **R2.** Thêm mục ảnh đại diện nếu một trong hai hồ sơ có ảnh (dòng 274–281).
-  - **R3.** Thêm mục lịch rảnh nếu một trong hai hồ sơ có lịch (dòng 282–291).
-  - **R4.** Lấy các câu hỏi hiệu lực dành cho diễn giả. Với mỗi câu hỏi có câu trả lời ở một trong hai hồ sơ, thêm mục với khóa `question_<pk>` (dòng 292–315).
-- **Trường hợp biên:** câu hỏi không có câu trả lời ở cả hai hồ sơ bị bỏ qua (dòng 308–309).
+### U285 `MailSettingsForm.__init__`
+`mail/interfaces/forms/config.py:86-90` · phương thức (khởi tạo) · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| mật khẩu SMTP đã lưu | DB (giá trị đầu) | str hoặc rỗng | rỗng; có |
 
-### #77 `save_draft` — `mail/domain/queue.py:25-59` (CC 12)
+**Output** (trạng thái form)
 
-- **Mục đích:** Lưu một thư đã render thành bản ghi nháp trong hộp thư đi.
-- **Đầu vào:** `mail`; `to=None`, `to_speakers=None`, `submissions=None`, `attachments=None`.
-- **Đầu ra:** `mail` đã lưu, hoặc `None` khi không có người nhận.
-- **Tác dụng phụ:** ghi nhật ký `pretalx.mail.skipped` cho diễn giả không có email; tạo bản ghi thư.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi diễn giả không có email hiệu lực: ghi nhật ký `pretalx.mail.skipped` và cảnh báo (dòng 31–42). Chỉ giữ diễn giả có email hiệu lực (dòng 43).
-  - **R2.** `to` không `None` thì gán cho thư (dòng 44–45).
-  - **R3.** Không có `to` và không có diễn giả sau khi lọc: trả `None`, không lưu (dòng 46–47).
-  - **R4.** `attachments` không `None` thì gán cho thư (dòng 48–49).
-  - **R5.** Lưu thư với `force_insert=True` (dòng 54). Thêm diễn giả và bài vào quan hệ bằng `add` (dòng 55–58).
-  - **R6.** Trả thư (dòng 59).
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `stored_password` = mật khẩu đã lưu hoặc `""` |
+| Có mật khẩu | Ô mật khẩu hiển thị chuỗi giữ chỗ thay vì mật khẩu thật |
+| Không có | Ô mật khẩu giữ nguyên |
 
 ---
 
-### #78 `resolve_envelope` — `mail/domain/smtp.py:102-127` (CC 12)
+<a id="u286"></a>
 
-- **Mục đích:** Xác định người gửi, địa chỉ trả lời, và backend gửi cho một thư đi.
-- **Đầu vào:** `event` (có thể `None` với thư hệ thống); `reply_to` (danh sách, chuỗi phân cách bằng dấu phẩy, hoặc rỗng).
-- **Đầu ra:** `(sender, reply_to, backend)`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chuẩn hóa `reply_to` thành danh sách, bỏ địa chỉ rỗng (dòng 109–110).
-  - **R2.** `event` là `None`: người gửi là `MAIL_FROM` với tên "pretalx", backend mặc định (dòng 112–113).
-  - **R3.** Có `event`: backend lấy theo cấu hình sự kiện (dòng 115). Người gửi là `MAIL_FROM`, và thay bằng `mail_from` của sự kiện nếu bật SMTP riêng và có giá trị (dòng 116–118).
-  - **R4.** `reply_to` rỗng: lấy `reply_to` của sự kiện. Vẫn rỗng và người gửi là `MAIL_FROM`: dùng email của sự kiện (dòng 120–122).
-  - **R5.** `reply_to` là chuỗi: chuyển thành danh sách với tên sự kiện (dòng 123–124).
-  - **R6.** Người gửi cuối cùng là `formataddr` với tên sự kiện và địa chỉ đã tách (dòng 126).
+### U286 `SubmissionValuesMixin._anonymisable`
+`orga/tables/submission.py:131-134` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.can_view_speakers` | self | bool | True; False |
+| `record.is_anonymised` | DB | bool | True; False |
+| `attribute` | tham số | str | tên thuộc tính |
 
-### #79 `MailSettingsForm.clean` — `mail/interfaces/forms/config.py:92-146` (CC 12)
+**Output**
 
-- **Mục đích:** Kiểm tra cấu hình SMTP riêng của sự kiện.
-- **Đầu ra:** Django dùng `self.cleaned_data` của form sau khi `clean` chạy xong. Hàm chỉ có một lệnh `return data` (dòng 102), trong nhánh không dùng SMTP riêng. Khi dùng SMTP riêng, hàm không có `return` và trả `None`. Lỗi được thêm vào từng trường bằng `add_error`: lỗi được ghi vào `form.errors` và trường tương ứng bị xóa khỏi `self.cleaned_data`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mật khẩu là placeholder, hoặc không có mật khẩu nhưng có tên người dùng: dùng mật khẩu đã lưu (dòng 94–98).
-  - **R2.** Không dùng SMTP riêng: trả `data` ngay, không kiểm tra thêm (dòng 100–102).
-  - **R3.** Thiếu `smtp_host`: lỗi bắt buộc ở `smtp_host` (dòng 104–110).
-  - **R4.** Thiếu `mail_from`: lỗi "You have to provide a sender address if you use a custom SMTP server." (dòng 111–119).
-  - **R5.** Bật cả TLS và SSL: lỗi ở `smtp_use_tls` (dòng 120–128).
-  - **R6.** Không bật mã hóa và máy chủ không thuộc danh sách localhost: lỗi bắt buộc chọn SSL hoặc STARTTLS ở `smtp_host` (dòng 129–146).
-- **Trường hợp biên:** `smtp_host` trống và không mã hóa: `smtp_host` nhận hai lỗi, một từ R3 và một từ R6. Vì giá trị rỗng không nằm trong danh sách localhost.
+| Điều kiện | Kết quả |
+|---|---|
+| Không được xem diễn giả và bài đã ẩn danh | Giá trị đã ẩn danh của thuộc tính |
+| Còn lại | Giá trị thật của thuộc tính |
 
 ---
 
-### #80 `User.get_permissions_for_event` — `person/models/user.py:334-371` (CC 12)
+<a id="u287"></a>
 
-- **Mục đích:** Trả tập quyền của người dùng trong một sự kiện, và lưu vào bộ nhớ đệm.
-- **Đầu vào:** `event`.
-- **Đầu ra:** `set` các quyền.
-- **Tác dụng phụ:** đặt `event_permission_cache[event.pk]` gồm `permissions` và `reviewer_team_pks`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có bộ nhớ đệm có khóa `permissions`: trả về ngay (dòng 336–338).
-  - **R2.** Quản trị viên: có một tập quyền cố định gồm tạo sự kiện, đổi nhóm, đổi thiết lập tổ chức, đổi thiết lập sự kiện, đổi bài. Không có quyền review (dòng 340–349).
-  - **R3.** Lấy các nhóm của người dùng thuộc cùng tổ chức, và hoặc áp dụng cho mọi sự kiện, hoặc chứa sự kiện này (dòng 350–355).
-  - **R4.** Với mỗi nhóm: cộng quyền của nhóm (dòng 358). Nếu nhóm không phải reviewer hoặc đã có sentinel `__all__`: bỏ qua (dòng 359–360).
-  - **R5.** Nhóm reviewer không giới hạn track: đặt sentinel `__all__` (dòng 361–364). Ngược lại thêm pk nhóm (dòng 365–366).
-  - **R6.** Lưu bộ nhớ đệm và trả quyền (dòng 367–371).
+### U287 `TestMailView.post`
+`orga/views/admin.py:69-106` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `ADMINS` | cấu hình | list email | rỗng; có |
+| gửi thư | môi trường | — | thành công; `OSError` / `SMTPException` |
 
-### #95 `_scan_markdown_state` — `mail/domain/preview.py:27-41` (CC 11)
+**Output**: chuyển hướng tới bảng điều khiển quản trị, kèm thông báo
 
-- **Mục đích:** Máy trạng thái đơn giản duyệt Markdown từng ký tự, để biết vị trí cuối có đang trong khối mã hoặc trong đích liên kết hay không.
-- **Đầu vào:** `text`, `state`.
-- **Đầu ra:** trạng thái cuối (một trong `_STATE_TEXT`, `_STATE_CODE`, `_STATE_LINK_TARGET`).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ký tự xuống dòng đặt trạng thái về văn bản thường, bất kể trạng thái trước (dòng 29–30).
-  - **R2.** Đang trong khối mã: dấu backtick đóng khối (dòng 31–33).
-  - **R3.** Đang trong đích liên kết: dấu `)` đóng đích (dòng 34–36).
-  - **R4.** Dấu backtick khi không ở trạng thái trên: mở khối mã (dòng 37–38).
-  - **R5.** Dấu `(` ngay sau `]`: mở đích liên kết (dòng 39–40).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có email quản trị | Lỗi "No administrator email addresses are configured. …"; không gửi |
+| Gửi được | Thư thử "pretalx test email" tới mọi email quản trị; thông báo "Test email sent successfully to: <ds email>" |
+| Gửi lỗi | Thông báo "Failed to send test email: <lỗi>" |
 
 ---
 
-### #96 `send_draft` — `mail/domain/send.py:53-108` (CC 11)
+<a id="u288"></a>
 
-- **Mục đích:** Chuyển một thư nháp đã lưu sang trạng thái đang gửi, và giao cho worker gửi.
-- **Đầu vào:** `mail`; bắt buộc từ khóa `requestor=None`, `orga=True`.
-- **Ngoại lệ:** `RuntimeError` khi thư chưa lưu (dòng 58–59). `ValidationError` khi thư đã gửi hoặc đang gửi (dòng 61–64).
-- **Tác dụng phụ:** đổi trạng thái thư thành `SENDING`; gửi tín hiệu trước và sau khi gửi; ghi nhật ký `pretalx.mail.sent`; gọi tác vụ nền.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thư chưa lưu: lỗi `RuntimeError` (dòng 58–59).
-  - **R2.** Thư ở trạng thái `SENT` hoặc `SENDING`: lỗi `ValidationError` (dòng 61–64).
-  - **R3.** Trong một transaction, gửi tín hiệu trước gửi khi có sự kiện (dòng 69–70).
-  - **R4.** Nếu thư đã có thời điểm gửi, hoặc đang ở `SENT` hoặc `SENDING`: nếu có thời điểm gửi mà trạng thái không phải `SENT` thì đặt `SENT` và lưu. Sau đó kết thúc (dòng 72–80).
-  - **R5.** Đặt `SENDING`, xóa lỗi cũ, và lưu (dòng 82–85).
-  - **R6.** Ngoài transaction, gọi tác vụ nền. Nếu lỗi `OSError` hoặc `OperationalError`: đánh dấu thất bại và kết thúc (dòng 90–94).
-  - **R7.** Ghi nhật ký `pretalx.mail.sent` với địa chỉ của người nhận (dòng 96–106).
-  - **R8.** Có sự kiện: gửi tín hiệu sau gửi (dòng 107–108).
+### U288 `VerifyView.get_success_url`
+`orga/views/auth.py:83-87` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` | trùng người đang đăng nhập; khác |
+| `verification_next` | phiên | str hoặc không có | có; không |
 
-### #97 `MailDetailForm.save` — `mail/interfaces/forms/queued_mail.py:48-76` (CC 11)
+**Output**
 
-- **Mục đích:** Lưu thư đã chỉnh sửa, xóa bản HTML đã cache khi nội dung đổi, và chuyển địa chỉ trùng với diễn giả thành liên kết người nhận.
-- **Đầu vào:** `*args`, `**kwargs` (chuyển cho lớp cha).
-- **Đầu ra:** đối tượng đã lưu.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nội dung văn bản đổi: xóa `text_html` đã cache (dòng 55–56).
-  - **R2.** Lưu bằng lớp cha (dòng 57).
-  - **R3.** Trường `to` đổi: tách địa chỉ, chuyển chữ thường, bỏ khoảng trắng và phần rỗng (dòng 58–65).
-  - **R4.** Với mỗi địa chỉ, nếu khớp với diễn giả của sự kiện: thêm diễn giả vào người nhận, và ghi nhận địa chỉ đã khớp (dòng 66–71).
-  - **R5.** Các địa chỉ không khớp còn lại được ghép lại thành `to` (dòng 72–74). Lưu lại (dòng 75).
-  - **R6.** Trả đối tượng (dòng 76).
+| Điều kiện | Kết quả |
+|---|---|
+| Trùng người đăng nhập, có `verification_next` | Giá trị đó (và xóa khỏi phiên) |
+| Trùng người đăng nhập, không có | URL danh sách sự kiện |
+| Khác người | URL đăng nhập, sau khi đăng nhập về danh sách sự kiện |
 
 ---
 
-### #121 `filter_recipients` — `mail/domain/smtp.py:79-99` (CC 9)
+<a id="u289"></a>
 
-- **Mục đích:** Chuẩn hóa danh sách địa chỉ người nhận và bỏ các địa chỉ thuộc tên miền thử nghiệm khi không ở chế độ gỡ lỗi.
-- **Đầu vào:** `to` (chuỗi hoặc danh sách).
-- **Đầu ra:** danh sách địa chỉ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chuỗi thành danh sách một phần tử (dòng 86–87). Bỏ địa chỉ rỗng (dòng 88).
-  - **R2.** Khi không ở chế độ gỡ lỗi và backend mặc định không phải locmem: bỏ địa chỉ kết thúc bằng một trong các tên miền gỡ lỗi (dòng 89–98).
-  - **R3.** Còn lại: giữ nguyên danh sách (dòng 99).
+### U289 `QuestionView.get_generic_title`
+`orga/views/cfp.py:279-287` · phương thức · CC 3
 
----
+**Input**
 
-### #142 `get_used_placeholders` — `mail/domain/placeholders.py:372-384` (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `instance` | tham số | `Question` hoặc `None` | có; `None` |
+| `self.action` | self | str | `create`; khác |
 
-- **Mục đích:** Liệt kê tên placeholder dạng `{tên}` được dùng trong văn bản.
-- **Đầu vào:** `text` (chuỗi, đối tượng có `data`, dict đa ngôn ngữ, hoặc giá trị khác).
-- **Đầu ra:** `set` tên placeholder.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Rỗng: tập rỗng (dòng 373–374).
-  - **R2.** Chuỗi: lấy tên trường từ `string.Formatter().parse`, bỏ phần rỗng (dòng 375–376).
-  - **R3.** Đối tượng có thuộc tính `data` truthy: đệ quy vào `data` (dòng 377–378).
-  - **R4.** Dict: hợp kết quả đệ quy của mọi giá trị (dòng 379–383).
-  - **R5.** Còn lại: tập rỗng (dòng 384).
+**Output** (đã dịch)
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Có `instance` | "Custom field “<câu hỏi>”" |
+| `create` | "New custom field" |
+| Còn lại | "Custom fields" |
 
-### #173 `UserEventPreferences._retrieve_parent` — `person/models/preferences.py:46-71` (CC 7)
+---
 
-- **Mục đích:** Tìm dict cha của một đường dẫn có dấu chấm trong tùy chọn, và khóa cuối.
-- **Đầu vào:** `path` (ví dụ `a.b.c`); `create=False`.
-- **Đầu ra:** `(dict_cha, khóa_cuối)`, hoặc `(None, khóa_cuối)` khi không tìm thấy.
-- **Ngoại lệ:** `TypeError` khi `create=True` và gặp một khóa trung gian là giá trị không phải dict (dòng 60–64).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tách đường dẫn theo dấu chấm, bắt đầu từ `preferences` (dòng 53–54).
-  - **R2.** Với mỗi khóa trung gian: nếu là dict thì đi vào (dòng 56–58).
-  - **R3.** Nếu khóa tồn tại nhưng không phải dict: `create=True` thì ném `TypeError`, không thì trả `(None, khóa_cuối)` (dòng 59–65).
-  - **R4.** Khóa không tồn tại: `create=True` thì tạo dict rỗng và đi vào; không thì trả `(None, khóa_cuối)` (dòng 66–69).
-  - **R5.** Hết đường dẫn: trả `(dict_cuối, khóa_cuối)` (dòng 71).
+<a id="u290"></a>
 
-## Đợt 13 — phần còn lại của `mail/` và `person/` (30 unit trong mẫu 400)
+### U290 `TeamMemberDelete.post`
+`orga/views/organiser.py:289-304` · phương thức · CC 3
 
-Nguồn mã: `src/pretalx/mail/` và `src/pretalx/person/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| nhóm, thành viên | self | — | — |
+| kiểm tra quyền sau khi xóa (U024) | DB | — | ổn; có cảnh báo; lỗi chặn (`ValidationError`) |
+| lỗi CSDL | DB | — | `IntegrityError` |
 
-### #189 `assert_rendered` — `mail/domain/render.py:24-42` (CC 6)
+**Output**: chuyển hướng tới URL quay lại
 
-- **Mục đích:** Chốt kiểm tra lúc khởi tạo: tiêu đề và nội dung phải đã render (`FormattedString` hoặc `SafeString`).
-- **Đầu vào:** `subject`, `text`, `text_html` (có thể `None`).
-- **Ngoại lệ:** `TypeError` khi giá trị không đúng kiểu (dòng 37–41).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra lần lượt `subject`, `text` (không cho `None`) và `text_html` (cho phép `None`) (dòng 30–34).
-  - **R2.** `text_html` là `None`: bỏ qua (dòng 35–36).
-  - **R3.** Giá trị không phải `FormattedString` hoặc `SafeString`: ném `TypeError` với tên trường và kiểu thực tế (dòng 37–41).
-- **Ghi chú:** dấu đã đánh không còn sau khi lưu vào DB, nên đường gửi đã lưu (`send_draft`) không kiểm tra lại được.
+| Điều kiện | Kết quả |
+|---|---|
+| Lỗi `ValidationError` / `IntegrityError` | Hoàn tác; thông báo lỗi |
+| Thành công | Thành viên bị gỡ khỏi nhóm; "The member was removed from the team."; mỗi cảnh báo quyền thành một thông báo cảnh báo |
 
 ---
 
-### #191 `create_speaker_profile` — `person/domain/profile.py:21-41` (CC 6)
+<a id="u291"></a>
 
-- **Mục đích:** Tạo hồ sơ diễn giả do ban tổ chức tạo (không có tài khoản). Việc gửi lời mời được xử lý riêng.
-- **Đầu vào:** `event`; bắt buộc từ khóa `name`, `email`, `locale`, `log_user`, với `name`, `email`, `locale` có thể `None`.
-- **Ngoại lệ:** `ValueError` khi không có cả email lẫn tên (dòng 25–26).
-- **Tác dụng phụ:** tạo `SpeakerProfile` với nguồn `ORGA`; ghi nhật ký `pretalx.speaker.create`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có email và không có tên: ném `ValueError` (dòng 25–26).
-  - **R2.** Chuỗi rỗng của tên, email, ngôn ngữ được lưu thành `None` (dòng 27–33).
-  - **R3.** Lưu hồ sơ, rồi ghi nhật ký với email hiệu lực và tên hiển thị (dòng 34–40).
-  - **R4.** Trả hồ sơ (dòng 41).
+### U291 `OrganiserDetail.get_context_data`
+`orga/views/organiser.py:336-343` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| người dùng là quản trị viên | request | bool | True; False |
+| `request.organiser` | request | `Organiser` hoặc rỗng | — |
 
-### #192 `shred_user` — `person/domain/user.py:105-131` (CC 6)
+**Output**: dict ngữ cảnh
 
-- **Mục đích:** Xóa hẳn một tài khoản và dữ liệu liên quan. Từ chối nếu tài khoản còn bài, câu trả lời, hoặc nhóm; khi đó phải dùng `deactivate_user`.
-- **Đầu vào:** `user`.
-- **Ngoại lệ:** `UserDeletionError` khi tài khoản còn bài, câu trả lời, hoặc nhóm (dòng 119–121).
-- **Tác dụng phụ:** xóa nhật ký, bỏ liên kết nhật ký của người dùng, xóa file, xóa câu trả lời review, xóa phản hồi; gửi tín hiệu xóa; xóa tài khoản.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trong `scopes_disabled()`, kiểm tra các điều kiện chặn: có bài mà người dùng là diễn giả (kể cả bài đã ẩn), có nhóm, có câu trả lời của người dùng là diễn giả, hoặc có câu trả lời thuộc bài của người dùng (dòng 110–118). Có điều kiện nào đúng thì ném `UserDeletionError`.
-  - **R2.** Xóa toàn bộ nhật ký của người dùng (dòng 122).
-  - **R3.** Các hành động do người dùng thực hiện: bỏ liên kết người thực hiện, giữ lại bản ghi (dòng 123).
-  - **R4.** Xóa file của người dùng (dòng 124).
-  - **R5.** Với mỗi câu trả lời là review của người dùng: xóa từng cái, để file câu trả lời cũng được xóa (dòng 125–128).
-  - **R6.** Xóa phản hồi của người dùng với vai trò diễn giả (dòng 129).
-  - **R7.** Gửi tín hiệu `delete_user_signal` với `db_delete=True`, rồi xóa tài khoản (dòng 130–131).
+| Điều kiện | Kết quả |
+|---|---|
+| Quản trị viên và có tổ chức | `submit_buttons_extra` = [liên kết xóa tổ chức] |
+| Luôn luôn | `submit_buttons` = [nút lưu mặc định] |
 
 ---
 
-### #193 `get_client_ip` — `person/interfaces/forms/auth.py:41-58` (CC 6)
+<a id="u292"></a>
 
-- **Mục đích:** Lấy địa chỉ IP của client để giới hạn tần suất đăng nhập và đăng ký, có tính đến proxy tin cậy.
-- **Đầu ra:** chuỗi IP, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `TRUSTED_PROXY_COUNT` là `count`. Với `count > 0` và có header `X-Forwarded-For`: tách các mục bằng dấu phẩy, bỏ mục rỗng (dòng 49–55).
-  - **R2.** Có ít nhất `count` mục: trả mục thứ `count` tính từ phải (dòng 56–57).
-  - **R3.** Còn lại: trả `REMOTE_ADDR` (dòng 58).
-- **Trường hợp biên:** `count = 0` không đọc header. Header có ít hơn `count` mục thì dùng `REMOTE_ADDR`.
+### U292 `ReviewSubmission.qform`
+`orga/views/review.py:620-631` · thuộc tính (cached) · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| phương thức request | request | str | `POST`; khác |
+| `self.object`, `self.read_only` | self | review, bool | — |
 
-### #219 `SpeakerLoginInfoForm.clean` — `person/interfaces/forms/auth.py:185-200` (CC 5)
+**Output**
 
-- **Mục đích:** Yêu cầu nhập mật khẩu hiện tại khi đổi email hoặc mật khẩu.
-- **Đầu ra:** `data`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `changes_login_data` đúng khi email đã đổi hoặc có mật khẩu mới (dòng 187).
-  - **R2.** Thêm lỗi `pw_current_required` vào `old_password` khi: đang đổi thông tin đăng nhập, `old_password` trống, và chưa có lỗi ở `old_password` (dòng 188–199).
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Form câu hỏi đối tượng `reviewer` của sự kiện, gắn người dùng, review hiện tại, chế độ chỉ đọc |
+| POST | Gắn dữ liệu và file POST |
+| Khác | Không gắn dữ liệu |
 
 ---
 
-### #240 `build_session_mail_task_data` — `mail/domain/compose.py:37-51` (CC 4)
+<a id="u293"></a>
 
-- **Mục đích:** Chuyển danh sách ngữ cảnh người nhận thành dữ liệu tác vụ nền (chỉ chứa khóa, không chứa đối tượng).
-- **Đầu vào:** bắt buộc từ khóa `template`, `recipient_contexts`; `skip_queue=False`.
-- **Đầu ra:** dict `template_id`, `recipients`, `skip_queue`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mỗi người nhận có `speaker_id` (dòng 40).
-  - **R2.** Nếu có bài trong ngữ cảnh: thêm `submission_id` (dòng 41–42).
-  - **R3.** Nếu có slot trong ngữ cảnh: thêm `slot_id` (dòng 43–44).
-  - **R4.** Trả dict với `template_id`, danh sách người nhận, và `skip_queue` (dòng 47–50).
+### U293 `ReviewAssignment.form_type`
+`orga/views/review.py:822-827` · thuộc tính (cached) · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `direction` | request (GET) | str | thiếu / rỗng; `reviewer`; `submission`; khác |
 
-### #241 `MailContext.render_placeholder` — `mail/domain/context.py:54-67` (CC 4)
+**Output**
 
-- **Mục đích:** Render một placeholder, có cache và bọc lỗi.
-- **Đầu ra:** giá trị đã render.
-- **Ngoại lệ:** `FieldFetchBlocked` và `DatabaseError` được truyền lại. Các lỗi khác bị bọc thành `MailPlaceholderError` (dòng 60–65).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có trong cache: trả giá trị đã cache (dòng 56–57).
-  - **R2.** Render bằng `context_args`. `FieldFetchBlocked` hoặc `DatabaseError`: truyền lại (dòng 58–61).
-  - **R3.** Lỗi khác: ném `MailPlaceholderError` với tên placeholder và tên lớp lỗi (dòng 62–65).
-  - **R4.** Lưu vào cache và trả về (dòng 66–67).
+| Điều kiện | Kết quả |
+|---|---|
+| `reviewer` / `submission` | Giá trị đó |
+| Còn lại | `"reviewer"` |
 
 ---
 
-### #242 `_validate_safe_extra_context` — `mail/domain/context.py:124-139` (CC 4)
+<a id="u294"></a>
 
-- **Mục đích:** Chỉ cho phép giá trị đã được làm sạch trong `safe_extra_context`.
-- **Ngoại lệ:** `TypeError` khi một giá trị không thuộc các kiểu cho phép (dòng 131–136).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `None` hoặc rỗng: không kiểm tra (dòng 125–126).
-  - **R2.** Mỗi giá trị phải thuộc `SafeString`, `EmailAlternativeString`, `UrlString`, `int`, `float`, hoặc `Decimal` (dòng 127–130).
-  - **R3.** Không thuộc các kiểu trên: ném `TypeError` với khóa và tên kiểu (dòng 131–136).
+### U294 `RoomHide.perform_action`
+`orga/views/schedule.py:550-558` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| phòng | self | `Room` | đang được dùng trong lịch; không |
 
-### #243 `mail_backend_for_event` — `mail/domain/smtp.py:39-57` (CC 4)
+**Output**
 
-- **Mục đích:** Chọn backend gửi thư cho sự kiện.
-- **Đầu vào:** `event`; `force_custom=False`.
-- **Đầu ra:** `CustomSMTPBackend` hoặc `mailers.default`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Dùng SMTP riêng khi sự kiện bật `smtp_use_custom` hoặc `force_custom` (dòng 46).
-  - **R2.** Timeout là 10 giây khi `force_custom`, không thì 600 giây (dòng 48–49).
-  - **R3.** Các thông số host, port, tài khoản, mật khẩu, TLS, SSL lấy từ cấu hình sự kiện (dòng 50–55).
-  - **R4.** Không dùng SMTP riêng: trả backend mặc định toàn cục (dòng 57).
+| Điều kiện | Kết quả |
+|---|---|
+| Đang được dùng | Thông báo lỗi "phòng đang được dùng"; phòng không đổi |
+| Còn lại | Ẩn phòng (ghi nhật ký người thực hiện); "The room has been hidden." |
 
 ---
 
-### #244 `MailTemplateForm.__init__` — `mail/interfaces/forms/template.py:19-29` (CC 4)
+<a id="u295"></a>
 
-- **Mục đích:** Dựng form mẫu thư, với ngôn ngữ và trường bắt buộc.
-- **Ngoại lệ:** `TypeError` khi không có `event` (dòng 21–22).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `event` từ kwargs, nếu không có thì từ thuộc tính của lớp. Không có thì ném `TypeError` (dòng 20–22).
-  - **R2.** Gán `locales` của sự kiện cho form (dòng 23–24).
-  - **R3.** Nếu mẫu chưa gắn sự kiện, gắn sự kiện (dòng 26–27).
-  - **R4.** Tiêu đề và nội dung bắt buộc (dòng 28–29).
+### U295 `SpeakerCreate.form_valid`
+`orga/views/speaker.py:81-91` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| form có dữ liệu diễn giả | form | bool | có; không |
+| tạo diễn giả | — | — | thành công; `SendMailException` |
 
-### #245 `task_create_mails_for_template` — `mail/tasks.py:148-177` (CC 4)
+**Output**
 
-- **Mục đích:** Tác vụ nền: tạo thư nháp từ một mẫu cho danh sách người nhận, và tùy chọn gửi ngay.
-- **Đầu ra:** dict `count`, `render_failures`, `skip_queue`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy mẫu theo `template_id` không kiểm tra phạm vi (dòng 160).
-  - **R2.** Trong phạm vi sự kiện, gọi `bulk_create_drafts` với callback tiến độ (dòng 162–165).
-  - **R3.** `skip_queue`: gửi từng thư đã lưu bằng `send_draft`. Lỗi của một thư được ghi log và không dừng các thư khác (dòng 166–171).
-  - **R4.** Trả kết quả (dòng 173–176).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có dữ liệu | Chuyển hướng tới danh sách diễn giả, không tạo |
+| Gửi thư lỗi | Hoàn tác; lỗi chung trên form; hiển thị lại form |
+| Thành công | "The speaker has been created."; chuyển hướng tới trang diễn giả mới |
 
 ---
 
-### #251 `is_only_reviewer` — `person/rules.py:29-35` (CC 4)
+<a id="u296"></a>
 
-- **Mục đích:** Quy tắc quyền: người dùng chỉ là reviewer, không có quyền thay đổi bài.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Người dùng rỗng hoặc vô danh: `False` (dòng 32–33).
-  - **R2.** Đúng khi có quyền `is_reviewer` và không có `can_change_submissions` trong quyền của sự kiện (dòng 34–35).
+### U296 `SubmissionDelete.action_text`
+`orga/views/submission.py:336-346` · thuộc tính · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| slot của bài trong lịch hiện tại | DB | QuerySet hoặc `None` | `None`; rỗng; có |
 
-### #252 `is_deletable_speaker_profile` — `person/rules.py:45-55` (CC 4)
+**Output** (đã dịch)
 
-- **Mục đích:** Quy tắc quyền: hồ sơ diễn giả có thể xóa hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không phải `SpeakerProfile`: `False` (dòng 48–49).
-  - **R2.** Hồ sơ không do ban tổ chức quản lý: `False` (dòng 50–51).
-  - **R3.** Có thuộc tính đếm bài đã annotate: đúng khi đếm bằng 0 (dòng 52–54).
-  - **R4.** Còn lại: đúng khi không có bài nào (dòng 55).
+| Điều kiện | Kết quả |
+|---|---|
+| Có slot | "This session is part of the current schedule. All its schedule slots will also be deleted. You may want to set it to the "withdrawn" state instead." |
+| Còn lại | Cảnh báo xóa mặc định |
 
 ---
 
-### #284 `render_to_mail` — `mail/domain/render.py:61-102` (CC 3)
+<a id="u297"></a>
 
-- **Mục đích:** Render chuỗi tiêu đề và nội dung thô thành `QueuedMail` chưa lưu, dùng cho thư ad-hoc.
-- **Đầu ra:** `QueuedMail` chưa lưu.
-- **Ngoại lệ:** `SendMailException` khi render gặp `KeyError` (dòng 93–96).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thêm `event` vào ngữ cảnh (dòng 82).
-  - **R2.** Trong ngôn ngữ đã chọn, dựng ngữ cảnh placeholder (dòng 83–86).
-  - **R3.** Render tiêu đề và nội dung dạng thuần, và nội dung dạng HTML rồi xử lý qua `render_mail_body` (dòng 87–92).
-  - **R4.** `KeyError`: ném `SendMailException` (dòng 93–96).
-  - **R5.** Tiêu đề được cắt ngắn và bọc thành `FormattedString`. Trả `QueuedMail` với sự kiện, tiêu đề, nội dung, HTML, ngôn ngữ (dòng 98–101). Người nhận và người gửi không được đặt ở đây.
+### U297 `SubmissionSpeakersReorder.post`
+`orga/views/submission.py:420-431` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `order` | request (POST) | str (id vai trò, cách nhau bởi dấu phẩy) | rỗng / thiếu; hợp lệ; không hợp lệ (gây `ValueError`) |
 
-### #285 `MailSettingsForm.__init__` — `mail/interfaces/forms/config.py:86-90` (CC 3)
+**Output**: `HttpResponse`
 
-- **Mục đích:** Lưu mật khẩu SMTP đã có và hiển thị placeholder thay vì mật khẩu thật.
-- **Tác dụng phụ:** đặt `stored_password`; có thể đổi `initial` của trường `smtp_password`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy mật khẩu đã lưu từ giá trị khởi tạo, hoặc chuỗi rỗng (dòng 88).
-  - **R2.** Có mật khẩu đã lưu: đặt giá trị khởi tạo của trường mật khẩu là placeholder (dòng 89–90).
+| Điều kiện | Kết quả |
+|---|---|
+| `order` rỗng | 400 |
+| Sắp xếp lỗi (`ValueError`) | 400 |
+| Còn lại | Sắp lại thứ tự diễn giả của bài (ghi nhận người thực hiện, phía ban tổ chức); 204 |
 
 ---
 
-### #298 `set_verification_state` — `person/domain/verification.py:304-321` (CC 3)
+<a id="u298"></a>
 
-- **Mục đích:** Quản trị viên đặt trạng thái xác minh email của tài khoản.
-- **Ngoại lệ:** `ValueError` khi trạng thái không phải `VERIFIED` hoặc `UNVERIFIED` (dòng 309–311).
-- **Tác dụng phụ:** lưu trạng thái; ghi nhật ký `pretalx.user.email.verification.set`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trạng thái không thuộc hai giá trị cho phép: `ValueError` (dòng 305–311).
-  - **R2.** Trạng thái đã bằng giá trị mới: thoát, không làm gì (dòng 312–313).
-  - **R3.** Đổi trạng thái, lưu, và ghi nhật ký với người thực hiện và trạng thái mới (dòng 314–320).
+### U298 `set_verification_state`
+`person/domain/verification.py:304-321` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` | trạng thái hiện tại bằng / khác `state` |
+| `state` | tham số | `EmailVerificationState` | `VERIFIED`; `UNVERIFIED`; khác |
+| `actor` | tham số | `User` | — |
 
-### #299 `UserForm._increment_rate_limit` — `person/interfaces/forms/auth.py:348-353` (CC 3)
+**Output**
 
-- **Mục đích:** Tăng bộ đếm giới hạn tần suất của khóa hiện tại.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có khóa giới hạn: không làm gì (dòng 349).
-  - **R2.** Có khóa: tăng bộ đếm trong cache (dòng 350–351).
-  - **R3.** Khóa chưa có trong cache (`ValueError`): đặt bộ đếm bằng 1 với cửa sổ `LOGIN_RATE_LIMIT_WINDOW` (dòng 352–353).
+| Điều kiện | Kết quả |
+|---|---|
+| `state` không phải `VERIFIED` / `UNVERIFIED` | `ValueError` |
+| Trạng thái không đổi | `None`, không làm gì |
+| Còn lại | Lưu trạng thái mới; ghi nhật ký `pretalx.user.email.verification.set` |
 
 ---
 
-### #300 `UserForm._clean_register` — `person/interfaces/forms/auth.py:377-397` (CC 3)
+<a id="u299"></a>
 
-- **Mục đích:** Kiểm tra dữ liệu đăng ký: mật khẩu khớp và email chưa được dùng.
-- **Đầu ra:** `data`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mật khẩu và mật khẩu nhập lại khác nhau: lỗi ở `register_password_repeat` (dòng 378–382).
-  - **R2.** Email đã tồn tại (`validate_email_unique` ném lỗi): tăng bộ đếm giới hạn tần suất để chống dò tìm người dùng, rồi thêm lỗi ở `register_email` (dòng 383–396).
+### U299 `UserForm._increment_rate_limit`
+`person/interfaces/forms/auth.py:348-353` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.ratelimit_key` | self | str hoặc rỗng | rỗng; có |
+| bộ đếm trong cache | cache | int | chưa có; có |
 
-### #301 `SpeakerAvailabilityForm.save` — `person/interfaces/forms/profile.py:200-209` (CC 3)
+**Output**
 
-- **Mục đích:** Lưu lịch rảnh của diễn giả.
-- **Đầu ra:** `self.speaker`, hoặc `None` khi không lưu được.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `cleaned_data` hoặc không có trường `availabilities`: trả `None` (dòng 201–205).
-  - **R2.** Còn lại: lưu giá trị lịch rảnh cho diễn giả, rồi trả diễn giả (dòng 206–209).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có khóa | Không làm gì |
+| Bộ đếm chưa có | Đặt bộ đếm = 1, hết hạn theo cửa sổ giới hạn đăng nhập |
+| Còn lại | Tăng bộ đếm thêm 1 |
 
 ---
 
-### #351 `TrustedPlainMailTextPlaceholder.render` — `mail/domain/placeholders.py:165-166` (CC 2)
+<a id="u300"></a>
 
-- **Mục đích:** Gọi hàm của placeholder với các đối số lấy từ ngữ cảnh.
-- **Đầu ra:** giá trị hàm trả về.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi đối số khai báo, lấy `context[key]`. Thiếu khóa thì `KeyError` (dòng 166).
+### U300 `UserForm._clean_register`
+`person/interfaces/forms/auth.py:377-397` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `register_password`, `register_password_repeat` | form | str | khớp; khác |
+| `register_email` | form | str | chưa dùng; đã có tài khoản |
 
-### #352 `BaseRichMailTextPlaceholder.explanation` (property) — `mail/domain/placeholders.py:196-197` (CC 2)
+**Output**: dữ liệu (các lỗi gắn vào form, có thể đồng thời)
 
-- **Mục đích:** Lời giải thích của placeholder.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giải thích: trả giải thích. Không có: chuỗi rỗng (dòng 197).
+| Điều kiện | Kết quả |
+|---|---|
+| Mật khẩu khác nhau | Lỗi "mật khẩu không khớp" ở `register_password_repeat` |
+| Email đã có tài khoản | Tăng bộ đếm giới hạn tần suất; lỗi "We already have a user with that email address…" ở `register_email` |
 
 ---
 
-### #353 `render_template_to_mail` — `mail/domain/render.py:119-148` (CC 2)
+<a id="u301"></a>
 
-- **Mục đích:** Tạo `QueuedMail` chưa lưu từ một `MailTemplate` đã lưu. Đây là đường an toàn chuẩn.
-- **Đầu ra:** `QueuedMail` chưa lưu.
-- **Ngoại lệ:** `ValueError` khi mẫu chưa được lưu (dòng 133–136).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mẫu chưa lưu: `ValueError` (dòng 132–136).
-  - **R2.** Gọi `render_to_mail` với tiêu đề, nội dung, sự kiện của mẫu (dòng 137–144).
-  - **R3.** Gắn mẫu, địa chỉ trả lời, và bcc của mẫu vào thư (dòng 145–147). Trả thư (dòng 148).
+### U301 `SpeakerAvailabilityForm.save`
+`person/interfaces/forms/profile.py:200-209` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| dữ liệu đã làm sạch | form | dict | chưa có / rỗng; có |
+| trường `availabilities` | form | — | có; không |
 
-### #354 `deliver_payload` — `mail/domain/smtp.py:202-238` (CC 2)
+**Output**
 
-- **Mục đích:** Gửi đồng bộ một payload đã render qua SMTP.
-- **Ngoại lệ:** truyền lại lỗi từ backend SMTP (không bắt ở đây).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lọc địa chỉ người nhận. Không còn địa chỉ nào: kết thúc thành công, không gửi (dòng 223–225).
-  - **R2.** Tính người gửi, địa chỉ trả lời, backend qua `resolve_envelope` (dòng 226).
-  - **R3.** Dựng thư và gửi qua backend (dòng 227–238).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có dữ liệu hoặc không có trường | `None` |
+| Còn lại | Lưu lịch rảnh cho diễn giả; trả diễn giả |
 
 ---
 
-### #355 `expire_stale_mails_periodic` — `mail/receivers.py:15-20` (CC 2)
+<a id="u302"></a>
 
-- **Mục đích:** Tác vụ định kỳ: hết hạn các thư xếp hàng đã cũ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gọi `expire_stale_queued_mails` để lấy số thư đã hết hạn (dòng 18).
-  - **R2.** Có thư hết hạn: ghi cảnh báo với số lượng (dòng 19–20).
+### U302 `get_full_notifications`
+`schedule/domain/notifications.py:37-48` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `speaker` | tham số | `SpeakerProfile` hoặc `None` | `None`; có |
+| lịch hiện tại của `event` | DB | `Schedule` hoặc `None` | không có; có |
 
-### #356 `task_send_outbox_mails` — `mail/tasks.py:181-199` (CC 2)
+**Output**: dict
 
-- **Mục đích:** Tác vụ nền: gửi một lô thư từ hộp thư đi.
-- **Đầu ra:** kết quả của `send_outbox_mails`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy sự kiện theo `event_id` không kiểm tra phạm vi (dòng 187–188).
-  - **R2.** Lấy người thực hiện theo `requestor_id` nếu có, không thì `None` (dòng 189–191).
-  - **R3.** Trong phạm vi sự kiện, gọi `send_outbox_mails` với các thư, người thực hiện, và callback tiến độ (dòng 193–198).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có lịch hiện tại hoặc không có diễn giả | `{"create": [], "update": []}` |
+| Còn lại | `{"create": slot của lịch hiện tại có diễn giả này, "update": []}` |
 
 ---
 
-### #381 `UserForm.__init__` — `person/interfaces/forms/auth.py:281-303` (CC 2)
+<a id="u303"></a>
 
-- **Mục đích:** Dựng form đăng nhập và đăng ký với các tùy chọn hiển thị.
-- **Tác dụng phụ:** đặt các thuộc tính hiển thị; xóa trường `keep_logged_in` khi không phải ban tổ chức.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ tham số `event` nếu có (dòng 293).
-  - **R2.** Gán các thuộc tính `request`, `is_registration=False`, `hide_login`, `hide_register`, `no_buttons`, `password_reset_link`, `success_url` (dòng 294–300).
-  - **R3.** Không phải ban tổ chức: xóa trường `keep_logged_in` (dòng 302–303).
+### U303 `TalkSlot.signup_status`
+`schedule/models/slot.py:200-206` · thuộc tính (cached) · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| giá trị annotate | self | str hoặc thiếu | có; thiếu |
+| bài của slot | DB | — | có; không |
 
-### #382 `SpeakerProfileForm.clean_locale` — `person/interfaces/forms/profile.py:155-156` (CC 2)
+**Output**: str hoặc `None`
 
-- **Mục đích:** Chuẩn hóa ngôn ngữ: chuỗi rỗng thành `None`.
-- **Đầu ra:** giá trị ngôn ngữ hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giá trị truthy: trả giá trị. Giá trị falsy: trả `None` (dòng 156).
+| Điều kiện | Kết quả |
+|---|---|
+| Có giá trị annotate | Giá trị đó |
+| Không có bài | `None` |
+| Còn lại | Trạng thái đăng ký của bài |
 
 ---
 
-### #383 `ProfilePictureMixin.avatar_url` (cached_property) — `person/models/picture.py:42-50` (CC 2)
+<a id="u304"></a>
 
-- **Mục đích:** URL avatar tương đối, dùng được trong HTML phục vụ từ mọi tên miền.
-- **Đầu ra:** chuỗi URL, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có ảnh đại diện (`profile_picture_id` truthy): trả URL avatar của ảnh (dòng 49–50).
-  - **R2.** Không có ảnh: hàm không có nhánh `return` tương ứng, nên trả `None` ngầm.
-- **Ghi chú:** để lấy URL tuyệt đối dùng `get_avatar_url`.
+### U304 `redeem_access_code`
+`submission/domain/access_code.py:23-36` · hàm · CC 3
 
----
+**Input**
 
-### #384 `validate_username` — `person/models/user.py:63-69` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `access_code` | tham số | `SubmitterAccessCode` | còn trong DB và còn lượt; hết lượt / hết hạn; đã bị xóa |
 
-- **Mục đích:** Không cho tên người dùng chứa HTML hoặc đánh dấu.
-- **Ngoại lệ:** `ValidationError` khi tên chứa đánh dấu (dòng 68–69).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Render tên bằng Markdown, bỏ thẻ `<p>` bao ngoài (dòng 66).
-  - **R2.** Giải mã thực thể HTML (dòng 67).
-  - **R3.** Kết quả khác giá trị gốc: ném `ValidationError` (dòng 68–69).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Không còn trong DB hoặc không còn hợp lệ | `SubmissionError` "This access code can no longer be used." |
+| Còn lại | Số lần dùng tăng 1 (khóa dòng, cập nhật nguyên tử); đối tượng truyền vào được làm mới |
 
-### #385 `User.get_initials` — `person/models/user.py:204-205` (CC 2)
+---
 
-- **Mục đích:** Chữ cái đầu của tên hiển thị, dùng cho avatar mặc định.
-- **Đầu ra:** chuỗi in hoa.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tách tên hiển thị thành các từ, lấy ký tự đầu của tối đa hai từ đầu, ghép lại và in hoa (dòng 205).
-- **Trường hợp biên:** tên hiển thị rỗng cho chuỗi rỗng.
+<a id="u305"></a>
 
-## Đợt 14 — `api/` (24 unit trong mẫu 400)
+### U305 `submission_state_facets`
+`submission/domain/queries/submission.py:196-215` · hàm · CC 3
 
-Nguồn mã: `src/pretalx/api/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `usable_states` | tham số | list hoặc `None` | `None` / rỗng; có |
 
-### #21 `ApiPermission._has_permission` — `api/permissions.py:29-85` (CC 19)
+**Output**: dict
 
-- **Mục đích:** Kiểm tra quyền truy cập API qua nhiều tầng: token còn hiệu lực, token có quyền với sự kiện hoặc tổ chức, token có quyền với endpoint và phương thức, và người dùng có quyền đối tượng.
-- **Đầu vào:** `view`, `obj`, `request` (có `event`, `organiser`, `auth`, `user`).
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có token và có sự kiện: token phải có quyền với sự kiện (`all_events` hoặc sự kiện nằm trong `limit_events`), nếu không thì `False` (dòng 39–41).
-  - **R2.** Người dùng chỉ là reviewer và không được xem tên diễn giả trong giai đoạn này: `False` (dòng 46–49).
-  - **R3.** Có token, không có sự kiện, có tổ chức, và token không có `all_events`: token phải bao phủ mọi sự kiện của tổ chức. Không có sự kiện nào hoặc còn sự kiện chưa được bao phủ thì `False` (dòng 50–63).
-  - **R4.** Có token và endpoint: lấy hành động quyền (`log` đổi thành `retrieve`), token không có quyền endpoint với hành động này thì `False` (dòng 64–68).
-  - **R5.** Endpoint chi tiết không có đối tượng: `True` (dòng 70–73). DRF gọi kiểm tra hai lần, lần đầu không có đối tượng.
-  - **R6.** Lấy đối tượng quyền. Quyền bắt buộc lấy từ `permission_map` của view, không có thì lấy từ model theo hành động (dòng 75–84).
-  - **R7.** Trả `request.user.has_perm(quyền, đối_tượng_quyền)` (dòng 85).
-- **Trường hợp biên:** token không có sự kiện và không có tổ chức bỏ qua R1 đến R3, chỉ còn kiểm tra quyền người dùng.
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `{<trạng thái>: số bài, "pending_state__<trạng thái>": số bài có trạng thái chờ đó}` |
+| Có `usable_states` | Chỉ đếm bài có trạng thái trong danh sách (cả hai nhóm) |
 
 ---
 
-### #50 `TalkSlotViewSet.get_queryset` — `api/views/schedule.py:312-379` (CC 14)
+<a id="u306"></a>
 
-- **Mục đích:** Dựng queryset slot lịch cho API: slot công khai hoặc slot ban tổ chức, với nạp kèm dữ liệu theo hành động và tham số `expand`.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có sự kiện: trả queryset mặc định của lớp (dòng 313–314).
-  - **R2.** Ban tổ chức: slot của lịch thuộc sự kiện. Không thì slot công khai (dòng 316–319).
-  - **R3.** Nạp kèm phòng và lịch (dòng 320).
-  - **R4.** `expand` có `submission` hoặc `submission.*`: bài được coi là mở rộng (dòng 321–325).
-  - **R5.** Hành động `list`: nạp bài với các trường tối thiểu, hoặc đầy đủ khi mở rộng. Thêm prefetch bài, sự kiện bài, và sự kiện lịch (dòng 326–340).
-  - **R6.** Hành động khác: `select_related` bài, sự kiện, loại bài, track, và sự kiện lịch (dòng 341–348).
-  - **R7.** Mở rộng bài: thêm prefetch diễn giả đã sắp xếp, tag, tài nguyên (dòng 350–355).
-  - **R8.** Mở rộng `track` hoặc `submission_type` được yêu cầu: `prefetch` (list) hoặc `select_related` (khác) (dòng 356–363).
-  - **R9.** Không phải `list`: trả queryset (dòng 365–366).
-  - **R10.** `list` không có bộ lọc nào được gửi: lọc theo lịch hiện tại. Không có lịch hiện tại thì kết quả rỗng (dòng 368–377).
+### U306 `SubmitterAccessCodeForm.__init__`
+`submission/interfaces/forms/access_code.py:17-30` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `instance` | kwargs | mã hoặc `None` | không có (mã mới); có |
+| `event` | tham số | `Event` | có / không có track hoạt động |
 
-### #60 `AnswerViewSet.perform_create` — `api/views/question.py:285-323` (CC 13)
+**Output**: form
 
-- **Mục đích:** Tạo câu trả lời qua API: chọn giá trị theo kiểu câu hỏi, lưu, và ghi nhật ký khi có thay đổi.
-- **Đầu vào:** `serializer` (đã hợp lệ).
-- **Tác dụng phụ:** lưu câu trả lời; ghi nhật ký `.update` của đối tượng cha.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đối tượng là bài, diễn giả hoặc review, theo thứ tự ưu tiên (dòng 291).
-  - **R2.** Giá trị: kiểu chọn một lấy phần tử đầu của `options` (hoặc `None`), kiểu nhiều lựa chọn lấy cả danh sách, kiểu file lấy `answer_file` hoặc `answer`, các kiểu khác lấy `answer` (dòng 294–302).
-  - **R3.** Tìm câu trả lời hiện có theo bài, diễn giả, review, và lấy chuỗi cũ (dòng 304–307).
-  - **R4.** Lưu câu trả lời qua `save_answer` và gán cho `serializer.instance` (dòng 309–312).
-  - **R5.** Chưa có câu trả lời cũ, hoặc chuỗi đã đổi: ghi nhật ký `.update` với khóa `question-<pk>`, dữ liệu cũ (nếu có) và mới (dòng 314–322).
-- **Ghi chú:** dòng 322 là dòng cuối của hàm, phần đóng lời gọi `log_action` nằm trong khoảng này.
+| Điều kiện | Kết quả |
+|---|---|
+| Mã mới | Giá trị đầu của `code` là mã ngẫu nhiên |
+| Luôn luôn | `submission_types` chỉ chọn trong sự kiện |
+| Có track hoạt động | `tracks` chỉ chọn trong sự kiện |
+| Không | Không có trường `tracks` |
 
 ---
 
-### #86 `ReviewViewSet.get_queryset` — `api/views/review.py:109-161` (CC 11)
+<a id="u307"></a>
 
-- **Mục đích:** Dựng queryset review cho API, nạp kèm dữ liệu theo tham số `expand`.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có sự kiện hoặc người dùng vô danh (trường hợp sinh tài liệu API): queryset rỗng (dòng 110–112).
-  - **R2.** Review của các bài hiển thị được, có điểm, nạp kèm câu trả lời và lựa chọn (dòng 114–130). Sắp theo `pk`.
-  - **R3.** `expand` có `submission*`: thêm track, loại bài, tài nguyên (dòng 131–135).
-  - **R4.** `scores.category` được mở rộng: thêm prefetch giới hạn track của hạng mục (dòng 136–137).
-  - **R5.** `submission.speakers` được mở rộng: prefetch bài của diễn giả, giới hạn bằng bài hiển thị (dòng 138–144).
-  - **R6.** `submission.track`, `submission.submission_type`, `user` được mở rộng: `select_related` (dòng 145–150).
-  - **R7.** `submission.tags`, `submission.assigned_reviewers`, `submission.speakers` được mở rộng: `prefetch_related`, với `submission.speakers` đổi thành `submission__speakers__user` (dòng 151–160).
+### U307 `_build_boolean`
+`submission/interfaces/forms/question.py:70-78` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `question.required` | tham số | bool | True; False |
+| `initial` | tham số | str hoặc rỗng | rỗng; `"True"`; khác |
+| `question.default_answer` | tham số | — | rỗng; có |
 
-### #112 `AnswerSerializer.validate` — `api/serializers/question.py:274-297` (CC 9)
+**Output**: `BooleanField`
 
-- **Mục đích:** Kiểm tra dữ liệu câu trả lời theo câu hỏi: số lựa chọn, và phần mở rộng file.
-- **Ngoại lệ:** `ValidationError` ở `options` hoặc `answer_file`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `options` và kiểu câu hỏi là nhiều lựa chọn: kiểm tra số lượng với giới hạn min và max. Lỗi được gắn ở `options` (dòng 277–283).
-  - **R2.** Có `answer_file` và kiểu là file: lấy các phần mở rộng được phép từ loại file của câu hỏi (dòng 284–289). Phần mở rộng của file (chữ thường) không nằm trong danh sách thì báo lỗi ở `answer_file` (dòng 290–296).
-  - **R3.** Trả `data` (dòng 297).
+| Điều kiện | Kết quả |
+|---|---|
+| Câu hỏi bắt buộc | Ô đánh dấu có thuộc tính `required` |
+| Có `initial` | Giá trị đầu = (`initial == "True"`) |
+| Không | Giá trị đầu = có câu trả lời mặc định hay không |
 
 ---
 
-### #113 `SubmissionSerializer.get_resources` — `api/serializers/submission.py:280-289` (CC 9)
+<a id="u308"></a>
 
-- **Mục đích:** Trả danh sách tài nguyên của bài trong API.
-- **Đầu ra:** danh sách pk, hoặc dữ liệu serializer mở rộng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `public_resources` từ ngữ cảnh, mặc định đúng (dòng 281).
-  - **R2.** Lấy tài nguyên đã nạp sẵn có URL (dòng 283).
-  - **R3.** Nếu chỉ lấy công khai: giữ tài nguyên công khai (dòng 284–285).
-  - **R4.** Sắp theo liên kết, rỗng coi như `""` (dòng 286).
-  - **R5.** Có serializer mở rộng cho `resources`: trả dữ liệu đã serialize (dòng 287–288). Không thì trả danh sách pk (dòng 289).
+### U308 `ReviewScoreCategory.clean`
+`submission/models/review.py:60-65` · phương thức · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `is_independent` | self | bool | True; False |
+| hạng mục đã lưu | self | bool | mới; đã lưu |
+| hạng mục không độc lập khác | DB | — | còn; không còn |
 
-### #126 `SpeakerSerializer.get_answers` — `api/serializers/speaker.py:67-79` (CC 8)
+**Output**
 
-- **Mục đích:** Trả danh sách câu trả lời của diễn giả, lọc theo câu hỏi dành cho diễn giả.
-- **Đầu ra:** danh sách pk hoặc dữ liệu serializer mở rộng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có câu hỏi trong ngữ cảnh: trả `[]` (dòng 68–70).
-  - **R2.** Lấy pk các câu hỏi có đích là diễn giả (dòng 71).
-  - **R3.** Lọc câu trả lời đã nạp sẵn theo các pk đó, sắp theo vị trí câu hỏi (dòng 72–76).
-  - **R4.** Có serializer mở rộng cho `answers`: trả dữ liệu đã serialize. Không thì trả danh sách pk (dòng 77–79).
+| Điều kiện | Kết quả |
+|---|---|
+| Độc lập, đã lưu, không còn hạng mục không độc lập khác | `ValidationError` |
+| Còn lại | `None` |
 
 ---
 
-### #127 `SubmissionViewSet.get_queryset` — `api/views/submission.py:258-295` (CC 8)
+<a id="u309"></a>
 
-- **Mục đích:** Dựng queryset bài cho API, với các nạp kèm theo quyền người dùng và tham số `expand`.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có sự kiện: trả queryset mặc định (dòng 259–261).
-  - **R2.** Luôn nạp kèm diễn giả đã sắp xếp, câu trả lời, slot hiện tại, tag, tài nguyên (dòng 263–270).
-  - **R3.** `speakers` được mở rộng: nạp kèm câu trả lời của diễn giả. Với người có quyền thay đổi bài và sự kiện yêu cầu lịch rảnh: nạp kèm lịch rảnh (dòng 271–279).
-  - **R4.** Có quyền thay đổi bài: nạp kèm review, người review được gán, lời mời (dòng 280–281).
-  - **R5.** Queryset là bài có quyền xem của người dùng, nạp kèm các prefetch, sắp theo mã (dòng 282–286).
-  - **R6.** Thêm prefetch câu trả lời mở rộng của bài và của diễn giả (dòng 287–290).
-  - **R7.** Sự kiện bật đăng ký khán giả: gắn trạng thái đăng ký (dòng 291–294).
+### U309 `Submission.integer_uuid`
+`submission/models/submission.py:507-529` · thuộc tính (cached) · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `code` | DB | str | rỗng; chỉ ký tự trong bảng (bảng mã + `1,2,4,5,6,0`); có ký tự ngoài bảng |
 
-### #179 `SpeakerOrgaSerializer.__init__` — `api/serializers/speaker.py:115-124` (CC 6)
+**Output**: int
 
-- **Mục đích:** Ẩn hoặc bắt buộc trường ảnh và lịch rảnh theo cấu hình CfP của sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi trường `avatar` và `availabilities` có trong form: nếu CfP không bật yêu cầu thu thập thì xóa trường (dòng 118–122).
-  - **R2.** Nếu CfP bắt buộc thu thập: đặt trường là bắt buộc (dòng 123–124).
+| Điều kiện | Kết quả |
+|---|---|
+| Mã rỗng | `0` |
+| Có ký tự ngoài bảng | `KeyError` |
+| Còn lại | Giá trị của mã đọc như số theo cơ số = độ dài bảng (trái sang phải) |
 
 ---
 
-### #180 `SubmissionSerializer.get_tags` — `api/serializers/submission.py:269-277` (CC 6)
+<a id="u310"></a>
 
-- **Mục đích:** Trả tag của bài trong API.
-- **Đầu ra:** danh sách pk hoặc dữ liệu serializer mở rộng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy `public_tags` từ ngữ cảnh, mặc định đúng (dòng 270).
-  - **R2.** Lấy tag đã nạp sẵn (dòng 272).
-  - **R3.** Nếu chỉ lấy công khai: giữ tag công khai (dòng 273–274).
-  - **R4.** Có serializer mở rộng cho `tags`: trả dữ liệu đã serialize. Không thì trả danh sách pk (dòng 275–277).
+### U310 `validate_speakers_within_limit`
+`submission/validators/speaker.py:11-35` · hàm · CC 3
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `max_speakers` của CfP | DB | int hoặc `None` | `None` (dùng mặc định); có |
+| `current`, `pending`, `additional` | tham số | int | tổng < giới hạn; = giới hạn; > giới hạn |
 
-### #181 `FeedbackViewSet.get_queryset` — `api/views/feedback.py:72-91` (CC 6)
+**Output**
 
-- **Mục đích:** Dựng queryset phản hồi cho API.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Người dùng vô danh: queryset rỗng (dòng 73–74).
-  - **R2.** Phản hồi của bài trong sự kiện, nạp kèm bài, sự kiện bài, diễn giả (dòng 76–78).
-  - **R3.** `submission` được mở rộng: thêm loại bài và track của bài (dòng 79–80).
-  - **R4.** `speaker` được mở rộng: thêm người dùng và ảnh đại diện của diễn giả (dòng 81–84).
-  - **R5.** `submission.track` hoặc `submission.submission_type` được mở rộng: `select_related` với tiền tố `submission.` đổi thành `talk__` (dòng 85–90).
+| Điều kiện | Kết quả |
+|---|---|
+| Tổng > giới hạn | `ValidationError` "This would exceed the maximum of <max> speakers per proposal. Currently: <current> speaker(s) and <pending> pending invitation(s)." |
+| Còn lại | `None` |
 
 ---
 
-### #226 `TiebreakerOrderingFilter.get_ordering` — `api/filters/ordering.py:11-18` (CC 4)
+<a id="u311"></a>
 
-- **Mục đích:** Thêm `pk` làm khóa sắp xếp phụ để kết quả ổn định khi các khóa khác bằng nhau.
-- **Đầu ra:** danh sách khóa sắp xếp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy khóa sắp xếp từ lớp cha, rỗng thì là danh sách rỗng (dòng 12).
-  - **R2.** Nếu không có khóa nào trong `{pk, tên_trường_pk, attname_trường_pk}` xuất hiện (sau khi bỏ dấu `-`): thêm `pk` vào cuối (dòng 13–17).
+### U311 `event_uses_feedback`
+`agenda/rules.py:87-90` · hàm (predicate quyền) · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `user` | tham số | `User` hoặc `None` | không được dùng |
+| `event` | tham số | `Event`, hoặc đối tượng có thuộc tính `event`, hoặc rỗng | có thuộc tính `event`; không có (dùng chính đối tượng); rỗng |
+| cờ `use_feedback` | cấu hình | bool | True; False |
 
-### #258 `AnswerCreateSerializer.__init__` — `api/serializers/question.py:338-353` (CC 3)
+**Output**
 
-- **Mục đích:** Giới hạn các lựa chọn của trường trong form tạo câu trả lời theo sự kiện và người dùng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có request, hoặc request không có sự kiện: thoát (dòng 341–342).
-  - **R2.** Gán queryset cho `question` (câu hỏi người dùng được xem), `submission` (bài của sự kiện), `person` (người nộp của sự kiện, gồm cả người chưa có bài), `review` (review của sự kiện), và `options` (lựa chọn của câu hỏi trong sự kiện) (dòng 343–352).
+| Điều kiện | Kết quả |
+|---|---|
+| Sự kiện xác định được là rỗng | Trả về chính giá trị rỗng đó (falsy) |
+| Có sự kiện | Giá trị cờ `use_feedback` (True/False) |
 
 ---
 
-### #259 `TalkSlotOrgaSerializer.validate_description` — `api/serializers/schedule.py:136-141` (CC 3)
+<a id="u312"></a>
 
-- **Mục đích:** Không cho sửa mô tả của slot đã gắn bài.
-- **Ngoại lệ:** `ValidationError` khi slot hiện có gắn bài (dòng 138–140).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Slot hiện có và có bài: lỗi (dòng 137–140).
-  - **R2.** Còn lại: trả giá trị (dòng 141).
+### U312 `draw_ascii_schedule`
+`agenda/views/ascii.py:249-252` · hàm · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `data` | tham số | dữ liệu lịch theo ngày | — |
+| `output_format` | tham số | str, mặc định `"table"` | `"list"`; giá trị khác |
 
-### #260 `QuestionViewSet.icon` — `api/views/question.py:138-146` (CC 3)
+**Output**
 
-- **Mục đích:** Trả biểu tượng SVG của câu hỏi.
-- **Đầu ra:** `HttpResponse` SVG, hoặc 404.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Câu hỏi không hiển thị biểu tượng, hoặc biểu tượng không có trong `PLATFORM_ICONS`: 404 (dòng 143–144).
-  - **R2.** Còn lại: trả SVG với `image/svg+xml` (dòng 146).
+| Điều kiện | Kết quả |
+|---|---|
+| `output_format == "list"` | Lịch dạng danh sách (`draw_schedule_list(data)`) |
+| Giá trị khác (kể cả `"table"`) | Lịch dạng lưới, độ rộng cột 20 (`draw_schedule_grid(data, col_width=20)`) |
 
 ---
 
-### #261 `RoomViewSet.get_unversioned_serializer_class` — `api/views/room.py:62-65` (CC 3)
+<a id="u313"></a>
 
-- **Mục đích:** Chọn serializer phòng: đầy đủ cho người có quyền, rút gọn cho các trường hợp còn lại.
-- **Đầu ra:** lớp serializer.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Phương thức không an toàn (không phải GET/HEAD/OPTIONS), hoặc có quyền `update`: `RoomOrgaSerializer` (dòng 63–64).
-  - **R2.** Còn lại: `RoomSerializer` (dòng 65).
+### U313 `SignupMixin.dispatch`
+`agenda/views/talk.py:319-326` · phương thức · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.user.is_authenticated` | request | bool | True; False |
+| `self.submission` | self | `Submission` | bài đang xem |
 
-### #314 `FeedbackWriteSerializer.__init__` — `api/serializers/feedback.py:26-30` (CC 2)
+**Output**
 
-- **Mục đích:** Giới hạn bài và diễn giả có thể chọn khi ghi phản hồi trong sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có sự kiện: `submission` chỉ chọn trong `event.talks`, `speaker` chỉ chọn trong `event.speakers` (dòng 28–30).
+| Điều kiện | Kết quả |
+|---|---|
+| Chưa đăng nhập | Chuyển hướng tới trang đăng nhập; sau đăng nhập quay về trang công khai của bài, mốc `#signup` |
+| Đã đăng nhập | Xử lý tiếp như view thông thường (`dispatch` của lớp cha) |
 
 ---
 
-### #315 `MailTemplateSerializer.validate_subject` — `api/serializers/mail.py:22-25` (CC 2)
+<a id="u314"></a>
 
-- **Mục đích:** Kiểm tra placeholder trong tiêu đề mẫu thư.
-- **Ngoại lệ:** lỗi từ `validate_text_placeholders` khi placeholder không hợp lệ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy mẫu hiện có, hoặc tạo mẫu mới gắn sự kiện (dòng 23).
-  - **R2.** Kiểm tra tiêu đề theo placeholder của mẫu (dòng 24). Trả giá trị (dòng 25).
+### U314 `FeedbackWriteSerializer.__init__`
+`api/serializers/feedback.py:26-30` · phương thức (khởi tạo) · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self (từ context) | `Event` hoặc `None` | có; không |
 
-### #316 `AnswerOptionViewSet.get_queryset` — `api/views/question.py:184-194` (CC 2)
+**Output** (thay đổi trạng thái serializer)
 
-- **Mục đích:** Dựng queryset lựa chọn câu trả lời.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các lựa chọn của câu hỏi người dùng được xem, và câu hỏi có kiểu chọn một hoặc nhiều lựa chọn (dòng 185–189).
-  - **R2.** Nạp kèm câu hỏi, sự kiện câu hỏi, cấu hình CfP (dòng 189).
-  - **R3.** Với `question.tracks` và `question.submission_types` được mở rộng: thêm prefetch tương ứng (dòng 190–193).
+| Điều kiện | Kết quả |
+|---|---|
+| Có sự kiện | Trường `submission` chỉ nhận bài đã lên lịch của sự kiện; trường `speaker` chỉ nhận diễn giả của sự kiện |
+| Không có sự kiện | Giữ nguyên tập lựa chọn mặc định của trường |
 
 ---
 
-### #317 `AnswerOptionViewSet.get_unversioned_serializer_class` — `api/views/question.py:196-199` (CC 2)
+<a id="u315"></a>
 
-- **Mục đích:** Chọn serializer lựa chọn theo hành động.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Hành động `create`: `AnswerOptionCreateSerializer` (dòng 197–198).
-  - **R2.** Còn lại: serializer của lớp (dòng 199).
+### U315 `MailTemplateSerializer.validate_subject`
+`api/serializers/mail.py:22-25` · phương thức (validator) · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str | không có placeholder; placeholder hợp lệ với mẫu; placeholder không hợp lệ |
+| `self.instance` | self | `MailTemplate` hoặc `None` | đang sửa mẫu có sẵn; tạo mẫu mới (dùng mẫu tạm gắn `self.event`) |
 
-### #318 `ScheduleViewSet.release` — `api/views/schedule.py:174-198` (CC 2)
+**Output**
 
-- **Mục đích:** Phát hành lịch WIP thành một phiên bản lịch có tên.
-- **Đầu ra:** `Response` 201 với dữ liệu lịch đã phát hành.
-- **Ngoại lệ:** `ValidationError` với lỗi `version` khi lịch đã được phát hành (dòng 190–193).
-- **Tác dụng phụ:** tạo phiên bản lịch qua `freeze_schedule`, không gửi thư cho diễn giả.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra dữ liệu gửi lên (dòng 176–177).
-  - **R2.** Gọi `freeze_schedule` với tên phiên bản, người thực hiện, không thông báo diễn giả, và ghi chú (dòng 182–189).
-  - **R3.** `ScheduleReleaseError`: báo lỗi phiên bản đã phát hành (dòng 190–193).
-  - **R4.** Trả dữ liệu lịch đã phát hành, mã 201 (dòng 195–198).
+| Điều kiện | Kết quả |
+|---|---|
+| Mọi placeholder trong `value` hợp lệ với mẫu | Trả về `value` nguyên vẹn |
+| Có placeholder không hợp lệ | `ValidationError` |
 
 ---
 
-### #319 `SpeakerViewSet.can_change_submissions` (cached_property) — `api/views/speaker.py:95-98` (CC 2)
+<a id="u316"></a>
 
-- **Mục đích:** Cho biết người dùng có quyền sửa bài của sự kiện hay không.
-- **Đầu ra:** giá trị của biểu thức `and`, có thể là `None` khi không có sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có sự kiện: trả `None` (dòng 96).
-  - **R2.** Có sự kiện: kiểm tra quyền `submission.orga_update_submission` trên sự kiện.
+### U316 `AnswerOptionViewSet.get_queryset`
+`api/views/question.py:184-194` · phương thức · CC 2
 
----
+**Input**
 
-### #320 `SpeakerViewSet.get_serializer_context` — `api/views/speaker.py:117-130` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| câu hỏi người dùng được xem | DB | tập `Question` | — |
+| kiểu câu hỏi | DB | enum | chọn một; chọn nhiều; kiểu khác |
+| tham số `expand` | request | — | có / không có `question.tracks`, `question.submission_types` |
 
-- **Mục đích:** Thêm ngữ cảnh cho serializer diễn giả: câu hỏi, bài, và cờ công khai tag và tài nguyên.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có sự kiện: trả ngữ cảnh gốc (dòng 119–120).
-  - **R2.** Thêm câu hỏi của người dùng, bài của người dùng (dòng 121–124).
-  - **R3.** Cờ công khai là `True` khi người dùng không có quyền liệt kê bài của sự kiện. Cờ này quyết định `public_tags` và `public_resources` (dòng 125–129).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Queryset các lựa chọn thuộc câu hỏi người dùng được xem, và chỉ của câu hỏi kiểu chọn một hoặc chọn nhiều |
+| Có mở rộng | Nạp kèm track / loại bài của câu hỏi; tập bản ghi không đổi |
 
-### #321 `TeamViewSet.invite` — `api/views/team.py:107-121` (CC 2)
+---
 
-- **Mục đích:** Tạo lời mời vào nhóm qua API.
-- **Đầu ra:** `Response` 201 với dữ liệu lời mời.
-- **Ngoại lệ:** `ValidationError` khi `create_team_invite` ném lỗi, với thông điệp đầu tiên (dòng 115–116).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra dữ liệu gửi lên, lấy email (dòng 109–111).
-  - **R2.** Tạo lời mời cho nhóm và email (dòng 113–114).
-  - **R3.** Trả dữ liệu lời mời, mã 201 (dòng 118–121).
+<a id="u317"></a>
 
-## Đợt 15 — `common/` (25 unit CC 2–4 trong mẫu 400)
+### U317 `AnswerOptionViewSet.get_unversioned_serializer_class`
+`api/views/question.py:196-199` · phương thức · CC 2
 
-Nguồn mã: `src/pretalx/common/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Các unit CC ≥ 5 của `common/` sẽ làm ở đợt sau.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.action` | self | str | `"create"`; hành động khác |
 
-### #231 `settings_keys` — `common/log.py:96-106` (CC 4)
+**Output**
 
-- **Mục đích:** Liệt kê khóa cấu hình của các form, dùng để ghi nhật ký thay đổi cài đặt.
-- **Đầu vào:** `*forms` (các lớp form có `Meta`).
-- **Đầu ra:** danh sách khóa.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi form: thêm `<đường_dẫn>.<tên>` cho từng cặp trong `json_fields` của `Meta` (dòng 99–102). Không có `json_fields` thì không thêm.
-  - **R2.** Thêm `settings.<tên>` cho từng trường trong `hierarkey_fields` của `Meta` (dòng 103–105).
+| Điều kiện | Kết quả |
+|---|---|
+| `action == "create"` | `AnswerOptionCreateSerializer` |
+| Còn lại | Serializer mặc định của view |
 
 ---
 
-### #232 `drop_sensitive_keys` — `common/models/mixins.py:29-36` (CC 4)
+<a id="u318"></a>
 
-- **Mục đích:** Xóa khóa nhạy cảm khỏi dữ liệu nhật ký, đệ quy vào dict lồng nhau.
-- **Đầu ra:** dữ liệu đã lọc.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Dữ liệu là dict: giữ các khóa không nhạy cảm (theo `is_sensitive_key`), giá trị được lọc đệ quy (dòng 30–35).
-  - **R2.** Dữ liệu không phải dict (kể cả list): trả nguyên, không đệ quy vào list (dòng 36).
+### U318 `ScheduleViewSet.release`
+`api/views/schedule.py:158-198` · phương thức (action) · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.data` | request | dict `{version, comment}` | hợp lệ; không hợp lệ (ví dụ thiếu tên phiên bản) |
+| lịch đang soạn | DB | `Schedule` | — |
+| tên phiên bản | tham số | str | chưa từng phát hành; đã phát hành |
+| `request.user` | request | `User` | — |
 
-### #235 `task_generate_thumbnails` — `common/tasks.py:34-51` (CC 4)
+**Output**
 
-- **Mục đích:** Tác vụ nền: tạo lại các ảnh thu nhỏ của một ảnh.
-- **Tác dụng phụ:** tạo file thumbnail; ghi log khi lỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy ảnh theo model, pk, trường. Không có ảnh: thoát (dòng 41–43).
-  - **R2.** Với mỗi kích thước trong `THUMBNAIL_SIZES`: tạo thumbnail trong `scopes_disabled` (dòng 44–47).
-  - **R3.** Lỗi `OSError`, `SyntaxError`, `ValueError`: ghi log cho kích thước và đường dẫn, rồi tiếp tục kích thước sau (dòng 48–50).
+| Điều kiện | Kết quả |
+|---|---|
+| Dữ liệu không hợp lệ | HTTP 400 với lỗi theo trường |
+| Phiên bản đã được phát hành | HTTP 400, lỗi `version`: "This schedule version was already released." |
+| Còn lại | HTTP 201, dữ liệu của lịch vừa phát hành. Lịch đang soạn được đóng băng thành phiên bản mới, tạo lịch đang soạn mới; không gửi thư cho diễn giả |
 
 ---
 
-### #236 `times` — `common/templatetags/times.py:11-20` (CC 4)
+<a id="u319"></a>
 
-- **Mục đích:** Bộ lọc template hiển thị số lần: "once", "twice", hoặc "N times".
-- **Đầu ra:** chuỗi đã dịch.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `None`: chuỗi rỗng (dòng 13–14).
-  - **R2.** Chuỗi của giá trị là `"1"`: "once" (dòng 16–17).
-  - **R3.** `"2"`: "twice" (dòng 18–19).
-  - **R4.** Còn lại: "{số} times" (dòng 20).
+### U319 `SpeakerViewSet.can_change_submissions`
+`api/views/speaker.py:94-98` · thuộc tính (cached) · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self | `Event` hoặc `None` | có; không |
+| quyền `submission.orga_update_submission` | DB | bool | có; không |
 
-### #237 `detect_markdown` — `common/text/diff.py:32-36` (CC 4)
+**Output**
 
-- **Mục đích:** Đoán một chuỗi có chứa cú pháp Markdown hay không, dựa trên mẫu biểu thức chính quy.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Rỗng hoặc không phải chuỗi: `False` (dòng 33–34).
-  - **R2.** Còn lại: `True` nếu có ít nhất một mẫu trong `_MARKDOWN_INDICATORS` khớp (dòng 36).
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện | Giá trị rỗng (`None`) |
+| Có sự kiện | `True` nếu người dùng có quyền sửa bài của sự kiện, ngược lại `False` |
 
 ---
 
-### #239 `GenericVerifyView.render_result` — `common/views/verification.py:131-138` (CC 4)
+<a id="u320"></a>
 
-- **Mục đích:** Render trang kết quả xác minh email.
-- **Đầu ra:** `HttpResponse`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chỉ xác định email đích khi có người dùng và không có lỗi (dòng 133).
-  - **R2.** Loại xác minh là thay đổi email (`KIND_CHANGE`): email đích là `pending_email`. Khác: `email` hiện tại (dòng 134).
-  - **R3.** Dựng ngữ cảnh với lỗi, loại, email đích, rồi render (dòng 135–138).
+### U320 `SpeakerViewSet.get_serializer_context`
+`api/views/speaker.py:117-130` · phương thức · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.event` | self | `Event` hoặc `None` | có; không |
+| quyền `submission.orga_list_submission` | DB | bool | có; không |
 
-### #266 `check_admin_email` — `common/checks.py:103-115` (CC 3)
+**Output**
 
-- **Mục đích:** Kiểm tra hệ thống Django: cảnh báo khi chưa có địa chỉ quản trị.
-- **Đầu ra:** danh sách `CheckMessage`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra theo ứng dụng (`app_configs`) có giá trị: không báo gì (dòng 104–105).
-  - **R2.** Không có `ADMINS`: một thông báo mức INFO, mã `pretalx.I002` (dòng 106–114).
-  - **R3.** Còn lại: danh sách rỗng.
+| Điều kiện | Kết quả |
+|---|---|
+| Không có sự kiện | Context mặc định, không thêm khóa |
+| Có sự kiện | Thêm `questions` (câu hỏi người dùng được xem), `submissions` (bài người dùng được xem) |
+| Có sự kiện, người dùng có quyền liệt kê bài | `public_tags` = `public_resources` = False |
+| Có sự kiện, không có quyền | `public_tags` = `public_resources` = True |
 
 ---
 
-### #267 `check_pillow_webp` — `common/checks.py:247-266` (CC 3)
+<a id="u321"></a>
 
-- **Mục đích:** Kiểm tra hệ thống: cảnh báo khi Pillow không hỗ trợ WebP.
-- **Đầu ra:** danh sách `CheckMessage`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra theo ứng dụng có giá trị: không báo gì (dòng 248–249).
-  - **R2.** Pillow không có WebP: một cảnh báo mức WARNING, mã `pretalx.W005`, kèm gợi ý cài lại Pillow (dòng 252–265).
-  - **R3.** Còn lại: danh sách rỗng.
+### U321 `TeamViewSet.invite`
+`api/views/team.py:100-121` · phương thức (action) · CC 2
 
----
+**Input**
 
-### #268 `PretalxAdminEmailHandler.emit` — `common/exceptions.py:110-114` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| nhóm theo URL | DB | `Team` | — |
+| `request.data["email"]` | request | str | email hợp lệ; không hợp lệ hoặc thiếu; email đã có lời mời hoặc đã là thành viên |
 
-- **Mục đích:** Không gửi email quản trị cho lỗi trang `/500`, để tránh gửi lặp.
-- **Đầu ra:** kết quả của lớp cha, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bản ghi có request và đường dẫn là `/500`: không gửi, trả `None` (dòng 111–113).
-  - **R2.** Còn lại: gọi `emit` của lớp cha (dòng 114).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Email không hợp lệ hoặc thiếu | HTTP 400 với lỗi theo trường |
+| Không tạo được lời mời (ví dụ đã được mời) | HTTP 400 với thông báo lỗi đầu tiên |
+| Còn lại | HTTP 201 với dữ liệu lời mời; lời mời được lưu và thư mời được gửi |
 
-### #272 `Command.build_room` — `common/management/commands/create_test_event.py:134-144` (CC 3)
+---
 
-- **Mục đích:** Tạo một phòng ngẫu nhiên cho sự kiện thử nghiệm.
-- **Đầu ra:** `Room`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tên phòng: tên màu ngẫu nhiên, tách theo chữ hoa, nối lại bằng dấu cách (dòng 135–141).
-  - **R2.** Tạo phòng với tên `<tên màu> Room` và vị trí là chữ số ngẫu nhiên (dòng 142–143).
+<a id="u322"></a>
 
----
+### U322 `EventStartpage.access_code`
+`cfp/views/event.py:49-56` · thuộc tính (cached, đưa vào context) · CC 2
 
-### #273 `_score_prefix` — `common/receivers.py:29-33` (CC 3)
+**Input**
 
-- **Mục đích:** Xác định tiền tố điểm của tên trường: `score_` hoặc `independent_score_`.
-- **Đầu ra:** tiền tố, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Duyệt theo thứ tự `score_`, rồi `independent_score_`. Trả tiền tố đầu tiên khớp (dòng 30–32).
-  - **R2.** Không khớp: `None` (dòng 33).
-- **Trường hợp biên:** tên bắt đầu bằng `independent_score_` không khớp `score_`, vì tiền tố `score_` không phải là tiền tố của chuỗi đó.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `?access_code=` | request (GET) | str | không có / rỗng; khớp một mã của sự kiện (không phân biệt hoa thường); không khớp |
 
----
+**Output**
 
-### #274 `generate_script_tag` — `common/templatetags/vite.py:27-33` (CC 3)
+| Điều kiện | Kết quả |
+|---|---|
+| Không có tham số | `None` |
+| Có mã của sự kiện khớp | Mã truy cập đó (mã đầu tiên nếu có nhiều mã khớp) |
+| Không có mã nào khớp | `None` |
 
-- **Mục đích:** Sinh thẻ `<script>` tải tệp Vite, trỏ đến máy chủ phát triển hoặc thư mục tĩnh.
-- **Đầu ra:** chuỗi HTML.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ghép các thuộc tính thành chuỗi `key="value"` cách nhau bằng dấu cách (dòng 28).
-  - **R2.** Chế độ phát triển Vite: `src` là `VITE_DEV_SERVER` nối với đường dẫn (dòng 29–30).
-  - **R3.** Còn lại: `src` là `STATIC_URL` nối với đường dẫn (dòng 31–32).
-  - **R4.** Trả thẻ `<script>` (dòng 33).
+**Tùy chọn**
+- Ghi chú: thuộc tính không kiểm tra mã còn hiệu lực hay không.
 
 ---
 
-### #275 `get_database_info` — `common/update_check.py:35-46` (CC 3)
+<a id="u323"></a>
 
-- **Mục đích:** Lấy loại và phiên bản cơ sở dữ liệu cho dữ liệu đo từ xa kiểm tra cập nhật. Lỗi không được làm hỏng việc kiểm tra cập nhật.
-- **Đầu ra:** dict `type`, `version`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mặc định cả hai là `"unknown"` (dòng 38–39).
-  - **R2.** Lấy `vendor` và `version` từ kết nối cơ sở dữ liệu (dòng 40–42).
-  - **R3.** Mọi lỗi: ghi log mức debug, giữ giá trị mặc định (dòng 43–44).
-  - **R4.** Trả dict (dòng 46).
+### U323 `DeleteAccountView.post`
+`cfp/views/user.py:634-642` · phương thức tĩnh (view) · CC 2
 
----
+**Input**
 
-### #276 `error_view` — `common/views/errors.py:106-123` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `POST["really"]` | request | str | có giá trị (đã tick xác nhận); không có / rỗng |
 
-- **Mục đích:** Trả hàm xử lý lỗi cho mã trạng thái, dùng để xem trước và kiểm thử trang lỗi.
-- **Đầu ra:** hàm view.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mã `4031`: trả hàm xử lý lỗi CSRF (dòng 109–110).
-  - **R2.** Mã `500`: trả hàm xử lý lỗi 500 (dòng 111–112).
-  - **R3.** Mã `400`, `403`, `404`: tạo ngoại lệ tương ứng (`SuspiciousOperation`, `PermissionDenied`, `Http404`) và trả hàm bọc gọi handler với ngoại lệ đó (dòng 113–122).
-- **Trường hợp biên:** mã khác 4031, 500, 400, 403, 404 gây `KeyError` ở dòng 118.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có xác nhận | Tài khoản bị vô hiệu hóa, người dùng bị đăng xuất, thông báo "Your account has now been deleted.", chuyển về trang chủ sự kiện |
+| Không có xác nhận | Thông báo lỗi "Are you really sure? Please tick the box", chuyển về trang tài khoản kèm `?really` |
+
 ---
 
-### #280 `LargeResultSetPaginator.page` — `common/views/pagination.py:56-63` (CC 3)
+<a id="u324"></a>
 
-- **Mục đích:** Phân trang tập kết quả lớn bằng cách lấy thêm một bản ghi để biết có trang sau hay không, không cần đếm toàn bộ.
-- **Đầu vào:** `number`.
-- **Đầu ra:** trang.
-- **Ngoại lệ:** `EmptyPage` khi trang sau trang đầu không có kết quả (dòng 60–61).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra và chuẩn hóa số trang (dòng 57).
-  - **R2.** Lấy `per_page + 1` bản ghi bắt đầu từ vị trí của trang (dòng 58–59).
-  - **R3.** Không có bản ghi và trang lớn hơn 1: `EmptyPage` (dòng 60–61).
-  - **R4.** Có trang sau khi số bản ghi lớn hơn `per_page` (dòng 62). Trả trang với `per_page` bản ghi đầu và cờ trang sau (dòng 63).
+### U324 `ImageField.validate`
+`common/forms/fields.py:181-185` · phương thức · CC 2
 
----
+**Input**
 
-### #281 `_is_samesite_referer` — `common/views/redirect.py:17-28` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | file mới tải lên; file đã lưu; rỗng | — |
+| nội dung ảnh | tham số | — | ảnh hợp lệ; không phải ảnh hoặc hỏng |
 
-- **Mục đích:** Kiểm tra header Referer có cùng nguồn (scheme và host) với request, để chỉ chuyển hướng về trang cùng trang web.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có header `referer`: `False` (dòng 19–20).
-  - **R2.** Phân tích URL. Thiếu scheme hoặc netloc: `False` (dòng 25–26).
-  - **R3.** Còn lại: đúng khi (scheme, netloc) của Referer bằng (scheme, host) của request (dòng 28).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Trường bắt buộc mà `value` rỗng | `ValidationError` (kiểm tra mặc định của trường) |
+| `value` là file mới tải lên, nội dung không phải ảnh hợp lệ | `ValidationError` |
+| `value` là file mới tải lên hợp lệ | Không lỗi |
+| `value` là file đã lưu | Không kiểm tra lại nội dung, không lỗi |
+
 ---
 
-### #326 `_save_image_as_webp` — `common/image.py:76-103` (CC 2)
+<a id="u325"></a>
 
-- **Mục đích:** Lưu ảnh PIL thành WebP vào trường ảnh một cách an toàn khi có tác vụ nền xử lý ảnh cũ.
-- **Đầu ra:** `True` khi đã lưu vào bản ghi, `False` khi file cũ đã bị thay thế và file mới bị xóa.
-- **Tác dụng phụ:** ghi file; cập nhật bản ghi trong transaction; có thể xóa file mới.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lưu ảnh dạng WebP chất lượng 95, nén tối đa, không mất dữ liệu (dòng 78–85).
-  - **R2.** Lưu file vào trường, chưa lưu bản ghi (dòng 86–87).
-  - **R3.** Trong transaction, khóa dòng và lấy tên file nguồn hiện tại (dòng 91–98).
-  - **R4.** Tên file hiện tại trùng tên file nguồn (không có ảnh mới được tải lên trong lúc xử lý): cập nhật bản ghi và trả `True` (dòng 99–101).
-  - **R5.** Còn lại: xóa file vừa lưu và trả `False` (dòng 102–103).
+### U325 `CssField.clean`
+`common/forms/fields.py:214-220` · phương thức · CC 2
 
----
+**Input**
 
-### #327 `get_thumbnail_field_name` — `common/image.py:187-191` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | cặp (file tải lên, văn bản CSS) | — |
+| cần kiểm tra bổ sung | self (đặt trong lúc làm sạch) | bool | có; không |
 
-- **Mục đích:** Tên trường thumbnail cho một kích thước.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bắt đầu bằng `<tên_trường>_thumbnail` (dòng 188).
-  - **R2.** Kích thước khác `default`: thêm `_<kích_thước>` (dòng 189–190).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Quá trình làm sạch đánh dấu cần kiểm tra bổ sung | Chạy `validate` và các validator của trường trên giá trị đã làm sạch; lỗi thì ném `ValidationError` |
+| Không cần kiểm tra bổ sung | Bỏ qua bước đó |
+| Không có lỗi | Trả về giá trị đã làm sạch |
+
 ---
 
-### #328 `SessionValidityMiddleware.__call__` — `common/middleware/security.py:64-65` (CC 2)
+<a id="u326"></a>
 
-- **Mục đích:** Middleware: chuyển hướng nếu phiên không hợp lệ, không thì tiếp tục.
-- **Đầu ra:** kết quả của `_gate`, hoặc của middleware kế tiếp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `_gate` trả giá trị truthy (phản hồi chặn): trả giá trị đó (dòng 65).
-  - **R2.** Còn lại: gọi middleware kế tiếp (dòng 65).
+### U326 `_save_image_as_webp`
+`common/image.py:76-103` · hàm · CC 2
 
----
+**Input**
 
-### #329 `SessionValidityMiddleware.login_url` (staticmethod) — `common/middleware/security.py:95-97` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `img` | tham số | ảnh PIL | — |
+| `field` | tham số | trường file của model | — |
+| `filename` | tham số | str | tên file đích |
+| `source` | tham số | file nguồn đang xử lý | — |
+| tên file đang lưu trong DB | DB | str | trùng tên file nguồn; khác (người dùng đã tải ảnh mới trong lúc xử lý) |
 
-- **Mục đích:** URL đăng nhập để chuyển hướng khi phiên không hợp lệ.
-- **Đầu ra:** chuỗi URL.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Request có sự kiện: URL đăng nhập của ban tổ chức sự kiện (dòng 96–97).
-  - **R2.** Không có sự kiện: URL `orga:login` (dòng 97).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Ảnh được ghi thành file WebP (chất lượng 95) |
+| Tên file trong DB vẫn là file nguồn | Bản ghi được cập nhật trỏ tới file WebP; trả `True` |
+| Tên file trong DB đã đổi | File WebP vừa ghi bị xóa, bản ghi giữ nguyên; trả `False` |
+
 ---
 
-### #330 `CachedFile.session_key_for_request` (staticmethod) — `common/models/file.py:44-46` (CC 2)
+<a id="u327"></a>
 
-- **Mục đích:** Khóa phiên để gắn file cache với phiên hiện tại.
-- **Đầu ra:** chuỗi hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Phiên có `session_key`: trả `<session_key>!<salt>` (dòng 45–46).
-  - **R2.** Không có: `None` (không có `return` tương ứng).
+### U327 `get_thumbnail_field_name`
+`common/image.py:187-191` · hàm · CC 2
 
----
+**Input**
 
-### #331 `ActivityLog.json_data` (cached_property) — `common/models/log.py:62-64` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `image.field.name` | tham số | str | tên trường ảnh, ví dụ `avatar` |
+| `size` | tham số | str | `"default"`; giá trị khác (ví dụ `"tiny"`) |
 
-- **Mục đích:** Dữ liệu nhật ký dạng dict, không bao giờ là `None`.
-- **Đầu ra:** dict.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `data` truthy: trả `data`. Còn lại: `{}` (dòng 64).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `size` = `"default"` | `"<tên>_thumbnail"` |
+| Còn lại | `"<tên>_thumbnail_<size>"` |
+
 ---
 
-### #340 `title_segment` — `common/templatetags/page_title.py:10-13` (CC 2)
+<a id="u328"></a>
 
-- **Mục đích:** Bộ lọc template: chuẩn hóa một đoạn tiêu đề trang và thêm dấu phân cách.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ khoảng trắng đầu cuối, bỏ hậu tố `::`, bỏ khoảng trắng lần nữa (dòng 12).
-  - **R2.** Còn nội dung: `<nội_dung> :: `. Rỗng: chuỗi rỗng (dòng 13).
+### U328 `SessionValidityMiddleware.__call__`
+`common/middleware/security.py:64-65` · phương thức · CC 2
 
----
+**Input**
 
-### #341 `render_markdown_plaintext` — `common/templatetags/rich_text.py:377-382` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request` | tham số | `HttpRequest` | — |
+| kết quả `_gate(request)` | self | phản hồi hoặc rỗng | có phản hồi chặn; rỗng |
 
-- **Mục đích:** Chuyển Markdown thành văn bản thuần, không có thẻ HTML.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Văn bản rỗng: chuỗi rỗng (dòng 379–380).
-  - **R2.** Còn lại: render Markdown thành HTML, làm sạch hết thẻ, bỏ khoảng trắng đầu cuối (dòng 381–382).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| `_gate` trả phản hồi | Trả phản hồi đó, không gọi tầng sau |
+| Còn lại | Phản hồi của tầng xử lý kế tiếp |
 
-### #342 `_channel_luminance` — `common/ui.py:112-113` (CC 2)
+---
 
-- **Mục đích:** Độ sáng tương đối của một kênh màu (công thức WCAG), dùng để tính độ tương phản.
-- **Đầu vào:** `c`: giá trị kênh đã chuẩn hóa về [0, 1].
-- **Đầu ra:** số thực.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `c <= 0.03928`: `c / 12.92` (dòng 113).
-  - **R2.** Còn lại: `((c + 0.055) / 1.055) ** 2.4` (dòng 113).
+<a id="u329"></a>
 
-## Đợt 16 — 25 unit CC thấp còn lại trong mẫu 400
+### U329 `SessionValidityMiddleware.login_url`
+`common/middleware/security.py:94-97` · phương thức tĩnh · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.event` | request | `Event`, rỗng, hoặc không có thuộc tính | có; rỗng / không có |
 
-### #257 `version_prefix` — `agenda/views/widget.py:65-71` (CC 3)
+**Output**
 
-- **Mục đích:** Khóa phiên bản cho cache trang không có phiên bản, để cache bị vô hiệu khi phát hành lịch mới.
-- **Đầu vào:** `request`, `event`; `version=None`.
-- **Đầu ra:** chuỗi phiên bản, hoặc `version`, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `version` và sự kiện có lịch hiện tại: trả `version` của lịch hiện tại (dòng 69–70).
-  - **R2.** Còn lại: trả `version` truyền vào (dòng 71).
+| Điều kiện | Kết quả |
+|---|---|
+| Có sự kiện | Chuỗi URL đăng nhập ban tổ chức của sự kiện |
+| Không có | URL của `orga:login` |
 
 ---
 
-### #282 `EventWizardOrganiserForm.submitted_organiser` (property) — `event/interfaces/forms/event.py:504-512` (CC 3)
+<a id="u330"></a>
 
-- **Mục đích:** Lấy tổ chức người dùng đã chọn trong form tạo sự kiện, khi form được gửi.
-- **Đầu ra:** đối tượng tổ chức, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Form chưa được gửi (`is_bound` sai): `None` (dòng 505–506).
-  - **R2.** Làm sạch trường `organiser` từ dữ liệu gửi lên và trả kết quả (dòng 507–510).
-  - **R3.** Lỗi `ValidationError`: `None` (dòng 511–512).
+### U330 `CachedFile.session_key_for_request`
+`common/models/file.py:43-46` · phương thức tĩnh · CC 2
 
----
+**Input**
 
-### #283 `can_change_any_organiser_settings` — `event/rules.py:67-70` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| khóa phiên | request | str hoặc rỗng | có; rỗng / `None` |
+| `salt` | tham số | str | — |
 
-- **Mục đích:** Quy tắc quyền: người dùng có thể đổi thiết lập của một tổ chức nào đó hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Quản trị viên: `True`.
-  - **R2.** Còn lại: `True` nếu có một nhóm của người dùng có quyền `can_change_organiser_settings` (dòng 68–69).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có khóa phiên | `"<khóa>!<salt>"` |
+| Không có | `None` |
+
 ---
 
-### #287 `TestMailView.post` — `orga/views/admin.py:69-106` (CC 3)
+<a id="u331"></a>
 
-- **Mục đích:** Quản trị viên gửi thư thử để kiểm tra cấu hình email hệ thống.
-- **Đầu ra:** `redirect` về bảng điều khiển quản trị.
-- **Tác dụng phụ:** gửi thư thử tới các địa chỉ quản trị; đặt thông báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có địa chỉ quản trị trong `settings.ADMINS`: báo lỗi và chuyển hướng (dòng 70–78).
-  - **R2.** Gửi thư thử đồng bộ tới mọi địa chỉ quản trị (dòng 80–94). Thành công: báo thành công kèm danh sách địa chỉ (dòng 95–100).
-  - **R3.** Lỗi `OSError` hoặc `SMTPException`: báo lỗi kèm nội dung lỗi (dòng 101–104).
-  - **R4.** Luôn chuyển hướng về bảng điều khiển (dòng 106).
+### U331 `ActivityLog.json_data`
+`common/models/log.py:61-64` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #288 `VerifyView.get_success_url` — `orga/views/auth.py:83-87` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.data` | DB | dict hoặc `None` | `None`; `{}`; dict khác rỗng |
 
-- **Mục đích:** URL chuyển tới sau khi xác minh tài khoản.
-- **Đầu ra:** URL.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Người đang đăng nhập là người được xác minh: lấy và xóa `verification_next` trong phiên, nếu không có thì trang danh sách sự kiện (dòng 85–86).
-  - **R2.** Khác người: URL đăng nhập với đích là trang danh sách sự kiện (dòng 87).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `data` khác rỗng | `data` |
+| Còn lại | `{}` |
+
 ---
 
-### #290 `TeamMemberDelete.post` — `orga/views/organiser.py:289-304` (CC 3)
+<a id="u332"></a>
 
-- **Mục đích:** Xóa một thành viên khỏi nhóm trong một transaction, rồi báo các cảnh báo quyền truy cập.
-- **Đầu ra:** `redirect` về `action_back_url`.
-- **Tác dụng phụ:** xóa thành viên khỏi nhóm; đặt thông báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trong transaction: xóa thành viên, kiểm tra quyền truy cập của tổ chức, báo thành công (dòng 291–297).
-  - **R2.** `ValidationError` hoặc `IntegrityError`: báo lỗi và chuyển hướng ngay, không báo cảnh báo (dòng 298–300).
-  - **R3.** Thành công: với mỗi cảnh báo quyền truy cập, báo cảnh báo (dòng 302–303). Chuyển hướng (dòng 304).
+### U332 `ColourColumn.value`
+`common/tables/columns.py:145-148` · phương thức · CC 2
 
----
+**Input**
 
-### #291 `OrganiserDetail.get_context_data` — `orga/views/organiser.py:336-343` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | bất kỳ | có thuộc tính `color`; không |
 
-- **Mục đích:** Thêm nút hành động vào trang chi tiết tổ chức.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Người dùng là quản trị viên và request có tổ chức: thêm nút xóa vào `submit_buttons_extra` (dòng 338–341).
-  - **R2.** Luôn đặt `submit_buttons` là một nút mặc định (dòng 342).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có thuộc tính `color` | `str(value)` |
+| Còn lại | `value` giữ nguyên |
+
 ---
 
-### #304 `redeem_access_code` — `submission/domain/access_code.py:24-36` (CC 3)
+<a id="u333"></a>
 
-- **Mục đích:** Dùng một lần mã truy cập người nộp, với khóa dòng để hai lần dùng đồng thời không vượt số lần tối đa.
-- **Đầu vào:** `access_code`.
-- **Ngoại lệ:** `SubmissionError` khi mã không còn dùng được (dòng 31–32).
-- **Tác dụng phụ:** tăng `redeemed` trong DB; làm mới `redeemed` của đối tượng truyền vào.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Khóa dòng của mã. Không tìm thấy hoặc `redemptions_valid` sai: lỗi (dòng 26–32).
-  - **R2.** Tăng `redeemed` lên một bằng cập nhật nguyên tử (dòng 33–35).
-  - **R3.** Làm mới trường `redeemed` của đối tượng (dòng 36).
+### U333 `QuestionColumn.apply_custom_ordering`
+`common/tables/columns.py:497-507` · phương thức · CC 2
 
----
+**Input**
 
-### #311 `event_uses_feedback` — `agenda/rules.py:88-90` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `queryset` | tham số | QuerySet | — |
+| `is_descending` | tham số | bool | True; False |
+| `self.question` | self | `Question` | đối tượng câu hỏi (bài nộp / diễn giả / người review) |
 
-- **Mục đích:** Quy tắc quyền: sự kiện có bật phản hồi hay không.
-- **Đầu ra:** giá trị của biểu thức `and`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy sự kiện từ đối tượng nếu có thuộc tính `event`, không thì dùng chính đối tượng (dòng 89).
-  - **R2.** Sự kiện rỗng: trả sự kiện đó. Có sự kiện: trả cờ `use_feedback` (dòng 90).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Cặp `(queryset, [khóa])`; queryset được thêm annotation `_question_<id>_answer` = câu trả lời của dòng cho câu hỏi này |
+| `is_descending` = True | Khóa = `"-_question_<id>_answer"` |
+| False | Khóa = `"_question_<id>_answer"` |
+
 ---
 
-### #312 `draw_ascii_schedule` — `agenda/views/ascii.py:249-252` (CC 2)
+<a id="u334"></a>
 
-- **Mục đích:** Vẽ lịch dạng văn bản ASCII.
-- **Đầu vào:** `data`; `output_format="table"`.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Định dạng `list`: vẽ danh sách (dòng 250–251).
-  - **R2.** Còn lại: vẽ lưới với độ rộng cột 20 (dòng 252).
+### U334 `TableSerializer.__init__`
+`common/tables/export.py:47-49` · phương thức (khởi tạo) · CC 2
 
----
+**Input**
 
-### #313 `SignupMixin.dispatch` — `agenda/views/talk.py:319-326` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | `Event` | — |
+| `options` | tham số | dict hoặc `None` | `None`; dict có khóa trùng / không trùng mặc định |
 
-- **Mục đích:** Chỉ cho người đã đăng nhập đăng ký tham dự bài nói; người chưa đăng nhập được chuyển tới đăng nhập, kèm mốc `signup`.
-- **Đầu ra:** `redirect`, hoặc kết quả `dispatch` của lớp cha.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chưa đăng nhập: chuyển tới URL đăng nhập có đích là trang bài và mốc `signup` (dòng 320–325).
-  - **R2.** Đã đăng nhập: gọi `dispatch` của lớp cha (dòng 326).
+**Output** (trạng thái)
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `self.event` = `event` |
+| `options` = `None` | `self.options` = tùy chọn mặc định của sự kiện |
+| Có `options` | `self.options` = mặc định, ghi đè bằng `options` ở khóa trùng |
+
 ---
 
-### #349 `EventForm._init_attendee_signup_fields` — `event/interfaces/forms/event.py:250-268` (CC 2)
+<a id="u335"></a>
 
-- **Mục đích:** Điền queryset và giá trị khởi tạo cho các trường đăng ký khán giả của form sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trường `attendee_signup_types` có queryset là loại bài của sự kiện, và giá trị khởi tạo là các loại có `attendee_signup_required` (dòng 251–258).
-  - **R2.** Không bật `use_tracks`: xóa trường `attendee_signup_tracks` (dòng 260–261).
-  - **R3.** Bật `use_tracks`: trường có queryset là track của sự kiện, và giá trị khởi tạo là các track có `attendee_signup_required` (dòng 262–266).
+### U335 `render_export`
+`common/tables/export.py:414-421` · hàm · CC 2
 
----
+**Input**
 
-### #350 `BaseEventExtraLinkFormSet.save_new` — `event/interfaces/forms/event.py:429-434` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event`, `user` | tham số | `Event`, `User` | — |
+| `config["serializer"]` | tham số | str | định dạng có đăng ký; không có |
+| `config["serializer_options"]` | tham số | dict hoặc rỗng | — |
+| `file` | tham số | đối tượng ghi được | — |
 
-- **Mục đích:** Lưu liên kết bổ sung mới, gắn vai trò của formset.
-- **Đầu ra:** đối tượng liên kết.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tạo đối tượng với `commit=False`, gán `role` của formset (dòng 430–431).
-  - **R2.** `commit` đúng: lưu đối tượng (dòng 432–433). Trả đối tượng (dòng 434).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Định dạng không có | `ExportError("unknown format")` |
+| Còn lại | Bảng xuất được dựng theo `config` và quyền của `user`, ghi vào `file` theo múi giờ sự kiện |
+
 ---
 
-### #357 `ReviewAssignImportForm.clean_import_file` — `orga/forms/review.py:243-249` (CC 2)
+<a id="u336"></a>
 
-- **Mục đích:** Kiểm tra tệp JSON nhập phân công review.
-- **Đầu ra:** dữ liệu JSON đã phân tích.
-- **Ngoại lệ:** `ValidationError` với thông điệp JSON khi tệp không đọc được hoặc không phải UTF-8 hợp lệ (dòng 247–248).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Phân tích JSON từ tệp đã tải lên (dòng 244–246).
-  - **R2.** Lỗi `ValueError` hoặc `UnicodeDecodeError`: ném lỗi xác thực (dòng 247–248).
-  - **R3.** Trả dữ liệu (dòng 249).
+### U336 `TableFilter.field`
+`common/tables/filters.py:124-126` · thuộc tính · CC 2
 
----
+**Input**
 
-### #358 `RemoveSpeakerForm.__init__` — `orga/forms/submission.py:45-48` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self._field` | self | str hoặc rỗng | rỗng; có |
+| `self.name` | self | str | — |
 
-- **Mục đích:** Chỉ hiện tùy chọn xóa hồ sơ diễn giả khi người dùng có quyền.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `can_delete_profile`: xóa trường `delete_profile` (dòng 47–48).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `_field` khác rỗng | `_field` |
+| Còn lại | `name` |
+
 ---
 
-### #359 `AddSpeakerForm._render_invite` — `orga/forms/submission.py:135-154` (CC 2)
+<a id="u337"></a>
 
-- **Mục đích:** Dựng tiêu đề và nội dung thư mời diễn giả từ mẫu, theo ngôn ngữ chỉ định.
-- **Đầu vào:** `locale`.
-- **Đầu ra:** dict `subject`, `text` (và các khóa tiếp theo trong phần không hiển thị).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ngữ cảnh gồm sự kiện, và bài nếu có (dòng 136–138).
-  - **R2.** Trong ngôn ngữ chỉ định: lấy ngữ cảnh thư, điền placeholder cho tiêu đề và nội dung của mẫu mời, không báo lỗi khi thiếu placeholder (`raise_on_missing=False`) (dòng 139–151).
+### U337 `TableFilter.template_name`
+`common/tables/filters.py:132-135` · thuộc tính · CC 2
 
----
+**Input**
 
-### #360 `add_html_below_session_pages` — `orga/receivers.py:37-45` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.control` | self | hằng điều khiển | `RANGE`; khác |
 
-- **Mục đích:** Tín hiệu: thêm đoạn HTML tùy chỉnh dưới trang bài trong lịch công khai.
-- **Đầu ra:** HTML đã render, hoặc chuỗi rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy văn bản `agenda_session_below` trong cài đặt hiển thị (dòng 40–42).
-  - **R2.** Có văn bản: trả văn bản đã render Markdown (dòng 43–44). Không có: chuỗi rỗng (dòng 45).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `RANGE` | `"common/tables/controls/range.html"` |
+| Còn lại | `"common/tables/controls/widget.html"` |
+
 ---
 
-### #368 `RecoverView.dispatch` — `orga/views/auth.py:126-131` (CC 2)
+<a id="u338"></a>
 
-- **Mục đích:** Khôi phục mật khẩu: nếu token không tương ứng người dùng nào, hiển thị trang token không hợp lệ.
-- **Đầu ra:** kết quả `token_invalid`, hoặc `dispatch` của lớp cha.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy người dùng từ token. Không tồn tại (`DoesNotExist`): trả `token_invalid()` (dòng 127–130).
-  - **R2.** Còn lại: gọi `dispatch` của lớp cha (dòng 131).
+### U338 `BooleanFilter.get_pills`
+`common/tables/filters.py:403-404` · phương thức · CC 2
 
----
+**Input**
 
-### #372 `EventReviewSettings.scores_formset` (cached_property) — `orga/views/event.py:423-439` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | bất kỳ | truthy; falsy |
 
-- **Mục đích:** Dựng formset các hạng mục điểm review của sự kiện.
-- **Đầu ra:** đối tượng formset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tạo lớp formset inline cho `ReviewScoreCategory`, cho phép xóa, không có form thêm sẵn (dòng 424–431).
-  - **R2.** Dữ liệu POST chỉ gắn khi yêu cầu là POST (dòng 433).
-  - **R3.** Queryset là hạng mục của sự kiện, nạp kèm điểm. Tiền tố `scores` (dòng 434–438).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Truthy | Nhãn bộ lọc của giá trị `"true"` |
+| Falsy | Nhãn bộ lọc của giá trị `"false"` |
+
 ---
 
-### #390 `talks_for_event` — `submission/domain/queries/submission.py:178-185` (CC 2)
+<a id="u339"></a>
 
-- **Mục đích:** Các bài có slot trong lịch đã phát hành hiện tại của sự kiện.
-- **Đầu ra:** queryset bài đã sắp xếp diễn giả, hoặc queryset rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có lịch hiện tại: bài của lịch đó, sắp xếp diễn giả (dòng 183–184).
-  - **R2.** Chưa có lịch phát hành: queryset rỗng (dòng 185).
+### U339 `TableFilterSet.filtered_count`
+`common/tables/filters.py:601-605` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #391 `recalculate_event_scores` — `submission/domain/review.py:47-51` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self._filtered_qs` | self | QuerySet hoặc `None` | `None`; có (0 hoặc nhiều dòng) |
 
-- **Mục đích:** Tính lại điểm của mọi review trong sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi review của sự kiện, nạp kèm sự kiện và track của bài, gọi `update_review_score` (dòng 48–51).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `None` | `0` |
+| Còn lại | Số dòng của queryset đã lọc |
+
 ---
 
-### #392 `propagate_default_duration` — `submission/domain/submission_type.py:9-13` (CC 2)
+<a id="u340"></a>
 
-- **Mục đích:** Khi loại bài có thời lượng mặc định, áp thời lượng đó cho các bài chưa có thời lượng riêng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi bài của loại có `duration` rỗng, nạp kèm sự kiện và loại bài, rồi gọi `update_duration` (dòng 10–13).
+### U340 `title_segment`
+`common/templatetags/page_title.py:9-13` · hàm (filter template) · CC 2
 
----
+**Input**
 
-### #393 `question_scope_filters` — `submission/interfaces/filters.py:261-287` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str | rỗng / chỉ khoảng trắng; chỉ `::`; có nội dung (có / không có `::` cuối) |
 
-- **Mục đích:** Dựng danh sách bộ lọc cho phạm vi người nhận câu hỏi: vai trò, track, loại bài.
-- **Đầu vào:** `context`.
-- **Đầu ra:** danh sách bộ lọc.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bộ lọc `role` có hai lựa chọn: diễn giả được chấp nhận hoặc xác nhận, và diễn giả đã xác nhận (dòng 263–271).
-  - **R2.** Bộ lọc `track` có queryset là track của sự kiện nếu sự kiện có track đang hoạt động, không thì rỗng (dòng 272–279).
-  - **R3.** Bộ lọc `submission_type` có queryset là loại bài của sự kiện, không hiển thị màu (dòng 280–285).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Sau khi bỏ khoảng trắng và `::` cuối còn nội dung | `"<nội dung> :: "` |
+| Còn lại | `""` |
+
 ---
 
-### #394 `ResourcesFilter.filter` — `submission/interfaces/filters.py:392-396` (CC 2)
+<a id="u341"></a>
 
-- **Mục đích:** Lọc bài theo việc có tài nguyên đang hoạt động hay không.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Xây dựng subquery tồn tại của tài nguyên đang hoạt động gắn với bài (dòng 393–395).
-  - **R2.** Giá trị lọc truthy: giữ bài có tài nguyên đang hoạt động. Ngược lại: giữ bài không có (dòng 396).
+### U341 `render_markdown_plaintext`
+`common/templatetags/rich_text.py:377-382` · hàm · CC 2
 
----
+**Input**
 
-### #395 `_locale_choices` — `submission/interfaces/filters.py:406-411` (CC 2)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `text` | tham số | str hoặc rỗng | rỗng / `None`; Markdown có định dạng; chuỗi thường |
 
-- **Mục đích:** Tạo lựa chọn ngôn ngữ nội dung cho bộ lọc, kèm số bài mỗi ngôn ngữ.
-- **Đầu ra:** danh sách `FilterChoice`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đếm bài theo `content_locale` trong phạm vi bài của bộ lọc (dòng 407).
-  - **R2.** Với mỗi ngôn ngữ nội dung đặt tên của sự kiện: tạo lựa chọn với số đếm, mặc định 0 (dòng 408–410).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | `""` |
+| Còn lại | Văn bản thuần sau khi render Markdown và bỏ mọi thẻ HTML, không có khoảng trắng đầu cuối |
 
-### Ghi chú chung
+---
 
-- Các unit CC thấp của đợt này đều có một nhánh điều kiện đơn giản, nên phần *Quy tắc nghiệp vụ* ngắn.
-- Số đếm ở `_locale_choices` và `question_scope_filters` phụ thuộc vào hàm trợ giúp bên ngoài (`submission_field_counts`, `_scoped_submissions`) không có trong đợt này, nên không mô tả chi tiết.
+<a id="u342"></a>
 
-## Đợt 17 — 22 unit CC thấp còn lại trong mẫu 400
+### U342 `_channel_luminance`
+`common/ui.py:112-113` · hàm · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `c` | tham số | float | [0, 1]; biên 0.03928 |
 
-### #182 `RequestRequire.get_help_text` — `cfp/forms.py:161-181` (CC 6)
+**Output**
 
-- **Đã có đặc tả:** đây là cùng một hàm với **U-02** trong Đợt 1, cùng dòng mã. Xem đặc tả đầy đủ tại U-02 (quy tắc R1–R4, bảng trường hợp biên, và ngoại lệ `KeyError` khi `count_in` không hợp lệ).
+| Điều kiện | Kết quả |
+|---|---|
+| `c` ≤ 0.03928 | `c / 12.92` |
+| `c` > 0.03928 | `((c + 0.055) / 1.055) ** 2.4` |
 
 ---
 
-### #201 `event_talk_urls` — `agenda/html_export.py:83-90` (CC 5)
+<a id="u343"></a>
 
-- **Mục đích:** Sinh lần lượt các URL công khai cần đưa vào bản xuất HTML của lịch.
-- **Đầu ra:** generator các chuỗi URL.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi bài trong sự kiện: sinh URL công khai và URL iCal của bài (dòng 84–86).
-  - **R2.** Với mỗi tài nguyên công khai của bài: nếu có file và file có URL thì sinh URL của file (dòng 88–90). Tài nguyên chỉ có liên kết không được sinh.
+### U343 `CreateOrUpdateView.get_log_action`
+`common/views/generic.py:190-191` · phương thức · CC 2
 
----
+**Input**
 
-### #203 `RequestRequire.validate_field_length` — `cfp/forms.py:184-195` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.permission_action` | self | str | `"create"`; khác |
 
-- **Đã có đặc tả:** đây là cùng một hàm với **U-01** trong Đợt 1, cùng dòng mã. Xem đặc tả đầy đủ tại U-01.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `"create"` | `".create"` |
+| Còn lại | `".update"` |
+
 ---
 
-### #205 `TableExport.config` (property) — `common/models/exports.py:65-73` (CC 5)
+<a id="u344"></a>
 
-- **Mục đích:** Cấu hình xuất dạng dict để truyền cho trình xuất bảng.
-- **Đầu ra:** dict gồm `table`, `columns`, `ordering`, `filters`, `serializer`, `serializer_options`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `columns` và `ordering` là danh sách sao chép, rỗng khi trường là `None` (dòng 68–69).
-  - **R2.** `filters` và `serializer_options` là dict sao chép, rỗng khi trường là `None` (dòng 70, 72).
-  - **R3.** `table` và `serializer` lấy nguyên giá trị trường (dòng 67, 71).
+### U344 `CRUDView.permission_object`
+`common/views/generic.py:519-523` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #206 `StaleTolerantGenericForeignKeyDescriptor.__get__` — `common/models/fields.py:44-54` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.is_generic` | self | bool | True; False |
 
-- **Mục đích:** Đọc khóa generic an toàn khi đối tượng đích đã bị xóa, không ném lỗi.
-- **Đầu ra:** đối tượng đích, hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đối tượng có model đã không còn tồn tại (`_model_is_gone`): đặt cache là `None` và trả `None` (dòng 45–47).
-  - **R2.** Chế độ nạp là `FETCH_RAISE`: tạm đổi sang `FETCH_ONE` để đọc, rồi khôi phục `FETCH_RAISE` trong `finally` (dòng 48–53).
-  - **R3.** Còn lại: đọc bình thường qua lớp cha (dòng 54).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| True | Đối tượng quyền chung (`get_generic_permission_object`) |
+| False | Đối tượng quyền riêng (`get_permission_object`) |
+
 ---
 
-### #210 `task_process_image` — `common/tasks.py:18-30` (CC 5)
+<a id="u345"></a>
 
-- **Mục đích:** Tác vụ nền: xử lý một ảnh (tối ưu, và tùy chọn tạo thumbnail).
-- **Tác dụng phụ:** ghi file ảnh đã xử lý; ghi log khi lỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy ảnh theo model, pk, trường. Không có ảnh, hoặc tên ảnh không khớp `name` khi truyền vào: thoát (dòng 23–25).
-  - **R2.** Xử lý ảnh trong `scopes_disabled` (dòng 26–28).
-  - **R3.** Lỗi `OSError`, `SyntaxError`, `ValueError`: ghi log và kết thúc (dòng 29–30).
+### U345 `CRUDView.get_back_button`
+`common/views/generic.py:540-541` · phương thức · CC 2
 
----
+**Input**
 
-### #211 `apply_date_edit` — `event/domain/event.py:361-391` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.next_url` | self | str hoặc rỗng | có; rỗng |
 
-- **Mục đích:** Xử lý khi ban tổ chức sửa ngày bắt đầu hoặc kết thúc sự kiện. Chỉ tác động lên lịch WIP.
-- **Tác dụng phụ:** dời slot nếu sự kiện được dời; bỏ lịch các slot nằm ngoài khoảng mới nếu sự kiện bị rút ngắn; cập nhật các lịch rảnh nằm ngoài khoảng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lịch WIP không có slot có giờ bắt đầu: thoát (dòng 367–368).
-  - **R2.** Tính độ lệch ngày bắt đầu và kết thúc. Đánh dấu `shortened` khi khoảng ngày mới ngắn hơn khoảng cũ (dòng 369–373).
-  - **R3.** Cả hai độ lệch khác 0 (sự kiện được dời): dời mọi slot theo độ lệch ngày bắt đầu (dòng 375–377).
-  - **R4.** `shortened`: bỏ lịch mọi slot có ngày bắt đầu nằm ngoài khoảng ngày mới, và xử lý lịch rảnh của sự kiện nằm ngoài khoảng (dòng 383–390).
-  - **R5.** Sự kiện dài hơn hoặc không đổi khoảng: không làm gì thêm, có chú thích giải thích lý do (dòng 379–382).
-- **Ghi chú:** dòng 388–390 là phần đầu của lời gọi `Availability.objects.filter(...)`. Các thao tác cụ thể sau đó nằm ngoài khoảng dòng của hàm đã cho.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có `next_url` | Nút quay lại trỏ tới `next_url` |
+| Rỗng | Nút quay lại trỏ tới trang danh sách |
+
 ---
 
-### #212 `user_teams_in_organiser` — `event/domain/queries/team.py:54-67` (CC 5)
+<a id="u346"></a>
 
-- **Mục đích:** Lấy các nhóm của người dùng trong một tổ chức, có thể lọc thêm theo trường của nhóm.
-- **Đầu vào:** `user`, `organiser`; `**filters` (ví dụ `can_change_teams=True`).
-- **Đầu ra:** danh sách nhóm.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nhóm phải thuộc tổ chức (so khớp `organiser_id`) (dòng 65).
-  - **R2.** Mọi cặp `trường=giá_trị` trong `filters` phải khớp với nhóm (dòng 66). Không có `filters` thì điều kiện này luôn đúng.
+### U346 `OrgaTableMixin._clamp_page_size`
+`common/views/generic.py:688-693` · phương thức · CC 2
 
----
+**Input**
 
-### #213 `can_view_speaker_names` — `orga/rules.py:8-18` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `size` | tham số | int | nhỏ hơn / bằng / lớn hơn giới hạn |
+| giới hạn tối đa | self (`max_page_size`) hoặc cấu hình (`MAX_PAGINATION_LIMIT`) | int hoặc rỗng | rỗng / 0; có |
 
-- **Mục đích:** Quy tắc quyền: reviewer có được xem tên diễn giả hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các nhóm reviewer của người dùng trong sự kiện (dòng 12–13).
-  - **R2.** Có nhóm reviewer và mọi nhóm đều bật `force_hide_speaker_names`: `False` (dòng 14–15).
-  - **R3.** Còn lại: đúng khi có giai đoạn review đang bật và giai đoạn đó cho phép xem tên diễn giả (dòng 16–17).
-- **Ghi chú:** hàm chỉ dùng với người dùng không có quyền thay đổi.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có giới hạn | `min(giới hạn, size)` |
+| Không có giới hạn | `size` |
+
 ---
 
-### #220 `search_submissions` — `submission/domain/queries/submission.py:91-116` (CC 5)
+<a id="u347"></a>
 
-- **Mục đích:** Tìm tự do trên bài nộp, có tôn trọng ẩn danh khi người xem không được xem diễn giả.
-- **Đầu vào:** `qs`, `query`; bắt buộc từ khóa `can_view_speakers`; `fulltext=False`.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Truy vấn rỗng: trả queryset gốc (dòng 99–100).
-  - **R2.** Các trường tìm mặc định: mã và tiêu đề (dòng 101).
-  - **R3.** `fulltext`: thêm mô tả, tóm tắt, ghi chú, ghi chú nội bộ (dòng 102–108).
-  - **R4.** Người xem không được xem diễn giả: tìm theo giá trị đã ẩn danh (dòng 109–110).
-  - **R5.** Còn lại: ghép các điều kiện bằng OR và tìm kiếm qua diễn giả, không tìm theo email (dòng 111–115).
+### U347 `OrgaTableMixin.get_table_kwargs`
+`common/views/generic.py:704-710` · phương thức · CC 2
 
----
+**Input**
 
-### #221 `ReviewForm.clean` — `submission/interfaces/forms/review.py:328-345` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request.event`, `request.user` | request | — | có; không có thuộc tính |
+| `self.filterset` | self | `TableFilterSet` hoặc rỗng | có; rỗng / không có |
 
-- **Mục đích:** Làm sạch điểm review và kiểm tra có đủ điểm bắt buộc.
-- **Đầu ra:** `cleaned_data`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Với mỗi hạng mục điểm: lấy điểm `score_<id>`. Điểm không rỗng, không `-`, không `None` thì thêm vào danh sách điểm đã chọn (dòng 332–336).
-  - **R2.** Điểm bằng `-` được đổi thành chuỗi rỗng trong dữ liệu đã làm sạch (dòng 337–338).
-  - **R3.** Kiểm tra điểm bắt buộc theo danh sách đã chọn. Lỗi thì thêm vào form ở mức không gắn trường (dòng 340–343).
+**Output**: dict tham số khởi tạo bảng
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Tham số của lớp cha + `event`, `user` (thiếu thì `None`) |
+| Có `filterset` | Thêm `filterset` |
+
 ---
 
-### #222 `validate_resource_link_xor_file` — `submission/validators/resource.py:8-14` (CC 5)
+<a id="u348"></a>
 
-- **Mục đích:** Tài nguyên phải có đúng một trong hai: liên kết hoặc file.
-- **Ngoại lệ:** `ValidationError` khi cả hai hoặc không có cái nào (dòng 9–14).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có cả liên kết và file: lỗi "Please either provide a link or upload a file, you cannot do both!" (dòng 9–12).
-  - **R2.** Không có cả hai: lỗi "Please provide a link or upload a file!" (dòng 13–14).
-  - **R3.** Đúng một trong hai: hợp lệ.
+### U348 `Filterable.filterset`
+`common/views/mixins.py:82-94` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #223 `validate_unique_track_name` — `submission/validators/track.py:8-19` (CC 5)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bộ lọc của view | self | list | rỗng; có |
+| tham số GET | request | `QueryDict` | — |
 
-- **Mục đích:** Không cho hai track trong cùng sự kiện có tên trùng nhau.
-- **Ngoại lệ:** `ValidationError` gắn với trường `name` khi trùng (dòng 18–19).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Track chưa có sự kiện hoặc chưa có tên: thoát, không kiểm tra (dòng 14–15).
-  - **R2.** So sánh chuỗi hiển thị của tên với các track khác trong sự kiện, loại chính track này (dòng 16–18).
-  - **R3.** Trùng bất kỳ track nào khác: lỗi (dòng 18–19).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bộ lọc | `None` |
+| Có | `TableFilterSet` với dữ liệu GET, ngữ cảnh lọc, `form_id` = `"filter-form-<tên bảng lọc>"` |
+
 ---
 
-### #224 `is_agenda_visible` — `agenda/rules.py:39-46` (CC 4)
+<a id="u349"></a>
 
-- **Mục đích:** Quy tắc quyền: lịch công khai có hiển thị hay không.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy sự kiện từ đối tượng (dòng 40).
-  - **R2.** Đúng khi có sự kiện, sự kiện công khai, bật cờ `show_schedule`, và có lịch hiện tại (dòng 41–45).
+### U349 `EventForm._init_attendee_signup_fields`
+`event/interfaces/forms/event.py:250-268` · phương thức · CC 2
 
----
+**Input**
 
-### #225 `ScheduleMixin.get_object` — `agenda/views/schedule.py:59-72` (CC 4)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| loại bài của sự kiện | DB | QuerySet | có / không yêu cầu đăng ký khán giả |
+| cờ `use_tracks` | DB | bool | True; False |
+| track của sự kiện | DB | QuerySet | có / không yêu cầu đăng ký khán giả |
 
-- **Mục đích:** Lấy lịch theo phiên bản trên URL, hoặc lịch hiện tại nếu không có phiên bản hợp lệ.
-- **Đầu ra:** `Schedule` hoặc `None`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `version`: tìm lịch có phiên bản khớp không phân biệt hoa thường. Lỗi bất kỳ bị bỏ qua (dòng 61–67).
-  - **R2.** Không tìm thấy: dùng lịch hiện tại của sự kiện (dòng 68).
-  - **R3.** Có lịch: gắn sự kiện của request vào lịch để tận dụng cache (dòng 69–71).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Trường loại bài: lựa chọn = loại bài của sự kiện; giá trị đầu = loại yêu cầu đăng ký |
+| `use_tracks` = False | Bỏ trường track |
+| True | Trường track: lựa chọn = track của sự kiện; giá trị đầu = track yêu cầu đăng ký |
+
 ---
 
-### #249 `MailDetail.form_valid` — `orga/views/mails.py:329-348` (CC 4)
+<a id="u350"></a>
 
-- **Mục đích:** Lưu thư đã sửa, và tùy chọn gửi ngay.
-- **Đầu ra:** `redirect`, hoặc kết quả của lớp cha.
-- **Tác dụng phụ:** lưu thư; gửi thư khi chọn gửi; đặt thông báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gắn sự kiện của request cho thư, rồi lưu bằng lớp cha (dòng 330–331).
-  - **R2.** Hành động `send`: lấy lỗi gửi thư. Có lỗi thì báo từng lỗi và chuyển hướng, không gửi (dòng 333–338).
-  - **R3.** Không có lỗi: gửi thư và báo thành công (dòng 339–340).
-  - **R4.** Hành động khác (`save`): báo đã lưu và nội dung mới sẽ được dùng khi gửi (dòng 341–347).
-  - **R5.** Trả kết quả của lớp cha (dòng 348).
+### U350 `BaseEventExtraLinkFormSet.save_new`
+`event/interfaces/forms/event.py:429-434` · phương thức · CC 2
 
----
+**Input**
 
-### #255 `SubmissionCard.draw` — `submission/interfaces/cards.py:107-162` (CC 4)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | tham số | form liên kết | — |
+| `commit` | tham số | bool | True; False |
+| `self.role` | self | str | vai trò của formset |
 
-- **Mục đích:** Vẽ một thẻ PDF cho bài: loại bài (xoay), mã QR tới lịch nhanh, tiêu đề, diễn giả, dòng thông tin, tóm tắt và ghi chú.
-- **Tác dụng phụ:** vẽ lên canvas PDF.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Vẽ khung chữ nhật toàn thẻ, rồi vẽ tên loại bài theo chiều xoay 90 độ (dòng 108–116).
-  - **R2.** Vẽ mã QR dẫn tới URL lịch nhanh của bài, co về kích thước 45 (dòng 118–124).
-  - **R3.** Vẽ tiêu đề (tối đa 200 ký tự), rồi tên diễn giả nối bằng dấu phẩy (dòng 126–139).
-  - **R4.** Vẽ dòng thông tin: thời lượng (phút), mã bài, ngôn ngữ nội dung, trạng thái (dòng 140–150).
-  - **R5.** Có tóm tắt: vẽ tối đa 140 ký tự (dòng 152–157). Có ghi chú: vẽ tối đa 140 ký tự (dòng 159–161).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Trả đối tượng liên kết mới có `role` = vai trò của formset |
+| `commit` = True | Đối tượng được lưu |
+| False | Chưa lưu |
+
 ---
 
-### #256 `_build_datetime` — `submission/interfaces/forms/question.py:193-210` (CC 4)
+<a id="u351"></a>
 
-- **Mục đích:** Dựng trường ngày giờ cho câu hỏi kiểu datetime.
-- **Đầu ra:** `DateTimeField`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giới hạn dưới: thuộc tính `min` của widget là ISO (dòng 195–196). Có giới hạn trên: thuộc tính `max` (dòng 197–198).
-  - **R2.** Giá trị khởi tạo: nếu có, chuyển từ ISO sang múi giờ sự kiện. Không có: `None` (dòng 202–206).
-  - **R3.** Gắn validator giới hạn dưới và trên khi có giá trị giới hạn (dòng 208–209).
+### U351 `TrustedPlainMailTextPlaceholder.render`
+`mail/domain/placeholders.py:165-166` · phương thức · CC 2
 
----
+**Input**
 
-### #305 `submission_state_facets` — `submission/domain/queries/submission.py:196-215` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `context` | tham số | dict | có đủ các khóa đối số; thiếu khóa |
+| `self._func`, `self._args` | self | hàm, list tên | — |
 
-- **Mục đích:** Đếm bài theo trạng thái, và theo trạng thái chờ.
-- **Đầu ra:** dict `{trạng_thái: số, "pending_state__<trạng_thái>": số}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bắt đầu từ mọi bài của sự kiện. Nếu có `usable_states`: lọc theo các trạng thái đó (dòng 203–205).
-  - **R2.** Đếm theo `state` (dòng 206).
-  - **R3.** Đếm theo `pending_state` trên bài có trạng thái chờ, cùng bộ lọc trạng thái, rồi thêm tiền tố `pending_state__` (dòng 207–213).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Đủ khóa | Kết quả của hàm gọi với các đối số lấy từ `context` |
+| Thiếu khóa | `KeyError` |
+
 ---
 
-### #306 `SubmitterAccessCodeForm.__init__` — `submission/interfaces/forms/access_code.py:17-30` (CC 3)
+<a id="u352"></a>
 
-- **Mục đích:** Dựng form mã truy cập người nộp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `instance` (mã mới): khởi tạo trường `code` bằng mã ngẫu nhiên (dòng 20–21).
-  - **R2.** Loại bài chỉ chọn trong sự kiện (dòng 24–26).
-  - **R3.** Sự kiện có track đang hoạt động: track chỉ chọn trong sự kiện. Không có: xóa trường `tracks` (dòng 27–30).
+### U352 `BaseRichMailTextPlaceholder.explanation`
+`mail/domain/placeholders.py:195-197` · thuộc tính · CC 2
 
----
+**Input**
 
-### #307 `_build_boolean` — `submission/interfaces/forms/question.py:70-78` (CC 3)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self._explanation` | self | str hoặc rỗng | rỗng / `None`; có |
 
-- **Mục đích:** Dựng ô đánh dấu cho câu hỏi kiểu đúng/sai.
-- **Đầu ra:** `BooleanField`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Câu hỏi bắt buộc: thuộc tính `required` trên ô đánh dấu (dòng 71–73).
-  - **R2.** Giá trị khởi tạo: nếu có giá trị ban đầu thì đúng khi chuỗi là `"True"`. Không có thì lấy giá trị mặc định của câu hỏi (dòng 77).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Có | `_explanation` |
+| Rỗng | `""` |
 
-### #310 `validate_speakers_within_limit` — `submission/validators/speaker.py:11-35` (CC 3)
+---
 
-- **Mục đích:** Chặn việc thêm diễn giả khi tổng số diễn giả và lời mời chờ vượt giới hạn mỗi bài.
-- **Ngoại lệ:** `ValidationError` khi `current + pending + additional` vượt giới hạn (dòng 29–34).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giới hạn lấy từ cấu hình CfP. Không đặt thì dùng `DEFAULT_MAX_SPEAKERS` (dòng 26–28).
-  - **R2.** Tổng vượt giới hạn: lỗi có số giới hạn, số diễn giả hiện có, số lời mời chờ (dòng 29–34).
-- **Ghi chú:** theo docstring, hàm không gắn vào `Submission.clean()` vì giới hạn chỉ áp cho hành động thêm diễn giả, không áp cho trạng thái lưu của bài.
+<a id="u353"></a>
 
-## Đợt 18 — 18 unit CC 6–7 còn lại trong mẫu 400
+### U353 `render_template_to_mail`
+`mail/domain/render.py:119-148` · hàm · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `template` | tham số | `MailTemplate` | chưa lưu; đã lưu |
+| `locale`, `safe_extra_context`, `context_kwargs` | tham số | — | như U284 |
 
-### #149 `CfPFormMixin._update_cfp_texts` — `cfp/forms.py:77-90` (CC 7)
+**Output**
 
-- **Đã có đặc tả:** cùng hàm với **U-05** trong Đợt 1, cùng dòng mã. Xem đặc tả đầy đủ tại U-05.
+| Điều kiện | Kết quả |
+|---|---|
+| Mẫu chưa lưu | `ValueError` "render_template_to_mail requires a saved MailTemplate; …" |
+| Còn lại | Thư từ U284 với tiêu đề, nội dung, sự kiện của mẫu; gắn `template`, `reply_to`, `bcc` của mẫu |
 
 ---
 
-### #183 `RequestRequire.validate_tag_count` — `cfp/forms.py:218-225` (CC 6)
+<a id="u354"></a>
 
-- **Đã có đặc tả:** cùng hàm với **U-03** trong Đợt 1, cùng dòng mã. Xem đặc tả đầy đủ tại U-03.
+### U354 `deliver_payload`
+`mail/domain/smtp.py:202-238` · hàm · CC 2
 
----
+**Input**
 
-### #148 `SpeakerView.get_context_data` — `agenda/views/speaker.py:72-98` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `to` | tham số | str hoặc list | sau lọc (U121) rỗng; còn địa chỉ |
+| `event`, `subject`, `body`, `html`, `reply_to`, `cc`, `bcc`, `attachments` | tham số | — | — |
+| backend SMTP | môi trường | — | gửi được; lỗi |
 
-- **Mục đích:** Chia câu trả lời công khai của diễn giả thành ba nhóm để hiển thị trên trang diễn giả, và tính các cờ hiển thị thanh bên.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Câu trả lời có kiểu thuộc `short_answers`: nếu câu hỏi bật biểu tượng thì vào nhóm `icon_answers`, không thì vào `short_answers` (dòng 79–83).
-  - **R2.** Các kiểu còn lại vào `long_answers` (dòng 84–85).
-  - **R3.** Thêm ba danh sách vào ngữ cảnh (dòng 86–88).
-  - **R4.** `show_avatar` đúng khi diễn giả có URL ảnh và CfP bật ảnh đại diện (dòng 89–91).
-  - **R5.** `show_sidebar` đúng khi có ảnh hiển thị, hoặc có câu trả lời ngắn, hoặc có câu trả lời biểu tượng (dòng 92–94).
-  - **R6.** Thêm mã bài mà người dùng đã đăng ký khán giả (dòng 95–97).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không còn người nhận | Không gửi, không lỗi |
+| Còn lại | Dựng thư với người gửi, reply-to, backend theo U078 và gửi đồng bộ |
+| Backend lỗi | Ném lại lỗi của backend |
+
 ---
 
-### #150 `PretalxCeleryExceptionReporter.get_extra_intro` — `common/exceptions.py:89-99` (CC 7)
+<a id="u355"></a>
 
-- **Mục đích:** Thêm tham số tác vụ Celery vào phần mở đầu báo lỗi, để dễ tái hiện lỗi.
-- **Đầu ra:** chuỗi (có thể rỗng).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chỉ xử lý khi `celery_args` có đúng hai phần tử: `cargs` và `ckwargs` (dòng 91–92).
-  - **R2.** `cargs` có thể lặp được: nối các phần tử bằng dấu phẩy (dòng 93–94).
-  - **R3.** `cargs` không rỗng: thêm dòng `Task args:` (dòng 95–96).
-  - **R4.** `ckwargs` không rỗng: thêm dòng `Task kwargs:` (dòng 97–98).
-- **Trường hợp biên:** `celery_args` không phải bộ hai phần tử: chuỗi rỗng.
+### U355 `expire_stale_mails_periodic`
+`mail/receivers.py:13-20` · hàm (receiver định kỳ) · CC 2
 
----
+**Input**
 
-### #157 `task_cleanup_file` — `common/tasks.py:55-88` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| số thư hết hạn | DB | int | 0; > 0 |
+| lần chạy thành công trước | môi trường | — | trong vòng 15 phút; quá 15 phút |
 
-- **Mục đích:** Tác vụ nền: xóa file đã bị thay thế hoặc đã bị xóa khỏi bản ghi.
-- **Tác dụng phụ:** xóa file trong kho lưu trữ mặc định; ghi log khi xóa lỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Model không nằm trong danh sách cho phép: thoát (dòng 71–72).
-  - **R2.** Tìm bản ghi theo pk. Nếu bản ghi vẫn tồn tại và trường file của nó trỏ tới đúng `path`: thoát, vì file vẫn đang được dùng (dòng 77–81).
-  - **R3.** File tại `path` còn tồn tại: xóa khỏi kho lưu trữ. Lỗi `OSError` được ghi log (dòng 83–88).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Chạy thành công cách đây < 15 phút | Không chạy |
+| Còn lại | Đánh dấu hết hạn các thư xếp hàng quá cũ |
+| Có thư bị hết hạn | Ghi log cảnh báo "Expired <n> stale queued mails" |
+
 ---
 
-### #158 `datetimerange` — `common/templatetags/datetimerange.py:49-74` (CC 7)
+<a id="u356"></a>
 
-- **Mục đích:** Bộ lọc template: hiển thị khoảng thời gian, gọn hơn khi hai thời điểm cùng ngày.
-- **Đầu ra:** HTML an toàn (`format_html`).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Cả hai rỗng: chuỗi rỗng (dòng 50–51).
-  - **R2.** Chỉ có thời điểm bắt đầu: hiển thị một thời điểm ngắn (dòng 52–53).
-  - **R3.** Đổi cả hai sang múi giờ hiện tại (dòng 54–56).
-  - **R4.** Cùng ngày: ngày và giờ bắt đầu, nối với giờ kết thúc bằng dấu `–` (dòng 57–64).
-  - **R5.** Khác ngày: hiển thị đầy đủ ngày giờ của cả hai, nối bằng ` – ` (dòng 65–68).
-  - **R6.** Bọc kết quả trong thẻ `<span class="timerange-block">` (dòng 69–73).
+### U356 `task_send_outbox_mails`
+`mail/tasks.py:180-199` · hàm (tác vụ nền) · CC 2
 
----
+**Input**
 
-### #159 `daterange_es` — `common/text/daterange.py:37-59` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event_id` | tham số | int | sự kiện có thật |
+| `mail_pks` | tham số | list int | — |
+| `requestor_id` | tham số | int hoặc `None` | `None`; id có / không tồn tại |
 
-- **Mục đích:** Định dạng khoảng ngày theo tiếng Tây Ban Nha.
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Cùng ngày, tháng, năm: một ngày theo `DATE_FORMAT` (dòng 38–43).
-  - **R2.** Cùng tháng và năm: "d - d de Tháng de năm" (dòng 44–50).
-  - **R3.** Cùng năm, khác tháng: "d de Tháng - d de Tháng de năm" (dòng 51–58).
-  - **R4.** Khác năm: trả chuỗi rỗng (dòng 59).
-- **Ghi chú:** R4 trả `""` khi hai ngày khác năm. Đây là hành vi cần xác nhận, vì các hàm daterange khác không có nhánh này theo cùng cách.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Kết quả gửi các thư trong hộp thư đi của sự kiện, có cập nhật tiến độ |
+| Có `requestor_id` tồn tại | Người thực hiện = người dùng đó |
+| Còn lại | Người thực hiện = `None` |
+
 ---
 
-### #160 `Button.__init__` — `common/ui.py:23-55` (CC 7)
+<a id="u357"></a>
 
-- **Mục đích:** Khởi tạo nút giao diện, với giá trị mặc định lấy từ thuộc tính lớp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `label`, `color`, `size`, `type`: giá trị truyền vào nếu truthy, không thì giá trị mặc định của lớp (dòng 36, 39–40, 43).
-  - **R2.** `icon`: nếu truthy, dùng nó. Nếu là `None`, giữ `None`. Nếu là chuỗi rỗng, dùng icon mặc định của lớp (dòng 41).
-  - **R3.** `name`, `value`, `extra_classes`, `id` lấy nguyên giá trị truyền vào (dòng 37–38, 42, 44).
-  - **R4.** Danh sách `template_context` liệt kê các khóa được đưa vào template (dòng 45–54).
+### U357 `ReviewAssignImportForm.clean_import_file`
+`orga/forms/review.py:243-249` · phương thức · CC 2
 
----
+**Input**
 
-### #165 `custom_domain_points_to_site` — `event/validators/event.py:114-146` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| file tải lên | form | file | JSON hợp lệ; không phải JSON; không phải UTF-8 |
 
-- **Mục đích:** Cảnh báo (không chặn) khi tên miền tùy chỉnh không trỏ về trang chính. Hỗ trợ CNAME.
-- **Đầu vào:** `value` (URL tên miền); `custom_resolution=None` (kết quả phân giải có thể truyền sẵn).
-- **Đầu ra:** `bool`. `True` nghĩa là không có vấn đề để báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có giá trị, hoặc không có `SITE_HOST`: `True` (dòng 121–125).
-  - **R2.** Chưa có kết quả phân giải: lấy host từ `value` và phân giải. Lỗi `OSError`: `True`, vì tên miền không hợp lệ đã bị từ chối ở bước khác (dòng 126–133).
-  - **R3.** Phân giải `SITE_HOST`. Lỗi `OSError`: ghi cảnh báo và trả `True` (dòng 135–145).
-  - **R4.** Còn lại: đúng khi tên chuẩn của hai bên giống nhau, hoặc có ít nhất một IP chung (dòng 146).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| JSON hợp lệ | Dữ liệu đã đọc |
+| Còn lại | `ValidationError` với thông điệp lỗi JSON của form |
+
 ---
 
-### #166 `ReviewAssignmentForm.__init__` — `orga/forms/review.py:36-70` (CC 7)
+<a id="u358"></a>
 
-- **Mục đích:** Chuẩn bị dữ liệu cho form phân công review: người review, bài, và người review theo track.
-- **Đầu vào:** `event`, `review_mapping`, `submissions`, `reviewers` (đều tùy chọn).
-- **Tác dụng phụ:** đặt `self.reviewers`, `self.submissions`, `self.reviewers_by_track`, `self.review_mapping`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `review_mapping` rỗng: dùng dict rỗng (dòng 46).
-  - **R2.** Người review: dùng `reviewers` truyền vào, không thì người review của sự kiện theo tên. Nạp kèm phân công, nhóm, track của nhóm (dòng 47–51).
-  - **R3.** Bài: dùng `submissions` truyền vào, không thì bài của sự kiện theo tiêu đề. Nạp kèm track và người review đã được gán (dòng 52–60).
-  - **R4.** Với mỗi nhóm review của sự kiện: nếu nhóm giới hạn track, thêm thành viên vào từng track. Nếu không, thêm vào khóa `None` (dòng 61–69). Khóa `None` đại diện cho mọi track.
-  - **R5.** Gọi `__init__` của lớp cha với các tham số còn lại (dòng 70).
+### U358 `RemoveSpeakerForm.__init__`
+`orga/forms/submission.py:45-48` · phương thức (khởi tạo) · CC 2
 
----
+**Input**
 
-### #185 `LogMixin.delete` — `common/models/mixins.py:181-192` (CC 6)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `can_delete_profile` | tham số | bool | True; False (mặc định) |
 
-- **Mục đích:** Xóa đối tượng và, khi cần, ghi nhật ký xóa cho đối tượng cha.
-- **Đầu vào:** `log_kwargs=None`, `skip_log=False`.
-- **Tác dụng phụ:** xóa đối tượng; ghi nhật ký `<tiền_tố>.delete` cho cha.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lưu cha trước khi xóa (dòng 182).
-  - **R2.** Xóa đối tượng bằng lớp cha (dòng 183).
-  - **R3.** Ghi nhật ký khi không có `skip_log`, có cha, cha có `log_action`, và có `log_prefix` (dòng 184–189).
-  - **R4.** Ghi nhật ký với `log_kwargs` (hoặc rỗng) (dòng 190–191). Trả kết quả xóa (dòng 192).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| False | Form không có trường `delete_profile` |
+| True | Form giữ trường `delete_profile` |
+
 ---
 
-### #187 `validate_key` — `common/text/css.py:112-130` (CC 6)
+<a id="u359"></a>
 
-- **Mục đích:** Kiểm tra một thuộc tính CSS có được phép không, và với các thuộc tính `background`, `border`, `margin`, `padding` thì kiểm tra từng giá trị.
-- **Ngoại lệ:** `ValidationError` khi thuộc tính hoặc giá trị không được phép.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thuộc tính nằm trong danh sách cho phép: thoát (dòng 113–114).
-  - **R2.** Tiền tố (phần trước dấu `-`) là một trong bốn thuộc tính trên: với mỗi giá trị cách nhau bằng dấu cách, không thuộc từ khóa cho phép và không khớp mẫu giá trị, ném lỗi "… is not allowed as attribute of …" (dòng 115–124).
-  - **R3.** Các thuộc tính khác: ném lỗi "You are not allowed to include … keys in your CSS." (dòng 125–128).
+### U359 `AddSpeakerForm._render_invite`
+`orga/forms/submission.py:135-154` · phương thức · CC 2
 
----
+**Input**
 
-### #188 `validate_attendee_signup_settings` — `event/validators/event.py:26-39` (CC 6)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `locale` | tham số | str | — |
+| `self.submission` | self | `Submission` hoặc `None` | có; không |
+| mẫu thư mời | self | `MailTemplate` | placeholder có / không có dữ liệu |
 
-- **Mục đích:** Kiểm tra cấu hình đăng ký khán giả: phải là dict, và danh sách tên miền đăng ký phải hợp lệ.
-- **Ngoại lệ:** `ValidationError` với mã tương ứng (`not_dict`, `domains_not_list`), hoặc lỗi từ `validate_domain_name`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giá trị `None`: hợp lệ (dòng 27–28).
-  - **R2.** Không phải dict: lỗi `not_dict` (dòng 29–32).
-  - **R3.** `signup_domains` rỗng hoặc vắng mặt được coi là `[]`. Không phải list: lỗi `domains_not_list` (dòng 33–37).
-  - **R4.** Kiểm tra từng tên miền bằng `validate_domain_name` (dòng 38–39).
+**Output**: dict `{subject, text}`
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Tiêu đề và nội dung mẫu đã điền placeholder theo ngôn ngữ `locale`; placeholder thiếu dữ liệu được giữ nguyên, không lỗi |
+| Có bài | Ngữ cảnh gồm sự kiện và bài |
+| Không có | Ngữ cảnh chỉ gồm sự kiện |
+
 ---
 
-### #194 `update_review_phase` — `submission/domain/review.py:94-112` (CC 6)
+<a id="u360"></a>
 
-- **Mục đích:** Chuyển sự kiện sang giai đoạn review đang hiệu lực theo thời gian.
-- **Đầu ra:** giai đoạn đang hiệu lực sau khi cập nhật, hoặc `None`.
-- **Tác dụng phụ:** tắt giai đoạn hiện tại khi hết hạn; kích hoạt giai đoạn kế tiếp.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có giai đoạn đang hoạt động và còn trong khoảng thời gian: trả giai đoạn đó, không đổi gì (dòng 102–104).
-  - **R2.** Có giai đoạn đang hoạt động nhưng đã hết hạn hoặc chưa bắt đầu: tắt giai đoạn đó (dòng 105–106).
-  - **R3.** Tìm giai đoạn đầu tiên còn trong khoảng thời gian. Có: kích hoạt và trả về (dòng 107–112).
-  - **R4.** Không có giai đoạn nào phù hợp: trả `None` (không có `return` tương ứng).
+### U360 `add_html_below_session_pages`
+`orga/receivers.py:36-45` · hàm (receiver) · CC 2
 
----
+**Input**
 
-### #195 `QuestionsForm.save` — `submission/interfaces/forms/question.py:361-389` (CC 6)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| văn bản `texts.agenda_session_below` | DB (cài đặt hiển thị của sự kiện) | str hoặc không có | không có / rỗng; có |
 
-- **Mục đích:** Lưu toàn bộ câu trả lời đã làm sạch vào đối tượng cha tương ứng với từng câu hỏi.
-- **Đầu vào:** `submission`, `speaker`, `review` (tùy chọn, bắt buộc từ khóa); chỉ dùng cho lần gọi này, không đổi `self`.
-- **Ngoại lệ:** `ValueError` khi không có đối tượng đích cho một câu hỏi (dòng 379–383).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Xác định đối tượng đích cho từng đích câu hỏi: bài, diễn giả, hoặc review. Mỗi đích dùng giá trị truyền vào nếu có, không thì giá trị trong `__init__` (dòng 369–375).
-  - **R2.** Với mỗi giá trị đã làm sạch: lấy đối tượng đích theo đích của câu hỏi (dòng 376–378).
-  - **R3.** Đối tượng đích là `None`: `ValueError` (dòng 379–383).
-  - **R4.** Lưu câu trả lời bằng `save_answer`, gắn kết quả vào trường (dòng 384–388).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có văn bản | HTML đã render Markdown của văn bản |
+| Còn lại | `""` |
+
 ---
 
-### #196 `SubmissionInfoForm._configure_submission_types` — `submission/interfaces/forms/submission.py:139-156` (CC 6)
+<a id="u361"></a>
 
-- **Mục đích:** Cấu hình trường loại bài và trường thời lượng của form thông tin bài.
-- **Tác dụng phụ:** đổi widget, queryset, trạng thái `disabled` và `help_text` của các trường.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** CfP yêu cầu thời lượng: ẩn mô tả thời lượng mặc định của loại bài, vì trường thời lượng luôn bắt buộc (dòng 140–142).
-  - **R2.** Lấy các loại bài người nộp được chọn, và cờ bị giới hạn bởi mã truy cập (dòng 143–145).
-  - **R3.** Loại bài đã bị khóa (`_submission_type_locked`): gán queryset, vô hiệu hóa trường, và thoát (dòng 146–149).
-  - **R4.** Còn lại: gắn các lựa chọn cho trường loại bài (dòng 150).
-  - **R5.** Có cả trường loại bài và trường thời lượng, mà thời lượng không bắt buộc: thêm gợi ý thời lượng mặc định vào `help_text` (dòng 151–156).
+### U361 `SubmitterAccessCodeTable.render_maximum_uses`
+`orga/tables/cfp.py:77-78` · phương thức · CC 2
 
----
+**Input**
 
-### #197 `SubmissionOrgaForm.clean` — `submission/interfaces/forms/submission.py:474-499` (CC 6)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `record.maximum_uses` | DB | int hoặc `None` | `None`; 0; ≥ 1 |
 
-- **Mục đích:** Kiểm tra lịch của bài khi ban tổ chức sửa: khoảng thời gian, phòng và giờ bắt đầu phải đi cùng nhau.
-- **Đầu ra:** `data`. Lỗi được gắn vào từng trường.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra thứ tự giờ bắt đầu và kết thúc bằng `validate_slot_time_range`. Lỗi được gắn vào `end` (dòng 479–482).
-  - **R2.** Có phòng nhưng không có giờ bắt đầu: lỗi ở `room` (dòng 483–491).
-  - **R3.** Có giờ bắt đầu nhưng không có phòng: lỗi ở `start` (dòng 492–498).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| ≥ 1 | Số đó |
+| `None` hoặc 0 | `"∞"` |
 
-### #200 `validate_option_count` — `submission/validators/question.py:31-38` (CC 6)
+---
 
-- **Mục đích:** Kiểm tra số lựa chọn khác nhau của câu hỏi nhiều lựa chọn có nằm trong giới hạn.
-- **Ngoại lệ:** `ValidationError` khi vi phạm (dòng 35–38).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đếm số phần tử khác nhau trong `value` (dòng 32). Giá trị rỗng: `0`.
-  - **R2.** Vi phạm giới hạn min (khi truthy và lớn hơn số đếm) hoặc max (khi truthy và nhỏ hơn số đếm) (dòng 33).
-  - **R3.** Thông điệp = câu hướng dẫn từ `get_option_count_help_text("", min, max)` + " You selected N options." (dòng 34–37).
-- **Trường hợp biên:** giá trị trùng lặp chỉ đếm một lần, vì dùng `set`.
+<a id="u362"></a>
 
-## Đợt 19 — 16 unit CC 7–9 còn lại trong mẫu 400
+### U362 `SubmitterAccessCodeTable.value_submission_types`
+`orga/tables/cfp.py:83-86` · phương thức · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| loại bài của mã truy cập | DB | QuerySet | rỗng; có |
 
-### #177 `validate_slot_within_event` — `schedule/validators/slot.py:8-14` (CC 7)
+**Output**
 
-- **Đã có đặc tả:** cùng hàm với **U-06** trong Đợt 1, cùng dòng mã. Xem đặc tả đầy đủ tại U-06.
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | List tên các loại bài (rỗng nếu không có) |
 
 ---
 
-### #114 `generic_event_prefetch` — `common/domain/queries/log.py:14-45` (CC 9)
+<a id="u363"></a>
 
-- **Mục đích:** Dựng `GenericPrefetch` cho nhật ký: với mọi model có khóa liên kết tới sự kiện, bài hoặc câu hỏi, nạp kèm cấu hình CfP và người dùng khi có.
-- **Đầu ra:** `GenericPrefetch("content_object", querysets)`.
-- **Tác dụng phụ:** nạp trước content type cho các model tìm được.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ba đường đối tượng đủ điều kiện: `event` (kèm `event__cfp`), `submission` (kèm `submission__event__cfp`), `question` (kèm `question__event__cfp`) (dòng 15–19). Người dùng là đường bổ sung (dòng 20).
-  - **R2.** Với mỗi model trong ứng dụng: lấy các trường quan hệ và model đích của chúng (dòng 25–29).
-  - **R3.** Lấy các đường đủ điều kiện mà model có khóa đích đúng (dòng 30–34). Không có đường nào: bỏ qua model (dòng 35–36).
-  - **R4.** Nếu có đường đủ điều kiện, thêm đường người dùng nếu model có khóa người dùng (dòng 37–41). Thêm model và queryset `select_related` các đường này (dòng 42–43).
-  - **R5.** Nạp trước content type cho các model đã chọn, rồi trả `GenericPrefetch` (dòng 44–45).
+### U363 `TrackTable.__init__`
+`orga/tables/cfp.py:181-185` · phương thức (khởi tạo) · CC 2
 
----
+**Input**
 
-### #116 `settings_snapshot` — `common/log.py:152-174` (CC 9)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| cờ `attendee_signup` của sự kiện | DB | bool | bật; tắt |
 
-- **Mục đích:** Chụp trạng thái cài đặt của đối tượng theo các form, để ghi vào nhật ký khi có thay đổi.
-- **Đầu vào:** `obj`; `*forms`.
-- **Đầu ra:** dict dữ liệu của đối tượng đã bổ sung các khóa cài đặt.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy dữ liệu hiện tại của đối tượng và các cột cài đặt đã tách ra (dòng 153).
-  - **R2.** Với mỗi khóa cài đặt dạng `đường_dẫn.tên`: nếu đường dẫn là một cột JSON của đối tượng, ghi `tên` vào tập cột đã tách, và lấy giá trị từ cột hoặc giá trị mặc định của trường (dòng 155–163).
-  - **R3.** Nếu đường dẫn không phải cột dữ liệu: đọc thuộc tính trực tiếp và chuyển thành giá trị ghi nhật ký (dòng 164–167).
-  - **R4.** Với mỗi cột đã tách, loại các khóa đã tách khỏi cột (dòng 168–173).
-  - **R5.** Trả dữ liệu đã cập nhật (dòng 174).
+**Output** (`self.exclude`)
 
+| Điều kiện | Kết quả |
+|---|---|
+| Tắt | Thêm cột `attendee_signup_required` vào danh sách ẩn |
+| Bật | Giữ nguyên |
+
 ---
 
-### #117 `EventMiddleware._select_locale` — `common/middleware/event.py:269-294` (CC 9)
+<a id="u364"></a>
 
-- **Mục đích:** Chọn ngôn ngữ và múi giờ cho request theo ngữ cảnh sự kiện và người dùng.
-- **Tác dụng phụ:** kích hoạt ngôn ngữ và múi giờ; đặt `request.LANGUAGE_CODE` và `request.timezone`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ngôn ngữ được hỗ trợ: ngôn ngữ của sự kiện nếu có sự kiện, không thì tất cả ngôn ngữ hệ thống (dòng 270–274).
-  - **R2.** Ngôn ngữ chọn theo thứ tự ưu tiên: tham số `lang`, tùy chọn người dùng, cookie, trình duyệt, ngôn ngữ sự kiện, và cuối cùng là `LANGUAGE_CODE` (dòng 275–282).
-  - **R3.** Kích hoạt ngôn ngữ và đặt `request.LANGUAGE_CODE` theo ngôn ngữ thực tế (dòng 283–284).
-  - **R4.** Múi giờ: có sự kiện thì múi giờ sự kiện; người dùng đã đăng nhập thì múi giờ người dùng; còn lại múi giờ mặc định (dòng 287–292).
-  - **R5.** Kích hoạt múi giờ và đặt `request.timezone`. Múi giờ không tồn tại (`ZoneInfoNotFoundError`) được bỏ qua và giữ múi giờ trước đó (dòng 286–294).
+### U364 `SpeakerInformationTable.__init__`
+`orga/tables/speaker.py:63-67` · phương thức (khởi tạo) · CC 2
 
----
+**Input**
 
-### #118 `RejectInvalidInputMiddleware.process_request` — `common/middleware/security.py:31-52` (CC 9)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| sự kiện có track đang dùng | DB | bool | True; False |
 
-- **Mục đích:** Chặn yêu cầu chứa byte null, một kỹ thuật thường dùng trong quét và tấn công.
-- **Ngoại lệ:** `BadRequest("Invalid characters in input.")`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đường dẫn chứa `\x00`, hoặc chuỗi truy vấn chứa `\x00` hoặc `%00`: lỗi (dòng 32–37).
-  - **R2.** Phương thức POST với kiểu `application/x-www-form-urlencoded`, và có khóa hoặc giá trị nào chứa `\x00`: lỗi (dòng 43–52).
-  - **R3.** Multipart không bị kiểm tra, vì dữ liệu nhị phân có thể chứa byte null hợp lệ (dòng 39–42).
+**Output** (`self.exclude`)
 
+| Điều kiện | Kết quả |
+|---|---|
+| False | Thêm cột `limit_tracks` vào danh sách ẩn |
+| True | Giữ nguyên |
+
 ---
 
-### #131 `parse_attributes` — `common/components.py:91-113` (CC 8)
+<a id="u365"></a>
 
-- **Mục đích:** Phân tích các thuộc tính `name=value` của thẻ template tùy chỉnh, kiểm tra hợp lệ.
-- **Ngoại lệ:** `TemplateSyntaxError` trong ba trường hợp.
-- **Đầu ra:** dict `{tên: biểu_thức_đã_biên_dịch}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Mỗi thuộc tính phải có dạng `tên=giá_trị`, cả tên và giá trị không rỗng (dòng 96–100).
-  - **R2.** Tên phải thuộc `props` cho phép. Thông báo liệt kê thuộc tính được chấp nhận và các slot (dòng 101–107).
-  - **R3.** Tên không được xuất hiện hai lần (dòng 108–111).
-  - **R4.** Giá trị được biên dịch thành bộ lọc template (dòng 112–113).
+### U365 `SpeakerTable.value_has_arrived`
+`orga/tables/speaker.py:285-288` · phương thức · CC 2
 
----
+**Input**
 
-### #132 `get_language_from_query` — `common/middleware/locale.py:22-38` (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `record.accepted_submission_count` | DB | int | 0 / `None`; ≥ 1 |
+| `record.has_arrived` | DB | bool | True; False |
 
-- **Mục đích:** Lấy ngôn ngữ từ tham số `lang` trên URL, và ghi vào cookie ngôn ngữ.
-- **Đầu ra:** mã ngôn ngữ, hoặc `None`.
-- **Tác dụng phụ:** đặt cookie ngôn ngữ trên `request.COOKIES` khi có ngôn ngữ hợp lệ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `lang`: `None` (dòng 23–24).
-  - **R2.** `lang` có trong danh sách hỗ trợ (sau khi chuyển chữ thường): giữ nguyên (dòng 25–26).
-  - **R3.** Không có trong danh sách: thử `validate_language`. Nếu không hợp lệ, tìm ngôn ngữ hỗ trợ có cùng tiền tố (phần trước dấu `-`) (dòng 27–35).
-  - **R4.** Có ngôn ngữ: ghi vào cookie và trả về (dòng 36–38).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bài được chấp nhận | `None` |
+| Còn lại | `has_arrived` |
+
 ---
 
-### #133 `_remap_filter` — `common/receivers.py:65-83` (CC 8)
+<a id="u366"></a>
 
-- **Mục đích:** Đổi giá trị bộ lọc khi sao chép sự kiện: map track, loại bài, tag, câu hỏi và lựa chọn sang bản sao.
-- **Đầu ra:** `(tham_số_mới, giá_trị_mới)`. `(None, [])` nếu câu hỏi không còn tồn tại.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Giá trị chuyển thành chuỗi (dòng 68).
-  - **R2.** `track`, `submission_type`, `tags`: map giá trị theo bảng tương ứng (dòng 69–74).
-  - **R3.** Tham số câu hỏi: map khóa câu hỏi. Không map được: `(None, [])` (dòng 75–78).
-  - **R4.** Câu hỏi có bản đồ lựa chọn: map giá trị lựa chọn. Không có: giữ giá trị (dòng 79–82).
-  - **R5.** Tham số khác: giữ nguyên (dòng 83).
+### U366 `SpeakerTable.render_speaker_type`
+`orga/tables/speaker.py:318-321` · phương thức · CC 2
 
----
+**Input**
 
-### #134 `EventPluginSignal.send` — `common/signals.py:60-89` (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `record.is_managed` | DB | bool | True; False |
 
-- **Mục đích:** Gửi tín hiệu tới các receiver thuộc plugin đang bật cho sự kiện.
-- **Đầu ra:** danh sách `(receiver, phản_hồi)`, sắp theo module và tên.
-- **Ngoại lệ:** `ValueError` khi `sender` không phải `Event` (dòng 69–70).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có receiver, hoặc sender đã được đánh dấu không có receiver: trả danh sách rỗng (dòng 73–77).
-  - **R2.** Chưa nạp bộ nhớ đệm ứng dụng: nạp (dòng 79–80).
-  - **R3.** Với mỗi receiver đang sống và đang hoạt động cho sender: gọi receiver, lưu phản hồi (dòng 82–85).
-  - **R4.** Trả danh sách đã sắp xếp theo tên module và tên hàm (dòng 86–88).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| True | "Managed" |
+| False | "Self-managed" |
+
 ---
 
-### #140 `post_create_event` — `event/domain/event.py:54-84` (CC 8)
+<a id="u367"></a>
 
-- **Mục đích:** Xử lý sau khi tạo sự kiện: đặt hạn CfP, lưu thiết lập hiển thị, xử lý logo, và đảm bảo người tạo có quyền.
-- **Tác dụng phụ:** lưu CfP, sự kiện; tạo nhóm và gán thành viên nếu cần.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có `deadline`: gắn múi giờ sự kiện và lưu CfP (dòng 55–57).
-  - **R2.** Có thiết lập hiển thị: chỉ ghi các khóa có giá trị truthy, và lưu nếu có thay đổi (dòng 59–66).
-  - **R3.** Có logo: xử lý ảnh logo (dòng 68–69).
-  - **R4.** Người dùng đã có nhóm của tổ chức, với toàn bộ sự kiện và quyền sửa thiết lập và bài: không cần làm gì thêm (dòng 71–77).
-  - **R5.** Không có quyền đó: tạo nhóm mới cho tổ chức với hai quyền, thêm người dùng, và giới hạn nhóm vào sự kiện này (dòng 78–84).
+### U367 `ReviewTable._raw_score`
+`orga/tables/submission.py:506-507` · phương thức · CC 2
 
----
+**Input**
 
-### #141 `EventWizardPluginForm.__init__` — `event/interfaces/forms/event.py:701-735` (CC 8)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | số hoặc `None` | `None`; 0; số thực (ví dụ 2.25, 2.35) |
 
-- **Mục đích:** Dựng trường chọn plugin cho bước plugin của trình tạo sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy plugin theo nhóm, và tạo các lựa chọn theo nhóm (dòng 713–720).
-  - **R2.** Không có plugin nào: thoát, không thêm trường (dòng 721–722).
-  - **R3.** Có sự kiện sao chép: giá trị khởi tạo là các plugin của sự kiện đó mà vẫn còn có sẵn (dòng 723–728).
-  - **R4.** Thêm trường `plugins` với lựa chọn, giá trị khởi tạo và widget theo plugin (dòng 729–734).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `None` | `None` |
+| Còn lại | `Decimal` làm tròn 1 chữ số thập phân (0 → `Decimal("0.0")`) |
+
 ---
 
-### #147 `get_option_count_help_text` — `submission/validators/question.py:11-28` (CC 8)
+<a id="u368"></a>
 
-- **Mục đích:** Câu hướng dẫn số lựa chọn cho câu hỏi nhiều lựa chọn. Cùng cấu trúc với `get_tag_help_text` (U-04).
-- **Đầu ra:** chuỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có min và max: trả `text` (dòng 12–13).
-  - **R2.** `text` truthy thì thêm dấu cách (dòng 14).
-  - **R3.** Cả hai đặt: bằng nhau thì "exactly N options", khác thì "between min and max options" (dòng 15–23).
-  - **R4.** Chỉ min: "at least N options" (dòng 24–25). Còn lại (chỉ max): "at most N options" (dòng 26–27).
-  - **R5.** Trả chuỗi đã ghép và strip (dòng 28).
+### U368 `RecoverView.dispatch`
+`orga/views/auth.py:126-131` · phương thức · CC 2
 
----
+**Input**
 
-### #167 `AddSpeakerForm.__init__` — `orga/forms/submission.py:96-133` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| token khôi phục | request (URL) | str | khớp người dùng; không khớp |
 
-- **Mục đích:** Dựng form thêm diễn giả: ô tìm kiếm, ngôn ngữ, và nội dung thư mời mặc định.
-- **Tác dụng phụ:** đặt `created_profile=False`, `event`, `submission`, `standalone`; đổi widget và trường.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gắn URL tìm diễn giả cho ô chọn diễn giả (dòng 110).
-  - **R2.** Chế độ độc lập: ô chọn không cho chọn diễn giả đã có, thêm ghi chú "This speaker already exists.", và đánh dấu gửi lời mời (dòng 111–116).
-  - **R3.** Sự kiện có ít hơn hai ngôn ngữ đặt tên: xóa trường ngôn ngữ. Không thì đặt lựa chọn và giá trị mặc định là ngôn ngữ sự kiện (dòng 117–121).
-  - **R4.** Vai trò mẫu thư: lời mời diễn giả độc lập nếu là chế độ độc lập, không thì lời mời diễn giả mới (dòng 122–127).
-  - **R5.** Form chưa gắn dữ liệu: điền tiêu đề và nội dung thư mời theo biến thể đã lưu cho ngôn ngữ sự kiện, không có thì render mặc định (dòng 128–133).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không khớp | Trang báo token không hợp lệ |
+| Khớp | Xử lý request bình thường, `self.user` = người dùng tìm được |
+
 ---
 
-### #168 `AddSpeakerForm._resolve_speaker` — `orga/forms/submission.py:241-257` (CC 7)
+<a id="u369"></a>
 
-- **Mục đích:** Xác định hồ sơ diễn giả cho bước thêm diễn giả: dùng hồ sơ đã chọn, hoặc hồ sơ có cùng email, hoặc tạo mới.
-- **Đầu ra:** `SpeakerProfile`.
-- **Tác dụng phụ:** đặt `created_profile=True` khi tạo hồ sơ mới.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Trường `speaker` đã là hồ sơ: trả hồ sơ đó (dòng 243–245).
-  - **R2.** Có email và đã có hồ sơ cùng email trong sự kiện: trả hồ sơ đó (dòng 246–249).
-  - **R3.** Còn lại: đánh dấu đã tạo hồ sơ và tạo mới với tên, email, ngôn ngữ, người thực hiện (dòng 250–256).
+### U369 `CfPTextDetail.form_valid`
+`orga/views/cfp.py:157-179` · phương thức · CC 2
 
----
+**Input**
 
-### #170 `EventLive.post` — `orga/views/event.py:229-253` (CC 7)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | tham số | form văn bản CfP | hợp lệ |
+| `self.sform` | self | form cài đặt sự kiện | hợp lệ; không hợp lệ (không đạt được qua POST) |
 
-- **Mục đích:** Công khai hoặc ẩn sự kiện theo hành động gửi lên.
-- **Đầu ra:** `redirect` về trang cơ sở của sự kiện.
-- **Tác dụng phụ:** kích hoạt hoặc tắt sự kiện; đặt thông báo.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Hành động `activate`, sự kiện đã công khai: báo "already live" (dòng 233–234).
-  - **R2.** Hành động `activate`, sự kiện chưa công khai: kích hoạt. Có lỗi thì báo từng lỗi (dòng 236–243). Thành công: báo "now public", và các thông báo bổ sung (dòng 244–247).
-  - **R3.** Không phải `activate` và sự kiện đã ẩn: báo "already hidden" (dòng 248–249).
-  - **R4.** Còn lại: ẩn sự kiện và báo "now hidden" (dòng 250–252).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Form phụ không hợp lệ | Thông báo lỗi lưu; hiển thị lại form |
+| Còn lại | Lưu CfP và cài đặt sự kiện trong một transaction; ghi nhật ký `pretalx.cfp.update` và `pretalx.event.update` cho các thay đổi; thông báo đã lưu; chuyển hướng như lớp cha |
+
 ---
 
-### #178 `InfoForm.clean_additional_speaker` — `submission/interfaces/forms/submission.py:284-308` (CC 7)
+<a id="u370"></a>
 
-- **Mục đích:** Kiểm tra số diễn giả bổ sung (theo email) không vượt giới hạn của bài.
-- **Đầu ra:** danh sách email.
-- **Ngoại lệ:** `ValidationError` từ `validate_speakers_within_limit`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có email: trả danh sách rỗng (dòng 286–287).
-  - **R2.** Bài đã lưu: chỉ đếm email chưa được mời (so sánh không phân biệt hoa thường). Lấy số diễn giả hiện có và số lời mời chờ (dòng 288–298).
-  - **R3.** Bài chưa lưu: mọi email là mới. Người nộp là diễn giả đầu tiên, nên số hiện có là 1, số chờ là 0 (dòng 299–303).
-  - **R4.** Có email mới: kiểm tra giới hạn (dòng 304–307). Trả danh sách email (dòng 308).
+### U370 `QuestionView.target_tables`
+`orga/views/cfp.py:249-251` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-## Đợt 20 — 12 unit CC 9–10 còn lại trong mẫu 400
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.list_target_slugs` | self | list str | rỗng; một hay nhiều đối tượng câu hỏi |
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Dict slug → bảng câu hỏi của đối tượng đó (rỗng nếu danh sách rỗng) |
+
 ---
 
-### #101 `get_line_parts` — `agenda/views/ascii.py:111-124` (CC 10)
+<a id="u371"></a>
 
-- **Mục đích:** Chọn ký tự vẽ cho một đoạn trong lịch ASCII, dựa trên các cờ nối và điểm đầu cuối.
-- **Đầu vào:** `start1`, `start2`, `end1`, `end2`, `run1`, `run2`, `fill_char`.
-- **Đầu ra:** danh sách một phần tử gồm ký tự vẽ.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `run1` đúng và (`start2` hoặc `end2`): ký tự `├` (dòng 114–115).
-  - **R2.** `run2` đúng và (`start1` hoặc `end1`): ký tự `┤` (dòng 116–117).
-  - **R3.** Có điểm đầu hoặc cuối nào: ký tự phân cách tính theo các điểm đó (dòng 118–119).
-  - **R4.** `run1` hoặc `run2` đúng: ký tự `UD` (dòng 120–121).
-  - **R5.** Còn lại: `fill_char` (dòng 122–123).
+### U371 `AccessCodeView.get_context_data`
+`orga/views/cfp.py:766-774` · phương thức · CC 2
 
----
+**Input**
 
-### #102 `ScheduleView.get` — `agenda/views/schedule.py:143-172` (CC 10)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.action` | self | str | `detail`; `update`; khác |
+| bài dùng mã | DB | QuerySet | có bài nháp / không nháp |
 
-- **Mục đích:** Chọn định dạng trả về lịch theo header `Accept`.
-- **Đầu ra:** `HttpResponse` từ HTML, văn bản, hoặc chuyển hướng 303 tới xuất Frab.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chế độ xuất HTML (cờ `is_html_export`, chỉ đặt bởi lệnh quản lý): dùng HTML (dòng 146–148).
-  - **R2.** Không có `Accept` hoặc chỉ là `*/*`: trả văn bản (dòng 150–152).
-  - **R3.** Chấp nhận `text/html`: trả HTML (dòng 155–156).
-  - **R4.** Chấp nhận `text/plain`: trả văn bản (dòng 158–159).
-  - **R5.** Chấp nhận `application/xml` hoặc `text/xml` (Frab XML), hoặc `application/json` (Frab JSON): chuyển hướng 303 tới URL xuất tương ứng (dòng 161–170).
-  - **R6.** Còn lại: trả HTML (dòng 172).
-- **Ghi chú:** thứ tự kiểm tra có ý nghĩa. `text/html` được kiểm tra trước `text/plain`, và cả hai trước các định dạng xuất.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| `detail` / `update` | Ngữ cảnh có `submissions` = bài dùng mã, trừ bài nháp, kèm diễn giả đã sắp |
+| Khác | Ngữ cảnh lớp cha |
+
 ---
 
-### #103 `get_font_definitions` — `common/fonts.py:23-60` (CC 10)
+<a id="u372"></a>
 
-- **Mục đích:** Sinh các quy tắc `@font-face` CSS cho các họ font được chọn.
-- **Đầu vào:** `fonts` (dict tất cả font), `selected_fonts` (tên họ font).
-- **Đầu ra:** chuỗi CSS, các quy tắc cách nhau bằng dấu xuống dòng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ qua họ font không có trong `fonts` (dòng 34–35).
-  - **R2.** Bỏ qua biến thể không phải dict, hoặc không có định dạng nguồn nào (dòng 38–46).
-  - **R3.** Nguồn: với mỗi định dạng theo thứ tự `woff2`, `woff`, `truetype` có trong biến thể, tạo `url(...) format(...)` qua `static` (dòng 40–44).
-  - **R4.** Kiểu chữ: biến thể `italic` hoặc `bolditalic` là nghiêng, còn lại là thường (dòng 49–52).
-  - **R5.** Độ đậm: biến thể `bold` hoặc `bolditalic` là đậm, còn lại là thường (dòng 53–56).
-  - **R6.** Ghi thêm `src` và `font-display: swap`, rồi đóng khối (dòng 57–59).
+### U372 `EventReviewSettings.scores_formset`
+`orga/views/event.py:421-439` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #104 `Command.handle` (lệnh `init`) — `common/management/commands/init.py:56-128` (CC 10)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| phương thức request | request | str | `POST`; khác |
+| hạng mục điểm của sự kiện | DB | QuerySet | — |
 
-- **Mục đích:** Lệnh khởi tạo một lần: tạo quản trị viên, tạo tổ chức đầu tiên kèm nhóm, rồi in các bước tiếp theo.
-- **Tác dụng phụ:** tạo người dùng quản trị, tổ chức, và nhóm; ghi ra màn hình.
-- **Ngoại lệ:** `sys.exit(-1)` khi thiếu biến môi trường ở chế độ không tương tác, hoặc khi tạo tổ chức lỗi ở chế độ không tương tác.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chế độ không tương tác: kiểm tra các biến môi trường bắt buộc. Thiếu một biến thì báo lỗi và thoát (dòng 68–83).
-  - **R2.** Tạo người dùng quản trị qua `createsuperuser`, rồi lấy người quản trị mới nhất (dòng 88–90).
-  - **R3.** Nhập tên tổ chức (dòng 97–100). Vòng lặp nhập slug: tạo tổ chức và nhóm. Lỗi `ValidationError`: in từng thông báo. Không tương tác thì thoát; tương tác thì hỏi lại (dòng 101–116).
-  - **R4.** In URL tạo sự kiện và URL nhóm tổ chức (dòng 118–128).
-- **Ghi chú:** tuple biến môi trường bắt buộc ở dòng 68–73 liệt kê `DJANGO_SUPERUSER_EMAIL` hai lần (dòng 69 và 70). Điều này không gây lỗi, nhưng là dư thừa cần xem lại.
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Formset hạng mục điểm của sự kiện (cho xóa, không có dòng trống thêm, tiền tố `scores`) |
+| POST | Gắn dữ liệu POST |
+| Khác | Không gắn dữ liệu |
+
 ---
 
-### #105 `EventPluginSignal._is_active` (staticmethod) — `common/signals.py:40-58` (CC 10)
+<a id="u373"></a>
 
-- **Mục đích:** Quyết định một receiver có được chạy cho sự kiện hay không: receiver của lõi luôn chạy, receiver của plugin chỉ chạy khi plugin được bật.
-- **Đầu ra:** `bool`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Module của receiver thuộc `CORE_MODULES`: `True` (dòng 42–46).
-  - **R2.** Sự kiện không có plugin nào: `False` (dòng 48–49).
-  - **R3.** Có sự kiện: đi lên từng cấp trong đường dẫn module đến khi tìm thấy ứng dụng đã đăng ký (dòng 50–56).
-  - **R4.** Trả `True` khi tìm thấy ứng dụng và tên ứng dụng nằm trong `plugin_list` của sự kiện (dòng 57).
-  - **R5.** Không có sự kiện: `False` (dòng 58).
+### U373 `TableExportView.get_queryset`
+`orga/views/exports.py:58-64` · phương thức · CC 2
 
----
+**Input**
 
-### #106 `EventForm.__init__` — `event/interfaces/forms/event.py:191-248` (CC 10)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bảng người dùng được xuất | quyền | list lớp bảng | — |
+| cấu hình xuất đã lưu | DB | QuerySet | thuộc bảng được phép / không |
 
-- **Mục đích:** Dựng form sự kiện: gợi ý tên miền, ngôn ngữ, trang nổi bật, quyền sửa slug, và lựa chọn phông chữ.
-- **Tác dụng phụ:** sửa `help_text`, `choices`, `widget`, `initial`, `disabled`; xóa một số trường.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Thêm hướng dẫn CNAME vào `help_text` của tên miền tùy chỉnh (dòng 194–197).
-  - **R2.** Đặt giá trị khởi tạo cho ngôn ngữ và ngôn ngữ nội dung (dòng 198–199).
-  - **R3.** Thêm liên kết trang nổi bật vào `help_text` của `show_featured` (dòng 200–206). Chế độ `show_featured` là `never`: xóa trường `featured_sessions_text` (dòng 207–208).
-  - **R4.** Có tên miền tùy chỉnh: đặt tiền tố hiển thị của slug là tên miền (dòng 209–210).
-  - **R5.** Không phải quản trị viên: vô hiệu hóa slug và đổi gợi ý (dòng 211–215).
-  - **R6.** Đặt lại gợi ý cho ngày kết thúc (dòng 216–218).
-  - **R7.** Lựa chọn ngôn ngữ: chỉ các ngôn ngữ hiển thị được, hoặc đã được plugin bật (dòng 219–224). Lựa chọn ngôn ngữ nội dung theo ngôn ngữ có sẵn (dòng 225).
-  - **R8.** Có phông chữ: lựa chọn tiêu đề và văn bản, mỗi nhóm có mục mặc định và widget chọn phông (dòng 227–243). Không có phông: xóa hai trường phông (dòng 244–246).
-  - **R9.** Gọi `_init_attendee_signup_fields` (dòng 248).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Cấu hình xuất đã lưu của sự kiện mà bảng nằm trong danh sách được phép |
+
 ---
 
-### #107 `PreferencesView.post` — `orga/views/person.py:185-235` (CC 10)
+<a id="u374"></a>
 
-- **Mục đích:** Lưu cột hiển thị và thứ tự sắp xếp của một bảng cho người dùng hiện tại, qua JSON.
-- **Đầu ra:** `JsonResponse`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đọc JSON. Không có `table_name`: 400 "table_name is required" (dòng 187–192).
-  - **R2.** Lấy tùy chọn của người dùng cho sự kiện (dòng 194).
-  - **R3.** `reset`: xóa cột và thứ tự, ghi lại thay đổi (dòng 196–198).
-  - **R4.** Không reset: `columns` không phải `None` thì phải là danh sách (400 nếu không), rồi đặt (dòng 200–210).
-  - **R5.** `ordering` không phải `None` thì phải là danh sách (400 nếu không). Danh sách rỗng: xóa thứ tự; không rỗng: đặt thứ tự (dòng 212–222).
-  - **R6.** Lưu tùy chọn (dòng 224). Trả `{"success": True}` (dòng 226).
-  - **R7.** Lỗi JSON không hợp lệ: 400 "Invalid JSON" (dòng 228–229).
-  - **R8.** Lỗi `ValueError`, `KeyError`, `AttributeError`: 500 với thông điệp lỗi. Nhánh này được đánh dấu là phòng thủ (dòng 230–235).
+### U374 `TableExportView.table_picker_form`
+`orga/views/exports.py:89-94` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #119 `form_errors` (template tag) — `common/templatetags/form_errors.py:28-52` (CC 9)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.export_table_class` | self | lớp bảng hoặc rỗng | đã chọn; chưa |
 
-- **Mục đích:** Tạo một bản tóm tắt lỗi cho nhiều form, không hiển thị lỗi hai lần.
-- **Đầu ra:** dict `{"errors": [...], "field_errors": [...]}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Làm phẳng các form đầu vào, bỏ form đã hiển thị tóm tắt (dòng 33–37).
-  - **R2.** Với mỗi form: đánh dấu đã hiển thị. Nếu có `non_form_errors` (formset): lấy lỗi formset rồi bỏ qua phần còn lại (dòng 39–43).
-  - **R3.** Còn lại: lấy lỗi không gắn trường, và lỗi của các trường ẩn (dòng 44–46).
-  - **R4.** Nếu `fields` đúng: lấy danh sách trường có lỗi từ mọi form. Không thì rỗng (dòng 47–51).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Đã chọn bảng | `None` |
+| Chưa | Form chọn bảng với các lựa chọn được phép |
+
 ---
 
-### #120 `Event.clean` — `event/models/event.py:465-481` (CC 9)
+<a id="u375"></a>
 
-- **Mục đích:** Kiểm tra sự kiện khi lưu từ admin: slug duy nhất, thứ tự ngày, và ngôn ngữ mặc định nằm trong danh sách ngôn ngữ.
-- **Ngoại lệ:** `ValidationError` với dict lỗi theo trường (`date_from`, `locale`), hoặc lỗi từ `validate_event_slug_unique`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chuyển slug thành chữ thường (dòng 467–468).
-  - **R2.** Kiểm tra slug duy nhất, loại trừ chính sự kiện khi đã lưu (dòng 469–471).
-  - **R3.** Ngày bắt đầu sau ngày kết thúc: lỗi ở `date_from` (dòng 472–473).
-  - **R4.** Ngôn ngữ mặc định không có trong danh sách ngôn ngữ đang bật: lỗi ở `locale` (dòng 474–478).
+### U375 `ExportDownloadMixin.get_async_download_filename`
+`orga/views/exports.py:205-210` · phương thức · CC 2
 
----
+**Input**
 
-### #123 `QuestionAnswerFilter.filter` — `submission/interfaces/filters.py:120-136` (CC 9)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tên bản xuất | self | str | slug hóa ra rỗng; có |
+| slug, múi giờ sự kiện | DB | — | — |
+| đuôi file của bộ chuyển đổi | self | str | ví dụ `csv`, `xlsx` |
 
-- **Mục đích:** Lọc bài theo câu trả lời câu hỏi: theo lựa chọn cụ thể, đã trả lời, hoặc chưa trả lời.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tách giá trị đặc biệt `ANSWERED` và `UNANSWERED` khỏi giá trị cụ thể (dòng 121–122).
-  - **R2.** Có giá trị cụ thể: nếu câu hỏi có lựa chọn, khớp theo lựa chọn. Không thì khớp theo nội dung câu trả lời. Thêm các khóa bài tương ứng vào điều kiện (dòng 125–130).
-  - **R3.** Có `ANSWERED`: bài có lựa chọn hoặc có câu trả lời không rỗng (dòng 131–133).
-  - **R4.** Có `UNANSWERED`: bài không nằm trong tập có câu trả lời (dòng 134–135).
-  - **R5.** Lọc theo điều kiện đã ghép bằng OR (dòng 136).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `"<slug sự kiện>_<tên>_<YYYY-MM-DD_HH-MM>.<đuôi>"`; tên = slug của tên bản xuất, rỗng thì `"export"`; thời gian theo múi giờ sự kiện |
 
-### #124 `QuestionOrgaForm._get_pending_option_count` — `submission/interfaces/forms/question.py:484-496` (CC 9)
+---
 
-- **Mục đích:** Tính số lựa chọn sẽ có sau khi lưu, để kiểm tra giới hạn trước khi lưu.
-- **Đầu ra:** số nguyên.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Số lựa chọn hiện có: đếm nếu câu hỏi đã có khóa chính, không thì 0 (dòng 485).
-  - **R2.** Có lựa chọn tải lên: thay thế thì bằng số tải lên; không thì cộng thêm (dòng 486–489).
-  - **R3.** Formset lựa chọn không có hoặc không hợp lệ: trả số hiện có (dòng 490–491).
-  - **R4.** Còn lại: đếm các dòng formset có nội dung và không bị đánh dấu xóa (dòng 492–495).
+<a id="u376"></a>
 
----
+### U376 `ReviewDashboard.can_accept_submissions`
+`orga/views/review.py:100-107` · thuộc tính (cached) · CC 2
 
-### #125 `ReviewScoreCategoryForm.save` — `submission/interfaces/forms/review.py:221-239` (CC 9)
+**Input**
 
-- **Mục đích:** Lưu hạng mục điểm review, kèm cập nhật, xóa, và tạo mới các nhãn điểm.
-- **Đầu ra:** hạng mục đã lưu.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lưu hạng mục bằng lớp cha (dòng 222).
-  - **R2.** Với mỗi nhãn điểm hiện có: nếu có trường thay đổi liên quan đến điểm đó: giá trị rỗng thì xóa điểm, không thì cập nhật giá trị và nhãn (dòng 223–233).
-  - **R3.** Với mỗi nhãn điểm mới: tạo điểm nếu có giá trị và có nhãn (dòng 234–238).
-  - **R4.** Trả hạng mục (dòng 239).
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bài ở trạng thái `SUBMITTED` | DB | — | có; không |
+| quyền chấp nhận / từ chối bài | DB | bool | có; không |
 
-## Đợt 21 — 8 unit CC 8–11 còn lại trong mẫu 400
+**Output**
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Có bài `SUBMITTED` và có quyền | `True` |
+| Còn lại | `False` |
 
 ---
 
-### #85 `widget_data` — `agenda/views/widget.py:85-127` (CC 11)
+<a id="u377"></a>
 
-- **Mục đích:** Trả dữ liệu JSON cho widget lịch công khai, có kiểm tra quyền, phiên bản lịch, và tiêu đề CORS.
-- **Đầu vào:** `request`, `event`; `version=None` (hoặc `?v=` trên URL).
-- **Đầu ra:** `JsonResponse`, hoặc `Http404`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Yêu cầu `OPTIONS`: trả JSON rỗng với CORS, không kiểm tra thêm (dòng 102–106).
-  - **R2.** Không có quyền `schedule.view_widget_schedule`: 404 (dòng 107–108).
-  - **R3.** Phiên bản là `wip`: cần quyền `schedule.orga_view_schedule`, không có thì 404. Lấy lịch WIP (dòng 112–115).
-  - **R4.** Phiên bản khác: tìm lịch có phiên bản khớp không phân biệt hoa thường (dòng 116–117).
-  - **R5.** Không tìm thấy: dùng lịch hiện tại. Không có lịch hiện tại: 404 (dòng 119–121).
-  - **R6.** Dựng dữ liệu bằng `build_widget_data`, với `all_talks` khi lịch chưa có phiên bản. Trả JSON kèm tiêu đề CORS (dòng 123–127).
+### U377 `BulkReview._build_row`
+`orga/views/review.py:300-308` · phương thức · CC 2
 
----
+**Input**
 
-### #87 `check_system_email` — `common/checks.py:119-158` (CC 11)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `submission`, `form` | tham số | — | — |
+| `state` | tham số | str | `"initial"` (mặc định); `"saved"`; `"error"` |
+| `self.categories` | self | list hạng mục điểm | rỗng; có |
 
-- **Mục đích:** Kiểm tra hệ thống Django: cấu hình email hệ thống có đầy đủ và hợp lệ không.
-- **Đầu ra:** danh sách `CheckMessage`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra theo ứng dụng có giá trị: không báo gì (dòng 120–121).
-  - **R2.** Các trường `mail.host`, `mail.port` (nếu có cấu hình SMTP) và `mail.from` thiếu giá trị: cảnh báo W003 liệt kê các trường thiếu (dòng 123–139).
-  - **R3.** Bật cả TLS và SSL: lỗi E002 (dòng 140–148).
-  - **R4.** `MAIL_FROM` có giá trị nhưng không có `@` trong địa chỉ đã tách: lỗi E003 (dòng 149–157).
-  - **R5.** Trả danh sách thông báo (dòng 158).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `{submission, form, score_fields: [trường điểm theo từng hạng mục], state}` |
+
 ---
 
-### #88 `Command.build_cfp_stage` — `common/management/commands/create_test_event.py:168-229` (CC 11)
+<a id="u378"></a>
 
-- **Mục đích:** Sinh dữ liệu thử nghiệm cho giai đoạn CfP: số bài ngẫu nhiên trong khoảng mục tiêu, phân bố theo thời gian, và một số diễn giả nộp nhiều bài.
-- **Tác dụng phụ:** tạo diễn giả, bài, và liên kết diễn giả với bài.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Số bài buổi nói ngẫu nhiên trong khoảng 40–65, số workshop trong khoảng 13–20 (dòng 175–177).
-  - **R2.** Số diễn giả trong khoảng từ tổng/1.8 đến tổng/1.1 (dòng 178–180). Tạo diễn giả, rồi thêm các diễn giả ngẫu nhiên để đủ số bài (dòng 181–183).
-  - **R3.** Mốc thời gian nộp, lùi từ hạn CfP hoặc thời điểm hiện tại: khoảng 10% bài trong 7–20 ngày trước; khoảng 5% trong 3–7 ngày trước; khoảng 5% trong 1–3 ngày trước; phần còn lại trong ngày cuối (dòng 185–213).
-  - **R4.** Gán loại bài: workshop và talk theo số đã chọn, xáo trộn (dòng 214–219).
-  - **R5.** Tạo bài theo cặp diễn giả, loại bài, thời điểm (dòng 220–225).
-  - **R6.** Thêm 5–15 liên kết ngẫu nhiên giữa bài và diễn giả, để có bài nhiều diễn giả và diễn giả nộp nhiều bài (dòng 226–229).
-- **Ghi chú:** `zip(..., strict=False)` ở dòng 223 bỏ qua phần thừa nếu các danh sách khác độ dài. Với logic hiện tại các danh sách bằng nhau, nên không ảnh hưởng.
+### U378 `SpeakerDetail.mails`
+`orga/views/speaker.py:160-170` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #89 `EventMiddleware._handle_domain` — `common/middleware/event.py:186-228` (CC 11)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.can_view_history` | self | bool | True; False |
+| thư của sự kiện | DB | QuerySet | — |
 
-- **Mục đích:** Xử lý tên miền của request: sự kiện trên tên miền tùy chỉnh, chuyển hướng các trang không thuộc sự kiện, hoặc từ chối tên miền lạ.
-- **Ngoại lệ:** `DisallowedHost` khi tên miền không biết (dòng 228).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** URL thuộc danh sách cho phép mọi tên miền, hoặc đường dẫn `/api/`: bỏ qua (dòng 187–188).
-  - **R2.** Xác định `uses_custom_domain`: không phải tên miền mặc định, không ở DEBUG, và không phải host cục bộ (dòng 190–199).
-  - **R3.** Có sự kiện trong request: chuyển cho `_handle_event_domain` (dòng 201–202).
-  - **R4.** Không dùng tên miền tùy chỉnh: bỏ qua (dòng 204–206).
-  - **R5.** Trang tổ chức (`/orga`) trên tên miền tùy chỉnh: chuyển về tên miền chính (dòng 208–210).
-  - **R6.** Có sự kiện trên tên miền tùy chỉnh: lưu danh sách vào request. Nếu có sự kiện công khai, chuyển tới sự kiện đó. Không có sự kiện công khai: trả `None` để hiển thị trang bắt đầu (dòng 212–223).
-  - **R7.** Còn lại: tên miền không biết, ném `DisallowedHost` (dòng 225–228).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không xem lịch sử | QuerySet rỗng |
+| Còn lại | Thư đã gửi tới diễn giả này, không trùng, mới gửi trước |
+
 ---
 
-### #108 `questions_for_user` — `submission/domain/queries/question.py:53-90` (CC 10)
+<a id="u379"></a>
 
-- **Mục đích:** Trả các câu hỏi người dùng được xem, có lọc theo quyền reviewer và theo nhóm được giới hạn.
-- **Đầu ra:** queryset.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Reviewer bị giới hạn (không có quyền sửa bài, và là reviewer) và được xem tên diễn giả: câu hỏi hiển thị cho reviewer hoặc có đích là reviewer, đang hoạt động (dòng 65–69).
-  - **R2.** Reviewer bị giới hạn không được xem tên diễn giả (giai đoạn ẩn danh): chỉ câu hỏi công khai (dòng 70–72).
-  - **R3.** Có quyền `update_question`: mọi câu hỏi (dòng 73–75).
-  - **R4.** Có quyền `orga_list_question`: mọi câu hỏi (dòng 76–79).
-  - **R5.** Có quyền `list_question`: chỉ câu hỏi công khai (dòng 80–82).
-  - **R6.** Không quyền nào: rỗng (dòng 83–84).
-  - **R7.** Lọc tiếp theo nhóm: người vô danh chỉ thấy câu hỏi không giới hạn nhóm. Người đăng nhập thấy câu hỏi không giới hạn nhóm hoặc thuộc nhóm của mình (dòng 86–90).
+### U379 `SpeakerInvite.get_object`
+`orga/views/speaker.py:276-280` · phương thức · CC 2
 
----
+**Input**
 
-### #109 `_resolve_fonts` — `submission/interfaces/cards.py:165-201` (CC 10)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| hồ sơ diễn giả | DB | `SpeakerProfile` | có tài khoản; chưa |
 
-- **Mục đích:** Chọn tên font reportlab cho tiêu đề và văn bản của thẻ bài, theo cài đặt sự kiện, có dự phòng về font mặc định.
-- **Đầu ra:** bộ ba `(font_tiêu_đề, font_văn_bản, font_nghiêng_văn_bản)`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có sự kiện: trả font mặc định `Titillium-Bold`, `Muli`, `Muli-Italic` (dòng 172–177).
-  - **R2.** Font tiêu đề được chọn và có trong danh sách font: đăng ký font. Nếu có kiểu thường thì dùng tên font; nếu có kiểu đậm thì dùng `<tên>-Bold` (dòng 179–190).
-  - **R3.** Font văn bản được chọn và có trong danh sách font: đăng ký font. Nếu có kiểu thường thì dùng tên font; font nghiêng là `<tên>-Italic` nếu có kiểu nghiêng, không thì dùng chính tên font (dòng 192–199).
-  - **R4.** Không đủ điều kiện ở R2 và R3: giữ font mặc định tương ứng (dòng 183–199).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có tài khoản | `Http404` |
+| Chưa | Hồ sơ đó |
+
 ---
 
-### #110 `QuestionOrgaForm.clean_options` — `submission/interfaces/forms/question.py:463-482` (CC 10)
+<a id="u380"></a>
 
-- **Mục đích:** Đọc tệp lựa chọn tải lên, chấp nhận JSON (danh sách đối tượng i18n) hoặc văn bản thường (mỗi dòng một lựa chọn).
-- **Đầu ra:** danh sách `LazyI18nString`, hoặc danh sách chuỗi, hoặc `None` khi không có tệp.
-- **Ngoại lệ:** `ValidationError` "Could not read file." khi không đọc được hoặc không phải UTF-8 (dòng 469–471).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có tệp: `None` (dòng 466–467).
-  - **R2.** Đọc nội dung UTF-8 (dòng 468–471).
-  - **R3.** Phân tích JSON. Nếu là danh sách các đối tượng: trả danh sách `LazyI18nString` (dòng 473–479).
-  - **R4.** JSON không phải danh sách, hoặc danh sách có phần tử không phải đối tượng, hoặc không phải JSON: rơi vào nhánh dự phòng (dòng 480–482).
-  - **R5.** Nhánh dự phòng: tách nội dung theo dòng, bỏ khoảng trắng và dòng rỗng (dòng 481–482).
-- **Ghi chú:** các lệnh `raise TypeError` ở dòng 476 và 478 được dùng như luồng điều khiển nội bộ, và đã có chú thích noqa tương ứng.
+### U380 `SubmissionDelete.action_object_name`
+`orga/views/submission.py:330-334` · thuộc tính · CC 2
 
----
+**Input**
 
-### #111 `SubmissionInfoForm._prefill_initial` — `submission/interfaces/forms/submission.py:78-94` (CC 10)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.use_confirm_dialog` | self | bool | True; False |
+| tiêu đề bài | DB | str | — |
 
-- **Mục đích:** Điền giá trị mặc định cho loại bài, track, và ngôn ngữ nội dung của bài mới hoặc bài thiếu thông tin. Thay đổi trực tiếp `initial`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có bài, hoặc bài chưa có loại bài: chọn loại bài theo thứ tự ưu tiên: loại bài đầu tiên của mã truy cập, giá trị khởi tạo có sẵn, loại bài mặc định của CfP (dòng 82–90).
-  - **R2.** Bài mới có mã truy cập: track là track đầu tiên của mã (dòng 91–92).
-  - **R3.** Bài chưa có ngôn ngữ nội dung: dùng ngôn ngữ của sự kiện (dòng 93–94).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| True | Tiêu đề bài |
+| False | `""` |
 
-### Ghi chú chung của đợt
+---
 
-- Trong đợt này có hai hàm dùng luồng điều khiển bằng ngoại lệ (`clean_options`) và một hàm có chú thích "đánh dấu phòng thủ" (`PreferencesView.post` ở đợt 20). Cả hai đều được ghi lại trong đặc tả tương ứng.
-- Các hàm thuộc `create_test_event` chỉ dùng để sinh dữ liệu thử, không phải logic nghiệp vụ.
+<a id="u381"></a>
 
-## Đợt 22 — 4 unit CC 11–12 còn lại trong mẫu 400
+### U381 `UserForm.__init__`
+`person/interfaces/forms/auth.py:281-303` · phương thức · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `request`, `hide_login`, `hide_register`, `no_buttons`, `password_reset_link`, `success_url` | tham số | — | — |
+| `orga` | tham số | bool | True; False (mặc định) |
+| `event` | kwargs | — | có (bị bỏ); không |
 
-### #72 `SessionMiddleware.process_response` — `common/middleware/domains.py:29-69` (CC 12)
+**Output**: form đăng nhập / đăng ký
 
-- **Mục đích:** Ghi cookie phiên sau khi xử lý request: xóa cookie khi phiên rỗng, hoặc lưu phiên và gửi lại cookie khi phiên đã đổi.
-- **Đầu vào:** `request`, `response`.
-- **Đầu ra:** `response` đã chỉnh sửa.
-- **Tác dụng phụ:** có thể xóa cookie, thêm header `Vary`, lưu phiên, đặt cookie.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đọc các thuộc tính phiên `accessed`, `modified`, `empty`. Thiếu thuộc tính (không phải phiên): trả response không đổi (dòng 30–35).
-  - **R2.** Cookie phiên có trong request và phiên rỗng: xóa cookie và trả ngay (dòng 39–41).
-  - **R3.** Phiên đã truy cập: thêm `Vary: Cookie` (dòng 42–43).
-  - **R4.** Phiên đã đổi, hoặc cấu hình lưu mỗi request: tính `max_age` và `expires`. Phiên không hết hạn khi đóng trình duyệt thì để `None` (dòng 44–50).
-  - **R5.** Status khác 500: lưu phiên. Nếu lưu lỗi `UpdateError` thì tạo phiên mới (dòng 53–57). Status 500 không lưu phiên (dòng 52–53).
-  - **R6.** Đặt cookie phiên với các tham số: `max_age`, `expires`, domain, path, `secure` theo scheme, `httponly`, `samesite` (dòng 58–68).
-  - **R7.** Trả response (dòng 69).
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Lưu các tùy chọn hiển thị; `is_registration = False` |
+| `orga` = False | Không có trường `keep_logged_in` |
+| `orga` = True | Có trường `keep_logged_in` |
 
 ---
 
-### #73 `LogMixin.get_instance_data` — `common/models/mixins.py:128-169` (CC 12)
+<a id="u382"></a>
 
-- **Mục đích:** Lấy giá trị các trường của đối tượng để so sánh khi ghi nhật ký thay đổi. Bỏ qua trường tự cập nhật, trường nhạy cảm, và trường nhị phân.
-- **Đầu ra:** dict `{tên_trường: giá_trị_đã_chuẩn_hóa}`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bỏ các trường trong `excluded_fields` (`created`, `updated`, `is_active`, `last_login`, `user`, `event`, `code`), các trường nhạy cảm, trường có `thumbnail` trong tên, và trường `auto_now` hoặc `auto_now_add` (dòng 146–154).
-  - **R2.** Khóa ngoại: lưu giá trị khóa (attname) (dòng 156–158).
-  - **R3.** `FileField`: lưu tên file, hoặc `None` (dòng 163–164).
-  - **R4.** `UUIDField`: lưu chuỗi UUID, hoặc `None` (dòng 165–166).
-  - **R5.** Còn lại: chuẩn hóa bằng `serialize_log_value` (dòng 167–168).
-  - **R6.** Trả dict (dòng 169).
-- **Ghi chú:** theo docstring, hàm không xử lý quan hệ nhiều-nhiều.
+### U382 `SpeakerProfileForm.clean_locale`
+`person/interfaces/forms/profile.py:155-156` · phương thức · CC 2
 
----
+**Input**
 
-### #75 `log_initial` — `common/text/console.py:91-136` (CC 12)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `locale` | form | str | rỗng / thiếu; có |
 
-- **Mục đích:** In khối thông tin khởi động của pretalx ra terminal: phiên bản, file cấu hình, cơ sở dữ liệu, log, Python, mã nguồn, plugin, và cảnh báo chế độ phát triển.
-- **Đầu ra:** không (in ra màn hình).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chạy với quyền root (`geteuid() == 0`): in cảnh báo đậm. Lỗi khi không có `geteuid` (không phải Unix) bị bỏ qua (dòng 92–94).
-  - **R2.** Không có `CONFIG_FILES`: thoát, không in (dòng 96–98). Cấu hình thử nghiệm không in gì.
-  - **R3.** Lấy tên cơ sở dữ liệu và backend từ phần sau dấu chấm của `ENGINE` (dòng 100–101).
-  - **R4.** Dựng sáu dòng cơ bản: phiên bản (đậm), cấu hình, cơ sở dữ liệu, log, Python, mã nguồn (dòng 103–110).
-  - **R5.** Có plugin: ngắt dòng danh sách plugin theo độ rộng 92. Dòng đầu có nhãn, các dòng sau thụt lề 11 khoảng trắng (dòng 111–114).
-  - **R6.** Chế độ DEBUG: thêm dòng cảnh báo đậm "DEVELOPMENT MODE, DO NOT USE IN PRODUCTION!" (dòng 115–116).
-  - **R7.** Căn logo ASCII bên trái các dòng. Logo ngắn hơn số dòng thì thêm dòng trống (dòng 117–130).
-  - **R8.** Tính độ rộng hộp, in từng dòng trong hộp (dòng 132–136).
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Có giá trị | Giá trị đó |
+| Rỗng | `None` |
 
-### #94 `shortlink_view` — `common/views/shortlink.py:18-46` (CC 11)
+---
 
-- **Mục đích:** Trang đích cho mã ngắn (`/…/code`): chuyển người dùng tới trang phù hợp với quyền của họ, cho bài, hồ sơ diễn giả, hoặc tài khoản. Không có gì phù hợp thì 404.
-- **Đầu ra:** `HttpResponseRedirect`, hoặc `Http404`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Bài có mã: nếu người dùng có quyền liệt kê bài của ban tổ chức, chuyển tới trang quản lý bài. Nếu có quyền xem bài công khai, chuyển tới trang công khai (dòng 19–24).
-  - **R2.** Lấy các hồ sơ diễn giả có mã, mới nhất trước (dòng 25–29).
-  - **R3.** Với mỗi hồ sơ, theo thứ tự:
-    - có tài khoản và người dùng là quản trị viên của tài khoản đó: trang quản trị tài khoản (dòng 30–34);
-    - người dùng có quyền liệt kê hồ sơ của ban tổ chức: trang quản lý hồ sơ (dòng 35–36);
-    - hồ sơ là của chính người dùng: trang người dùng trong sự kiện (dòng 37–38).
-  - **R4.** Với mỗi hồ sơ, nếu người dùng có quyền xem hồ sơ công khai: trang công khai của diễn giả (dòng 39–41).
-  - **R5.** Tài khoản có mã này: nếu người dùng là quản trị viên của tài khoản, chuyển tới trang quản trị (dòng 42–45).
-  - **R6.** Không có gì khớp: 404 (dòng 46).
+<a id="u383"></a>
 
----
+### U383 `ProfilePictureMixin.avatar_url`
+`person/models/picture.py:41-50` · thuộc tính (cached) · CC 2
 
-### Ghi chú
+**Input**
 
-- Hai hàm `SessionMiddleware.process_response` và `shortlink_view` có thứ tự kiểm tra quan trọng: `process_response` xóa cookie trước khi xem xét lưu phiên; `shortlink_view` kiểm tra quyền quản trị trước quyền liệt kê.
-- Trong `shortlink_view`, vòng lặp đầu tiên có thể chuyển hướng ngay trên một hồ sơ, nên hồ sơ sau trong danh sách không được xét ở vòng này.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ảnh đại diện | DB | `ProfilePicture` hoặc `None` | có; không |
 
-## Đợt 23 — 4 unit CC 12–13 trong mẫu 400
+**Output**
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
+| Điều kiện | Kết quả |
+|---|---|
+| Có ảnh | URL avatar tương đối của ảnh |
+| Không | `None` |
 
 ---
 
-### #59 `draw_dt_line` — `agenda/views/ascii.py:127-182` (CC 13)
+<a id="u384"></a>
 
-- **Mục đích:** Vẽ một dòng thời gian của lịch ASCII: nhãn giờ (nếu là vạch chia giờ), và các ô của từng phòng với đường nối giữa các phòng.
-- **Đầu vào:** `dt`, `is_tick`, `starting_events`, `running_events`, `ending_events` (dict theo phòng), `rooms`, `col_width`, `cards_by_id`.
-- **Đầu ra:** chuỗi một dòng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Phần đầu: nhãn `HH:MM --` nếu là vạch chia giờ, không thì 8 khoảng trắng. Ký tự lấp là `-` cho vạch chia, khoảng trắng cho dòng khác (dòng 137–138).
-  - **R2.** Phòng đầu tiên: nếu có sự kiện bắt đầu hoặc kết thúc, vẽ ký tự phân cách rồi `LR` lặp theo độ rộng cột. Nếu có sự kiện đang chạy, vẽ `UD` và thẻ của sự kiện. Còn lại: lấp đầy (dòng 140–150).
-  - **R3.** Với mỗi cặp phòng liền kề: lấy ký tự nối bằng `get_line_parts`. Phòng sau có sự kiện đang chạy: thêm thẻ của sự kiện. Phòng sau có bắt đầu hoặc kết thúc: thêm `LR`. Còn lại: lấp đầy (dòng 152–171).
-  - **R4.** Phòng cuối: có bắt đầu hoặc kết thúc thì ký tự phân cách, có sự kiện đang chạy thì `UD`, còn lại thì lấp đầy (dòng 173–181).
-  - **R5.** Ghép các phần thành chuỗi (dòng 182).
-- **Ghi chú:** `next(...)` lấy thẻ tiếp theo từ một iterator theo sự kiện. Nếu iterator đã cạn, sẽ có lỗi `StopIteration`. Hàm không kiểm tra điều này.
+### U384 `validate_username`
+`person/models/user.py:63-69` · hàm · CC 2
 
----
+**Input**
 
-### #61 `RequestRequire.__init__` — `cfp/forms.py:103-158` (CC 13)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str | văn bản thường (kể cả `<`, `>` đơn lẻ); có Markdown / HTML |
 
-- **Mục đích:** Áp cấu hình ban tổ chức cho các trường của form CfP: hiển thị, bắt buộc, giới hạn độ dài, và giới hạn số thẻ. Lớp dùng chung cho form người nộp và form ban tổ chức.
-- **Tiền điều kiện:** `self.event.cfp` có `settings`, `fields`, `tag_limits`; `Meta.request_require` là iterable các khóa.
-- **Tác dụng phụ:** xóa trường, đổi `required`, `widget.is_required`, `widget.attrs`, `validators`, `help_text`, và thuộc tính `original_help_text`, `added_help_text`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `count_in` lấy từ `count_length_in` của cấu hình (dòng 105).
-  - **R2.** Với mỗi khóa trong `request_require`: `visibility` lấy từ cấu hình CfP, mặc định từ `default_fields()[key]` (dòng 107–109).
-  - **R3.** `visibility == "do_not_ask"`: xóa trường (dòng 110–111).
-  - **R4.** Trường có trong form: `required` là `True` khi `visibility == "required"`, và `widget.is_required` đồng bộ theo (dòng 112–114).
-  - **R5.** Lấy `min_length` và `max_length` từ cấu hình của trường (dòng 115–116).
-  - **R6.** Có min hoặc max: đặt `data-minlength` và `data-maxlength` khi truthy, đặt `data-count-in`, thêm validator `validate_field_length` (dòng 117–130). Đặt `original_help_text` nếu chưa có, đặt `added_help_text`, và ghép `help_text` (dòng 131–137).
-  - **R7.** Trường `tags` (dòng 138): được xử lý độc lập với `request_require`. Dù `tags` có nằm trong danh sách hay không, nếu trường có trong form thì luôn lấy `tag_limits`. Có min hoặc max: thêm validator `validate_tag_count`, đặt `added_help_text` và `help_text` có `.strip()` (dòng 139–156). Không có giới hạn nhưng có `original_help_text`: khôi phục `help_text` gốc (dòng 157–158).
-- **Trường hợp biên:**
-  - Dòng 107 gọi `default_fields()[key]` như đối số mặc định của `dict.get`. Biểu thức này được tính trước khi tra cứu, nên `KeyError` xảy ra khi khóa không có trong `default_fields()`, ngay cả khi khóa đó đã có trong `cfp.fields`.
-  - Trường không có trong form (`self.fields.get(key)` trả `None`): bỏ qua toàn bộ R4–R6.
-  - Dòng 136 không `.strip()`, nên `help_text` có khoảng trắng đầu khi `original_help_text` rỗng.
+**Output**
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Render Markdown (bỏ `<p>`, giải mã thực thể) khác giá trị gốc | `ValidationError` "Your username must not contain HTML or other markup." |
+| Còn lại | `None` |
 
-### #76 `update_check` — `common/update_check.py:65-118` (CC 12)
+---
 
-- **Mục đích:** Tác vụ định kỳ: gửi dữ liệu telemetry ẩn danh tới máy chủ pretalx để kiểm tra có bản cập nhật, và thông báo qua email khi có kết quả mới.
-- **Đầu ra:** không.
-- **Tác dụng phụ:** ghi `update_check_id`, `update_check_last`, `update_check_result`, `update_check_result_warning` vào cài đặt toàn cục; có thể gửi email thông báo; gửi HTTP POST.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Kiểm tra cập nhật đang tắt: thoát (dòng 68–69).
-  - **R2.** Chưa có mã kiểm tra: tạo mã UUID (dòng 71–72).
-  - **R3.** Chạy bằng `runserver` hoặc `devserver`: ghi kết quả `development`, ghi thời điểm, rồi thoát (dòng 74–77).
-  - **R4.** Dựng payload: mã, phiên bản, phiên bản Python, thông tin cơ sở dữ liệu, số sự kiện tổng và công khai, danh sách plugin và phiên bản (dòng 79–92).
-  - **R5.** Gửi POST tới máy chủ với timeout 30 giây và không thử lại. Lỗi `HTTPError`: ghi thời điểm và kết quả `unavailable`, thoát (dòng 93–104).
-  - **R6.** Ghi thời điểm kiểm tra. Mã HTTP khác 200: ghi kết quả `http_error`, thoát (dòng 106–109).
-  - **R7.** Đọc JSON trả về. Có cập nhật nếu phiên bản pretalx hoặc một plugin có `updatable` (dòng 111–114). Ghi cờ cảnh báo (dòng 115).
-  - **R8.** Có cập nhật và kết quả khác kết quả trước: gửi email thông báo (dòng 116–117).
-  - **R9.** Ghi kết quả mới (dòng 118).
+<a id="u385"></a>
 
----
+### U385 `User.get_initials`
+`person/models/user.py:204-205` · phương thức · CC 2
 
-### #84 `ReviewScoreCategoryForm.clean` — `submission/interfaces/forms/review.py:196-219` (CC 12)
+**Input**
 
-- **Mục đích:** Kiểm tra không có hai điểm giống nhau trong cùng một hạng mục review.
-- **Đầu ra:** `cleaned_data`. Lỗi được gắn vào các trường có điểm trùng, và lỗi chung.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Các trường `value_<id>` của nhãn mới không có nhãn tương ứng bị loại khỏi việc kiểm tra (dòng 198–202).
-  - **R2.** Lấy giá trị các trường `value_*` không rỗng và không nằm trong danh sách loại ở R1 (dòng 203–209).
-  - **R3.** Tìm các giá trị xuất hiện từ hai lần trở lên (dòng 210–212).
-  - **R4.** Có giá trị trùng: thêm lỗi "A score cannot be used twice in the same review category." vào từng trường có giá trị trùng, và thêm một lỗi chung (dòng 213–218).
-  - **R5.** Trả `cleaned_data` (dòng 219).
-- **Trường hợp biên:** giá trị `None` không được tính là trùng, vì bị loại ở điều kiện lọc.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tên hiển thị | self | str | rỗng; 1 từ; 2 từ; ≥ 3 từ |
 
-## Đợt 24 — 4 unit CC 13–14 còn lại trong mẫu 400
+**Output**: str in hoa
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Rỗng | `""` |
+| Còn lại | Ký tự đầu của tối đa 2 từ đầu, in hoa |
 
 ---
 
-### #51 `get_font_css` — `common/fonts.py:63-101` (CC 14)
+<a id="u386"></a>
 
-- **Mục đích:** Sinh CSS cho font tùy chỉnh mà sự kiện đã chọn: các quy tắc `@font-face` và ghi đè biến CSS cho tiêu đề và văn bản.
-- **Đầu vào:** `event`.
-- **Đầu ra:** chuỗi CSS, hoặc `""` khi không có font tùy chỉnh nào được chọn.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không chọn font tiêu đề và font văn bản: `""` (dòng 72–73).
-  - **R2.** Không có font nào có sẵn: `""` (dòng 76–77).
-  - **R3.** Lấy các font đã chọn có trong danh sách font có sẵn. Không có font nào hợp lệ: `""` (dòng 79–86).
-  - **R4.** Sinh quy tắc `@font-face` cho các font đã chọn bằng `get_font_definitions`. Có kết quả thì thêm vào (dòng 88–91).
-  - **R5.** Tạo biến `--font-family-title` từ font tiêu đề, và `--font-family` từ font văn bản, mỗi biến có font dự phòng `var(--font-fallback)` (dòng 93–98).
-  - **R6.** Gói biến trong `:root { … }` và ghép với phần `@font-face` (dòng 99–101).
-- **Trường hợp biên:** chỉ chọn một trong hai font: chỉ có một biến được sinh, `:root` vẫn được tạo.
+### U386 `active_schedule_pks`
+`schedule/domain/room.py:35-39` · hàm · CC 2
 
----
+**Input**
 
-### #52 `process_image` — `common/image.py:124-184` (CC 14)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| lịch hiện tại của `event` | DB | `Schedule` hoặc `None` | không có; có |
 
-- **Mục đích:** Xử lý ảnh vừa tải lên: giảm kích thước, bỏ metadata, chuyển sang WebP, và tạo thumbnail nếu cần. Ảnh không đọc được thì xóa, trừ khi lỗi tải.
-- **Đầu vào:** `image` (file trường ảnh); `generate_thumbnail=False`.
-- **Đầu ra:** không.
-- **Tác dụng phụ:** ghi file ảnh đã xử lý; có thể xóa file ảnh và thumbnail, cập nhật bản ghi; ghi log khi lỗi.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lỗi khi tải ảnh: ghi log và giữ nguyên file, vì không xóa dữ liệu người dùng (dòng 130–136).
-  - **R2.** Ảnh tải được nhưng rỗng hoặc không đúng định dạng cho phép (`img` là giá trị falsy):
-    - trường không phải `ImageField`: thoát (dòng 138–139);
-    - ngược lại: xóa file ảnh và các thumbnail có trong bản ghi, rồi lưu bản ghi với các trường đã xóa. Lỗi khi xóa được ghi log (dòng 141–161).
-  - **R3.** Giảm kích thước trước, theo `IMAGE_DEFAULT_MAX_WIDTH` và `IMAGE_DEFAULT_MAX_HEIGHT`. Nếu hướng EXIF là 5, 6, 7 hoặc 8 (ảnh xoay 90 độ) thì đổi chiều giới hạn (dòng 164–167).
-  - **R4.** Thu nhỏ ảnh theo giới hạn, rồi xoay theo EXIF và xóa thông tin xoay (dòng 168–169).
-  - **R5.** Đường dẫn đích có đuôi `.webp`. Lưu ảnh dạng WebP vào trường qua `_save_image_as_webp` (dòng 172–176). Nếu hàm trả `False` (file đã bị thay bằng ảnh khác trong lúc xử lý): thoát (dòng 176–177).
-  - **R6.** Đường dẫn đích khác đường dẫn gốc: xóa file gốc, lỗi bị bỏ qua (dòng 178–180).
-  - **R7.** Yêu cầu tạo thumbnail: tạo thumbnail cho mọi kích thước từ ảnh đã xử lý (dòng 182–184).
-- **Trường hợp biên:** ảnh gốc đã là `.webp` thì đường dẫn đích bằng đường dẫn gốc, không xóa file.
+**Output**: list pk
 
+| Điều kiện | Kết quả |
+|---|---|
+| Có lịch hiện tại | `[pk lịch nháp, pk lịch hiện tại]` |
+| Không | `[pk lịch nháp]` |
+
 ---
 
-### #65 `EventDashboardView.get_context_data` — `orga/views/dashboard.py:314-466` (CC 13)
+<a id="u387"></a>
 
-- **Mục đích:** Dựng dữ liệu cho bảng điều khiển sự kiện: các ô thống kê (theo thời gian, bài, diễn giả, email, review, plugin), kiểm tra kích hoạt, và các mục cần chú ý.
-- **Đầu ra:** dict ngữ cảnh với `tiles`, `running_day`, `running_day_total` (nếu đang diễn ra), `activation_blockers`, `attention_items`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Quyền: cập nhật sự kiện, và cập nhật bài của ban tổ chức (dòng 325–328). Ô CfP được dựng bằng `get_cfp_tiles` (dòng 329–331).
-  - **R2.** Trước ngày bắt đầu: thêm ô đếm ngược số ngày đến khi bắt đầu, ưu tiên 10 (dòng 332–342). Sau ngày kết thúc: thêm ô số ngày kể từ khi kết thúc, ưu tiên 80 (dòng 343–353). Đang diễn ra và ngày bắt đầu khác ngày kết thúc: thêm `running_day` và `running_day_total` (dòng 354–356).
-  - **R3.** Đếm bài theo trạng thái: tổng bài có slot, được chấp nhận, đã xác nhận, bị từ chối, tổng bài, bài có trạng thái chờ (dòng 358–371).
-  - **R4.** Có slot hoặc có bài được chấp nhận: thêm ô "sessions", với số lượng bằng số slot, hoặc bằng số chấp nhận cộng xác nhận nếu không có slot. Ưu tiên 55, có chú giải hai mục (dòng 372–399).
-  - **R5.** Có bài: thêm ô "proposals", ưu tiên 60, có chú giải được chấp nhận và bị từ chối (dòng 400–424).
-  - **R6.** Có diễn giả: thêm ô "speakers", ưu tiên 56. Không có diễn giả: thêm ô "submitters" (người nộp, kể cả chưa có tài khoản), ưu tiên 60 (dòng 425–444).
-  - **R7.** Luôn thêm ô số email đã gửi, ưu tiên 80 (dòng 445–453).
-  - **R8.** Thêm ô review và ô plugin, rồi sắp xếp theo `priority`, mặc định 100 khi thiếu (dòng 454–456).
-  - **R9.** Kiểm tra kích hoạt (`activation_blockers`) chỉ khi có quyền cập nhật sự kiện và sự kiện chưa công khai (dòng 457–461).
-  - **R10.** Các mục cần chú ý lấy từ số bài chờ và số bài được chấp nhận (dòng 462–465).
-- **Ghi chú:** dòng 456 dùng `tile.get("priority") or 100`. Giá trị ưu tiên `0` (falsy) sẽ được coi như 100. Chú thích ở dòng 317 mô tả ô "go-live" có ưu tiên 0, nên cần kiểm tra xem có ô nào thực sự đặt ưu tiên 0 hay không.
+### U387 `Schedule.previous_schedule`
+`schedule/models/schedule.py:113-118` · thuộc tính (cached) · CC 2
 
----
+**Input**
 
-### #67 `SubmissionOrgaForm._configure_attendee_signup_required` — `submission/interfaces/forms/submission.py:419-454` (CC 13)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `self.published` | self | datetime hoặc `None` | `None` (lịch nháp); có |
+| các lịch khác của sự kiện | DB | list | rỗng; có (phát hành trước / sau) |
 
-- **Mục đích:** Cấu hình trường "đăng ký khán giả bắt buộc" của bài: ẩn khi tính năng tắt, và đặt nhãn cùng giá trị khởi tạo theo trạng thái bài.
-- **Tác dụng phụ:** xóa trường, đổi `choices` và `initial`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tính năng `attendee_signup` tắt: xóa trường và thoát (dòng 420–422).
-  - **R2.** Không có trường: thoát (dòng 423–425).
-  - **R3.** Xác định kế thừa: bài được coi là yêu cầu đăng ký nếu track hoặc loại bài của bài yêu cầu đăng ký (dòng 428–434).
-  - **R4.** Nhãn của lựa chọn mặc định hiển thị giá trị kế thừa, ví dụ "Default (currently: Requires signup)" (dòng 435–437).
-  - **R5.** Lựa chọn: `unknown` (mặc định), `true`, `false` (dòng 438–442).
-  - **R6.** Bài đã lưu và có giá trị `True`: khởi tạo `"true"`. Bài đã lưu và có giá trị `False`: khởi tạo `"false"` (dòng 443–452).
-  - **R7.** Các trường hợp còn lại (bài mới, hoặc giá trị `None`): khởi tạo `"unknown"` (dòng 453–454).
+**Output**: `Schedule` hoặc `None`
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Lịch đã phát hành | Lịch khác phát hành trước nó, mới nhất |
+| Lịch nháp | Lịch khác phát hành mới nhất |
+| Không có lịch phù hợp | `None` |
 
-### Ghi chú chung
+---
 
-- `process_image` (#52) và `get_font_css` (#51) đều có nhánh xử lý lỗi hoặc dữ liệu rỗng sớm. Chúng được đặc tả theo thứ tự xuất hiện trong thân hàm.
-- `get_context_data` của bảng điều khiển (#65) là hàm tổng hợp nhiều truy vấn đếm. Mỗi ô có thể thêm hoặc không thêm tùy điều kiện dữ liệu, nên việc kiểm thử cần chuẩn bị dữ liệu cho từng nhánh.
+<a id="u388"></a>
 
-## Đợt 25 — 3 unit CC 14 trong mẫu 400
+### U388 `TalkSlot.event`
+`schedule/models/slot.py:156-158` · thuộc tính (cached) · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bài của slot | DB | `Submission` hoặc `None` | có; không |
 
-### #53 `EventDashboardView.get_attention_items` — `orga/views/dashboard.py:205-297` (CC 14)
+**Output**
 
-- **Mục đích:** Tạo danh sách các việc cần ban tổ chức chú ý trên bảng điều khiển.
-- **Đầu vào:** `can_change_settings`, `counts` (dict có `pending` và `accepted`).
-- **Đầu ra:** danh sách dict mục, mỗi mục có `text`, `url`, `action`, và tùy chọn `count`, `warning`, `type`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Có quyền cập nhật cài đặt và sự kiện chưa công khai: thêm mục `live` (dòng 208–209).
-  - **R2.** Có quyền cập nhật cài đặt và CfP đang mở: lấy chặn do mã truy cập (dòng 210–214).
-    - Chặn `track` (mọi track đều yêu cầu mã): cảnh báo, liên kết tới trang track (dòng 215–225).
-    - Chặn khác: cảnh báo, liên kết tới trang loại bài (dòng 226–236).
-  - **R3.** Có bài đang chờ review của người dùng (`reviews_missing`): thêm mục với số đếm và liên kết review (dòng 237–249).
-  - **R4.** Có bài có thay đổi chờ (`pending`): thêm mục, liên kết tới danh sách bài lọc theo mọi trạng thái chờ không phải nháp (dòng 250–267).
-  - **R5.** Có bài được chấp nhận nhưng chưa xác nhận (`accepted`): thêm mục (dòng 268–281).
-  - **R6.** Người dùng có quyền liệt kê thư trong hộp thư đi, và có thư đang chờ: thêm mục (dòng 282–296).
-  - **R7.** Trả danh sách (dòng 297).
+| Điều kiện | Kết quả |
+|---|---|
+| Có bài | Sự kiện của bài |
+| Không | Sự kiện của lịch |
 
 ---
-
-### #54 `UserSettings.post` — `orga/views/person.py:81-128` (CC 14)
 
-- **Mục đích:** Xử lý các form trên trang cài đặt người dùng. Mỗi lần chỉ xử lý một form, theo thứ tự ưu tiên.
-- **Đầu ra:** `redirect` về trang thành công, hoặc kết quả `get` khi không nhánh nào khớp.
-- **Tác dụng phụ:** đổi thông tin đăng nhập, hồ sơ, token API; ghi nhật ký; đặt thông báo.
-- **Quy tắc nghiệp vụ:** các nhánh được kiểm tra theo thứ tự, nhánh đầu tiên khớp được thực hiện.
-  - **R1.** `form == cancel_email_change`: hủy yêu cầu đổi email, báo thành công (dòng 82–84).
-  - **R2.** Form đăng nhập được gửi và hợp lệ: lưu. Báo thành công. Nếu có yêu cầu đổi email, báo đã gửi email xác nhận (dòng 85–93).
-  - **R3.** Form hồ sơ được gửi và hợp lệ: lưu, báo thành công, ghi nhật ký `pretalx.user.profile.update` (dòng 94–97).
-  - **R4.** Form token được gửi, người dùng là ban tổ chức nào đó, và form hợp lệ: tạo token. Hiển thị token mới một lần, kèm lời nhắc lưu lại. Ghi nhật ký `pretalx.user.token.create` (dòng 98–113).
-  - **R5.** Có `tokenupgrade` (giá trị không rỗng) trong POST (dòng 114): tìm token của người dùng. Nếu có token: nâng cấp và báo thành công (dòng 115–118). Nếu không có token: không báo gì, nhánh vẫn khớp và không đi tới R7.
-  - **R6.** Có `revoke` (giá trị không rỗng) trong POST (dòng 119): tìm token của người dùng trong phạm vi không bị giới hạn sự kiện. Nếu có token: thu hồi và báo thành công (dòng 120–124). Nếu không có token: không báo gì, nhánh vẫn khớp.
-  - **R7.** Không nhánh nào khớp: không có form nào được gửi, hoặc form được gửi nhưng không hợp lệ, và không có `tokenupgrade` hoặc `revoke`: báo lỗi lưu thay đổi, render lại trang (dòng 125–127).
-  - **R8.** Các nhánh khớp đều chuyển hướng về URL thành công (dòng 128), kể cả khi R5 hoặc R6 không tìm thấy token.
-- **Trường hợp biên:**
-  - `tokenupgrade` hoặc `revoke` với token không tồn tại: không có thông báo, vẫn chuyển hướng. Không rơi vào R7, nên người dùng không thấy lỗi nào.
-  - Form đăng nhập được gửi nhưng không hợp lệ: chuỗi `elif` tiếp tục xét nhánh hồ sơ (R3) rồi các nhánh sau. Nếu không nhánh nào khớp thì rơi vào R7.
-- **Ghi chú:** hành vi "không báo gì khi token không tồn tại" được ghi nhận từ mã (dòng 116–124), nhưng chưa rõ đây là thiết kế hay thiếu sót. Cần xác nhận với nhóm.
+<a id="u389"></a>
 
----
+### U389 `TalkSlot.frab_slug`
+`schedule/models/slot.py:232-241` · thuộc tính (cached) · CC 2
 
-### #58 `apply_uploaded_options` — `submission/domain/question.py:42-90` (CC 14)
+**Input**
 
-- **Mục đích:** Áp danh sách lựa chọn tải lên cho câu hỏi: thay toàn bộ, hoặc cập nhật theo khóa (thêm lựa chọn mới, đổi vị trí lựa chọn cũ).
-- **Đầu vào:** bắt buộc từ khóa `question`, `options`, `replace`.
-- **Tác dụng phụ:** xóa hoặc tạo lựa chọn và câu trả lời; cập nhật vị trí.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có lựa chọn: thoát (dòng 45–46).
-  - **R2.** `replace` đúng: trong transaction, xóa mọi câu trả lời và lựa chọn của câu hỏi, rồi tạo lại các lựa chọn với vị trí từ 1 (dòng 48–54). Câu trả lời hiện có bị xóa cùng với lựa chọn.
-  - **R3.** `replace` sai. Xác định `use_i18n`: lựa chọn đầu tiên là i18n và sự kiện đa ngôn ngữ (dòng 57).
-  - **R4.** Không dùng i18n: chuẩn hóa lựa chọn thành chuỗi theo ngôn ngữ mặc định của sự kiện, để so khớp (dòng 60–64). Dùng i18n: khóa là chuỗi của lựa chọn hiện có (dòng 58–59).
-  - **R5.** Với mỗi lựa chọn mới theo thứ tự: nếu khóa chưa có thì xếp vào danh sách tạo mới với vị trí `index + 1`. Nếu đã có mà vị trí khác, đổi vị trí và xếp vào danh sách cập nhật (dòng 68–76).
-  - **R6.** Có lựa chọn mới: sinh mã định danh duy nhất cho số lượng đó, tạo đối tượng lựa chọn (dòng 78–88).
-  - **R7.** Lưu hàng loạt lựa chọn mới (`bulk_create`) và cập nhật vị trí (`bulk_update`) (dòng 89–90). Danh sách rỗng không gây lỗi.
-- **Trường hợp biên:** lựa chọn không đổi thứ tự và không mới: không có thao tác ghi.
-- **Ghi chú:** với `replace=True`, mã xóa cả câu trả lời hiện có (dòng 48–54). Đặc tả chỉ mô tả hành vi theo mã.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| tiêu đề bài | DB | str | có ký tự Latin / có dấu; chỉ ký tự không ASCII hoặc ký tự đặc biệt |
+| slug sự kiện, pk bài, hậu tố slot | DB | — | — |
 
-## Đợt 26 — 3 unit CC 15–16 còn lại trong mẫu 400
+**Output**: str
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Tiêu đề sau khi làm sạch (khoảng trắng → `-`, chữ thường, bỏ dấu / ký tự không hợp lệ, bỏ `-` hai đầu) khác rỗng | `<slug>-<pk><hậu tố>-<tiêu đề>` |
+| Rỗng | `<slug>-<pk><hậu tố>` |
 
 ---
 
-### #39 `talk_card` — `agenda/views/ascii.py:41-108` (CC 16)
+<a id="u390"></a>
 
-- **Mục đích:** Sinh các dòng ASCII của một thẻ bài trong lịch văn bản: tiêu đề (cắt có dấu `…` nếu dài), tên diễn giả, mã ngôn ngữ, và các dòng trống để lấp đủ chiều cao thẻ.
-- **Đầu vào:** `talk` (slot có `duration`, `submission` hoặc `description`); `col_width`.
-- **Đầu ra:** generator các chuỗi dòng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Tiêu đề: lấy tiêu đề bài, hoặc mô tả slot nếu không có bài. Loại ký tự điều khiển, ngắt theo độ rộng `col_width - 4` (dòng 42–49).
-  - **R2.** Chiều cao `height = duration // 5 - 1`. Số dòng tiêu đề tối đa: 1 nếu chiều cao ≤ 5, không thì `height - 4` (dòng 50, 53).
-  - **R3.** Quá số dòng tối đa: giữ các dòng đầu, nối phần dư vào dòng cuối, cắt và thêm `…` (dòng 54–60).
-  - **R4.** Chiều cao còn lại sau tiêu đề. Nếu ≤ 3 và có bài: tên diễn giả và mã ngôn ngữ nằm cùng một dòng (dòng 62–63).
-  - **R5.** Tên diễn giả được cắt theo độ rộng (trừ 4 nếu ghép chung dòng), thêm `…` nếu dài hơn (dòng 64–72).
-  - **R6.** Chiều cao > 4: dòng trống đầu thẻ (dòng 74–76).
-  - **R7.** Mỗi dòng tiêu đề được in đậm, đệm đến độ rộng (dòng 77–79).
-  - **R8.** Còn lại chiều cao sau tiêu đề > 2: dòng trống (dòng 80–82).
-  - **R9.** Có tên diễn giả và ghép chung: một dòng tên và mã ngôn ngữ (dòng 83–89). Không ghép: dòng tên; nếu còn chiều cao > 4 thì thêm dòng trống; rồi dòng mã ngôn ngữ căn phải (dòng 90–100).
-  - **R10.** Không có tên diễn giả nhưng có bài: chỉ dòng mã ngôn ngữ căn phải (dòng 101–106).
-  - **R11.** Đệm dòng trống cho đủ chiều cao (dòng 107–108).
-- **Trường hợp biên:** slot không có bài và không có tên: không có dòng diễn giả hay ngôn ngữ.
+### U390 `talks_for_event`
+`submission/domain/queries/submission.py:178-185` · hàm · CC 2
 
----
+**Input**
 
-### #45 `activitylog_object_parts` — `common/log.py:504-560` (CC 15)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| lịch hiện tại của `event` | DB | `Schedule` hoặc `None` | có; không |
 
-- **Mục đích:** Lấy phần hiển thị của một dòng nhật ký hoạt động: nhãn loại đối tượng, URL, và văn bản liên kết, theo loại đối tượng được ghi nhật ký.
-- **Đầu vào:** `activitylog` (có `content_object`).
-- **Đầu ra:** bộ ba `(text, url, link_text)`.
-- **Quy tắc nghiệp vụ:** các loại được kiểm tra theo thứ tự; loại đầu tiên khớp được dùng.
-  - **R1.** Bài: URL ban tổ chức của bài, tiêu đề đã escape, nhãn từ `_submission_label_text` (dòng 508–511).
-  - **R2.** Nhận xét bài: URL phần nhận xét của bài với neo `#comment-<pk>`, tiêu đề bài, nhãn của bài (dòng 512–518).
-  - **R3.** Review: URL review của bài, tiêu đề bài, nhãn của bài (dòng 519–522).
-  - **R4.** Câu hỏi: URL câu hỏi, nội dung câu hỏi đã escape, nhãn "Custom field" (dòng 523–526).
-  - **R5.** Lựa chọn: URL câu hỏi của lựa chọn, nội dung câu hỏi, nhãn "Custom field" (dòng 527–530).
-  - **R6.** Câu trả lời: URL bài nếu có bài, không thì URL câu hỏi. Nội dung câu hỏi, nhãn "Response to custom field" (dòng 531–537).
-  - **R7.** CfP: URL phần văn bản CfP, liên kết "Call for Proposals" (dòng 538–540).
-  - **R8.** Mẫu thư: URL, nhãn "Email template", tiêu đề mẫu (dòng 541–544).
-  - **R9.** Thư: URL, nhãn "Email", tiêu đề thư (dòng 545–548).
-  - **R10.** Diễn giả: URL, nhãn "Speaker", tên hiển thị (dòng 549–552).
-  - **R11.** Sự kiện: URL, nhãn "Event", tên sự kiện (dòng 553–556).
-  - **R12.** Các loại khác: URL từ `generic_object_url`, văn bản liên kết là chuỗi của đối tượng (dòng 557–558).
-  - **R13.** Văn bản liên kết rỗng thì dùng URL (dòng 559). Trả bộ ba (dòng 560).
-- **Ghi chú:** ở các nhánh R1–R11, nhãn `text` chỉ được đặt khi cần; nhánh R7 không đặt `text`, nên `text` có giá trị rỗng.
+**Output**: QuerySet bài
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Có lịch hiện tại | Bài có slot trong lịch đó (kèm diễn giả đã sắp) |
+| Không | Rỗng |
 
-### #46 `Command.handle` (lệnh `shell`) — `common/management/commands/shell.py:59-141` (CC 15)
+---
 
-- **Mục đích:** Mở shell Django đã gắn phạm vi một sự kiện: kiểm tra tham số sự kiện, gắn phạm vi, và (khi là shell tương tác) tạo tệp khởi động để biến `event` có sẵn.
-- **Ngoại lệ:** `sys.exit(-1)` khi thiếu sự kiện hoặc sự kiện không tồn tại (dòng 84, 89).
-- **Tác dụng phụ:** bật ghi log SQL tùy chọn; tạo và xóa tệp khởi động tạm; đặt biến môi trường `PYTHONSTARTUP`; in thông tin sự kiện.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chế độ không tương tác: đặt `verbosity = 0` (dòng 60–61).
-  - **R2.** `print_sql`: bật con trỏ gỡ lỗi và logger `django.db.backends` ở mức DEBUG, thêm handler xuất ra màn hình nếu chưa có (dòng 63–71).
-  - **R3.** `unsafe_disable_scopes`: chạy lệnh cha với mọi phạm vi bị tắt và thoát (dòng 73–75).
-  - **R4.** Không có tham số sự kiện: lỗi và thoát (dòng 77–84).
-  - **R5.** Tìm sự kiện theo slug không phân biệt hoa thường. Không tìm thấy: lỗi và thoát (dòng 86–89). Lưu sự kiện (dòng 90).
-  - **R6.** Không khởi động tương tác (`no_startup`, đã có `PYTHONSTARTUP`, hoặc không tương tác): chạy lệnh cha trong phạm vi sự kiện (dòng 92–100).
-  - **R7.** Shell tương tác: tạo tệp tạm chứa dòng gán `event = Event.objects.get(slug=...)`, đặt `PYTHONSTARTUP` (dòng 102–113).
-  - **R8.** Chọn giao diện: IPython nếu có và giao diện không phải `bpython` hoặc `python`. In thông tin sự kiện theo kiểu tương ứng (dòng 114–128).
-  - **R9.** Chạy lệnh cha trong phạm vi sự kiện (dòng 130–131).
-  - **R10.** `finally`: xóa `PYTHONSTARTUP` khỏi môi trường nếu còn, xóa tệp tạm nếu còn tồn tại (dòng 132–141).
-- **Trường hợp biên:** tạo tệp tạm lỗi trước khi đặt `PYTHONSTARTUP`: `startup_file_name` vẫn được xét ở `finally`, nên vẫn dọn dẹp đúng.
+<a id="u391"></a>
 
----
+### U391 `recalculate_event_scores`
+`submission/domain/review.py:47-51` · hàm · CC 2
 
-### Ghi chú chung
+**Input**
 
-- `talk_card` (#39) là hàm đồ họa thuần: không có tác dụng phụ, đầu ra phụ thuộc hoàn toàn vào độ dài tiêu đề, tên diễn giả, và thời lượng slot.
-- `Command.handle` (#46) có tác dụng phụ trên môi trường tiến trình (`os.environ`) và hệ thống tệp, nên khi kiểm thử cần khôi phục môi trường sau mỗi trường hợp.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| review của `event` | DB | list | rỗng; có |
 
-## Đợt 27 — 4 unit CC 17 còn lại trong mẫu 400
+**Output**
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Không có review | Không làm gì |
+| Có | Điểm của mỗi review được tính lại |
 
 ---
 
-### #31 `EventMiddleware.__call__` — `common/middleware/event.py:59-112` (CC 17)
+<a id="u392"></a>
 
-- **Mục đích:** Middleware trung tâm: xác định sự kiện và tên miền từ request, chọn ngôn ngữ, kiểm tra plugin, xử lý CORS và CSP, và chạy request trong phạm vi sự kiện.
-- **Đầu vào:** `request`.
-- **Đầu ra:** `HttpResponse`.
-- **Ngoại lệ:** `Http404` khi plugin không hiển thị được với sự kiện; lỗi `Resolver404` được truyền lại sau khi gắn sự kiện từ đường dẫn (dòng 66–70).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gắn host, port, và đặt `uses_custom_domain=False`, `event=None` (dòng 60–63).
-  - **R2.** Phân giải đường dẫn. Lỗi `Resolver404`: thử gắn sự kiện từ đường dẫn để dùng cho trang lỗi, rồi truyền lại lỗi (dòng 65–70).
-  - **R3.** `is_orga_url` đúng khi namespace có `orga`, hoặc có `plugins` và đường dẫn bắt đầu bằng `/orga/` (dòng 72–74).
-  - **R4.** Gắn sự kiện (dòng 76). Nếu xử lý tên miền trả về phản hồi: trả phản hồi đó (dòng 77–78).
-  - **R5.** Chọn ngôn ngữ (dòng 80).
-  - **R6.** Đường dẫn plugin trong sự kiện: nếu plugin hiển thị được và không nằm trong danh sách plugin bật của sự kiện, trả 404 (dòng 82–92).
-  - **R7.** Xác định `is_exempt`: với namespace `agenda`, miễn trừ các URL `export`, `event.css`, `widget.messages`. Ngoài agenda, miễn trừ đường dẫn `/api/` (dòng 94–98).
-  - **R8.** Trang ban tổ chức: xử lý riêng. Có phản hồi thì cập nhật CSP và trả về (dòng 100–103).
-  - **R9.** Có sự kiện: chạy request trong phạm vi sự kiện. Không có: chạy bình thường (dòng 104–108).
-  - **R10.** URL miễn trừ không có `Access-Control-Allow-Origin`: thêm `*` (dòng 110–111). Cập nhật CSP và trả response (dòng 112).
+### U392 `propagate_default_duration`
+`submission/domain/submission_type.py:9-13` · hàm · CC 2
 
----
+**Input**
 
-### #32 `LogMixin.log_action` — `common/models/mixins.py:71-120` (CC 17)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| bài của `submission_type` | DB | list | không có bài thiếu thời lượng; có |
 
-- **Mục đích:** Ghi một dòng nhật ký hoạt động cho đối tượng, kèm thay đổi (dữ liệu cũ và mới) nếu có.
-- **Đầu vào:** `action`; `data`, `person`, `orga`, `content_object`, `old_data`, `new_data` (đều tùy chọn).
-- **Đầu ra:** `ActivityLog` vừa tạo, hoặc `None`.
-- **Ngoại lệ:** `TypeError` khi `data` không phải dict (dòng 105–107).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Đối tượng chưa lưu hoặc có khóa không phải số nguyên: không ghi, trả `None` (dòng 81–82).
-  - **R2.** Hành động bắt đầu bằng `.`: nối với tiền tố nhật ký của lớp. Không có tiền tố: không ghi (dòng 84–88).
-  - **R3.** Có `old_data` hoặc `new_data`: tính khác biệt sau khi bỏ khóa nhạy cảm. Không có khác biệt và không có `data`: không ghi. Có khác biệt: thêm khóa `changes` vào `data` (dòng 90–101).
-  - **R4.** Có `data`: phải là dict, nếu không ném `TypeError` (dòng 103–107).
-  - **R5.** Với khóa nhạy cảm có giá trị: thay bằng `********`. Giá trị rỗng giữ nguyên (dòng 108–110).
-  - **R6.** Chuẩn hóa `data` qua chuyển đổi JSON (dòng 111).
-  - **R7.** Tạo `ActivityLog` với người thực hiện, đối tượng (mặc định là chính đối tượng), loại hành động, dữ liệu, cờ orga, và các thông tin sự kiện (dòng 113–119).
+**Output**
 
+| Điều kiện | Kết quả |
+|---|---|
+| Không có bài thiếu thời lượng | Không làm gì |
+| Có | Cập nhật thời lượng (slot) của từng bài theo loại bài |
+
 ---
 
-### #34 `etag_cache_page` — `common/views/cache.py:87-137` (CC 17)
+<a id="u393"></a>
 
-- **Mục đích:** Decorator cache trang có ETag: trả 304 khi ETag khớp, trả nội dung đã cache khi có, và tự học khóa cache khi cần.
-- **Đầu vào:** `timeout`; các tham số từ khóa `cache_alias`, `key_prefix`, `server_timeout`, `request`, `request_args`, `request_kwargs`, `handler`, `headers`.
-- **Đầu ra:** `HttpResponse`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** `server_timeout` mặc định bằng `timeout` (dòng 99). `key_prefix` là hàm thì gọi với request và tham số (dòng 101–102).
-  - **R2.** Lấy ETag yêu cầu và khóa cache. Có khóa thì lấy ETag hiện tại từ cache bằng khóa `<khóa>_etag` (dòng 104–107).
-  - **R3.** ETag hiện tại và ETag yêu cầu khác nhau: bỏ ETag hiện tại (dòng 109–110). Trùng nhau: trả 304 (dòng 111–112).
-  - **R4.** Có nội dung đã cache: trả nội dung đó (dòng 114–115).
-  - **R5.** Chạy handler qua `cache_page` với `server_timeout`. Response không nên cache: trả response (dòng 117–121).
-  - **R6.** Chưa có khóa cache: học khóa từ response (dòng 123–125).
-  - **R7.** Chưa có ETag hiện tại: tính từ response và lưu vào cache (dòng 127–129).
-  - **R8.** ETag yêu cầu trùng ETag hiện tại: trả 304 (dòng 133–134).
-  - **R9.** Gắn header `ETag` và trả response (dòng 136–137).
+### U393 `question_scope_filters`
+`submission/interfaces/filters.py:261-287` · hàm · CC 2
 
----
+**Input**
 
-### #35 `orga_events` (context processor) — `orga/context_processors.py:23-82` (CC 17)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `context` | tham số | — | — |
+| sự kiện có track hoạt động | DB (khi bộ lọc được gắn) | bool | True; False |
 
-- **Mục đích:** Thêm dữ liệu cho mọi template ban tổ chức: điều hướng toàn cục, điều hướng sự kiện, phần `<head>` từ plugin, và phiên cho tên miền tùy chỉnh.
-- **Đầu ra:** dict ngữ cảnh.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không phải trang `/orga/`: trả `{}` (dòng 27–28).
-  - **R2.** Không có người dùng hoặc người chưa đăng nhập: trả ngữ cảnh cơ bản chỉ có `settings` (dòng 30–31).
-  - **R3.** Không có sự kiện trong request: thêm `nav_global` từ tín hiệu, bỏ mục rỗng, và trả (dòng 33–41).
-  - **R4.** Có sự kiện: gom danh sách mục điều hướng từ tín hiệu `nav_event`, chỉ lấy phản hồi là danh sách (dòng 43–47).
-  - **R5.** Thêm `nav_settings` từ tín hiệu, và `nav_settings_expanded` khi đường dẫn khớp một mục cài đặt (dòng 48–53).
-  - **R6.** Thêm `html_head` ghép từ phản hồi tín hiệu `html_head` (dòng 54–56).
-  - **R7.** Sự kiện có tên miền tùy chỉnh, và (sự kiện chưa công khai và có quyền xem sự kiện, hoặc có quyền xem lịch WIP): nếu phiên con trên tên miền tùy chỉnh chưa có hoặc không còn tồn tại, tạo phiên mới liên kết với phiên hiện tại, và đánh dấu `new_session`. Có phiên con hợp lệ: `new_session` là phiên đó (dòng 60–78).
-  - **R8.** Thêm `pagination_sizes` là `[50, 100, 250]` (dòng 80). Trả ngữ cảnh (dòng 82).
+**Output**: list 3 bộ lọc
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | `role` (lựa chọn "Accepted or confirmed speakers", "Confirmed speakers"); `track`; `submission_type` (loại bài của sự kiện, không hiển thị màu) |
+| — Sự kiện có track hoạt động | Lựa chọn của `track` là track của sự kiện |
+| — Không | `track` không có lựa chọn |
 
-### Ghi chú chung
+---
 
-- `EventMiddleware.__call__` (#31) và `orga_events` (#35) đều phụ thuộc vào tín hiệu (`signal`) do plugin đăng ký. Đặc tả chỉ mô tả hợp đồng của hàm với tín hiệu, không mô tả nội dung từng plugin.
-- `etag_cache_page` (#34) có nhiều nhánh trả 304. Các nhánh cần được kiểm thử riêng: ETag yêu cầu khớp cache, khớp sau khi tính, và không khớp.
+<a id="u394"></a>
 
-## Đợt 28 — 4 unit CC 19 còn lại trong mẫu 400
+### U394 `ResourcesFilter.filter`
+`submission/interfaces/filters.py:392-396` · phương thức · CC 2
 
-Nguồn mã: `src/pretalx/` trong repo mchienn/pretalx. `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | bool | True; False |
 
-### #20 `draw_grid_for_day` — `agenda/views/ascii.py:185-234` (CC 19)
+**Output**: QuerySet
 
-- **Mục đích:** Vẽ lịch ASCII dạng lưới cho một ngày: một hàng tiêu đề tên phòng, rồi mỗi 5 phút một dòng, với các thẻ bài và đường nối giữa các phòng.
-- **Đầu vào:** `day` (dict có `rooms`, `first_start`, `last_end`); `col_width=20`.
-- **Đầu ra:** chuỗi nhiều dòng, hoặc `None` khi ngày không có bài.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Gom mọi bài của mọi phòng và sắp theo giờ bắt đầu. Không có bài: `None` (dòng 186–191).
-  - **R2.** Giờ bắt đầu và kết thúc toàn cục: lấy `first_start` và `last_end` của ngày. Thiếu thì lấy min giờ bắt đầu và max giờ kết thúc địa phương của các bài (dòng 193–194).
-  - **R3.** Dựng dict tên phòng → danh sách bài, đã loại ký tự điều khiển khỏi tên phòng. Dựng thẻ ASCII cho từng bài (dòng 195–198).
-  - **R4.** Dòng tiêu đề: tên các phòng, mỗi tên đệm đến `col_width - 2`, ngăn cách bằng ` | ` (dòng 199–200).
-  - **R5.** Vạch chia giờ là các mốc `:00` và `:30` (dòng 201–203). Các dòng lưới là mọi mốc 5 phút (dòng 205–207).
-  - **R6.** Với mỗi mốc: tìm theo phòng bài bắt đầu đúng mốc, bài đang chạy (bắt đầu trước và kết thúc sau mốc), và bài kết thúc đúng mốc (dòng 208–221).
-  - **R7.** Vẽ dòng bằng `draw_dt_line`, với cờ vạch chia nếu mốc thuộc tập vạch (dòng 222–233). Ghép các dòng bằng ký tự xuống dòng (dòng 234).
-- **Ghi chú:** `next(...)` trong R6 chỉ lấy bài đầu tiên thỏa điều kiện. Với lịch có hai bài chồng nhau trong cùng phòng, chỉ bài đầu tiên được vẽ.
+| Điều kiện | Kết quả |
+|---|---|
+| True | Bài có tài nguyên đang hoạt động |
+| False | Bài không có tài nguyên đang hoạt động |
 
 ---
 
-### #22 `resolve_log_changes` — `common/log.py:193-251` (CC 19)
+<a id="u395"></a>
 
-- **Mục đích:** Chuyển dữ liệu thay đổi trong nhật ký thành dict hiển thị: nhãn, trường, và giá trị cũ, mới đã định dạng cho từng khóa.
-- **Đầu vào:** `activitylog` (có `data` chứa khóa `changes`, `content_object`, `event`).
-- **Đầu ra:** dict `{khóa: thông_tin_hiển_thị}`, hoặc `None` khi không có thay đổi hoặc không có đối tượng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Không có `data`, không có `changes`, hoặc không có `content_object`: `None` (dòng 194–201).
-  - **R2.** Với mỗi thay đổi: sao chép thông tin. Bỏ qua khi cả `old` và `new` đều falsy (dòng 203–206). Giá trị `0` hoặc chuỗi rỗng coi như rỗng.
-  - **R3.** Khóa `question-<pk>`: nếu nhật ký có sự kiện và câu hỏi tồn tại trong sự kiện, gắn câu hỏi và nhãn là nội dung câu hỏi (dòng 207–214).
-  - **R4.** Khóa là trường cài đặt của form của đối tượng: gắn trường form và nhãn. Với `locales` hoặc `content_locales`, thêm bảng lựa chọn tên ngôn ngữ (dòng 215–222).
-  - **R5.** Khóa có dấu chấm (cài đặt JSON lồng): nhãn là phần sau dấu chấm, thay `_` bằng khoảng trắng và viết hoa (dòng 223–224).
-  - **R6.** Còn lại: tra cứu trường model theo khóa.
-    - Trường có tồn tại: gắn trường và nhãn. Quan hệ ngược hoặc nhiều-nhiều: nhãn là tên số nhiều của model liên kết (dòng 226–232).
-    - Khóa ngoại: `old_display` và `new_display` theo `resolve_foreign_key` (dòng 233–240).
-    - Nhiều-nhiều: `old_display` và `new_display` theo `resolve_many_to_many` (dòng 241–247).
-    - Không tồn tại (`FieldDoesNotExist`): nhãn là `EXTRA_CHANGE_LABELS` hoặc khóa viết hoa (dòng 248–249).
-  - **R7.** Lưu kết quả cho khóa và trả về dict (dòng 250–251).
+### U395 `_locale_choices`
+`submission/interfaces/filters.py:406-411` · hàm · CC 2
 
----
+**Input**
 
-### #24 `check_access_permissions` — `event/validators/organiser.py:9-74` (CC 19)
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ngôn ngữ nội dung của sự kiện | DB | list | rỗng; có |
+| số bài theo ngôn ngữ trong phạm vi | DB | dict | có / không có bài ở ngôn ngữ đó |
 
-- **Mục đích:** Kiểm tra tổ chức còn đủ phạm vi quyền sau khi nhóm hoặc quyền thay đổi. Lỗi nghiêm trọng thì chặn thay đổi, cảnh báo nhẹ thì trả về danh sách.
-- **Đầu vào:** `organiser`; `exclude_team=None` (để thử xóa một nhóm).
-- **Đầu ra:** danh sách `(mã, thông_điệp)` cảnh báo.
-- **Ngoại lệ:** `ValidationError` khi không có nhóm nào có quyền thay đổi nhóm (dòng 28–33), hoặc khi một sự kiện không có nhóm nào truy cập được (dòng 55–62).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các nhóm của tổ chức có ít nhất một thành viên, bỏ nhóm `exclude_team` nếu có. Nạp trước giới hạn sự kiện (dòng 19–27).
-  - **R2.** Không có nhóm nào có quyền thay đổi nhóm: lỗi nghiêm trọng (dòng 28–33).
-  - **R3.** Không có nhóm nào có quyền tạo sự kiện: cảnh báo `no_can_create_events` (dòng 34–40).
-  - **R4.** Không có nhóm nào có quyền thay đổi thiết lập tổ chức: cảnh báo `no_can_change_organiser_settings` (dòng 41–49).
-  - **R5.** Với mỗi sự kiện của tổ chức: nhóm truy cập được là nhóm có `all_events` hoặc có sự kiện trong `limit_events` (dòng 51–54).
-  - **R6.** Sự kiện không có nhóm nào truy cập được: lỗi nghiêm trọng, nêu tên sự kiện (dòng 55–62).
-  - **R7.** Trong các nhóm truy cập được, không có nhóm nào có quyền thay đổi thiết lập sự kiện: cảnh báo `no_can_change_event_settings` kèm tên sự kiện (dòng 63–73).
-  - **R8.** Trả danh sách cảnh báo (dòng 74).
-- **Ghi chú:** R2 và R6 là lỗi chặn; R3, R4, R7 chỉ là cảnh báo. Hàm được gọi trong transaction, nên lỗi chặn sẽ hoàn tác thay đổi.
+**Output**: list `FilterChoice`
 
----
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Mỗi ngôn ngữ nội dung một lựa chọn `(mã, tên, số bài)`; không có bài thì 0 |
 
-### #25 `missing_questions_for_speaker` — `submission/domain/queries/question.py:137-182` (CC 19)
+---
 
-- **Mục đích:** Liệt kê các câu hỏi mà diễn giả chưa trả lời đầy đủ, theo bài (câu hỏi bài) và theo hồ sơ (câu hỏi diễn giả).
-- **Đầu vào:** bắt buộc từ khóa `speaker`, `submissions`, `questions`.
-- **Đầu ra:** danh sách câu hỏi thiếu. Mỗi câu hỏi xuất hiện tối đa một lần, vì vòng lặp dừng ở bài thiếu đầu tiên của mỗi câu hỏi bài (dòng 166–167).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Lấy các bài của diễn giả trong `submissions` (dòng 139).
-  - **R2.** Câu hỏi có đích là bài (dòng 140–142). Câu hỏi có đích là diễn giả và áp dụng cho ít nhất một bài của diễn giả (dòng 143–148).
-  - **R3.** Có câu hỏi bài và có bài: nạp câu trả lời theo cặp (câu hỏi, bài) (dòng 151–159).
-  - **R4.** Với mỗi câu hỏi bài và mỗi bài mà câu hỏi áp dụng được: nếu không có câu trả lời hoặc câu trả lời chưa được coi là đã trả lời, thêm câu hỏi và chuyển sang câu hỏi tiếp theo (dòng 160–167).
-  - **R5.** Có câu hỏi diễn giả: nạp câu trả lời theo câu hỏi cho diễn giả này (dòng 169–177).
-  - **R6.** Với mỗi câu hỏi diễn giả: không có câu trả lời hoặc chưa trả lời: thêm (dòng 178–181).
-  - **R7.** Trả danh sách (dòng 182).
-- **Trường hợp biên:** diễn giả không có bài thì không có câu hỏi bài nào thiếu, nhưng câu hỏi diễn giả vẫn được xét.
+<a id="u396"></a>
 
----
+### U396 `CfP.tag_limits`
+`submission/models/cfp.py:207-210` · thuộc tính · CC 2
 
-### Ghi chú chung
+**Input**
 
-- `draw_grid_for_day` (#20) là hàm vẽ thuần, phụ thuộc vào dữ liệu ngày và `draw_dt_line`/`talk_card` của đợt trước.
-- `resolve_log_changes` (#22) và `missing_questions_for_speaker` (#25) có nhiều nhánh theo kiểu dữ liệu (`match`/`isinstance`), nên cần kiểm thử theo từng loại trường.
-- `check_access_permissions` (#24) được gọi trong transaction. Lỗi nghiêm trọng là `ValidationError`; cảnh báo là danh sách trả về.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| cấu hình trường `tags` | DB | dict hoặc thiếu | thiếu / rỗng (dùng mặc định); có `min` / `max` |
 
-## Đợt 29 — `render_diff` (CC 20)
+**Output**: `(min, max)`, mỗi phần có thể `None`
 
-Nguồn mã: `src/pretalx/common/text/diff.py` (repo mchienn/pretalx). `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Có cấu hình | `min`, `max` của cấu hình |
+| Không | `min`, `max` của cấu hình mặc định |
 
 ---
-
-### #17 `render_diff` — `common/text/diff.py:88-155` (CC 20)
 
-- **Mục đích:** Dựng HTML so sánh giá trị cũ và mới cho nhật ký thay đổi. Với chuỗi đủ dài và khác nhau, hiển thị khác biệt theo từ. Các trường hợp còn lại, hiển thị Markdown nếu có.
-- **Đầu vào:** `old_value`, `new_value` (bất kỳ kiểu); `threshold=None` (ngưỡng độ dài để bật so sánh); `markdown=True`.
-- **Đầu ra:** dict. Các khóa có thể có: `is_diff` (luôn có), `old_html` và `new_html` (có khi có HTML để hiển thị).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Chuyển `old_value` và `new_value` thành chuỗi, `None` thành chuỗi rỗng (dòng 100–101).
-  - **R2.** Điều kiện bật so sánh (`should_diff`) cần đủ cả bốn: cả hai giá trị là chuỗi hoặc `None`; cả hai đều truthy (không rỗng); và hoặc không có ngưỡng, hoặc một trong hai chuỗi có độ dài đạt ngưỡng (dòng 103–109).
-  - **R3.** Không bật so sánh: đặt `is_diff=False`. Nếu `markdown` tắt: trả ngay (dòng 111–114). Nếu bật: với mỗi giá trị mà `detect_markdown` nhận ra, thêm `old_html` hoặc `new_html` là Markdown đã render (dòng 115–119).
-  - **R4.** Bật so sánh: tách hai chuỗi thành token theo từ, chuyển token thành ký tự, rồi tính khác biệt bằng `diff_match_patch` và làm gọn theo ngữ nghĩa (dòng 121–125).
-  - **R5.** Với mỗi đoạn khác biệt:
-    - đoạn xóa (`DIFF_DELETE`): thêm vào HTML cũ dưới dạng `del`. Cập nhật trạng thái đầu dòng bằng việc đoạn kết thúc bằng xuống dòng hay không (dòng 134–136);
-    - đoạn thêm (`DIFF_INSERT`): thêm vào HTML mới dưới dạng `ins`, cập nhật trạng thái đầu dòng tương tự (dòng 137–139);
-    - đoạn giữ nguyên: escape và thêm vào cả hai HTML (dòng 140–143).
-  - **R6.** Nếu `markdown` bật và một trong hai chuỗi gốc có Markdown: render Markdown cho cả hai HTML (dòng 147–149).
-  - **R7.** Trả `is_diff=True` cùng `old_html` và `new_html` đã đánh dấu an toàn (dòng 151–154).
-- **Trường hợp biên:**
-  - Một giá trị là `""` hoặc `None`: không so sánh; `is_diff=False`.
-  - Giá trị không phải chuỗi (ví dụ số): không so sánh, và `detect_markdown` trả `False` cho giá trị không phải chuỗi, nên không có HTML.
-  - Hai chuỗi giống hệt nhau (đã đủ điều kiện R2): vẫn tạo HTML so sánh, chỉ có đoạn giữ nguyên.
-- **Ghi chú:**
-  - Docstring nói dict có khóa `old` và `new` khi không so sánh, nhưng mã ở dòng 112 chỉ đặt `is_diff=False`. Không có khóa `old` hay `new` trong kết quả. Docstring cần sửa, hoặc mã cần bổ sung.
-  - Hàm dùng `diff_match_patch` và `_tokens_to_chars`, `_render_change`, `escape`, `render_markdown`, và `detect_markdown` từ cùng module.
+<a id="u397"></a>
 
-## Đợt 30 — `nav_typeahead` (CC 22)
+### U397 `SubmissionType.default_duration_display`
+`submission/models/type.py:86-91` · thuộc tính · CC 2
 
-Nguồn mã: `src/pretalx/orga/views/typeahead.py` (repo mchienn/pretalx). `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
+**Input**
 
----
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `default_duration` | DB | int hoặc `None` | `None` / 0; > 0 |
 
-### #15 `nav_typeahead` — `orga/views/typeahead.py:84-224` (CC 22)
+**Output**: str
 
-- **Mục đích:** Endpoint gợi ý tìm kiếm trên thanh điều hướng ban tổ chức: trả về tổ chức, sự kiện, bài, người dùng quản trị, và diễn giả khớp với truy vấn, có phân trang.
-- **Đầu vào (tham số GET):** `query` (chuỗi, mặc định rỗng), `organiser` (khóa tổ chức, tùy chọn), `page` (mặc định 1).
-- **Đầu ra:** `JsonResponse` với `results` (danh sách mục đã serialize) và `pagination.more`. Khi truy vấn rỗng: `results`, `has_more_events`, và `pagination` với `more=False`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Truy vấn được chuyển thành chuỗi JSON rồi bỏ hai dấu ngoặc kép ngoài (dòng 86): `json.dumps(str(query))[1:-1]`. Đây là cách escape khi đưa vào bộ lọc.
-  - **R2.** `page` lấy từ GET. Giá trị không phải số nguyên bị bỏ qua, giữ mặc định 1 (dòng 87–89).
-  - **R3.** Sự kiện: lấy các sự kiện người dùng có ít nhất một quyền, lọc theo tên, slug, tên miền tùy chỉnh, tên hoặc slug tổ chức, sắp theo ngày bắt đầu giảm dần (dòng 91–102).
-  - **R4.** Truy vấn rỗng: trả tối đa 5 sự kiện đầu tiên đã serialize, cờ `has_more_events` khi có hơn 5, và `pagination.more=False` (dòng 104–116).
-  - **R5.** Truy vấn không rỗng: `show_user` đúng khi email hoặc tên người dùng chứa truy vấn (không phân biệt hoa thường) (dòng 118–120).
-  - **R6.** Tổ chức: các tổ chức mà người dùng có nhóm, đếm sự kiện, sắp theo số sự kiện giảm dần (dòng 122–128). Nếu có `organiser` và `show_user`: lọc theo tên, slug, hoặc khóa `organiser`. Ngược lại: lọc theo tên hoặc slug (dòng 129–134).
-  - **R7.** Có `organiser`: tìm tổ chức đó trong danh sách đã lọc, không có thì `None` (dòng 136–137).
-  - **R8.** Bài và diễn giả chỉ tìm khi truy vấn có ít nhất 3 ký tự (dòng 141).
-    - Bài: lấy các sự kiện người dùng có quyền thay đổi bài (không gồm sự kiện chỉ có quyền reviewer). Tìm theo tiêu đề chứa, hoặc mã bắt đầu bằng truy vấn (dòng 146–157).
-    - Diễn giả: tìm theo tên hiệu lực, email khớp chính xác, mã người dùng hoặc mã hồ sơ bắt đầu bằng truy vấn. Phạm vi sự kiện theo `speaker_access_events_for_user`. Chỉ giữ diễn giả có ít nhất một bài (dòng 164–182).
-  - **R9.** Người dùng quản trị: tìm người dùng theo tên, email chứa truy vấn, hoặc mã bắt đầu bằng truy vấn, sắp theo email (dòng 184–190).
-  - **R10.** Phân trang: kích thước trang 20, offset `(page - 1) * 20` (dòng 192–193). Ghép kết quả theo thứ tự: người dùng hiện tại (nếu `show_user`), tổ chức, sự kiện, bài, quản trị viên, diễn giả. Mỗi nhóm lấy đúng một trang (dòng 194–204).
-  - **R11.** Có `show_user` và `organiser`: chuyển tổ chức hiện tại lên vị trí thứ hai, sau người dùng (dòng 206–210).
-  - **R12.** Sắp kết quả sao cho mục có `exact` đứng trước, rồi xóa khóa `exact` khỏi mọi mục (dòng 212–214).
-  - **R13.** Tổng số = tổng số đếm của tổ chức, sự kiện, bài, quản trị viên, diễn giả (dòng 216–222). `more` là `total >= offset + 20` (dòng 223).
-- **Trường hợp biên:**
-  - Truy vấn rỗng với sự kiện, không tổ chức, không bài: vẫn trả đúng cấu trúc rỗng.
-  - Truy vấn dưới 3 ký tự: không có bài và diễn giả.
-  - Người dùng không phải quản trị viên: không có người dùng quản trị.
-  - `total == offset + 20` đúng bằng: `more` là `True` dù không còn trang sau. Đây là điều kiện `>=`, không phải `>`.
-  - `page` nhỏ hơn 1 (ví dụ 0 hoặc số âm) cho `offset` âm. Mã không chặn trường hợp này.
-- **Ghi chú:**
-  - R1: chuỗi truy vấn đi qua `json.dumps`, nên ký tự như dấu ngoặc kép hoặc dấu gạch chéo ngược được escape trước khi lọc. Truy vấn có các ký tự này có thể không khớp dữ liệu gốc. Cần kiểm tra thực tế.
-  - R13 và dòng 223: điều kiện `total >= offset + 20` có thể là off-by-one. Khi tổng số đúng bằng `offset + 20`, không còn trang sau nhưng `more` vẫn là `True`. Nếu ý đồ là "còn trang sau" thì cần `>`. Cần xác nhận với nhóm.
-  - Phân trang: `page <= 0` cho `offset` âm. Với slice Python, chỉ số âm được hiểu theo chiều từ cuối, nên kết quả có thể không đúng trang. Cần kiểm tra và có thể cần chặn `page < 1`.
-  - Tổng số đếm (R13) thực hiện nhiều truy vấn `count()`, mỗi truy vấn chạy lại cả bộ lọc.
+| Điều kiện | Kết quả |
+|---|---|
+| Không có | `""` |
+| Có | "<Nhãn trường>: <thời lượng dễ đọc>" |
 
-## Đợt 31 — `change_row` (CC 25)
+---
 
-Nguồn mã: `src/pretalx/common/templatetags/history.py` (repo mchienn/pretalx). `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+<a id="u398"></a>
 
----
+### U398 `reviewer_can_create_tags`
+`submission/rules.py:13-21` · predicate · CC 2
 
-### #10 `change_row` — `common/templatetags/history.py:64-141` (CC 25)
+**Input**
 
-- **Mục đích:** Tag template cho lịch sử thay đổi: dựng dữ liệu một dòng hiển thị cho một trường đã thay đổi, với giá trị cũ và mới được định dạng theo kiểu trường (boolean, lựa chọn, danh sách, ngôn ngữ, khác biệt văn bản).
-- **Đầu vào:** `context` (có `request`); `field` (tên trường); `change` (dict thay đổi, xem #22); `log` (dòng nhật ký, có `content_object`).
-- **Đầu ra:** dict `{"rows": [...], "field": field}`. Mỗi dòng có `label`, `old`, `new`, `question`, và tùy chọn `preformatted`, `diff_data`, `language`, `rowspan`.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Ngôn ngữ hiển thị: ngôn ngữ của sự kiện nếu có, không thì ngôn ngữ hiện tại (dòng 67–68).
-  - **R2.** Đọc câu hỏi, giá trị cũ, mới, trường model, và trường form từ `change` (dòng 69–73).
-  - **R3.** Nhãn: nội dung câu hỏi nếu có, không thì `label` của thay đổi, không thì tên trường. Nếu không phải câu hỏi, viết hoa chữ đầu (dòng 74–78).
-  - **R4.** Dòng kết quả khởi tạo với nhãn, giá trị cũ và mới thô, và câu hỏi (dòng 80–85).
-  - **R5.** Có `old_display` hoặc `new_display`: dùng các giá trị hiển thị đó, mặc định là giá trị thô (dòng 87–89).
-  - **R6.** Trường boolean (theo model hoặc form): hiển thị cả hai giá trị bằng `render_boolean` (dòng 90–94).
-  - **R7.** Có lựa chọn (từ `change` hoặc từ trường form): hiển thị nhãn của giá trị cũ và mới theo lựa chọn (dòng 95–97).
-  - **R8.** Giá trị cũ hoặc mới là danh sách hoặc bộ: hiển thị bằng `render_list` (dòng 98–100).
-  - **R9.** Model có phương thức `get_<trường>_display`: dùng `get_display` cho cả hai giá trị (dòng 101–103).
-  - **R10.** Giá trị cũ hoặc mới là dict (đa ngôn ngữ):
-    - nếu một bên không phải dict, chuyển thành dict một khóa. Khóa là ngôn ngữ duy nhất của bên kia, nếu bên kia chỉ có một ngôn ngữ, và ngược lại là ngôn ngữ hiện tại (dòng 105–110);
-    - tập ngôn ngữ là hợp hai bên. Với mỗi ngôn ngữ: tạo dòng với giá trị cũ, mới, ngôn ngữ, và khác biệt từ `render_diff` (dòng 112–127);
-    - dòng đầu tiên mang nhãn và `rowspan` bằng số ngôn ngữ. Trả ngay các dòng này (dòng 128–130).
-  - **R11.** Còn lại: đánh dấu `preformatted` nếu trường là `FileField`. Khác biệt văn bản bằng `render_diff`, với Markdown khi không phải file (dòng 131–135). Nếu là file: định dạng khác biệt bằng `preformat_diff` (dòng 136–139).
-  - **R12.** Trả một dòng (dòng 141).
-- **Trường hợp biên:**
-  - R10 với hai dict đều rỗng: tập ngôn ngữ rỗng, `rows[0]` gây `IndexError`. Trường hợp này không xảy ra qua đường `resolve_log_changes`, vì thay đổi có cả `old` và `new` đều falsy bị loại trước đó (xem #22). Nếu hàm được gọi trực tiếp với hai dict rỗng, sẽ lỗi.
-  - R10 với một bên là dict một khóa và bên kia là chuỗi: chuỗi được gói vào khóa của dict kia, nên hai bên có cùng ngôn ngữ.
-  - R3: nhãn rỗng và không có câu hỏi thì dùng tên trường.
-- **Ghi chú:**
-  - R10 không xử lý `IndexError` khi tập ngôn ngữ rỗng (xem trường hợp biên).
-  - R7 dùng `resolve_choices`, và R9 dùng `get_display`. Hai hàm này nằm ngoài đặc tả này.
-  - Biểu thức `change.get("choices") or form_field_choices(form_field)` ở dòng 95 dùng toán tử `or`, nên nếu `choices` là chuỗi rỗng hoặc danh sách rỗng thì hàm `form_field_choices` vẫn được gọi.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| giai đoạn review đang hoạt động | DB | — | không có; `can_tag_submissions` = `create_tags`; khác |
 
-## Đợt 32 — `form_media` (CC 26)
+**Output**: bool
 
-Nguồn mã: `src/pretalx/common/templatetags/form_media.py` (repo mchienn/pretalx). `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Điều kiện | Kết quả |
+|---|---|
+| Có giai đoạn với `create_tags` | `True` |
+| Còn lại | `False` |
 
 ---
 
-### #7 `form_media` — `common/templatetags/form_media.py:33-93` (CC 26)
+<a id="u399"></a>
 
-- **Mục đích:** Tag template gộp toàn bộ tài nguyên media (JS và CSS) của các form, formset, và bảng trong một template, rồi trả về một lần duy nhất. Mục đích là tránh thêm cùng một tài nguyên nhiều lần.
-- **Đầu vào:** `context` (ngữ cảnh template, có thể ghi); `always_base=False`; `extra_js`, `extra_css` (chuỗi phân tách bằng dấu phẩy, tùy chọn); `table_media=False`.
-- **Đầu ra:** `forms.Media`, hoặc chuỗi rỗng khi tag đã được gọi trước đó trong cùng template.
-- **Tác dụng phụ:** đặt khóa `__form_media_only_once` trong ngữ cảnh template. Lần gọi sau trong cùng ngữ cảnh sẽ trả về rỗng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Nếu ngữ cảnh đã có khóa `__form_media_only_once`: trả chuỗi rỗng (dòng 39–42).
-  - **R2.** Đánh dấu khóa trong ngữ cảnh. Khởi tạo `media` rỗng (dòng 43, 45).
-  - **R3.** Với mỗi mục trong ngữ cảnh (đã làm phẳng):
-    - **formset:** cộng media của form đầu tiên. Nếu formset rỗng, cộng media của `empty_form` (lỗi bị bỏ qua). Sau đó đặt `media = DEFAULT_FORM_MEDIA + DEFAULT_FORMSET_MEDIA + media` (dòng 47–55);
-    - **form:** cộng media của form (dòng 56–57);
-    - **Media:** cộng trực tiếp (dòng 58–59);
-    - **list hoặc set không rỗng** có phần tử đầu là form: nếu tên mục là `extra_forms`, cộng media của mọi form con trong danh sách. Các trường hợp khác, cộng media của phần tử đầu (dòng 60–72).
-  - **R4.** Nếu `always_base` đúng, hoặc media có JS hoặc CSS: thêm `DEFAULT_FORM_MEDIA` vào đầu (dòng 73–74).
-  - **R5.** Với `table_media`:
-    - lấy `table` từ ngữ cảnh. Nếu có `filterset` trong ngữ cảnh hoặc `table.filterset`: cộng `FILTER_MEDIA` (dòng 76–80);
-    - có `table`: cộng `DEFAULT_TABLE_MEDIA` (dòng 81–82). Nếu bảng có `configuration_form`: cộng media của form đó (dòng 83–84). Nếu bảng có `exportable`: cộng media của `export_form` và `export_form.columns_form` (dòng 85–86).
-  - **R6.** `extra_js`: tách theo dấu phẩy, tạo script không trì hoãn (`defer=""`) cho mỗi tệp (dòng 87–90).
-  - **R7.** `extra_css`: tách theo dấu phẩy, gán cho nhóm `all` (dòng 91–92).
-  - **R8.** Trả `media` (dòng 93).
-- **Trường hợp biên:**
-  - Tag được gọi lần hai trong cùng ngữ cảnh: trả chuỗi rỗng, không tính media lại.
-  - Formset rỗng: dùng media của `empty_form`. Nếu `empty_form` cũng lỗi, không cộng gì.
-  - Danh sách form rỗng hoặc có phần tử đầu không phải form: không cộng gì.
-  - Bảng có `exportable` nhưng thiếu `columns_form`: lỗi `AttributeError` ở dòng 86 (không được bảo vệ).
-- **Ghi chú:**
-  - Kiểu trả về không đồng nhất: chuỗi rỗng khi đã gọi trước, `forms.Media` trong các trường hợp còn lại.
-  - Mục R3 đặt `media` theo kiểu prepend, nên media đã cộng trước đó vẫn được giữ.
-  - Thứ tự xử lý phụ thuộc thứ tự mục trong `context.flatten()`, nên thứ tự media trong kết quả không cố định nếu ngữ cảnh thay đổi.
+### U399 `can_be_removed`
+`submission/rules.py:84-90` · predicate · CC 2
 
-## Đợt 33 — `SubmissionOrgaForm.__init__` (CC 30)
+**Input**
 
-Nguồn mã: `src/pretalx/submission/interfaces/forms/submission.py` (repo mchienn/pretalx). `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`.
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `obj` | tham số | `Submission` hoặc falsy | falsy; trạng thái `DRAFT`; khác |
 
----
+**Output**
 
-### #3 `SubmissionOrgaForm.__init__` — `submission/interfaces/forms/submission.py:320-417` (CC 30)
+| Điều kiện | Kết quả |
+|---|---|
+| `obj` falsy | Chính `obj` |
+| Không phải `DRAFT` | `True` |
+| `DRAFT` | `False` |
 
-- **Mục đích:** Dựng form bài dành cho ban tổ chức: lấy lịch hiện tại của bài để điền sẵn phòng và giờ, chế độ ẩn danh, lọc loại bài, thẻ, trạng thái, phòng và giờ, track, ngôn ngữ nội dung, thời lượng và đăng ký khán giả.
-- **Đầu vào:** `event` (bắt buộc, vị trí đầu); `anonymise=False`; `**kwargs` (có thể có `instance`, `initial`).
-- **Tác dụng phụ:** đặt `self.event`; đổi `queryset`, `choices`, `initial`, `widget`, `required`, `help_text` của nhiều trường; thêm các trường `room`, `start`, `end` nếu cần; xóa các trường không áp dụng.
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Điền sẵn phòng và giờ từ lịch:
-    - bài đã lưu (không phải đối tượng mới): lấy slot đầu tiên có giờ bắt đầu, thuộc lịch chưa có phiên bản, sắp theo giờ bắt đầu (dòng 323–331);
-    - có slot: `initial_slot` gồm phòng, giờ bắt đầu và giờ kết thúc theo múi giờ địa phương (dòng 332–337).
-  - **R2.** Chế độ ẩn danh (`anonymise`):
-    - bỏ `initial` và `instance` khỏi kwargs. Lấy `anonymised` của bài (dòng 339–342);
-    - với mỗi trường trong `_meta.fields`, mã lấy `previous_data.get(key) or getattr(instance, key, None) or ""`: giá trị ẩn danh chỉ được dùng nếu nó truthy. Giá trị ẩn danh falsy như `""`, `False`, `0`, `None` hoặc queryset rỗng sẽ rơi về giá trị gốc rồi đến chuỗi rỗng; đây không phải fallback chỉ theo khóa có tồn tại (dòng 343–348);
-    - nếu giá trị cuối cùng có phương thức `all` (quan hệ nhiều-nhiều, như thẻ), lấy toàn bộ bằng `initial[key].all()` (dòng 346–348);
-    - đặt `initial` từ kết quả (dòng 349).
-  - **R3.** Đảm bảo `initial` là dict, rồi cập nhật bằng `initial_slot` (dòng 350–351). Vì `initial_slot` được lấy từ `instance` ban đầu trước khi chế độ ẩn danh bỏ `instance` khỏi kwargs, phòng và giờ của slot có thể vẫn được ghép vào initial của form ẩn danh.
-  - **R4.** Gọi `__init__` của lớp cha với kwargs đã chuẩn bị (dòng 352).
-  - **R5.** Trường loại bài: queryset là loại bài của sự kiện (dòng 353–354).
-  - **R6.** Thẻ: không có thẻ nào trong sự kiện thì xóa trường. Có thì queryset là thẻ của sự kiện, không bắt buộc (dòng 355–359).
-  - **R7.** Trạng thái:
-    - bài mới và không ẩn danh: bỏ lựa chọn `DRAFT`, đặt mặc định là `SUBMITTED` (dòng 361–368);
-    - còn lại: xóa trường trạng thái (dòng 369–370).
-  - **R8.** Phòng, giờ bắt đầu, giờ kết thúc: thêm vào form khi bài mới hoặc bài đã được chấp nhận (dòng 371–393):
-    - phòng là lựa chọn các phòng hiển thị được của sự kiện, không bắt buộc, giá trị khởi tạo là phòng từ lịch;
-    - giờ bắt đầu và giờ kết thúc là trường ngày giờ không bắt buộc, giá trị khởi tạo từ lịch.
-  - **R9.** Trường tóm tắt: hiển thị 2 dòng (dòng 394–395).
-  - **R10.** Số lần trình diễn: xóa trường `slot_count` nếu tính năng `present_multiple_times` tắt (dòng 396–397).
-  - **R11.** Track: xóa trường nếu sự kiện không có track đang hoạt động. Có thì queryset là track của sự kiện (dòng 398–401).
-  - **R12.** Ngôn ngữ nội dung: xóa trường nếu sự kiện chỉ có một ngôn ngữ nội dung. Có nhiều hơn thì lựa chọn là ngôn ngữ nội dung đã đặt tên (dòng 402–406).
-  - **R13.** Thời lượng: nếu thời lượng không bắt buộc, có trường loại bài, và loại bài có nhiều hơn một lựa chọn: thêm gợi ý rằng thời lượng mặc định là thời lượng của loại bài (dòng 407–416).
-  - **R14.** Gọi `_configure_attendee_signup_required` (dòng 417).
-- **Trường hợp biên:**
-  - Chế độ ẩn danh: sau khi bỏ `instance`, `self.instance` là đối tượng trống mới. Vì vậy R7 không thêm trạng thái (điều kiện `not anonymise`), và R8 luôn thêm phòng, giờ bắt đầu, giờ kết thúc (vì đối tượng trống có `_state.adding` đúng).
-  - Bài đã được chấp nhận hoặc đã xác nhận (trạng thái thuộc `accepted_states`): R8 vẫn thêm phòng và giờ, nhưng R7 xóa trường trạng thái.
-  - Bài đã lưu và không ẩn danh, trạng thái không được chấp nhận: không có phòng, giờ bắt đầu, giờ kết thúc trong form.
-- **Ghi chú:**
-  - Dòng 342: `instance.anonymised` gây lỗi nếu `anonymise=True` mà không có `instance`.
-  - Dòng 344–345 không phân biệt giá trị ẩn danh falsy với giá trị thiếu: `""`, `False`, `0` và `None` trong `previous_data` đều bị thay bằng giá trị gốc hoặc chuỗi rỗng.
-  - Dòng 323–337 lấy `initial_slot` trước khi xử lý chế độ ẩn danh, nên bài đã có slot vẫn có thể giữ phòng, giờ bắt đầu và giờ kết thúc trong form ẩn danh.
-  - Dòng 362: truy cập `self.fields["state"]` không có kiểm tra. Nếu lớp form không có trường `state`, sẽ lỗi `KeyError`.
-  - Với chế độ ẩn danh, các trường phòng và giờ hiện ra kể cả khi bài chưa được chấp nhận, vì đối tượng trống luôn coi là mới. Cần xác nhận đây là hành vi mong muốn.
-  - Dòng 377 dùng `event.rooms` (tham số) thay vì `self.event`. Hai giá trị này là cùng một sự kiện.
+---
 
-## Đợt 34 — `copy_event_data` (CC 33)
+<a id="u400"></a>
 
-Nguồn mã: `src/pretalx/event/domain/event.py` (repo mchienn/pretalx). `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Bản này đã sửa theo kết quả đối chiếu với mã nguồn.
+### U400 `can_view_reviewer_names`
+`submission/rules.py:121-129` · predicate · CC 2
 
----
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| giai đoạn review đang hoạt động | DB | — | không có; cho xem tên reviewer; không cho |
 
-### #2 `copy_event_data` — `event/domain/event.py:154-336` (CC 33)
+**Output**: bool
 
-- **Mục đích:** Sao chép cấu hình và dữ liệu từ sự kiện nguồn sang sự kiện đích tại chỗ (ghi đè trên đối tượng đích). Các ngày được dịch chuyển theo độ lệch `date_from`. Cuối cùng gọi `initialise_event` để đảm bảo sự kiện đích đầy đủ.
-- **Decorator:** `@scopes_disabled()` (dòng 153). Hàm đọc và ghi dữ liệu của cả sự kiện nguồn và đích, không bị giới hạn theo phạm vi của người dùng.
-- **Đầu vào:** `event` (đích); `source` (nguồn); `skip_attributes=None` (tập thuộc tính không sao chép); `teams=()` (các nhóm cần cấp quyền cho sự kiện đích).
-- **Đầu ra:** không.
-- **Tác dụng phụ:** ghi nhiều bảng: sự kiện, liên kết bổ sung, mẫu thư, loại bài, track, nhóm (giới hạn sự kiện và track), tag, phòng và lịch rảnh, câu hỏi và lựa chọn, thông tin diễn giả, giai đoạn review, hạng mục điểm và điểm, cài đặt, tùy chọn người dùng, CfP. Gửi tín hiệu `event_copy_data` (dòng 326–335). Gọi `initialise_event` (dòng 336).
-- **Quy tắc nghiệp vụ:**
-  - **R1.** Độ lệch ngày `delta = event.date_from - source.date_from` (dòng 160).
-  - **R2.** Danh sách thuộc tính sao chép gồm 14 thuộc tính cố định: ngôn ngữ (`locale`, `locales`), ngôn ngữ nội dung (`content_locales`), màu chính, múi giờ, email, plugin, cờ tính năng, cài đặt hiển thị, cài đặt review, cài đặt mail, cài đặt đăng ký khán giả, nội dung trang chủ, nội dung bài nổi bật. Bỏ các thuộc tính có trong `skip_attributes` (dòng 162–181).
-  - **R3.** Gán giá trị từ nguồn cho đích, rồi lưu sự kiện (dòng 182–184).
-  - **R4.** Sao chép mọi liên kết bổ sung của nguồn sang đích (dòng 186–189).
-  - **R5.** Xóa mọi mẫu thư của đích. Sao chép các mẫu thư của nguồn không phải mẫu tự tạo (`is_auto_created=False`) (dòng 191–195).
-  - **R6.** Loại bài: xóa mọi loại bài của đích trừ loại bài mặc định hiện tại. Sao chép từng loại bài của nguồn, lưu bản đồ `pk cũ → loại bài mới`. Nếu loại bài đó là mặc định của nguồn: đặt nó làm mặc định của CfP đích, lưu CfP, và xóa loại bài mặc định cũ của đích bằng `delete(skip_log=True)` (dòng 200–213).
-  - **R7.** Track: sao chép mọi track của nguồn, lưu bản đồ `pk cũ → track mới` (dòng 215–221).
-  - **R8.** Nhóm được truyền vào: thêm sự kiện đích vào giới hạn sự kiện của nhóm. Giới hạn track của nhóm được ánh xạ sang track mới, bỏ những track không có trong bản đồ (dòng 223–226).
-  - **R9.** Tag: sao chép mọi tag của nguồn, lưu bản đồ (dòng 228–234).
-  - **R10.** Phòng: chỉ khi đích chưa có phòng nào. Sao chép các phòng hiển thị được của nguồn. Với **mọi** lịch rảnh của phòng, sao chép và dịch chuyển `start` và `end` theo `delta`, không kiểm tra giá trị rỗng (dòng 236–250).
-  - **R11.** Câu hỏi: với mỗi câu hỏi của nguồn, lưu lựa chọn, track và loại bài liên kết. Sao chép câu hỏi sang đích, gán lại track và loại bài theo bản đồ, sao chép từng lựa chọn gắn với câu hỏi mới. Lưu bản đồ `pk cũ → câu hỏi mới` (dòng 252–268).
-  - **R12.** Thông tin diễn giả: tương tự R11, gán lại track và loại theo bản đồ, lưu bản đồ (dòng 270–280).
-  - **R13.** Giai đoạn review: xóa mọi giai đoạn của đích. Sao chép giai đoạn của nguồn với `is_active=False`. Dịch chuyển `start` và `end` theo `delta` chỉ khi giá trị đó có (dòng 282–293).
-  - **R14.** Hạng mục điểm: xóa mọi hạng mục của đích. Với mỗi hạng mục nguồn: lưu điểm và track liên kết, sao chép hạng mục, gán track theo bản đồ, sao chép từng điểm gắn với hạng mục mới. Lưu bản đồ `score_category_map` (dòng 295–310).
-  - **R15.** Cài đặt sự kiện (hierarkey): sao chép mọi đối tượng cài đặt của nguồn trừ các giá trị dạng `file://`. Xóa bộ nhớ đệm cài đặt của đích (dòng 312–318).
-  - **R16.** Tùy chọn người dùng của nguồn: sao chép sang đích (dòng 320–323).
-  - **R17.** Sao chép dữ liệu CfP từ nguồn, bỏ các thuộc tính trong `skip_attributes` (dòng 325).
-  - **R18.** Gửi tín hiệu `event_copy_data` với `sender=event`, `other=source.slug`, và các bản đồ: câu hỏi, track, loại bài, tag, hạng mục điểm, thông tin diễn giả (dòng 326–335).
-  - **R19.** Gọi `initialise_event` cho sự kiện đích (dòng 336).
-- **Trường hợp biên:**
-  - Phòng: nếu đích đã có phòng, không sao chép phòng và lịch rảnh (R10).
-  - Lịch rảnh của phòng được sao chép luôn, và `start`, `end` luôn được cộng `delta`. Không có kiểm tra rỗng ở đây (R10).
-  - Giai đoạn review có `start` hoặc `end` rỗng: giá trị rỗng đó được giữ nguyên, không cộng `delta` (R13).
-  - Nhóm có giới hạn track không có trong bản đồ: track bị bỏ (R8).
-  - Thuộc tính trong `skip_attributes`: không sao chép (R2, R17).
-- **Ghi chú:**
-  - R6, R11, R12, R14 dùng `track_map[pk]` và `submission_type_map[pk]` không có kiểm tra. Nếu một câu hỏi tham chiếu track hoặc loại bài không được sao chép (dữ liệu không nhất quán), sẽ có `KeyError`.
-  - R10 chỉ sao chép phòng hiển thị được. Phòng ẩn của nguồn không được sao chép.
-  - R13 xóa mọi giai đoạn review của đích trước khi sao chép, nên dữ liệu review cũ của đích bị mất.
-  - Hàm không có `@transaction.atomic` ở chính nó. Luồng tạo sự kiện gọi nó từ `EventWizard.done()` (`orga/views/event.py:740–782`), và hàm `done()` có `@transaction.atomic()`; trong luồng clone, toàn bộ thao tác nằm trong transaction đó.
-  - Khi sao chép, hàm lấy instance từ nguồn, sau đó đặt `pk = None`, gán sự kiện đích rồi lưu bản sao. Database nguồn vẫn giữ bản ghi nguồn; tuy nhiên một số instance nguồn trong bộ nhớ có thể bị thay đổi thuộc tính `pk` và `event`, nên không nên mô tả hàm là hoàn toàn không làm thay đổi gì trên mọi instance nguồn trong bộ nhớ.
+| Điều kiện | Kết quả |
+|---|---|
+| Có giai đoạn cho xem tên | `True` |
+| Còn lại | `False` |
