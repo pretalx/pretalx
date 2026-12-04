@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2025-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
+# ruff: noqa: SIM103
+
 import rules
 from django.core.exceptions import ObjectDoesNotExist
 
@@ -11,10 +13,12 @@ from pretalx.submission.enums import SubmissionStates
 @rules.predicate
 def reviewer_can_create_tags(user, obj):
     event = obj.event
-    return bool(
-        event.active_review_phase
-        and event.active_review_phase.can_tag_submissions == "create_tags"
-    )
+    phase = event.active_review_phase
+    if not phase:
+        return False
+    if phase.can_tag_submissions == "create_tags":
+        return True
+    return False
 
 
 @rules.predicate
@@ -79,7 +83,11 @@ def can_be_confirmed(user, obj):
 
 @rules.predicate
 def can_be_removed(user, obj):
-    return obj and obj.state != SubmissionStates.DRAFT
+    if not obj:
+        return obj
+    if obj.state != SubmissionStates.DRAFT:
+        return True
+    return False
 
 
 @rules.predicate
@@ -113,9 +121,12 @@ def can_view_all_reviews(user, obj):
 @rules.predicate
 def can_view_reviewer_names(user, obj):
     event = obj.event
-    return bool(
-        event.active_review_phase and event.active_review_phase.can_see_reviewer_names
-    )
+    phase = event.active_review_phase
+    if not phase:
+        return False
+    if phase.can_see_reviewer_names:
+        return True
+    return False
 
 
 @rules.predicate
