@@ -1,0 +1,105 @@
+uid,unit,source_file,bien_dau_vao,lop_hop_le,lop_khong_hop_le,gia_tri_bien_chon
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,request.session,P1: có session hợp lệ (accessed/modified/is_empty),P2: request không có session (AttributeError),không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng,P1: có cookie & session rỗng; P2: không cookie & rỗng; P3: session không rỗng,-,không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,session.accessed,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,session.modified / SESSION_SAVE_EVERY_REQUEST,P1: modified=True; P2: modified=False & SAVE_EVERY_REQUEST=True; P3: cả hai False,-,không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,get_expire_at_browser_close(),P1: False (cookie có max_age/expires); P2: True (cookie phiên),-,không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,response.status_code,P1: != 500 (lưu session); P2: == 500 (bỏ qua lưu),-,"499, 500, 501 (mốc 500)"
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,session.save(),P1: lưu thành công; P2: ném UpdateError -> create(),-,không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,request.scheme,P1: https (secure=True); P2: http (secure=False),-,không có biên số – chỉ phân hoạch
+U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,request.host (cookie domain),P1: host không có dấu chấm -> None; P2: host == domain mặc định -> SESSION_COOKIE_DOMAIN; P3: custom domain -> None,-,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,host (X-Forwarded-Host/Host/SERVER_NAME),P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True,-,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,request.path_info resolve,P1: resolve được,P2: Resolver404 (đường dẫn không tồn tại),không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,url.namespaces,P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/),-,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,request.event (slug trong URL),P1: có event; P2: không có slug event,P3: slug không tồn tại -> Http404,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,kết quả _handle_domain,P1: None (đi tiếp); P2: response redirect (trả ngay),P3: ném Http404/DisallowedHost,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,plugin trong URL,P1: plugin có trong event.plugin_list; P2: plugin visible=False,P3: plugin visible không bật cho event -> Http404,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,is_exempt (CORS),P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt,-,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,Access-Control-Allow-Origin trong response,P1: chưa có -> đặt '*'; P2: đã có -> giữ nguyên,-,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,request.user trên trang orga,P1: đã đăng nhập; P2: ẩn danh & url_name ngoài UNAUTHENTICATED_ORGA_URLS,-,không có biên số – chỉ phân hoạch
+U031,EventMiddleware.__call__,src/pretalx/common/middleware/event.py,event.custom_domain trên trang /orga,P1: có custom_domain -> _csp_update form-action; P2: không có,-,không có biên số – chỉ phân hoạch
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,url.url_name / request.path,"P1: url_name ∈ ANY_DOMAIN_ALLOWED (robots.txt, redirect, event.css, widget.script, widget.script.legacy); P2: path bắt đầu /api/; P3: còn lại",-,không có biên số – chỉ phân hoạch
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,request.host/request.port so với SITE_NETLOC,P1: trùng host & port (domain mặc định); P2: khác host; P3: cùng host khác port,-,"port: '' (mặc định), '8443' (lệch)"
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,settings.DEBUG,P1: False; P2: True (coi như domain mặc định),-,không có biên số – chỉ phân hoạch
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,request.host ∈ LOCAL_HOST_NAMES,P1: testserver/localhost/127.0.0.1; P2: khác,-,không có biên số – chỉ phân hoạch
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,request.event,P1: có -> uỷ quyền _handle_event_domain; P2: None,-,không có biên số – chỉ phân hoạch
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,request.path bắt đầu '/orga',P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,events_for_custom_domain(...),P1: có event công khai; P2: có event nhưng không công khai,P3: rỗng -> DisallowedHost,không có biên số – chỉ phân hoạch
+U117,EventMiddleware._select_locale,src/pretalx/common/middleware/event.py,request.event,P1: có (supported=event.locales); P2: None (supported=LANGUAGES_INFORMATION),-,không có biên số – chỉ phân hoạch
+U117,EventMiddleware._select_locale,src/pretalx/common/middleware/event.py,nguồn ngôn ngữ (ưu tiên),P1: ?lang hợp lệ; P2: user.locale; P3: cookie; P4: Accept-Language; P5: event.locale; P6: settings.LANGUAGE_CODE,P7: ?lang không thuộc supported (bị bỏ qua),không có biên số – chỉ phân hoạch
+U117,EventMiddleware._select_locale,src/pretalx/common/middleware/event.py,nguồn timezone,"P1: event.timezone; P2: user.timezone (đã đăng nhập, không event); P3: settings.TIME_ZONE",P4: tên timezone không tồn tại (ZoneInfoNotFoundError),không có biên số – chỉ phân hoạch
+U132,get_language_from_query,src/pretalx/common/middleware/locale.py,request.GET['lang'],"P1: mã nằm trong supported (không phân biệt hoa thường); P2: biến thể chuẩn hoá được (de-at -> de); P3: khớp theo tiền tố (pt -> pt-br, de-xx -> de-formal)",P4: vắng mặt; P5: chuỗi rỗng; P6: mã không khớp gì,không có biên số – chỉ phân hoạch
+U132,get_language_from_query,src/pretalx/common/middleware/locale.py,supported,P1: danh sách mã không rỗng,P2: danh sách rỗng,không có biên số – chỉ phân hoạch
+U132,get_language_from_query,src/pretalx/common/middleware/locale.py,request.COOKIES[LANGUAGE_COOKIE_NAME],P1: được ghi khi trả về mã; P2: không đổi khi trả None,-,không có biên số – chỉ phân hoạch
+U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,request.path,P1: không chứa '\x00',P2: chứa '\x00',không có biên số – chỉ phân hoạch
+U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,QUERY_STRING,"P1: không chứa '\x00'/'%00' (kể cả '%0', '%01')",P2: chứa '%00'; P3: chứa '\x00' thô,không có biên số – chỉ phân hoạch
+U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,request.method,P1: POST (kiểm tra body); P2: GET/PUT/PATCH (không kiểm tra body),-,không có biên số – chỉ phân hoạch
+U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,request.content_type,P1: application/x-www-form-urlencoded; P2: multipart/form-data (bỏ qua),-,không có biên số – chỉ phân hoạch
+U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,request.POST (khoá/giá trị),P1: không có '\x00',P2: giá trị chứa '\x00'; P3: khoá chứa '\x00',không có biên số – chỉ phân hoạch
+U328,SessionValidityMiddleware.__call__,src/pretalx/common/middleware/security.py,kết quả _gate(request),"P1: None (không phải orga url / user ẩn danh / URL miễn / session hợp lệ); P2: response (login redirect, 401 JSON, redirect reauth)",-,không có biên số – chỉ phân hoạch
+U328,SessionValidityMiddleware.__call__,src/pretalx/common/middleware/security.py,trạng thái session,P1: hợp lệ; P2: SessionReauthRequiredError; P3: SessionInvalidError,-,không có biên số – chỉ phân hoạch
+U329,SessionValidityMiddleware.login_url,src/pretalx/common/middleware/security.py,request.event,P1: có event; P2: event=None; P3: request không có thuộc tính event,-,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,server_timeout,P1: None/0 -> dùng timeout; P2: số dương khác timeout,-,"0, 1, 3600 (timeout=60)"
+U034,etag_cache_page,src/pretalx/common/views/cache.py,If-None-Match (requested_etag),"P1: vắng; P2: có, có/không dấu ngoặc kép",-,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,key_prefix,"P1: None/chuỗi; P2: callable(request,*args,**kwargs)",-,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,cache_alias,P1: None -> 'default'; P2: tên cache khác,-,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,"trạng thái cache (cache_key, etag, response cache)",P1: cache lạnh; P2: etag khớp request; P3: etag lệch request; P4: có response cache,-,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,should_cache(response),"P1: 200/304, không streaming, không 'private'",P2: status khác 200/304; P3: streaming; P4: Cache-Control private,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,headers,P1: None; P2: dict header bổ sung,-,không có biên số – chỉ phân hoạch
+U034,etag_cache_page,src/pretalx/common/views/cache.py,timeout (client),P1: số >= 0,-,"0, 1, 60"
+U276,error_view,src/pretalx/common/views/errors.py,status_code,P1: 4031 -> handle_csrf_failure; P2: 500 -> handle_500; P3: 400/403/404 -> error_view_function,"P4: mã khác (401, 405, 4030, 4032...) -> KeyError","399, 400, 401; 402, 403, 404, 405; 499, 500, 501; 4030, 4031, 4032"
+U062,FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,skip_logging,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U062,FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,_has_super (lớp cha có form_valid),P1: có; P2: không -> _save_form,-,không có biên số – chỉ phân hoạch
+U062,FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,self.object,"P1: None; P2: đã tồn tại, có get_instance_data, _state.adding=False; P3: _state.adding=True; P4: không có get_instance_data",-,không có biên số – chỉ phân hoạch
+U062,FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,action / permission_action,P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,-,không có biên số – chỉ phân hoạch
+U062,FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,form.has_changed(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U062,FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,object.log_action,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U343,CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,self.permission_action,"P1: 'create'; P2: giá trị khác ('update','delete',None,'Create')",-,không có biên số – chỉ phân hoạch
+U238,CRUDView.get_success_url,src/pretalx/common/views/generic.py,next_url (?next=),P1: URL nội bộ hợp lệ; P2: vắng,P3: URL ngoài host (bị loại -> None),không có biên số – chỉ phân hoạch
+U238,CRUDView.get_success_url,src/pretalx/common/views/generic.py,self.action,P1: 'delete'; P2: 'create'/'update',-,không có biên số – chỉ phân hoạch
+U238,CRUDView.get_success_url,src/pretalx/common/views/generic.py,detail_is_update,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U344,CRUDView.permission_object,src/pretalx/common/views/generic.py,self.is_generic (action ∈ list/create),P1: True -> get_generic_permission_object(); P2: False -> get_permission_object() (=self.object),-,không có biên số – chỉ phân hoạch
+U345,CRUDView.get_back_button,src/pretalx/common/views/generic.py,self.next_url,P1: có URL hợp lệ; P2: None,-,không có biên số – chỉ phân hoạch
+U139,CRUDView.get_url_pattern,src/pretalx/common/views/generic.py,action,P1: list; P2: create; P3: detail; P4: update; P5: delete,P6: action khác (vd 'export'),không có biên số – chỉ phân hoạch
+U139,CRUDView.get_url_pattern,src/pretalx/common/views/generic.py,cls.detail_is_update,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U139,CRUDView.get_url_pattern,src/pretalx/common/views/generic.py,path_converter / lookup_field,P1: mặc định int/pk; P2: tuỳ biến (str/code),-,không có biên số – chỉ phân hoạch
+U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,table_class.base_queryset,P1: table_class=None/không có thuộc tính; P2: kế thừa nguyên PretalxTable.base_queryset; P3: override,-,không có biên số – chỉ phân hoạch
+U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,table_class & _table_page_size,P1: table_class có & chưa có _table_page_size -> None; P2: table_class None hoặc đã có _table_page_size,-,không có biên số – chỉ phân hoạch
+U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,GET page_size,"P1: số nguyên trong [1, max_page_size]; P2: > max -> kẹp về max","P3: <1 (0, âm); P4: không phải số / vắng","0, 1, 2, 50, 249, 250, 251 (max=MAX_PAGINATION_LIMIT=250)"
+U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,_table_page_size (đã lưu),P1: số dương (kẹp về max); P2: 0/None -> bỏ qua,-,"0, 1, 250, 251"
+U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,paginate_by,P1: có; P2: None -> DEFAULT_PAGINATION=50,-,không có biên số – chỉ phân hoạch
+U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,max_page_size,P1: mặc định settings (250); P2: thuộc tính riêng; P3: None (không kẹp),-,không có biên số – chỉ phân hoạch
+U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,size,P1: <= max -> giữ nguyên; P2: > max -> max,-,"249, 250, 251 (max=250)"
+U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,max_page_size,P1: số dương (thuộc tính hoặc MAX_PAGINATION_LIMIT); P2: None/0 -> không kẹp,-,không có biên số – chỉ phân hoạch
+U347,OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,request.event / request.user,P1: có; P2: thiếu thuộc tính -> None,-,không có biên số – chỉ phân hoạch
+U347,OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,self.filterset,P1: đối tượng TableFilterSet; P2: None/không có,-,không có biên số – chỉ phân hoạch
+U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,table.is_dragsort,P1: False/không có; P2: True -> False,-,không có biên số – chỉ phân hoạch
+U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,GET paginate & is_table_print,P1: paginate='0' & print -> False; P2: paginate='0' & không print; P3: không có paginate,-,không có biên số – chỉ phân hoạch
+U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,kết quả super().get_table_pagination,P1: dict (có phân trang); P2: False,-,không có biên số – chỉ phân hoạch
+U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,request.user,P1: đã đăng nhập; P2: ẩn danh,-,không có biên số – chỉ phân hoạch
+U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,GET page_size,P1: số >=1 (kẹp 250),P2: thiếu/không hợp lệ/<1,"0, 1, 250, 251"
+U348,Filterable.filterset,src/pretalx/common/views/mixins.py,get_view_filters(context),P1: danh sách filter không rỗng; P2: rỗng/None -> None,-,không có biên số – chỉ phân hoạch
+U278,ActionConfirmMixin.action_back_url,src/pretalx/common/views/mixins.py,GET next,P1: URL nội bộ,P2: vắng/URL ngoài host (bị loại),không có biên số – chỉ phân hoạch
+U278,ActionConfirmMixin.action_back_url,src/pretalx/common/views/mixins.py,GET back,P1: có giá trị,P2: vắng,không có biên số – chỉ phân hoạch
+U278,ActionConfirmMixin.action_back_url,src/pretalx/common/views/mixins.py,request.path,P1: đường dẫn nhiều cấp có '/' cuối; P2: '/' gốc,-,không có biên số – chỉ phân hoạch
+U279,ActionConfirmMixin.get_context_data,src/pretalx/common/views/mixins.py,action_text/action_title/action_object_name,P1: giá trị tĩnh; P2: callable -> gọi; P3: None,-,không có biên số – chỉ phân hoạch
+U279,ActionConfirmMixin.get_context_data,src/pretalx/common/views/mixins.py,action_confirm_color/label,P1: mặc định 'danger'/delete_button; P2: tuỳ biến,-,không có biên số – chỉ phân hoạch
+U163,AsyncFileDownloadMixin.handle_async_download,src/pretalx/common/views/mixins.py,GET cached_file,"P1: id CachedFile hợp lệ, có file, đúng session",P2: không phải UUID; P3: không tồn tại; P4: không có file; P5: không thuộc session; P6: rỗng/vắng,không có biên số – chỉ phân hoạch
+U163,AsyncFileDownloadMixin.handle_async_download,src/pretalx/common/views/mixins.py,GET async_id,P1: có -> _check_task_status; P2: vắng -> start_async_download,-,không có biên số – chỉ phân hoạch
+U063,AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.ready(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U063,AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.successful(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U063,AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.result (id CachedFile),P1: UUID của CachedFile có file & đúng session,P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session,không có biên số – chỉ phân hoạch
+U063,AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,Header HX-Request,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U164,AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.ready(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U164,AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.successful(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U164,AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.state & result.info,P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING),-,không có biên số – chỉ phân hoạch
+U164,AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,Header HX-Request,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U280,LargeResultSetPaginator.page,src/pretalx/common/views/pagination.py,number,"P1: số nguyên trong [1, max_page_number] có dữ liệu; P2: trang 1 rỗng (cho phép)",P3: < 1; P4: không phải số nguyên; P5: > max_page_number; P6: >1 nhưng không có dữ liệu,"0, 1, 2, nom=2, max-1, max=(2**63-1)//10+1=922337203685477581, max+1 (per_page=10)"
+U280,LargeResultSetPaginator.page,src/pretalx/common/views/pagination.py,số object còn lại kể từ trang,P1: > per_page -> has_next=True; P2: <= per_page -> has_next=False,-,"per_page-1=9, per_page=10, per_page+1=11 phần tử còn lại"
+U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Header Referer,P1: URL tuyệt đối cùng scheme & host:port,P2: vắng; P3: rỗng/tương đối (thiếu scheme/netloc); P4: khác scheme; P5: khác host; P6: cùng host khác port,không có biên số – chỉ phân hoạch
+U094,shortlink_view,src/pretalx/common/views/shortlink.py,Submission với code,"P1: tồn tại & user có orga_list_submission; P2: tồn tại & có view_public_submission; P3: tồn tại, không quyền",P4: không tồn tại,không có biên số – chỉ phân hoạch
+U094,shortlink_view,src/pretalx/common/views/shortlink.py,SpeakerProfile với code (sắp -created),P1: user có administrator_user trên speaker.user; P2: có orga_list_speakerprofile; P3: speaker.user == request.user; P4: chỉ có view_speakerprofile; P5: không quyền,P6: không tồn tại,không có biên số – chỉ phân hoạch
+U094,shortlink_view,src/pretalx/common/views/shortlink.py,User với code,P1: request.user có administrator_user,P2: không quyền; P3: không tồn tại,không có biên số – chỉ phân hoạch
+U239,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,user,P1: đối tượng User; P2: None,-,không có biên số – chỉ phân hoạch
+U239,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,error,P1: None; P2: 'expired'/'invalid'/'pending_expired'/'already_verified',-,không có biên số – chỉ phân hoạch
+U239,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,kind,P1: KIND_CHANGE ('change'); P2: KIND_VERIFY ('verify'); P3: None,-,không có biên số – chỉ phân hoạch
