@@ -1,0 +1,158 @@
+uid,unit,source_file,bien_dau_vao,lop_hop_le,lop_khong_hop_le,gia_tri_bien_chon
+U266,check_admin_email,src/pretalx/common/checks.py,app_configs,P1: None hoặc [] (falsy) → kiểm tra cấu hình,"P2: danh sách app config khác rỗng → bỏ qua, trả []",không có biên số – chỉ phân hoạch
+U266,check_admin_email,src/pretalx/common/checks.py,settings.ADMINS (số phần tử),P1: len=0 → cảnh báo I002; P2: len>=1 → [],-,"0, 1, 2"
+U087,check_system_email,src/pretalx/common/checks.py,app_configs,P1: None/[] → kiểm tra,P2: list khác rỗng → [],không có biên số – chỉ phân hoạch
+U087,check_system_email,src/pretalx/common/checks.py,MAILERS['default']['OPTIONS'],"P1: None/không có (không xét host/port); P2: dict có host, port",-,không có biên số – chỉ phân hoạch
+U087,check_system_email,src/pretalx/common/checks.py,mail.host,P1: chuỗi khác rỗng,P2: '' hoặc None → thiếu,không có biên số – chỉ phân hoạch
+U087,check_system_email,src/pretalx/common/checks.py,mail.port,P1: số > 0,P2: 0/None → thiếu (falsy),"min-1=-1, min=0 (falsy), min+1=1, nom=587, max=65535, max+1=65536"
+U087,check_system_email,src/pretalx/common/checks.py,settings.MAIL_FROM,P1: địa chỉ hợp lệ 'a@b.org'; P2: dạng 'Tên <a@b.org>',P3: '' → thiếu mail.from; P4: chuỗi không chứa '@' → E003,không có biên số – chỉ phân hoạch
+U087,check_system_email,src/pretalx/common/checks.py,use_tls / use_ssl,P1: chỉ 1 trong 2 True hoặc cả 2 False,P2: cả hai True → E002,không có biên số – chỉ phân hoạch
+U267,check_pillow_webp,src/pretalx/common/checks.py,app_configs,P1: None/[] → kiểm tra,P2: list khác rỗng → [],không có biên số – chỉ phân hoạch
+U267,check_pillow_webp,src/pretalx/common/checks.py,PIL.features.check('webp'),P1: True → [],P2: False → W005,không có biên số – chỉ phân hoạch
+U131,parse_attributes,src/pretalx/common/components.py,token.split_contents() (số bit thuộc tính),P1: 0 thuộc tính → {}; P2: >=1 cặp name=value hợp lệ,-,"0, 1, 2 thuộc tính"
+U131,parse_attributes,src/pretalx/common/components.py,dạng của mỗi bit,P1: 'name=value' (value có thể chứa '='),P2: không có '='; P3: 'name=' value rỗng,không có biên số – chỉ phân hoạch
+U131,parse_attributes,src/pretalx/common/components.py,name so với props,P1: name ∈ props,P2: name ∉ props (props rỗng → 'none'); P3: name trùng lặp,không có biên số – chỉ phân hoạch
+U131,parse_attributes,src/pretalx/common/components.py,slots,P1: () → không in Slots; P2: có slot → in ' Slots: ...',-,không có biên số – chỉ phân hoạch
+U114,generic_event_prefetch,src/pretalx/common/domain/queries/log.py,Các FK của model trong apps.get_models(),P1: có FK 'event'→Event; P2: có FK 'submission'→Submission; P3: có FK 'question'→Question; P4: kết hợp P1-P3 + FK 'user'→User,P5: không có FK qualifying (chỉ 'user' hoặc không FK) → loại; P6: FK tên 'event' nhưng trỏ model khác → loại,không có biên số – chỉ phân hoạch
+U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,self.celery_args,"P1: tuple độ dài 2 (cargs, ckwargs)",P2: None/rỗng → ''; P3: độ dài !=2 → '',"len: 1, 2, 3"
+U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,cargs,"P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên",P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự),không có biên số – chỉ phân hoạch
+U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,ckwargs,P1: dict khác rỗng → in 'Task kwargs'; P2: rỗng/None → bỏ,-,không có biên số – chỉ phân hoạch
+U268,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,record.request,P1: không có/None → gửi mail,-,không có biên số – chỉ phân hoạch
+U268,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,request.path,P1: khác '/500' → gửi mail; P2: đúng '/500' → bỏ qua,-,"'/500' (biên), '/500/' và '/50' (cận biên)"
+U103,get_font_definitions,src/pretalx/common/fonts.py,selected_fonts,P1: rỗng → ''; P2: tên có trong fonts,P3: tên không có trong fonts → bỏ qua,"số font chọn: 0, 1, 2"
+U103,get_font_definitions,src/pretalx/common/fonts.py,variant (khóa trong font),P1: regular/khác; P2: italic; P3: bold; P4: bolditalic,P5: giá trị không phải dict → bỏ qua,không có biên số – chỉ phân hoạch
+U103,get_font_definitions,src/pretalx/common/fonts.py,formats,P1: có ít nhất 1 trong woff2/woff/truetype,P2: không có định dạng hỗ trợ → bỏ qua,"số định dạng hỗ trợ: 0, 1, 3"
+U051,get_font_css,src/pretalx/common/fonts.py,display_settings['heading_font'],P1: '' / không có khóa; P2: tên có trong fonts,P3: tên không có trong fonts,không có biên số – chỉ phân hoạch
+U051,get_font_css,src/pretalx/common/fonts.py,display_settings['text_font'],P1: ''; P2: có trong fonts,P3: không có trong fonts,không có biên số – chỉ phân hoạch
+U051,get_font_css,src/pretalx/common/fonts.py,get_fonts(event),P1: dict có font,P2: {} → '',không có biên số – chỉ phân hoạch
+U051,get_font_css,src/pretalx/common/fonts.py,get_font_definitions kết quả,P1: chuỗi khác rỗng; P2: '' (font không có định dạng hỗ trợ) → chỉ :root,-,không có biên số – chỉ phân hoạch
+U326,_save_image_as_webp,src/pretalx/common/image.py,tên file hiện tại trong DB (current_name) so với source.name,"P1: bằng nhau → lưu, True","P2: khác (file mới được tải lên) → xoá file vừa lưu, False; P3: instance đã bị xoá (None) → False",không có biên số – chỉ phân hoạch
+U052,process_image,src/pretalx/common/image.py,kết quả load_img(image),P1: ảnh PIL hợp lệ,"P2: ném exception → giữ file, log; P3: None (không nhận dạng) ",không có biên số – chỉ phân hoạch
+U052,process_image,src/pretalx/common/image.py,image.field (khi P3),P1: FileField thường → giữ nguyên,P2: ImageField → xoá ảnh + thumbnail,không có biên số – chỉ phân hoạch
+U052,process_image,src/pretalx/common/image.py,kích thước ảnh so với IMAGE_DEFAULT_MAX (1920x1080),P1: <= max → giữ kích thước; P2: > max → thu nhỏ giữ tỉ lệ,-,"width: 1919, 1920, 1921 (height nhỏ); height: 1079, 1080, 1081"
+U052,process_image,src/pretalx/common/image.py,EXIF Orientation,"P1: 1-4/không có → max (1920,1080); P2: 5,6,7,8 → đảo max (1080,1920)",-,"4, 5, 8, 9"
+U052,process_image,src/pretalx/common/image.py,_save_image_as_webp trả về,P1: True → xoá file gốc nếu đuôi khác,P2: False → dừng,không có biên số – chỉ phân hoạch
+U052,process_image,src/pretalx/common/image.py,đuôi file gốc,P1: khác .webp → unlink file gốc; P2: đã .webp → không unlink,-,không có biên số – chỉ phân hoạch
+U052,process_image,src/pretalx/common/image.py,generate_thumbnail,"P1: False; P2: True → create_thumbnail cho 'tiny','default'",-,không có biên số – chỉ phân hoạch
+U327,get_thumbnail_field_name,src/pretalx/common/image.py,size,P1: 'default' → không hậu tố; P2: tên khác ('tiny') → hậu tố '_<size>',P3: '' / chữ hoa 'Default' (không chuẩn) → vẫn ghép hậu tố,không có biên số – chỉ phân hoạch
+U231,settings_keys,src/pretalx/common/log.py,số form,P1: 0 → []; P2: >=1,-,"0, 1, 2"
+U231,settings_keys,src/pretalx/common/log.py,form.Meta.json_fields,P1: không có → bỏ; P2: dict {name: path} → 'path.name',-,không có biên số – chỉ phân hoạch
+U231,settings_keys,src/pretalx/common/log.py,form.Meta.hierarkey_fields,P1: không có; P2: tuple tên → 'settings.name',-,không có biên số – chỉ phân hoạch
+U231,settings_keys,src/pretalx/common/log.py,form.Meta,P1: tồn tại,P2: form không có Meta → AttributeError,không có biên số – chỉ phân hoạch
+U116,settings_snapshot,src/pretalx/common/log.py,forms / settings_keys,P1: không form → data = get_instance_data(); P2: có khóa,-,không có biên số – chỉ phân hoạch
+U116,settings_snapshot,src/pretalx/common/log.py,path ∈ data (cột JSON),P1: data[path] chứa name → lấy giá trị; P2: không chứa name → default() của field; P3: data[path] None → coi {},-,không có biên số – chỉ phân hoạch
+U116,settings_snapshot,src/pretalx/common/log.py,path ∉ data (hierarkey settings),P1: giá trị thường; P2: LazyI18nString; P3: File,-,không có biên số – chỉ phân hoạch
+U022,resolve_log_changes,src/pretalx/common/log.py,activitylog.data,P1: dict có 'changes' khác rỗng,P2: None/{} → None; P3: không có/rỗng 'changes' → None,không có biên số – chỉ phân hoạch
+U022,resolve_log_changes,src/pretalx/common/log.py,activitylog.content_object,P1: tồn tại,P2: None (đã xoá) → None,không có biên số – chỉ phân hoạch
+U022,resolve_log_changes,src/pretalx/common/log.py,giá trị old/new của mỗi change,P1: ít nhất một truthy,P2: cả hai falsy → bỏ qua khóa,không có biên số – chỉ phân hoạch
+U022,resolve_log_changes,src/pretalx/common/log.py,loại khóa,P1: 'question-<pk>'; P2: khóa trong settings_form_fields; P3: 'locales'/'content_locales'; P4: có dấu '.'; P5: field FK; P6: M2M; P7: quan hệ ngược; P8: field thường; P9: không phải field (EXTRA_CHANGE_LABELS / capitalize),P10: 'question-<không phải số>',không có biên số – chỉ phân hoạch
+U022,resolve_log_changes,src/pretalx/common/log.py,activitylog.event (với P1),P1: có event và câu hỏi tồn tại; P2: câu hỏi không tồn tại; P3: event None,-,không có biên số – chỉ phân hoạch
+U045,activitylog_object_parts,src/pretalx/common/log.py,type(activitylog.content_object),P1: Submission; P2: SubmissionComment; P3: Review; P4: Question; P5: AnswerOption; P6: Answer; P7: CfP; P8: MailTemplate; P9: QueuedMail; P10: SpeakerProfile; P11: Event; P12: model khác có urls/orga_urls và __str__ riêng,"P13: None hoặc model không có __str__ riêng/không có urls → ('','','')",không có biên số – chỉ phân hoạch
+U045,activitylog_object_parts,src/pretalx/common/log.py,submission.state,P1: accepted/confirmed → 'Session'; P2: trạng thái khác → 'Proposal',-,không có biên số – chỉ phân hoạch
+U045,activitylog_object_parts,src/pretalx/common/log.py,Answer.submission,P1: có → url submission; P2: None → url question,-,không có biên số – chỉ phân hoạch
+U045,activitylog_object_parts,src/pretalx/common/log.py,link_text,P1: khác rỗng → escape; P2: rỗng → dùng url,-,không có biên số – chỉ phân hoạch
+U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,fake.color_name(),P1: CamelCase nhiều từ → tách bằng khoảng trắng; P2: một từ,P3: toàn chữ thường (không khớp regex) → giữ nguyên,không có biên số – chỉ phân hoạch
+U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,fake.random_digit() (position),P1: 0..9,-,"min=0, min+1=1, max-1=8, max=9"
+U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,target_talk_submissions (random_int 40..65),"P1: [40,65]",-,"min=40, nom=52, max=65"
+U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,target_workshop_submissions (13..20),"P1: [13,20]",-,"min=13, max=20"
+U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,target_speaker_count,"P1: [int(total/1.8), int(total/1.1)]",-,total=53: 29..48; total=85: 47..77
+U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,event.cfp.deadline so với now(),P1: deadline < now → mốc = deadline; P2: deadline > now → mốc = now,P3: deadline None,"deadline = now-1s, now, now+1s"
+U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,submission_types của event,P1: có 'talk' và 'workshop' (không phân biệt hoa thường),P2: thiếu một loại → DoesNotExist,không có biên số – chỉ phân hoạch
+U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,số lần thêm speaker phụ (random_int 5..15),"P1: [5,15]",-,"5, 15"
+U104,Command.handle,src/pretalx/common/management/commands/init.py,options['interactive'],P1: True → hỏi qua prompt; P2: False → đọc biến môi trường,-,không có biên số – chỉ phân hoạch
+U104,Command.handle,src/pretalx/common/management/commands/init.py,biến môi trường (non-interactive),"P1: DJANGO_SUPERUSER_EMAIL, PRETALX_INIT_ORGANISER_NAME, PRETALX_INIT_ORGANISER_SLUG đều khác rỗng",P2: thiếu một biến; P3: biến = '' ; P4: thiếu DJANGO_SUPERUSER_PASSWORD,không có biên số – chỉ phân hoạch
+U104,Command.handle,src/pretalx/common/management/commands/init.py,create_organiser_with_team,P1: thành công,P2: ValidationError (slug trùng/không hợp lệ),không có biên số – chỉ phân hoạch
+U046,Command.handle,src/pretalx/common/management/commands/shell.py,is_non_interactive(options),P1: False (TTY); P2: True (có --command / stdin pipe) → verbosity=0,-,không có biên số – chỉ phân hoạch
+U046,Command.handle,src/pretalx/common/management/commands/shell.py,print_sql,P1: False; P2: True → bật debug cursor,-,không có biên số – chỉ phân hoạch
+U046,Command.handle,src/pretalx/common/management/commands/shell.py,unsafe_disable_scopes,P1: False; P2: True → chạy không scope,-,không có biên số – chỉ phân hoạch
+U046,Command.handle,src/pretalx/common/management/commands/shell.py,event (slug),"P1: slug tồn tại (không phân biệt hoa thường, có khoảng trắng bao quanh)",P2: None/'' → lỗi; P3: không tồn tại → 'Event not found!',không có biên số – chỉ phân hoạch
+U046,Command.handle,src/pretalx/common/management/commands/shell.py,no_startup / PYTHONSTARTUP,P1: không có → tạo file startup tạm; P2: có → chạy thẳng trong scope,-,không có biên số – chỉ phân hoạch
+U046,Command.handle,src/pretalx/common/management/commands/shell.py,interface / IPython,P1: 'python'/'bpython' → kiểu '>>>'; P2: khác + có IPython → 'In [0]'; P3: khác + không có IPython → '>>>',-,không có biên số – chỉ phân hoạch
+U205,TableExport.config,src/pretalx/common/models/exports.py,columns / ordering,P1: None → []; P2: list/tuple → list mới,-,không có biên số – chỉ phân hoạch
+U205,TableExport.config,src/pretalx/common/models/exports.py,filters / serializer_options,P1: None → {}; P2: dict → dict mới,-,không có biên số – chỉ phân hoạch
+U206,StaleTolerantGenericForeignKeyDescriptor.__get__,src/pretalx/common/models/fields.py,instance,P1: None (truy cập qua class) → super,-,không có biên số – chỉ phân hoạch
+U206,StaleTolerantGenericForeignKeyDescriptor.__get__,src/pretalx/common/models/fields.py,content type của instance,P1: model còn cài đặt; P2: content_type_id None,P3: model đã bị gỡ (model_class() None) → None,không có biên số – chỉ phân hoạch
+U206,StaleTolerantGenericForeignKeyDescriptor.__get__,src/pretalx/common/models/fields.py,instance._state.fetch_mode,P1: khác FETCH_RAISE; P2: FETCH_RAISE → tạm đổi FETCH_ONE,-,không có biên số – chỉ phân hoạch
+U330,CachedFile.session_key_for_request,src/pretalx/common/models/file.py,request.session.session_key,P1: chuỗi khác rỗng,P2: None; P3: '',không có biên số – chỉ phân hoạch
+U331,ActivityLog.json_data,src/pretalx/common/models/log.py,self.data,P1: dict khác rỗng → chính nó; P2: None/{} → {},-,không có biên số – chỉ phân hoạch
+U232,drop_sensitive_keys,src/pretalx/common/models/mixins.py,kiểu data,"P1: dict; P2: không phải dict (str, None, list) → trả nguyên",-,không có biên số – chỉ phân hoạch
+U232,drop_sensitive_keys,src/pretalx/common/models/mixins.py,khóa,P1: không chứa 'password'/'secret'/'api_key' → giữ; P2: chứa (kể cả chuỗi con) → loại,-,không có biên số – chỉ phân hoạch
+U232,drop_sensitive_keys,src/pretalx/common/models/mixins.py,độ sâu lồng,P1: dict lồng dict → đệ quy,P2: dict nằm trong list → không đệ quy,"độ sâu 0, 1, 2"
+U032,LogMixin.log_action,src/pretalx/common/models/mixins.py,self._state.adding / self.pk,"P1: đã lưu, pk int",P2: adding=True → None; P3: pk không phải int (None/UUID) → None,không có biên số – chỉ phân hoạch
+U032,LogMixin.log_action,src/pretalx/common/models/mixins.py,action,P1: tuyệt đối 'pretalx.x.y'; P2: bắt đầu '.' và có log_prefix → ghép,P3: bắt đầu '.' và log_prefix None → None,không có biên số – chỉ phân hoạch
+U032,LogMixin.log_action,src/pretalx/common/models/mixins.py,old_data/new_data,P1: cả hai None → không tính changes; P2: khác nhau → data['changes']; P3: giống nhau + data None → None,-,"số changes: 0, 1"
+U032,LogMixin.log_action,src/pretalx/common/models/mixins.py,data,P1: None/{}; P2: dict; P3: dict có khóa nhạy cảm → che '********' (nếu truthy),P4: không phải dict → TypeError,không có biên số – chỉ phân hoạch
+U032,LogMixin.log_action,src/pretalx/common/models/mixins.py,person/orga/content_object,P1: mặc định; P2: truyền giá trị,-,không có biên số – chỉ phân hoạch
+U073,LogMixin.get_instance_data,src/pretalx/common/models/mixins.py,tên field,P1: field thường được ghi,"P2: thuộc excluded (created, updated, is_active, last_login, user, event, code); P3: tên ∈ SENSITIVE_KEYS; P4: chứa 'thumbnail'; P5: auto_now/auto_now_add → bỏ",không có biên số – chỉ phân hoạch
+U073,LogMixin.get_instance_data,src/pretalx/common/models/mixins.py,loại field,P1: ForeignKey → giá trị *_id; P2: FileField có/không file; P3: UUIDField có/None; P4: LazyI18nString; P5: kiểu khác → json_roundtrip,-,không có biên số – chỉ phân hoạch
+U185,LogMixin.delete,src/pretalx/common/models/mixins.py,skip_log,P1: False,P2: True → không log,không có biên số – chỉ phân hoạch
+U185,LogMixin.delete,src/pretalx/common/models/mixins.py,self.log_parent,P1: đối tượng có log_action,P2: None; P3: đối tượng không có log_action,không có biên số – chỉ phân hoạch
+U185,LogMixin.delete,src/pretalx/common/models/mixins.py,self.log_prefix,P1: chuỗi,P2: None → không log,không có biên số – chỉ phân hoạch
+U185,LogMixin.delete,src/pretalx/common/models/mixins.py,log_kwargs,P1: None → {}; P2: dict → truyền vào log_action,-,không có biên số – chỉ phân hoạch
+U273,_score_prefix,src/pretalx/common/receivers.py,name,P1: bắt đầu 'score_'; P2: bắt đầu 'independent_score_',"P3: không khớp (kể cả '', 'score', 'Score_1')","độ dài so với tiền tố 'score_' (6 ký tự): 'score' (5), 'score_' (6), 'score_1' (7)"
+U133,_remap_filter,src/pretalx/common/receivers.py,param,P1: 'track'; P2: 'submission_type'; P3: 'tags'; P4: 'question_<pk>'; P5: tham số khác → giữ nguyên,"P6: 'question_<không số>' hoặc 'question_' → (None, [])",không có biên số – chỉ phân hoạch
+U133,_remap_filter,src/pretalx/common/receivers.py,question_map (P4),P1: có pk → param mới,"P2: không có pk → (None, [])",không có biên số – chỉ phân hoạch
+U133,_remap_filter,src/pretalx/common/receivers.py,option_map[pk],P1: dict khác rỗng → remap giá trị số; P2: None/{} → giữ values,-,không có biên số – chỉ phân hoạch
+U133,_remap_filter,src/pretalx/common/receivers.py,values,P1: list giá trị (int/str) → chuyển str,-,"số phần tử: 0, 1, 2"
+U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,receiver.__module__,P1: bắt đầu bằng module trong CORE_MODULES → True; P2: module plugin có trong app_cache (trực tiếp hoặc qua module cha),P3: module không thuộc app nào,không có biên số – chỉ phân hoạch
+U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,sender,P1: Event có plugin_list khác rỗng,P2: None → False (non-core); P3: plugin_list rỗng → False,không có biên số – chỉ phân hoạch
+U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,app.name ∈ sender.plugin_list,P1: có → True,P2: không → False,không có biên số – chỉ phân hoạch
+U134,EventPluginSignal.send,src/pretalx/common/signals.py,sender,P1: Event; P2: None,P3: đối tượng không phải Event → ValueError,không có biên số – chỉ phân hoạch
+U134,EventPluginSignal.send,src/pretalx/common/signals.py,self.receivers / cache,P1: có receiver,P2: không receiver hoặc cache NO_RECEIVERS → [],không có biên số – chỉ phân hoạch
+U134,EventPluginSignal.send,src/pretalx/common/signals.py,app_cache,P1: đã có; P2: rỗng → _populate_app_cache(),-,không có biên số – chỉ phân hoạch
+U134,EventPluginSignal.send,src/pretalx/common/signals.py,_is_active từng receiver,P1: True → gọi và thu kết quả; P2: False → bỏ,-,"số receiver hoạt động: 0, 1, 2"
+U210,task_process_image,src/pretalx/common/tasks.py,get_image_for_model,P1: trả file ảnh,"P2: None/rỗng (model không hỗ trợ, pk không tồn tại, field trống) → return",không có biên số – chỉ phân hoạch
+U210,task_process_image,src/pretalx/common/tasks.py,name,P1: None → xử lý; P2: trùng image.name → xử lý,P3: khác image.name (file đã thay) → bỏ qua,không có biên số – chỉ phân hoạch
+U210,task_process_image,src/pretalx/common/tasks.py,process_image,P1: thành công,P2: ném OSError/SyntaxError/ValueError → log; P3: ném lỗi khác → lan ra,không có biên số – chỉ phân hoạch
+U235,task_generate_thumbnails,src/pretalx/common/tasks.py,get_image_for_model,P1: có ảnh,P2: None → return,không có biên số – chỉ phân hoạch
+U235,task_generate_thumbnails,src/pretalx/common/tasks.py,create_thumbnail theo size,P1: thành công cho mọi size,P2: OSError/SyntaxError/ValueError ở 1 size → log và tiếp tục; P3: lỗi khác → lan ra,không có biên số – chỉ phân hoạch
+U157,task_cleanup_file,src/pretalx/common/tasks.py,model,"P1: một trong 'Answer','Cachedfile','Event','Profilepicture','Resource','Speakerinformation','Submission','User'",P2: tên khác/sai hoa thường → return,không có biên số – chỉ phân hoạch
+U157,task_cleanup_file,src/pretalx/common/tasks.py,instance theo pk,P1: tồn tại và file.path == path → giữ file; P2: tồn tại nhưng file khác/không có field; P3: không tồn tại,-,không có biên số – chỉ phân hoạch
+U157,task_cleanup_file,src/pretalx/common/tasks.py,đường dẫn path trên đĩa,P1: tồn tại → xoá,P2: không tồn tại → không làm gì,không có biên số – chỉ phân hoạch
+U157,task_cleanup_file,src/pretalx/common/tasks.py,default_storage.delete,P1: thành công,P2: OSError → log,không có biên số – chỉ phân hoạch
+U158,datetimerange,src/pretalx/common/templatetags/datetimerange.py,start / end có giá trị,"P1: cả hai có; P2: start có, end None → chỉ start; P3: cả hai None → ''","P4: start None, end có",không có biên số – chỉ phân hoạch
+U158,datetimerange,src/pretalx/common/templatetags/datetimerange.py,cùng ngày (theo timezone hiện hành),P1: cùng ngày → định dạng ngắn '–'; P2: khác ngày → ' – ',-,end = start-ngày 23:59:59 (cùng ngày) / 00:00:00 ngày kế (khác ngày)
+U119,form_errors,src/pretalx/common/templatetags/form_errors.py,forms (sau _flatten),P1: rỗng; P2: Form; P3: FormSet (có non_form_errors) + các form con; P4: None (bị bỏ),-,"số form: 0, 1, 2"
+U119,form_errors,src/pretalx/common/templatetags/form_errors.py,form.error_summary_rendered,P1: chưa có/False → xử lý và đánh dấu True,P2: True → bỏ qua (tránh lặp),không có biên số – chỉ phân hoạch
+U119,form_errors,src/pretalx/common/templatetags/form_errors.py,fields,P1: True → field_errors; P2: False → [],-,không có biên số – chỉ phân hoạch
+U007,form_media,src/pretalx/common/templatetags/form_media.py,context['__form_media_only_once'],P1: chưa có → xử lý và đặt True,P2: True → trả '',không có biên số – chỉ phân hoạch
+U007,form_media,src/pretalx/common/templatetags/form_media.py,phần tử trong context,P1: BaseFormSet có form; P2: BaseFormSet rỗng → empty_form.media; P3: BaseForm; P4: forms.Media; P5: list/set form tên 'extra_forms' → mọi form; P6: list/set form tên khác → chỉ form đầu; P7: list rỗng/không phải form → bỏ,-,"kích thước list: 0, 1, 2"
+U007,form_media,src/pretalx/common/templatetags/form_media.py,always_base,P1: False; P2: True → luôn thêm DEFAULT_FORM_MEDIA,-,không có biên số – chỉ phân hoạch
+U007,form_media,src/pretalx/common/templatetags/form_media.py,table_media + table/filterset,"P1: False → bỏ; P2: True có filterset → FILTER_MEDIA; P3: True có table (configuration_form, exportable)",-,không có biên số – chỉ phân hoạch
+U007,form_media,src/pretalx/common/templatetags/form_media.py,extra_js / extra_css,"P1: None/''; P2: chuỗi phân tách ','",-,"số mục: 0, 1, 2"
+U010,change_row,src/pretalx/common/templatetags/history.py,request.event,P1: có → locale event; P2: None → get_language(),-,không có biên số – chỉ phân hoạch
+U010,change_row,src/pretalx/common/templatetags/history.py,nhãn,P1: question → question.question (không capfirst); P2: change['label'] → capfirst; P3: không có label → tên field capfirst,-,không có biên số – chỉ phân hoạch
+U010,change_row,src/pretalx/common/templatetags/history.py,nhánh hiển thị,P1: có old_display/new_display; P2: BooleanField; P3: choices/ChoiceField; P4: list/tuple; P5: model có get_<field>_display; P6: dict (đa ngôn ngữ); P7: FileField → preformatted; P8: giá trị thường → render_diff markdown,P9: cả old và new là dict rỗng,không có biên số – chỉ phân hoạch
+U010,change_row,src/pretalx/common/templatetags/history.py,số ngôn ngữ (P6),P1: >=1,P2: 0,"0, 1, 2"
+U340,title_segment,src/pretalx/common/templatetags/page_title.py,"value (sau strip, bỏ hậu tố '::')",P1: còn nội dung → 'value :: '; P2: rỗng → '',P3: None → AttributeError,"độ dài sau xử lý: 0, 1"
+U341,render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,text,P1: chuỗi markdown khác rỗng; P2: kiểu khác str (int) → str(),P3: None/'' → '',không có biên số – chỉ phân hoạch
+U236,times,src/pretalx/common/templatetags/times.py,text,P1: '1'/1 → 'once'; P2: '2'/2 → 'twice'; P3: khác → '{n} times',P4: None → '',"0, 1, 2, 3"
+U274,generate_script_tag,src/pretalx/common/templatetags/vite.py,settings.VITE_DEV_MODE,P1: True → nối VITE_DEV_SERVER; P2: False → nối STATIC_URL,-,không có biên số – chỉ phân hoạch
+U274,generate_script_tag,src/pretalx/common/templatetags/vite.py,attrs,P1: rỗng; P2: có thuộc tính,-,"số thuộc tính: 0, 1, 2"
+U274,generate_script_tag,src/pretalx/common/templatetags/vite.py,path,P1: tương đối; P2: tuyệt đối '/...' (urljoin bỏ base path),-,không có biên số – chỉ phân hoạch
+U075,log_initial,src/pretalx/common/text/console.py,os.geteuid(),P1: !=0; P2: 0 → in cảnh báo root,P3: không tồn tại (Windows) → bỏ qua,không có biên số – chỉ phân hoạch
+U075,log_initial,src/pretalx/common/text/console.py,settings.CONFIG_FILES,P1: danh sách khác rỗng,P2: không có/rỗng → dừng,không có biên số – chỉ phân hoạch
+U075,log_initial,src/pretalx/common/text/console.py,settings.PLUGINS,P1: rỗng; P2: ngắn (<=92 ký tự); P3: dài (>92) → xuống dòng thụt 11 khoảng trắng,-,"độ dài chuỗi plugin: 92, 93"
+U075,log_initial,src/pretalx/common/text/console.py,settings.DEBUG,P1: False; P2: True → dòng 'DEVELOPMENT MODE...',-,không có biên số – chỉ phân hoạch
+U075,log_initial,src/pretalx/common/text/console.py,số dòng thông tin so với chiều cao hình (7),P1: >=7; P2: 6,-,"6, 7, 8"
+U187,validate_key,src/pretalx/common/text/css.py,key,P1: ∈ acceptable_css_properties → hợp lệ; P2: tiền tố background/border/margin/padding → kiểm tra giá trị,P3: thuộc tính khác → ValidationError,không có biên số – chỉ phân hoạch
+U187,validate_key,src/pretalx/common/text/css.py,từng giá trị trong style[key] (tách bởi ' '),"P1: ∈ acceptable_css_keywords; P2: khớp valid_css_values (#hex thường, rgb(), số+đơn vị, tối đa 4 chữ số)",P3: không khớp → ValidationError,"số chữ số trước đơn vị (regex \d{0,2}\.?\d{0,2}): 4 chữ số (9999px) hợp lệ, 5 chữ số (10000px) không hợp lệ"
+U159,daterange_es,src/pretalx/common/text/daterange.py,quan hệ date_from / date_to,P1: cùng ngày; P2: cùng tháng khác ngày; P3: cùng năm khác tháng,P4: khác năm → '' (hàm gọi dùng định dạng chung),"mốc: cùng ngày (Δ=0), Δ=1 ngày; 30/04→01/05; 31/12→01/01"
+U237,detect_markdown,src/pretalx/common/text/diff.py,text,"P1: str chứa dấu hiệu markdown (*, _, link, #-######+khoảng trắng, ```, list, số., >, xuống dòng) → True; P2: str thường → False",P3: None/''/không phải str → False,"số '#' đầu dòng: 6 (True), 7 (False)"
+U017,render_diff,src/pretalx/common/text/diff.py,old_value/new_value,P1: cả hai str khác rỗng → diff,"P2: một bên None/''; P3: kiểu khác str (int, list)",không có biên số – chỉ phân hoạch
+U017,render_diff,src/pretalx/common/text/diff.py,threshold,P1: None/0 → luôn diff; P2: >0 → chỉ diff khi len(old) hoặc len(new) >= threshold,-,"len = threshold-1, threshold, threshold+1"
+U017,render_diff,src/pretalx/common/text/diff.py,markdown,P1: True → render markdown nếu phát hiện; P2: False,-,không có biên số – chỉ phân hoạch
+U017,render_diff,src/pretalx/common/text/diff.py,nội dung,P1: văn bản thường; P2: chứa markdown; P3: chứa ký tự HTML,-,không có biên số – chỉ phân hoạch
+U160,Button.__init__,src/pretalx/common/ui.py,label/color/size/_type,P1: rỗng → giá trị mặc định của class; P2: khác rỗng → giá trị truyền,-,không có biên số – chỉ phân hoạch
+U160,Button.__init__,src/pretalx/common/ui.py,icon,P1: '' (mặc định) → icon của class; P2: None → None (tắt icon); P3: chuỗi → chuỗi đó,-,không có biên số – chỉ phân hoạch
+U160,Button.__init__,src/pretalx/common/ui.py,name/value/extra_classes/_id,P1: gán nguyên,-,không có biên số – chỉ phân hoạch
+U342,_channel_luminance,src/pretalx/common/ui.py,c (kênh màu chuẩn hoá 0..1),P1: c <= 0.03928 → c/12.92; P2: c > 0.03928 → ((c+0.055)/1.055)^2.4,"P3: ngoài [0,1] (không kiểm tra)","min-1=-0.01, min=0, min+1=0.01, ngưỡng-=0.03927, ngưỡng=0.03928, ngưỡng+=0.03929, nom=0.5, max-1=0.99, max=1, max+1=1.01"
+U275,get_database_info,src/pretalx/common/update_check.py,connection.vendor,"P1: chuỗi ('sqlite','postgresql')",P2: ném exception → 'unknown',không có biên số – chỉ phân hoạch
+U275,get_database_info,src/pretalx/common/update_check.py,connection.get_database_version(),P1: tuple số,P2: ném exception → version 'unknown',"số phần tử tuple: 1, 2, 3"
+U076,update_check,src/pretalx/common/update_check.py,gs.settings.update_check_enabled,P1: True,P2: False → không làm gì,không có biên số – chỉ phân hoạch
+U076,update_check,src/pretalx/common/update_check.py,update_check_id,P1: đã có; P2: rỗng → sinh uuid4().hex,-,không có biên số – chỉ phân hoạch
+U076,update_check,src/pretalx/common/update_check.py,sys.argv,P1: không có runserver/devserver,P2: có → kết quả {'error':'development'},không có biên số – chỉ phân hoạch
+U076,update_check,src/pretalx/common/update_check.py,urllib3.request,P1: trả response,P2: HTTPError → {'error':'unavailable'},không có biên số – chỉ phân hoạch
+U076,update_check,src/pretalx/common/update_check.py,response.status,P1: 200,P2: khác 200 → {'error':'http_error'},"199, 200, 201"
+U076,update_check,src/pretalx/common/update_check.py,rdata (JSON),P1: version.updatable False và mọi plugin False; P2: có cái updatable True,P3: thiếu khóa 'version'/'plugins',không có biên số – chỉ phân hoạch
+U076,update_check,src/pretalx/common/update_check.py,rdata so với update_check_result cũ,P1: khác → gửi email (khi có update); P2: giống → không gửi lại,-,không có biên số – chỉ phân hoạch

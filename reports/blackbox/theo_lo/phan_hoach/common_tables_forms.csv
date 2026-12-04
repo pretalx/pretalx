@@ -1,0 +1,180 @@
+uid,unit,source_file,bien_dau_vao,lop_hop_le,lop_khong_hop_le,gia_tri_bien_chon
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,require_name (bool),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,can_save (bool),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,is_bound (data truyền vào form),P1: unbound (data=None); P2: bound,-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,"data['save'] (khi bound, có field save)",P1: 'on'/'true' (checked); P2: vắng/'' (unchecked),-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,instance.serializer,P1: '' / None -> initial 'csv'; P2: 'xlsx'/'json'/'csv',-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,instance.serializer_options[name] (giá trị đã lưu),P1: None/không có key; P2: giá trị hợp lệ thuộc choices; P3: field không phải ChoiceField,P4: giá trị không thuộc choices (bị bỏ qua),không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,posted serializer (data['serializer']),P1: trùng serializer.identifier; P2: khác identifier,-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,len(event.locales),P1: =1 (không có field locale); P2: >=2 (có field <id>_locale),-,"min=1, min+1=2, nom=3"
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,table (bảng live),P1: None (tự build bảng rỗng); P2: instance PretalxTable,-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,'filters' in data (bound),P1: có (đến từ URL danh sách); P2: không,-,không có biên số – chỉ phân hoạch
+U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,instance.pk,P1: None (mới); P2: có pk (export đã lưu),-,không có biên số – chỉ phân hoạch
+U030,TableExportForm._get_columns,src/pretalx/common/forms/exports.py,data['columns'] (bound),"P1: có key, danh sách >=1 tên hợp lệ; P2: có key nhưng rỗng",-,"số phần tử: 0, 1, nom=3"
+U030,TableExportForm._get_columns,src/pretalx/common/forms/exports.py,instance.pk / instance.columns,"P1: pk có, columns list; P2: pk có, columns None/[]",-,không có biên số – chỉ phân hoạch
+U030,TableExportForm._get_columns,src/pretalx/common/forms/exports.py,live_table,P1: True (lấy cột visible),-,không có biên số – chỉ phân hoạch
+U030,TableExportForm._get_columns,src/pretalx/common/forms/exports.py,preferences (user),P1: user có pk + prefs có key tables.<name>.columns; P2: prefs không có key,P3: user None/user.pk None -> preferences None,không có biên số – chỉ phân hoạch
+U030,TableExportForm._get_columns,src/pretalx/common/forms/exports.py,tên cột trong danh sách,P1: cột hợp lệ được offer,"P2: cột trong exempt_columns (pk, actions); P3: cột exclude_from_export; P4: 'code'; P5: tên không tồn tại",không có biên số – chỉ phân hoạch
+U184,TableExportForm._get_ordering,src/pretalx/common/forms/exports.py,data['ordering'] (bound),P1: có key; P2: không có key,-,"số phần tử: 0, 1, nom=2, 5, 6"
+U184,TableExportForm._get_ordering,src/pretalx/common/forms/exports.py,instance.pk / instance.ordering,"P1: pk có, ordering list; P2: pk có, ordering None",-,không có biên số – chỉ phân hoạch
+U184,TableExportForm._get_ordering,src/pretalx/common/forms/exports.py,initial['ordering'],P1: list; P2: không có/None,-,không có biên số – chỉ phân hoạch
+U184,TableExportForm._get_ordering,src/pretalx/common/forms/exports.py,giá trị từng trường ordering,P1: cột sortable 'title'/'-title',"P2: cột không sortable/không tồn tại; P3: trùng cột ('title','-title'); P4: chuỗi rỗng",không có biên số – chỉ phân hoạch
+U324,ImageField.validate,src/pretalx/common/forms/fields.py,value (kiểu),P1: UploadedFile ảnh hợp lệ; P2: File đã lưu (không phải UploadedFile) -> không kiểm tra ảnh; P3: None/'' khi required=False,P4: UploadedFile hỏng/không phải ảnh; P5: None khi required=True,không có biên số – chỉ phân hoạch
+U324,ImageField.validate,src/pretalx/common/forms/fields.py,đuôi file,P1: .png/.jpg/.jpeg/.gif/.webp (không phân biệt hoa thường),"P2: đuôi khác (.svg, .pdf, không đuôi)",không có biên số – chỉ phân hoạch
+U324,ImageField.validate,src/pretalx/common/forms/fields.py,"value.size (byte), max_size=10485760",P1: 0 < size <= max_size,P2: size > max_size,"max-1=10485759, max=10485760, max+1=10485761"
+U325,CssField.clean,src/pretalx/common/forms/fields.py,"value (list [upload, text])","P1: [None,''] (rỗng); P2: [UploadedFile css,'']; P3: [None,'css mới']; P4: [None, text trùng _current_text]; P5: [False,''] (xoá file)",P6: không phải list (vd 'abc'),không có biên số – chỉ phân hoạch
+U325,CssField.clean,src/pretalx/common/forms/fields.py,required,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U325,CssField.clean,src/pretalx/common/forms/fields.py,_current_text (CSS hiện có),P1: ''; P2: 'body{color:red}',-,không có biên số – chỉ phân hoạch
+U325,CssField.clean,src/pretalx/common/forms/fields.py,nội dung CSS,P1: CSS hợp lệ,P2: CSS sai cú pháp / bị cấm bởi validate_css,không có biên số – chỉ phân hoạch
+U269,CssField.has_changed,src/pretalx/common/forms/fields.py,disabled,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U269,CssField.has_changed,src/pretalx/common/forms/fields.py,data[0] (upload),P1: None; P2: khác None (UploadedFile hoặc False),-,không có biên số – chỉ phân hoạch
+U269,CssField.has_changed,src/pretalx/common/forms/fields.py,data[1] (text) so với text của initial,P1: giống sau chuẩn hoá; P2: khác,-,không có biên số – chỉ phân hoạch
+U269,CssField.has_changed,src/pretalx/common/forms/fields.py,data,"P1: list 2 phần tử; P2: None/[] -> (None,'')",-,không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,value (kiểu),P1: dict,"P2: không phải dict (None, str)",không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,action,P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None,không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,required,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,current_picture,P1: có; P2: None,-,không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,upload_only,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,pk trong select_<pk>,P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại",không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,file (khi upload),"P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng,không có biên số – chỉ phân hoạch
+U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,file.size (MAX_SIZE=10485760),P1: size <= MAX_SIZE,P2: size > MAX_SIZE,"max-1=10485759, max=10485760, max+1=10485761"
+U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,value,P1: None/''; P2: chuỗi datetime hợp lệ trong miền; P3: đối tượng datetime,P4: chuỗi sai định dạng; P5: datetime khi đổi sang UTC vượt năm 1..9999,không có biên số – chỉ phân hoạch
+U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,"thời điểm biên trên (múi giờ hiện tại America/New_York, UTC-5)",P1: <= 9999-12-31 18:59:59 local,P2: >= 9999-12-31 19:00:00 local,"max-1=18:59:58, max=18:59:59, max+1=19:00:00 (ngày 9999-12-31)"
+U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,"thời điểm biên dưới (múi giờ Europe/Berlin, UTC+1)",P1: >= 0001-01-01 01:00:00 local,P2: < 0001-01-01 01:00:00,"min-1=00:59:59, min=01:00:00, min+1=01:00:01 (ngày 0001-01-01)"
+U228,AvailabilitiesField._parse_availabilities_json,src/pretalx/common/forms/fields.py,jsonavailabilities (chuỗi),P1: JSON object có 'availabilities' là list,"P2: JSON sai cú pháp; P3: JSON không phải object (list, số); P4: object thiếu 'availabilities'; P5: 'availabilities' không phải list; P6: None (không phải chuỗi)",không có biên số – chỉ phân hoạch
+U228,AvailabilitiesField._parse_availabilities_json,src/pretalx/common/forms/fields.py,len(availabilities),P1: >=0,-,"0, 1, nom=3"
+U151,JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,obj (kwarg),P1: None; P2: đối tượng model,-,không có biên số – chỉ phân hoạch
+U151,JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,self.instance sẵn có,P1: có (ModelForm); P2: không có/None,-,không có biên số – chỉ phân hoạch
+U151,JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,self.obj (thuộc tính),P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U151,JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,"getattr(instance, path)",P1: dict chứa field; P2: dict không chứa field; P3: None,-,không có biên số – chỉ phân hoạch
+U151,JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,Meta.json_fields,P1: >=1 cặp; P2: rỗng,-,"số cặp: 0, 1, 2"
+U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,cleaned_data chứa field?,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,"getattr(instance, path)",P1: dict sẵn; P2: None/không có thuộc tính,-,không có biên số – chỉ phân hoạch
+U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Meta.json_fields,P1: nhiều field cùng path; P2: các path khác nhau; P3: rỗng,-,"số field: 0, 1, 2"
+U070,HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,value = cleaned_data[name],P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại,-,không có biên số – chỉ phân hoạch
+U070,HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,file cũ trong settings,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U070,HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,default_storage.delete,P1: thành công,P2: raise OSError,không có biên số – chỉ phân hoạch
+U070,HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,field có trong self.fields,P1: có; P2: không (field None),-,không có biên số – chỉ phân hoạch
+U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,table,P1: đối tượng bảng,P2: None/falsy,không có biên số – chỉ phân hoạch
+U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,export,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,selected,P1: None (dùng column.visible); P2: list tên,-,không có biên số – chỉ phân hoạch
+U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,ordering,P1: None (dùng table.current_ordering); P2: list có cột orderable,P3: chứa cột không orderable/không cấu hình được,"số mức: 0, 1, 4, 5, 6"
+U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,cột cấu hình được nhưng không có trong canonical_column_names,-,P1: có (KeyError),không có biên số – chỉ phân hoạch
+U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,default_columns của table,P1: table.default_columns; P2: None -> Meta.fields; P3: cả hai None -> shown_columns,-,không có biên số – chỉ phân hoạch
+U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,name,P1: thường; P2: 'code',"P3: thuộc exempt_columns (pk, actions)",không có biên số – chỉ phân hoạch
+U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,self.export,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.exclude_from_export,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.export_only,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,column có thuộc tính .column,P1: BoundColumn (có .column); P2: Column trần,-,không có biên số – chỉ phân hoạch
+U271,add_attribute,src/pretalx/common/forms/widgets.py,attrs,P1: None; P2: {} ; P3: dict có key attr,-,không có biên số – chỉ phân hoạch
+U271,add_attribute,src/pretalx/common/forms/widgets.py,attrs[attr] hiện tại,P1: chuỗi có giá trị; P2: None; P3: chuỗi có khoảng trắng hai đầu,-,không có biên số – chỉ phân hoạch
+U271,add_attribute,src/pretalx/common/forms/widgets.py,css_class,P1: chuỗi không rỗng; P2: '',-,không có biên số – chỉ phân hoạch
+U204,I18nLabelMixin.id_for_label,src/pretalx/common/forms/widgets.py,id_,P1: chuỗi không rỗng,P2: '' / None,không có biên số – chỉ phân hoạch
+U204,I18nLabelMixin.id_for_label,src/pretalx/common/forms/widgets.py,vị trí locale đầu tiên được bật (first),P1: tồn tại,P2: không có locale nào trong enabled_locales,"first: 0 (min), 1, len-1 (max)"
+U115,EnhancedSelectMixin.create_option,src/pretalx/common/forms/widgets.py,value,P1: ModelChoiceIteratorValue có .instance; P2: giá trị thường (str/int); P3: falsy (''),-,không có biên số – chỉ phân hoạch
+U115,EnhancedSelectMixin.create_option,src/pretalx/common/forms/widgets.py,description_field,P1: None; P2: tên thuộc tính có giá trị; P3: tên thuộc tính rỗng/None,-,không có biên số – chỉ phân hoạch
+U115,EnhancedSelectMixin.create_option,src/pretalx/common/forms/widgets.py,color_field,P1: None; P2: tên thuộc tính (str); P3: callable,-,không có biên số – chỉ phân hoạch
+U071,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,current_picture,"P1: None; P2: có nhưng has_avatar=False; P3: có avatar, thumbnail có; P4: có avatar, thumbnail None",-,không có biên số – chỉ phân hoạch
+U071,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,user / upload_only,"P1: user có, upload_only=False; P2: user None; P3: upload_only=True",-,không có biên số – chỉ phân hoạch
+U071,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,event_count của từng ảnh,P1: 0; P2: 1; P3: >1,-,"0, 1, 2"
+U071,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,avatar rỗng,P1: avatar khác '',P2: avatar='' (bị lọc),không có biên số – chỉ phân hoạch
+U044,ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,attrs,P1: None; P2: dict có 'id'; P3: dict không có 'id',-,không có biên số – chỉ phân hoạch
+U044,ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,value,P1: dict có action; P2: không phải dict,-,không có biên số – chỉ phân hoạch
+U044,ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,action,P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác,-,không có biên số – chỉ phân hoạch
+U044,ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,stored_filename,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+U044,ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,is_required,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,order_by,P1: None/[]/'' (falsy); P2: dict {field: expression}; P3: chuỗi đơn; P4: list/tuple chuỗi; P5: list có expression (Lower(F)),"P6: expression mà source_expressions[0] không có .name (Value, F trần)","số phần tử list: 0, 1, 2"
+U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,độ lồng Transform trong expression,P1: 0 lớp (Lower('x')); P2: >=1 lớp lồng (Lower(Upper('x'))),-,"0, 1, 2 lớp"
+U332,ColourColumn.value,src/pretalx/common/tables/columns.py,value,P1: đối tượng có thuộc tính color (Track); P2: chuỗi/giá trị thường; P3: None,-,không có biên số – chỉ phân hoạch
+U153,TemplateColumn.render,src/pretalx/common/tables/columns.py,table.context,P1: Context; P2: dict thường; P3: None/không có,-,không có biên số – chỉ phân hoạch
+U153,TemplateColumn.render,src/pretalx/common/tables/columns.py,template_context,"P1: {} ; P2: giá trị tĩnh; P3: callable(record, table)",-,không có biên số – chỉ phân hoạch
+U153,TemplateColumn.render,src/pretalx/common/tables/columns.py,context_object_name,P1: mặc định 'record'; P2: tên tuỳ chỉnh,-,không có biên số – chỉ phân hoạch
+U153,TemplateColumn.render,src/pretalx/common/tables/columns.py,nguồn template,P1: template_code; P2: template_name,-,không có biên số – chỉ phân hoạch
+U153,TemplateColumn.render,src/pretalx/common/tables/columns.py,kết quả render,P1: có nội dung; P2: rỗng/chỉ khoảng trắng,-,không có biên số – chỉ phân hoạch
+U153,TemplateColumn.render,src/pretalx/common/tables/columns.py,kwargs['bound_row'],P1: có,P2: thiếu,không có biên số – chỉ phân hoạch
+U154,ActionsColumn._render_button,src/pretalx/common/tables/columns.py,label,P1: có (truthy); P2: None/'',-,không có biên số – chỉ phân hoạch
+U154,ActionsColumn._render_button,src/pretalx/common/tables/columns.py,action['title'],P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U154,ActionsColumn._render_button,src/pretalx/common/tables/columns.py,action['icon'],P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U154,ActionsColumn._render_button,src/pretalx/common/tables/columns.py,url,P1: None; P2: chuỗi url,-,không có biên số – chỉ phân hoạch
+U154,ActionsColumn._render_button,src/pretalx/common/tables/columns.py,extra_class/extra_attrs/dialog,P1: không có; P2: có extra_class; P3: dialog=True,-,không có biên số – chỉ phân hoạch
+U154,ActionsColumn._render_button,src/pretalx/common/tables/columns.py,action['color'] khi có label,P1: có,P2: thiếu,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,self.actions,P1: khác rỗng; P2: rỗng,-,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,record.pk,P1: có,P2: None/không có,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,quyền,P1: table.has_update_permission=True; P2: =False; P3: table không có thuộc tính -> user.has_perm,-,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,condition,P1: None; P2: callable trả True; P3: trả False,-,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,destructive,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,as_button / in_menu,P1: mặc định True; P2: as_button=False; P3: in_menu=False,-,không có biên số – chỉ phân hoạch
+U047,ActionsColumn.render,src/pretalx/common/tables/columns.py,table.context,P1: dict có request; P2: không có thuộc tính context,P3: context=None,không có biên số – chỉ phân hoạch
+U333,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,question.target,P1: 'submission'; P2: 'speaker'; P3: 'reviewer',-,không có biên số – chỉ phân hoạch
+U333,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,is_descending,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U027,QuestionColumn.value,src/pretalx/common/tables/columns.py,answer,P1: có; P2: None,-,không có biên số – chỉ phân hoạch
+U027,QuestionColumn.value,src/pretalx/common/tables/columns.py,variant,P1: multiple_choice; P2: boolean; P3: file; P4: date; P5: datetime; P6: number; P7: text/string khác,-,không có biên số – chỉ phân hoạch
+U027,QuestionColumn.value,src/pretalx/common/tables/columns.py,answer_file (file),P1: có; P2: rỗng,-,không có biên số – chỉ phân hoạch
+U027,QuestionColumn.value,src/pretalx/common/tables/columns.py,answer.answer (date/datetime),P1: chuỗi ISO hợp lệ (naive/aware),P2: không parse được,không có biên số – chỉ phân hoạch
+U027,QuestionColumn.value,src/pretalx/common/tables/columns.py,answer.answer (number),P1: số hữu hạn,P2: không phải số; P3: NaN/Infinity,không có biên số – chỉ phân hoạch
+U027,QuestionColumn.value,src/pretalx/common/tables/columns.py,answer_string,P1: khác rỗng; P2: rỗng,-,không có biên số – chỉ phân hoạch
+U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,options,P1: None; P2: dict ghi đè key mặc định; P3: dict có key mới,-,không có biên số – chỉ phân hoạch
+U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,event.locales,P1: 1 locale; P2: >=2 locale,-,"1, 2"
+U135,CSVSerializer.format_value,src/pretalx/common/tables/export.py,value (kiểu),"P1: None; P2: bool; P3: list/tuple/set; P4: datetime aware; P5: datetime naive; P6: date/time; P7: khác (int, str, Decimal)",-,không có biên số – chỉ phân hoạch
+U135,CSVSerializer.format_value,src/pretalx/common/tables/export.py,options['list_delimiter'],P1: 'newline'; P2: 'comma'; P3: thiếu/không hợp lệ -> '\n',-,không có biên số – chỉ phân hoạch
+U074,XLSXSerializer.format_value,src/pretalx/common/tables/export.py,value (kiểu),"P1: list/tuple/set; P2: datetime aware; P3: date/datetime năm >=1900; P4: None/bool/int/float/Decimal/time; P5: khác (str, LazyI18nString)",P6: date/datetime năm <1900 (Excel không hiển thị),"năm: 1899, 1900, 1901"
+U074,XLSXSerializer.format_value,src/pretalx/common/tables/export.py,phần tử trong list,P1: bool -> Yes/No; P2: None -> ''; P3: giá trị khác,-,không có biên số – chỉ phân hoạch
+U074,XLSXSerializer.format_value,src/pretalx/common/tables/export.py,list_delimiter,P1: newline; P2: comma; P3: không hợp lệ,-,không có biên số – chỉ phân hoạch
+U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,table.export_name (tên sheet),P1: chuỗi hợp lệ; P2: chứa ký tự cấm []:*?/\; P3: None/'History',-,"độ dài UTF-16: 31, 32 ký tự (cắt còn 31)"
+U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,số dòng dữ liệu,P1: 0; P2: >=1,-,"0, 1, nom=3"
+U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,giá trị ô (sau format_value),P1: None (bỏ qua); P2: chuỗi thường; P3: chuỗi có '\n'; P4: URL http(s); P5: bool; P6: date/datetime/time; P7: số,P8: URL quá dài (>2079 ký tự) -> write_url lỗi,không có biên số – chỉ phân hoạch
+U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,"độ rộng cột (pixel, text_width)",P1: <=64 (giữ mặc định); P2: 65..500; P3: >500 (cắt 500),-,"64, 65, 499, 500, 501"
+U207,filters_to_querydict,src/pretalx/common/tables/export.py,filters,P1: None; P2: {} ; P3: dict giá trị scalar; P4: dict giá trị list/tuple,-,"số phần tử list: 0, 1, 2"
+U335,render_export,src/pretalx/common/tables/export.py,config['serializer'],P1: 'csv'/'json'/'xlsx' hoặc serializer plugin,P2: không tồn tại/None,không có biên số – chỉ phân hoạch
+U335,render_export,src/pretalx/common/tables/export.py,config['serializer_options'],P1: None; P2: dict,-,không có biên số – chỉ phân hoạch
+U335,render_export,src/pretalx/common/tables/export.py,build_export_table,P1: thành công,P2: raise ExportError ('unknown table'/'permission denied'),không có biên số – chỉ phân hoạch
+U336,TableFilter.field,src/pretalx/common/tables/filters.py,_field,P1: chuỗi khác rỗng; P2: None/'',-,không có biên số – chỉ phân hoạch
+U337,TableFilter.template_name,src/pretalx/common/tables/filters.py,control,P1: RANGE ('range'); P2: khác (multi/choice/boolean/search),-,không có biên số – chỉ phân hoạch
+U155,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,self.choices,P1: rỗng; P2: không có group; P3: group liên tiếp giống nhau; P4: group xen kẽ,-,"số choice: 0, 1, 2"
+U155,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,choice.group,P1: ''/None; P2: chuỗi/lazy string,-,không có biên số – chỉ phân hoạch
+U338,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,value,P1: True; P2: False,P3: None (không đặt),không có biên số – chỉ phân hoạch
+U338,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,yes_label/no_label,P1: mặc định; P2: tuỳ chỉnh,-,không có biên số – chỉ phân hoạch
+U156,TableFilterSet.values,src/pretalx/common/tables/filters.py,apply_initials,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U156,TableFilterSet.values,src/pretalx/common/tables/filters.py,data có tham số filter nào,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U156,TableFilterSet.values,src/pretalx/common/tables/filters.py,filter.get_initial(),P1: None; P2: scalar; P3: list/set,-,không có biên số – chỉ phân hoạch
+U156,TableFilterSet.values,src/pretalx/common/tables/filters.py,filter.is_available(),P1: True; P2: False (khi có param),-,không có biên số – chỉ phân hoạch
+U156,TableFilterSet.values,src/pretalx/common/tables/filters.py,cache,P1: lần gọi đầu; P2: lần gọi lại,-,không có biên số – chỉ phân hoạch
+U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,_filtered_qs,P1: None (chưa gọi filter); P2: queryset,-,"count: 0, 1, nom=5"
+U136,QuestionColumnMixin._load_all_answers,src/pretalx/common/tables/table.py,số dòng (record) trong bảng,P1: 0; P2: >=1,-,"0, 1, nom=3"
+U136,QuestionColumnMixin._load_all_answers,src/pretalx/common/tables/table.py,cột QuestionColumn đang hiển thị,P1: >=1; P2: 0,-,không có biên số – chỉ phân hoạch
+U136,QuestionColumnMixin._load_all_answers,src/pretalx/common/tables/table.py,answer cho mỗi record,P1: có; P2: không có; P3: nhiều câu hỏi cho 1 record,-,không có biên số – chỉ phân hoạch
+U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,permission,P1: chứa '.' (vd 'event.update_event'); P2: không chứa '.' (vd 'update'),P3: None/'',không có biên số – chỉ phân hoạch
+U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,self.event,P1: có,P2: None,không có biên số – chỉ phân hoạch
+U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,self.user,P1: user đã lưu (pk),P2: None; P3: AnonymousUser (pk None),không có biên số – chỉ phân hoạch
+U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Meta.model,P1: có get_perm,P2: không có Meta/model; P3: model không có get_perm,không có biên số – chỉ phân hoạch
+U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,user.has_perm,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,cột (visible),P1: cột thường,"P2: exclude_from_export=True; P3: tên 'pk','actions','code'",không có biên số – chỉ phân hoạch
+U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,cột ẩn,-,P1: column.visible=False (không duyệt),không có biên số – chỉ phân hoạch
+U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,cache,P1: lần đầu; P2: sau khi _set_columns xoá cache,-,không có biên số – chỉ phân hoạch
+U138,PretalxTable.as_values,src/pretalx/common/tables/table.py,exclude_columns,P1: None; P2: tập tên cột,-,không có biên số – chỉ phân hoạch
+U138,PretalxTable.as_values,src/pretalx/common/tables/table.py,record.code,P1: có; P2: None/'' -> dùng pk,-,không có biên số – chỉ phân hoạch
+U138,PretalxTable.as_values,src/pretalx/common/tables/table.py,số dòng,P1: 0; P2: >=1,-,"0, 1, nom=3"
+U208,PretalxTable._reflect_data_ordering,src/pretalx/common/tables/table.py,data.data.query.order_by,P1: kết thúc bằng 'pk'/'-pk' và các field trước khớp alias; P2: rỗng; P3: không kết thúc bằng pk; P4: chỉ ['pk']; P5: field trước không khớp alias,-,"số phần tử: 0, 1, 2"
+U208,PretalxTable._reflect_data_ordering,src/pretalx/common/tables/table.py,data có query,P1: QuerySet,P2: list (không có query),không có biên số – chỉ phân hoạch
+U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,_ordering_applied,P1: False (dùng setter cha); P2: True,-,không có biên số – chỉ phân hoạch
+U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,value,"P1: chuỗi 'a,-b'; P2: tuple/list; P3: None/rỗng",-,không có biên số – chỉ phân hoạch
+U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,từng alias,P1: cột tồn tại & orderable,P2: không tồn tại; P3: không orderable,không có biên số – chỉ phân hoạch
+U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,số alias hợp lệ & len(_order_by) cũ,P1: 1 hợp lệ và cũ >=2 (giữ cấp dưới); P2: 1 hợp lệ và cũ <2; P3: >=2 hợp lệ,-,"len cũ: 1, 2; tổng sau gộp: 5, 6 (cắt còn 5)"
+U234,PretalxTable.current_ordering,src/pretalx/common/tables/table.py,self.order_by,P1: rỗng/None; P2: các trường asc; P3: các trường desc ('-'),-,"số trường: 0, 1, 2"
+U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,selected_columns,P1: tên hợp lệ; P2: rỗng,P3: tên không tồn tại; P4: cột export_only khi for_export=False,"số phần tử: 0, 1, nom=2"
+U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,for_export,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,"exempt_columns 'pk','actions'",P1: có trong bảng; P2: không có,-,không có biên số – chỉ phân hoạch
+U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,ordering,P1: list trường sortable; P2: rỗng/None,"P3: cột không sortable/không tồn tại; P4: cột exempt (pk, actions); P5: trùng cột","số phần tử hợp lệ: 0, 1, 2"
+U033,PretalxTable._apply_ordering,src/pretalx/common/tables/table.py,ordering,P1: rỗng/None; P2: list,-,không có biên số – chỉ phân hoạch
+U033,PretalxTable._apply_ordering,src/pretalx/common/tables/table.py,loại cột,P1: FunctionOrderMixin có lookup; P2: có apply_custom_ordering (QuestionColumn); P3: có bound_column.order_by accessor; P4: không accessor nhưng là model field,P5: không có trong self.columns; P6: không thuộc loại nào,không có biên số – chỉ phân hoạch
+U033,PretalxTable._apply_ordering,src/pretalx/common/tables/table.py,hướng,P1: tăng; P2: giảm ('-'),-,không có biên số – chỉ phân hoạch
+U033,PretalxTable._apply_ordering,src/pretalx/common/tables/table.py,accessor đã có dấu '-',P1: không; P2: có,-,không có biên số – chỉ phân hoạch
+U209,PretalxTable._is_model_field,src/pretalx/common/tables/table.py,Meta / Meta.model,P1: có model,P2: không có Meta; P3: Meta không có model,không có biên số – chỉ phân hoạch
+U209,PretalxTable._is_model_field,src/pretalx/common/tables/table.py,field_name,P1: field tồn tại trên model; P2: không tồn tại,-,không có biên số – chỉ phân hoạch
+U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,new_ordering (sau lọc rỗng),P1: rỗng; P2: 1 phần tử; P3: >1 phần tử,-,"0, 1, 2, 5, 6"
+U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,saved_ordering (sau lọc rỗng),P1: rỗng/None; P2: 1 phần tử; P3: >1 phần tử,-,"0, 1, 2, 5, 6"
+U093,PretalxTable.configure,src/pretalx/common/tables/table.py,header HX-Pretalx-Print,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+U093,PretalxTable.configure,src/pretalx/common/tables/table.py,GET ?print=,P1: tên cột hợp lệ; P2: rỗng/không hợp lệ,-,không có biên số – chỉ phân hoạch
+U093,PretalxTable.configure,src/pretalx/common/tables/table.py,request.user.is_authenticated,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+U093,PretalxTable.configure,src/pretalx/common/tables/table.py,GET ordering (prefixed_order_by_field),"P1: có, hợp lệ; P2: có nhưng không hợp lệ; P3: không có",-,không có biên số – chỉ phân hoạch
+U093,PretalxTable.configure,src/pretalx/common/tables/table.py,preferences đã lưu (ordering/columns/page_size),P1: có; P2: không có,-,không có biên số – chỉ phân hoạch
