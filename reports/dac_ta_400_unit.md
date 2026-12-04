@@ -2,7 +2,7 @@
 
 Tài liệu gộp 34 đợt đặc tả đơn vị của dự án pretalx (repo `mchienn/pretalx`), phục vụ bài tập Kiểm thử phần 1. Mã nguồn đặc tả: `src/pretalx/`. Số `#` là số thứ tự trong `reports/unit_branch_sample_400.csv`. Mỗi quy tắc `Rn` ghi số dòng mã tương ứng để đối chiếu. Dòng kết thúc của hàm (trong tiêu đề và bảng tra cứu) là `end_lineno` của cây cú pháp (AST). Giá trị này trùng với `endline` của Radon 6.0.1; cột `line_end` trong CSV mẫu lệch so với giá trị này ở 66 hàm. Mục "Bảng tra cứu" liệt kê đủ 400 unit theo thứ tự `#`.
 
-**Quy ước:** `CC` là độ phức tạp vòng, tính mỗi `if`, `for`, `while`, `except`, toán tử `and`/`or`, biểu thức điều kiện và điều kiện trong comprehension là một nhánh. CC trong bảng được lấy từ đầu ra của Radon (`reports/unit_branch_sample_400.csv`).
+**Quy ước:** `CC` là độ phức tạp vòng được Radon tính từ các điểm quyết định trong hàm, ví dụ `if`, `for`, `while`, `except` và một số biểu thức điều kiện. Đây không phải số nhánh đã chạy trong thực nghiệm, cũng không phải báo cáo độ bao phủ nhánh C2. CC trong bảng được lấy từ đầu ra của Radon (`reports/unit_branch_sample_400.csv`) và có thể dùng để chọn unit phức tạp; độ bao phủ C2 phải được xác định bằng test chạy và công cụ đo coverage.
 
 ## Mục lục theo đợt
 
@@ -466,13 +466,16 @@ Các unit được chọn từ `reports/unit_branch_sample_400.csv`.
 | Đầu vào | `value: str \| None`; `min_length: int \| None`; `max_length: int \| None`; `count_in: "chars" \| "words"` (không có kiểu trong chữ ký, giá trị được truyền bởi `partial(...)` tại dòng 124–129) |
 | Tiền điều kiện | `min_length ≤ max_length` khi cả hai truthy. Code không kiểm tra điều này (xem Ghi chú). |
 | Đầu ra | `None` khi hợp lệ. |
-| Ngoại lệ | `forms.ValidationError` khi vi phạm (dòng 195). `KeyError` khi `count_in` không thuộc `{"chars","words"}` (ném từ `get_help_text`, dòng 178). |
+| Ngoại lệ | `forms.ValidationError` khi vi phạm (dòng 195). `KeyError` khi `count_in` không thuộc `{"chars","words"}` và hàm đi vào nhánh tạo thông báo lỗi, khi đó `get_help_text` hoặc tra cứu `errors[count_in]` có thể ném `KeyError` (dòng 187–194). Nếu giá trị không vi phạm giới hạn, validator trả về bình thường dù `count_in` lạ; trong trường hợp này `count_length()` hiện cũng dùng nhánh đếm từ. |
 | Tác dụng phụ | Không. |
 | Quy tắc nghiệp vụ | **R1.** Độ dài được đếm bằng `count_length(value, count_in)` (dòng 185). **R2.** Lỗi khi `min_length` truthy và `min_length > length`, hoặc `max_length` truthy và `max_length < length` (dòng 186). Giá trị 0 coi như không có giới hạn. **R3.** Thông điệp = câu hướng dẫn từ `get_help_text("", min, max, count_in)` (dòng 187–189) + " " + "You wrote N characters." hoặc "You wrote N words." (dòng 190–194). **R4.** Giới hạn đúng bằng biên là hợp lệ (so sánh nghiêm ngặt). |
 | Trường hợp biên | `len = min` và `len = max` không lỗi; `len = min-1` và `len = max+1` lỗi. `value = None` đếm là 0. Chuỗi chỉ có khoảng trắng đếm là 0. |
 | Phụ thuộc | `count_length`, `get_help_text`, `forms.ValidationError`. |
 
-**Ghi chú.** Nếu `min_length > max_length`, hàm vẫn chạy và sẽ luôn báo lỗi với mọi giá trị không rỗng. Đây là tiền điều kiện chưa được kiểm tra (thông điệp lấy từ `get_help_text`, xem U-02).
+**Ghi chú.**
+- Quy tắc đếm thực tế: `count_length` đổi `\r\n` thành `\n`, bỏ whitespace đầu/cuối; chế độ `"chars"` dùng `len()` trên chuỗi Unicode đã chuẩn hóa ký tự xuống dòng, nên ký tự Unicode là code point và xuống dòng đếm một ký tự. Chế độ `"words"` dùng các token được tách bởi whitespace (`\S+`) rồi chỉ đếm token có ít nhất một ký tự thỏa biểu thức alphanumeric Unicode (dấu câu/từ chỉ chứa `_` không được đếm).
+- Nếu `min_length > max_length`, hàm vẫn chạy và sẽ luôn báo lỗi với mọi giá trị không rỗng. Đây là tiền điều kiện chưa được kiểm tra (thông điệp lấy từ `get_help_text`, xem U-02).
+- `count_in` không hợp lệ không làm `count_length` ném `KeyError`; nó đi vào nhánh đếm từ. `KeyError` chỉ xuất hiện ở nhánh vi phạm giới hạn, khi tạo thông báo bằng `get_help_text` hoặc tra cứu mapping `"chars"`/`"words"`.
 
 ---
 
@@ -560,13 +563,16 @@ Các unit được chọn từ `reports/unit_branch_sample_400.csv`.
 | Quy tắc nghiệp vụ | **R1.** `value` hoặc `event` falsy: thoát, không lỗi (dòng 9–10). **R2.** `datetime_from` có giá trị và `value < datetime_from`: lỗi "Scheduled times cannot be before the event starts." (dòng 11–12). **R3.** `datetime_to` có giá trị và `value > datetime_to`: lỗi "Scheduled times cannot be after the event ends." (dòng 13–14). **R4.** `value` đúng bằng biên là hợp lệ. **R5.** Biên `None` bị bỏ qua. |
 | Trường hợp biên | `value = from - 1 giây` lỗi; `value = from` không lỗi; `value = to` không lỗi; `value = to + 1 giây` lỗi. `datetime_from = None` hoặc `datetime_to = None` bỏ qua một phía. |
 
-**Ghi chú.** Hàm chỉ kiểm tra một thời điểm. Không có nơi gọi trong ZIP nên chưa rõ phía gọi có kiểm tra cả giờ bắt đầu lẫn kết thúc hay không.
+**Ghi chú.** Hàm chỉ kiểm tra một thời điểm. Mã nguồn có hai nhóm phía gọi:
+- `TalkSlot.clean()` gọi validator tại `schedule/models/slot.py:144`.
+- `SubmissionOrgaForm.clean_start()` gọi validator tại `submission/interfaces/forms/submission.py:466`; `SubmissionOrgaForm.clean_end()` gọi tại `submission/interfaces/forms/submission.py:471`.
+Nhờ vậy phía gọi thường kiểm tra cả hai mốc.
 
 ---
 
 ### U-07 `validate_slot_time_range`
 
-*Lưu ý: unit này không nằm trong mẫu 400 (`CC = 4`, đã có trong mẫu 10% nhưng không trong mẫu 400). Đặc tả để đối chiếu.*
+*Lưu ý: unit này không nằm trong mẫu 400 (`CC = 4`). Đặc tả để đối chiếu.*
 
 | Mục | Nội dung |
 |---|---|
@@ -5976,9 +5982,10 @@ Nguồn mã: `src/pretalx/submission/interfaces/forms/submission.py` (repo mchie
     - có slot: `initial_slot` gồm phòng, giờ bắt đầu và giờ kết thúc theo múi giờ địa phương (dòng 332–337).
   - **R2.** Chế độ ẩn danh (`anonymise`):
     - bỏ `initial` và `instance` khỏi kwargs. Lấy `anonymised` của bài (dòng 339–342);
-    - với mỗi trường trong `_meta.fields`: lấy giá trị ẩn danh nếu có, không thì giá trị gốc, không thì chuỗi rỗng. Nếu giá trị có phương thức `all` (quan hệ nhiều-nhiều, như thẻ), lấy toàn bộ (dòng 343–348);
+    - với mỗi trường trong `_meta.fields`, mã lấy `previous_data.get(key) or getattr(instance, key, None) or ""`: giá trị ẩn danh chỉ được dùng nếu nó truthy. Giá trị ẩn danh falsy như `""`, `False`, `0`, `None` hoặc queryset rỗng sẽ rơi về giá trị gốc rồi đến chuỗi rỗng; đây không phải fallback chỉ theo khóa có tồn tại (dòng 343–348);
+    - nếu giá trị cuối cùng có phương thức `all` (quan hệ nhiều-nhiều, như thẻ), lấy toàn bộ bằng `initial[key].all()` (dòng 346–348);
     - đặt `initial` từ kết quả (dòng 349).
-  - **R3.** Đảm bảo `initial` là dict, rồi cập nhật bằng `initial_slot` (dòng 350–351).
+  - **R3.** Đảm bảo `initial` là dict, rồi cập nhật bằng `initial_slot` (dòng 350–351). Vì `initial_slot` được lấy từ `instance` ban đầu trước khi chế độ ẩn danh bỏ `instance` khỏi kwargs, phòng và giờ của slot có thể vẫn được ghép vào initial của form ẩn danh.
   - **R4.** Gọi `__init__` của lớp cha với kwargs đã chuẩn bị (dòng 352).
   - **R5.** Trường loại bài: queryset là loại bài của sự kiện (dòng 353–354).
   - **R6.** Thẻ: không có thẻ nào trong sự kiện thì xóa trường. Có thì queryset là thẻ của sự kiện, không bắt buộc (dòng 355–359).
@@ -6000,6 +6007,8 @@ Nguồn mã: `src/pretalx/submission/interfaces/forms/submission.py` (repo mchie
   - Bài đã lưu và không ẩn danh, trạng thái không được chấp nhận: không có phòng, giờ bắt đầu, giờ kết thúc trong form.
 - **Ghi chú:**
   - Dòng 342: `instance.anonymised` gây lỗi nếu `anonymise=True` mà không có `instance`.
+  - Dòng 344–345 không phân biệt giá trị ẩn danh falsy với giá trị thiếu: `""`, `False`, `0` và `None` trong `previous_data` đều bị thay bằng giá trị gốc hoặc chuỗi rỗng.
+  - Dòng 323–337 lấy `initial_slot` trước khi xử lý chế độ ẩn danh, nên bài đã có slot vẫn có thể giữ phòng, giờ bắt đầu và giờ kết thúc trong form ẩn danh.
   - Dòng 362: truy cập `self.fields["state"]` không có kiểm tra. Nếu lớp form không có trường `state`, sẽ lỗi `KeyError`.
   - Với chế độ ẩn danh, các trường phòng và giờ hiện ra kể cả khi bài chưa được chấp nhận, vì đối tượng trống luôn coi là mới. Cần xác nhận đây là hành vi mong muốn.
   - Dòng 377 dùng `event.rooms` (tham số) thay vì `self.event`. Hai giá trị này là cùng một sự kiện.
@@ -6047,5 +6056,5 @@ Nguồn mã: `src/pretalx/event/domain/event.py` (repo mchienn/pretalx). `#` là
   - R6, R11, R12, R14 dùng `track_map[pk]` và `submission_type_map[pk]` không có kiểm tra. Nếu một câu hỏi tham chiếu track hoặc loại bài không được sao chép (dữ liệu không nhất quán), sẽ có `KeyError`.
   - R10 chỉ sao chép phòng hiển thị được. Phòng ẩn của nguồn không được sao chép.
   - R13 xóa mọi giai đoạn review của đích trước khi sao chép, nên dữ liệu review cũ của đích bị mất.
-  - Hàm không có `@transaction.atomic` ở chính nó. Nơi gọi duy nhất trong ZIP là `done()` của trình tạo sự kiện (`orga/views/event.py:740`), có `@transaction.atomic()` và gọi hàm này ở dòng 782. Khi đi qua đường đó, toàn bộ thao tác nằm trong một transaction.
-  - Hàm chỉ đọc đối tượng nguồn qua truy vấn và thuộc tính, không ghi vào đối tượng nguồn. Các đối tượng được sao chép bằng cách đặt `pk = None` rồi lưu lại. Cần kiểm tra bằng test để xác nhận.
+  - Hàm không có `@transaction.atomic` ở chính nó. Luồng tạo sự kiện gọi nó từ `EventWizard.done()` (`orga/views/event.py:740–782`), và hàm `done()` có `@transaction.atomic()`; trong luồng clone, toàn bộ thao tác nằm trong transaction đó.
+  - Khi sao chép, hàm lấy instance từ nguồn, sau đó đặt `pk = None`, gán sự kiện đích rồi lưu bản sao. Database nguồn vẫn giữ bản ghi nguồn; tuy nhiên một số instance nguồn trong bộ nhớ có thể bị thay đổi thuộc tính `pk` và `event`, nên không nên mô tả hàm là hoàn toàn không làm thay đổi gì trên mọi instance nguồn trong bộ nhớ.
