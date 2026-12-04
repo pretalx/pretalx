@@ -1,0 +1,48 @@
+{
+  "tool": "Radon",
+  "tool_version": "6.0.1",
+  "generated_at_utc": "2026-12-02T15:20:30.351905+00:00",
+  "source_root": "D:/SoftwareTesting/ProjectWeek14-15/pretalx/src/pretalx",
+  "counting_rule": "One target per Radon function, method, and class block. A property is represented by its method block and is not counted twice.",
+  "sample_percent": 10.0,
+  "sample_seed": 20261202,
+  "sample_rounding": "ceil",
+  "counts": {
+    "functions": 896,
+    "methods_including_properties": 2653,
+    "classes": 767,
+    "callable_units_functions_plus_methods": 3549,
+    "total_targets_including_classes": 4316,
+    "sample_targets": 432
+  },
+  "excluded_rules": {
+    "directory_names": [
+      "legacy-tests",
+      "local",
+      "migrations",
+      "node_modules",
+      "screenshots",
+      "tests"
+    ],
+    "file_names": [
+      "__main__.py",
+      "_build.py",
+      "celery_app.py",
+      "legacy.py",
+      "manage.py",
+      "shims.py",
+      "urls.py",
+      "wsgi.py"
+    ],
+    "file_prefixes": [
+      "settings",
+      "test_settings"
+    ],
+    "path_suffixes": [
+      "management/commands/devserver.py",
+      "management/commands/makemessages.py",
+      "management/commands/rebuild.py"
+    ]
+  },
+  "parse_errors": []
+}

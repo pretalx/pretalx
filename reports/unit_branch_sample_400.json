@@ -1,0 +1,33 @@
+{
+  "tool": "Radon inventory + deterministic stratified sampling",
+  "generated_at_utc": "2026-12-02T15:20:30.506429+00:00",
+  "inventory_csv": "reports/unit_inventory.csv",
+  "selection_rule": "Radon function/method blocks only, cyclomatic complexity > 1",
+  "class_blocks_excluded": "Class CC aggregates method CC; excluded to avoid double counting executable units.",
+  "sample_size": 400,
+  "seed": 20261202,
+  "eligible_candidates": 2077,
+  "eligible_by_band": {
+    "CC 2-5": 1648,
+    "CC 6-10": 329,
+    "CC 11+": 100
+  },
+  "quotas_and_selected_by_band": {
+    "CC 2-5": {
+      "quota": 200,
+      "selected": 200
+    },
+    "CC 6-10": {
+      "quota": 100,
+      "selected": 100
+    },
+    "CC 11+": {
+      "quota": 100,
+      "selected": 100
+    }
+  },
+  "complexity_range_selected": {
+    "min_cc": 2,
+    "max_cc": 38
+  }
+}
