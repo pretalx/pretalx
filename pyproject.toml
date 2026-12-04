@@ -58,7 +58,7 @@ dependencies = [
   "publicsuffixlist~=1.1.2",
   "python-dateutil>=3.0,<4.1",
   "qrcode==8.2",
-  "redis~=8.1.0",
+  "redis>=8.1,<8.3",
   "reportlab~=5.1.0",
   "rules~=3.5.0",
   "urllib3~=2.8.0",
