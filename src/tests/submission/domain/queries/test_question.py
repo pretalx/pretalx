@@ -12,12 +12,15 @@ from pretalx.submission.domain.queries.question import (
     missing_questions_for_speaker,
     public_answers_for_speaker,
     public_answers_for_submission,
+    public_speaker_answer_filter,
+    public_submission_answer_filter,
     question_answer_summary,
     question_scope_speakers,
     question_scope_submissions,
     questions_for_user,
 )
 from pretalx.submission.enums import QuestionVariant, SubmissionStates
+from pretalx.submission.models import Answer
 from pretalx.submission.models.question import QuestionTarget
 from tests.factories import (
     AnswerFactory,
@@ -408,3 +411,61 @@ def test_question_answer_summary_counts_answers_per_variant(variant, answer):
     assert info["missing_answers"] == 1
     assert len(grouped) == 1
     assert grouped[0]["count"] == 1
+
+
+def test_public_submission_answer_filter_applies_per_submission_limits():
+    event = EventFactory()
+    talk = SubmissionTypeFactory(event=event)
+    workshop = SubmissionTypeFactory(event=event)
+    track = TrackFactory(event=event)
+    other_track = TrackFactory(event=event)
+    talk_in_track = SubmissionFactory(event=event, submission_type=talk, track=track)
+    workshop_trackless = SubmissionFactory(
+        event=event, submission_type=workshop, track=None
+    )
+    q_all = QuestionFactory(event=event, is_public=True)
+    q_talks = QuestionFactory(event=event, is_public=True)
+    q_talks.submission_types.add(talk)
+    q_two_tracks = QuestionFactory(event=event, is_public=True)
+    q_two_tracks.tracks.add(track, other_track)
+    q_other_track = QuestionFactory(event=event, is_public=True)
+    q_other_track.tracks.add(other_track)
+    q_private = QuestionFactory(event=event, is_public=False)
+    expected = {
+        AnswerFactory(question=q_all, submission=talk_in_track),
+        AnswerFactory(question=q_talks, submission=talk_in_track),
+        AnswerFactory(question=q_two_tracks, submission=talk_in_track),
+        AnswerFactory(question=q_all, submission=workshop_trackless),
+        AnswerFactory(question=q_two_tracks, submission=workshop_trackless),
+        AnswerFactory(question=q_other_track, submission=workshop_trackless),
+    }
+    AnswerFactory(question=q_other_track, submission=talk_in_track)
+    AnswerFactory(question=q_talks, submission=workshop_trackless)
+    AnswerFactory(question=q_private, submission=talk_in_track)
+
+    with scope(event=event):
+        result = list(Answer.objects.filter(public_submission_answer_filter()))
+
+    assert len(result) == len(expected)
+    assert set(result) == expected
+
+
+def test_public_speaker_answer_filter_matches_own_event_questions_only():
+    event = EventFactory()
+    other_event = EventFactory()
+    speaker = SpeakerFactory(event=event)
+    other_speaker = SpeakerFactory(event=other_event)
+    question = QuestionFactory(
+        event=event, is_public=True, target=QuestionTarget.SPEAKER
+    )
+    private = QuestionFactory(
+        event=event, is_public=False, target=QuestionTarget.SPEAKER
+    )
+    public_answer = AnswerFactory(question=question, speaker=speaker, submission=None)
+    AnswerFactory(question=question, speaker=other_speaker, submission=None)
+    AnswerFactory(question=private, speaker=speaker, submission=None)
+
+    with scope(event=event):
+        result = list(Answer.objects.filter(public_speaker_answer_filter()))
+
+    assert result == [public_answer]
