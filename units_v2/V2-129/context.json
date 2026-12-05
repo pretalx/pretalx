@@ -53,8 +53,7 @@
     "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_context_data | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.user.has_perm, self.get_slot_context"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_129_TalkView_get_context_data.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_129_TalkView_get_context_data.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_129_TalkView_get_context_data.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_129_TalkView_get_context_data.py"
   }
 }

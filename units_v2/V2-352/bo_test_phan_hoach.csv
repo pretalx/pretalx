@@ -1,8 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-SubmissionSpeakers.post,src/pretalx/orga/views/submission.py,"request.user.has_perm(""submission.update_submission"", self.object)","P1: True (có quyền cập nhật bài nộp) → gọi super().post(request, *args, **kwargs)",P2: False (không có quyền) → ném Http404,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-352-BB-01,SubmissionSpeakers.post,src/pretalx/orga/views/submission.py,Phân hoạch,has_perm: P1 (True),"super().post trả về HttpResponse(""ok""); user.has_perm trả về True","view.post(request, ""x"", code=""ABC"")","Kiểm tra quyền (""submission.update_submission"", self.object), gọi super().post(request, ""x"", code=""ABC"") và trả về response",Đúng như kết quả mong đợi,Pass
-V2-352-BB-02,SubmissionSpeakers.post,src/pretalx/orga/views/submission.py,Phân hoạch,has_perm: P2 (False),user.has_perm trả về False,view.post(request),Ném ngoại lệ Http404; không gọi super().post,Đúng như kết quả mong đợi,Pass

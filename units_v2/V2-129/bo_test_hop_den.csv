@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.request.event.current_schedule / wip_schedule,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: current_schedule khác None (dùng current_schedule); P2: current_schedule là None (fallback sang wip_schedule),Không áp dụng,không có biên số – chỉ phân hoạch
+"self.request.user.has_perm('schedule.view_schedule', schedule)",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True (có quyền xem lịch); P2: False (không có quyền xem lịch → trả về sớm),Không áp dụng,không có biên số – chỉ phân hoạch
+self.scheduling_information_visible,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True (gọi get_slot_context và gộp vào ctx); P2: False (không gọi get_slot_context),Không áp dụng,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-129-BB-01,Phân hoạch,current_schedule: P1; has_perm: P2,"current_schedule tồn tại, has_perm trả về False",view.get_context_data(extra=1),"ctx có speakers và extra=1, không có key talk_slots, không gọi get_slot_context",Đúng như kết quả mong đợi,Pass
+V2-129-BB-02,Phân hoạch,current_schedule: P1; has_perm: P1; scheduling_information_visible: P2,"current_schedule tồn tại, has_perm=True, scheduling_information_visible=False",view.get_context_data(),"ctx có speakers và talk_slots từ current_schedule, không gọi get_slot_context",Đúng như kết quả mong đợi,Pass
+V2-129-BB-03,Phân hoạch,current_schedule: P1; has_perm: P1; scheduling_information_visible: P1,"current_schedule tồn tại, has_perm=True, scheduling_information_visible=True",view.get_context_data(),"ctx có speakers, talk_slots và các key trả về từ get_slot_context(list(talk_slots))",Đúng như kết quả mong đợi,Pass
+V2-129-BB-04,Phân hoạch,current_schedule: P2; has_perm: P1; scheduling_information_visible: P1,"current_schedule=None, wip_schedule tồn tại, has_perm=True, scheduling_information_visible=True",view.get_context_data(),"Kiểm tra quyền và truy vấn talks trên wip_schedule, gộp kết quả get_slot_context vào ctx",Đúng như kết quả mong đợi,Pass

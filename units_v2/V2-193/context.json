@@ -41,8 +41,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): speaker_name_expression, speaker_email_expression | truy cập CSDL qua ORM/transaction (thay bằng stub): Q | gọi trên tham số đầu vào (driver truyền đối tượng giả): qs.alias(**aliases).filter, qs.alias"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_193_search_speakers.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_193_search_speakers.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_193_search_speakers.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_193_search_speakers.py"
   }
 }

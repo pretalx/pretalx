@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng Event có submissions.all(),P2: None (không có submissions) → AttributeError,không có biên số – chỉ phân hoạch
+include_bare,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: False (mặc định) → chỉ lọc Q(submissions__in=...); P2: True → gộp thêm Q(submissions__isnull=True, origin__in=(ORGA, IMPORT))",không có,không có biên số – chỉ phân hoạch (bool)
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-359-BB-01,Phân hoạch,event: P1; include_bare: P1,SpeakerProfile.objects.filter được stub trả về fake queryset ghi nhận chuỗi gọi,submitters_for_event(event) (include_bare=False),"filter nhận Q(submissions__in=subs) và event=event; gọi select_related(""event"", ""user"", ""profile_picture""), order_by(""id""), distinct()",Đúng như kết quả mong đợi,Pass
+V2-359-BB-02,Phân hoạch,event: P1; include_bare: P2,SpeakerProfile.objects.filter được stub,"submitters_for_event(event, include_bare=True)","filter nhận Q(submissions__in=subs) | Q(submissions__isnull=True, origin__in=(ORGA, IMPORT)) và event=event; gọi đầy đủ select_related, order_by(""id""), distinct()",Đúng như kết quả mong đợi,Pass
+V2-359-BB-03,Phân hoạch,event: P2,Không cần stub,submitters_for_event(None),Ném AttributeError,Đúng như kết quả mong đợi,Pass

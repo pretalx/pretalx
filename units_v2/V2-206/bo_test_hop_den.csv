@@ -1,0 +1,11 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.request.GET.get('q'),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: không có hoặc rỗng (None/'') → không lọc thêm; P2: chuỗi khác rỗng → lọc effective_name__icontains=query,không có,"độ dài q: 0 (''), 1 ('a')"
+"self.request.GET.get(""q"")",str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"độ dài `q`: 0 (`""""`), 1 (`""a""`)"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-206-BB-01,Phân hoạch,q: P1 (không có),self.request.GET = {},SpeakerList.get_queryset(view),"Trả về qs đã order_by + prefetch_related, không gọi filter",Đúng như kết quả mong đợi,Pass
+V2-206-BB-02,Phân hoạch,q: P2 (khác rỗng),self.request.GET = {'q': 'alice'},SpeakerList.get_queryset(view),Gọi qs.filter(effective_name__icontains='alice') và trả về qs đã lọc,Đúng như kết quả mong đợi,Pass
+V2-206-BB-03,Biên,len(q) = 0 (''),self.request.GET = {'q': ''},SpeakerList.get_queryset(view),Không gọi filter; trả về queryset gốc,Đúng như kết quả mong đợi,Pass
+V2-206-BB-04,Cận biên,len(q) = 1 ('a'),self.request.GET = {'q': 'a'},SpeakerList.get_queryset(view),Gọi filter(effective_name__icontains='a') và trả về queryset đã lọc,Đúng như kết quả mong đợi,Pass

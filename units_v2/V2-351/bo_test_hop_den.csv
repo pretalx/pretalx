@@ -1,0 +1,9 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+use_confirm_dialog (HX-Request và HX-Target),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,D1: HX-Request có và target=='dialog-action-confirm-content',D2: không có HX-Request; D3: có HX-Request nhưng target khác,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U380-BB-01,Phân hoạch,use_confirm_dialog: D1,user orga quyền state_change_submission; submission ABC title 'My Talk',"GET delete với header HX-Request: true, HX-Target: dialog-action-confirm-content",'My Talk' (submission.title),Đúng như kết quả mong đợi,Pass
+U380-BB-02,Phân hoạch,use_confirm_dialog: D2,user orga quyền state_change_submission; submission ABC title 'My Talk',GET delete thông thường,'' (chuỗi rỗng),Đúng như kết quả mong đợi,Pass
+U380-BB-03,Phân hoạch,use_confirm_dialog: D3,user orga quyền state_change_submission; submission ABC title 'My Talk',"GET với HX-Request: true, HX-Target: main",'',Đúng như kết quả mong đợi,Pass

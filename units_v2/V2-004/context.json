@@ -69,8 +69,7 @@
     "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): adopt_profile_picture | truy cập CSDL qua ORM/transaction (thay bằng stub): SpeakerRole.objects.filter, SpeakerRole.objects.filter(speaker=survivor).values_list, @transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): merged.answers.select_related, merged.feedback.update, merged.mails.all, merged.delete, survivor.save, survivor.log_action, … (+8)"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_004_merge_speaker_profiles.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_004_merge_speaker_profiles.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_004_merge_speaker_profiles.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_004_merge_speaker_profiles.py"
   }
 }

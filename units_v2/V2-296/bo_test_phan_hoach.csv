@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-clean_cached_files,src/pretalx/event/receivers.py,Tập CachedFile hết hạn (expires < now()),P1: rỗng (0 tệp hết hạn) → không xóa tệp nào; P2: không rỗng (>= 1 tệp hết hạn) → gọi cf.delete() cho từng tệp,không có,"số lượng tệp hết hạn trong vòng lặp: 0, 1, 2"
-clean_cached_files,src/pretalx/event/receivers.py,sender,P1: None hoặc đối tượng bất kỳ,không có,không có biên số
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-296-BB-01,clean_cached_files,src/pretalx/event/receivers.py,Phân hoạch,CachedFile hết hạn: P1; sender: P1,Cố định now() = 2026-06-01 12:00:00 UTC; CachedFile.objects.filter(expires__lt=fixed_now) trả về []; cache không khóa,clean_cached_files(sender=None),Trả về None; filter được gọi với expires__lt=fixed_now; không gọi delete(),Đúng như kết quả mong đợi,Pass
-V2-296-BB-02,clean_cached_files,src/pretalx/event/receivers.py,Phân hoạch,CachedFile hết hạn: P2; sender: P1,"Cố định now() = 2026-06-01 12:00:00 UTC; CachedFile.objects.filter(expires__lt=fixed_now) trả về [cf1, cf2]; cache không khóa",clean_cached_files(sender=None),Trả về None; cf1.delete() và cf2.delete() đều được gọi đúng 1 lần,Đúng như kết quả mong đợi,Pass

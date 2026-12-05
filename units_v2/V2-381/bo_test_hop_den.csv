@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+question,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: đối tượng câu hỏi có options.all().delete() và options.create(...) hợp lệ,-,Không có biên số – chỉ phân hoạch
+options_data,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: danh sách rỗng []; P2: danh sách có >= 1 dict hợp lệ (answer, tùy chọn position, identifier)",P3: None (không thể duyệt -> TypeError),"độ dài `options_data`: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử)"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-381-BB-01,Phân hoạch,question: P1; options_data: P1,transaction.atomic được stub,"replace_question_options(question=q, options_data=[])","Gọi q.options.all().delete(), không gọi q.options.create, trả về None",Đúng như kết quả mong đợi,Pass
+V2-381-BB-02,Phân hoạch,question: P1; options_data: P2,transaction.atomic được stub,"replace_question_options(question=q, options_data=[{""answer"": ""Yes"", ""position"": 0}, {""answer"": ""No"", ""position"": 1, ""identifier"": ""no""}])","Xóa cũ trước, sau đó gọi q.options.create 2 lần đúng tham số theo thứ tự, trả về None",Đúng như kết quả mong đợi,Pass
+V2-381-BB-03,Phân hoạch,question: P1; options_data: P3,transaction.atomic được stub,"replace_question_options(question=q, options_data=None)",Ném TypeError,Đúng như kết quả mong đợi,Pass
+V2-381-BB-04,Biên,len(options_data) = 0 (biên dưới vòng lặp),transaction.atomic được stub,options_data=[],"Gọi delete() 1 lần, create() 0 lần",Đúng như kết quả mong đợi,Pass
+V2-381-BB-05,Cận biên,len(options_data) = 1 (min + 1),transaction.atomic được stub,"options_data=[{""answer"": ""A""}]","Gọi delete() 1 lần, create(answer=""A"") 1 lần",Đúng như kết quả mong đợi,Pass
+V2-381-BB-06,Cận biên,len(options_data) = 2 (min + 2),transaction.atomic được stub,"options_data=[{""answer"": ""A""}, {""answer"": ""B""}]","Gọi delete() 1 lần, create 2 lần theo đúng thứ tự ""A"", ""B""",Đúng như kết quả mong đợi,Pass

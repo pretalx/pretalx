@@ -54,8 +54,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): nav_event.send_robust, join_html_responses, html_head.send_robust | hàm/lớp/biến cùng module (thay bằng stub): collect_signal, SessionStore | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.path.startswith, request.session.get, request.user.has_perm"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_035_orga_events.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_035_orga_events.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_035_orga_events.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_035_orga_events.py"
   }
 }

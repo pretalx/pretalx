@@ -1,0 +1,18 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+Truy vấn queued_mails.get(pk=...),int (ε = 1),giá trị nguyên giữa miền hợp lệ,P1: Tìm thấy mail,P2: Ném QueuedMail.DoesNotExist → báo lỗi + redirect outbox,không có biên số
+mail.state,int / miền có thứ tự,Norm (mặc định hợp lệ),P1: QueuedMailStates.DRAFT → tiếp tục kiểm tra gửi,P2: Khác DRAFT (vd QueuedMailStates.SENT) → báo lỗi đã gửi + redirect outbox,Không có biên số – chỉ phân hoạch
+get_send_mail_exceptions(request),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: Rỗng [] → tiến hành send_draft,P2: Không rỗng (1+ lỗi) → ghi từng lỗi + redirect outbox,"Số lượng lỗi `len(errors)`: 0, 1, 2"
+"request.headers.get(""HX-Request"")",date (YYYY-MM-DD),Norm (mặc định hợp lệ),"P1: Truthy (vd ""true"") → HttpResponse(200) + header HX-Trigger: updateSidebarCount; P2: Falsy/không có → messages.success + redirect outbox",không có,Không có biên số – chỉ phân hoạch
+Truy vấn `queued_mails.get(pk=...)`,int / miền có thứ tự,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-085-BB-01,Phân hoạch,queued_mails.get: P2 (DoesNotExist),queued_mails.get ném QueuedMail.DoesNotExist,"OutboxSend.single_send(view, request)","Ghi 1 messages.error, không gọi send_draft, redirect 302 tới /orga/outbox/",Đúng như kết quả mong đợi,Pass
+V2-085-BB-02,Phân hoạch,mail.state: P2 (SENT),mail.state = QueuedMailStates.SENT,"OutboxSend.single_send(view, request)","Ghi messages.error ""This email had been sent already."", không gọi send_draft, redirect 302 tới /orga/outbox/",Đúng như kết quả mong đợi,Pass
+V2-085-BB-03,Phân hoạch,mail.state: P1; errors: P2 (2 lỗi),"mail.state = DRAFT, get_send_mail_exceptions trả về [""Err 1"", ""Err 2""]","OutboxSend.single_send(view, request)","Ghi 2 messages.error tương ứng, không gọi send_draft, redirect 302 tới /orga/outbox/",Đúng như kết quả mong đợi,Pass
+V2-085-BB-04,Phân hoạch,mail.state: P1; errors: P1; HX-Request: P1,"mail.state = DRAFT, errors=[], headers={""HX-Request"": ""true""}","OutboxSend.single_send(view, request)","Gọi send_draft(mail, requestor=user), trả về HttpResponse(200) với HX-Trigger == ""updateSidebarCount"", không gọi messages.success",Đúng như kết quả mong đợi,Pass
+V2-085-BB-05,Phân hoạch,mail.state: P1; errors: P1; HX-Request: P2,"mail.state = DRAFT, errors=[], headers={}","OutboxSend.single_send(view, request)","Gọi send_draft(mail, requestor=user), ghi messages.success, redirect 302 tới /orga/outbox/",Đúng như kết quả mong đợi,Pass
+V2-085-BB-06,Biên,"len(errors) = 0 (min, P1)","mail.state = DRAFT, errors = [], headers = {}","OutboxSend.single_send(view, request)","Không có messages.error, gọi send_draft, ghi messages.success, redirect 302",Đúng như kết quả mong đợi,Pass
+V2-085-BB-07,Cận biên,"len(errors) = 1 (min+1, P2)","mail.state = DRAFT, errors = [""Err 1""]","OutboxSend.single_send(view, request)","Ghi đúng 1 messages.error(""Err 1""), không gọi send_draft, redirect 302",Đúng như kết quả mong đợi,Pass
+V2-085-BB-08,Cận biên,"len(errors) = 2 (nhiều lỗi, P2)","mail.state = DRAFT, errors = [""Err 1"", ""Err 2""]","OutboxSend.single_send(view, request)","Ghi đúng 2 messages.error (""Err 1"", ""Err 2""), không gọi send_draft, redirect 302",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.disabled,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: True → trả về initial; P2: False → giải nén data và trả về [initial, text]",không có,không có biên số – kiểu bool
+data (khi disabled=False),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: chứa văn bản CSS (vd. [None, 'body { color: red; }']); P2: văn bản rỗng / None (vd. [None, ''])",không có,không có biên số – ủy quyền _unpack
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-239-BB-01,Phân hoạch,self.disabled: P1 (True),field.disabled = True,"field.bound_data([None, 'body{}'], 'init.css')",Trả về 'init.css',Đúng như kết quả mong đợi,Pass
+V2-239-BB-02,Phân hoạch,self.disabled: P2 (False); data: P1,"field.disabled = False; _unpack trả (None, 'body { color: red; }')","field.bound_data([None, 'body { color: red; }'], 'init.css')","Trả về ['init.css', 'body { color: red; }']",Đúng như kết quả mong đợi,Pass
+V2-239-BB-03,Phân hoạch,self.disabled: P2 (False); data: P2,"field.disabled = False; _unpack trả (None, '')","field.bound_data([None, ''], None)","Trả về [None, '']",Đúng như kết quả mong đợi,Pass

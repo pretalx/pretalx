@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.action,date (YYYY-MM-DD),Norm (mặc định hợp lệ),"P1: 'detail' hoặc 'update' -> thêm submissions; P2: khác ('list','create')",-,Không có biên số – chỉ phân hoạch
+state của submission dùng access code,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: khác DRAFT -> hiện; P2: DRAFT -> loại,-,"số submission: 0, 1"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U371-BB-01,Phân hoạch,self.action: P1; state của submission dùng access code: P1,"access code AC dùng bởi S1, S3 (submitted)","GET chi tiết AC (action update, vì detail_is_update=True)",context['submissions'] chứa S1 và S3,Đúng như kết quả mong đợi,Pass
+U371-BB-02,Phân hoạch,state của submission dùng access code: P2,AC chỉ dùng bởi S2 (draft); action update,GET trang sửa AC,context['submissions'] có mặt nhưng không chứa S2 (rỗng),Đúng như kết quả mong đợi,Pass
+U371-BB-03,Phân hoạch,self.action: P2,action list,GET danh sách access code,'submissions' không có trong context,Đúng như kết quả mong đợi,Pass
+U371-BB-04,Biên,số submission: 0,AC chưa được dùng,GET chi tiết AC (action update),context['submissions'] rỗng,Đúng như kết quả mong đợi,Pass
+U371-BB-05,Cận biên,số submission: 1,AC dùng bởi đúng S1 (submitted),GET chi tiết AC (action update),context['submissions'] chỉ chứa S1,Đúng như kết quả mong đợi,Pass

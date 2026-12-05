@@ -1,0 +1,16 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.order_function_lookup,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: dict rỗng {} → không annotate, trả về (queryset, []); P2: dict có tên trường đơn; P3: dict có tên trường chứa '__'",Không có,"số phần tử của `order_function_lookup`: 0 (min), 1 (min+1), 2 (nhiều phần tử)"
+descending,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: False → không có tiền tố '-'; P2: True → có tiền tố '-',Không có,Không có biên số – chỉ phân hoạch
+queryset,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: đối tượng có phương thức annotate(**kwargs),Không có,Không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-156-BB-01,Phân hoạch,order_function_lookup: P1 ({}); descending: P1,self.order_function_lookup = {},"apply_function_ordering(self, qs, False)","(qs, []), không gọi annotate",Đúng như kết quả mong đợi,Pass
+V2-156-BB-02,Phân hoạch,order_function_lookup: P2; descending: P1,self.order_function_lookup = {'title': fn},"apply_function_ordering(self, qs, False)","Annotate _sort_title=fn, trả về (annotated_qs, ['_sort_title'])",Đúng như kết quả mong đợi,Pass
+V2-156-BB-03,Phân hoạch,order_function_lookup: P2; descending: P2,self.order_function_lookup = {'title': fn},"apply_function_ordering(self, qs, True)","Annotate _sort_title=fn, trả về (annotated_qs, ['-_sort_title'])",Đúng như kết quả mong đợi,Pass
+V2-156-BB-04,Phân hoạch,order_function_lookup: P3 (chứa '__'); descending: P1,self.order_function_lookup = {'speaker__name': fn},"apply_function_ordering(self, qs, False)","Annotate _sort_speaker_name=fn, trả về (annotated_qs, ['_sort_speaker_name'])",Đúng như kết quả mong đợi,Pass
+V2-156-BB-05,Phân hoạch,order_function_lookup: P3 (chứa '__'); descending: P2,self.order_function_lookup = {'a__b__c': fn},"apply_function_ordering(self, qs, True)","Annotate _sort_a_b_c=fn, trả về (annotated_qs, ['-_sort_a_b_c'])",Đúng như kết quả mong đợi,Pass
+V2-156-BB-06,Biên,"len(order_function_lookup) = 0 (min, vòng lặp 0 lần)",self.order_function_lookup = {},"apply_function_ordering(self, qs, True)","(qs, []), 0 lần gọi annotate",Đúng như kết quả mong đợi,Pass
+V2-156-BB-07,Cận biên,"len(order_function_lookup) = 1 (min+1, vòng lặp 1 lần)",self.order_function_lookup = {'name': fn1},"apply_function_ordering(self, qs, False)","order_keys == ['_sort_name'], 1 lần gọi annotate",Đúng như kết quả mong đợi,Pass
+V2-156-BB-08,Cận biên,"len(order_function_lookup) = 2 (nhiều phần tử, vòng lặp 2 lần)","self.order_function_lookup = {'first': fn1, 'second__val': fn2}","apply_function_ordering(self, qs, True)","order_keys == ['-_sort_first', '-_sort_second_val'], 2 lần gọi annotate",Đúng như kết quả mong đợi,Pass

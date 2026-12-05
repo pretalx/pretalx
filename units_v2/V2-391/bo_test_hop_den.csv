@@ -1,0 +1,9 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.content_locale,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: thuộc event.named_content_locales; P2: không thuộc named_content_locales nhưng thuộc event.available_content_locales; P3: không thuộc cả hai danh sách,-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-391-BB-01,Phân hoạch,content_locale: P1,"named_content_locales=[(""en"", ""English"")], available_content_locales=[(""en"", ""English""), (""vi"", ""Vietnamese"")]","content_locale=""en""","""English""",Đúng như kết quả mong đợi,Pass
+V2-391-BB-02,Phân hoạch,content_locale: P2,"named_content_locales=[(""en"", ""English"")], available_content_locales=[(""en"", ""English""), (""vi"", ""Vietnamese"")]","content_locale=""vi""","""Vietnamese""",Đúng như kết quả mong đợi,Pass
+V2-391-BB-03,Phân hoạch,content_locale: P3,"named_content_locales=[(""en"", ""English"")], available_content_locales=[(""en"", ""English"")]","content_locale=""xx""","""xx"" (fallback về chính mã ngôn ngữ)",Đúng như kết quả mong đợi,Pass

@@ -1,8 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-`field`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`len(field.choices)` trên `ChoiceField`: 0 (biên dưới), 1 (cận biên dưới)",Xét biên mạnh (OFAT)
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-268-BB-06,form_field_choices,src/pretalx/common/templatetags/history.py,Biên,len(field.choices) = 0 (biên dưới),Không,form_field_choices(forms.ChoiceField(choices=[])),{},Đúng như kết quả mong đợi,Pass
-V2-268-BB-07,form_field_choices,src/pretalx/common/templatetags/history.py,Cận biên,len(field.choices) = 1 (cận biên dưới),Không,"form_field_choices(forms.ChoiceField(choices=[(""k"", ""Val"")]))","{""k"": ""Val""}",Đúng như kết quả mong đợi,Pass

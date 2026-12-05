@@ -1,9 +1,0 @@
-﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-BaseEventExtraLinkFormSet.save_new,src/pretalx/event/interfaces/forms/event.py,commit,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-BaseEventExtraLinkFormSet.save_new,src/pretalx/event/interfaces/forms/event.py,self.role,P1: role hợp lệ của formset (vd 'footer'/'header'),-,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U350-BB-01,BaseEventExtraLinkFormSet.save_new,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,commit: P1; self.role: P1,"formset role='footer', form hợp lệ (label='Imprint', url='https://x.org')","save_new(form, commit=True)","Trả về instance có role='footer', pk khác None (đã lưu DB)",Đúng như kết quả mong đợi,Pass
-U350-BB-02,BaseEventExtraLinkFormSet.save_new,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,commit: P2; self.role: P1,như trên,"save_new(form, commit=False)","Trả về instance có role='footer', pk is None; DB không thêm bản ghi",Đúng như kết quả mong đợi,Pass

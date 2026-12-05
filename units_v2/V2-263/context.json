@@ -52,8 +52,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): FilterChoice | hàm/lớp/biến cùng module (thay bằng stub): content_type_label | truy cập CSDL qua ORM/transaction (thay bằng stub): ActivityLog.objects.filter(event=self.event).values_list('c…, ActivityLog.objects.filter(event=self.event).values_list, ActivityLog.objects.filter"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_263_ObjectTypeFilter_get_choices.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_263_ObjectTypeFilter_get_choices.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_263_ObjectTypeFilter_get_choices.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_263_ObjectTypeFilter_get_choices.py"
   }
 }

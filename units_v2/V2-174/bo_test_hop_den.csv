@@ -1,0 +1,11 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+has_arrived_permission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: None → gọi self.has_event_permission('mark_arrived'); P2: True → gán trực tiếp, không gọi has_event_permission; P3: False → gán trực tiếp False, không gọi has_event_permission",không có,không có biên số – chỉ phân hoạch
+self.has_update_permission,date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,P1: True → giữ nguyên list(self.exclude); P2: False → cộng thêm list(self.sensitive_columns) vào self.exclude,không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-174-BB-01,Phân hoạch,has_arrived_permission: P1; has_update_permission: P1,"exclude=('a',), sensitive_columns=('email',), has_event_permission('mark_arrived') -> True",SpeakerTable(has_arrived_permission=None),"self.has_arrived_permission is True, self.exclude == ['a'], đã gọi has_event_permission('mark_arrived')",Đúng như kết quả mong đợi,Pass
+V2-174-BB-02,Phân hoạch,has_arrived_permission: P2; has_update_permission: P2,"exclude=('a',), sensitive_columns=('email', 'phone'), has_update_permission=False",SpeakerTable(has_arrived_permission=True),"self.has_arrived_permission is True, không gọi has_event_permission, self.exclude == ['a', 'email', 'phone']",Đúng như kết quả mong đợi,Pass
+V2-174-BB-03,Phân hoạch,has_arrived_permission: P3; has_update_permission: P1,"exclude=(), sensitive_columns=('email',), has_update_permission=True",SpeakerTable(has_arrived_permission=False),"self.has_arrived_permission is False, không gọi has_event_permission, self.exclude == []",Đúng như kết quả mong đợi,Pass
+V2-174-BB-04,Phân hoạch,has_arrived_permission: P1; has_update_permission: P2,"exclude=['x'], sensitive_columns=('email',), has_event_permission('mark_arrived') -> False, has_update_permission=False",SpeakerTable(),"self.has_arrived_permission is False, đã gọi has_event_permission('mark_arrived'), self.exclude == ['x', 'email']",Đúng như kết quả mong đợi,Pass

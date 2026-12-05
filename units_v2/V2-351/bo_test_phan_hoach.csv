@@ -1,9 +1,0 @@
-﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-SubmissionDelete.action_object_name,src/pretalx/orga/views/submission.py,use_confirm_dialog (HX-Request và HX-Target),D1: HX-Request có và target=='dialog-action-confirm-content',D2: không có HX-Request; D3: có HX-Request nhưng target khác,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U380-BB-01,SubmissionDelete.action_object_name,src/pretalx/orga/views/submission.py,Phân hoạch,use_confirm_dialog: D1,user orga quyền state_change_submission; submission ABC title 'My Talk',"GET delete với header HX-Request: true, HX-Target: dialog-action-confirm-content",'My Talk' (submission.title),Đúng như kết quả mong đợi,Pass
-U380-BB-02,SubmissionDelete.action_object_name,src/pretalx/orga/views/submission.py,Phân hoạch,use_confirm_dialog: D2,user orga quyền state_change_submission; submission ABC title 'My Talk',GET delete thông thường,'' (chuỗi rỗng),Đúng như kết quả mong đợi,Pass
-U380-BB-03,SubmissionDelete.action_object_name,src/pretalx/orga/views/submission.py,Phân hoạch,use_confirm_dialog: D3,user orga quyền state_change_submission; submission ABC title 'My Talk',"GET với HX-Request: true, HX-Target: main",'',Đúng như kết quả mong đợi,Pass

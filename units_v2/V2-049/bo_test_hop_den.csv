@@ -1,0 +1,18 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+value,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: list hợp lệ (tự bọc thành {""availabilities"": value} rồi json.dumps); P2: dict hợp lệ (chuyển qua json.dumps); P3: str JSON hợp lệ; P4: rỗng (""""/None) khi required=False → []","P5: danh sách rỗng khi required=True → ValidationError(code=""required_availability""); P6: dữ liệu không hợp lệ làm _validate_availability ném ValidationError","độ dài `list` availability (0, 1, 2); độ dài chuỗi rỗng `""""` (0)"
+self.required,bool,Norm (mặc định hợp lệ),P1: False; P2: True,—,Không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-049-BB-01,Phân hoạch,value: P1; required: P2,"event.id=5, _parse và _validate hợp lệ","value=[{""start"": ""s1"", ""end"": ""e1""}]","Trả về [Availability(event_id=5, start=""s1"", end=""e1"")]",Đúng như kết quả mong đợi,Pass
+V2-049-BB-02,Phân hoạch,value: P2; required: P1,event.id=5,"value={""availabilities"": [{""start"": ""s1"", ""end"": ""e1""}]}","Trả về [Availability(event_id=5, start=""s1"", end=""e1"")]",Đúng như kết quả mong đợi,Pass
+V2-049-BB-03,Phân hoạch,value: P3; required: P1,event.id=5,"value='{""availabilities"": [{""start"": ""s1"", ""end"": ""e1""}]}'","Trả về [Availability(event_id=5, start=""s1"", end=""e1"")]",Đúng như kết quả mong đợi,Pass
+V2-049-BB-04,Phân hoạch,value: P4; required: P1,required=False,"value=""""",Trả về [],Đúng như kết quả mong đợi,Pass
+V2-049-BB-05,Phân hoạch,value: P5; required: P2,required=True,value=[],"Ném ValidationError với code=""required_availability""",Đúng như kết quả mong đợi,Pass
+V2-049-BB-06,Phân hoạch,value: P6; required: P1,"_validate_availability ném ValidationError(""bad"")","value=[{""bad"": 1}]","Ném ValidationError(""bad"")",Đúng như kết quả mong đợi,Pass
+V2-049-BB-07,Biên,"value là list độ dài 0 ([]), required=False",required=False,value=[],Trả về [] (vòng lặp 0 lần),Đúng như kết quả mong đợi,Pass
+V2-049-BB-08,Biên,"value là list độ dài 0 ([]), required=True",required=True,value=[],"Ném ValidationError (code=""required_availability"")",Đúng như kết quả mong đợi,Pass
+V2-049-BB-09,Cận biên,value là list độ dài 1,required=True,"value=[{""start"": ""s1"", ""end"": ""e1""}]",Trả về 1 Availability,Đúng như kết quả mong đợi,Pass
+V2-049-BB-10,Cận biên,value là list độ dài 2,required=True,"value=[{""start"": ""s1"", ""end"": ""e1""}, {""start"": ""s2"", ""end"": ""e2""}]",Trả về 2 Availability,Đúng như kết quả mong đợi,Pass
+V2-049-BB-11,Biên,"value là chuỗi rỗng """" (độ dài 0), required=False",required=False,"value=""""",Trả về [],Đúng như kết quả mong đợi,Pass

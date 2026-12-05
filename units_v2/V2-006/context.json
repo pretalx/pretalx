@@ -75,8 +75,7 @@
     "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Prefetch | phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self._submissionless_placeholder_recipients, self._account_link_warning, self.filtered_submissions.select_related('track', 'submissi…, self.event.submissions.none, self.event.submissions.filter(code__in=added_submissions).s…, self.unreachable_recipients.append, … (+2)"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_006_WriteSessionMailForm_clean.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_006_WriteSessionMailForm_clean.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_006_WriteSessionMailForm_clean.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_006_WriteSessionMailForm_clean.py"
   }
 }

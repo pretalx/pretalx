@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-ActivityLogMixin.log,src/pretalx/api/views/mixins.py,request.user,"P1: đã đăng nhập (is_anonymous=False) và có quyền self.log_permission trên self.event (has_perm == True)","P2: ẩn danh (is_anonymous=True) → PermissionDenied; P3: đã đăng nhập nhưng không có quyền (has_perm == False) → PermissionDenied",không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-217-BB-01,ActivityLogMixin.log,src/pretalx/api/views/mixins.py,Phân hoạch,request.user: P1,"user.is_anonymous=False, has_perm trả về True; stub get_object, paginate_queryset, ActivityLogSerializer, get_paginated_response","ActivityLogMixin.log(view_stub, request)","Gọi đúng chuỗi truy vấn logged_actions().select_related(""person"", ""event""), phân trang, serialize và trả về response phân trang",Đúng như kết quả mong đợi,Pass
-V2-217-BB-02,ActivityLogMixin.log,src/pretalx/api/views/mixins.py,Phân hoạch,request.user: P2,user.is_anonymous=True,"ActivityLogMixin.log(view_stub, request)","Ném exceptions.PermissionDenied, không gọi get_object",Đúng như kết quả mong đợi,Pass
-V2-217-BB-03,ActivityLogMixin.log,src/pretalx/api/views/mixins.py,Phân hoạch,request.user: P3,"user.is_anonymous=False, has_perm trả về False","ActivityLogMixin.log(view_stub, request)","Ném exceptions.PermissionDenied, không gọi get_object",Đúng như kết quả mong đợi,Pass

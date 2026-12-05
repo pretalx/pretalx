@@ -48,8 +48,7 @@
     "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().clean"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_375_Room_clean.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_375_Room_clean.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_375_Room_clean.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_375_Room_clean.py"
   }
 }

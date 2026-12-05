@@ -65,8 +65,7 @@
     "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): ProfilePicture.objects.filter(user=self.user).filter(avatar…, ProfilePicture.objects.filter(user=self.user).filter, Count, ProfilePicture.objects.filter | phương thức/thuộc tính của self/cls (đối tượng giả): self.current_picture.get_avatar_url"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_050_ProfilePictureWidget_picture_options.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_050_ProfilePictureWidget_picture_options.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_050_ProfilePictureWidget_picture_options.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_050_ProfilePictureWidget_picture_options.py"
   }
 }

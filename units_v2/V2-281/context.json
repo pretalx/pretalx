@@ -40,8 +40,7 @@
     "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): request.headers.get, request.is_secure, request.get_host"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_281_get_htmx_current_url.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_281_get_htmx_current_url.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_281_get_htmx_current_url.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_281_get_htmx_current_url.py"
   }
 }

@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng event có cfp.request_availabilities=True; P2: đối tượng event có cfp.request_availabilities=False; P3: event=None,—,không có biên số – chỉ phân hoạch
+speaker,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng speaker hợp lệ (truthy); P2: speaker=None,—,không có biên số – chỉ phân hoạch
+event.cfp.require_availabilities,domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: True; P2: False,— (kiểu bool),bool không có biên
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-367-BB-01,Phân hoạch,event: P1; speaker: P1; require_availabilities: P1,forms.Form.__init__ và AvailabilitiesField được stub,"SpeakerAvailabilityForm(event=event(req=True, required=True), speaker=speaker)","self.fields[""availabilities""] được tạo với event=event, instance=speaker, required=True, label=_(""Availability"")",Đúng như kết quả mong đợi,Pass
+V2-367-BB-02,Phân hoạch,event: P1; speaker: P1; require_availabilities: P2,forms.Form.__init__ và AvailabilitiesField được stub,"SpeakerAvailabilityForm(event=event(req=True, required=False), speaker=speaker)","self.fields[""availabilities""] được tạo với required=False",Đúng như kết quả mong đợi,Pass
+V2-367-BB-03,Phân hoạch,event: P2; speaker: P1,forms.Form.__init__ và AvailabilitiesField được stub,"SpeakerAvailabilityForm(event=event(req=False), speaker=speaker)","Không thêm ""availabilities"" vào self.fields; không gọi AvailabilitiesField",Đúng như kết quả mong đợi,Pass
+V2-367-BB-04,Phân hoạch,event: P3; speaker: P1,forms.Form.__init__ và AvailabilitiesField được stub,"SpeakerAvailabilityForm(event=None, speaker=speaker)","Không thêm ""availabilities"" vào self.fields; self.event is None",Đúng như kết quả mong đợi,Pass
+V2-367-BB-05,Phân hoạch,event: P1; speaker: P2,forms.Form.__init__ và AvailabilitiesField được stub,"SpeakerAvailabilityForm(event=event(req=True), speaker=None)","Không thêm ""availabilities"" vào self.fields; self.speaker is None",Đúng như kết quả mong đợi,Pass

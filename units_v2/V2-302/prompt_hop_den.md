@@ -1,75 +1,70 @@
 # 1. NHIỆM VỤ
 
-Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **duy nhất vào đặc tả hành vi** của unit ở mục 3, hãy thực hiện kiểm thử hộp đen theo phương pháp **Kết hợp Phân hoạch tương đương yếu (Weak Robust ECT) + Kiểm thử Giá trị biên mạnh (Robust BVA)**:
+Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **duy nhất vào đặc tả hành vi** của unit ở mục 3, hãy thiết kế **MỘT (01) bộ test hộp đen duy nhất** (`bo_test_hop_den`) kết hợp giữa **Phân hoạch lớp tương đương yếu** và **Kiểm thử giá trị biên mạnh**:
 
-1. Lập **Bảng 1 — Bảng Xác định Biến đầu vào, Giá trị `Norm`, Bước nhảy `ε`, Phân vùng tương đương & Biên mạnh (`{B - ε, B, B + ε}`)**.
-2. Thiết kế tách biệt 2 bộ test hộp đen (nhưng dùng chung 1 tập `Norm` nền theo nguyên tắc One-Factor-at-a-Time):
-   - **Bộ test Phân hoạch yếu (`bo_test_phan_hoach`)**: kèm Bảng Phân hoạch ở đầu file + phần mô tả *"Kiểm thử biến gì, như thế nào"*.
-   - **Bộ test Biên & Cận biên mạnh (`bo_test_bien`)** (chỉ tạo khi có ít nhất 1 biến đầu vào có biên số/độ dài/ngày-giờ/vòng lặp): kèm **Bảng Xác định Biến xét biên, `Norm`, Bước `ε` & Biên mạnh** ở đầu file + phần mô tả *"Kiểm thử biến gì, như thế nào"*.
-3. Đánh mã tuần tự `V2-302-BB-01`, `V2-302-BB-02`, ... và viết **mã nguồn kiểm thử bằng `pytest`** chạy độc lập trên dự án **pretalx**.
+1. Xác định rõ **phạm vi kiểm thử (kiểm thử biến đầu vào nào, như thế nào)** — chỉ xét biến đầu vào truyền vào, loại bỏ biến cục bộ trong thân hàm.
+2. Lập **Bảng 1 — Bảng Phân tích Biến đầu vào (`nom`, Bước nhảy `ε`, Các lớp tương đương & Giá trị biên mạnh `min-, min, min+, max-, max, max+`)**.
+3. Lập **Bảng 2 — Bảng Test Case Hộp đen hợp nhất** đánh mã tuần tự `V2-302-BB-01`, `V2-302-BB-02`, ... (đã khử trùng lặp giữa phần Phân hoạch yếu và phần Biên mạnh).
+4. Viết **1 file mã nguồn `pytest` duy nhất** tại `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_302_deliver_payload.py` chạy độc lập trên mã nguồn gốc **pretalx** (không sửa mã nguồn `src/pretalx/`, không cấy lỗi).
 
-- **Nguyên tắc hộp đen tuyệt đối**: Không nhìn cấu trúc `if`/`else`/`for` bên trong mã nguồn để thiết kế test hay suy ra `Expected Output (EO)`. Mọi `EO` phải được tính tay từ đặc tả; nếu mã nguồn thật chạy khác `EO`, giữ nguyên `EO` theo đặc tả và đánh dấu `[NGHI LỖI]`.
+- **Nguyên tắc hộp đen tuyệt đối**: Không đọc cấu trúc `if`/`else`/`for` trong mã nguồn để thiết kế test hay suy `EO`. Mọi **Đầu ra mong muốn (`EO` — Expected Output)** phải suy trực tiếp từ đặc tả; **Đầu ra thực tế (`RO` — Real Output / Actual Output)** lấy từ kết quả chạy thật trên mã nguồn gốc.
 
 ---
 
-# 2. KHÁI NIỆM & QUY ĐỊNH BẮT BUỘC
+# 2. CƠ SỞ LÝ THUYẾT & QUY ĐỊNH BẮT BUỘC (THEO CHƯƠNG 5 GIÁO TRÌNH)
 
-## 2.1. Phạm vi biến được kiểm thử (áp dụng cho cả Phân hoạch và Biên)
-- **Chỉ kiểm thử các biến đầu vào truyền vào hàm/phương thức**: các tham số trong chữ ký `def ...(...)`, hoặc thuộc tính đầu vào gắn sẵn trên `self` / `request` / dữ liệu DB nền được truyền vào theo đặc tả.
-- **Không** đưa các **biến cục bộ khai báo hoặc tính toán bên trong thân hàm** (như `delta`, `diff`, `count`, `deadline` cục bộ...) làm biến phân hoạch/biên riêng. Nếu đặc tả có điều kiện phụ thuộc vào hiệu/tổng hai biến đầu vào, hãy biểu diễn và chọn giá trị trực tiếp trên các **biến đầu vào truyền vào**.
-- **Mỗi file test (cả `.md` lẫn docstring đầu file `.py`) bắt buộc nêu rõ**: đang kiểm thử **những biến đầu vào nào**, biến nào bị loại (biến cục bộ), giá trị **`Norm`** của từng biến là gì, và cách kết hợp test case ra sao.
+## 2.1. Phạm vi biến được kiểm thử
+- **Chỉ kiểm thử các biến đầu vào truyền vào hàm/phương thức**: tham số trong chữ ký `def ...(...)`, hoặc trạng thái đầu vào gắn sẵn trên `self` / `request` / dữ liệu DB nền được nêu trong đặc tả.
+- **Không** đưa **biến cục bộ khai báo hoặc tính toán bên trong thân hàm** làm biến phân hoạch/biên riêng.
+- **Mỗi file test (cả `bo_test_hop_den.md` lẫn docstring đầu file `.py`) bắt buộc nêu rõ**: đang kiểm thử biến đầu vào nào, kiểu dữ liệu & bước `ε`, giá trị chuẩn `nom`, biến nào có biên / biến nào chỉ phân hoạch, và cách kết hợp bộ test.
 
-## 2.2. Quy tắc tìm giá trị chuẩn `Norm` (Nominal Value)
-- Với **mỗi biến đầu vào**, phải xác định đúng **1 giá trị `Norm`** nằm an toàn **ở giữa miền hợp lệ** (tuyệt đối tránh nằm tại biên hoặc sát biên), dùng làm giá trị nền cho mọi biến **không** đang được kiểm tra:
-  - **Miền đóng `[min, max]`**: lấy trung điểm `(min + max) / 2` (làm tròn theo đúng định dạng của kiểu dữ liệu: `int` làm tròn nguyên, `float`/`Decimal` làm tròn 2 chữ số thập phân).
-  - **Miền mở 1 phía (ví dụ `x ≥ 1` hoặc độ dài chuỗi/danh sách không giới hạn trên)**: chọn 1 giá trị đại diện an toàn, đủ xa biên (ví dụ `5` cho số nguyên/độ dài, `"normal_title"` cho chuỗi, `3` phần tử cho danh sách), ghi rõ lý do chọn.
-  - **Ngày (`date`) / Ngày giờ (`datetime`)**: chọn 1 mốc an toàn nằm giữa khoảng hợp lệ (ví dụ cách hạn chót ít nhất vài ngày/giờ).
-  - **Kiểu `bool`, `Enum`, đối tượng (`Model`)**: chọn trạng thái mặc định hoặc trạng thái hợp lệ phổ biến nhất trong đặc tả làm `Norm`.
+## 2.2. Quy tắc xác định giá trị thông thường `nom` (Nominal Value — Mục 5.2.1)
+- Với **mỗi biến đầu vào**, chọn đúng **1 giá trị `nom`** nằm an toàn **ở giữa miền hợp lệ** (không nằm tại biên hay sát biên), làm giá trị nền cho mọi biến không đang được kiểm tra:
+  - **Miền đóng `[min, max]`**: lấy trung điểm `(min + max) / 2` (làm tròn đúng kiểu dữ liệu: `int` lấy nguyên, `float`/`Decimal` lấy 2 chữ số thập phân).
+  - **Miền mở 1 phía (vd `x ≥ 1` hoặc độ dài chuỗi/danh sách không giới hạn trên)**: chọn 1 giá trị tiêu biểu an toàn, đủ xa biên (vd `5` cho số nguyên, `3` phần tử cho danh sách, `"sample_text"` cho chuỗi).
+  - **Ngày (`date`) / Ngày giờ (`datetime`)**: chọn 1 mốc nằm giữa khoảng hợp lệ, đủ xa các mốc hạn chót.
+  - **Kiểu `bool`, `Enum`, đối tượng (`Model`)**: chọn trạng thái mặc định hoặc trạng thái hợp lệ phổ biến nhất làm `nom`.
 
-## 2.3. Quy tắc Phân hoạch tương đương yếu (Weak Robust ECT) & Chọn giá trị đại diện
-- **Chia vùng (Partition)**:
-  - Chia miền giá trị của từng biến đầu vào thành các **vùng hợp lệ (Valid Partition)** và **vùng không hợp lệ (Invalid Partition)** đúng theo các mốc có sẵn trong đặc tả (**không tự bịa thêm mốc**).
-  - Các vùng **ngoài `min`/`max`** (nhỏ hơn giá trị nhỏ nhất cho phép, lớn hơn giá trị lớn nhất cho phép, `None`, chuỗi rỗng hoặc sai kiểu nếu đặc tả có quy định) đều phải được tách thành **vùng không hợp lệ riêng**.
-  - Đánh ký hiệu từng vùng là `P1, P2, ...` (hợp lệ) và `I1, I2, ...` (hoặc `P3, ...` ghi rõ cột Invalid) để đối chiếu 1–1 với bảng test case.
-- **Cách chọn giá trị đại diện (chọn ngẫu nhiên có kiểm soát ở giữa vùng)**:
-  - Trong **mỗi vùng**, chỉ chọn đúng **1 giá trị đại diện nằm Ở GIỮA vùng** (chọn ngẫu nhiên có kiểm soát trong khoảng mở `(a, b)` của vùng, **cố tình tránh các điểm biên** — vì ranh giới đã do bộ Biên mạnh đảm nhiệm).
-  - Với vùng rời rạc (`bool`, `Enum`), chọn đúng giá trị của phần tử trong vùng đó.
-- **Nguyên tắc tổ hợp Phân hoạch yếu (Weak Normal + Weak Robust)**:
-  - **Baseline**: có ít nhất 1 test case **All-Norm** (mọi biến đều ở giá trị `Norm`) hoặc ghép trực tiếp vào tổ hợp hợp lệ đầu tiên.
-  - **Phủ vùng hợp lệ (Weak Normal)**: mỗi vùng hợp lệ của mỗi biến phải xuất hiện **ít nhất 1 lần** (có thể ghép song song các vùng hợp lệ của nhiều biến để giảm số test, hoặc giữ các biến còn lại ở `Norm`).
-  - **Phủ vùng không hợp lệ (Weak Robust — Single-Fault / OFAT)**: **mỗi test case chỉ đặt ĐÚNG 1 biến vào 1 vùng không hợp lệ**, tất cả các biến đầu vào còn lại giữ nguyên giá trị **`Norm`** (để lỗi của biến này không che khuất lỗi của biến kia).
+## 2.3. Quy tắc Kiểm thử Giá trị biên mạnh (Mục 5.2.2.1, Hình 5.4) & Bước nhảy `ε`
+- **Biên mạnh (Robust Boundary Value Analysis)**: với mỗi biến đầu vào có miền xác định mang biên (số, độ dài chuỗi, kích thước tập hợp, ngày/giờ, số lần lặp có ngưỡng), tại mỗi mốc biên trong đặc tả (**không tự bịa thêm mốc**):
+  - Với khoảng `[min, max]`: lấy đủ **6 điểm biên/cận biên** `{min-, min, min+, max-, max, max+}` (gồm cả 2 cận biên **bên ngoài miền xác định** `min-` và `max+` để kiểm tra xử lý ngoại lệ/đầu vào sai) kết hợp với `nom` → tối đa `1 + 6n` ca kiểm thử cho `n` biến có biên.
+  - Với ngưỡng đơn `B` (chỉ có 1 mốc so sánh trong đặc tả): lấy đủ **3 điểm `{B - ε, B, B + ε}`** (đúng biên `B` và 2 cận biên hai phía).
+- **Xử lý trường hợp đặc biệt & khử trùng lặp**:
+  - Với kiểu `bool` (`True`/`False`) hoặc `Enum` rời rạc không có thứ tự số: **không có biên/cận biên** (Mục 5.2.1, tr. 125) — ghi rõ *"không có biên số – chỉ phân hoạch"*.
+  - Nếu cận biên `B - ε` bất khả thi về cấu trúc dữ liệu (vd `len(list) = -1` khi biên `B = 0`), ghi rõ lý do trong bảng và chỉ xét `{0, 1}`. Nếu biên là `B = 1` trên độ dài/số lượng, bắt buộc xét đủ `{0, 1, 2}` (trừ khi DB/ORM cấm tuyệt đối `0` thì ghi rõ).
+  - Nếu miền hẹp (vd `[1, 2]`) hoặc 2 mốc biên sát nhau làm trùng điểm, khử trùng lặp để mỗi điểm chỉ xuất hiện 1 lần.
+- **Quy ước định dạng kiểu dữ liệu & bước nhảy `ε`**:
 
-## 2.4. Quy tắc Kiểm thử Giá trị biên mạnh (Robust BVA) & Bước nhảy `ε`
-- **Biên mạnh (Robust BVA)**: với **mỗi mốc biên `B`** có trong đặc tả (không tự bịa mốc), lấy đủ **3 điểm**:
-  - **Cận biên dưới**: `B - ε`
-  - **Đúng biên**: `B`
-  - **Cận biên trên**: `B + ε`
-  *(Nếu 1 biến có khoảng hợp lệ `[min, max]`, đủ 6 điểm `{min - ε, min, min + ε, max - ε, max, max + ε}` kết hợp `Norm` → công thức kinh điển `6n + 1` cho `n` biến có biên.)*
-- **Xử lý điểm bất khả thi & khử trùng lặp**:
-  - Nếu cận biên `B - ε` bất khả thi về cấu trúc dữ liệu (ví dụ `len(list) = -1` khi biên `B = 0`), **không bịa giá trị vô nghĩa** mà ghi chú rõ trong bảng: *"B - 1 = -1 bất khả thi với độ dài tập hợp (chỉ xét B = 0, B + 1 = 1)"*.
-  - Nếu biên là `B = 1` với độ dài/số lượng phần tử, **bắt buộc xét đủ 3 điểm `{0, 1, 2}`** (trừ khi DB/ORM cấm tuyệt đối `0` thì ghi rõ lý do trong `Precondition`/bảng biên).
-  - Nếu hai mốc biên sát nhau làm trùng điểm (ví dụ `B1 = 0, B2 = 1`), khử trùng để mỗi điểm chỉ xuất hiện 1 lần.
-- **Nguyên tắc One-Factor-at-a-Time (OFAT) khi kết hợp Biên mạnh + Phân hoạch yếu**:
-  - Trong **mỗi test case của Bộ test Biên & Cận biên**, chỉ đặt **ĐÚNG 1 biến đầu vào** vào 1 điểm trong tập `{B - ε, B, B + ε}`; **tất cả các biến đầu vào còn lại giữ đúng giá trị `Norm`** của chúng.
-  - Ngoại lệ duy nhất: nếu đặc tả có **ràng buộc liên biến** (ví dụ `start < end`, hoặc biến B chỉ được kiểm tra khi biến A ở 1 trạng thái kích hoạt cụ thể), phải ghi rõ điều kiện nền này vào cột `Precondition`.
-- **Quy định định dạng kiểu dữ liệu và bước nhảy `ε`**:
-
-| Kiểu dữ liệu | Định dạng chuẩn | Bước nhảy `ε` | Quy tắc chọn `Norm` | Bộ Biên mạnh `{B - ε, B, B + ε}` |
+| Kiểu dữ liệu | Định dạng chuẩn | Bước nhảy `ε` | Quy tắc chọn `nom` | Bộ Biên mạnh `{B - ε, B, B + ε}` |
 |---|---|---|---|---|
-| **Số nguyên (`int`)** | Số nguyên không phần thập phân (`-1`, `0`, `1`, `10`) | `ε = 1` | Trung điểm `(min+max)/2` hoặc số tiêu biểu xa biên (vd `5`) | `min - 1`, `min`, `min + 1`, `max - 1`, `max`, `max + 1` |
-| **Số thực (`float` / `Decimal`)** | **2 chữ số sau dấu phẩy** (`0.00`, `2.25`, `1.00`) | `ε = 0.01` | Trung điểm làm tròn 2 chữ số (vd `0.50`) | `B - 0.01`, `B`, `B + 0.01` (nếu hằng có nhiều chữ số như `0.03928`, lấy 2 cận biên 2 chữ số sát nhất `0.03` và `0.04`) |
-| **Chuỗi (`str`)** | Chuỗi UTF-8 trong dấu nháy (`""`, `"a"`, `"abc"`) | `ε = 1` ký tự (hoặc `1` từ) | Chuỗi độ dài an toàn ở giữa miền (vd `"sample_text"`) | Độ dài `B - 1`, `B`, `B + 1` (bỏ `-1` nếu `B = 0`) |
-| **Danh sách / Tập hợp / Từ điển (`list`, `set`, `dict`)** | Tập phần tử gọn (`[]`, `[x]`, `{}`) | `ε = 1` phần tử | Tập có số phần tử ở giữa miền (vd `3` phần tử) | Số phần tử `B - 1`, `B`, `B + 1` (vòng lặp giới hạn `n`: `0, 1, 2, n-1, n, n+1`) |
-| **Ngày (`date`)** | `YYYY-MM-DD` (vd `2026-06-10`) | `ε = 1 ngày` | Ngày nằm giữa khoảng hợp lệ | `B - 1 ngày`, `B`, `B + 1 ngày` |
-| **Ngày giờ (`datetime`)** | `YYYY-MM-DD HH:MM:SS` (`UTC`, cố định bằng `@freeze_time`) | `ε = 1 giây` | Mốc giờ cách xa biên (vd trước hạn chót 1 ngày) | `B - 1 giây`, `B`, `B + 1 giây` |
-| **Đúng/Sai (`bool`) & `Enum`** | `True`/`False` hoặc hằng `Enum` | Không áp dụng | Trạng thái mặc định / phổ biến nhất | Không có biên số – chỉ phân hoạch |
-| **Đối tượng / Bản ghi (`Model` / `None`)** | Bản ghi hợp lệ hoặc `None` | `ε = 1` bản ghi (nếu đếm số lượng) | 1 bản ghi hợp lệ đầy đủ | `B - 1`, `B`, `B + 1` bản ghi (nếu đặc tả xét ngưỡng số lượng) |
+| **Số nguyên (`int`)** | Số nguyên (`-1`, `0`, `1`, `10`) | `ε = 1` | Trung điểm `(min+max)/2` hoặc giá trị xa biên (vd `5`) | `min-1, min, min+1, max-1, max, max+1` |
+| **Số thực (`float` / `Decimal`)** | **2 chữ số sau dấu phẩy** (`0.00`, `2.25`) | `ε = 0.01` | Trung điểm làm tròn 2 chữ số (vd `0.50`) | `B - 0.01, B, B + 0.01` (nếu hằng nhiều chữ số như `0.03928`, lấy 2 cận biên 2 chữ số sát nhất `0.03` và `0.04`) |
+| **Chuỗi (`str`)** | Chuỗi UTF-8 (`""`, `"a"`, `"abc"`) | `ε = 1` ký tự (hoặc `1` từ) | Chuỗi độ dài an toàn giữa miền | Độ dài `B - 1, B, B + 1` (bỏ `-1` nếu `B = 0`) |
+| **Danh sách / Tập hợp / Từ điển (`list`, `set`, `dict`)** | Tập gọn (`[]`, `[x]`, `{}`) | `ε = 1` phần tử | Tập có số phần tử an toàn giữa miền (vd `3`) | Số phần tử `B - 1, B, B + 1` |
+| **Ngày (`date`)** | `YYYY-MM-DD` (vd `2026-06-10`) | `ε = 1 ngày` | Ngày giữa khoảng hợp lệ | `B - 1 ngày, B, B + 1 ngày` |
+| **Ngày giờ (`datetime`)** | `YYYY-MM-DD HH:MM:SS` (`UTC`, `@freeze_time`) | `ε = 1 giây` | Mốc giờ cách xa biên | `B - 1 giây, B, B + 1 giây` |
+| **`bool` & `Enum` rời rạc** | `True`/`False` hoặc hằng `Enum` | Không áp dụng | Trạng thái mặc định/phổ biến nhất | Không có biên số – chỉ phân hoạch |
+| **Đối tượng / Bản ghi (`Model` / `None`)** | Bản ghi hợp lệ hoặc `None` | `ε = 1` bản ghi (nếu đếm số lượng) | 1 bản ghi hợp lệ đầy đủ | `B - 1, B, B + 1` bản ghi (nếu có ngưỡng số lượng) |
 
-## 2.5. Xử lý nghi ngờ mã nguồn có lỗi (`[NGHI LỖI]`)
-- **Không sửa mã nguồn `src/pretalx/`** (không cấy lỗi vào mã nguồn gốc pretalx).
-- Nếu thực thi cho `Actual Output` khác với `Expected Output (EO)` suy từ đặc tả:
-  - Giữ nguyên `EO` theo đặc tả, ghi rõ `Actual Output` thực tế và chú thích `[NGHI LỖI: <lý do ngắn>]`.
-  - Trong `pytest`: giữ nguyên `assert` theo `EO` và gắn `@pytest.mark.xfail(strict=True, reason="NGHI LỖI: ...")`.
+## 2.4. Quy tắc Phân hoạch lớp tương đương yếu (Mục 5.3.1, 5.3.2.1 & 5.3.4)
+- **Chia lớp tương đương**: chia miền đầu vào của mỗi biến thành các lớp **khác rỗng, đôi một rời nhau, hợp bằng toàn miền** đúng theo các mốc trong đặc tả (gồm các lớp **Hợp lệ** `P1, P2, ...` và các lớp **Không hợp lệ / ngoài miền xác định** `I1, I2, ...`).
+- **Chọn giá trị đại diện (chọn ngẫu nhiên trong lớp)**: trong mỗi lớp tương đương, chọn ngẫu nhiên 1 giá trị đại diện nằm **an toàn ở giữa lớp** (cố tình tránh điểm biên vì biên đã được kiểm thử ở phần Biên mạnh).
+- **Nguyên tắc Phân hoạch yếu**:
+  - Mỗi **lớp hợp lệ** của mỗi biến phải xuất hiện **ít nhất 1 lần** trong bộ test (số ca tối thiểu cho phần hợp lệ = `max(số lớp hợp lệ của từng biến)` — ghép song song các lớp hợp lệ, hoặc ghép với `nom` của các biến khác).
+  - Với các **lớp không hợp lệ** (Kinh nghiệm áp dụng, Mục 5.3.4, tr. 141): **mỗi ca kiểm thử chỉ chứa ĐÚNG 1 biến ở lớp không hợp lệ**, tất cả các biến còn lại giữ giá trị **`nom`** hợp lệ (tránh lỗi này che lỗi kia).
+
+## 2.5. Cách kết hợp Phân hoạch yếu + Biên mạnh thành 1 bộ test duy nhất
+1. **Ca cơ sở (`All-nom`)**: 1 ca kiểm thử mà mọi biến đầu vào đều nhận giá trị `nom`.
+2. **Nhóm Phân hoạch yếu (Weak Robust ECT)**:
+   - Sinh các ca phủ đủ mọi lớp hợp lệ còn chưa xuất hiện ở `All-nom` (mỗi lớp hợp lệ ≥ 1 lần).
+   - Với mỗi lớp không hợp lệ chưa được phủ bởi cận biên ngoài miền (`min-`, `max+`), sinh 1 ca riêng với đúng 1 biến ở lớp không hợp lệ và các biến còn lại = `nom`.
+3. **Nhóm Biên mạnh (Robust BVA — One-Factor-at-a-Time)**:
+   - Với từng biến có biên, lần lượt đặt **1 biến** vào từng điểm `{min-, min, min+, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`), **tất cả các biến còn lại giữ nguyên `nom`** (nếu có ràng buộc liên biến từ đặc tả như `start < end`, ghi rõ vào cột `Precondition`).
+   - Khử trùng lặp nếu một điểm cận biên ngoài miền đã trùng với lớp không hợp lệ ở bước 2.
+
+## 2.6. Xử lý nghi ngờ mã nguồn có lỗi (`[NGHI LỖI]`)
+- **Không sửa mã nguồn `src/pretalx/`**.
+- Khi chạy thật cho `RO` khác `EO` suy từ đặc tả: giữ nguyên `EO` theo đặc tả, ghi rõ `RO` thực tế kèm `[NGHI LỖI: <lý do ngắn>]`, và trong `pytest` giữ nguyên `assert` theo `EO` kèm `@pytest.mark.xfail(strict=True, reason="NGHI LỖI: ...")`.
 
 ---
 
@@ -80,7 +75,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - Tên unit: `deliver_payload`
 - Lô phân hệ: `V(G) 2`
 - Tệp nguồn: `src/pretalx/mail/domain/smtp.py`
-- File test đích: `kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_302_deliver_payload.py, kiemthu_tests/Unit_v2/bo_test_bien/test_V2_302_deliver_payload.py`
+- File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_302_deliver_payload.py`
 
 ```markdown
 ### U354 `deliver_payload`
@@ -111,61 +106,35 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - Số lời gọi cần thay bằng stub: `3` (Cần stub DB: `Không`)
 - Danh sách phụ thuộc cần stub/đối tượng giả: hàm/lớp/biến cùng module (thay bằng stub): filter_recipients, resolve_envelope, build_message
 
-- Công cụ tạo dữ liệu mẫu sẵn có: `SimpleNamespace`, `MagicMock`, `monkeypatch`, `RequestFactory`, `tests.factories`, `tests.utils`, `@freeze_time(...)`.
-- Nếu test tạo hoặc đọc dữ liệu từ cơ sở dữ liệu Django, gắn `@pytest.mark.django_db`.
+- Công cụ sẵn có: `SimpleNamespace`, `MagicMock`, `monkeypatch`, `RequestFactory`, `tests.factories`, `tests.utils`, `@freeze_time("YYYY-MM-DD HH:MM:SS")`. Gắn `@pytest.mark.django_db` nếu test chạm DB.
 
 ---
 
-# 4. YÊU CẦU ĐỐI VỚI BỘ TEST
+# 4. YÊU CẦU ĐỐI VỚI BỘ TEST HỘP ĐEN HỢP NHẤT
 
-1. **Chỉ kiểm thử biến truyền vào**: không đưa biến cục bộ vào bảng phân hoạch hay bảng biên.
-2. **Mỗi file test đều có phần mô tả "Kiểm thử biến gì, như thế nào"**: nêu rõ danh sách biến đầu vào, `Norm`, bước `ε`, cách chọn đại diện ở giữa vùng, và nguyên tắc kết hợp Phân hoạch yếu + Biên mạnh (OFAT).
-3. **Đủ 2 bảng cấu trúc rõ ràng**:
-   - File `bo_test_phan_hoach.md/.csv`: Mục 1 = **Bảng Phân hoạch & `Norm`** → Mục 2 = **Bảng Test Case Phân hoạch yếu**.
-   - File `bo_test_bien.md/.csv`: Mục 1 = **Bảng Xác định Biến xét biên, `Norm`, Bước `ε` & Biên mạnh (`{B-ε, B, B+ε}`)** (nêu rõ cả các biến không xét biên) → Mục 2 = **Bảng Test Case Biên & Cận biên (OFAT)**.
-4. **Đặt mã và khớp 1–1 giữa bảng và code `pytest`**:
-   - Đánh mã tuần tự: `V2-302-BB-01`, `V2-302-BB-02`, ... (nhóm Phân hoạch trước, sau đó đến Biên & Cận biên).
-   - Mỗi dòng trong bảng ứng với đúng 1 lượt chạy test (`def test_V2-302_BB_01()` hoặc `@pytest.mark.parametrize(..., ids=["V2-302-BB-01", ...])`).
-5. **Độc lập với bộ test gốc**: không đọc, không sao chép, không gọi hàm test nào từ `src/tests/`. Không dùng dấu `...` thay cho code hoặc dữ liệu cần điền đầy đủ.
+1. **Chỉ 1 bộ test hộp đen duy nhất** (`bo_test_hop_den.md`, `bo_test_hop_den.csv`, `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_302_deliver_payload.py`) kết hợp đầy đủ **Phân hoạch yếu + Biên mạnh** (không tách rời thành 2 bộ).
+2. **Chỉ kiểm thử biến đầu vào truyền vào** (không xét biến cục bộ).
+3. **Ghi rõ "Kiểm thử biến gì, như thế nào"** ở đầu `bo_test_hop_den.md` và trong docstring đầu file `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_302_deliver_payload.py`.
+4. **Đánh mã & khớp 1–1**: `V2-302-BB-01`, `V2-302-BB-02`, ... (thứ tự: All-nom / Phân hoạch yếu → Biên mạnh & Cận biên); mỗi dòng trong bảng ứng đúng 1 lượt chạy `pytest`.
+5. **Độc lập hoàn toàn với `src/tests/`**, không dùng dấu `...` thay cho dữ liệu/code thiếu.
 
 ---
 
-# 5. CÁC BƯỚC THỰC HIỆN
+# 5. KẾT QUẢ CẦN TRẢ VỀ
 
-1. Đọc bảng Input trong đặc tả để liệt kê đủ các **biến đầu vào truyền vào**.
-2. Với từng biến, xác định: Kiểu dữ liệu & bước `ε`, giá trị **`Norm`**, các **Vùng hợp lệ / Không hợp lệ** kèm **giá trị đại diện ở giữa vùng**, và các điểm **Biên mạnh `{B - ε, B, B + ε}`** (nếu có biên; nếu không thì ghi rõ lý do).
-3. Sinh **Bộ test Phân hoạch yếu** (mỗi vùng hợp lệ ≥ 1 lần; mỗi vùng không hợp lệ 1 TC riêng với biến khác = `Norm`).
-4. Sinh **Bộ test Biên mạnh** (OFAT: mỗi TC đặt 1 biến tại 1 điểm `{B - ε, B, B + ε}`, các biến còn lại = `Norm`).
-5. Tính tay `Expected Output (EO)` từ đặc tả, viết code `pytest` hoàn chỉnh, chạy thật để ghi `Actual Output` và `Result` (`Pass` / `XFAIL` / `Fail`).
+**A. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)**
+- Liệt kê các biến đầu vào được kiểm thử, biến có biên vs biến chỉ phân hoạch, nguyên tắc `nom` & OFAT.
 
----
+**B. Bảng 1 — Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)**
 
-# 6. KẾT QUẢ CẦN TRẢ VỀ
-
-**A. Bảng Phân tích Biến đầu vào (`Norm` – Bước `ε` – Phân hoạch – Biên mạnh)**
-
-| Input Variable | Type & Step (`ε`) | Norm | Valid Partitions (Representative Value) | Invalid Partitions (Representative Value) | Robust Boundaries `{B - ε, B, B + ε}` |
+| Input Variable | Type & Step (`ε`) | `nom` | Valid Partitions (Representative) | Invalid Partitions (Representative) | Robust Boundaries (`min-, min, min+, max-, max, max+`) |
 |---|---|---|---|---|---|
-| `<Tên biến>` | `<int, ε=1>` | `<giá trị Norm>` | `P1: ... (đại diện: ...)` | `I1: ... (đại diện: ...)` hoặc `—` | `<B-ε, B, B+ε>` hoặc `Không có biên số – chỉ phân hoạch` |
+| `<Tên biến>` | `<int, ε=1>` | `<giá trị nom>` | `P1: ... (đại diện: ...)` | `I1: ... (đại diện: ...)` hoặc `—` | `<các điểm biên mạnh>` hoặc `Không có biên số – chỉ phân hoạch` |
 
-**B. Bảng Test Case Phân hoạch yếu (`bo_test_phan_hoach`)**
+**C. Bảng 2 — Bảng Test Case Hộp đen hợp nhất (`bo_test_hop_den`)**
 
-| Test Case ID | Partition | Precondition | Input | Expected Output (EO) | Actual Output | Result |
-|---|---|---|---|---|---|---|
-| `V2-302-BB-01` | `<biến: P1; các biến khác: Norm>` | `<dữ liệu nền>` | `<tham số gọi>` | `<kết quả theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / XFAIL / Fail)* |
+| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+|---|---|---|---|---|---|---|---|
+| `V2-302-BB-01` | `Phân hoạch (All-nom)` / `Phân hoạch yếu` / `Biên` / `Cận biên` | `<biến & lớp/biên>` | `<dữ liệu nền / biến khác = nom>` | `<tham số gọi>` | `<đầu ra mong muốn theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / XFAIL / Fail)* |
 
-**C. Bảng Test Case Biên & Cận biên mạnh (`bo_test_bien`, áp dụng OFAT với `Norm`)**
-
-| Test Case ID | Variable Under Test | Technique | Boundary (`B ± ε`) | Precondition (Other Vars = Norm) | Input | Expected Output (EO) | Actual Output | Result |
-|---|---|---|---|---|---|---|---|---|
-| `V2-302-BB-xx` | `<tên biến>` | `Biên` / `Cận biên` | `<B - ε / B / B + ε>` | `<biến khác = Norm>` | `<tham số gọi>` | `<kết quả theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / XFAIL / Fail)* |
-
-**D. File test Pytest**: đầy đủ docstring đầu file mô tả *"Kiểm thử biến gì, như thế nào (`Norm`, `ε`, Phân hoạch yếu + Biên mạnh OFAT)"*, mã Python hoàn chỉnh không dùng `...`.
-
----
-
-# 7. LƯU Ý
-
-- Không sửa mã nguồn `src/pretalx/`.
-- Tuân thủ ràng buộc dữ liệu của DB khi dùng `@pytest.mark.django_db`.
-- Cố định thời gian bằng `@freeze_time("YYYY-MM-DD HH:MM:SS")` khi kiểm thử mốc ngày/giờ.
+**D. File test Pytest duy nhất**: đầy đủ docstring đầu file và mã Python hoàn chỉnh, dòng đầu ghi `# FILE: kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_302_deliver_payload.py`.

@@ -1,0 +1,14 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+subject,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: FormattedString; P2: SafeString,P3: str thường; P4: None,không có biên số – chỉ phân hoạch
+text,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: FormattedString/SafeString,P2: str/None,không có biên số – chỉ phân hoạch
+text_html,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: None; P2: FormattedString/SafeString,P3: str thường,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U189-BB-01,Phân hoạch,subject: P1; text: P1; text_html: P1,-,"FormattedString('S'), FormattedString('T'), None",Không lỗi (None),Đúng như kết quả mong đợi,Pass
+U189-BB-02,Phân hoạch,subject: P2; text: P1; text_html: P2,-,"mark_safe('S'), FormattedString('T'), mark_safe('<p>T</p>')",Không lỗi,Đúng như kết quả mong đợi,Pass
+U189-BB-03,Phân hoạch,subject: P3; text: P1; text_html: P1,-,"'S', FormattedString('T'), None","TypeError 'Mail subject must be a FormattedString or SafeString, got str.'",Đúng như kết quả mong đợi,Pass
+U189-BB-04,Phân hoạch,subject: P4; text: P1; text_html: P1,-,"None, FormattedString('T'), None","TypeError 'Mail subject must be a FormattedString or SafeString, got NoneType.'",Đúng như kết quả mong đợi,Pass
+U189-BB-05,Phân hoạch,subject: P1; text: P2; text_html: P1,-,"FormattedString('S'), 'T', None","TypeError 'Mail text must be a FormattedString or SafeString, got str.'",Đúng như kết quả mong đợi,Pass
+U189-BB-06,Phân hoạch,subject: P1; text: P1; text_html: P3,-,"FormattedString('S'), FormattedString('T'), '<p>'","TypeError 'Mail text_html must be a FormattedString or SafeString or None, got str.'",Đúng như kết quả mong đợi,Pass

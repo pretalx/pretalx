@@ -80,8 +80,7 @@
     "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Event.objects.filter(slug__iexact=event_slug_str.strip()).f…, Event.objects.filter | phương thức lớp cha qua super() (thay bằng stub): super().handle | phương thức/thuộc tính của self/cls (đối tượng giả): self.is_non_interactive, self.stdout.write, self.style.ERROR, self.style.SUCCESS | gọi trên tham số đầu vào (driver truyền đối tượng giả): options.pop, options.get"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_009_Command_handle.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_009_Command_handle.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_009_Command_handle.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_009_Command_handle.py"
   }
 }

@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+exc,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: thuộc exceptions.APIException (ví dụ ValidationError, PermissionDenied); P2: ngoại lệ không thuộc APIException (ví dụ ValueError, Http404)",—,không có biên số – chỉ phân hoạch
+context,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: dict ngữ cảnh DRF ({} hoặc chứa view/request),—,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-209-BB-01,Phân hoạch,exc: P1; context: P1,Theo dõi logger.debug,"api_exception_handler(exceptions.PermissionDenied(""Forbidden""), {})",Ghi logger.debug với status_code=403 và JSON của detail; trả về DRF Response mã 403,Đúng như kết quả mong đợi,Pass
+V2-209-BB-02,Phân hoạch,exc: P1 (detail dạng dict); context: P1,Theo dõi logger.debug,"api_exception_handler(exceptions.ValidationError({""name"": [""Required""]}), {""view"": None})",Ghi logger.debug với status_code=400 và JSON dict detail; trả về DRF Response mã 400,Đúng như kết quả mong đợi,Pass
+V2-209-BB-03,Phân hoạch,exc: P2; context: P1,Theo dõi logger.debug,"api_exception_handler(ValueError(""boom""), {})",Không gọi logger.debug; trả về None từ exception_handler,Đúng như kết quả mong đợi,Pass

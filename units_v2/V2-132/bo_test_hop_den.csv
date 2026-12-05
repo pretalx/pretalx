@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+data & key,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: key có trong data với giá trị khác rỗng; P2: key có trong data với giá trị falsy (None/''/0); P3: key không có trong data,Không áp dụng,không có biên số – chỉ phân hoạch
+self.instance,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: khác None và có thuộc tính key; P2: khác None nhưng không có thuộc tính key; P3: None,Không áp dụng,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-132-BB-01,Phân hoạch,data/key: P1; self.instance: P1,self.instance = SimpleNamespace(title='Old'),"get_with_fallback({'title': 'New'}, 'title')",'New' (ưu tiên data),Đúng như kết quả mong đợi,Pass
+V2-132-BB-02,Phân hoạch,data/key: P2 (giá trị falsy); self.instance: P1,self.instance = SimpleNamespace(title='Old'),"get_with_fallback({'title': None}, 'title')",None (không fallback về 'Old'),Đúng như kết quả mong đợi,Pass
+V2-132-BB-03,Phân hoạch,data/key: P3; self.instance: P1,self.instance = SimpleNamespace(title='Old'),"get_with_fallback({}, 'title')",'Old',Đúng như kết quả mong đợi,Pass
+V2-132-BB-04,Phân hoạch,data/key: P3; self.instance: P2,self.instance = SimpleNamespace(other=1),"get_with_fallback({}, 'title')",None,Đúng như kết quả mong đợi,Pass
+V2-132-BB-05,Phân hoạch,data/key: P3; self.instance: P3 (None),self.instance = None,"get_with_fallback({}, 'title')",None,Đúng như kết quả mong đợi,Pass

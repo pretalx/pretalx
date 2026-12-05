@@ -43,8 +43,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Availability.union, Availability.intersection | gọi trên tham số đầu vào (driver truyền đối tượng giả): schedule.talks.filter(submission__isnull=False).select_rela…, schedule.talks.filter"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_092_merged_speaker_availabilities.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_092_merged_speaker_availabilities.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_092_merged_speaker_availabilities.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_092_merged_speaker_availabilities.py"
   }
 }

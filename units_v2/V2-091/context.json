@@ -60,8 +60,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): SpeakerProfile | phương thức/thuộc tính của self/cls (đối tượng giả): self.speaker_cache.get, self.profiles.select_related('profile_picture').get, self.profiles.select_related"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_091_User_get_speaker.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_091_User_get_speaker.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_091_User_get_speaker.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_091_User_get_speaker.py"
   }
 }

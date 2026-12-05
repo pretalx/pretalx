@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+display_settings['texts']['agenda_session_below'],datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: chuỗi khác rỗng -> rich_text(text),P2: thiếu khóa 'texts' hoặc 'agenda_session_below'; P3: chuỗi rỗng; P4: texts=None,"độ dài: 0, 1, nom"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U360-BB-01,Phân hoạch,display_settings['texts']['agenda_session_below']: P1,event.display_settings={'texts':{'agenda_session_below':'**Hi**'}},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về HTML rich_text chứa '<strong>Hi</strong>',Đúng như kết quả mong đợi,Pass
+U360-BB-02,Phân hoạch,display_settings['texts']['agenda_session_below']: P2,display_settings={},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về '',Đúng như kết quả mong đợi,Pass
+U360-BB-03,Phân hoạch,display_settings['texts']['agenda_session_below']: P3,texts={'agenda_session_below':''},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về '',Đúng như kết quả mong đợi,Pass
+U360-BB-04,Phân hoạch,display_settings['texts']['agenda_session_below']: P4,display_settings={'texts': None},"add_html_below_session_pages(sender=event, request=req, submission=s)",Mong đợi trả về ''; thực tế AttributeError 'NoneType' object has no attribute 'get' [NGHI LỖI: không xử lý texts=None],XFAIL (NGHI LỖI: không xử lý texts=None (AttributeError)),XFAIL
+U360-BB-05,Biên,độ dài: 1,texts={'agenda_session_below':'a'},"add_html_below_session_pages(sender=event, request=req, submission=s)","Trả về rich_text('a') (vd '<p>a</p>'), khác ''",Đúng như kết quả mong đợi,Pass
+U360-BB-06,Cận biên,độ dài: 2,texts={'agenda_session_below':'ab'},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về rich_text('ab') (vd '<p>ab</p>'),Đúng như kết quả mong đợi,Pass

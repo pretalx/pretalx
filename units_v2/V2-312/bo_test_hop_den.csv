@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+event.get_feature_flag('attendee_signup'),datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,P1: True -> không thêm exclude; P2: False -> thêm 'attendee_signup_required',-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U363-BB-01,Phân hoạch,event.get_feature_flag('attendee_signup'): P1,event feature_flags attendee_signup=True; trước đó đã tạo 1 TrackTable với flag False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' không có trong table.exclude (Meta.exclude của lớp không bị mutate); table.exclude là list,Đúng như kết quả mong đợi,Pass
+U363-BB-02,Phân hoạch,event.get_feature_flag('attendee_signup'): P2,attendee_signup=False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' có trong table.exclude,Đúng như kết quả mong đợi,Pass

@@ -1,9 +1,0 @@
-﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,self.published,P1: None (WIP); P2: có thời điểm,,"published của bản khác: self-1s, =self, self+1s"
-Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,các schedule khác của event,P1: có bản publish trước; P2: không có,,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U387-BB-01,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Phân hoạch,published: P1; others: P1,"v1 (t1), v2 (t2>t1), WIP",wip.previous_schedule,v2,Đúng như kết quả mong đợi,Pass
-U387-BB-02,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Phân hoạch,published: P2; others: P2,v1 là bản đầu tiên (chỉ có thêm WIP),v1.previous_schedule,None,Đúng như kết quả mong đợi,Pass

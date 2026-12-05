@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+filters,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None; P2: {} ; P3: dict giá trị scalar; P4: dict giá trị list/tuple,-,"số phần tử list: 0, 1, 2"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U207-BB-01,Phân hoạch,filters: P1,-,None,"QueryDict rỗng, mutable (_mutable=True)",Đúng như kết quả mong đợi,Pass
+U207-BB-02,Phân hoạch,filters: P2,-,{},QueryDict rỗng,Đúng như kết quả mong đợi,Pass
+U207-BB-03,Phân hoạch,filters: P3,-,"{'q':'x','n':5}","q='x', n='5'",Đúng như kết quả mong đợi,Pass
+U207-BB-04,Phân hoạch,filters: P4,-,"{'state':['a','b']}","getlist('state')=['a','b']",Đúng như kết quả mong đợi,Pass
+U207-BB-05,Biên,list: 0,-,{'state':[]},'state' trong QueryDict với getlist=[],Đúng như kết quả mong đợi,Pass
+U207-BB-06,Cận biên,list: 1,-,{'state':['a']},getlist('state')=['a'],Đúng như kết quả mong đợi,Pass
+U207-BB-07,Cận biên,list: 2 (tuple),-,"{'state':(1,2)}","getlist('state')=['1','2']",Đúng như kết quả mong đợi,Pass

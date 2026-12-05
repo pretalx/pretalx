@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-validate_team_has_permission,src/pretalx/event/validators/team.py,data,P1: có ít nhất 1 trường trong TEAM_PERMISSION_FIELDS mang giá trị truthy (True) → hợp lệ (None),P2: tất cả trường trong TEAM_PERMISSION_FIELDS đều False → ValidationError; P3: data rỗng {} hoặc chỉ có khóa không thuộc TEAM_PERMISSION_FIELDS → ValidationError,"số lượng quyền được bật trong 6 trường TEAM_PERMISSION_FIELDS: 0, 1, 2, 5, 6"
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-298-BB-01,validate_team_has_permission,src/pretalx/event/validators/team.py,Phân hoạch,data: P1,không có,"validate_team_has_permission({'is_reviewer': True, 'can_create_events': False})",Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass
-V2-298-BB-02,validate_team_has_permission,src/pretalx/event/validators/team.py,Phân hoạch,data: P2,không có,validate_team_has_permission({f: False for f in TEAM_PERMISSION_FIELDS}),Ném ValidationError 'Please pick at least one permission for this team!',Đúng như kết quả mong đợi,Pass
-V2-298-BB-03,validate_team_has_permission,src/pretalx/event/validators/team.py,Phân hoạch,data: P3,không có,validate_team_has_permission({'name': 'Reviewers'}),Ném ValidationError 'Please pick at least one permission for this team!',Đúng như kết quả mong đợi,Pass

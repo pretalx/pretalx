@@ -47,8 +47,7 @@
     "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Event.objects.filter(Q(organiser_id__in=reviewer_teams.filt…, Event.objects.filter(submission_q | Q(pk__in=reviewer_event…, Event.objects.all, Q, Event.objects.filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): user.teams.all"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_288_speaker_access_events_for_user.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_288_speaker_access_events_for_user.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_288_speaker_access_events_for_user.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_288_speaker_access_events_for_user.py"
   }
 }

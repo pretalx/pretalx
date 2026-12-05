@@ -1,8 +1,0 @@
-﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-SpeakerTable.render_speaker_type,src/pretalx/orga/tables/speaker.py,record.is_managed,P1: True -> 'Managed'; P2: False/None -> 'Self-managed',-,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U366-BB-01,SpeakerTable.render_speaker_type,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.is_managed: P1,profile is_managed=True,render_speaker_type(record),'Managed',Đúng như kết quả mong đợi,Pass
-U366-BB-02,SpeakerTable.render_speaker_type,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.is_managed: P2,is_managed=False,render_speaker_type(record),'Self-managed',Đúng như kết quả mong đợi,Pass

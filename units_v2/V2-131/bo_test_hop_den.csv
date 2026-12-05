@@ -1,0 +1,14 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+instance.tracks (phần tử đầu tiên track),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có track; P2: rỗng (None),Không áp dụng,không có biên số – chỉ phân hoạch
+instance.submission_types (phần tử đầu tiên submission_type),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có submission_type; P2: rỗng (None),Không áp dụng,không có biên số – chỉ phân hoạch
+self.context.get('request') & tham số expand,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: request là None; P2: request không expand trường nào; P3: request có expand=track; P4: request có expand=submission_type; P5: request có expand=track,submission_type",Không áp dụng,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-131-BB-01,Phân hoạch,track: P2 (None); submission_type: P2 (None); request: P1 (None),"tracks rỗng, submission_types rỗng, context={}",serializer.to_representation(instance),data['track'] is None và data['submission_type'] is None,Đúng như kết quả mong đợi,Pass
+V2-131-BB-02,Phân hoạch,track: P1; submission_type: P1; request: P2 (không expand),"track.pk=10, submission_type.pk=20, request.query_params={}",serializer.to_representation(instance),data['track'] == 10 và data['submission_type'] == 20,Đúng như kết quả mong đợi,Pass
+V2-131-BB-03,Phân hoạch,track: P1; submission_type: P1; request: P3 (expand=track),"track.pk=10, submission_type.pk=20, expand='track'",serializer.to_representation(instance),data['track'] là dict serialize từ _track_serializer; data['submission_type'] == 20,Đúng như kết quả mong đợi,Pass
+V2-131-BB-04,Phân hoạch,track: P1; submission_type: P1; request: P4 (expand=submission_type),"track.pk=10, submission_type.pk=20, expand='submission_type'",serializer.to_representation(instance),data['track'] == 10; data['submission_type'] là dict serialize từ _submission_type_serializer,Đúng như kết quả mong đợi,Pass
+V2-131-BB-05,Phân hoạch,"track: P1; submission_type: P1; request: P5 (expand=track,submission_type)","track.pk=10, submission_type.pk=20, expand='track,submission_type'",serializer.to_representation(instance),Cả data['track'] và data['submission_type'] đều được serialize đầy đủ,Đúng như kết quả mong đợi,Pass
+V2-131-BB-06,Phân hoạch,"track: P2 (None); submission_type: P2 (None); request: P5 (expand=track,submission_type)","tracks rỗng, submission_types rỗng, expand='track,submission_type'",serializer.to_representation(instance),data['track'] is None và data['submission_type'] is None (không gọi serializer con),Đúng như kết quả mong đợi,Pass

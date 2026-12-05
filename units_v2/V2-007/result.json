@@ -125,8 +125,7 @@
   "v2_uid": "V2-007",
   "legacy_uid": "U041",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_007_ProfilePictureField_clean.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_007_ProfilePictureField_clean.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_007_ProfilePictureField_clean.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_007_ProfilePictureField_clean.py"
   },
   "c2_measured_v2": {
@@ -138,17 +137,13 @@
   "vg": 12,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 14,
-      "passed": 12,
+    "hop_den": {
+      "total": 17,
+      "passed": 15,
       "xfailed": 2,
-      "failed": 0
-    },
-    "bien": {
-      "total": 3,
-      "passed": 3,
-      "xfailed": 0,
-      "failed": 0
+      "failed": 0,
+      "weak_ect_tcs": 14,
+      "robust_bva_tcs": 3
     }
   }
 }

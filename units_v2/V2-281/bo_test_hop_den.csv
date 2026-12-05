@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+"request.headers[""HX-Current-URL""]",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: URL cùng host & scheme, không có query → trả về path; P2: URL cùng host & scheme, có query → trả về path?query","P3: thiếu header hoặc chuỗi rỗng """" → None; P4: URL khác host → None; P5: URL dùng http:// khi request.is_secure()=True → None",không có biên số – chỉ phân hoạch
+request.is_secure(),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: False (cho phép http/https); P2: True (chỉ cho phép https),không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-281-BB-01,Phân hoạch,HX-Current-URL: P1; is_secure: P1,"host='example.com', is_secure=False",HX-Current-URL='http://example.com/orga/events/',Trả về '/orga/events/',Đúng như kết quả mong đợi,Pass
+V2-281-BB-02,Phân hoạch,HX-Current-URL: P2; is_secure: P2,"host='example.com', is_secure=True",HX-Current-URL='https://example.com/orga/events/?page=2&q=test',Trả về '/orga/events/?page=2&q=test',Đúng như kết quả mong đợi,Pass
+V2-281-BB-03,Phân hoạch,HX-Current-URL: P3,"host='example.com', is_secure=False",headers={} (thiếu HX-Current-URL),Trả về None,Đúng như kết quả mong đợi,Pass
+V2-281-BB-04,Phân hoạch,HX-Current-URL: P4,"host='example.com', is_secure=False",HX-Current-URL='http://evil.com/phish',Trả về None,Đúng như kết quả mong đợi,Pass
+V2-281-BB-05,Phân hoạch,HX-Current-URL: P5; is_secure: P2,"host='example.com', is_secure=True",HX-Current-URL='http://example.com/orga/',Trả về None,Đúng như kết quả mong đợi,Pass

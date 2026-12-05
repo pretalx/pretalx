@@ -39,7 +39,7 @@ Thư mục này lưu **3 mẫu prompt chuẩn dùng chung (master prompt)** và 
 |---|---|
 | [00_chon_ngu_canh.md](./00_chon_ngu_canh.md) | Quy tắc phân tích & lọc ngữ cảnh trước khi đưa vào từng prompt (cài đặt tự động trong `tools/extract_unit_context.py`) |
 | [01_prompt_dac_ta_unit.md](./01_prompt_dac_ta_unit.md) | Master prompt Bước 1: đọc mã nguồn + ngữ cảnh để viết đặc tả Input/Output |
-| [02_prompt_hop_den.md](./02_prompt_hop_den.md) | Master prompt Bước 2: từ đặc tả thiết kế **Phân hoạch yếu (Weak Robust ECT) kết hợp Biên mạnh (Robust BVA `{B-ε, B, B+ε}` với `Norm` & OFAT)** và sinh code pytest hộp đen |
+| [02_prompt_hop_den.md](./02_prompt_hop_den.md) | Master prompt Bước 2: từ đặc tả thiết kế **1 bộ kiểm thử hộp đen hợp nhất (`bo_test_hop_den`)** kết hợp **Phân hoạch lớp tương đương yếu (Weak ECT)** + **Biên mạnh (Robust BVA `{min-, min, min+, nom, max-, max, max+}` với OFAT)** theo Giáo trình Kiểm thử phần mềm (Chương 5), không cấy lỗi |
 | [03_prompt_hop_trang_c2.md](./03_prompt_hop_trang_c2.md) | Master prompt Bước 3: từ mã nguồn + CFG đánh số node viết test path và code pytest đạt 100% C2 |
 | [tools/extract_unit_context.py](../tools/extract_unit_context.py) | Script dùng `ast` bóc tách ngữ cảnh từng unit và chuyển CFG sang dạng văn bản `START → 1 ... → EXIT` |
 | [tools/build_unit_dossiers.py](../tools/build_unit_dossiers.py) | Script ghép ngữ cảnh + đặc tả + CFG vào 3 master prompt để sinh trọn bộ `units/U001..U400/` và `reports/tong_hop_400_unit.html` |

@@ -56,8 +56,7 @@
     "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_form, self.form_invalid, self.form_valid"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_273_CRUDView_form_handler.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_273_CRUDView_form_handler.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_273_CRUDView_form_handler.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_273_CRUDView_form_handler.py"
   }
 }

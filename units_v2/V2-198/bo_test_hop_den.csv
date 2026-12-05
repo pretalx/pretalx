@@ -1,0 +1,18 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.score,float / Decimal (2 chữ số thập phân) (ε = 0.01),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: None → ""×""; P2: số nguyên hoặc thập phân có phần thập phân = 0 → str(int(score)); P3: số thập phân có phần thập phân ≠ 0 → str(score)",P4: chuỗi không phải số → ValueError,"quanh 0 (`-0.01`, `0.00`, `0.01`) và quanh số nguyên 1 (`0.99`, `1.00`, `1.01`)"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-198-BB-01,Phân hoạch,self.score: P1,self.score = None,Review.display_score.func(self),×,Đúng như kết quả mong đợi,Pass
+V2-198-BB-02,Phân hoạch,self.score: P2 (dương),self.score = Decimal('3.00'),Review.display_score.func(self),3,Đúng như kết quả mong đợi,Pass
+V2-198-BB-03,Phân hoạch,self.score: P2 (âm),self.score = -2.0,Review.display_score.func(self),-2,Đúng như kết quả mong đợi,Pass
+V2-198-BB-04,Phân hoạch,self.score: P3 (dương),self.score = Decimal('2.5'),Review.display_score.func(self),2.5,Đúng như kết quả mong đợi,Pass
+V2-198-BB-05,Phân hoạch,self.score: P3 (âm),self.score = Decimal('-0.75'),Review.display_score.func(self),-0.75,Đúng như kết quả mong đợi,Pass
+V2-198-BB-06,Phân hoạch,self.score: P4 (Invalid),self.score = 'abc',Review.display_score.func(self),Ném ValueError,Đúng như kết quả mong đợi,Pass
+V2-198-BB-07,Cận biên,self.score = -0.01 (0 - 0.01),self.score = Decimal('-0.01'),Review.display_score.func(self),-0.01,Đúng như kết quả mong đợi,Pass
+V2-198-BB-08,Biên,self.score = 0.00 (biên 0),self.score = Decimal('0.00'),Review.display_score.func(self),0,Đúng như kết quả mong đợi,Pass
+V2-198-BB-09,Cận biên,self.score = 0.01 (0 + 0.01),self.score = Decimal('0.01'),Review.display_score.func(self),0.01,Đúng như kết quả mong đợi,Pass
+V2-198-BB-10,Cận biên,self.score = 0.99 (1 - 0.01),self.score = Decimal('0.99'),Review.display_score.func(self),0.99,Đúng như kết quả mong đợi,Pass
+V2-198-BB-11,Biên,self.score = 1.00 (biên nguyên 1),self.score = Decimal('1.00'),Review.display_score.func(self),1,Đúng như kết quả mong đợi,Pass
+V2-198-BB-12,Cận biên,self.score = 1.01 (1 + 0.01),self.score = Decimal('1.01'),Review.display_score.func(self),1.01,Đúng như kết quả mong đợi,Pass

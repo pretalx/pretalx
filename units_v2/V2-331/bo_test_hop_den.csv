@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+"self.request.GET.get(""track"")",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: có giá trị khớp một Track trong self.request.event.tracks; P2: không có tham số ""track"" (None) hoặc chuỗi rỗng """"",P3: có giá trị nhưng không tồn tại Track khớp trong self.request.event.tracks (.first() trả None),không có biên số – chỉ phân hoạch
+kwargs từ super().get_form_kwargs(),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: chưa có key ""initial""; P2: đã có key ""initial"" chứa dữ liệu sẵn",không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-331-BB-01,Phân hoạch,"GET[""track""]: P1; kwargs: P1","super().get_form_kwargs() trả {}; event.tracks.filter(pk=""5"").first() trả track_obj","request.GET = {""track"": ""5""}; view.get_form_kwargs()","Trả về {""initial"": {""tracks"": [track_obj]}}",Đúng như kết quả mong đợi,Pass
+V2-331-BB-02,Phân hoạch,"GET[""track""]: P1; kwargs: P2","super().get_form_kwargs() trả {""initial"": {""code"": ""VIP""}}; event.tracks.filter(pk=""5"").first() trả track_obj","request.GET = {""track"": ""5""}; view.get_form_kwargs()","Trả về {""initial"": {""code"": ""VIP"", ""tracks"": [track_obj]}}",Đúng như kết quả mong đợi,Pass
+V2-331-BB-03,Phân hoạch,"GET[""track""]: P2 (None)","super().get_form_kwargs() trả {""foo"": ""bar""}",request.GET = {}; view.get_form_kwargs(),"Trả về {""foo"": ""bar""}, không gọi event.tracks.filter",Đúng như kết quả mong đợi,Pass
+V2-331-BB-04,Phân hoạch,"GET[""track""]: P2 ("""")","super().get_form_kwargs() trả {""foo"": ""bar""}","request.GET = {""track"": """"}; view.get_form_kwargs()","Trả về {""foo"": ""bar""}, không gọi event.tracks.filter",Đúng như kết quả mong đợi,Pass
+V2-331-BB-05,Phân hoạch,"GET[""track""]: P3 (không tồn tại)","super().get_form_kwargs() trả {}; event.tracks.filter(pk=""999"").first() trả None","request.GET = {""track"": ""999""}; view.get_form_kwargs()","Trả về {}, không thêm ""initial""",Đúng như kết quả mong đợi,Pass

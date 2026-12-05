@@ -43,8 +43,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Organiser | truy cập CSDL qua ORM/transaction (thay bằng stub): Team.objects.create, @transaction.atomic"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_287_create_organiser_with_team.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_287_create_organiser_with_team.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_287_create_organiser_with_team.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_287_create_organiser_with_team.py"
   }
 }

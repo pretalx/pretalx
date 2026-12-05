@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+disabled,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+data[0] (upload),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: None; P2: khác None (UploadedFile hoặc False),-,không có biên số – chỉ phân hoạch
+data[1] (text) so với text của initial,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: giống sau chuẩn hoá; P2: khác,-,không có biên số – chỉ phân hoạch
+data,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: list 2 phần tử; P2: None/[] -> (None,'')",-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U269-BB-01,Phân hoạch,disabled: P1; data: P1,field.disabled=True,"initial=None, data=[upload,'x']",False,Đúng như kết quả mong đợi,Pass
+U269-BB-02,Phân hoạch,disabled: P2; data[0]: P2; data: P1,disabled=False,"initial=None, data=[SimpleUploadedFile('a.css',b''),'']",True,Đúng như kết quả mong đợi,Pass
+U269-BB-03,Phân hoạch,disabled: P2; data[0]: P1; data[1]: P2; data: P1,initial là file chứa 'a{}',"data=[None,'b{}']",True,Đúng như kết quả mong đợi,Pass
+U269-BB-04,Phân hoạch,disabled: P2; data[0]: P1; data[1]: P1; data: P2,initial=None,data=None,"False (data None -> (None,''); upload None và text '' == '' của initial)",Đúng như kết quả mong đợi,Pass

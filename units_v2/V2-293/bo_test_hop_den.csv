@@ -1,0 +1,9 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+commit,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+self.role,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: role hợp lệ của formset (vd 'footer'/'header'),-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U350-BB-01,Phân hoạch,commit: P1; self.role: P1,"formset role='footer', form hợp lệ (label='Imprint', url='https://x.org')","save_new(form, commit=True)","Trả về instance có role='footer', pk khác None (đã lưu DB)",Đúng như kết quả mong đợi,Pass
+U350-BB-02,Phân hoạch,commit: P2; self.role: P1,như trên,"save_new(form, commit=False)","Trả về instance có role='footer', pk is None; DB không thêm bản ghi",Đúng như kết quả mong đợi,Pass

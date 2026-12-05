@@ -1,0 +1,11 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+name,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,"P1: None hoặc """" hoặc toàn khoảng trắng → """"; P2: chuỗi có khoảng trắng đầu/cuối → cắt khoảng trắng",không có,không có biên số – chỉ phân hoạch
+password,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: None → gọi set_unusable_password(); P2: chuỗi khác None → gọi set_password(password),không có,không có biên số – chỉ phân hoạch
+"**kwargs (locale, timezone, khác)",str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,"P1: không truyền locale/timezone → lấy mặc định get_language() và get_current_timezone_name(); P2: truyền tường minh locale, timezone và kwargs bổ sung → giữ nguyên và chuyển tiếp cho User",không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-360-BB-01,Phân hoạch,name: P1 (None); password: P1 (None); **kwargs: P1,"User, get_language -> ""en"", get_current_timezone_name -> ""UTC"" được stub","create_user(email=""a@example.com"", name=None)","User nhận email=""a@example.com"", name="""", locale=""en"", timezone=""UTC""; gọi set_unusable_password(), clean(), save(); không gọi set_password; trả về user",Đúng như kết quả mong đợi,Pass
+V2-360-BB-02,Phân hoạch,"name: P2 (""  Alice  ""); password: P2 (""secret""); **kwargs: P2",User được stub,"create_user(email=""b@example.com"", name=""  Alice  "", password=""secret"", locale=""de"", timezone=""Europe/Berlin"", is_active=False)","User nhận name=""Alice"", locale=""de"", timezone=""Europe/Berlin"", is_active=False; gọi set_password(""secret""), clean(), save(); không gọi set_unusable_password",Đúng như kết quả mong đợi,Pass
+V2-360-BB-03,Phân hoạch,"name: P1 (""   ""); password: P2 (""""); **kwargs: P1",User được stub,"create_user(email=""c@example.com"", name=""   "", password="""")","User nhận name=""""; gọi set_password("""") (vì """" is not None), clean(), save()",Đúng như kết quả mong đợi,Pass

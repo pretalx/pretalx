@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-HtmlExportTriggerView.post,src/pretalx/orga/views/exports.py,"request.event.cache.get(""schedule_export_cached_file"")","P1: có ID file cache (truthy, vd ""cached-123""); P2: không có key (None) hoặc chuỗi rỗng """" (falsy)",không có,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-339-BB-01,HtmlExportTriggerView.post,src/pretalx/orga/views/exports.py,Phân hoạch,cached_file_id: P1 (truthy),"cache.get(""schedule_export_cached_file"") trả ""cached-123"", stub CachedFile.objects.filter, orga_urls.html_export_download = ""/orga/event/e/schedule/export/html/download/""","view.post(request, event=""e"")","Gọi CachedFile.objects.filter(id=""cached-123"").delete(), gọi cache.delete(""schedule_export_cached_file""), trả về HttpResponseRedirect (302) tới ""/orga/event/e/schedule/export/html/download/""",Đúng như kết quả mong đợi,Pass
-V2-339-BB-02,HtmlExportTriggerView.post,src/pretalx/orga/views/exports.py,Phân hoạch,cached_file_id: P2 (None),"cache.get(""schedule_export_cached_file"") trả None, stub CachedFile.objects.filter","view.post(request, event=""e"")","Không gọi CachedFile.objects.filter và không gọi cache.delete, trả về HttpResponseRedirect (302) tới html_export_download",Đúng như kết quả mong đợi,Pass
-V2-339-BB-03,HtmlExportTriggerView.post,src/pretalx/orga/views/exports.py,Phân hoạch,"cached_file_id: P2 ("""")","cache.get(""schedule_export_cached_file"") trả """", stub CachedFile.objects.filter","view.post(request, event=""e"")","Không gọi CachedFile.objects.filter và không gọi cache.delete, trả về HttpResponseRedirect (302) tới html_export_download",Đúng như kết quả mong đợi,Pass

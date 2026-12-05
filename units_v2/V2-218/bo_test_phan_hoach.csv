@@ -1,8 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-AnswerOptionViewSet.perform_destroy,src/pretalx/api/views/question.py,instance,P1: tùy chọn chưa dùng trong câu trả lời (instance.answers.exists() == False),P2: tùy chọn đã dùng trong câu trả lời (instance.answers.exists() == True) → ValidationError,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-218-BB-01,AnswerOptionViewSet.perform_destroy,src/pretalx/api/views/question.py,Phân hoạch,instance: P1,"instance.answers.exists() trả về False; stub transaction.atomic và super().perform_destroy",view.perform_destroy(option_obj),"Mở transaction.atomic(), gọi option_obj.logged_actions().delete() rồi trả về kết quả super().perform_destroy(option_obj)",Đúng như kết quả mong đợi,Pass
-V2-218-BB-02,AnswerOptionViewSet.perform_destroy,src/pretalx/api/views/question.py,Phân hoạch,instance: P2,"instance.answers.exists() trả về True; stub transaction.atomic và super().perform_destroy",view.perform_destroy(option_obj),"Ném ValidationError(""You cannot delete an option object that has been used in answers.""); không xóa log và không gọi super().perform_destroy",Đúng như kết quả mong đợi,Pass

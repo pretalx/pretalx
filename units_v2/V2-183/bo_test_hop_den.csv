@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-183-BB-01,Phân hoạch yếu,instance: P1; self.action: P2,"self.action=""update""","instance=SimpleNamespace(name=""Main Hall"")","f""Room {phrases.base.quotation_open}Main Hall{phrases.base.quotation_close}""",Đúng như kết quả mong đợi,Pass
+V2-183-BB-02,Phân hoạch yếu,instance: P2; self.action: P1,"self.action=""create""",instance=None,"""New room"" (_(""New room""))",Đúng như kết quả mong đợi,Pass
+V2-183-BB-03,Phân hoạch yếu,instance: P2; self.action: P2,"self.action=""list""",instance=None,"""Rooms"" (_(""Rooms""))",Đúng như kết quả mong đợi,Pass

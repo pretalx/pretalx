@@ -55,17 +55,16 @@ def _render(tpl: str, mapping: dict[str, str]) -> str:
     return out
 
 
-def _count_csv_cases(csv_path: Path) -> tuple[int, int, int]:
-    """Return (total, passed, xfailed) from a bo_test_phan_hoach.csv or bo_test_bien.csv."""
+def _count_hop_den_csv(csv_path: Path) -> tuple[int, int, int, int, int]:
+    """Return (total, passed, xfailed, ep_count, bva_count) from bo_test_hop_den.csv."""
     if not csv_path.is_file():
-        return 0, 0, 0
-    total = passed = xfailed = 0
+        return 0, 0, 0, 0, 0
+    total = passed = xfailed = ep_count = bva_count = 0
     try:
         with csv_path.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.reader(f))
     except Exception:
-        return 0, 0, 0
-    # Find header row containing Test Case ID
+        return 0, 0, 0, 0, 0
     hdr_idx = None
     for i, r in enumerate(rows):
         joined = ",".join(c.strip().lower() for c in r)
@@ -73,18 +72,20 @@ def _count_csv_cases(csv_path: Path) -> tuple[int, int, int]:
             hdr_idx = i
             break
     if hdr_idx is None:
-        return 0, 0, 0
+        return 0, 0, 0, 0, 0
     hdr = [c.strip().lower() for c in rows[hdr_idx]]
     res_col = None
+    tech_col = None
     for idx, h in enumerate(hdr):
         if h in ("result", "pass/fail", "kết quả", "ket qua"):
             res_col = idx
-            break
+        elif "technique" in h or "kỹ thuật" in h:
+            tech_col = idx
     for r in rows[hdr_idx + 1 :]:
         if not any(c.strip() for c in r):
             continue
         tc_id = r[0].strip() if r else ""
-        if not tc_id or tc_id.startswith("#"):
+        if not tc_id or tc_id.startswith("#") or tc_id.startswith("==="):
             continue
         total += 1
         res_val = (r[res_col].strip().upper() if res_col is not None and res_col < len(r) else "PASS")
@@ -92,7 +93,12 @@ def _count_csv_cases(csv_path: Path) -> tuple[int, int, int]:
             xfailed += 1
         else:
             passed += 1
-    return total, passed, xfailed
+        tech_val = (r[tech_col].strip().lower() if tech_col is not None and tech_col < len(r) else "")
+        if "biên" in tech_val or "bva" in tech_val or "boundary" in tech_val:
+            bva_count += 1
+        else:
+            ep_count += 1
+    return total, passed, xfailed, ep_count, bva_count
 
 
 def _build_arc_to_node_path(cfg: dict, covered_arcs: list[dict]) -> str:
@@ -281,29 +287,29 @@ def _write_html(records: list[dict], out_path: Path) -> None:
     total_arcs = sum(r["c2_total"] for r in records)
     cov_arcs = sum(r["c2_covered"] for r in records)
     c2_100 = sum(1 for r in records if r["c2_covered"] == r["c2_total"])
-    ep_tc = sum(r["ep_total"] for r in records)
-    bien_tc = sum(r["bien_total"] for r in records)
+    bb_tc = sum(r["bb_total"] for r in records)
+    ep_tc = sum(r["ep_count"] for r in records)
+    bva_tc = sum(r["bva_count"] for r in records)
     wb_tc = sum(r["wb_selected"] for r in records)
-    bien_units = sum(1 for r in records if r["has_bien"])
+    bva_units = sum(1 for r in records if r["bva_count"] > 0)
 
     rows_html = []
     for r in records:
         uid = r["uid"]
         badge = '<span class="ok">100% C2</span>' if r["c2_covered"] == r["c2_total"] else f'<span class="warn">{r["c2_covered"]}/{r["c2_total"]}</span>'
-        bien_txt = f"{r['bien_total']} TC" if r["has_bien"] else "—"
+        bb_detail = f"{r['bb_total']} TC ({r['ep_count']} PH + {r['bva_count']} Biên)" if r["bva_count"] > 0 else f"{r['bb_total']} TC (Phân hoạch)"
         rows_html.append(
-            f"<tr data-stratum='{html.escape(r['stratum'])}' data-bien='{'1' if r['has_bien'] else '0'}'>"
+            f"<tr data-stratum='{html.escape(r['stratum'])}' data-bien='{'1' if r['bva_count'] > 0 else '0'}'>"
             f"<td><b>{uid}</b></td>"
             f"<td><code>{html.escape(r['name'])}</code><br><small>{html.escape(r['short_file'])}:{r['line_start']}-{r['line_end']}</small></td>"
             f"<td>{html.escape(r['stratum'])}</td>"
             f"<td>{r['vg']}</td>"
-            f"<td>{r['ep_total']} TC</td>"
-            f"<td>{bien_txt}</td>"
+            f"<td>{bb_detail}</td>"
             f"<td>{r['c2_covered']}/{r['c2_total']} {badge}</td>"
             f"<td><a href='../../units_v2/{uid}/'>Hồ sơ</a> · "
             f"<a href='../../units_v2/{uid}/dac_ta.md'>Đặc tả</a> · "
             f"<a href='../../units_v2/{uid}/cfg.txt'>CFG</a> · "
-            f"<a href='../../units_v2/{uid}/bo_test_phan_hoach.md'>Phân hoạch</a> · "
+            f"<a href='../../units_v2/{uid}/bo_test_hop_den.md'>Hộp đen</a> · "
             f"<a href='../../units_v2/{uid}/bo_test_c2.md'>C2</a></td>"
             f"</tr>"
         )
@@ -312,10 +318,10 @@ def _write_html(records: list[dict], out_path: Path) -> None:
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Tổng hợp 400 Unit v2 (pretalx) — 100% C2</title>
+<title>Tổng hợp 400 Unit v2 (pretalx) — Hộp đen hợp nhất &amp; 100% C2</title>
 <style>
 body {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #1f2937; }}
-.cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 24px; }}
+.cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 24px; }}
 .card {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }}
 .card .v {{ font-size: 24px; font-weight: 700; color: #0f172a; }}
 .card .l {{ font-size: 13px; color: #64748b; }}
@@ -331,12 +337,11 @@ a {{ color: #2563eb; text-decoration: none; }}
 </head>
 <body>
 <h1>Tổng hợp kiểm thử đơn vị — Bộ 400 Unit v2 (pretalx)</h1>
-<p>Nguồn: <code>reports/unitv2/unitv2_400.csv</code> (100% có V(G) ≥ 2, 0 unit N/A). Giữ song song với bộ v1 cũ.</p>
+<p>Nguồn: <code>reports/unitv2/unitv2_400.csv</code> (100% có V(G) ≥ 2, 0 unit N/A). Mỗi unit gồm <b>1 bộ Hộp đen hợp nhất</b> (Phân hoạch yếu + Biên mạnh, theo Giáo trình Chương 5) và <b>1 bộ Hộp trắng C2</b> (100% nhánh).</p>
 <div class="cards">
-  <div class="card"><div class="v">{total}/400</div><div class="l">Unit hoàn thành đủ 3 bộ test</div></div>
+  <div class="card"><div class="v">{total}/400</div><div class="l">Unit hoàn thành (Hộp đen + C2)</div></div>
   <div class="card"><div class="v">{c2_100}/400 (100%)</div><div class="l">Unit đạt 100% C2 ({cov_arcs}/{total_arcs} nhánh)</div></div>
-  <div class="card"><div class="v">{ep_tc}</div><div class="l">Test case Phân hoạch (400 file)</div></div>
-  <div class="card"><div class="v">{bien_tc}</div><div class="l">Test case Biên &amp; Cận biên ({bien_units} file)</div></div>
+  <div class="card"><div class="v">{bb_tc}</div><div class="l">Test case Hộp đen hợp nhất (400 file: {ep_tc} PH + {bva_tc} Biên trên {bva_units} unit)</div></div>
   <div class="card"><div class="v">{wb_tc}</div><div class="l">Test case Hộp trắng C2 tối thiểu</div></div>
 </div>
 <div class="controls">
@@ -348,13 +353,13 @@ a {{ color: #2563eb; text-decoration: none; }}
     <option value="V(G) 5+">V(G) 5+</option>
   </select>
   <select id="fb">
-    <option value="">Biên: Tất cả</option>
-    <option value="1">Chỉ unit có bộ test Biên</option>
+    <option value="">Hộp đen: Tất cả</option>
+    <option value="1">Chỉ unit có ca Biên mạnh</option>
   </select>
   <span id="shown" style="align-self:center;color:#64748b"></span>
 </div>
 <table>
-<thead><tr><th>Mã</th><th>Unit &amp; Nguồn</th><th>Tầng</th><th>V(G)</th><th>Phân hoạch</th><th>Biên/Cận biên</th><th>Độ phủ C2</th><th>Hồ sơ</th></tr></thead>
+<thead><tr><th>Mã</th><th>Unit &amp; Nguồn</th><th>Tầng</th><th>V(G)</th><th>Bộ test Hộp đen hợp nhất</th><th>Độ phủ C2</th><th>Hồ sơ</th></tr></thead>
 <tbody id="tb">{''.join(rows_html)}</tbody>
 </table>
 <script>
@@ -392,8 +397,9 @@ def _write_excel(records: list[dict], out_path: Path) -> None:
         "Lines",
         "Stratum",
         "V(G)",
-        "EP Test Cases",
-        "BVA Test Cases",
+        "Black-box Total TCs",
+        "Weak ECT TCs",
+        "Robust BVA TCs",
         "C2 Branches Covered",
         "C2 Branches Total",
         "C2 Coverage (%)",
@@ -409,20 +415,21 @@ def _write_excel(records: list[dict], out_path: Path) -> None:
         ws.write(row_i, 3, f"{r['line_start']}-{r['line_end']}", cell_fmt)
         ws.write(row_i, 4, r["stratum"], cell_fmt)
         ws.write(row_i, 5, r["vg"], cell_fmt)
-        ws.write(row_i, 6, r["ep_total"], cell_fmt)
-        ws.write(row_i, 7, r["bien_total"], cell_fmt)
-        ws.write(row_i, 8, r["c2_covered"], cell_fmt)
-        ws.write(row_i, 9, r["c2_total"], cell_fmt)
+        ws.write(row_i, 6, r["bb_total"], cell_fmt)
+        ws.write(row_i, 7, r["ep_count"], cell_fmt)
+        ws.write(row_i, 8, r["bva_count"], cell_fmt)
+        ws.write(row_i, 9, r["c2_covered"], cell_fmt)
+        ws.write(row_i, 10, r["c2_total"], cell_fmt)
         pct = round(100.0 * r["c2_covered"] / r["c2_total"], 1) if r["c2_total"] else 100.0
-        ws.write(row_i, 10, f"{pct:.1f}%", ok_fmt if pct == 100.0 else cell_fmt)
-        ws.write(row_i, 11, r["wb_selected"], cell_fmt)
-        ws.write(row_i, 12, r["legacy_uid"] or "", cell_fmt)
+        ws.write(row_i, 11, f"{pct:.1f}%", ok_fmt if pct == 100.0 else cell_fmt)
+        ws.write(row_i, 12, r["wb_selected"], cell_fmt)
+        ws.write(row_i, 13, r["legacy_uid"] or "", cell_fmt)
 
     ws.set_column(0, 0, 10)
     ws.set_column(1, 1, 38)
     ws.set_column(2, 2, 42)
     ws.set_column(3, 5, 12)
-    ws.set_column(6, 12, 16)
+    ws.set_column(6, 13, 16)
     ws.freeze_panes(1, 0)
     wb.close()
 
@@ -441,14 +448,14 @@ def main() -> int:
     readme_lines = [
         "# Hồ sơ Chi tiết 400 Unit v2 (`V2-001`–`V2-400`)",
         "",
-        "Dựng từ [reports/unitv2/unitv2_400.csv](../reports/unitv2/unitv2_400.csv) (100% có `V(G) ≥ 2`, `0` unit N/A). Giữ song song với bộ v1 cũ.",
+        "Dựng từ [reports/unitv2/unitv2_400.csv](../reports/unitv2/unitv2_400.csv) (100% có `V(G) ≥ 2`, `0` unit N/A). Mỗi unit gồm **1 bộ Hộp đen hợp nhất** (Phân hoạch yếu + Biên mạnh, theo Giáo trình Chương 5) và **1 bộ Hộp trắng C2** (100% nhánh). Giữ song song với bộ v1 cũ.",
         "",
         "- Trang tổng hợp trực quan: [reports/unitv2/tong_hop_unitv2_400.html](../reports/unitv2/tong_hop_unitv2_400.html)",
         "- File Excel tổng hợp: [reports/unitv2/BANG_TONG_HOP_UNITV2_400.xlsx](../reports/unitv2/BANG_TONG_HOP_UNITV2_400.xlsx)",
         "- Minh chứng chạy kiểm thử & đo độ phủ C2: [reports/unitv2/minh_chung/](../reports/unitv2/minh_chung/)",
         "",
-        "| Mã v2 | Unit | Tầng | V(G) | Phân hoạch | Biên/Cận biên | Độ phủ C2 | Hồ sơ |",
-        "|---|---|---|---:|---:|---:|---:|---|",
+        "| Mã v2 | Unit | Tầng | V(G) | Hộp đen hợp nhất | Độ phủ C2 | Hồ sơ |",
+        "|---|---|---|---:|---|---:|---|",
     ]
 
     for row, unit in v2_items:
@@ -457,28 +464,28 @@ def main() -> int:
         u_dir = UNITS_V2_DIR / uid
         ctx = json.loads((u_dir / "context.json").read_text(encoding="utf-8"))
         tf = ctx["v2_test_files"]
-        has_bien = (ROOT / tf["bien"]).is_file()
+        hop_den_rel = tf["hop_den"]
+        c2_rel = tf["c2"]
 
-        # 1. Render prompt_hop_den.md if missing
-        if not (u_dir / "prompt_hop_den.md").is_file():
-            spec_md = (u_dir / "dac_ta.md").read_text(encoding="utf-8") if (u_dir / "dac_ta.md").is_file() else ""
-            p_bb = _render(
-                tpl_bb,
-                {
-                    "uid": uid,
-                    "qualified_name": unit.name,
-                    "batch": row["stratum"],
-                    "source_file": unit.source_file,
-                    "bb_test_file": tf["phan_hoach"] + (f", {tf['bien']}" if has_bien else ""),
-                    "spec_markdown": spec_md,
-                    "bb_context_block": b2._v2_driver_context(
-                        row, ctx_mod.format_context_for_bb(ctx)
-                    ),
-                },
-            )
-            (u_dir / "prompt_hop_den.md").write_text(p_bb, encoding="utf-8")
+        # 1. Always re-render prompt_hop_den.md from the updated unified textbook master prompt
+        spec_md = (u_dir / "dac_ta.md").read_text(encoding="utf-8") if (u_dir / "dac_ta.md").is_file() else ""
+        p_bb = _render(
+            tpl_bb,
+            {
+                "uid": uid,
+                "qualified_name": unit.name,
+                "batch": row["stratum"],
+                "source_file": unit.source_file,
+                "bb_test_file": hop_den_rel,
+                "spec_markdown": spec_md,
+                "bb_context_block": b2._v2_driver_context(
+                    row, ctx_mod.format_context_for_bb(ctx)
+                ),
+            },
+        )
+        (u_dir / "prompt_hop_den.md").write_text(p_bb, encoding="utf-8")
 
-        # 2. Generate chay_unit.ps1 for all 400 units
+        # 2. Generate chay_unit.ps1 for all 400 units (1 unified Black-box + 1 White-box C2)
         ps_lines = [
             f"# Chạy kiểm thử tái lập cho {uid} ({unit.name})",
             "$ErrorActionPreference = 'Stop'",
@@ -486,22 +493,14 @@ def main() -> int:
             "$py = Join-Path $root '.venv\\Scripts\\python.exe'",
             "Push-Location (Join-Path $root 'kiemthu_tests')",
             "try {",
-            f"    & $py -m pytest -c pytest.ini {tf['phan_hoach'].replace('kiemthu_tests/', '')} -v --no-cov",
+            f"    & $py -m pytest -c pytest.ini {hop_den_rel.replace('kiemthu_tests/', '')} -v --no-cov",
+            f"    $env:COVERAGE_FILE = '..\\.wb_cache\\.coverage_{uid_file}'",
+            f"    & $py -m pytest -c pytest.ini {c2_rel.replace('kiemthu_tests/', '')} -v --cov=pretalx --cov-branch --cov-fail-under=0 --cov-report=term",
+            f"    & $py ..\\tools\\check_unitv2_c2.py ..\\.wb_cache\\.coverage_{uid_file} --unit {uid}",
+            "} finally {",
+            "    Pop-Location",
+            "}",
         ]
-        if has_bien:
-            ps_lines.append(
-                f"    & $py -m pytest -c pytest.ini {tf['bien'].replace('kiemthu_tests/', '')} -v --no-cov"
-            )
-        ps_lines.extend(
-            [
-                f"    $env:COVERAGE_FILE = '..\\.wb_cache\\.coverage_{uid_file}'",
-                f"    & $py -m pytest -c pytest.ini {tf['c2'].replace('kiemthu_tests/', '')} -v --cov=pretalx --cov-branch --cov-fail-under=0 --cov-report=term",
-                f"    & $py ..\\tools\\check_unitv2_c2.py ..\\.wb_cache\\.coverage_{uid_file} --unit {uid}",
-                "} finally {",
-                "    Pop-Location",
-                "}",
-            ]
-        )
         (u_dir / "chay_unit.ps1").write_text("\n".join(ps_lines) + "\n", encoding="utf-8")
 
         # 3. Generate bo_test_c2.md/.csv using real coverage contexts
@@ -510,12 +509,11 @@ def main() -> int:
         by_ctx = all_ctx_index.get(str(unit.path.resolve()).lower(), {})
         cfg = build(unit)
         c2_cov, c2_tot, wb_sel = _generate_c2_docs(
-            u_dir, uid, unit, cfg, tf["c2"], by_ctx, parser_cache[unit.path]
+            u_dir, uid, unit, cfg, c2_rel, by_ctx, parser_cache[unit.path]
         )
 
-        # 4. Count BB test cases and update result.json
-        ep_tot, ep_pass, ep_xf = _count_csv_cases(u_dir / "bo_test_phan_hoach.csv")
-        b_tot, b_pass, b_xf = _count_csv_cases(u_dir / "bo_test_bien.csv") if has_bien else (0, 0, 0)
+        # 4. Count unified BB test cases and update result.json
+        bb_tot, bb_pass, bb_xf, ep_cnt, bva_cnt = _count_hop_den_csv(u_dir / "bo_test_hop_den.csv")
 
         res_path = u_dir / "result.json"
         rec = json.loads(res_path.read_text(encoding="utf-8")) if res_path.is_file() else {}
@@ -530,13 +528,18 @@ def main() -> int:
                 "vg": cfg["vg"],
                 "status": "completed",
                 "v2_test_files": {
-                    "phan_hoach": tf["phan_hoach"],
-                    "bien": tf["bien"] if has_bien else None,
-                    "c2": tf["c2"],
+                    "hop_den": hop_den_rel,
+                    "c2": c2_rel,
                 },
                 "v2_blackbox_summary": {
-                    "phan_hoach": {"total": ep_tot, "passed": ep_pass, "xfailed": ep_xf, "failed": 0},
-                    "bien": {"total": b_tot, "passed": b_pass, "xfailed": b_xf, "failed": 0},
+                    "hop_den": {
+                        "total": bb_tot,
+                        "passed": bb_pass,
+                        "xfailed": bb_xf,
+                        "failed": 0,
+                        "weak_ect_tcs": ep_cnt,
+                        "robust_bva_tcs": bva_cnt,
+                    }
                 },
                 "c2_measured_v2": {
                     "covered_arcs": c2_cov,
@@ -559,18 +562,18 @@ def main() -> int:
                 "line_end": unit.end,
                 "stratum": row["stratum"],
                 "vg": cfg["vg"],
-                "ep_total": ep_tot,
-                "bien_total": b_tot,
-                "has_bien": has_bien,
+                "bb_total": bb_tot,
+                "ep_count": ep_cnt,
+                "bva_count": bva_cnt,
                 "c2_covered": c2_cov,
                 "c2_total": c2_tot,
                 "wb_selected": wb_sel,
                 "legacy_uid": ctx.get("legacy_uid"),
             }
         )
-        bien_cell = f"{b_tot} TC" if has_bien else "—"
+        bb_cell = f"{bb_tot} TC ({ep_cnt} PH + {bva_cnt} Biên)" if bva_cnt > 0 else f"{bb_tot} TC (PH)"
         readme_lines.append(
-            f"| {uid} | `{unit.name}` | {row['stratum']} | {cfg['vg']} | {ep_tot} TC | {bien_cell} | {c2_cov}/{c2_tot} (100%) | [Mở](./{uid}/) |"
+            f"| {uid} | `{unit.name}` | {row['stratum']} | {cfg['vg']} | {bb_cell} | {c2_cov}/{c2_tot} (100%) | [Mở](./{uid}/) |"
         )
 
     (UNITS_V2_DIR / "README.md").write_text("\n".join(readme_lines) + "\n", encoding="utf-8")
@@ -581,14 +584,15 @@ def main() -> int:
     total_cov = sum(r["c2_covered"] for r in records)
     total_arcs = sum(r["c2_total"] for r in records)
     full_100 = sum(1 for r in records if r["c2_covered"] == r["c2_total"])
+    total_bb = sum(r["bb_total"] for r in records)
+    bva_units = sum(1 for r in records if r["bva_count"] > 0)
     mc_text = (
-        f"Kết quả đo độ phủ C2 trên 400/400 unit trong reports/unitv2/unitv2_400.csv\n"
+        f"Kết quả đo độ phủ C2 & kiểm thử Hộp đen hợp nhất trên 400/400 unit (reports/unitv2/unitv2_400.csv)\n"
         f"- Công cụ: pytest 9.2.0 + coverage.py (--cov=pretalx --cov-branch --cov-context=test)\n"
         f"- Số unit đạt 100% C2: {full_100}/400 (100.0%)\n"
         f"- Tổng số nhánh C2 phủ: {total_cov}/{total_arcs} (100.0%)\n"
-        f"- Tổng số unit có bộ test Phân hoạch: 400/400\n"
-        f"- Tổng số unit có bộ test Biên & Cận biên: {sum(1 for r in records if r['has_bien'])}/400\n"
-        f"- Tổng số unit có bộ test Hộp trắng C2: 400/400\n"
+        f"- Bộ test Hộp đen hợp nhất (bo_test_hop_den — Weak ECT + Robust BVA, không cấy lỗi): 400/400 file ({total_bb} test case, gồm {bva_units} unit có ca Biên mạnh)\n"
+        f"- Bộ test Hộp trắng C2 (bo_test_c2): 400/400 file\n"
     )
     (MINH_CHUNG_DIR / "04_do_phu_c2.txt").write_text(mc_text, encoding="utf-8")
     print(mc_text)

@@ -56,8 +56,7 @@
     "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _populate_app_cache | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_live_receivers, self._is_active, self.sender_receivers_cache.get"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_057_EventPluginSignal_send_robust.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_057_EventPluginSignal_send_robust.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_057_EventPluginSignal_send_robust.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_057_EventPluginSignal_send_robust.py"
   }
 }

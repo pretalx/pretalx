@@ -1,4 +1,0 @@
-Test Case ID,Partition,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-176-BB-01,"instance: P1; self.action: P2","self.action=""update""","instance=SimpleNamespace(name=""Security"")","f""{phrases.submission.track} {phrases.base.quotation_open}Security{phrases.base.quotation_close}""",Đúng như kết quả mong đợi,Pass
-V2-176-BB-02,"instance: P2; self.action: P1","self.action=""create""","instance=None","""New track"" (_(""New track""))",Đúng như kết quả mong đợi,Pass
-V2-176-BB-03,"instance: P2; self.action: P2","self.action=""list""","instance=None","""Tracks"" (_(""Tracks""))",Đúng như kết quả mong đợi,Pass

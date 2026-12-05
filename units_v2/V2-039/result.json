@@ -49,8 +49,7 @@
   "v2_uid": "V2-039",
   "legacy_uid": "U037",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_039_SpeakerMergeForm___init.py",
-    "bien": null,
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_039_SpeakerMergeForm___init.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_039_SpeakerMergeForm___init.py"
   },
   "c2_measured_v2": {
@@ -62,17 +61,13 @@
   "vg": 7,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
+    "hop_den": {
       "total": 2,
       "passed": 2,
       "xfailed": 0,
-      "failed": 0
-    },
-    "bien": {
-      "total": 0,
-      "passed": 0,
-      "xfailed": 0,
-      "failed": 0
+      "failed": 0,
+      "weak_ect_tcs": 2,
+      "robust_bva_tcs": 0
     }
   }
 }

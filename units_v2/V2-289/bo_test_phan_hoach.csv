@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-accept_team_invite,src/pretalx/event/domain/team.py,invite,P1: tồn tại trong CSDL khi khóa select_for_update (first() trả về bản ghi invite hợp lệ) → chấp nhận lời mời và xóa invite; P2: không còn tồn tại trong CSDL (first() trả về None) → thoát sớm không tác động,không có (hàm không ném lỗi khi first() là None),không có biên số – chỉ phân hoạch
-accept_team_invite,src/pretalx/event/domain/team.py,user,P1: đối tượng User hợp lệ → được thêm vào team.members và ghi log person=user,không có,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-289-BB-01,accept_team_invite,src/pretalx/event/domain/team.py,Phân hoạch,invite: P1; user: P1,"TeamInvite.objects.select_for_update(of=('self',)).with_team().filter(pk=10).first() trả về locked_invite có team hợp lệ","accept_team_invite(invite=stub(pk=10), user=user)","Trả về None; team.members.add(user), team.save(), team.organiser.log_action('pretalx.invite.orga.accept', person=user, orga=True), locked_invite.delete() đều được gọi",Đúng như kết quả mong đợi,Pass
-V2-289-BB-02,accept_team_invite,src/pretalx/event/domain/team.py,Phân hoạch,invite: P2; user: P1,"TeamInvite.objects.select_for_update(of=('self',)).with_team().filter(pk=99).first() trả về None","accept_team_invite(invite=stub(pk=99), user=user)","Trả về None; không gọi add, save, log_action, delete",Đúng như kết quả mong đợi,Pass

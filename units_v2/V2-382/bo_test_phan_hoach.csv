@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-delete_review,src/pretalx/submission/domain/review.py,review.answers.all(),"P1: rỗng []; P2: có >= 1 câu trả lời (Answer)",,"số câu trả lời: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử)"
-delete_review,src/pretalx/submission/domain/review.py,person,"P1: None (mặc định); P2: đối tượng User cụ thể",,"không có biên số – chỉ phân hoạch"
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-382-BB-01,delete_review,src/pretalx/submission/domain/review.py,Phân hoạch,"answers: P1; person: P1",transaction.atomic được stub; review.answers.all() trả [],delete_review(review),"Không xóa câu trả lời nào; gọi review.delete(log_kwargs={""person"": None, ""orga"": True}); trả None",Đúng như kết quả mong đợi,Pass
-V2-382-BB-02,delete_review,src/pretalx/submission/domain/review.py,Phân hoạch,"answers: P2; person: P2","transaction.atomic được stub; review.answers.all() trả [a1, a2]","delete_review(review, person=user)","Gọi a1.delete(skip_log=True), a2.delete(skip_log=True) rồi gọi review.delete(log_kwargs={""person"": user, ""orga"": True}); trả None",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.email,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: chuỗi không rỗng (độ dài ≥ 1, có chữ hoa/khoảng trắng) → chuẩn hóa lower().strip(); P2: chuỗi rỗng """" hoặc None → giữ nguyên",—,"độ dài `self.email`: 0 (`""""`) vs 1 (`""A""`)"
+self._state.adding,bool,Norm (mặc định hợp lệ),P1: True → exclude_user=None; P2: False → exclude_user=self,— (kiểu bool),Không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-370-BB-01,Phân hoạch,self.email: P1; _state.adding: P1,super().clean và validate_email_unique được stub,"self.email=""  Alice@Example.COM  "", adding=True","self.email == ""alice@example.com""; super().clean() được gọi; validate_email_unique(""alice@example.com"", exclude_user=None)",Đúng như kết quả mong đợi,Pass
+V2-370-BB-02,Phân hoạch,self.email: P1; _state.adding: P2,super().clean và validate_email_unique được stub,"self.email=""Bob@Test.Org"", adding=False","self.email == ""bob@test.org""; validate_email_unique(""bob@test.org"", exclude_user=user)",Đúng như kết quả mong đợi,Pass
+V2-370-BB-03,Phân hoạch,"self.email: P2 (""""); _state.adding: P1",super().clean và validate_email_unique được stub,"self.email="""", adding=True","self.email == """"; validate_email_unique("""", exclude_user=None)",Đúng như kết quả mong đợi,Pass
+V2-370-BB-04,Phân hoạch,self.email: P2 (None); _state.adding: P2,super().clean và validate_email_unique được stub,"self.email=None, adding=False","self.email is None; validate_email_unique(None, exclude_user=user)",Đúng như kết quả mong đợi,Pass
+V2-370-BB-05,Biên,"độ dài self.email = 0 ("""")",super().clean và validate_email_unique được stub,"self.email="""", adding=True","Bỏ qua chuẩn hóa, self.email == """", gọi validate_email_unique("""", exclude_user=None)",Đúng như kết quả mong đợi,Pass
+V2-370-BB-06,Cận biên,"độ dài self.email = 1 (""A"")",super().clean và validate_email_unique được stub,"self.email=""A"", adding=True","Chuẩn hóa self.email == ""a"", gọi validate_email_unique(""a"", exclude_user=None)",Đúng như kết quả mong đợi,Pass

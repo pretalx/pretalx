@@ -1,9 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-`keys`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `keys` / số phần tử trả về từ cache: 0 (biên), 1 (cận biên), 2 (nhiều phần tử)",Xét biên mạnh (OFAT)
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-234-BVA-01,NamespacedCache.get_many,src/pretalx/common/cache.py,Biên,len(keys) = 0 (vòng lặp 0 lần),cache rỗng,ns_cache.get_many([]),{},Đúng như kết quả mong đợi,Pass
-V2-234-BVA-02,NamespacedCache.get_many,src/pretalx/common/cache.py,Cận biên,len(keys) = 1 (vòng lặp 1 lần),cache chứa ns:k1 -> 'v1',ns_cache.get_many(['k1']),{'k1': 'v1'},Đúng như kết quả mong đợi,Pass
-V2-234-BVA-03,NamespacedCache.get_many,src/pretalx/common/cache.py,Cận biên,len(keys) = 2 (vòng lặp 2 lần),"cache chứa ns:k1 -> 'v1', ns:k2 -> 'v2'","ns_cache.get_many(['k1', 'k2'])","{'k1': 'v1', 'k2': 'v2'}",Đúng như kết quả mong đợi,Pass

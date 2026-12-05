@@ -95,8 +95,7 @@
   "v2_uid": "V2-194",
   "legacy_uid": "U255",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_194_SubmissionCard_draw.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_194_SubmissionCard_draw.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_194_SubmissionCard_draw.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_194_SubmissionCard_draw.py"
   },
   "c2_measured_v2": {
@@ -108,17 +107,13 @@
   "vg": 3,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 5,
-      "passed": 4,
+    "hop_den": {
+      "total": 11,
+      "passed": 10,
       "xfailed": 1,
-      "failed": 0
-    },
-    "bien": {
-      "total": 6,
-      "passed": 6,
-      "xfailed": 0,
-      "failed": 0
+      "failed": 0,
+      "weak_ect_tcs": 5,
+      "robust_bva_tcs": 6
     }
   }
 }

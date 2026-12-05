@@ -1,5 +1,0 @@
-Test Case ID,Partition,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-175-BB-01,"order: P1 (nhiều pk hợp lệ)","self.object.options có các option pk=10, 20; self.get trả về HTTP 200","request.POST={""order"": ""20,10""}","opt20.position=0, opt10.position=1, đều gọi save(update_fields=[""position""]); trả về response của self.get",Đúng như kết quả mong đợi,Pass
-V2-175-BB-02,"order: P2 (thiếu key order)","self.object.options có option pk=10","request.POST={}","Trả về HttpResponseBadRequest (status 400, nội dung ""Missing order parameter""); không gọi self.get",Đúng như kết quả mong đợi,Pass
-V2-175-BB-03,"order: P2 (chuỗi rỗng)","self.object.options có option pk=10","request.POST={""order"": """"}","Trả về HttpResponseBadRequest (status 400, nội dung ""Missing order parameter""); không gọi self.get",Đúng như kết quả mong đợi,Pass
-V2-175-BB-04,"order: P3 (pk không tồn tại)","self.object.options chỉ có option pk=10","request.POST={""order"": ""10,999""}","Ném Http404 khi xử lý pk=""999""",Đúng như kết quả mong đợi,Pass

@@ -46,8 +46,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): annotate_requires_signup(Submission.objects.filter(schedule…, annotate_requires_signup | hàm/lớp/biến cùng module (thay bằng stub): apply_signup_capacity_changes | truy cập CSDL qua ORM/transaction (thay bằng stub): Q, Submission.objects.filter(scheduled_in_schedule, attendee_s…, Min, Submission.objects.filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): schedule.event.get_feature_flag"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_374_apply_signup_capacity_defaults.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_374_apply_signup_capacity_defaults.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_374_apply_signup_capacity_defaults.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_374_apply_signup_capacity_defaults.py"
   }
 }

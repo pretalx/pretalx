@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+instance,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: đối tượng truthy → trả về str(instance); P2: None (mặc định) hoặc falsy → trả về self.model._meta.object_name,không có,không có biên số – chỉ phân hoạch
+self.model._meta.object_name,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,"P1: chuỗi tên model (ví dụ ""Room"")",không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-277-BB-01,Phân hoạch,instance: P1,"instance có __str__ trả về ""Main Hall""","CRUDView.get_generic_title(self_gia, instance=obj)","Trả về ""Main Hall""",Đúng như kết quả mong đợi,Pass
+V2-277-BB-02,Phân hoạch,instance: P2 (None); model: P1,"self.model._meta.object_name = ""Room""",CRUDView.get_generic_title(self_gia),"Trả về ""Room""",Đúng như kết quả mong đợi,Pass
+V2-277-BB-03,Phân hoạch,"instance: P2 (falsy """"); model: P1","self.model._meta.object_name = ""Track""","CRUDView.get_generic_title(self_gia, instance="""")","Trả về ""Track""",Đúng như kết quả mong đợi,Pass

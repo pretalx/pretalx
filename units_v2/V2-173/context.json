@@ -51,8 +51,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): add_speaker, notify_speaker_added | phương thức/thuộc tính của self/cls (đối tượng giả): self._resolve_speaker, self._send_invite_if_requested, self.cleaned_data.get"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_173_AddSpeakerForm_add_speaker_to.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_173_AddSpeakerForm_add_speaker_to.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_173_AddSpeakerForm_add_speaker_to.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_173_AddSpeakerForm_add_speaker_to.py"
   }
 }

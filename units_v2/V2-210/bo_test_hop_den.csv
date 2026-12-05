@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: event có giá trị,P2: None (không có event trong context),không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U314-BB-01,Phân hoạch,event: P1,Event E có 2 talk đã xếp lịch và 2 speaker; talk T2 thuộc event khác,"FeedbackWriteSerializer(context={'request': req với event=E}); data={'submission': T2.code, ...}",fields['submission'].queryset == E.talks; fields['speaker'].queryset == E.speakers; is_valid()=False với lỗi ở 'submission' (T2 không thuộc queryset),Đúng như kết quả mong đợi,Pass
+U314-BB-02,Phân hoạch,event: P2,Không có request/event trong context,FeedbackWriteSerializer(),Không ném lỗi; queryset của submission/speaker giữ nguyên mặc định,Đúng như kết quả mong đợi,Pass

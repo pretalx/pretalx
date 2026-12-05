@@ -50,8 +50,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): submissions_for_user(self.event, self.user).order_by, submissions_for_user | truy cập CSDL qua ORM/transaction (thay bằng stub): prefetch_related_objects, Prefetch"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_316_SpeakerTable_get_visible_submissions.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_316_SpeakerTable_get_visible_submissions.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_316_SpeakerTable_get_visible_submissions.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_316_SpeakerTable_get_visible_submissions.py"
   }
 }

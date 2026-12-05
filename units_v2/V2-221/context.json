@@ -57,8 +57,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): extend_schema, get_schedule_exporter_content, OpenApiParameter, OpenApiResponse | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_object"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_221_ScheduleViewSet_get_exporter.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_221_ScheduleViewSet_get_exporter.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_221_ScheduleViewSet_get_exporter.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_221_ScheduleViewSet_get_exporter.py"
   }
 }

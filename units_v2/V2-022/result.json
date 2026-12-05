@@ -85,8 +85,7 @@
   "v2_uid": "V2-022",
   "legacy_uid": "U024",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_022_check_access_permissions.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_022_check_access_permissions.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_022_check_access_permissions.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_022_check_access_permissions.py"
   },
   "c2_measured_v2": {
@@ -98,17 +97,13 @@
   "vg": 8,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 5,
-      "passed": 5,
+    "hop_den": {
+      "total": 9,
+      "passed": 9,
       "xfailed": 0,
-      "failed": 0
-    },
-    "bien": {
-      "total": 4,
-      "passed": 4,
-      "xfailed": 0,
-      "failed": 0
+      "failed": 0,
+      "weak_ect_tcs": 5,
+      "robust_bva_tcs": 4
     }
   }
 }

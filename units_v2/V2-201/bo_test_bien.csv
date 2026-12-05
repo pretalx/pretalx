@@ -1,9 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-`event.speakers`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số phần tử `len(event.speakers)`: 0, 1, 2",Xét biên mạnh (OFAT)
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-201-BB-05,event_speaker_urls,src/pretalx/agenda/html_export.py,Biên,len(event.speakers) = 0 (min),event.speakers = [],list(event_speaker_urls(event)),[],Đúng như kết quả mong đợi,Pass
-V2-201-BB-06,event_speaker_urls,src/pretalx/agenda/html_export.py,Cận biên,len(event.speakers) = 1 (min+1),event.speakers gồm 1 speaker,list(event_speaker_urls(event)),"[s1.public, s1.ical]",Đúng như kết quả mong đợi,Pass
-V2-201-BB-07,event_speaker_urls,src/pretalx/agenda/html_export.py,Cận biên,len(event.speakers) = 2 (lặp nhiều lần),event.speakers gồm 2 speaker,list(event_speaker_urls(event)),"[s1.public, s1.ical, s2.public, s2.ical]",Đúng như kết quả mong đợi,Pass

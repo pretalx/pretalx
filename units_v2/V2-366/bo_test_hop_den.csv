@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: đối tượng event hợp lệ (có submission_types, tracks, has_active_tracks)",P2: event=None → AttributeError,không có biên số – chỉ phân hoạch
+event.has_active_tracks,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: True → giữ ""limit_tracks"" và gán queryset = event.tracks.all(); P2: False → xóa ""limit_tracks"" khỏi self.fields",— (kiểu bool),bool không có biên
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-366-BB-01,Phân hoạch,event: P1; event.has_active_tracks: P1,"super().__init__ được stub khởi tạo instance và fields (limit_types, limit_tracks)",SpeakerInformationForm(event=event_with_tracks) (has_active_tracks=True),"form.instance.event is event; fields[""limit_types""].queryset == types_qs; fields[""limit_tracks""].queryset == tracks_qs",Đúng như kết quả mong đợi,Pass
+V2-366-BB-02,Phân hoạch,event: P1; event.has_active_tracks: P2,"super().__init__ được stub khởi tạo instance và fields (limit_types, limit_tracks)",SpeakerInformationForm(event=event_no_tracks) (has_active_tracks=False),"form.instance.event is event; fields[""limit_types""].queryset == types_qs; ""limit_tracks"" not in form.fields",Đúng như kết quả mong đợi,Pass
+V2-366-BB-03,Phân hoạch,event: P2,super().__init__ được stub khởi tạo instance và fields,SpeakerInformationForm(event=None),Ném AttributeError,Đúng như kết quả mong đợi,Pass

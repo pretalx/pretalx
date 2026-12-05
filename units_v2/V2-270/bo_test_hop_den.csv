@@ -1,0 +1,9 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+obj,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: thể hiện của LazyI18nString → trả về str(obj); P2: không phải LazyI18nString nhưng lớp cha I18nJSONEncoder.default xử lý được,P3: không phải LazyI18nString và không thể serialize thành JSON → TypeError từ lớp cha,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-270-BB-01,Phân hoạch,obj: P1,"Ngôn ngữ kích hoạt en, I18nStrJSONEncoder()","encoder.default(LazyI18nString({""en"": ""Hello"", ""de"": ""Hallo""}))","Trả về ""Hello"" (kiểu str)",Đúng như kết quả mong đợi,Pass
+V2-270-BB-02,Phân hoạch,obj: P2,"Stub I18nJSONEncoder.default trả về ""super-result""",encoder.default(custom_obj),"Ủy quyền và trả về ""super-result"" từ super().default(custom_obj)",Đúng như kết quả mong đợi,Pass
+V2-270-BB-03,Phân hoạch,obj: P3,I18nStrJSONEncoder() không stub,encoder.default(object()),Ném TypeError do không thể JSON-serialize,Đúng như kết quả mong đợi,Pass

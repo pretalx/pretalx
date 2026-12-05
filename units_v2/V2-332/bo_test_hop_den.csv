@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.request.user & self.request.event (vai trò reviewer qua user_reviewer_teams_in_event),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: không thuộc reviewer team nào (rỗng); P2: thuộc ít nhất 1 reviewer team (không rỗng),không có,không có biên số – chỉ phân hoạch
+Tập bài chưa review của user trong event (khi P2),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có bài chưa review (count() > 0); P2: không còn bài chưa review (count() == 0),không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-332-BB-01,Phân hoạch,Vai trò reviewer: P1 (không phải reviewer),user_reviewer_teams_in_event trả [],view.reviews_missing,"Trả về 0, không gọi unreviewed_submissions_for_user",Đúng như kết quả mong đợi,Pass
+V2-332-BB-02,Phân hoạch,Vai trò reviewer: P2; bài chưa review: P1,user_reviewer_teams_in_event trả [team]; unreviewed_submissions_for_user(...).count() trả 5,view.reviews_missing,Trả về 5,Đúng như kết quả mong đợi,Pass
+V2-332-BB-03,Phân hoạch,Vai trò reviewer: P2; bài chưa review: P2,user_reviewer_teams_in_event trả [team]; unreviewed_submissions_for_user(...).count() trả 0,view.reviews_missing,Trả về 0,Đúng như kết quả mong đợi,Pass

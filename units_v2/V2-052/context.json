@@ -88,8 +88,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): create_organiser_with_team, create_event | truy cập CSDL qua ORM/transaction (thay bằng stub): User.objects.filter, SubmissionType.objects.create, Track.objects.create | phương thức/thuộc tính của self/cls (đối tượng giả): self.fake.bs, self.fake.catch_phrase, self.stdout.write, self.build_room, self.style.ERROR, self.catch_phrase.lower, … (+5)"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_052_Command_build_event.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_052_Command_build_event.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_052_Command_build_event.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_052_Command_build_event.py"
   }
 }

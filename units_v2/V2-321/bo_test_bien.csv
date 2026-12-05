@@ -1,9 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-len(settings.ADMINS),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"0 (min-1), 1 (min), 2 (min+1)",Xét biên mạnh (OFAT)
-kết quả task_send_transient,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U287-BB-06,TestMailView.post,src/pretalx/orga/views/admin.py,Biên,ADMINS: 1,ADMINS=['a@x.org']; task mock thành công,POST,task_send_transient.apply gọi với to=['a@x.org']; messages.success 'Test email sent successfully to: a@x.org'; redirect admin.dashboard,Đúng như kết quả mong đợi,Pass
-U287-BB-07,TestMailView.post,src/pretalx/orga/views/admin.py,Cận biên,ADMINS: 2,"ADMINS=['a@x.org','b@x.org']; task thành công",POST,"messages.success '... to: a@x.org, b@x.org'",Đúng như kết quả mong đợi,Pass

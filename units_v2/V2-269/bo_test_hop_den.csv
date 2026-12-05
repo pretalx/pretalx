@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+plain,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: kiểu str (chuỗi thường hoặc chuỗi rỗng),"P2: không phải str (ví dụ int, None, bytes) → TypeError",không có biên số – chỉ phân hoạch
+html,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: kiểu str (chuỗi thường hoặc chuỗi rỗng),"P2: không phải str (ví dụ None, int, bytes) → TypeError",không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-269-BB-01,Phân hoạch,plain: P1; html: P1,Không,"EmailAlternativeString(""Hello"", ""<p>Hello</p>"")","Khởi tạo thành công, obj.plain == ""Hello"" và obj.html == ""<p>Hello</p>""",Đúng như kết quả mong đợi,Pass
+V2-269-BB-02,Phân hoạch,plain: P1 (rỗng); html: P1 (rỗng),Không,"EmailAlternativeString("""", """")","Khởi tạo thành công, obj.plain == """" và obj.html == """"",Đúng như kết quả mong đợi,Pass
+V2-269-BB-03,Phân hoạch,plain: P2; html: P1,Không,"EmailAlternativeString(123, ""<p>Hi</p>"")","Ném TypeError với thông báo chứa plain='int', html='str'",Đúng như kết quả mong đợi,Pass
+V2-269-BB-04,Phân hoạch,plain: P1; html: P2,Không,"EmailAlternativeString(""Hi"", None)","Ném TypeError với thông báo chứa plain='str', html='NoneType'",Đúng như kết quả mong đợi,Pass
+V2-269-BB-05,Phân hoạch,plain: P2; html: P2,Không,"EmailAlternativeString(b""a"", b""b"")","Ném TypeError với thông báo chứa plain='bytes', html='bytes'",Đúng như kết quả mong đợi,Pass

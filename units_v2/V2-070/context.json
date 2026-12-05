@@ -47,8 +47,7 @@
     "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self._get_serializer_class_from_lazy_string, self.extra_flex_field_config.items"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_070_PretalxSerializer_get_extra_flex_field.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_070_PretalxSerializer_get_extra_flex_field.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_070_PretalxSerializer_get_extra_flex_field.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_070_PretalxSerializer_get_extra_flex_field.py"
   }
 }

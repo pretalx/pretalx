@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+event.current_schedule,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: None (sự kiện chưa có lịch hiện tại); P2: đối tượng schedule hợp lệ có talks.select_related(""room"")",-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-390-BB-01,Phân hoạch,event.current_schedule: P1,qs là QuerySet giả có prefetch_related,with_current_slots(qs,event(current_schedule=None)),"Trả về chính qs, không gọi prefetch_related",Đúng như kết quả mong đợi
+V2-390-BB-02,Phân hoạch,event.current_schedule: P2,"event.current_schedule.talks.select_related(""room"") trả về talks_qs; models.Prefetch được stub",with_current_slots(qs,event),"Gọi talks.select_related(""room""), tạo Prefetch(""slots"", queryset=talks_qs, to_attr=""_prefetched_current_slots""), gọi và trả về qs.prefetch_related(...)",Đúng như kết quả mong đợi

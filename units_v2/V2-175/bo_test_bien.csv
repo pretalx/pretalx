@@ -1,9 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-"`request.POST.get(""order"")`",str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số lượng `pk` trong `order`: 0 (`""""`), 1 (`""10""`), 2 (`""20,10""`)",Xét biên mạnh (OFAT)
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Technique,Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-175-BB-05,Biên,"số pk trong order = 0 (chuỗi rỗng """", min=0)","self.object.options có option pk=1, 2","request.POST={""order"": """"}","HttpResponseBadRequest (400, ""Missing order parameter""), không lưu option nào",Đúng như kết quả mong đợi,Pass
-V2-175-BB-06,Cận biên,số pk trong order = 1 (min+1),self.object.options có option pk=1,"request.POST={""order"": ""1""}","opt1.position=0, gọi save(update_fields=[""position""]) 1 lần, trả về self.get(...)",Đúng như kết quả mong đợi,Pass
-V2-175-BB-07,Cận biên,số pk trong order = 2 (min+2),"self.object.options có option pk=1, 2","request.POST={""order"": ""2,1""}","opt2.position=0, opt1.position=1, đều gọi save(update_fields=[""position""]), trả về self.get(...)",Đúng như kết quả mong đợi,Pass

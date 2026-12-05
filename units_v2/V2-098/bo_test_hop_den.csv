@@ -1,0 +1,22 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self._annotated_signup_status,int / số lượng phần tử,Norm (mặc định hợp lệ),"P1: có thuộc tính _annotated_signup_status (trả về trực tiếp, kể cả None); P2: không có thuộc tính",—,Không có biên số – chỉ phân hoạch
+"self.event.get_feature_flag(""attendee_signup"")",datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: True; P2: False → None,—,Không có biên số – chỉ phân hoạch
+self.requires_signup,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True; P2: False → None,—,Không có biên số – chỉ phân hoạch
+self.effective_signup_capacity,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None (không giới hạn → OPEN); P2: số nguyên >= 0,—,`capacity = 0` và `capacity = 10`
+self.confirmed_signup_count,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: < capacity → OPEN; P2: >= capacity → FULL,—,"với `capacity = 10`: `9` (`capacity-1`), `10` (`capacity`), `11` (`capacity+1`); với `capacity = 0`: `0`, `1`"
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-098-BB-01,Phân hoạch,_annotated_signup_status: P1 (có giá trị FULL),self._annotated_signup_status=SignupStatus.FULL,Submission.signup_status.func(self),"SignupStatus.FULL, không gọi get_feature_flag",Đúng như kết quả mong đợi,Pass
+V2-098-BB-02,Phân hoạch,_annotated_signup_status: P1 (có giá trị None),self._annotated_signup_status=None,Submission.signup_status.func(self),"None, không gọi get_feature_flag",Đúng như kết quả mong đợi,Pass
+V2-098-BB-03,Phân hoạch,_annotated_signup_status: P2; attendee_signup: P2 (False),"get_feature_flag(""attendee_signup"")=False",Submission.signup_status.func(self),None,Đúng như kết quả mong đợi,Pass
+V2-098-BB-04,Phân hoạch,_annotated_signup_status: P2; attendee_signup: P1; requires_signup: P2 (False),"attendee_signup=True, requires_signup=False",Submission.signup_status.func(self),None,Đúng như kết quả mong đợi,Pass
+V2-098-BB-05,Phân hoạch,attendee_signup: P1; requires_signup: P1; capacity: P1 (None),"effective_signup_capacity=None, confirmed_signup_count=50",Submission.signup_status.func(self),SignupStatus.OPEN,Đúng như kết quả mong đợi,Pass
+V2-098-BB-06,Phân hoạch,capacity: P2 (20); confirmed_signup_count: P1 (5 < 20),"effective_signup_capacity=20, confirmed_signup_count=5",Submission.signup_status.func(self),SignupStatus.OPEN,Đúng như kết quả mong đợi,Pass
+V2-098-BB-07,Phân hoạch,capacity: P2 (20); confirmed_signup_count: P2 (25 >= 20),"effective_signup_capacity=20, confirmed_signup_count=25",Submission.signup_status.func(self),SignupStatus.FULL,Đúng như kết quả mong đợi,Pass
+V2-098-BB-08,Cận biên,"confirmed_signup_count == capacity - 1 (9, capacity=10, P1)","attendee_signup=True, requires_signup=True, effective_signup_capacity=10",confirmed_signup_count=9,SignupStatus.OPEN,Đúng như kết quả mong đợi,Pass
+V2-098-BB-09,Biên,"confirmed_signup_count == capacity (10, capacity=10, P2)","attendee_signup=True, requires_signup=True, effective_signup_capacity=10",confirmed_signup_count=10,SignupStatus.FULL,Đúng như kết quả mong đợi,Pass
+V2-098-BB-10,Cận biên,"confirmed_signup_count == capacity + 1 (11, capacity=10, P2)","attendee_signup=True, requires_signup=True, effective_signup_capacity=10",confirmed_signup_count=11,SignupStatus.FULL,Đúng như kết quả mong đợi,Pass
+V2-098-BB-11,Biên,"capacity == 0, confirmed_signup_count == 0 (biên 0, P2)","attendee_signup=True, requires_signup=True, effective_signup_capacity=0",confirmed_signup_count=0,SignupStatus.FULL,Đúng như kết quả mong đợi,Pass
+V2-098-BB-12,Cận biên,"capacity == 0, confirmed_signup_count == 1 (0 + 1, P2)","attendee_signup=True, requires_signup=True, effective_signup_capacity=0",confirmed_signup_count=1,SignupStatus.FULL,Đúng như kết quả mong đợi,Pass

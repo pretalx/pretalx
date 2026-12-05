@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-SubmissionTypeView.delete_handler,src/pretalx/orga/views/cfp.py,self.object (trạng thái xóa được),"P1: có thể xóa (can_delete_submission_type -> True) và super().delete_handler thành công → trả về kết quả super().delete_handler; P2: không thể xóa (can_delete_submission_type -> False) → messages.error + self.delete_view","P3: can_delete_submission_type -> True nhưng super().delete_handler phát sinh ProtectedError (race condition) → messages.error + self.delete_view",không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-328-BB-01,SubmissionTypeView.delete_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P1,"can_delete_submission_type -> True; super().delete_handler -> ok_resp","view.delete_handler(request, pk=1)","Trả về ok_resp, không gọi messages.error, không gọi self.delete_view",Đúng như kết quả mong đợi,Pass
-V2-328-BB-02,SubmissionTypeView.delete_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P2,"can_delete_submission_type -> False; self.delete_view -> err_resp","view.delete_handler(request, pk=1)","Gọi messages.error(request, ...) và trả về err_resp, không gọi super().delete_handler",Đúng như kết quả mong đợi,Pass
-V2-328-BB-03,SubmissionTypeView.delete_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P3,"can_delete_submission_type -> True; super().delete_handler phát sinh ProtectedError","view.delete_handler(request, pk=1)","Bắt ProtectedError, gọi messages.error(request, ...) và trả về self.delete_view(request, pk=1)",Đúng như kết quả mong đợi,Pass

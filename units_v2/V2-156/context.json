@@ -40,8 +40,7 @@
     "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.order_function_lookup.items | gọi trên tham số đầu vào (driver truyền đối tượng giả): queryset.annotate"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_156_FunctionOrderMixin_apply_function_ordering.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_156_FunctionOrderMixin_apply_function_ordering.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_156_FunctionOrderMixin_apply_function_ordering.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_156_FunctionOrderMixin_apply_function_ordering.py"
   }
 }

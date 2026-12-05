@@ -60,8 +60,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): CachedFile | phương thức/thuộc tính của self/cls (đối tượng giả): self.start_async_task, self._serve_cached_file, self.get_async_download_filename, self.get_async_download_content_type"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_284_AsyncFileDownloadMixin_start_async_download.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_284_AsyncFileDownloadMixin_start_async_download.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_284_AsyncFileDownloadMixin_start_async_download.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_284_AsyncFileDownloadMixin_start_async_download.py"
   }
 }

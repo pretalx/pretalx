@@ -1,0 +1,11 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.request.event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có event khác None (có event.locales); P2: None hoặc không có thuộc tính event,không có,không có biên số – chỉ phân hoạch
+self.form_class,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: lớp con của PretalxI18nModelForm; P2: lớp khác không kế thừa PretalxI18nModelForm,P3: không phải type (khi event khác None) → TypeError,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-274-BB-01,Phân hoạch,event: P1; form_class: P1,"event = SimpleNamespace(locales=[""en"", ""de""]), SubForm(PretalxI18nModelForm)",CRUDView.get_form_kwargs(self_gia),"Trả về {""locales"": [""en"", ""de""], ""event"": event}",Đúng như kết quả mong đợi,Pass
+V2-274-BB-02,Phân hoạch,event: P2; form_class: P1,"request không có event, SubForm(PretalxI18nModelForm)",CRUDView.get_form_kwargs(self_gia),Trả về {},Đúng như kết quả mong đợi,Pass
+V2-274-BB-03,Phân hoạch,event: P1; form_class: P2,"event khác None, PlainForm không kế thừa PretalxI18nModelForm",CRUDView.get_form_kwargs(self_gia),Trả về {},Đúng như kết quả mong đợi,Pass
+V2-274-BB-04,Phân hoạch,event: P1; form_class: P3,"event khác None, form_class = None",CRUDView.get_form_kwargs(self_gia),Ném TypeError,Đúng như kết quả mong đợi,Pass

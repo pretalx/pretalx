@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.dedraft_submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng submission truthy → chèn result[self.dedraft_key] = self.dedraft_submission; P2: None / falsy → giữ nguyên result từ lớp cha,—,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-225-BB-01,Phân hoạch,self.dedraft_submission: P1 (truthy),"super().get_form_kwargs() trả về {""initial"": {}}; dedraft_key = ""submission""; dedraft_submission = draft_obj",view.get_form_kwargs(),"{""initial"": {}, ""submission"": draft_obj}",Đúng như kết quả mong đợi,Pass
+V2-225-BB-02,Phân hoạch,self.dedraft_submission: P2 (None),"super().get_form_kwargs() trả về {""initial"": {}}; dedraft_key = ""submission""; dedraft_submission = None",view.get_form_kwargs(),"{""initial"": {}} (không có khóa ""submission"")",Đúng như kết quả mong đợi,Pass

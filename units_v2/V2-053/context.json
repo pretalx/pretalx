@@ -73,8 +73,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): create_organiser_with_team | truy cập CSDL qua ORM/transaction (thay bằng stub): User.objects.order_by('-id').filter(is_administrator=True).…, User.objects.order_by('-id').filter, User.objects.order_by, @transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.stdout.write, self.get_nonempty, self.style.SUCCESS, self.style.ERROR"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_053_Command_handle.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_053_Command_handle.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_053_Command_handle.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_053_Command_handle.py"
   }
 }

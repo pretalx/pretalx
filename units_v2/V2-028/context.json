@@ -79,8 +79,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): extend_schema, validate_image, SizeFileInput.get_size_warning | truy cập CSDL qua ORM/transaction (thay bằng stub): CachedFile.objects.create | phương thức/thuộc tính của self/cls (đối tượng giả): self.allowed_types.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.data.get, request.auth.has_any_write_permission"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_028_UploadView_post.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_028_UploadView_post.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_028_UploadView_post.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_028_UploadView_post.py"
   }
 }

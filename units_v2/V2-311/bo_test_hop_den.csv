@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+đội reviewer của user trong event,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: không có team; P2: tất cả team force_hide_speaker_names=True; P3: có ít nhất 1 team không force_hide,-,"số team: 0, 1, 2"
+"Input [user, obj] → event.active_review_phase",int / số lượng phần tử,Norm (mặc định hợp lệ),P1: None; P2: phase.can_see_speaker_names=True; P3: =False,-,Không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U213-BB-01,Phân hoạch,đội reviewer của user trong event: P1; event.active_review_phase: P3,user không thuộc team reviewer; phase active can_see_speaker_names=False,"can_view_speaker_names(user, submission)",False,Đúng như kết quả mong đợi,Pass
+U213-BB-02,Phân hoạch,đội reviewer của user trong event: P2; event.active_review_phase: P2,user ở 1 team reviewer force_hide_speaker_names=True; phase active can_see_speaker_names=True,"can_view_speaker_names(user, submission)","False (mọi team đều force_hide, bỏ qua phase)",Đúng như kết quả mong đợi,Pass
+U213-BB-03,Phân hoạch,đội reviewer của user trong event: P3; event.active_review_phase: P1,user ở 1 team reviewer force_hide=False; không có review phase active,"can_view_speaker_names(user, submission)",False,Đúng như kết quả mong đợi,Pass
+U213-BB-04,Biên,số team: 0,user không thuộc team reviewer; phase cho phép (can_see_speaker_names=True),"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U213-BB-05,Cận biên,số team: 1 không force_hide,user ở 1 team force_hide=False; phase cho phép,"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U213-BB-06,Cận biên,"số team: 2, 1 không force_hide","team A force_hide=True, team B False; phase cho phép","can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass

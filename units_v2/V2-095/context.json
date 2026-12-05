@@ -38,8 +38,7 @@
     "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): annotate_assigned_reviews | gọi trên tham số đầu vào (driver truyền đối tượng giả): queryset.exclude, user.get_reviewer_tracks, event.submissions.none, queryset.filter, user.get_permissions_for_event"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_095_submissions_for_reviewer.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_095_submissions_for_reviewer.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_095_submissions_for_reviewer.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_095_submissions_for_reviewer.py"
   }
 }

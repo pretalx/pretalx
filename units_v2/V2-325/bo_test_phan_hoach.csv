@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-ResetView.get_success_url,src/pretalx/orga/views/auth.py,self.request.event,"P1: có đối tượng event truthy với .slug → URL đăng nhập của sự kiện (orga:event.login); P2: self.request.event = None → URL đăng nhập chung (orga:login); P3: self.request không có thuộc tính event → URL đăng nhập chung (orga:login)",không có phân hoạch không hợp lệ,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-325-BB-01,ResetView.get_success_url,src/pretalx/orga/views/auth.py,Phân hoạch,self.request.event: P1,"self.request = SimpleNamespace(event=SimpleNamespace(slug='democon'))",ResetView.get_success_url(self_gia),"Trả về reverse('orga:event.login', kwargs={'event': 'democon'})",Đúng như kết quả mong đợi,Pass
-V2-325-BB-02,ResetView.get_success_url,src/pretalx/orga/views/auth.py,Phân hoạch,self.request.event: P2,self.request = SimpleNamespace(event=None),ResetView.get_success_url(self_gia),"Trả về reverse('orga:login')",Đúng như kết quả mong đợi,Pass
-V2-325-BB-03,ResetView.get_success_url,src/pretalx/orga/views/auth.py,Phân hoạch,self.request.event: P3,self.request = SimpleNamespace() (không có thuộc tính event),ResetView.get_success_url(self_gia),"Trả về reverse('orga:login')",Đúng như kết quả mong đợi,Pass

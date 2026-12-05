@@ -1,0 +1,12 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.user_id & self.user.code,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: user_id truthy và user.code khác rỗng → prefix 'user'; P2: user_id truthy nhưng user.code rỗng/None → fallback sang self.code; P3: user_id là None/falsy → dùng self.code,—,không có biên số – chỉ phân hoạch
+self.code,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: chuỗi khác rỗng → prefix 'speaker' (khi không có user.code); P2: rỗng '' hoặc None → trả về None nếu không có user.code,—,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-124-BB-01,Phân hoạch,user_id & user.code: P1; self.code: P1,instance_id = UUID(...),"user_id=1, user.code='USR1', code='SPK1'","str(uuid5(instance_id, 'user:USR1'))",Đúng như kết quả mong đợi,Pass
+V2-124-BB-02,Phân hoạch,user_id & user.code: P2; self.code: P1,instance_id = UUID(...),"user_id=1, user.code='', code='SPK1'","str(uuid5(instance_id, 'speaker:SPK1'))",Đúng như kết quả mong đợi,Pass
+V2-124-BB-03,Phân hoạch,user_id & user.code: P3; self.code: P1,instance_id = UUID(...),"user_id=None, user=None, code='SPK2'","str(uuid5(instance_id, 'speaker:SPK2'))",Đúng như kết quả mong đợi,Pass
+V2-124-BB-04,Phân hoạch,user_id & user.code: P3; self.code: P2,instance_id = UUID(...),"user_id=None, user=None, code=''",None,Đúng như kết quả mong đợi,Pass
+V2-124-BB-05,Phân hoạch,user_id & user.code: P2; self.code: P2,instance_id = UUID(...),"user_id=5, user.code=None, code=None",None,Đúng như kết quả mong đợi,Pass

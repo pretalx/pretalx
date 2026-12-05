@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-validate_event_slug_permitted,src/pretalx/event/models/event.py,value,"P1: chuỗi có value.lower() không nằm trong danh sách forbidden (ví dụ 'pycon2026', 'api-v2') → hợp lệ (None)","P2: chuỗi chữ thường nằm trong forbidden (ví dụ 'orga', '404') → ValidationError (code='invalid'); P3: chuỗi chữ hoa/hỗn hợp có value.lower() nằm trong forbidden (ví dụ 'ORGA', 'Api') → ValidationError giữ nguyên value trong thông báo","độ dài chuỗi quanh slug ngắn nhất bị cấm 'p' (độ dài 1): '' (0), 'p' (1, cấm), 'a' (1, hợp lệ), 'pp' (2)"
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-294-BB-01,validate_event_slug_permitted,src/pretalx/event/models/event.py,Phân hoạch,value: P1,không có,validate_event_slug_permitted('pycon2026'),Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass
-V2-294-BB-02,validate_event_slug_permitted,src/pretalx/event/models/event.py,Phân hoạch,value: P2,không có,validate_event_slug_permitted('orga'),"Ném ValidationError với code='invalid', params={'value': 'orga'}, thông báo chứa 'orga'",Đúng như kết quả mong đợi,Pass
-V2-294-BB-03,validate_event_slug_permitted,src/pretalx/event/models/event.py,Phân hoạch,value: P3,không có,validate_event_slug_permitted('API'),"Ném ValidationError với code='invalid', params={'value': 'API'}, thông báo chứa 'API'",Đúng như kết quả mong đợi,Pass

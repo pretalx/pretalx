@@ -115,8 +115,7 @@
   "v2_uid": "V2-036",
   "legacy_uid": "U065",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_036_EventDashboardView_get_context_data.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_036_EventDashboardView_get_context_data.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_036_EventDashboardView_get_context_data.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_036_EventDashboardView_get_context_data.py"
   },
   "c2_measured_v2": {
@@ -128,17 +127,13 @@
   "vg": 7,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 5,
-      "passed": 4,
-      "xfailed": 1,
-      "failed": 0
-    },
-    "bien": {
-      "total": 10,
-      "passed": 9,
-      "xfailed": 1,
-      "failed": 0
+    "hop_den": {
+      "total": 15,
+      "passed": 13,
+      "xfailed": 2,
+      "failed": 0,
+      "weak_ect_tcs": 5,
+      "robust_bva_tcs": 10
     }
   }
 }

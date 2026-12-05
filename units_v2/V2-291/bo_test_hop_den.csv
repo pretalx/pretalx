@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+kwargs['event'],collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: đối tượng Event hợp lệ (truthy, có .locales) → gán self.event và đặt kwargs['locales'] = event.locales; P2: None hoặc không truyền khóa 'event' → gán self.event = None, không thêm locales vào kwargs",không có,không có biên số – chỉ phân hoạch
+"*args, **kwargs (khác 'event')",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: các tham số bất kỳ → được chuyển nguyên vẹn tới super().__init__,không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-291-BB-01,Phân hoạch,event: P1; kwargs: P1,"Stub I18nFormSetMixin.__init__ ghi nhận args, kwargs","BaseEventExtraLinkFormSet.__init__(obj, event=stub(locales=['en', 'vi']), prefix='links')","obj.event là event; super().__init__ nhận locales=['en', 'vi'], prefix='links', không chứa khóa 'event'",Đúng như kết quả mong đợi,Pass
+V2-291-BB-02,Phân hoạch,event: P2 (không truyền); kwargs: P1,"Stub I18nFormSetMixin.__init__ ghi nhận args, kwargs","BaseEventExtraLinkFormSet.__init__(obj, prefix='links')","obj.event is None; super().__init__ nhận prefix='links', không có khóa 'locales' và 'event'",Đúng như kết quả mong đợi,Pass
+V2-291-BB-03,Phân hoạch,event: P2 (event=None); kwargs: P1,"Stub I18nFormSetMixin.__init__ ghi nhận args, kwargs","BaseEventExtraLinkFormSet.__init__(obj, event=None, locales=['de'])","obj.event is None; super().__init__ giữ nguyên locales=['de'], không chứa khóa 'event'",Đúng như kết quả mong đợi,Pass

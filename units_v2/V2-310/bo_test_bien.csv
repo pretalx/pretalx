@@ -1,8 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-display_settings['texts']['agenda_session_below'],datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài: 0, 1, nom",Xét biên mạnh (OFAT)
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U360-BB-05,add_html_below_session_pages,src/pretalx/orga/receivers.py,Biên,độ dài: 1,texts={'agenda_session_below':'a'},"add_html_below_session_pages(sender=event, request=req, submission=s)","Trả về rich_text('a') (vd '<p>a</p>'), khác ''",Đúng như kết quả mong đợi,Pass
-U360-BB-06,add_html_below_session_pages,src/pretalx/orga/receivers.py,Cận biên,độ dài: 2,texts={'agenda_session_below':'ab'},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về rich_text('ab') (vd '<p>ab</p>'),Đúng như kết quả mong đợi,Pass

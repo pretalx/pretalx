@@ -50,8 +50,7 @@
     "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.object.user.get_display_name"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_347_ReviewSubmissionDelete_action_object_name.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_347_ReviewSubmissionDelete_action_object_name.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_347_ReviewSubmissionDelete_action_object_name.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_347_ReviewSubmissionDelete_action_object_name.py"
   }
 }

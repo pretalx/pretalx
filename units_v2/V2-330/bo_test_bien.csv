@@ -1,9 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-state của submission dùng access code,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số submission: 0, 1",Xét biên mạnh (OFAT)
-self.action,date (YYYY-MM-DD),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-U371-BB-04,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Biên,số submission: 0,AC chưa được dùng,GET chi tiết AC (action update),context['submissions'] rỗng,Đúng như kết quả mong đợi,Pass
-U371-BB-05,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Cận biên,số submission: 1,AC dùng bởi đúng S1 (submitted),GET chi tiết AC (action update),context['submissions'] chỉ chứa S1,Đúng như kết quả mong đợi,Pass

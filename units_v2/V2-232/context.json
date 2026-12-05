@@ -56,8 +56,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): is_htmx, get_htmx_target(request).startswith, get_htmx_target | phương thức lớp cha qua super() (thay bằng stub): super().get | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_object | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.get_full_path"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_232_SubmissionsEditView_get.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_232_SubmissionsEditView_get.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_232_SubmissionsEditView_get.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_232_SubmissionsEditView_get.py"
   }
 }

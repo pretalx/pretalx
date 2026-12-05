@@ -1,0 +1,16 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+mail._state.adding,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: False,P2: True → RuntimeError,không có biên số – chỉ phân hoạch
+mail.state ban đầu,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: DRAFT,P2: SENT/SENDING → ValidationError,không có biên số – chỉ phân hoạch
+mail.event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: None (không gửi signal); P2: có event,-,không có biên số – chỉ phân hoạch
+pre_send handler,datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,P1: không gửi; P2: set mail.sent và state≠SENT → cập nhật SENT; P3: set state=SENDING/SENT,-,không có biên số – chỉ phân hoạch
+task_send_draft.apply_async,datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,P1: thành công,P2: OSError/OperationalError → mark_failed,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U096-BB-01,Phân hoạch,mail._state.adding: P1; mail.state ban đầu: P1; mail.event: P1; pre_send handler: P1; task_send_draft.apply_async: P1,"mail đã lưu, state DRAFT, event=None, to_speakers=[S]; mock apply_async","send_draft(mail, requestor=u)","Không gửi queuedmail_pre_send/post_send; mail.state==SENDING, error_data=None, error_timestamp=None (DB); apply_async(args=[mail.pk], ignore_result=True); log_action 'pretalx.mail.sent' person=u orga=True data to_speakers=[(S.pk,S.effective_email)]",Đúng như kết quả mong đợi,Pass
+U096-BB-02,Phân hoạch,mail._state.adding: P1; mail.state ban đầu: P1; mail.event: P2; pre_send handler: P2,"mail DRAFT, event E; receiver pre_send đặt mail.sent=now(), state vẫn DRAFT",send_draft(mail),"mail.state==SENT được lưu (update_fields state,sent); apply_async KHÔNG được gọi; không log 'pretalx.mail.sent'",Đúng như kết quả mong đợi,Pass
+U096-BB-03,Phân hoạch,mail._state.adding: P1; mail.state ban đầu: P1; mail.event: P2; pre_send handler: P3,"mail DRAFT, event E; receiver đặt mail.state=SENDING, sent=None",send_draft(mail),"Return ngay; không save, không apply_async",Đúng như kết quả mong đợi,Pass
+U096-BB-04,Phân hoạch,mail._state.adding: P2,QueuedMail() chưa lưu,send_draft(mail),RuntimeError 'send_draft requires a persisted mail',Đúng như kết quả mong đợi,Pass
+U096-BB-05,Phân hoạch,mail._state.adding: P1; mail.state ban đầu: P2,mail đã lưu state=SENT,send_draft(mail),ValidationError 'This email has been sent already. It cannot be sent again.',Đúng như kết quả mong đợi,Pass
+U096-BB-06,Phân hoạch,mail._state.adding: P1; mail.state ban đầu: P1; mail.event: P2; pre_send handler: P1; task_send_draft.apply_async: P2,"mail DRAFT, event E; mock apply_async ném OSError('broker down')",send_draft(mail),mail.mark_failed(exc) được gọi; không log_action; không gửi post_send,Đúng như kết quả mong đợi,Pass

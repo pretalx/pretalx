@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+request.user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đăng nhập,P2: anonymous,không có biên số – chỉ phân hoạch
+quyền submission.is_speaker_submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có,P2: không,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U264-BB-01,Phân hoạch,request.user: P1; quyền submission.is_speaker_submission: P1,user đăng nhập là speaker của submission,GET trang confirm,Gọi super().dispatch → trang confirm,Đúng như kết quả mong đợi,Pass
+U264-BB-02,Phân hoạch,request.user: P2,-,GET confirm submission (anonymous),Redirect tới trang login (get_login_redirect),Đúng như kết quả mong đợi,Pass
+U264-BB-03,Phân hoạch,request.user: P1; quyền submission.is_speaker_submission: P2,user đăng nhập không là speaker của submission,GET trang confirm,Render 'cfp/event/user_submission_confirm_error.html' (200),Đúng như kết quả mong đợi,Pass

@@ -1,8 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-User.delete_files,src/pretalx/person/models/user.py,self.pictures.all(),"P1: danh sách rỗng (0 ảnh) → không xóa ảnh nào, gọi super().delete_files(); P2: danh sách có ≥ 1 ảnh → gọi delete() trên từng ảnh rồi gọi super().delete_files()",—,số lượng phần tử vòng lặp: 0, 1, 2
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-371-BB-01,User.delete_files,src/pretalx/person/models/user.py,Phân hoạch,self.pictures.all(): P1,"super().delete_files được stub trả về ""done""",self.pictures.all() trả về [],"Không có ảnh nào bị xóa; gọi super().delete_files() và trả về ""done""",Đúng như kết quả mong đợi,Pass
-V2-371-BB-02,User.delete_files,src/pretalx/person/models/user.py,Phân hoạch,self.pictures.all(): P2,"super().delete_files được stub trả về ""done""","self.pictures.all() trả về [pic1, pic2]","pic1.delete() và pic2.delete() đều được gọi 1 lần; gọi super().delete_files() và trả về ""done""",Đúng như kết quả mong đợi,Pass

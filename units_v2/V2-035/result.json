@@ -100,8 +100,7 @@
   "v2_uid": "V2-035",
   "legacy_uid": "U035",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_035_orga_events.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_035_orga_events.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_035_orga_events.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_035_orga_events.py"
   },
   "c2_measured_v2": {
@@ -113,17 +112,13 @@
   "vg": 7,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 10,
-      "passed": 10,
+    "hop_den": {
+      "total": 12,
+      "passed": 12,
       "xfailed": 0,
-      "failed": 0
-    },
-    "bien": {
-      "total": 2,
-      "passed": 2,
-      "xfailed": 0,
-      "failed": 0
+      "failed": 0,
+      "weak_ect_tcs": 10,
+      "robust_bva_tcs": 2
     }
   }
 }

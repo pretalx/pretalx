@@ -1,8 +1,0 @@
-﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
-Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
-"`request.GET.get(""version"")`",str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `version`: 0 (`""""`), 1 (`""1""`)",Xét biên mạnh (OFAT)
-
-# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-203-BB-04,ScheduleMixin.dispatch,src/pretalx/agenda/views/schedule.py,Biên,len(version) = 0 (''),request.GET = {'version': ''},"view.dispatch(request, event='conf')",Không redirect; trả về kết quả từ super().dispatch,Đúng như kết quả mong đợi,Pass
-V2-203-BB-05,ScheduleMixin.dispatch,src/pretalx/agenda/views/schedule.py,Cận biên,len(version) = 1 ('1'),"request.GET = {'version': '1'}, reverse trả về '/conf/schedule/v/1/'","view.dispatch(request, event='conf')",HttpResponsePermanentRedirect (301) tới '/conf/schedule/v/1/',Đúng như kết quả mong đợi,Pass

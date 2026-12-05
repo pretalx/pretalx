@@ -58,8 +58,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_base_url | gọi trên tham số đầu vào (driver truyền đối tượng giả): table.get_answer_for_question"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_011_QuestionColumn_value.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_011_QuestionColumn_value.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_011_QuestionColumn_value.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_011_QuestionColumn_value.py"
   }
 }

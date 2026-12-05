@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+"name / kết quả get_schedule_exporter_content(request, name, schedule)",str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,"P1: exporter hợp lệ, get_schedule_exporter_content trả về HttpResponse truthy → trả về response",P2: exporter không tồn tại hoặc không có nội dung (get_schedule_exporter_content trả về None) → Http404,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-221-BB-01,Phân hoạch,name / kết quả exporter: P1,"self.get_object() trả về schedule; get_schedule_exporter_content trả về HttpResponse(""ics-data"")","get_exporter(request, event=""demo"", pk=1, name=""schedule.ics"")","Trả về đúng đối tượng HttpResponse(""ics-data"")",Đúng như kết quả mong đợi,Pass
+V2-221-BB-02,Phân hoạch,name / kết quả exporter: P2,self.get_object() trả về schedule; get_schedule_exporter_content trả về None,"get_exporter(request, event=""demo"", pk=1, name=""unknown"")",Ném Http404,Đúng như kết quả mong đợi,Pass

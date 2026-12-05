@@ -56,8 +56,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): annotate_slot_requires_signup(no_capacity_slots).filter, annotate_slot_confirmed_signup_count(annotate_slot_requires…, annotate_slot_requires_signup, annotate_slot_confirmed_signup_count, annotate_confirmed_signup_count(Submission.objects.filter(p…, annotate_confirmed_signup_count | truy cập CSDL qua ORM/transaction (thay bằng stub): Submission.objects.filter(pk__in=dropped_ids).select_related, Submission.objects.filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): schedule.talks.filter(submission__isnull=False, submission_…, schedule.talks.filter(submission__isnull=False, room__isnul…, schedule.talks.filter"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_027_compute_signup_warnings.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_027_compute_signup_warnings.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_027_compute_signup_warnings.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_027_compute_signup_warnings.py"
   }
 }

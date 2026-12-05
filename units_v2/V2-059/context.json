@@ -53,8 +53,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): render_markdown | hàm/lớp/biến cùng module (thay bằng stub): _tokens_to_chars, detect_markdown, _render_change"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_059_render_diff.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_059_render_diff.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_059_render_diff.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_059_render_diff.py"
   }
 }

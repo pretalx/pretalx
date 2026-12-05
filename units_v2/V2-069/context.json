@@ -45,8 +45,7 @@
     "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().update | gọi trên tham số đầu vào (driver truyền đối tượng giả): validated_data.pop, instance.tracks.set, instance.submission_types.set, instance.tracks.clear, instance.submission_types.clear"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_069_V1SubmitterAccessCodeSerializer_update.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_069_V1SubmitterAccessCodeSerializer_update.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_069_V1SubmitterAccessCodeSerializer_update.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_069_V1SubmitterAccessCodeSerializer_update.py"
   }
 }

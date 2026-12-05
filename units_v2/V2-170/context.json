@@ -46,8 +46,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): send_draft | hàm/lớp/biến cùng module (thay bằng stub): logger.exception | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.queued_mails.filter(pk__in=mail_pks, state=QueuedMail…, progress, event.queued_mails.filter"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_170_send_outbox_mails.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_170_send_outbox_mails.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_170_send_outbox_mails.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_170_send_outbox_mails.py"
   }
 }

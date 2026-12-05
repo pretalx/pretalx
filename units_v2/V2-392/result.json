@@ -95,8 +95,7 @@
   "v2_uid": "V2-392",
   "legacy_uid": "U309",
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_392_Submission_integer_uuid.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_392_Submission_integer_uuid.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_392_Submission_integer_uuid.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_392_Submission_integer_uuid.py"
   },
   "c2_measured_v2": {
@@ -108,17 +107,13 @@
   "vg": 2,
   "status": "completed",
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 4,
-      "passed": 2,
-      "xfailed": 2,
-      "failed": 0
-    },
-    "bien": {
-      "total": 7,
-      "passed": 5,
-      "xfailed": 2,
-      "failed": 0
+    "hop_den": {
+      "total": 11,
+      "passed": 7,
+      "xfailed": 4,
+      "failed": 0,
+      "weak_ect_tcs": 4,
+      "robust_bva_tcs": 7
     }
   }
 }

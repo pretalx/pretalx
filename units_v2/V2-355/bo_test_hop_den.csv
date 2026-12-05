@@ -1,0 +1,9 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.next_unanonymised,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: falsy (None) → submit_buttons có 1 nút (save); P2: truthy (có submission tiếp theo) → submit_buttons có 2 nút (save, next)",không có,không có biên số – chỉ phân hoạch
+**kwargs,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: rỗng {}; P2: có cặp key-value chuyển tiếp sang super().get_context_data(**kwargs),không có,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-355-BB-01,Phân hoạch,self.next_unanonymised: P1; **kwargs: P1,super().get_context_data được stub trả về {},"self.next_unanonymised=None, kwargs={}","context[""submit_buttons""] có 1 phần tử: Button(name=""action"", value=""save"")",Đúng như kết quả mong đợi,Pass
+V2-355-BB-02,Phân hoạch,self.next_unanonymised: P2; **kwargs: P2,super().get_context_data được stub trả về dict(kwargs),"self.next_unanonymised=SimpleNamespace(pk=7), kwargs={""extra"": ""val""}","context[""extra""] == ""val"", context[""submit_buttons""] có 2 phần tử: save và next (color=""secondary"", label chứa ""Save and go to next unanonymised"")",Đúng như kết quả mong đợi,Pass

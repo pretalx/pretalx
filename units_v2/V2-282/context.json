@@ -36,8 +36,7 @@
     "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): get_event_access_user | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.user.has_perm"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_282_has_event_access_perm.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_282_has_event_access_perm.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_282_has_event_access_perm.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_282_has_event_access_perm.py"
   }
 }

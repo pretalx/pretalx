@@ -65,8 +65,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): validate_image | truy cập CSDL qua ORM/transaction (thay bằng stub): ProfilePicture.objects.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): value.get"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_007_ProfilePictureField_clean.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_007_ProfilePictureField_clean.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_007_ProfilePictureField_clean.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_007_ProfilePictureField_clean.py"
   }
 }

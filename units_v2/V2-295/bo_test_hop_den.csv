@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.all_events,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True → trả về self.organiser.events.all(); P2: False → trả về self.limit_events.all(),không có,không có biên số (bool không có biên)
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-295-BB-01,Phân hoạch,self.all_events: P1,team.all_events = True; team.organiser.events.all() trả về org_qs; team.limit_events.all() trả về lim_qs,Team.events.func(team),Trả về org_qs; organiser.events.all() được gọi 1 lần; limit_events.all() không được gọi,Đúng như kết quả mong đợi,Pass
+V2-295-BB-02,Phân hoạch,self.all_events: P2,team.all_events = False; team.organiser.events.all() trả về org_qs; team.limit_events.all() trả về lim_qs,Team.events.func(team),Trả về lim_qs; limit_events.all() được gọi 1 lần; organiser.events.all() không được gọi,Đúng như kết quả mong đợi,Pass

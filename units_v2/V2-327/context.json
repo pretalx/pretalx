@@ -61,8 +61,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): missing_questions_for_speaker, render_template_to_mail, save_draft, mail_template_by_role, Recipient | phương thức lớp cha qua super() (thay bằng stub): super().form_valid | gọi trên tham số đầu vào (driver truyền đối tượng giả): form.get_submissions, form.get_speakers, form.get_question_queryset"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_327_CfPQuestionRemind_form_valid.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_327_CfPQuestionRemind_form_valid.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_327_CfPQuestionRemind_form_valid.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_327_CfPQuestionRemind_form_valid.py"
   }
 }

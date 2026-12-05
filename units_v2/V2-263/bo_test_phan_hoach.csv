@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-ObjectTypeFilter.get_choices,src/pretalx/common/tables/log.py,self.event,"P1: None (falsy) → trả []; P2: event hợp lệ có 0 ContentType trong ActivityLog → trả []; P3: event hợp lệ có nhiều ContentType → danh sách FilterChoice sắp xếp tăng dần theo str(label)",không có,"số lượng ContentType trả về: 0 (biên dưới), 1 (cận biên dưới), 2 (cần sắp xếp)"
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-263-BB-01,ObjectTypeFilter.get_choices,src/pretalx/common/tables/log.py,Phân hoạch,self.event: P1,self.event = None,ObjectTypeFilter.get_choices(fake),Trả về [] và không truy vấn ActivityLog,Đúng như kết quả mong đợi,Pass
-V2-263-BB-02,ObjectTypeFilter.get_choices,src/pretalx/common/tables/log.py,Phân hoạch,self.event: P2,"self.event = ev, ActivityLog/ContentType trả rỗng []",ObjectTypeFilter.get_choices(fake),Trả về [],Đúng như kết quả mong đợi,Pass
-V2-263-BB-03,ObjectTypeFilter.get_choices,src/pretalx/common/tables/log.py,Phân hoạch,self.event: P3,"self.event = ev, ContentType gồm id=2 (nhãn ""Track"") và id=1 (nhãn ""Event"")",ObjectTypeFilter.get_choices(fake),"[FilterChoice(value=""1"", label=""Event""), FilterChoice(value=""2"", label=""Track"")] (đã sắp xếp tăng dần theo nhãn)",Đúng như kết quả mong đợi,Pass

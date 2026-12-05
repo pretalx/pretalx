@@ -44,8 +44,7 @@
     "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.pop"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_291_BaseEventExtraLinkFormSet___init.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_291_BaseEventExtraLinkFormSet___init.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_291_BaseEventExtraLinkFormSet___init.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_291_BaseEventExtraLinkFormSet___init.py"
   }
 }

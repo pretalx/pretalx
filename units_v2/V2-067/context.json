@@ -57,8 +57,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): app.task, export_event_html, get_export_zip_path | hàm/lớp/biến cùng module (thay bằng stub): LOGGER.error, LOGGER.exception | truy cập CSDL qua ORM/transaction (thay bằng stub): CachedFile.objects.filter(id=cached_file_id).first, Event.objects.prefetch_related('submissions').filter(pk=eve…, CachedFile.objects.filter, Event.objects.prefetch_related('submissions').filter, Event.objects.prefetch_related"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_067_task_export_schedule_html.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_067_task_export_schedule_html.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_067_task_export_schedule_html.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_067_task_export_schedule_html.py"
   }
 }

@@ -62,8 +62,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): default_fields | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.fields.get, self.event.cfp.fields.get, self.fields.pop, self.get_tag_help_text, self.event.cfp.fields.get(key, {}).get, self.get_help_text"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_014_RequestRequire___init.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_014_RequestRequire___init.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_014_RequestRequire___init.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_014_RequestRequire___init.py"
   }
 }

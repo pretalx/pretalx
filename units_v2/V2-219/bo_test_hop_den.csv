@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+self.request.method,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: thuộc SAFE_METHODS (""GET"", ""HEAD"", ""OPTIONS"") → ReviewSerializer; P2: không thuộc SAFE_METHODS (""POST"", ""PUT"", ""PATCH"", ""DELETE"") → ReviewWriteSerializer",—,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-219-BB-01,Phân hoạch,self.request.method: P1,"self.request.method = ""GET""",ReviewViewSet.get_unversioned_serializer_class(view_stub),Trả về ReviewSerializer,Đúng như kết quả mong đợi,Pass
+V2-219-BB-02,Phân hoạch,self.request.method: P1,"self.request.method = ""OPTIONS""",ReviewViewSet.get_unversioned_serializer_class(view_stub),Trả về ReviewSerializer,Đúng như kết quả mong đợi,Pass
+V2-219-BB-03,Phân hoạch,self.request.method: P2,"self.request.method = ""POST""",ReviewViewSet.get_unversioned_serializer_class(view_stub),Trả về ReviewWriteSerializer,Đúng như kết quả mong đợi,Pass
+V2-219-BB-04,Phân hoạch,self.request.method: P2,"self.request.method = ""PATCH""",ReviewViewSet.get_unversioned_serializer_class(view_stub),Trả về ReviewWriteSerializer,Đúng như kết quả mong đợi,Pass

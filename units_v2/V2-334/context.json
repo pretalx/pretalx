@@ -57,8 +57,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): accept_team_invite, promote_on_invitation_match | phương thức lớp cha qua super() (thay bằng stub): super().post"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_334_InvitationView_post.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_334_InvitationView_post.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_334_InvitationView_post.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_334_InvitationView_post.py"
   }
 }

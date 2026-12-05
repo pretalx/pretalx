@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+request.user == user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: cùng user; P2: khác user/anonymous,-,không có biên số – chỉ phân hoạch
+session['verification_next'],collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có URL; P2: thiếu hoặc rỗng -> dùng target,-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U288-BB-01,Phân hoạch,request.user == user: P1; session['verification_next']: P1,request.user=u; session['verification_next']='/orga/event/demo/',get_success_url(u),Trả về '/orga/event/demo/'; khóa verification_next bị xóa khỏi session,Đúng như kết quả mong đợi,Pass
+U288-BB-02,Phân hoạch,session['verification_next']: P2,request.user=u; session['verification_next']='',get_success_url(u),Trả về reverse('orga:event.list'); khóa bị pop,Đúng như kết quả mong đợi,Pass
+U288-BB-03,Phân hoạch,request.user == user: P2,request.user=AnonymousUser; session có verification_next,get_success_url(u),Trả về reverse('orga:login') + '?next=' + quote(reverse('orga:event.list')); session không bị pop,Đúng như kết quả mong đợi,Pass

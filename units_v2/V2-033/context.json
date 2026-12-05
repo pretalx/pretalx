@@ -54,8 +54,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): task_send_draft.apply_async, queuedmail_post_send.send_robust, queuedmail_pre_send.send_robust | truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): mail.log_action, mail.save, mail.mark_failed, mail.to_speakers.select_related"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_033_send_draft.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_033_send_draft.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_033_send_draft.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_033_send_draft.py"
   }
 }

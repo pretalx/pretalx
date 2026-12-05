@@ -1,7 +1,6 @@
-Kết quả đo độ phủ C2 trên 400/400 unit trong reports/unitv2/unitv2_400.csv
+Kết quả đo độ phủ C2 & kiểm thử Hộp đen hợp nhất trên 400/400 unit (reports/unitv2/unitv2_400.csv)
 - Công cụ: pytest 9.2.0 + coverage.py (--cov=pretalx --cov-branch --cov-context=test)
 - Số unit đạt 100% C2: 400/400 (100.0%)
 - Tổng số nhánh C2 phủ: 2068/2068 (100.0%)
-- Tổng số unit có bộ test Phân hoạch: 400/400
-- Tổng số unit có bộ test Biên & Cận biên: 177/400
-- Tổng số unit có bộ test Hộp trắng C2: 400/400
+- Bộ test Hộp đen hợp nhất (bo_test_hop_den — Weak ECT + Robust BVA, không cấy lỗi): 400/400 file (2395 test case, gồm 177 unit có ca Biên mạnh)
+- Bộ test Hộp trắng C2 (bo_test_c2): 400/400 file

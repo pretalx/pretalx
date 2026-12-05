@@ -1,0 +1,13 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đã xác thực (is_anonymous=False) và có quyền nhóm → True; P2: đã xác thực nhưng không có quyền nhóm → False,P3: None → False; P4: ẩn danh (is_anonymous=True) → False,không có biên số – chỉ phân hoạch
+obj,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng truthy có obj.event truthy → kiểm tra quyền qua check_team_permission,P2: None → False; P3: đối tượng không có thuộc tính event hoặc obj.event=None → False,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-297-BB-01,Phân hoạch,user: P1; obj: P1,check_team_permission trả về True,"can_change_event_settings(user=auth_user, obj=stub(event=ev))","True (gọi check_team_permission(auth_user, ev, 'can_change_event_settings'))",Đúng như kết quả mong đợi,Pass
+V2-297-BB-02,Phân hoạch,user: P2; obj: P1,check_team_permission trả về False,"can_change_event_settings(user=auth_user, obj=stub(event=ev))",False,Đúng như kết quả mong đợi,Pass
+V2-297-BB-03,Phân hoạch,user: P3 (None); obj: P1,stub check_team_permission,"can_change_event_settings(user=None, obj=stub(event=ev))",False; không gọi check_team_permission,Đúng như kết quả mong đợi,Pass
+V2-297-BB-04,Phân hoạch,user: P4 (is_anonymous=True); obj: P1,stub check_team_permission,"can_change_event_settings(user=anon_user, obj=stub(event=ev))",False; không gọi check_team_permission,Đúng như kết quả mong đợi,Pass
+V2-297-BB-05,Phân hoạch,user: P1; obj: P2 (None),stub check_team_permission,"can_change_event_settings(user=auth_user, obj=None)",False; không gọi check_team_permission,Đúng như kết quả mong đợi,Pass
+V2-297-BB-06,Phân hoạch,user: P1; obj: P3 (event=None),stub check_team_permission,"can_change_event_settings(user=auth_user, obj=stub(event=None))",False; không gọi check_team_permission,Đúng như kết quả mong đợi,Pass

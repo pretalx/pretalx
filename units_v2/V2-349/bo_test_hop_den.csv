@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+speaker.user (của đối tượng trả về bởi super().get_object()),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: speaker.user tồn tại (truthy) → trả về speaker,P2: speaker.user là None (falsy) → ném Http404,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-349-BB-01,Phân hoạch,speaker.user: P1 (tồn tại),super().get_object() trả về speaker có user = User(pk=1),view.get_object(),Trả về đúng đối tượng speaker,Đúng như kết quả mong đợi,Pass
+V2-349-BB-02,Phân hoạch,speaker.user: P2 (None),super().get_object() trả về speaker có user = None,view.get_object(),Ném ngoại lệ Http404,Đúng như kết quả mong đợi,Pass

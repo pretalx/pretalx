@@ -48,8 +48,7 @@
     "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): count_missing_answers | truy cập CSDL qua ORM/transaction (thay bằng stub): Q, Count | gọi trên tham số đầu vào (driver truyền đối tượng giả): question.answers.filter(Q(speaker__in=speakers) | Q(submiss…, question.answers.filter"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_192_question_answer_summary.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_192_question_answer_summary.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_192_question_answer_summary.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_192_question_answer_summary.py"
   }
 }

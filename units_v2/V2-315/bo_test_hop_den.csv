@@ -1,0 +1,8 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+record.is_managed,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True -> 'Managed'; P2: False/None -> 'Self-managed',-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+U366-BB-01,Phân hoạch,record.is_managed: P1,profile is_managed=True,render_speaker_type(record),'Managed',Đúng như kết quả mong đợi,Pass
+U366-BB-02,Phân hoạch,record.is_managed: P2,is_managed=False,render_speaker_type(record),'Self-managed',Đúng như kết quả mong đợi,Pass

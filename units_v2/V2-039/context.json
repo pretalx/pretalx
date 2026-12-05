@@ -71,8 +71,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): active_questions, cfp_field_label, SpeakerProfile._meta.get_field | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self._add_item | gọi trên tham số đầu vào (driver truyền đối tượng giả): merged.availabilities.all, survivor.availabilities.all, merged.answers.filter(question__in=questions).select_related, survivor.answers.filter(question__in=questions).select_rela…, merged.answers.filter, survivor.answers.filter"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_039_SpeakerMergeForm___init.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_039_SpeakerMergeForm___init.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_039_SpeakerMergeForm___init.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_039_SpeakerMergeForm___init.py"
   }
 }

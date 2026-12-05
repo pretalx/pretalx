@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-Anonymise.get_context_data,src/pretalx/orga/views/submission.py,self.next_unanonymised,"P1: falsy (None) → submit_buttons có 1 nút (save); P2: truthy (có submission tiếp theo) → submit_buttons có 2 nút (save, next)",không có,không có biên số – chỉ phân hoạch
-Anonymise.get_context_data,src/pretalx/orga/views/submission.py,**kwargs,P1: rỗng {}; P2: có cặp key-value chuyển tiếp sang super().get_context_data(**kwargs),không có,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-355-BB-01,Anonymise.get_context_data,src/pretalx/orga/views/submission.py,Phân hoạch,self.next_unanonymised: P1; **kwargs: P1,super().get_context_data được stub trả về {},"self.next_unanonymised=None, kwargs={}","context[""submit_buttons""] có 1 phần tử: Button(name=""action"", value=""save"")",Đúng như kết quả mong đợi,Pass
-V2-355-BB-02,Anonymise.get_context_data,src/pretalx/orga/views/submission.py,Phân hoạch,self.next_unanonymised: P2; **kwargs: P2,super().get_context_data được stub trả về dict(kwargs),"self.next_unanonymised=SimpleNamespace(pk=7), kwargs={""extra"": ""val""}","context[""extra""] == ""val"", context[""submit_buttons""] có 2 phần tử: save và next (color=""secondary"", label chứa ""Save and go to next unanonymised"")",Đúng như kết quả mong đợi,Pass

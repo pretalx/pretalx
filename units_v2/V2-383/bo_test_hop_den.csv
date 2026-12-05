@@ -1,0 +1,10 @@
+﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
+Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng đề xuất hợp lệ,-,không có biên số – chỉ phân hoạch
+user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: người dùng hợp lệ,-,không có biên số – chỉ phân hoạch
+đăng ký đã xác nhận của user cho submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: không tồn tại (None); P2: tồn tại (signup hợp lệ),-,không có biên số – chỉ phân hoạch
+
+=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
+Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+V2-383-BB-01,Phân hoạch,submission: P1; user: P1; đăng ký: P1,"_lock_submission trả locked; get_confirmed_signup_for_user(locked, user) trả None","cancel_signup(submission, user=user)",Trả về None,Đúng như kết quả mong đợi,Pass
+V2-383-BB-02,Phân hoạch,submission: P1; user: P1; đăng ký: P2,"_lock_submission trả locked; get_confirmed_signup_for_user(locked, user) trả signup","cancel_signup(submission, user=user)","signup.state == AttendeeSignupStates.CANCELED, gọi signup.save(update_fields=[""state""]), gọi signup.log_action("".cancel"", person=user), trả về signup",Đúng như kết quả mong đợi,Pass

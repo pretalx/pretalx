@@ -22,22 +22,17 @@
     "wb_selected_tcs": 5
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_091_User_get_speaker.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_091_User_get_speaker.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_091_User_get_speaker.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_091_User_get_speaker.py"
   },
   "v2_blackbox_summary": {
-    "phan_hoach": {
-      "total": 6,
-      "passed": 6,
+    "hop_den": {
+      "total": 9,
+      "passed": 9,
       "xfailed": 0,
-      "failed": 0
-    },
-    "bien": {
-      "total": 3,
-      "passed": 3,
-      "xfailed": 0,
-      "failed": 0
+      "failed": 0,
+      "weak_ect_tcs": 6,
+      "robust_bva_tcs": 3
     }
   }
 }

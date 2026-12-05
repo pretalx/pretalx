@@ -1,9 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-OrderActionMixin.order_handler,src/pretalx/common/views/mixins.py,"request.POST[""order""]","P1: chuỗi không rỗng chứa danh sách ID phân cách bởi , → gọi reorder_queryset rồi gọi self.list; P2: chuỗi rỗng """" hoặc thiếu khóa ""order"" → bỏ qua reorder_queryset, chỉ gọi self.list",không có,không có biên số – chỉ phân hoạch
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-283-BB-01,OrderActionMixin.order_handler,src/pretalx/common/views/mixins.py,Phân hoạch,"request.POST[""order""]: P1","self.get_queryset() trả về qs, self.list trả về resp, stub reorder_queryset","request.POST = {'order': '3,1,2'}, args=('a',), kwargs={'k': 1}","Gọi reorder_queryset(qs, ['3', '1', '2']) và trả về resp từ self.list(request, 'a', k=1)",Đúng như kết quả mong đợi,Pass
-V2-283-BB-02,OrderActionMixin.order_handler,src/pretalx/common/views/mixins.py,Phân hoạch,"request.POST[""order""]: P2 (thiếu khóa)","self.get_queryset() trả về qs, self.list trả về resp, stub reorder_queryset",request.POST = {},"Không gọi reorder_queryset, trả về resp từ self.list(request)",Đúng như kết quả mong đợi,Pass
-V2-283-BB-03,OrderActionMixin.order_handler,src/pretalx/common/views/mixins.py,Phân hoạch,"request.POST[""order""]: P2 (chuỗi rỗng)","self.get_queryset() trả về qs, self.list trả về resp, stub reorder_queryset","request.POST = {'order': ''}","Không gọi reorder_queryset, trả về resp từ self.list(request)",Đúng như kết quả mong đợi,Pass

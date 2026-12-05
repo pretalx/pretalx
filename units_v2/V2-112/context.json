@@ -50,8 +50,7 @@
     "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): register_locales.send"
   },
   "v2_test_files": {
-    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_112_Event_named_plugin_locales.py",
-    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_112_Event_named_plugin_locales.py",
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_112_Event_named_plugin_locales.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_112_Event_named_plugin_locales.py"
   }
 }

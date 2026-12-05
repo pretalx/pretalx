@@ -1,8 +1,0 @@
-=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
-Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-FetchModeMixin.get_queryset,src/pretalx/common/models/managers.py,settings.FETCH_MODE_RAISE,P1: True (áp dụng qs.fetch_mode(models.FETCH_RAISE)); P2: False (giữ nguyên qs),không có,không có biên số (kiểu bool)
-
-=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
-Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-252-BB-01,FetchModeMixin.get_queryset,src/pretalx/common/models/managers.py,Phân hoạch,FETCH_MODE_RAISE: P1,"settings.FETCH_MODE_RAISE = True, lớp cha trả về stub qs",manager.get_queryset(),Gọi qs.fetch_mode(models.FETCH_RAISE) và trả về kết quả từ .fetch_mode,Đúng như kết quả mong đợi,Pass
-V2-252-BB-02,FetchModeMixin.get_queryset,src/pretalx/common/models/managers.py,Phân hoạch,FETCH_MODE_RAISE: P2,"settings.FETCH_MODE_RAISE = False, lớp cha trả về stub qs",manager.get_queryset(),"Không gọi qs.fetch_mode(...), trả về nguyên qs",Đúng như kết quả mong đợi,Pass
