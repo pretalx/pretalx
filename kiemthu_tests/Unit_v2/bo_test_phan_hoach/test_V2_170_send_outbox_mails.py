@@ -1,3 +1,9 @@
+"""V2-170 (send_outbox_mails) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `mail_pks` (số mail `DRAFT` khớp trong `event.queued_mails`), `progress`, `requestor` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-170 (send_outbox_mails) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

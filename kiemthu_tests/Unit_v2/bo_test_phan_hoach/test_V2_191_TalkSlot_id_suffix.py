@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `all_slots` (danh sách `TalkSlot` cùng `(submission_id, schedule_id)` sắp theo `start`), `self.event.get_feature_flag("present_multiple_times")`
+# Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm)
 """V2-191 · TalkSlot.id_suffix — Bộ test Phân hoạch."""
 
 from types import SimpleNamespace

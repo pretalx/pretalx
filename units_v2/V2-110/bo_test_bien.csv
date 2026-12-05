@@ -1,3 +1,11 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`response.status_code`,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`299`, `300`, `301`, `399`, `400`",Xét biên mạnh (OFAT)
+`self.use_confirm_dialog`,bool,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+"`response.headers.get(""Location"")`",int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+`self._apply_dialog_templates(response)`,bool,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-110-BVA-01,ConfirmDialogMixin.dispatch,src/pretalx/common/views/mixins.py,Cận biên,status_code = 299 (ngoài khoảng [300; 400)),"use_confirm_dialog=True, Location='/next', _apply_dialog_templates=False",view.dispatch(req),Không gọi htmx_redirect; trả về response gốc,Đúng như kết quả mong đợi,Pass
 V2-110-BVA-02,ConfirmDialogMixin.dispatch,src/pretalx/common/views/mixins.py,Biên,status_code = 300 (biên dưới trong khoảng),"use_confirm_dialog=True, Location='/next'",view.dispatch(req),Gọi htmx_redirect('/next'),Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+choices,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),choices: 0,Xét biên mạnh (OFAT)
+self.export_table_class,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U374-BB-03,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Biên,choices: 0,export_table_class=None; export_table_choices=[],view.table_picker_form,TablePickerForm với choices rỗng (không None),Đúng như kết quả mong đợi,Pass
 U374-BB-04,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Cận biên,choices: 1,"export_table_class=None; export_table_choices=[('SubmissionTable','Sessions')]",view.table_picker_form,TablePickerForm với 1 choice,Đúng như kết quả mong đợi,Pass

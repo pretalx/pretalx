@@ -1,3 +1,9 @@
+"""V2-199 (reviewer_can_create_tags) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [user, obj] → event.active_review_phase, Input [user, obj] → phase.can_tag_submissions (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U398 (reviewer_can_create_tags) — Bộ test Phân hoạch
 import pytest
 from django.contrib.auth.models import AnonymousUser

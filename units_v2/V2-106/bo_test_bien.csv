@@ -1,4 +1,11 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`apps.get_app_configs()`,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số app trong `get_app_configs()`: 0 (biên), 1, 2 (cận biên)",Xét biên mạnh (OFAT)
+`event`,int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+`settings.HIGHLIGHTED_PLUGINS`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-106-BVA-01,get_all_plugins,src/pretalx/common/plugins.py,Biên,len(app_configs) = 0,apps.get_app_configs() trả về [],get_all_plugins(),Vòng lặp 0 lần; trả về [],Đúng như kết quả mong đợi,Pass
-V2-106-BVA-02,get_all_plugins,src/pretalx/common/plugins.py,Cận biên,len(app_configs) = 1,"1 plugin 'pretalx Alpha'",get_all_plugins(),Vòng lặp 1 lần; trả về [Alpha],Đúng như kết quả mong đợi,Pass
-V2-106-BVA-03,get_all_plugins,src/pretalx/common/plugins.py,Cận biên,len(app_configs) = 2,"2 plugin 'Beta' và 'pretalx Alpha' (cùng không highlighted)",get_all_plugins(),"Vòng lặp 2 lần; sắp xếp trả về [pretalx Alpha, Beta]",Đúng như kết quả mong đợi,Pass
+V2-106-BVA-02,get_all_plugins,src/pretalx/common/plugins.py,Cận biên,len(app_configs) = 1,1 plugin 'pretalx Alpha',get_all_plugins(),Vòng lặp 1 lần; trả về [Alpha],Đúng như kết quả mong đợi,Pass
+V2-106-BVA-03,get_all_plugins,src/pretalx/common/plugins.py,Cận biên,len(app_configs) = 2,2 plugin 'Beta' và 'pretalx Alpha' (cùng không highlighted),get_all_plugins(),"Vòng lặp 2 lần; sắp xếp trả về [pretalx Alpha, Beta]",Đúng như kết quả mong đợi,Pass

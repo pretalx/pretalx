@@ -1,3 +1,9 @@
+"""V2-380 (signed_up_submission_codes) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `user.is_anonymous`, `event`, danh sách mã từ `signed_up_submissions_for_user(event, user)` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

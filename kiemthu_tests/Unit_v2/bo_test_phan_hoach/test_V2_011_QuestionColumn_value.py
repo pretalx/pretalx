@@ -1,3 +1,9 @@
+"""V2-011 (QuestionColumn.value) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [self, record, table] → answer, Input [self, record, table] → variant, answer_file (file), Input [self, record, table] → answer.answer (date/datetime), Input [self, record, table] → answer.answer (number), answer_string (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U027 (QuestionColumn.value) — Bộ test Phân hoạch
 import datetime as dt
 from decimal import Decimal

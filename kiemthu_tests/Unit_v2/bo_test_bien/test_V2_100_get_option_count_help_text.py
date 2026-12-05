@@ -1,3 +1,9 @@
+"""V2-100 (get_option_count_help_text) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: min_number, max_number (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 # U147 (get_option_count_help_text) — Bộ test Biên & Cận biên
 
 

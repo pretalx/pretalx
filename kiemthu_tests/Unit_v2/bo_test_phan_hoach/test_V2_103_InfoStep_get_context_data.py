@@ -1,3 +1,9 @@
+"""V2-103 (InfoStep.get_context_data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.resource_formset`, `self._get_stored_resource_files()`, `self._resources_enabled` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-103 (InfoStep.get_context_data) — Bộ test Hộp đen: Phân hoạch
 from types import SimpleNamespace
 import pytest

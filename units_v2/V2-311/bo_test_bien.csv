@@ -1,4 +1,10 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+đội reviewer của user trong event,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số team: 0, 1, 2",Xét biên mạnh (OFAT)
+"Input [user, obj] → event.active_review_phase",int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U213-BB-04,can_view_speaker_names,src/pretalx/orga/rules.py,Biên,số team: 0,user không thuộc team reviewer; phase cho phép (can_see_speaker_names=True),"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
 U213-BB-05,can_view_speaker_names,src/pretalx/orga/rules.py,Cận biên,số team: 1 không force_hide,user ở 1 team force_hide=False; phase cho phép,"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
 U213-BB-06,can_view_speaker_names,src/pretalx/orga/rules.py,Cận biên,"số team: 2, 1 không force_hide","team A force_hide=True, team B False; phase cho phép","can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass

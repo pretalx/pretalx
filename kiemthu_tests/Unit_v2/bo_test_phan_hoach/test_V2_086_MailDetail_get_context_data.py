@@ -1,3 +1,9 @@
+"""V2-086 (MailDetail.get_context_data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.history_log_entries`, `self.permission_action`, `self.object.has_error` (khi `edit`), `self.object.state` (khi không `edit`), `self.object.template_id` (khi không `edit` & `state != DRAFT`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 from types import SimpleNamespace
 
 from pretalx.mail.enums import QueuedMailStates

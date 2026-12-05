@@ -1,3 +1,9 @@
+"""V2-249 (Command.handle) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: `options["email"]` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 # V2-249 (Command.handle) — Bộ test Biên & Cận biên
 from types import SimpleNamespace
 import pytest

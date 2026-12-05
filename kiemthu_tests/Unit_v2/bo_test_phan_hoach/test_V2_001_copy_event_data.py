@@ -1,3 +1,9 @@
+"""V2-001 (copy_event_data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: event.date_from & source.date_from (chênh lệch ngày), teams, review_phase.start/end, skip_attributes, event.rooms, source.rooms, source.settings (hierarkey), source.cfp.default_type, source.mail_templates.is_auto_created (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U002 (copy_event_data) — Bộ test Phân hoạch
 import datetime as dt
 import pytest

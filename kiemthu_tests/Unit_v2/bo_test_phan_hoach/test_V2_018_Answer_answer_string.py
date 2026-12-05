@@ -1,3 +1,9 @@
+"""V2-018 (Answer.answer_string) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: options, question.variant, answer (text), boolean_answer, datetime answer có tz, answer_file (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U068 (Answer.answer_string) — Bộ test Phân hoạch
 import datetime as dt
 import zoneinfo

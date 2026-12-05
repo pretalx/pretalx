@@ -1,3 +1,9 @@
+"""V2-105 (get_language_scores) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: `settings.LANGUAGES_INFORMATION`, `po.translated_entries()` so với `pot_ids`, `pot` (`total = len(pot_ids)`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 # V2-105 (get_language_scores) — Bộ test Hộp đen: Giá trị biên & Cận biên
 from pathlib import Path
 from types import SimpleNamespace

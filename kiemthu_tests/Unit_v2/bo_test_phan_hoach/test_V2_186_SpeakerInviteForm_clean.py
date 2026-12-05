@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `data["subject"]` (từ `super().clean()`), `data["text"]` (từ `super().clean()`)
+# Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm)
 """V2-186 · SpeakerInviteForm.clean — Bộ test Phân hoạch."""
 
 from unittest.mock import MagicMock

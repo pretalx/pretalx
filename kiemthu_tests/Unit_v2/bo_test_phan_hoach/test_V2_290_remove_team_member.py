@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `member.api_tokens` (tập token hoạt động khớp `all_events=True` hoặc `limit_events__in=team.events`), `team`, `member`, `actor`
+# Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm)
 """V2-290 · remove_team_member — Bộ test Phân hoạch (Black-box)."""
 
 from types import SimpleNamespace

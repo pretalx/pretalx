@@ -1,3 +1,9 @@
+"""V2-008 (ScheduleData.data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: số ngày event (date_to - date_from + 1), talk.local_start.hour (gán về ngày trước nếu <3 và không phải date_from), ngày của talk so với khoảng event, self.with_accepted, self.talks_filter, with_resources / with_tags / flag attendee_signup, talk.start / talk.room, talk.submission & with_breaks, room.position (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U014 (ScheduleData.data) — Bộ test Phân hoạch
 import datetime as dt
 from zoneinfo import ZoneInfo

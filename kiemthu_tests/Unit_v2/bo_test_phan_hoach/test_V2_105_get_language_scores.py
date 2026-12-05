@@ -1,3 +1,9 @@
+"""V2-105 (get_language_scores) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `settings.LANGUAGES_INFORMATION`, `po.translated_entries()` so với `pot_ids`, `pot` (`total = len(pot_ids)`), `gettext_module.find(...)` (`mo_path`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-105 (get_language_scores) — Bộ test Hộp đen: Phân hoạch
 from pathlib import Path
 from types import SimpleNamespace

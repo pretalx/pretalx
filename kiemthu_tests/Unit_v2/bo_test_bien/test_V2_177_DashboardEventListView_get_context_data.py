@@ -1,3 +1,9 @@
+"""V2-177 (DashboardEventListView.get_context_data) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: `self.queryset` (phân loại theo `event.date_to` so với `now().date()`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 from datetime import date, datetime, timezone
 from types import SimpleNamespace
 

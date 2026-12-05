@@ -1,3 +1,9 @@
+"""V2-311 (can_view_speaker_names) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: đội reviewer của user trong event, Input [user, obj] → event.active_review_phase (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U213 (can_view_speaker_names) — Bộ test Phân hoạch
 import pytest
 from pretalx.orga.rules import can_view_speaker_names

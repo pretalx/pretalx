@@ -1,3 +1,9 @@
+"""V2-150 (default_activitylog_display) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `activitylog.action_type`, `activitylog.data` (khi `action_type` thuộc `TEMPLATE_LOG_NAMES`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-150 (default_activitylog_display) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

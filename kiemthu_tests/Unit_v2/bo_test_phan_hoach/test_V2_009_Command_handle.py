@@ -1,3 +1,9 @@
+"""V2-009 (Command.handle) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: is_non_interactive(options), print_sql, unsafe_disable_scopes, Input [self] → event (slug), no_startup / PYTHONSTARTUP, Input [self] → interface / IPython (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U046 (Command.handle) — Bộ test Phân hoạch
 import logging
 import os

@@ -1,3 +1,9 @@
+"""V2-054 (SessionMiddleware.process_response) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: response.status_code, request.session, cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng, session.accessed, session.modified / SESSION_SAVE_EVERY_REQUEST, get_expire_at_browser_close(), session.save(), request.scheme, request.host (cookie domain) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U072 (SessionMiddleware.process_response) — Bộ test Phân hoạch
 from unittest.mock import MagicMock
 import pytest

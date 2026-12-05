@@ -1,3 +1,9 @@
+"""V2-161 (PretalxTable.configuration_form) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: `self.available_columns` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 from types import SimpleNamespace
 
 from pretalx.common.tables import table as table_mod

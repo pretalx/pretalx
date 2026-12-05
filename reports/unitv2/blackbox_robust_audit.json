@@ -1,0 +1,2021 @@
+{
+  "prompts_rerendered": 400,
+  "ep_docs_upgraded": 400,
+  "bien_docs_upgraded": 177,
+  "bien_total_tcs": 624,
+  "bien_units_with_2plus_near_boundary_per_var": 101,
+  "bien_units_needing_lower_or_upper_near_boundary": 76,
+  "units": [
+    {
+      "uid": "V2-001",
+      "unit_name": "copy_event_data",
+      "boundary_vars": [
+        "event.date_from & source.date_from (chênh lệch ngày)",
+        "teams",
+        "review_phase.start/end"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-002",
+      "unit_name": "SubmissionOrgaForm.__init__",
+      "boundary_vars": [
+        "số event.content_locales",
+        "số submission_types & duration.required"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-003",
+      "unit_name": "SpeakerProfileForm.__init__",
+      "boundary_vars": [
+        "is_orga & số named_locales"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-006",
+      "unit_name": "WriteSessionMailForm.clean",
+      "boundary_vars": [
+        "cleaned_data['submissions']",
+        "cleaned_data['speakers']",
+        "event.current_schedule"
+      ],
+      "tc_total": 4,
+      "n_bien": 3,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-007",
+      "unit_name": "ProfilePictureField.clean",
+      "boundary_vars": [
+        "Input [self, value, initial] → file.size (MAX_SIZE=10485760)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-008",
+      "unit_name": "ScheduleData.data",
+      "boundary_vars": [
+        "số ngày event (date_to - date_from + 1)",
+        "talk.local_start.hour (gán về ngày trước nếu <3 và không phải date_from)",
+        "ngày của talk so với khoảng event"
+      ],
+      "tc_total": 10,
+      "n_bien": 5,
+      "n_can_bien": 5,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-010",
+      "unit_name": "LogMixin.log_action",
+      "boundary_vars": [
+        "old_data/new_data"
+      ],
+      "tc_total": 3,
+      "n_bien": 2,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-012",
+      "unit_name": "talk_card",
+      "boundary_vars": [
+        "talk.duration (phút) -> height=duration//5-1",
+        "số dòng tiêu đề sau wrap (text_width=col_width-4)",
+        "talk & col_width (độ dài title so với chiều cao ô)",
+        "độ dài speaker_str so với cutoff"
+      ],
+      "tc_total": 7,
+      "n_bien": 3,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-014",
+      "unit_name": "RequestRequire.__init__",
+      "boundary_vars": [
+        "min_length / max_length",
+        "cfp.tag_limits (min,max)"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-015",
+      "unit_name": "AnswerCreateSerializer.validate",
+      "boundary_vars": [
+        "`options` (khi `variant` ∈ `{CHOICES, MULTIPLE}`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-018",
+      "unit_name": "Answer.answer_string",
+      "boundary_vars": [
+        "options"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-021",
+      "unit_name": "post_create_event",
+      "boundary_vars": [
+        "display_settings"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-022",
+      "unit_name": "check_access_permissions",
+      "boundary_vars": [
+        "Input [organiser, exclude_team] → teams có member (member_count>0)",
+        "team can_change_teams",
+        "team can_create_events",
+        "team can_change_organiser_settings",
+        "organiser.events / quyền theo event"
+      ],
+      "tc_total": 4,
+      "n_bien": 3,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-025",
+      "unit_name": "TableExportViewData.get",
+      "boundary_vars": [
+        "`filterset` & `table_filter`",
+        "`table_export.ordering`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-026",
+      "unit_name": "BulkTagging.post",
+      "boundary_vars": [
+        "khoá s-<code> với value=='on'",
+        "số submission khớp code trong queryset (count)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-027",
+      "unit_name": "compute_signup_warnings",
+      "boundary_vars": [
+        "`no_capacity_slots`",
+        "`scheduled_slots` (`room_capacity`, `explicit_capacity`, `signup_count`)",
+        "`schedule.previous_schedule`"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-028",
+      "unit_name": "UploadView.post",
+      "boundary_vars": [
+        "`file_obj.size`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-029",
+      "unit_name": "i18n_string",
+      "boundary_vars": [
+        "`data`",
+        "`locales`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-031",
+      "unit_name": "JSONSerializer.format_value",
+      "boundary_vars": [
+        "`value`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-034",
+      "unit_name": "MailSettingsForm.clean",
+      "boundary_vars": [
+        "smtp_password"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-035",
+      "unit_name": "orga_events",
+      "boundary_vars": [
+        "request.path",
+        "phản hồi signal nav_event"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-036",
+      "unit_name": "EventDashboardView.get_context_data",
+      "boundary_vars": [
+        "ngày hôm nay so với event.date_from/date_to",
+        "Input [self] → talk_count / accepted_count / confirmed_count",
+        "Input [self] → submission_count",
+        "Input [self] → speaker_count",
+        "priority của tile (sắp xếp)"
+      ],
+      "tc_total": 10,
+      "n_bien": 3,
+      "n_can_bien": 7,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-040",
+      "unit_name": "User.get_events_with_any_permission",
+      "boundary_vars": [
+        "`self.teams` (khi đã prefetch `\"teams\"`)"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-044",
+      "unit_name": "CfPFlow.get_config",
+      "boundary_vars": [
+        "`data`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-046",
+      "unit_name": "InfoStep.get_resource_formset",
+      "boundary_vars": [
+        "`self._get_stored_resource_files()`",
+        "`self.cfp_session[\"data\"][\"info__resources\"]`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-048",
+      "unit_name": "find_slots",
+      "boundary_vars": [
+        "`nodelist`"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-049",
+      "unit_name": "AvailabilitiesField.clean",
+      "boundary_vars": [
+        "`value`"
+      ],
+      "tc_total": 5,
+      "n_bien": 3,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-050",
+      "unit_name": "ProfilePictureWidget.picture_options",
+      "boundary_vars": [
+        "Input [self] → event_count của từng ảnh"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-052",
+      "unit_name": "Command.build_event",
+      "boundary_vars": [
+        "`User.objects.filter(is_administrator=True)`",
+        "`self.fake.random_int(min=2, max=5)`"
+      ],
+      "tc_total": 6,
+      "n_bien": 3,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-054",
+      "unit_name": "SessionMiddleware.process_response",
+      "boundary_vars": [
+        "response.status_code"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-055",
+      "unit_name": "FileCleanupMixin.save",
+      "boundary_vars": [
+        "`kwargs[\"update_fields\"]`",
+        "`pre_save_instance` (truy vấn DB)"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-056",
+      "unit_name": "EventPluginSignal.send",
+      "boundary_vars": [
+        "_is_active từng receiver"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-057",
+      "unit_name": "EventPluginSignal.send_robust",
+      "boundary_vars": [
+        "`self.receivers` & `sender_receivers_cache`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-059",
+      "unit_name": "render_diff",
+      "boundary_vars": [
+        "threshold"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-060",
+      "unit_name": "FormSignalMixin.extra_forms",
+      "boundary_vars": [
+        "`signal.send_robust(...)` responses"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-061",
+      "unit_name": "PermissionRequired.permission_action",
+      "boundary_vars": [
+        "self.kwargs"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-062",
+      "unit_name": "apply_plugin_changes",
+      "boundary_vars": [
+        "event.plugin_list",
+        "modules"
+      ],
+      "tc_total": 4,
+      "n_bien": 1,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-063",
+      "unit_name": "CfPForm.clean_count_length_in",
+      "boundary_vars": [
+        "self.instance.fields (key & config)"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-065",
+      "unit_name": "update_token_events",
+      "boundary_vars": [
+        "token.user.get_events_with_any_permission()",
+        "token.limit_events so với permitted"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-066",
+      "unit_name": "User.get_permissions_for_event",
+      "boundary_vars": [
+        "team liên quan"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-068",
+      "unit_name": "get_line_parts",
+      "boundary_vars": [
+        "any(start/end)"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-070",
+      "unit_name": "PretalxSerializer.get_extra_flex_field",
+      "boundary_vars": [
+        "extra_field",
+        "self.extra_flex_field_config (nested value[1])"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-071",
+      "unit_name": "SubmissionOrgaSerializer.create",
+      "boundary_vars": [
+        "validated_data[\"assigned_reviewers\"]",
+        "validated_data[\"tags\"]"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-072",
+      "unit_name": "parse_attributes",
+      "boundary_vars": [
+        "token.split_contents() (số bit thuộc tính)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-075",
+      "unit_name": "GenerateCode.save",
+      "boundary_vars": [
+        "`kwargs[\"update_fields\"]`",
+        "Số lần `IntegrityError` liên tiếp khi `super().save()`"
+      ],
+      "tc_total": 6,
+      "n_bien": 3,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-076",
+      "unit_name": "should_block_access",
+      "boundary_vars": [
+        "`sa[0]` (chuỗi địa chỉ IP)"
+      ],
+      "tc_total": 6,
+      "n_bien": 3,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-078",
+      "unit_name": "markdown_engine",
+      "boundary_vars": [
+        "`lines` của `BreaklessListPreprocessor.run(lines)`"
+      ],
+      "tc_total": 6,
+      "n_bien": 3,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-079",
+      "unit_name": "validate_key",
+      "boundary_vars": [
+        "từng giá trị trong style[key] (tách bởi ' ')"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-080",
+      "unit_name": "EventForm.__init__",
+      "boundary_vars": [
+        "get_fonts(instance)"
+      ],
+      "tc_total": 3,
+      "n_bien": 2,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-081",
+      "unit_name": "resolve_envelope",
+      "boundary_vars": [
+        "reply_to (tham số)"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-082",
+      "unit_name": "MailTemplateForm.grouped_placeholders",
+      "boundary_vars": [
+        "`placeholders` (từ `self.get_valid_placeholders(ignore_data=True)`)",
+        "`placeholder.required_context`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-085",
+      "unit_name": "OutboxSend.single_send",
+      "boundary_vars": [
+        "`get_send_mail_exceptions(request)`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-087",
+      "unit_name": "ComposeMailBaseView.get_form_kwargs",
+      "boundary_vars": [
+        "`self.form_class.base_fields` & khóa khớp trong `self.request.GET`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-090",
+      "unit_name": "shred_speaker_profile",
+      "boundary_vars": [
+        "`profile.answers`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-091",
+      "unit_name": "User.get_speaker",
+      "boundary_vars": [
+        "`self._speakers`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-092",
+      "unit_name": "merged_speaker_availabilities",
+      "boundary_vars": [
+        "số speaker có availability (speaker_sets)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-093",
+      "unit_name": "guess_schedule_version",
+      "boundary_vars": [
+        "`event.current_schedule.version`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-096",
+      "unit_name": "send_state_mail",
+      "boundary_vars": [
+        "`submission.sorted_speakers`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-097",
+      "unit_name": "AccessCodeSendForm.__init__",
+      "boundary_vars": [
+        "`instance.tracks.all()`",
+        "`instance.submission_types.all()`"
+      ],
+      "tc_total": 5,
+      "n_bien": 1,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-098",
+      "unit_name": "Submission.signup_status",
+      "boundary_vars": [
+        "`self.effective_signup_capacity`",
+        "`self.confirmed_signup_count`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-100",
+      "unit_name": "get_option_count_help_text",
+      "boundary_vars": [
+        "min_number",
+        "max_number"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-101",
+      "unit_name": "AnswerSerializer.validate",
+      "boundary_vars": [
+        "data['options'] – số phần tử khác nhau (len(set))"
+      ],
+      "tc_total": 5,
+      "n_bien": 3,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-102",
+      "unit_name": "FormFlowStep.get_form",
+      "boundary_vars": [
+        "`self.get_files()` (`stored_files`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-103",
+      "unit_name": "InfoStep.get_context_data",
+      "boundary_vars": [
+        "`self.resource_formset`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-105",
+      "unit_name": "get_language_scores",
+      "boundary_vars": [
+        "`settings.LANGUAGES_INFORMATION`",
+        "`po.translated_entries()` so với `pot_ids`",
+        "`pot` (`total = len(pot_ids)`)"
+      ],
+      "tc_total": 6,
+      "n_bien": 3,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-106",
+      "unit_name": "get_all_plugins",
+      "boundary_vars": [
+        "`apps.get_app_configs()`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-107",
+      "unit_name": "copy_table_exports",
+      "boundary_vars": [
+        "Danh sách `TableExport` của `source`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-108",
+      "unit_name": "datetimerange",
+      "boundary_vars": [
+        "cùng ngày (theo timezone hiện hành)"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-110",
+      "unit_name": "ConfirmDialogMixin.dispatch",
+      "boundary_vars": [
+        "`response.status_code`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-111",
+      "unit_name": "Event.clean",
+      "boundary_vars": [
+        "date_from vs date_to"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-112",
+      "unit_name": "Event.named_plugin_locales",
+      "boundary_vars": [
+        "`register_locales.send(sender=self)`"
+      ],
+      "tc_total": 4,
+      "n_bien": 1,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-114",
+      "unit_name": "custom_domain_points_to_site",
+      "boundary_vars": [
+        "so khớp"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-116",
+      "unit_name": "collect_signal",
+      "boundary_vars": [
+        "`signal` (kết quả `send_robust(**kwargs)`)"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-117",
+      "unit_name": "ReviewAssignmentForm.__init__",
+      "boundary_vars": [
+        "reviewers",
+        "đội reviewer của event"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-118",
+      "unit_name": "LanguageWidgetMixin.optgroups",
+      "boundary_vars": [
+        "`self.choices`",
+        "`value`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-125",
+      "unit_name": "copy_slot",
+      "boundary_vars": [
+        "`slot._meta.fields`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-126",
+      "unit_name": "QuestionOrgaForm.__init__",
+      "boundary_vars": [
+        "`event.submission_types.count()`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-128",
+      "unit_name": "draw_schedule_list",
+      "boundary_vars": [
+        "`data`"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-130",
+      "unit_name": "UserTokenAuthentication.authenticate_credentials",
+      "boundary_vars": [
+        "`token.last_used` (so với `timestamp - 1 phút`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-133",
+      "unit_name": "SubmissionSerializer.get_resources",
+      "boundary_vars": [
+        "resource.link (khóa sắp xếp)"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-138",
+      "unit_name": "BaseCfPStep.get_prev_applicable",
+      "boundary_vars": [
+        "`self._previous` (chuỗi bước trước) & `is_applicable(request)`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-139",
+      "unit_name": "FormFlowStep.get_files",
+      "boundary_vars": [
+        "`self.cfp_session[\"files\"][self.identifier]`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-140",
+      "unit_name": "InfoStep.is_valid",
+      "boundary_vars": [
+        "`self.request.POST`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-143",
+      "unit_name": "check_admin_email",
+      "boundary_vars": [
+        "settings.ADMINS (số phần tử)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-146",
+      "unit_name": "CssWidget.get_context",
+      "boundary_vars": [
+        "`attrs[\"id\"]` (trong `context[\"widget\"][\"attrs\"]`)",
+        "`subwidgets` & `self.widgets_names`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-147",
+      "unit_name": "GroupedSelectMultiple.optgroups",
+      "boundary_vars": [
+        "`self.choices`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-154",
+      "unit_name": "remap_filters",
+      "boundary_vars": [
+        "`filters`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-156",
+      "unit_name": "FunctionOrderMixin.apply_function_ordering",
+      "boundary_vars": [
+        "`self.order_function_lookup`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-160",
+      "unit_name": "filters_to_querydict",
+      "boundary_vars": [
+        "filters"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-161",
+      "unit_name": "PretalxTable.configuration_form",
+      "boundary_vars": [
+        "`self.available_columns`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-163",
+      "unit_name": "error_view",
+      "boundary_vars": [
+        "status_code"
+      ],
+      "tc_total": 8,
+      "n_bien": 5,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-167",
+      "unit_name": "apply_timezone_edit",
+      "boundary_vars": [
+        "`event.wip_schedule.talks` (số slot có `start != None`)",
+        "chênh lệch múi giờ (`old_event.tz` so với `event.tz`)"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-170",
+      "unit_name": "send_outbox_mails",
+      "boundary_vars": [
+        "`mail_pks` (số mail `DRAFT` khớp trong `event.queued_mails`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-171",
+      "unit_name": "delivery_text",
+      "boundary_vars": [
+        "`mail.event.mail_settings[\"signature\"]`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-175",
+      "unit_name": "QuestionView.post",
+      "boundary_vars": [
+        "`request.POST.get(\"order\")`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-177",
+      "unit_name": "DashboardEventListView.get_context_data",
+      "boundary_vars": [
+        "`self.queryset` (phân loại theo `event.date_to` so với `now().date()`)"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-178",
+      "unit_name": "EventDashboardView.get_plugin_tiles",
+      "boundary_vars": [
+        "`dashboard_tile.send_robust` responses"
+      ],
+      "tc_total": 4,
+      "n_bien": 1,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-179",
+      "unit_name": "MailDelete.post",
+      "boundary_vars": [
+        "`self.queryset` (số lượng mail `mail_count`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-182",
+      "unit_name": "ReviewSubmission.post",
+      "boundary_vars": [
+        "session['<slug>_ignored_reviews']"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-186",
+      "unit_name": "SpeakerInviteForm.clean",
+      "boundary_vars": [
+        "`data[\"subject\"]` (từ `super().clean()`)",
+        "`data[\"text\"]` (từ `super().clean()`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-188",
+      "unit_name": "UserApiToken.get_endpoint_permissions_display",
+      "boundary_vars": [
+        "`self.endpoints`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-191",
+      "unit_name": "TalkSlot.id_suffix",
+      "boundary_vars": [
+        "`all_slots` (danh sách `TalkSlot` cùng `(submission_id, schedule_id)` sắp theo `start`)"
+      ],
+      "tc_total": 4,
+      "n_bien": 1,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-192",
+      "unit_name": "question_answer_summary",
+      "boundary_vars": [
+        "`question.answers` (sau lọc theo `talks`, `speakers`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-194",
+      "unit_name": "SubmissionCard.draw",
+      "boundary_vars": [
+        "submission.title (độ dài sau escape)",
+        "submission.abstract",
+        "submission.notes"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-195",
+      "unit_name": "ReviewCountFilter.filter",
+      "boundary_vars": [
+        "`value` (unpack `low, high`)",
+        "`low` (phần tử 1 của `value`)",
+        "`high` (phần tử 2 của `value`, so với `self.max_count`)"
+      ],
+      "tc_total": 6,
+      "n_bien": 3,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-196",
+      "unit_name": "SubmissionInfoForm.save",
+      "boundary_vars": [
+        "`self.default_values`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-197",
+      "unit_name": "CfP.copy_data_from",
+      "boundary_vars": [
+        "`skip_attributes`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-198",
+      "unit_name": "Review.display_score",
+      "boundary_vars": [
+        "`self.score`"
+      ],
+      "tc_total": 6,
+      "n_bien": 2,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-201",
+      "unit_name": "event_speaker_urls",
+      "boundary_vars": [
+        "`event.speakers`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-203",
+      "unit_name": "ScheduleMixin.dispatch",
+      "boundary_vars": [
+        "`request.GET.get(\"version\")`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-205",
+      "unit_name": "ScheduleNoJsView.get_schedule_data",
+      "boundary_vars": [
+        "`ScheduleData(...).data`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-206",
+      "unit_name": "SpeakerList.get_queryset",
+      "boundary_vars": [
+        "`self.request.GET.get(\"q\")`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-226",
+      "unit_name": "RequestRequire.get_help_text",
+      "boundary_vars": [
+        "min_length",
+        "max_length"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-229",
+      "unit_name": "SubmissionsListView.drafts",
+      "boundary_vars": [
+        "Danh sách bản nháp trả về từ truy vấn"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-234",
+      "unit_name": "NamespacedCache.get_many",
+      "boundary_vars": [
+        "`keys`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-235",
+      "unit_name": "check_postgres_version_deploy",
+      "boundary_vars": [
+        "`app_configs`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-236",
+      "unit_name": "url_info",
+      "boundary_vars": [
+        "`request.resolver_match`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-243",
+      "unit_name": "I18nMarkdownTextarea.format_output",
+      "boundary_vars": [
+        "`rendered_widgets`"
+      ],
+      "tc_total": 3,
+      "n_bien": 2,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-244",
+      "unit_name": "HtmlDateInput.format_value",
+      "boundary_vars": [
+        "`value`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-245",
+      "unit_name": "HtmlDateTimeInput.format_value",
+      "boundary_vars": [
+        "`value`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-246",
+      "unit_name": "settings_keys",
+      "boundary_vars": [
+        "số form"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-247",
+      "unit_name": "Command.build_cfp_stage",
+      "boundary_vars": [
+        "Input [self] → target_talk_submissions (random_int 40..65)",
+        "Input [self] → target_workshop_submissions (13..20)",
+        "Input [self] → target_speaker_count",
+        "event.cfp.deadline so với now()",
+        "số lần thêm speaker phụ (random_int 5..15)"
+      ],
+      "tc_total": 6,
+      "n_bien": 4,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-248",
+      "unit_name": "prompt_nonempty",
+      "boundary_vars": [
+        "dữ liệu nhập từ `input()`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-249",
+      "unit_name": "Command.handle",
+      "boundary_vars": [
+        "`options[\"email\"]`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-253",
+      "unit_name": "drop_sensitive_keys",
+      "boundary_vars": [
+        "độ sâu lồng"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-258",
+      "unit_name": "ActionsColumn.__init__",
+      "boundary_vars": [
+        "`actions`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-259",
+      "unit_name": "JSONSerializer.render",
+      "boundary_vars": [
+        "`table` (`export_column_names()`, `as_values()`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-260",
+      "unit_name": "MultiChoiceFilter.get_widget",
+      "boundary_vars": [
+        "`self.choices`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-263",
+      "unit_name": "ObjectTypeFilter.get_choices",
+      "boundary_vars": [
+        "`self.event`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-264",
+      "unit_name": "QuestionColumnMixin.get_questions",
+      "boundary_vars": [
+        "`user`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-265",
+      "unit_name": "PretalxTable.as_values",
+      "boundary_vars": [
+        "số dòng"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-266",
+      "unit_name": "PretalxTable.configure_export",
+      "boundary_vars": [
+        "`columns`",
+        "`ordering`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-267",
+      "unit_name": "resolve_choices",
+      "boundary_vars": [
+        "`value`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-268",
+      "unit_name": "form_field_choices",
+      "boundary_vars": [
+        "`field`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-285",
+      "unit_name": "LargeResultSetPage.end_index",
+      "boundary_vars": [
+        "`self.object_list`",
+        "`self.start_index()`"
+      ],
+      "tc_total": 4,
+      "n_bien": 1,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-287",
+      "unit_name": "create_organiser_with_team",
+      "boundary_vars": [
+        "`users`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-290",
+      "unit_name": "remove_team_member",
+      "boundary_vars": [
+        "`member.api_tokens` (tập token hoạt động khớp `all_events=True` hoặc `limit_events__in=team.events`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-294",
+      "unit_name": "validate_event_slug_permitted",
+      "boundary_vars": [
+        "`value`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-296",
+      "unit_name": "clean_cached_files",
+      "boundary_vars": [
+        "Tập `CachedFile` hết hạn (`expires < now()`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-298",
+      "unit_name": "validate_team_has_permission",
+      "boundary_vars": [
+        "`data`"
+      ],
+      "tc_total": 5,
+      "n_bien": 3,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-302",
+      "unit_name": "deliver_payload",
+      "boundary_vars": [
+        "to (sau filter_recipients)"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-304",
+      "unit_name": "WriteTeamsMailForm.__init__",
+      "boundary_vars": [
+        "`reviewer_teams` (`event_reviewer_teams(self.event)`)",
+        "`other_teams` (`self.event.teams.exclude(is_reviewer=True)`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 2,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-305",
+      "unit_name": "WriteSessionMailForm.__init__",
+      "boundary_vars": [
+        "`event.locales`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-306",
+      "unit_name": "WriteSessionMailForm.speaker_only_recipients",
+      "boundary_vars": [
+        "`cleaned_data[\"speakers\"]`",
+        "`cleaned_data[\"submissions\"]`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-307",
+      "unit_name": "MailTemplate.clean",
+      "boundary_vars": [
+        "`self.text`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-308",
+      "unit_name": "ReviewerForProposalForm.__init__",
+      "boundary_vars": [
+        "`self.submissions`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-310",
+      "unit_name": "add_html_below_session_pages",
+      "boundary_vars": [
+        "display_settings['texts']['agenda_session_below']"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-311",
+      "unit_name": "can_view_speaker_names",
+      "boundary_vars": [
+        "đội reviewer của user trong event"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-313",
+      "unit_name": "OutboxMailTable.value_to_recipients",
+      "boundary_vars": [
+        "`record.to_speakers.all()`",
+        "`record.to`"
+      ],
+      "tc_total": 4,
+      "n_bien": 1,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-314",
+      "unit_name": "OutboxMailTable.value_template_role",
+      "boundary_vars": [
+        "`record.template.role`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-316",
+      "unit_name": "SpeakerTable.get_visible_submissions",
+      "boundary_vars": [
+        "self.paginated_rows"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-317",
+      "unit_name": "SubmissionValuesMixin.column_prefetches",
+      "boundary_vars": [
+        "columns"
+      ],
+      "tc_total": 3,
+      "n_bien": 2,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-319",
+      "unit_name": "ReviewTable.submissions_reviewed",
+      "boundary_vars": [
+        "self.request_user"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-320",
+      "unit_name": "TableExportTable.count_filters",
+      "boundary_vars": [
+        "record.filters"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-321",
+      "unit_name": "TestMailView.post",
+      "boundary_vars": [
+        "len(settings.ADMINS)"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-327",
+      "unit_name": "CfPQuestionRemind.form_valid",
+      "boundary_vars": [
+        "form.get_speakers(...)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-330",
+      "unit_name": "AccessCodeView.get_context_data",
+      "boundary_vars": [
+        "state của submission dùng access code"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-338",
+      "unit_name": "TableExportView.table_picker_form",
+      "boundary_vars": [
+        "choices"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-340",
+      "unit_name": "ComposeMailBaseView.handle_task_success",
+      "boundary_vars": [
+        "`result` (`render_failures = result.get(\"render_failures\", 0)`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-344",
+      "unit_name": "TeamView.perform_delete",
+      "boundary_vars": [
+        "`warnings` (từ `check_access_permissions(self.request.organiser)`)"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-345",
+      "unit_name": "TeamMemberDelete.post",
+      "boundary_vars": [
+        "số warnings"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-350",
+      "unit_name": "SubmissionViewMixin.submission_comment_count",
+      "boundary_vars": [
+        "`self.submission.pk`",
+        "`self.submission.comments.count()`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-357",
+      "unit_name": "SubmissionStats.raw_submission_timeline_data",
+      "boundary_vars": [
+        "`self.submissions`",
+        "Tập bản ghi `ActivityLog` khớp (số ngày khác nhau theo `event.tz`)"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-368",
+      "unit_name": "SpeakerProfile.get_display_name",
+      "boundary_vars": [
+        "`self.name`",
+        "`self.user` / `self.user.name`"
+      ],
+      "tc_total": 4,
+      "n_bien": 2,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-370",
+      "unit_name": "User.clean",
+      "boundary_vars": [
+        "`self.email`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-371",
+      "unit_name": "User.delete_files",
+      "boundary_vars": [
+        "`self.pictures.all()`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-376",
+      "unit_name": "Schedule.previous_schedule",
+      "boundary_vars": [
+        "self.published"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-377",
+      "unit_name": "cfp_deadlines",
+      "boundary_vars": [
+        "`submission_types_by_deadline(event)`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-378",
+      "unit_name": "annotate_requires_signup",
+      "boundary_vars": [
+        "`target`"
+      ],
+      "tc_total": 2,
+      "n_bien": 1,
+      "n_can_bien": 1,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-381",
+      "unit_name": "replace_question_options",
+      "boundary_vars": [
+        "`options_data`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-382",
+      "unit_name": "delete_review",
+      "boundary_vars": [
+        "`review.answers.all()`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-384",
+      "unit_name": "ReviewScoreCategoryForm.get_label_fields",
+      "boundary_vars": [
+        "`self.label_fields`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-389",
+      "unit_name": "ReviewPhase.clean",
+      "boundary_vars": [
+        "`self.start`",
+        "`self.end`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-392",
+      "unit_name": "Submission.integer_uuid",
+      "boundary_vars": [
+        "độ dài code",
+        "giá trị mỗi ký tự (chỉ số)"
+      ],
+      "tc_total": 7,
+      "n_bien": 3,
+      "n_can_bien": 4,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-394",
+      "unit_name": "Submission.does_accept_feedback",
+      "boundary_vars": [
+        "`self.slot.start`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    },
+    {
+      "uid": "V2-396",
+      "unit_name": "Submission.signup_places_left",
+      "boundary_vars": [
+        "`self.effective_signup_capacity`",
+        "`self.confirmed_signup_count`"
+      ],
+      "tc_total": 5,
+      "n_bien": 2,
+      "n_can_bien": 3,
+      "has_both_sides_ratio": false
+    },
+    {
+      "uid": "V2-397",
+      "unit_name": "is_speaker",
+      "boundary_vars": [
+        "`obj`"
+      ],
+      "tc_total": 3,
+      "n_bien": 1,
+      "n_can_bien": 2,
+      "has_both_sides_ratio": true
+    }
+  ]
+}

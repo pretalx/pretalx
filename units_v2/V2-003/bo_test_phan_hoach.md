@@ -3,6 +3,14 @@
 - Source File: `src/pretalx/person/interfaces/forms/profile.py` (dòng 31–150)
 - Test File: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U001_SpeakerProfileForm___init.py`
 
+
+## Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+
+- **Biến đầu vào được kiểm thử** (chỉ xét tham số truyền vào / trạng thái `self`/`request` đầu vào, **không** xét biến cục bộ trong thân hàm): `is_orga & số named_locales`, `Input [self, event, name, with_email, essential_only, is_orga] → instance`, `with_email & essential_only`, `Input [self, event, name, with_email, essential_only, is_orga] → fallback locale (user.locale thuộc event.locales)`, `tên khởi tạo`, `field_configuration`, `gợi ý biography`, `is_orga với internal_notes`, `bound & lỗi availabilities`, `read_only`.
+- **Phương pháp kết hợp**: **Phân hoạch tương đương yếu (Weak Robust ECT)** kết hợp **Biên mạnh (Robust BVA)** dùng chung giá trị chuẩn **`Norm`** (giá trị an toàn ở giữa miền hợp lệ cho mỗi biến nền).
+- **Cách chọn giá trị trong bộ Phân hoạch**: mỗi vùng hợp lệ chọn 1 giá trị đại diện nằm **ở giữa vùng** (tránh biên) và xuất hiện **ít nhất 1 lần**; mỗi vùng không hợp lệ được kiểm thử riêng lẻ với các biến còn lại giữ **`Norm`** (Single-Fault / OFAT).
+- **Liên kết với bộ test Biên mạnh**: các biến có biên (`is_orga & số named_locales`) được kiểm thử ranh giới `{B - ε, B, B + ε}` tại `bo_test_bien.md`.
+
 ## 1. Bảng Phân hoạch (Equivalence Partitioning)
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |

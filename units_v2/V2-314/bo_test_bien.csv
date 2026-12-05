@@ -1,3 +1,9 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`record.template.role`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `len(role)`: 0 (`""""`), 1 (`""a""`)",Xét biên mạnh (OFAT)
+`record.template`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-314-BB-05,OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,Biên,"len(record.template.role) = 0 ("""", P1)","record.template = SimpleNamespace(role="""")",value_template_role(record),Trả về None,Đúng như kết quả mong đợi,Pass
 V2-314-BB-06,OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,Cận biên,"len(record.template.role) = 1 (""a"", 0 + 1, P2)","record.template = SimpleNamespace(role=""a"")",value_template_role(record),"Trả về ""a""",Đúng như kết quả mong đợi,Pass

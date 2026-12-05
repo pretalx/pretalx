@@ -1,3 +1,9 @@
+"""V2-035 (orga_events) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: request.path, phản hồi signal nav_event, request.user, request.event, request.path so với nav_settings[*]['url'], event.custom_domain, quyền + event.is_public, request.session['child_session_<pk>'] (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U035 (orga_events) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

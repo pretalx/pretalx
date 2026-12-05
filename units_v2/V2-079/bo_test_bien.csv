@@ -1,3 +1,9 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+từng giá trị trong style[key] (tách bởi ' '),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số chữ số trước đơn vị (regex \d{0,2}\.?\d{0,2}): 4 chữ số (9999px) hợp lệ, 5 chữ số (10000px) không hợp lệ",Xét biên mạnh (OFAT)
+key,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U187-BB-07,validate_key,src/pretalx/common/text/css.py,Biên,"từng giá trị trong style[key] (tách bởi ' '): 4 chữ số (max, P2)",style={'padding':'9999px'},"validate_key(key='padding', style=style)",Trả về None,Đúng như kết quả mong đợi,Pass
 U187-BB-08,validate_key,src/pretalx/common/text/css.py,Cận biên,"từng giá trị trong style[key] (tách bởi ' '): 5 chữ số (max+1, P3)",style={'padding':'10000px'},"validate_key(key='padding', style=style)",ValidationError '“10000px” is not allowed as attribute of “padding”',Đúng như kết quả mong đợi,Pass

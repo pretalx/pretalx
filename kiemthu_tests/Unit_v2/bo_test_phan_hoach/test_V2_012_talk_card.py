@@ -1,3 +1,9 @@
+"""V2-012 (talk_card) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: talk.duration (phút) -> height=duration//5-1, số dòng tiêu đề sau wrap (text_width=col_width-4), talk & col_width (độ dài title so với chiều cao ô), độ dài speaker_str so với cutoff, talk.submission (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U039 (talk_card) — Bộ test Phân hoạch
 import datetime as dt
 from types import SimpleNamespace

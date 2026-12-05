@@ -1,3 +1,9 @@
+"""V2-095 (submissions_for_reviewer) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `user.is_anonymous`, `user.get_permissions_for_event(event)`, `event.active_review_phase`, `user.get_reviewer_tracks(event)` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-095 (submissions_for_reviewer) — Bộ test Hộp đen (Phân hoạch)
 from types import SimpleNamespace
 from unittest.mock import MagicMock

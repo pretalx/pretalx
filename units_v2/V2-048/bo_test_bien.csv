@@ -1,5 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`nodelist`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `nodelist` (0, 1, 2); độ dài `node.child_nodelists` (0, 1, 2)",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-048-BB-06,find_slots,src/pretalx/common/components.py,Biên,nodelist độ dài 0 ([]),—,nodelist=[],":[ ]",Đúng như kết quả mong đợi,Pass
+V2-048-BB-06,find_slots,src/pretalx/common/components.py,Biên,nodelist độ dài 0 ([]),—,nodelist=[],:[ ],Đúng như kết quả mong đợi,Pass
 V2-048-BB-07,find_slots,src/pretalx/common/components.py,Cận biên,nodelist độ dài 1,s1 là SlotNode,nodelist=[s1],[s1],Đúng như kết quả mong đợi,Pass
 V2-048-BB-08,find_slots,src/pretalx/common/components.py,Cận biên,nodelist độ dài 2,"s1, s2 là SlotNode","nodelist=[s1, s2]","[s1, s2]",Đúng như kết quả mong đợi,Pass
 V2-048-BB-09,find_slots,src/pretalx/common/components.py,Biên,node.child_nodelists độ dài 0 (()),node thường có child_nodelists=(),nodelist=[node],[],Đúng như kết quả mong đợi,Pass

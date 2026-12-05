@@ -9,7 +9,7 @@ Dựng từ [reports/unitv2/unitv2_400.csv](../reports/unitv2/unitv2_400.csv) (1
 | Mã v2 | Unit | Tầng | V(G) | Phân hoạch | Biên/Cận biên | Độ phủ C2 | Hồ sơ |
 |---|---|---|---:|---:|---:|---:|---|
 | V2-001 | `copy_event_data` | V(G) 5+ | 21 | 3 TC | 3 TC | 40/40 (100%) | [Mở](./V2-001/) |
-| V2-002 | `SubmissionOrgaForm.__init__` | V(G) 5+ | 18 | 7 TC | 4 TC | 34/34 (100%) | [Mở](./V2-002/) |
+| V2-002 | `SubmissionOrgaForm.__init__` | V(G) 5+ | 18 | 7 TC | 6 TC | 34/34 (100%) | [Mở](./V2-002/) |
 | V2-003 | `SpeakerProfileForm.__init__` | V(G) 5+ | 16 | 4 TC | 2 TC | 30/30 (100%) | [Mở](./V2-003/) |
 | V2-004 | `merge_speaker_profiles` | V(G) 5+ | 15 | 4 TC | — | 28/28 (100%) | [Mở](./V2-004/) |
 | V2-005 | `activitylog_object_parts` | V(G) 5+ | 14 | 15 TC | — | 26/26 (100%) | [Mở](./V2-005/) |

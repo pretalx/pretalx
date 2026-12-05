@@ -1,3 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`event.locales`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`len(event.locales)`: 0 (dưới biên), 1 (biên ngưỡng `> 1`), 2 (cận biên `1 + 1`)",Xét biên mạnh (OFAT)
+`filtered_submissions`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+`has_filters`,bool,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-305-BB-03,WriteSessionMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Cận biên,"len(event.locales) = 0 (1 - 1, P1)","event.locales = [], subject.help_text = """" ban đầu","WriteSessionMailForm.__init__(form, event=event)","subject.help_text == """" (không gán hướng dẫn đa ngôn ngữ)",Đúng như kết quả mong đợi,Pass
 V2-305-BB-04,WriteSessionMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Biên,"len(event.locales) = 1 (biên ngưỡng > 1, P1)","event.locales = [""en""], subject.help_text = """" ban đầu","WriteSessionMailForm.__init__(form, event=event)","subject.help_text == """" (không gán hướng dẫn đa ngôn ngữ)",Đúng như kết quả mong đợi,Pass

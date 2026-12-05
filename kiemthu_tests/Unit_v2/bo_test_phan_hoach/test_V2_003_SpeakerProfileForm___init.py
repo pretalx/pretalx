@@ -1,3 +1,9 @@
+"""V2-003 (SpeakerProfileForm.__init__) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: is_orga & số named_locales, Input [self, event, name, with_email, essential_only, is_orga] → instance, with_email & essential_only, Input [self, event, name, with_email, essential_only, is_orga] → fallback locale (user.locale thuộc event.locales), tên khởi tạo, field_configuration, gợi ý biography, is_orga với internal_notes, bound & lỗi availabilities, read_only (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U001 (SpeakerProfileForm.__init__) — Bộ test Phân hoạch
 import pytest
 from pretalx.person.interfaces.forms.profile import (

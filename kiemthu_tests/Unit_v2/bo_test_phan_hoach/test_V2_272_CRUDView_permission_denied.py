@@ -1,3 +1,9 @@
+"""V2-272 (CRUDView.permission_denied) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: self.request.event, self.request.user.is_anonymous, self.request.resolver_match.namespaces (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-272 (CRUDView.permission_denied) — Bộ test Phân hoạch
 from types import SimpleNamespace
 

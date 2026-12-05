@@ -1,3 +1,12 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+reply_to (tham số),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số địa chỉ: 0, 1, 2",Xét biên mạnh (OFAT)
+event,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+mail_settings['smtp_use_custom'] / mail_from,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+mail_settings['reply_to'],int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+event.email,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U078-BB-07,resolve_envelope,src/pretalx/mail/domain/smtp.py,Biên,reply_to 0 địa chỉ; event P1,-,"resolve_envelope(None, None)",reply_to == [],Đúng như kết quả mong đợi,Pass
 U078-BB-08,resolve_envelope,src/pretalx/mail/domain/smtp.py,Cận biên,reply_to str 2 địa chỉ có phần rỗng,-,"resolve_envelope(E, 'a@x.org,,b@y.org')","reply_to==['a@x.org','b@y.org']",Đúng như kết quả mong đợi,Pass

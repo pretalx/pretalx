@@ -1,3 +1,9 @@
+"""V2-065 (update_token_events) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: token.user.get_events_with_any_permission(), token.limit_events so với permitted (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 # V2-065 (update_token_events) — Bộ test Giá trị biên & Cận biên (BVA)
 from datetime import datetime, timezone
 from types import SimpleNamespace

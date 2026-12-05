@@ -1,3 +1,9 @@
+"""V2-020 (FormLoggingMixin.form_valid) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: skip_logging, Input [self, form, skip_logging] → _has_super (lớp cha có form_valid), self.object, Input [self, form, skip_logging] → action / permission_action, form.has_changed(), object.log_action (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U062 (FormLoggingMixin.form_valid) — Bộ test Phân hoạch
 from types import SimpleNamespace
 from unittest.mock import MagicMock

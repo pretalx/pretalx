@@ -1,3 +1,9 @@
+"""V2-098 (Submission.signup_status) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.effective_signup_capacity`, `self.confirmed_signup_count`, `self._annotated_signup_status`, `self.event.get_feature_flag("attendee_signup")`, `self.requires_signup` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-098 (Submission.signup_status) — Bộ test Hộp đen (Phân hoạch)
 from types import SimpleNamespace
 from unittest.mock import MagicMock

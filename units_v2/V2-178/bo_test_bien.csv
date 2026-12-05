@@ -1,5 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`dashboard_tile.send_robust` responses,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số lượng response: 0, 1, 2; độ dài list response: 0 (`[]`), 1 (`[t1]`)",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Technique,Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-178-BB-05,Biên,"số receiver = 0 (min=0)","self.request.event = ev","send_robust trả về []","Trả về []",Đúng như kết quả mong đợi,Pass
-V2-178-BB-06,Cận biên,"số receiver = 1 (min+1), response là list rỗng (len=0)","self.request.event = ev","send_robust trả về [(""r1"", [])]","Trả về []",Đúng như kết quả mong đợi,Pass
-V2-178-BB-07,Cận biên,"số receiver = 1 (min+1), response là list 1 phần tử (len=1)","self.request.event = ev","send_robust trả về [(""r1"", [{""t"": 1}])]","Trả về [{""t"": 1}]",Đúng như kết quả mong đợi,Pass
-V2-178-BB-08,Cận biên,"số receiver = 2 (min+2)","self.request.event = ev","send_robust trả về [(""r1"", {""t"": 1}), (""r2"", [{""t"": 2}])]","Trả về [{""t"": 1}, {""t"": 2}]",Đúng như kết quả mong đợi,Pass
+V2-178-BB-05,Biên,số receiver = 0 (min=0),self.request.event = ev,send_robust trả về [],Trả về [],Đúng như kết quả mong đợi,Pass
+V2-178-BB-06,Cận biên,"số receiver = 1 (min+1), response là list rỗng (len=0)",self.request.event = ev,"send_robust trả về [(""r1"", [])]",Trả về [],Đúng như kết quả mong đợi,Pass
+V2-178-BB-07,Cận biên,"số receiver = 1 (min+1), response là list 1 phần tử (len=1)",self.request.event = ev,"send_robust trả về [(""r1"", [{""t"": 1}])]","Trả về [{""t"": 1}]",Đúng như kết quả mong đợi,Pass
+V2-178-BB-08,Cận biên,số receiver = 2 (min+2),self.request.event = ev,"send_robust trả về [(""r1"", {""t"": 1}), (""r2"", [{""t"": 2}])]","Trả về [{""t"": 1}, {""t"": 2}]",Đúng như kết quả mong đợi,Pass

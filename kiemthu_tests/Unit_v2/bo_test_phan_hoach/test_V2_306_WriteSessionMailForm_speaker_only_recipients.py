@@ -1,3 +1,9 @@
+"""V2-306 (WriteSessionMailForm.speaker_only_recipients) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `cleaned_data["speakers"]`, `cleaned_data["submissions"]`, `self.cleaned_data`, `self.has_filters` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-306 (WriteSessionMailForm.speaker_only_recipients) — Bộ test Phân hoạch (Equivalence Partitioning)
 from types import SimpleNamespace
 

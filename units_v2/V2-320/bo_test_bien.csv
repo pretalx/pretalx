@@ -1,4 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+record.filters,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `len(record.filters)`: 0, 1, 2",Xét biên mạnh (OFAT)
+record.table_class,int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-320-BB-05,TableExportTable.count_filters,src/pretalx/orga/tables/table_export.py,Biên,"len(record.filters) = 0 ({})",record.filters = {},"TableExportTable.count_filters(self_gia, record)","0, không gọi get_filter_defaults",Đúng như kết quả mong đợi,Pass
-V2-320-BB-06,TableExportTable.count_filters,src/pretalx/orga/tables/table_export.py,Cận biên,"len(record.filters) = 1 (min+1, 1 filter khác mặc định)","defaults = {}; record.filters = {'state': 'accepted'}","TableExportTable.count_filters(self_gia, record)",1,Đúng như kết quả mong đợi,Pass
-V2-320-BB-07,TableExportTable.count_filters,src/pretalx/orga/tables/table_export.py,Cận biên,"len(record.filters) = 2 (2 filter khác mặc định)","defaults = {}; record.filters = {'state': 'accepted', 'track': '2'}","TableExportTable.count_filters(self_gia, record)",2,Đúng như kết quả mong đợi,Pass
+V2-320-BB-05,TableExportTable.count_filters,src/pretalx/orga/tables/table_export.py,Biên,len(record.filters) = 0 ({}),record.filters = {},"TableExportTable.count_filters(self_gia, record)","0, không gọi get_filter_defaults",Đúng như kết quả mong đợi,Pass
+V2-320-BB-06,TableExportTable.count_filters,src/pretalx/orga/tables/table_export.py,Cận biên,"len(record.filters) = 1 (min+1, 1 filter khác mặc định)",defaults = {}; record.filters = {'state': 'accepted'},"TableExportTable.count_filters(self_gia, record)",1,Đúng như kết quả mong đợi,Pass
+V2-320-BB-07,TableExportTable.count_filters,src/pretalx/orga/tables/table_export.py,Cận biên,len(record.filters) = 2 (2 filter khác mặc định),"defaults = {}; record.filters = {'state': 'accepted', 'track': '2'}","TableExportTable.count_filters(self_gia, record)",2,Đúng như kết quả mong đợi,Pass

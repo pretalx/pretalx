@@ -1,3 +1,9 @@
+"""V2-130 (UserTokenAuthentication.authenticate_credentials) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `token.last_used` (so với `timestamp - 1 phút`), `key` (tra cứu trong `model.objects.active()`), `token.user` (quyền `is_any_organiser`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 import datetime as dt
 from types import SimpleNamespace
 from unittest.mock import MagicMock

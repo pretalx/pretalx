@@ -1,3 +1,9 @@
+"""V2-036 (EventDashboardView.get_context_data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: ngày hôm nay so với event.date_from/date_to, Input [self] → talk_count / accepted_count / confirmed_count, Input [self] → submission_count, Input [self] → speaker_count, priority của tile (sắp xếp), Input [self] → can_change_settings & is_public (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U065 (EventDashboardView.get_context_data) — Bộ test Phân hoạch
 import datetime as dt
 from unittest.mock import Mock

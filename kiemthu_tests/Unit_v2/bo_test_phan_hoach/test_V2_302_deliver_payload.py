@@ -1,3 +1,9 @@
+"""V2-302 (deliver_payload) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: to (sau filter_recipients), event, backend.send_messages (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U354 (deliver_payload) — Bộ test Phân hoạch
 from smtplib import SMTPException
 from types import SimpleNamespace

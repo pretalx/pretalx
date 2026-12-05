@@ -1,3 +1,9 @@
+"""V2-238 (CssField.has_changed) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: disabled, data[0] (upload), data[1] (text) so với text của initial, data (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U269 (CssField.has_changed) — Bộ test Phân hoạch
 import datetime as dt
 import io

@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `all_slots` (danh sách `TalkSlot` cùng `(submission_id, schedule_id)` sắp theo `start`)
+# Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm)
 """V2-191 · TalkSlot.id_suffix — Bộ test Giá trị biên & Cận biên."""
 
 from types import SimpleNamespace

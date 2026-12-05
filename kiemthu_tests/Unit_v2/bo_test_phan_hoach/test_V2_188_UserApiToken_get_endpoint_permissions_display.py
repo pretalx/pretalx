@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `self.endpoints`
+# Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm)
 """V2-188 · UserApiToken.get_endpoint_permissions_display — Bộ test Phân hoạch."""
 
 from types import SimpleNamespace

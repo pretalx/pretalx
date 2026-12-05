@@ -1,3 +1,9 @@
+"""V2-037 (BulkReview.post) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: POST['_submission'], header HX-Request, ReviewForm.is_valid(), Input [self, request] → form.has_changed(), review cũ của user cho submission (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U171 (BulkReview.post) — Bộ test Phân hoạch
 import pytest
 from django.http import HttpResponse

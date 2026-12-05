@@ -1,3 +1,9 @@
+"""V2-208 (is_public_and_versioned) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `version`, `request.GET["v"]`, `request.event` (trạng thái `is_widget_visible`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-208 (is_public_and_versioned) — Bộ test Phân hoạch
 from types import SimpleNamespace
 from unittest.mock import MagicMock

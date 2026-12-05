@@ -1,3 +1,9 @@
+"""V2-089 (TalkUpdate.patch) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [self, request, event, pk] → talk (wip slot theo pk), data['start'], data['room'] / talk.room, data['end'] / data['duration'], Input [self, request, event, pk] → talk.submission, data['title'] (với break), event.cfp.request_availabilities (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U144 (TalkUpdate.patch) — Bộ test Phân hoạch
 import datetime as dt
 import json

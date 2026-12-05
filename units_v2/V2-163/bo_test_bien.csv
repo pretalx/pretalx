@@ -1,4 +1,9 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+status_code,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"399, 400, 401; 402, 403, 404, 405; 499, 500, 501; 4030, 4031, 4032",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U276-BB-05,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 4031,-,error_view(4031),Trả đúng đối tượng hàm handle_csrf_failure,Đúng như kết quả mong đợi,Pass
 U276-BB-06,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 500,-,error_view(500),Trả đúng hàm handle_500,Đúng như kết quả mong đợi,Pass
 U276-BB-07,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 400,-,error_view(400)(request),Hàm trả về gọi handle_400 với exception SuspiciousOperation; response status 400,Đúng như kết quả mong đợi,Pass

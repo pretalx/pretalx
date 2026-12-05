@@ -1,3 +1,8 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`sa[0]` (chuỗi địa chỉ IP),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"CGNAT `100.64.0.0/10`: `100.63.255.255`, `100.64.0.0`, `100.127.255.255`, `100.128.0.0`; Multicast: `223.255.255.255`, `224.0.0.0`",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-076-BB-09,should_block_access,src/pretalx/common/ssrf.py,Cận biên,"CGNAT min-1: 100.63.255.255 (ngoài 100.64.0.0/10, P6)",Không,"should_block_access((""100.63.255.255"", 80))","(False, None)",Đúng như kết quả mong đợi,Pass
 V2-076-BB-10,should_block_access,src/pretalx/common/ssrf.py,Biên,"CGNAT min: 100.64.0.0 (đầu dải 100.64.0.0/10, P5)",Không,"should_block_access((""100.64.0.0"", 80))","(True, ""Request to RFC 6598 address 100.64.0.0 blocked"")",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
+"""V2-101 (AnswerSerializer.validate) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: data['options'] – số phần tử khác nhau (len(set)), Input [self, data] → question (data hoặc fallback instance), Input [self, data] → question.variant, data['answer_file'] (đuôi file), Input [self, data] → question.allowed_file_types (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U112 (AnswerSerializer.validate) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

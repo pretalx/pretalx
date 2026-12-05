@@ -1,3 +1,9 @@
+"""V2-078 (markdown_engine) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `lines` của `BreaklessListPreprocessor.run(lines)`, Lời gọi `markdown_engine()`, `text` truyền vào `engine.reset().convert(text)` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 from pretalx.common.templatetags.rich_text import markdown_engine
 
 

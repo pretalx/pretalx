@@ -1,3 +1,9 @@
+"""V2-052 (Command.build_event) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `User.objects.filter(is_administrator=True)`, `self.fake.random_int(min=2, max=5)`, `end_stage`, `slug` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-052 (Command.build_event) — Bộ test Hộp đen: Phân hoạch
 import contextlib
 import datetime as dt

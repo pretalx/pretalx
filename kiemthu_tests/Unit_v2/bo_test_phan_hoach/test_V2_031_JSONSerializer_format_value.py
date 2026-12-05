@@ -1,3 +1,9 @@
+"""V2-031 (JSONSerializer.format_value) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `value`, `self.locale` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-031 (JSONSerializer.format_value) — Bộ test Phân hoạch
 import datetime as dt
 from decimal import Decimal

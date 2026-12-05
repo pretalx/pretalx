@@ -1,3 +1,9 @@
+"""V2-068 (get_line_parts) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: any(start/end), run1 & (start2 or end2), run2 & (start1 or end1), run1 or run2 (không start/end), không gì cả (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U101 (get_line_parts) — Bộ test Phân hoạch
 import datetime as dt
 from types import SimpleNamespace

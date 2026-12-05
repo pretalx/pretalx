@@ -1,3 +1,9 @@
+"""V2-139 (FormFlowStep.get_files) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.cfp_session["files"][self.identifier]`, `self.file_storage.open(tmp_name)` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-139 (FormFlowStep.get_files) — Bộ test Phân hoạch
 from io import BytesIO
 from types import SimpleNamespace

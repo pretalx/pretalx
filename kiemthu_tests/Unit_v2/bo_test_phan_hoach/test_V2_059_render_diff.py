@@ -1,3 +1,9 @@
+"""V2-059 (render_diff) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: threshold, old_value/new_value, markdown, nội dung (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U017 (render_diff) — Bộ test Phân hoạch
 import pytest
 from pretalx.common.templatetags.rich_text import render_markdown

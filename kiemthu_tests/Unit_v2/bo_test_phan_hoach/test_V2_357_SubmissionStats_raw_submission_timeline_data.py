@@ -1,3 +1,9 @@
+"""V2-357 (SubmissionStats.raw_submission_timeline_data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.submissions`, Tập bản ghi `ActivityLog` khớp (số ngày khác nhau theo `event.tz`), `self.request.event.tz` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-357 (SubmissionStats.raw_submission_timeline_data) — Bộ test Phân hoạch
 from datetime import datetime, timezone
 from types import SimpleNamespace

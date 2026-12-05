@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `question.answers` (sau lọc theo `talks`, `speakers`)
+# Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm)
 """V2-192 · question_answer_summary — Bộ test Giá trị biên & Cận biên."""
 
 from types import SimpleNamespace

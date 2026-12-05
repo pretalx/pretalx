@@ -1,3 +1,9 @@
+"""V2-140 (InfoStep.is_valid) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.request.POST`, `super().is_valid()`, `self._resources_enabled`, `self.resource_formset.is_valid()`, `self.set_formset_files(formset)`, `self._resources_required` & `_formset_has_resources` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-140 (InfoStep.is_valid) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

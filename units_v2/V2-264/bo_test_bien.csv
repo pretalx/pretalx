@@ -1,3 +1,9 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`user`,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`user.pk` (`int`): `0` (biên dưới falsy), `1` (cận biên dưới truthy)",Xét biên mạnh (OFAT)
+`event`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-264-BB-05,QuestionColumnMixin.get_questions,src/pretalx/common/tables/table.py,Biên,user.pk = 0 (biên dưới falsy),"Lớp con có question_target = ""submission""","get_questions(event, User(pk=0))",[] (không gọi questions_for_user),Đúng như kết quả mong đợi,Pass
 V2-264-BB-06,QuestionColumnMixin.get_questions,src/pretalx/common/tables/table.py,Cận biên,user.pk = 1 (cận biên dưới truthy),"Lớp con có question_target = ""submission"", questions_for_user stubbed","get_questions(event, User(pk=1))","Gọi questions_for_user(event, user).filter(target=""submission"") và trả về kết quả",Đúng như kết quả mong đợi,Pass

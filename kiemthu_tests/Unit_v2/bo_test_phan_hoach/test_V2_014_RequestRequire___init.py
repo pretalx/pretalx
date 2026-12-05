@@ -1,3 +1,9 @@
+"""V2-014 (RequestRequire.__init__) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: min_length / max_length, cfp.tag_limits (min,max), Input [self] → visibility của field, field có trong form, count_length_in, field 'tags' (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U061 (RequestRequire.__init__) — Bộ test Phân hoạch
 from functools import partial
 import pytest

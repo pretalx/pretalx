@@ -1,3 +1,9 @@
+"""V2-330 (AccessCodeView.get_context_data) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: state của submission dùng access code, self.action (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U371 (AccessCodeView.get_context_data) — Bộ test Phân hoạch
 import json
 from types import SimpleNamespace

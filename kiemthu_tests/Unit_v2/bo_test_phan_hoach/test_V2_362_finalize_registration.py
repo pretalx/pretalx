@@ -1,3 +1,9 @@
+"""V2-362 (finalize_registration) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `user`, `invited_email` (kết quả đối khớp lời mời), `event`, `orga` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-362 (finalize_registration) — Bộ test Phân hoạch
 from types import SimpleNamespace
 from unittest.mock import MagicMock

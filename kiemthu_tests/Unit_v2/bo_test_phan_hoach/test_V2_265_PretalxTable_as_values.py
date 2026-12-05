@@ -1,3 +1,9 @@
+"""V2-265 (PretalxTable.as_values) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: số dòng, exclude_columns, Input [self, exclude_columns] → record.code (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U138 (PretalxTable.as_values) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import django_tables2 as tables

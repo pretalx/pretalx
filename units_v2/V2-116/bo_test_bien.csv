@@ -1,3 +1,9 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`signal` (kết quả `send_robust(**kwargs)`),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số phần tử `send_robust`: 0, 1, 2; độ dài `response` khi là `list`: 0, 1, 2",Xét biên mạnh (OFAT)
+`kwargs`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-116-BB-07,collect_signal,src/pretalx/orga/context_processors.py,Biên,"số phần tử send_robust: 0 (min, vòng lặp 0 lần)",signal trả về [],"collect_signal(signal, {})",[],Đúng như kết quả mong đợi,Pass
 V2-116-BB-08,collect_signal,src/pretalx/orga/context_processors.py,Cận biên,"số phần tử send_robust: 1 (min+1, vòng lặp 1 lần)","signal trả về [('r1', 'only')]","collect_signal(signal, {})",['only'],Đúng như kết quả mong đợi,Pass

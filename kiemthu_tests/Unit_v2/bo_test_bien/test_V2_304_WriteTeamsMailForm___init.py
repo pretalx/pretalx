@@ -1,3 +1,9 @@
+"""V2-304 (WriteTeamsMailForm.__init__) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: `reviewer_teams` (`event_reviewer_teams(self.event)`), `other_teams` (`self.event.teams.exclude(is_reviewer=True)`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 # V2-304 (WriteTeamsMailForm.__init__) — Bộ test Giá trị biên & Cận biên (BVA)
 from types import SimpleNamespace
 

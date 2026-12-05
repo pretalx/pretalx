@@ -1,3 +1,9 @@
+"""V2-353 (SubmissionContent.object) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Kết quả tìm kiếm `get_object_or_404(self.get_queryset(), code__iexact=code)`, `self.request.path` (khi không tìm thấy đối tượng) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-353 (SubmissionContent.object) — Bộ test Phân hoạch (Equivalence Partitioning)
 from types import SimpleNamespace
 from unittest.mock import MagicMock

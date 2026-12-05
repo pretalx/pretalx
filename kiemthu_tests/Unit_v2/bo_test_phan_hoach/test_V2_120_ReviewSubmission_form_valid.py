@@ -1,3 +1,9 @@
+"""V2-120 (ReviewSubmission.form_valid) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: self.qform.is_valid(), self.tags_form (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U215 (ReviewSubmission.form_valid) — Bộ test Phân hoạch
 import pytest
 from django.http import HttpResponse

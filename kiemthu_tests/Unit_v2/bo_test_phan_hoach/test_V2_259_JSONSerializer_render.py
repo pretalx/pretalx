@@ -1,3 +1,9 @@
+"""V2-259 (JSONSerializer.render) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `table` (`export_column_names()`, `as_values()`), `file` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-259 (JSONSerializer.render) — Bộ test Phân hoạch
 import io
 import json

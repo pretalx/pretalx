@@ -1,3 +1,9 @@
+"""V2-050 (ProfilePictureWidget.picture_options) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [self] → event_count của từng ảnh, current_picture, user / upload_only, avatar rỗng (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U071 (ProfilePictureWidget.picture_options) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

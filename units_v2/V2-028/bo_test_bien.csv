@@ -1,3 +1,13 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`file_obj.size`,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`limit - 1`, `limit`, `limit + 1`",Xét biên mạnh (OFAT)
+`request.auth.has_any_write_permission()`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+"`request.data[""file""]`",int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+`file_obj.content_type`,str / độ dài (int),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+`file_obj.name` (phần mở rộng),int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+Nội dung ảnh (khi là `IMAGE_UPLOAD_TYPES`),date (YYYY-MM-DD),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-028-BB-09,UploadView.post,src/pretalx/api/views/upload.py,Cận biên,file_obj.size = limit - 1 (999),"FILE_UPLOAD_DEFAULT_LIMIT = 1000, PDF hợp lệ",size = 999,"Response({'id': 'file:...'}, status=201)",Đúng như kết quả mong đợi,Pass
 V2-028-BB-10,UploadView.post,src/pretalx/api/views/upload.py,Biên,"file_obj.size = limit (1000, max hợp lệ)","FILE_UPLOAD_DEFAULT_LIMIT = 1000, PDF hợp lệ",size = 1000,"Response({'id': 'file:...'}, status=201)",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
+"""V2-079 (validate_key) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: từng giá trị trong style[key] (tách bởi ' '), key (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U187 (validate_key) — Bộ test Phân hoạch
 import pytest
 from django.core.exceptions import ValidationError

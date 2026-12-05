@@ -1,3 +1,9 @@
+"""V2-078 (markdown_engine) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: `lines` của `BreaklessListPreprocessor.run(lines)` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 from pretalx.common.templatetags.rich_text import markdown_engine
 
 

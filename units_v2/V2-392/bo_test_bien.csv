@@ -1,4 +1,11 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+độ dài code,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"len: 0, 1, 5, 6, 7",Xét biên mạnh (OFAT)
+giá trị mỗi ký tự (chỉ số),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max)",Xét biên mạnh (OFAT)
+ký tự trong code,str / độ dài (int),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U309-BB-05,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,giá trị ký tự: min 'A'=0,-,code='AAAAAA',0,Đúng như kết quả mong đợi,Pass
 U309-BB-06,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,giá trị ký tự: max '0'=33,-,code='000000',34**6-1 = 1544804415 (< 2**31-1),Đúng như kết quả mong đợi,Pass
 U309-BB-07,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,độ dài: len=0 (P2),-,code='',0 (trùng với 'AAAAAA') [NGHI LỖI: không duy nhất với code rỗng/khác độ dài],XFAIL (NGHI LỖI: không duy nhất với code rỗng/khác độ dài),XFAIL

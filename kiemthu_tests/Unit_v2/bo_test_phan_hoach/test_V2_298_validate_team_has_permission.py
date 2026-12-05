@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `data`
+# Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm)
 """V2-298 · validate_team_has_permission — Bộ test Phân hoạch (Black-box)."""
 
 import pytest

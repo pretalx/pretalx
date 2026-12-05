@@ -1,3 +1,8 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`warnings` (từ `check_access_permissions(self.request.organiser)`),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số lượng phần tử vòng lặp `for`: `0` (biên), `1` và `2` (cận biên)",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-344-BB-03,TeamView.perform_delete,src/pretalx/orga/views/organiser.py,Biên,len(warnings) = 0 (vòng lặp 0 lần),check_access_permissions trả về [],view.perform_delete(),Không gọi messages.warning; gọi messages.success; trả về True,Đúng như kết quả mong đợi,Pass
 V2-344-BB-04,TeamView.perform_delete,src/pretalx/orga/views/organiser.py,Cận biên,len(warnings) = 1 (vòng lặp 1 lần),"check_access_permissions trả về [(""k1"", ""Only warning"")]",view.perform_delete(),"Gọi messages.warning đúng 1 lần với ""Only warning""; trả về True",Đúng như kết quả mong đợi,Pass

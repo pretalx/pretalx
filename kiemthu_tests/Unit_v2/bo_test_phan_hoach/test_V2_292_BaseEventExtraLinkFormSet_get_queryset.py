@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `self._queryset` (trạng thái cache trên `self`), `self.role`
+# Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm)
 """V2-292 · BaseEventExtraLinkFormSet.get_queryset — Bộ test Phân hoạch (Black-box)."""
 
 from unittest.mock import MagicMock

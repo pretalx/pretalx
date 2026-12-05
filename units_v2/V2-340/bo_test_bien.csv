@@ -1,3 +1,8 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+"`result` (`render_failures = result.get(""render_failures"", 0)`)",datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`int` bước `±1`: `0` (biên không cảnh báo), `1` (cận biên `0+1` / biên số ít), `2` (cận biên `1+1` / biên số nhiều)",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-340-BB-05,ComposeMailBaseView.handle_task_success,src/pretalx/orga/views/mails.py,Biên,"render_failures = 0 (biên không cảnh báo, P1)",Stub super().handle_task_success và messages.warning,"view.handle_task_success(request, {""render_failures"": 0})",Không gọi messages.warning,Đúng như kết quả mong đợi,Pass
 V2-340-BB-06,ComposeMailBaseView.handle_task_success,src/pretalx/orga/views/mails.py,Cận biên,"render_failures = 1 (cận biên trên của 0 / biên số ít, P2)",Stub super().handle_task_success và messages.warning,"view.handle_task_success(request, {""render_failures"": 1})","Gọi messages.warning(request, ""Could not generate one email, most likely because the session has not been scheduled yet."")",Đúng như kết quả mong đợi,Pass

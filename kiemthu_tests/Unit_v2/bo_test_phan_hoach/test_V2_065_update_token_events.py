@@ -1,3 +1,9 @@
+"""V2-065 (update_token_events) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: token.user.get_events_with_any_permission(), token.limit_events so với permitted, token.user.is_administrator, token.all_events (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-065 (update_token_events) — Bộ test Phân hoạch (Equivalence Partitioning)
 from datetime import datetime, timezone
 from types import SimpleNamespace

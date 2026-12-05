@@ -1,3 +1,9 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+Danh sách `TableExport` của `source`,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số `TableExport`: 0 (biên), 1, 2 (cận biên)",Xét biên mạnh (OFAT)
+`other` (slug sự kiện nguồn),int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-107-BVA-01,copy_table_exports,src/pretalx/common/receivers.py,Biên,len(exports) = 0,source tồn tại; exports = [],"copy_table_exports(sender=target, other='src', ...)",Thoát sớm; save() gọi 0 lần,Đúng như kết quả mong đợi,Pass
 V2-107-BVA-02,copy_table_exports,src/pretalx/common/receivers.py,Cận biên,len(exports) = 1,source tồn tại; exports = [exp1],"copy_table_exports(sender=target, other='src', ...)","Vòng lặp 1 lần; exp1.pk is None, exp1.event is target, exp1.save() gọi 1 lần",Đúng như kết quả mong đợi,Pass

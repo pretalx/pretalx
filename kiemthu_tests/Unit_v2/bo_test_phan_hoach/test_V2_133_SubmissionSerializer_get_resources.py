@@ -1,3 +1,9 @@
+"""V2-133 (SubmissionSerializer.get_resources) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: resource.link (khóa sắp xếp), context['public_resources'], resource.url, resource.is_public, expand 'resources' (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U113 (SubmissionSerializer.get_resources) — Bộ test Phân hoạch
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile

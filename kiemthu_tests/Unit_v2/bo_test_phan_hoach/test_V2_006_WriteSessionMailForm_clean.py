@@ -1,3 +1,9 @@
+"""V2-006 (WriteSessionMailForm.clean) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: cleaned_data['submissions'], cleaned_data['speakers'], event.current_schedule, has_filters, tổ hợp người nhận, managed_recipients, Input [self] → speaker.effective_email (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U013 (WriteSessionMailForm.clean) — Bộ test Phân hoạch
 import pytest
 from pretalx.mail.interfaces.forms.compose import WriteSessionMailForm

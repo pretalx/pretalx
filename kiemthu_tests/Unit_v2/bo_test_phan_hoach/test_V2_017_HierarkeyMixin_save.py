@@ -1,3 +1,9 @@
+"""V2-017 (HierarkeyMixin.save) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [self] → value = cleaned_data[name], file cũ trong settings, default_storage.delete, Input [self] → field có trong self.fields (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U070 (HierarkeyMixin.save) — Bộ test Phân hoạch
 from io import BytesIO
 from types import SimpleNamespace

@@ -1,4 +1,13 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+submission.title (độ dài sau escape),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"len=199, 200, 201",Xét biên mạnh (OFAT)
+submission.abstract,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"len=139, 140, 141",Xét biên mạnh (OFAT)
+submission.notes,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"len=140, 141",Xét biên mạnh (OFAT)
+sorted_speakers,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+ký tự đặc biệt trong text,str / độ dài (int),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U255-BB-06,SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,Biên,title: len=200 (P1),title='a'*200,card.draw(),Paragraph title text = 'a'*200 không cắt,Đúng như kết quả mong đợi,Pass
 U255-BB-07,SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,Biên,abstract: len=140 (P2),abstract='b'*140,card.draw(),Không cắt,Đúng như kết quả mong đợi,Pass
 U255-BB-08,SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,Cận biên,title: len=201 (P2),title='a'*201,card.draw(),Paragraph title = 'a'*199 + '…',Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
+"""V2-072 (parse_attributes) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: token.split_contents() (số bit thuộc tính), dạng của mỗi bit, name so với props, slots (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U131 (parse_attributes) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import pytest

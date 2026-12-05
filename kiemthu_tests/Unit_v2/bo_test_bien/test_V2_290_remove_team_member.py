@@ -1,3 +1,5 @@
+# Biến đầu vào được kiểm thử: `member.api_tokens` (tập token hoạt động khớp `all_events=True` hoặc `limit_events__in=team.events`)
+# Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm)
 """V2-290 · remove_team_member — Bộ test Giá trị biên & Cận biên (BVA)."""
 
 from types import SimpleNamespace

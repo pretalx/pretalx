@@ -1,3 +1,9 @@
+"""V2-146 (CssWidget.get_context) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `attrs["id"]` (trong `context["widget"]["attrs"]`), `subwidgets` & `self.widgets_names`, `attrs["aria-invalid"]` (trong `context["widget"]["attrs"]`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-146 (CssWidget.get_context) — Bộ test Phân hoạch
 from django import forms
 import pytest

@@ -1,3 +1,13 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+options,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số option: 0, 1, 2",Xét biên mạnh (OFAT)
+question.variant,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+answer (text),int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+boolean_answer,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+datetime answer có tz,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+answer_file,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U068-BB-14,Answer.answer_string,src/pretalx/submission/models/question.py,Biên,options: 0 (P1),Q choices,không option,'',Đúng như kết quả mong đợi,Pass
 U068-BB-15,Answer.answer_string,src/pretalx/submission/models/question.py,Cận biên,options: 2 (P2),Q multiple_choice,"options A('Red'), B('Blue')","'Red, Blue'",Đúng như kết quả mong đợi,Pass

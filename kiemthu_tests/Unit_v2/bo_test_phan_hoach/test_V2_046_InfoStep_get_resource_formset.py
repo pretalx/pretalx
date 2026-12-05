@@ -1,3 +1,9 @@
+"""V2-046 (InfoStep.get_resource_formset) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self._get_stored_resource_files()`, `self.cfp_session["data"]["info__resources"]`, `self._resources_enabled`, `submission`, `from_storage`, `self.request.method` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-046 (InfoStep.get_resource_formset) — Bộ test Hộp đen: Phân hoạch
 from types import SimpleNamespace
 import pytest

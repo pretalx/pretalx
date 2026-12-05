@@ -1,3 +1,9 @@
+"""V2-373 (get_full_notifications) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: event.current_schedule, speaker (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U302 (get_full_notifications) — Bộ test Phân hoạch
 import pytest
 from pretalx.schedule.domain.notifications import get_full_notifications

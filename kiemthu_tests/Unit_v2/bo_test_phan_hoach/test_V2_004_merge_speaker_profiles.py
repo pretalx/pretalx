@@ -1,3 +1,9 @@
+"""V2-004 (merge_speaker_profiles) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: choices[field] cho name/biography/email/locale, internal_notes, has_arrived, choices['picture'] & ảnh, choices['availability'], answers (choice question_<id>), SpeakerRole của merged (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U019 (merge_speaker_profiles) — Bộ test Phân hoạch
 import pytest
 from freezegun import freeze_time

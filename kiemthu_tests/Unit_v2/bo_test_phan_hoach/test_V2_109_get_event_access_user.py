@@ -1,3 +1,9 @@
+"""V2-109 (get_event_access_user) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `request.event_access_user`, `request.user.is_authenticated`, `request.is_orga_url`, `request.resolver_match.view_name`, `parent_session_key` trong `request.session` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-109 (get_event_access_user) — Bộ test Hộp đen: Phân hoạch
 from types import SimpleNamespace
 import pytest

@@ -1,3 +1,9 @@
+"""V2-022 (check_access_permissions) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [organiser, exclude_team] → teams có member (member_count>0), team can_change_teams, team can_create_events, team can_change_organiser_settings, organiser.events / quyền theo event, exclude_team (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U024 (check_access_permissions) — Bộ test Phân hoạch
 import pytest
 from django.core.exceptions import ValidationError

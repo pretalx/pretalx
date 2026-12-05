@@ -1,3 +1,9 @@
+"""V2-308 (ReviewerForProposalForm.__init__) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.submissions`, `self.review_mapping["submission_to_assigned_reviewers"]` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-308 (ReviewerForProposalForm.__init__) — Bộ test Phân hoạch (Equivalence Partitioning)
 from types import SimpleNamespace
 

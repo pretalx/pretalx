@@ -1,3 +1,9 @@
+"""V2-084 (CfPEditorMixin.get_step_context) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `step_id`, `step_config` (từ `self.flow.get_step_config(step_id)`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 from types import SimpleNamespace
 
 from pretalx.cfp.flow import CfPFlow

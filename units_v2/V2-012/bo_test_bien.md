@@ -3,6 +3,25 @@
 - Source File: `src/pretalx/agenda/views/ascii.py` (dòng 41–108)
 - Test File: `kiemthu_tests/Unit/bo_test_bien/test_U039_talk_card.py`
 
+
+## Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+
+- **Biến đầu vào được xét biên** (chỉ xét biến truyền vào, **không** xét biến cục bộ): `talk.duration (phút) -> height=duration//5-1`, `số dòng tiêu đề sau wrap (text_width=col_width-4)`, `talk & col_width (độ dài title so với chiều cao ô)`, `độ dài speaker_str so với cutoff`.
+- **Biến đầu vào KHÔNG xét biên** (kiểu `bool`/đối tượng/rời rạc — giữ cố định ở giá trị **`Norm`** khi chạy bộ biên): `talk.submission`.
+- **Phương pháp**: **Biên mạnh (Robust BVA)** lấy đủ mốc biên `B` và 2 cận biên `B - ε`, `B + ε` (bỏ điểm bất khả thi về cấu trúc như `len = -1`), kết hợp **Phân hoạch yếu** theo nguyên tắc **One-Factor-at-a-Time (OFAT)** — mỗi test case chỉ thay đổi **1 biến** vào vị trí biên/cận biên, tất cả các biến còn lại giữ giá trị **`Norm`**.
+
+## 1. Bảng Xác định Biến xét biên, Norm, Bước ε & Biên mạnh
+
+| Input Variable | Type & Step (`ε`) | Norm (Baseline) | Tested Boundary & Adjacent Values (`{B - ε, B, B + ε}`) | Scope Note |
+|---|---|---|---|---|
+| `talk.duration (phút) -> height=duration//5-1` | float / Decimal (2 chữ số thập phân) (`ε = 0.01`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35) | Xét biên mạnh (OFAT) |
+| `số dòng tiêu đề sau wrap (text_width=col_width-4)` | str / độ dài (int) (`ε = 1 ký tự`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1 | Xét biên mạnh (OFAT) |
+| `talk & col_width (độ dài title so với chiều cao ô)` | str / độ dài (int) (`ε = 1 ký tự`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | 2, 3, 4, 5 | Xét biên mạnh (OFAT) |
+| `độ dài speaker_str so với cutoff` | str / độ dài (int) (`ε = 1 ký tự`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20) | Xét biên mạnh (OFAT) |
+| `talk.submission` | int / số lượng phần tử | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+
+## 2. Bảng Test Case Biên & Cận biên (OFAT với Norm)
+
 | Test Case ID | Technique | Boundary | Precondition | Input | Expected Output (EO) | Actual Output | Result |
 |---|---|---|---|---|---|---|---|
 | U039-BB-06 | Biên | talk.duration (phút) -> height=duration//5-1: P1 (biên height=5 (duration=30)) | submission title='Talk', speakers 'Alice', locale 'en' | duration=30, col_width=20 | height=5, max_title_lines=1; height_after_title=4 >3 → speaker và locale ở 2 dòng riêng; tổng số dòng yield = 6 | Đúng như kết quả mong đợi | Pass |

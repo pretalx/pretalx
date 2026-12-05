@@ -1,4 +1,13 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+talk.duration (phút) -> height=duration//5-1,float / Decimal (2 chữ số thập phân) (ε = 0.01),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35)",Xét biên mạnh (OFAT)
+số dòng tiêu đề sau wrap (text_width=col_width-4),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1",Xét biên mạnh (OFAT)
+talk & col_width (độ dài title so với chiều cao ô),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"2, 3, 4, 5",Xét biên mạnh (OFAT)
+độ dài speaker_str so với cutoff,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20)",Xét biên mạnh (OFAT)
+talk.submission,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U039-BB-06,talk_card,src/pretalx/agenda/views/ascii.py,Biên,talk.duration (phút) -> height=duration//5-1: P1 (biên height=5 (duration=30)),"submission title='Talk', speakers 'Alice', locale 'en'","duration=30, col_width=20","height=5, max_title_lines=1; height_after_title=4 >3 → speaker và locale ở 2 dòng riêng; tổng số dòng yield = 6",Đúng như kết quả mong đợi,Pass
 U039-BB-07,talk_card,src/pretalx/agenda/views/ascii.py,Biên,số dòng tiêu đề sau wrap (text_width=col_width-4): P1 (biên len title=text_width=16),"duration=30, title='A'*16",col_width=20,"titlelines giữ 1 dòng nguyên 'AAAAAAAAAAAAAAAA', không có '…'",Đúng như kết quả mong đợi,Pass
 U039-BB-08,talk_card,src/pretalx/agenda/views/ascii.py,Biên,độ dài speaker_str so với cutoff: P1 (biên len speaker=cutoff=12 (gộp)),"duration=25, speaker names='ABCDEFGHIJKL' (12)",col_width=20,"speaker_str giữ nguyên 12 ký tự, không '…'",Đúng như kết quả mong đợi,Pass

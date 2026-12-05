@@ -1,3 +1,9 @@
+"""V2-115 (assert_rendered) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: subject, text, text_html (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U189 (assert_rendered) — Bộ test Phân hoạch
 import pytest
 from django.utils.safestring import mark_safe

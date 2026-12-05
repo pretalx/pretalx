@@ -1,3 +1,9 @@
+"""V2-087 (ComposeMailBaseView.get_form_kwargs) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self.form_class.base_fields` & khóa khớp trong `self.request.GET`, `"template"` trong `self.request.GET` & kết quả `MailTemplate`, `get_send_mail_exceptions(self.request)` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 from types import SimpleNamespace
 
 from pretalx.orga.views import mails as mails_views

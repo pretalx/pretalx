@@ -3,6 +3,26 @@
 - Source File: `src/pretalx/orga/views/dashboard.py` (dòng 314–466)
 - Test File: `kiemthu_tests/Unit/bo_test_bien/test_U065_EventDashboardView_get_context_data.py`
 
+
+## Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+
+- **Biến đầu vào được xét biên** (chỉ xét biến truyền vào, **không** xét biến cục bộ): `ngày hôm nay so với event.date_from/date_to`, `Input [self] → talk_count / accepted_count / confirmed_count`, `Input [self] → submission_count`, `Input [self] → speaker_count`, `priority của tile (sắp xếp)`.
+- **Biến đầu vào KHÔNG xét biên** (kiểu `bool`/đối tượng/rời rạc — giữ cố định ở giá trị **`Norm`** khi chạy bộ biên): `Input [self] → can_change_settings & is_public`.
+- **Phương pháp**: **Biên mạnh (Robust BVA)** lấy đủ mốc biên `B` và 2 cận biên `B - ε`, `B + ε` (bỏ điểm bất khả thi về cấu trúc như `len = -1`), kết hợp **Phân hoạch yếu** theo nguyên tắc **One-Factor-at-a-Time (OFAT)** — mỗi test case chỉ thay đổi **1 biến** vào vị trí biên/cận biên, tất cả các biến còn lại giữ giá trị **`Norm`**.
+
+## 1. Bảng Xác định Biến xét biên, Norm, Bước ε & Biên mạnh
+
+| Input Variable | Type & Step (`ε`) | Norm (Baseline) | Tested Boundary & Adjacent Values (`{B - ε, B, B + ε}`) | Scope Note |
+|---|---|---|---|---|
+| `ngày hôm nay so với event.date_from/date_to` | datetime (YYYY-MM-DD HH:MM:SS) (`ε = 1 giây`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | (date_from 2026-06-10, date_to 2026-06-12) today: 06-08, 06-09 (from-1), 06-10 (from), 06-11 (from+1/nom), 06-12 (to), 06-13 (to+1) | Xét biên mạnh (OFAT) |
+| `Input [self] → talk_count / accepted_count / confirmed_count` | int / số lượng phần tử (`ε = 1`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | accepted: 0, 1 | Xét biên mạnh (OFAT) |
+| `Input [self] → submission_count` | int / số lượng phần tử (`ε = 1`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | 0, 1 | Xét biên mạnh (OFAT) |
+| `Input [self] → speaker_count` | int / số lượng phần tử (`ε = 1`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | 0, 1 | Xét biên mạnh (OFAT) |
+| `priority của tile (sắp xếp)` | int / miền có thứ tự (`ε = 1`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | 0, 10, 100 | Xét biên mạnh (OFAT) |
+| `Input [self] → can_change_settings & is_public` | int / số lượng phần tử | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+
+## 2. Bảng Test Case Biên & Cận biên (OFAT với Norm)
+
 | Test Case ID | Technique | Boundary | Precondition | Input | Expected Output (EO) | Actual Output | Result |
 |---|---|---|---|---|---|---|---|
 | U065-BB-06 | Biên | ngày: 06-10 (from) | event 06-10..06-12; mock now=2026-06-10 | GET dashboard event | Không có tile đếm ngược; running_day==1; running_day_total==3 | Đúng như kết quả mong đợi | Pass |

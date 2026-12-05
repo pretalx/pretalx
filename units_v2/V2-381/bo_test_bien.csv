@@ -1,4 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`options_data`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `options_data`: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử)",Xét biên mạnh (OFAT)
+`question`,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-381-BB-04,replace_question_options,src/pretalx/submission/domain/question.py,Biên,"len(options_data) = 0 (biên dưới vòng lặp)",transaction.atomic được stub,"options_data=[]","Gọi delete() 1 lần, create() 0 lần",Đúng như kết quả mong đợi,Pass
-V2-381-BB-05,replace_question_options,src/pretalx/submission/domain/question.py,Cận biên,"len(options_data) = 1 (min + 1)",transaction.atomic được stub,"options_data=[{""answer"": ""A""}]","Gọi delete() 1 lần, create(answer=""A"") 1 lần",Đúng như kết quả mong đợi,Pass
-V2-381-BB-06,replace_question_options,src/pretalx/submission/domain/question.py,Cận biên,"len(options_data) = 2 (min + 2)",transaction.atomic được stub,"options_data=[{""answer"": ""A""}, {""answer"": ""B""}]","Gọi delete() 1 lần, create 2 lần theo đúng thứ tự ""A"", ""B""",Đúng như kết quả mong đợi,Pass
+V2-381-BB-04,replace_question_options,src/pretalx/submission/domain/question.py,Biên,len(options_data) = 0 (biên dưới vòng lặp),transaction.atomic được stub,options_data=[],"Gọi delete() 1 lần, create() 0 lần",Đúng như kết quả mong đợi,Pass
+V2-381-BB-05,replace_question_options,src/pretalx/submission/domain/question.py,Cận biên,len(options_data) = 1 (min + 1),transaction.atomic được stub,"options_data=[{""answer"": ""A""}]","Gọi delete() 1 lần, create(answer=""A"") 1 lần",Đúng như kết quả mong đợi,Pass
+V2-381-BB-06,replace_question_options,src/pretalx/submission/domain/question.py,Cận biên,len(options_data) = 2 (min + 2),transaction.atomic được stub,"options_data=[{""answer"": ""A""}, {""answer"": ""B""}]","Gọi delete() 1 lần, create 2 lần theo đúng thứ tự ""A"", ""B""",Đúng như kết quả mong đợi,Pass

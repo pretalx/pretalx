@@ -1,3 +1,9 @@
+"""V2-038 (SubmissionStateChange.form_valid) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `self._target` vs `self.object.state`, `form.cleaned_data["pending"]`, `self.object.pending_state` (khi `_target == state` và `pending=False`), Kết quả `self.do(...)`, Cặp chuyển trạng thái `(current, new_state)` & `pending_emails.exists()` (khi `pending=False`) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-038 (SubmissionStateChange.form_valid) — Bộ test Phân hoạch
 from types import SimpleNamespace
 

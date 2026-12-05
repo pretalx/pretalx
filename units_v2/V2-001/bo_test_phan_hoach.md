@@ -3,6 +3,14 @@
 - Source File: `src/pretalx/event/domain/event.py` (dòng 154–336)
 - Test File: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U002_copy_event_data.py`
 
+
+## Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+
+- **Biến đầu vào được kiểm thử** (chỉ xét tham số truyền vào / trạng thái `self`/`request` đầu vào, **không** xét biến cục bộ trong thân hàm): `event.date_from & source.date_from (chênh lệch ngày)`, `teams`, `review_phase.start/end`, `skip_attributes`, `event.rooms`, `source.rooms`, `source.settings (hierarkey)`, `source.cfp.default_type`, `source.mail_templates.is_auto_created`.
+- **Phương pháp kết hợp**: **Phân hoạch tương đương yếu (Weak Robust ECT)** kết hợp **Biên mạnh (Robust BVA)** dùng chung giá trị chuẩn **`Norm`** (giá trị an toàn ở giữa miền hợp lệ cho mỗi biến nền).
+- **Cách chọn giá trị trong bộ Phân hoạch**: mỗi vùng hợp lệ chọn 1 giá trị đại diện nằm **ở giữa vùng** (tránh biên) và xuất hiện **ít nhất 1 lần**; mỗi vùng không hợp lệ được kiểm thử riêng lẻ với các biến còn lại giữ **`Norm`** (Single-Fault / OFAT).
+- **Liên kết với bộ test Biên mạnh**: các biến có biên (`event.date_from & source.date_from (chênh lệch ngày)`, `teams`, `review_phase.start/end`) được kiểm thử ranh giới `{B - ε, B, B + ε}` tại `bo_test_bien.md`.
+
 ## 1. Bảng Phân hoạch (Equivalence Partitioning)
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |

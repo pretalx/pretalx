@@ -1,3 +1,9 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+"`question.answers` (sau lọc theo `talks`, `speakers`)",int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số lượng câu trả lời trong nhánh `FILE`: `0`, `1`, `2`",Xét biên mạnh (OFAT)
+`question.variant`,str / độ dài (int),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-192-BB-06,question_answer_summary,src/pretalx/submission/domain/queries/question.py,Biên,"len(answers) == 0 (min, nhánh FILE)","question.variant = QuestionVariant.FILE, answers = []","question_answer_summary(question=q, talks=t, speakers=s)","answer_count == 0, grouped_answers == []",Đúng như kết quả mong đợi,Pass
 V2-192-BB-07,question_answer_summary,src/pretalx/submission/domain/queries/question.py,Cận biên,"len(answers) == 1 (min+1, nhánh FILE)","question.variant = QuestionVariant.FILE, answers = [a1]","question_answer_summary(question=q, talks=t, speakers=s)","answer_count == 1, grouped_answers == [{""answer"": a1, ""count"": 1}]",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
+"""V2-237 (CssField.clean) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: value (list [upload, text]), required, _current_text (CSS hiện có), nội dung CSS (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U325 (CssField.clean) — Bộ test Phân hoạch
 import datetime as dt
 import io

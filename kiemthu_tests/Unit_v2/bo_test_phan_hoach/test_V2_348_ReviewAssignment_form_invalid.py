@@ -1,3 +1,9 @@
+"""V2-348 (ReviewAssignment.form_invalid) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `is_htmx(self.request)`, `self.request.POST.get("_field", "")` (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-348 (ReviewAssignment.form_invalid) — Bộ test Phân hoạch (Equivalence Partitioning)
 from unittest.mock import MagicMock
 

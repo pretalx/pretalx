@@ -1,4 +1,13 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+any(start/end),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số cờ True: 1, 2, 3, 4",Xét biên mạnh (OFAT)
+run1 & (start2 or end2),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+run2 & (start1 or end1),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+run1 or run2 (không start/end),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+không gì cả,str / độ dài (int),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U101-BB-06,get_line_parts,src/pretalx/agenda/views/ascii.py,Biên,any(start/end): P1 (biên số cờ True=1),-,"start1=talk, các khác None","Trả về ['┐'] (get_separator(False,False,True,False))",Đúng như kết quả mong đợi,Pass
 U101-BB-07,get_line_parts,src/pretalx/agenda/views/ascii.py,Biên,any(start/end): P1 (biên số cờ True=4),-,"end2=start2=start1=end1=talk, run1=run2=None",Trả về ['┼'] (tổng cờ >=3),Đúng như kết quả mong đợi,Pass
 U101-BB-08,get_line_parts,src/pretalx/agenda/views/ascii.py,Cận biên,any(start/end): P1 (cận biên số cờ True=2),-,"end2=talk, end1=talk, các khác None",Trả về ['┴'],Đúng như kết quả mong đợi,Pass

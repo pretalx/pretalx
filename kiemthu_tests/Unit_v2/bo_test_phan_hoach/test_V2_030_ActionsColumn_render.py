@@ -1,3 +1,9 @@
+"""V2-030 (ActionsColumn.render) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: self.actions, record.pk, quyền, condition, destructive, as_button / in_menu, table.context (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U047 (ActionsColumn.render) — Bộ test Phân hoạch
 import datetime as dt
 from decimal import Decimal

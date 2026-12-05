@@ -1,3 +1,9 @@
+"""V2-114 (custom_domain_points_to_site) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: so khớp, value, settings.SITE_HOST, custom_resolution, _resolve_host(SITE_HOST) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U165 (custom_domain_points_to_site) — Bộ test Phân hoạch
 import logging
 import pytest

@@ -3,6 +3,29 @@
 - Source File: `src/pretalx/schedule/interfaces/exporters.py` (dòng 65–147)
 - Test File: `kiemthu_tests/Unit/bo_test_bien/test_U014_ScheduleData_data.py`
 
+
+## Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+
+- **Biến đầu vào được xét biên** (chỉ xét biến truyền vào, **không** xét biến cục bộ): `số ngày event (date_to - date_from + 1)`, `talk.local_start.hour (gán về ngày trước nếu <3 và không phải date_from)`, `ngày của talk so với khoảng event`.
+- **Biến đầu vào KHÔNG xét biên** (kiểu `bool`/đối tượng/rời rạc — giữ cố định ở giá trị **`Norm`** khi chạy bộ biên): `self.with_accepted`, `self.talks_filter`, `with_resources / with_tags / flag attendee_signup`, `talk.start / talk.room`, `talk.submission & with_breaks`, `room.position`.
+- **Phương pháp**: **Biên mạnh (Robust BVA)** lấy đủ mốc biên `B` và 2 cận biên `B - ε`, `B + ε` (bỏ điểm bất khả thi về cấu trúc như `len = -1`), kết hợp **Phân hoạch yếu** theo nguyên tắc **One-Factor-at-a-Time (OFAT)** — mỗi test case chỉ thay đổi **1 biến** vào vị trí biên/cận biên, tất cả các biến còn lại giữ giá trị **`Norm`**.
+
+## 1. Bảng Xác định Biến xét biên, Norm, Bước ε & Biên mạnh
+
+| Input Variable | Type & Step (`ε`) | Norm (Baseline) | Tested Boundary & Adjacent Values (`{B - ε, B, B + ε}`) | Scope Note |
+|---|---|---|---|---|
+| `số ngày event (date_to - date_from + 1)` | date (YYYY-MM-DD) (`ε = 1 ngày`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | số ngày: 1, 2, 3 | Xét biên mạnh (OFAT) |
+| `talk.local_start.hour (gán về ngày trước nếu <3 và không phải date_from)` | datetime (YYYY-MM-DD HH:MM:SS) (`ε = 1 giây`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | hour: 02:59, 03:00, 03:01; mốc DAY_START_HOUR 04:00 | Xét biên mạnh (OFAT) |
+| `ngày của talk so với khoảng event` | date (YYYY-MM-DD) (`ε = 1 ngày`) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | date_from-1, date_from, date_to, date_to+1 | Xét biên mạnh (OFAT) |
+| `self.with_accepted` | int / số lượng phần tử | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+| `self.talks_filter` | int / số lượng phần tử | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+| `with_resources / with_tags / flag attendee_signup` | datetime (YYYY-MM-DD HH:MM:SS) | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+| `talk.start / talk.room` | datetime (YYYY-MM-DD HH:MM:SS) | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+| `talk.submission & with_breaks` | int / số lượng phần tử | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+| `room.position` | int / số lượng phần tử | Trạng thái mặc định/hợp lệ (`Norm`) | Không có biên số – chỉ phân hoạch | Giữ cố định ở `Norm` trong OFAT |
+
+## 2. Bảng Test Case Biên & Cận biên (OFAT với Norm)
+
 | Test Case ID | Technique | Boundary | Precondition | Input | Expected Output (EO) | Actual Output | Result |
 |---|---|---|---|---|---|---|---|
 | U014-BB-07 | Biên | so_ngay: 3 | Event tz Europe/Berlin, date_from=2026-06-10, date_to=2026-06-12; không talk | ScheduleData(event, schedule).data | 3 phần tử index 1..3; ngày 1 start=2026-06-10 04:00+02:00, end=2026-06-11 03:59+02:00; rooms []; first_start/last_end None | Đúng như kết quả mong đợi | Pass |

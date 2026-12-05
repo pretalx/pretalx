@@ -1,3 +1,9 @@
+"""V2-247 (Command.build_cfp_stage) — Bộ test Biên & Cận biên mạnh.
+
+Biến đầu vào được kiểm thử: Input [self] → target_talk_submissions (random_int 40..65), Input [self] → target_workshop_submissions (13..20), Input [self] → target_speaker_count, event.cfp.deadline so với now(), số lần thêm speaker phụ (random_int 5..15) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Biên mạnh (Robust BVA: {B - ε, B, B + ε}) kết hợp Phân hoạch yếu theo nguyên tắc One-Factor-at-a-Time (OFAT: chỉ thay đổi 1 biến vào biên/cận biên, các biến đầu vào khác giữ giá trị Norm).
+"""
+
 # U088 (Command.build_cfp_stage) — Bộ test Biên & Cận biên
 
 

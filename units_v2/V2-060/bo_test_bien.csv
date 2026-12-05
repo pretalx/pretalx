@@ -1,3 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`signal.send_robust(...)` responses,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"số phần tử `responses` (0, 1, 2); độ dài `response` khi là `list` (0, 1, 2)",Xét biên mạnh (OFAT)
+`self.extra_forms_signal`,int / miền có thứ tự,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+`self.request`,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-060-BB-06,FormSignalMixin.extra_forms,src/pretalx/common/views/generic.py,Biên,send_robust trả về 0 phần tử ([]),responses=[],view.extra_forms,Trả về [] (vòng lặp 0 lần),Đúng như kết quả mong đợi,Pass
 V2-060-BB-07,FormSignalMixin.extra_forms,src/pretalx/common/views/generic.py,Cận biên,send_robust trả về 1 phần tử,"responses=[(r1, ""f1"")]",view.extra_forms,"Trả về [""f1""] (vòng lặp 1 lần)",Đúng như kết quả mong đợi,Pass

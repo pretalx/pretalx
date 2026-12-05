@@ -1,4 +1,12 @@
-﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+date_from vs date_to,date (YYYY-MM-DD) (ε = 1 ngày),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"date_from = date_to-1 ngày, date_to, date_to+1 ngày",Xét biên mạnh (OFAT)
+slug,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+_state.adding,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+locale vs locales,int / số lượng phần tử,Norm (mặc định hợp lệ),Không có biên số – chỉ phân hoạch,Giữ cố định ở Norm trong OFAT
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 U120-BB-07,Event.clean,src/pretalx/event/models/event.py,Biên,date: date_from == date_to,-,date_from=date_to=2026-06-12,Không lỗi,Đúng như kết quả mong đợi,Pass
 U120-BB-08,Event.clean,src/pretalx/event/models/event.py,Cận biên,date: date_from = date_to - 1 ngày,-,"date_from=2026-06-11, date_to=2026-06-12",Không lỗi,Đúng như kết quả mong đợi,Pass
 U120-BB-09,Event.clean,src/pretalx/event/models/event.py,Cận biên,date: date_from = date_to + 1 ngày,-,"date_from=2026-06-13, date_to=2026-06-12",ValidationError {'date_from': phrases.orga.event_date_start_invalid},Đúng như kết quả mong đợi,Pass

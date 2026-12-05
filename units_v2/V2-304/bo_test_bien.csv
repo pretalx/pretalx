@@ -1,4 +1,10 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`reviewer_teams` (`event_reviewer_teams(self.event)`),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `len(reviewer_teams)`: 0 (biên rỗng), 1 (cận biên không rỗng)",Xét biên mạnh (OFAT)
+`other_teams` (`self.event.teams.exclude(is_reviewer=True)`),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"độ dài `len(other_teams)`: 0 (biên rỗng), 1 (cận biên không rỗng)",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
-V2-304-BB-05,WriteTeamsMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Biên,"len(reviewer_teams) = 0 (với len(other_teams) = 1)","reviewer_teams=[], other_teams=[O1], teams.all()=[O1]",WriteTeamsMailForm.__init__(form),"recipients.choices == [(10, ""O1"")] (không tách optgroup)",Đúng như kết quả mong đợi,Pass
-V2-304-BB-06,WriteTeamsMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Biên,"len(other_teams) = 0 (với len(reviewer_teams) = 1)","reviewer_teams=[R1], other_teams=[], teams.all()=[R1]",WriteTeamsMailForm.__init__(form),"recipients.choices == [(1, ""R1"")] (không tách optgroup)",Đúng như kết quả mong đợi,Pass
+V2-304-BB-05,WriteTeamsMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Biên,len(reviewer_teams) = 0 (với len(other_teams) = 1),"reviewer_teams=[], other_teams=[O1], teams.all()=[O1]",WriteTeamsMailForm.__init__(form),"recipients.choices == [(10, ""O1"")] (không tách optgroup)",Đúng như kết quả mong đợi,Pass
+V2-304-BB-06,WriteTeamsMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Biên,len(other_teams) = 0 (với len(reviewer_teams) = 1),"reviewer_teams=[R1], other_teams=[], teams.all()=[R1]",WriteTeamsMailForm.__init__(form),"recipients.choices == [(1, ""R1"")] (không tách optgroup)",Đúng như kết quả mong đợi,Pass
 V2-304-BB-07,WriteTeamsMailForm.__init__,src/pretalx/mail/interfaces/forms/compose.py,Cận biên,"len(reviewer_teams) = 1, len(other_teams) = 1 (0+1 ở cả hai tập)","reviewer_teams=[R1], other_teams=[O1]",WriteTeamsMailForm.__init__(form),"recipients.choices tách thành 2 optgroup: Reviewers có [(1, ""R1"")], Other teams có [(10, ""O1"")]",Đúng như kết quả mong đợi,Pass

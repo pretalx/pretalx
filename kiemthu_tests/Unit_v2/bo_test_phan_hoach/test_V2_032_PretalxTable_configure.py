@@ -1,3 +1,9 @@
+"""V2-032 (PretalxTable.configure) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: header HX-Pretalx-Print, GET ?print=, request.user.is_authenticated, GET ordering (prefixed_order_by_field), Input [self, request] → preferences đã lưu (ordering/columns/page_size) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U093 (PretalxTable.configure) — Bộ test Phân hoạch
 from types import SimpleNamespace
 import django_tables2 as tables

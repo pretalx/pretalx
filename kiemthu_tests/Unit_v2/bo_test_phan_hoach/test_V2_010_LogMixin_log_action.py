@@ -1,3 +1,9 @@
+"""V2-010 (LogMixin.log_action) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: old_data/new_data, self._state.adding / self.pk, action, data, person/orga/content_object (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U032 (LogMixin.log_action) — Bộ test Phân hoạch
 from types import SimpleNamespace
 from uuid import UUID

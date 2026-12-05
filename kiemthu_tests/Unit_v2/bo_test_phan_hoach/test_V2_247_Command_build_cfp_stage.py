@@ -1,3 +1,9 @@
+"""V2-247 (Command.build_cfp_stage) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [self] → target_talk_submissions (random_int 40..65), Input [self] → target_workshop_submissions (13..20), Input [self] → target_speaker_count, event.cfp.deadline so với now(), số lần thêm speaker phụ (random_int 5..15), Input [self] → submission_types của event (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U088 (Command.build_cfp_stage) — Bộ test Phân hoạch
 import datetime as dt
 import pytest

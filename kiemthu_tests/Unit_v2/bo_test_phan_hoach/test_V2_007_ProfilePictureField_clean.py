@@ -1,3 +1,9 @@
+"""V2-007 (ProfilePictureField.clean) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: Input [self, value, initial] → file.size (MAX_SIZE=10485760), value (kiểu), Input [self, value, initial] → action, required, current_picture, upload_only, Input [self, value, initial] → pk trong select_<pk>, Input [self, value, initial] → file (khi upload) (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # U041 (ProfilePictureField.clean) — Bộ test Phân hoạch
 import datetime as dt
 import io

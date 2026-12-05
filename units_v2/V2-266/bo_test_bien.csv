@@ -1,3 +1,9 @@
+﻿"# Bảng 1: Xác định Biến xét biên, Norm, Bước ε & Biên mạnh ({B - ε, B, B + ε})"
+Input Variable,Type & Step (ε),Norm (Baseline),"Tested Boundary & Adjacent Values ({B - ε, B, B + ε})",Scope Note
+`columns`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`len(columns)`: 0 (biên dưới, fallback), 1 (cận biên dưới)",Xét biên mạnh (OFAT)
+`ordering`,date (YYYY-MM-DD) (ε = 1 ngày),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"`len(ordering)`: 0 (biên dưới), 1 (cận biên dưới)",Xét biên mạnh (OFAT)
+
+# Bảng 2: Bảng Test Case Biên & Cận biên (OFAT với Norm)
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
 V2-266-BB-04,PretalxTable.configure_export,src/pretalx/common/tables/table.py,Biên,"len(columns) = 0, len(ordering) = 0","default_export_columns=[""code""]","configure_export([], ordering=[])","_set_columns([""code""]), _apply_ordering không được gọi",Đúng như kết quả mong đợi,Pass
 V2-266-BB-05,PretalxTable.configure_export,src/pretalx/common/tables/table.py,Cận biên,"len(columns) = 1, len(ordering) = 1","default_export_columns=[""code""], _validate_ordering trả nguyên danh sách","configure_export([""title""], ordering=[""title""])","_set_columns([""title""]), _apply_ordering được gọi với [""title""], _order_by == OrderByTuple([""title""]), _ordering_applied is True",Đúng như kết quả mong đợi,Pass

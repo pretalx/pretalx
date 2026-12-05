@@ -1,3 +1,9 @@
+"""V2-104 (check_celery) — Bộ test Phân hoạch.
+
+Biến đầu vào được kiểm thử: `app_configs`, `settings.CELERY_TASK_ALWAYS_EAGER`, `settings.CELERY_RESULT_BACKEND`, Trạng thái kết nối broker (không kiểm thử biến cục bộ trong thân hàm).
+Phương pháp: Phân hoạch tương đương yếu (Weak Robust ECT) kết hợp giá trị chuẩn Norm (đại diện giữa vùng, tránh biên; mỗi vùng hợp lệ >= 1 lần; mỗi vùng không hợp lệ test riêng với biến khác = Norm).
+"""
+
 # V2-104 (check_celery) — Bộ test Hộp đen: Phân hoạch
 from types import SimpleNamespace
 import pytest
