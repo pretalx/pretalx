@@ -1,10 +1,10 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,question.variant,P1: CHOICES; P2: MULTIPLE; P3: FILE; P4: khác (TEXT/NUMBER/BOOLEAN...),,không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,options,P1: rỗng/None; P2: 1 phần tử; P3: nhiều phần tử,,"số option: 0, 1, 2"
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → question.variant",P1: CHOICES; P2: MULTIPLE; P3: FILE; P4: khác (TEXT/NUMBER/BOOLEAN...),,không có biên số – chỉ phân hoạch
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → options",P1: rỗng/None; P2: 1 phần tử; P3: nhiều phần tử,,"số option: 0, 1, 2"
 AnswerViewSet.perform_create,src/pretalx/api/views/question.py,answer_file / answer (FILE),"P1: có answer_file; P2: không file, có answer",,không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,target (submission | speaker | review),P1: submission; P2: speaker; P3: review,,không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,existing answer,"P1: không có; P2: có, giá trị giống; P3: có, giá trị khác; P4: có, answer_string rỗng",,không có biên số – chỉ phân hoạch
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → target (submission | speaker | review)",P1: submission; P2: speaker; P3: review,,không có biên số – chỉ phân hoạch
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → existing answer","P1: không có; P2: có, giá trị giống; P3: có, giá trị khác; P4: có, answer_string rỗng",,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

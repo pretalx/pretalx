@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| emails (additional_speaker) | P1: rỗng; P2: >=1 email | - | số email: 0, 1, nhiều |
+| Input [self] → emails (additional_speaker) | P1: rỗng; P2: >=1 email | - | số email: 0, 1, nhiều |
 | instance._state.adding | P1: True (current=1,pending=0); P2: False (đếm từ DB) | - | không có biên số – chỉ phân hoạch |
 | email đã được mời (so sánh không phân biệt hoa thường) | P1: chưa mời; P2: đã mời | - | không có biên số – chỉ phân hoạch |
 | tổng current+pending+new so với max_speakers | P1: <= max | P2: > max | max=3: tổng 2, 3, 4 |

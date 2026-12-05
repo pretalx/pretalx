@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| visibility của field | P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (xóa field) | - | không có biên số – chỉ phân hoạch |
+| Input [self] → visibility của field | P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (xóa field) | - | không có biên số – chỉ phân hoạch |
 | field có trong form | P1: có | P2: không có (bỏ qua) | không có biên số – chỉ phân hoạch |
 | min_length / max_length | P1: chỉ min; P2: chỉ max; P3: cả hai; P4: không có (None/0) | - | 0 (coi như không đặt), 1 |
 | count_length_in | P1: 'chars'; P2: 'words' | - | không có biên số – chỉ phân hoạch |

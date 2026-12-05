@@ -1,9 +1,9 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,value = cleaned_data[name],P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại,-,không có biên số – chỉ phân hoạch
+HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,Input [self] → value = cleaned_data[name],P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại,-,không có biên số – chỉ phân hoạch
 HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,file cũ trong settings,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,default_storage.delete,P1: thành công,P2: raise OSError,không có biên số – chỉ phân hoạch
-HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,field có trong self.fields,P1: có; P2: không (field None),-,không có biên số – chỉ phân hoạch
+HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,Input [self] → field có trong self.fields,P1: có; P2: không (field None),-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

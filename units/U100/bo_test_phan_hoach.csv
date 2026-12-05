@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,talks của schedule (submission/start/room khác null),P1: có talk; P2: không có talk,,"số talk: 0, 1, 2"
+get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,"Input [schedule, ids, filter_updated] → talks của schedule (submission/start/room khác null)",P1: có talk; P2: không có talk,,"số talk: 0, 1, 2"
 get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,filter_updated,P1: None (full scan); P2: datetime (subset),,"talk.updated: filter-1s, =filter, filter+1s"
 get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,feature flag attendee_signup,P1: bật; P2: tắt,,không có biên số – chỉ phân hoạch
 get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,event.cfp.request_availabilities,P1: True; P2: False,,không có biên số – chỉ phân hoạch

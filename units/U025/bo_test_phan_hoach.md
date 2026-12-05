@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| speaker_submissions (submissions có speaker) | P1: rỗng; P2: >=1 submission | - | số phần tử: 0, 1, 2 |
+| Input [speaker, submissions, questions] → speaker_submissions (submissions có speaker) | P1: rỗng; P2: >=1 submission | - | số phần tử: 0, 1, 2 |
 | questions theo target | P1: chỉ SUBMISSION; P2: chỉ SPEAKER; P3: REVIEWER (bị bỏ qua); P4: rỗng | - | số câu hỏi: 0, 1, nhiều |
 | phạm vi câu hỏi (tracks/submission_types) | P1: không giới hạn; P2: giới hạn khớp submission; P3: giới hạn không khớp | - | không có biên số – chỉ phân hoạch |
 | Answer tương ứng | P1: có và is_answered; P2: có nhưng rỗng (answer_string=='') | P3: không có answer | không có biên số – chỉ phân hoạch |

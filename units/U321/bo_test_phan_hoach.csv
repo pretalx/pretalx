@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 TeamViewSet.invite,src/pretalx/api/views/team.py,request.data['email'],P1: email hợp lệ chưa là thành viên/chưa mời,P2: thiếu/sai định dạng; P3: đã là thành viên (iexact); P4: đã được mời (iexact),không có biên số – chỉ phân hoạch
-TeamViewSet.invite,src/pretalx/api/views/team.py,team (get_object),P1: tồn tại,P2: không tồn tại,không có biên số – chỉ phân hoạch
+TeamViewSet.invite,src/pretalx/api/views/team.py,"Input [self, request] → team (get_object)",P1: tồn tại,P2: không tồn tại,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

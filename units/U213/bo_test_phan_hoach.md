@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | đội reviewer của user trong event | P1: không có team; P2: tất cả team force_hide_speaker_names=True; P3: có ít nhất 1 team không force_hide | - | số team: 0, 1, 2 |
-| event.active_review_phase | P1: None; P2: phase.can_see_speaker_names=True; P3: =False | - | không có biên số – chỉ phân hoạch |
+| Input [user, obj] → event.active_review_phase | P1: None; P2: phase.can_see_speaker_names=True; P3: =False | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

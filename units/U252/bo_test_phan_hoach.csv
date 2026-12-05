@@ -2,7 +2,7 @@
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 is_deletable_speaker_profile,src/pretalx/person/rules.py,obj,P1: SpeakerProfile,P2: kiểu khác (User/None),không có biên số – chỉ phân hoạch
 is_deletable_speaker_profile,src/pretalx/person/rules.py,obj.is_managed (user_id None),P1: True,P2: False,không có biên số – chỉ phân hoạch
-is_deletable_speaker_profile,src/pretalx/person/rules.py,submission_count (annotate),P1: 0; P2: >0; P3: không annotate → query,-,"0, 1"
+is_deletable_speaker_profile,src/pretalx/person/rules.py,"Input [user, obj] → submission_count (annotate)",P1: 0; P2: >0; P3: không annotate → query,-,"0, 1"
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

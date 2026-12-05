@@ -7,11 +7,11 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| question.variant | P1: CHOICES; P2: MULTIPLE; P3: FILE; P4: khác (TEXT/NUMBER/BOOLEAN...) |  | không có biên số – chỉ phân hoạch |
-| options | P1: rỗng/None; P2: 1 phần tử; P3: nhiều phần tử |  | số option: 0, 1, 2 |
+| Input [self, serializer] → question.variant | P1: CHOICES; P2: MULTIPLE; P3: FILE; P4: khác (TEXT/NUMBER/BOOLEAN...) |  | không có biên số – chỉ phân hoạch |
+| Input [self, serializer] → options | P1: rỗng/None; P2: 1 phần tử; P3: nhiều phần tử |  | số option: 0, 1, 2 |
 | answer_file / answer (FILE) | P1: có answer_file; P2: không file, có answer |  | không có biên số – chỉ phân hoạch |
-| target (submission ¦ speaker ¦ review) | P1: submission; P2: speaker; P3: review |  | không có biên số – chỉ phân hoạch |
-| existing answer | P1: không có; P2: có, giá trị giống; P3: có, giá trị khác; P4: có, answer_string rỗng |  | không có biên số – chỉ phân hoạch |
+| Input [self, serializer] → target (submission ¦ speaker ¦ review) | P1: submission; P2: speaker; P3: review |  | không có biên số – chỉ phân hoạch |
+| Input [self, serializer] → existing answer | P1: không có; P2: có, giá trị giống; P3: có, giá trị khác; P4: có, answer_string rỗng |  | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

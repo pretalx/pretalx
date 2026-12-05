@@ -1,8 +1,8 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.ready(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.successful(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.state & result.info,P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING),-,không có biên số – chỉ phân hoạch
+AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,"Input [self, request] → result.ready()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,"Input [self, request] → result.successful()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,"Input [self, request] → result.state & result.info",P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING),-,không có biên số – chỉ phân hoạch
 AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,Header HX-Request,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

@@ -2398,8 +2398,8 @@ U342-BB-03,_channel_luminance,src/pretalx/common/ui.py,Biên,c (kênh màu chu�
 U342-BB-04,_channel_luminance,src/pretalx/common/ui.py,Biên,c (kênh màu chuẩn hoá 0..1): ngưỡng=0.03928,-,c=0.03928,≈ 0.0030402 (nhánh tuyến tính),Đúng như kết quả mong đợi,Pass
 U342-BB-05,_channel_luminance,src/pretalx/common/ui.py,Biên,c (kênh màu chuẩn hoá 0..1): max=1,-,c=1,Trả về 1.0,Đúng như kết quả mong đợi,Pass
 U342-BB-06,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): min+1=0.01,-,c=0.01,≈ 0.000774,Đúng như kết quả mong đợi,Pass
-U342-BB-07,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): ngưỡng-=0.03927,-,c=0.03927,≈ 0.0030395 (nhánh tuyến tính),Đúng như kết quả mong đợi,Pass
-U342-BB-08,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): ngưỡng+=0.03929,-,c=0.03929,"≈ 0.0030403 (nhánh luỹ thừa, liên tục với nhánh trên)",Đúng như kết quả mong đợi,Pass
+U342-BB-07,_channel_luminance,src/pretalx/common/ui.py,Cận biên,"c (0.00..1.00): cận biên dưới ngưỡng = 0.03 (2 chữ số, bước 0.01)",-,c=0.03,≈ 0.0023220 (nhánh c <= 0.03928),Đúng như kết quả mong đợi,Pass
+U342-BB-08,_channel_luminance,src/pretalx/common/ui.py,Cận biên,"c (0.00..1.00): cận biên trên ngưỡng = 0.04 (2 chữ số, bước 0.01)",-,c=0.04,≈ 0.0030955 (nhánh c > 0.03928),Đúng như kết quả mong đợi,Pass
 U342-BB-09,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): max-1=0.99,-,c=0.99,≈ 0.9774019,Đúng như kết quả mong đợi,Pass
 U342-BB-10,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): P3 / min-1 / max+1,-,c=-0.01; c=1.01,≈ -0.000774; ≈ 1.0229 (không chặn miền),Đúng như kết quả mong đợi,Pass
 U343-BB-01,CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,Phân hoạch,self.permission_action: P1,-,permission_action='create',Trả '.create',Đúng như kết quả mong đợi,Pass
@@ -2495,10 +2495,10 @@ U366-BB-02,SpeakerTable.render_speaker_type,src/pretalx/orga/tables/speaker.py,P
 U367-BB-01,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Phân hoạch,value: P1,-,_raw_score(None),None,Đúng như kết quả mong đợi,Pass
 U367-BB-02,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Phân hoạch,value: P2,-,_raw_score(-1.04),Decimal('-1.0'),Đúng như kết quả mong đợi,Pass
 U367-BB-03,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Phân hoạch,value: P3,-,_raw_score('abc'),ValueError (Unknown format code 'f' for str),Đúng như kết quả mong đợi,Pass
-U367-BB-04,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 0,-,_raw_score(0),Decimal('0.0'),Đúng như kết quả mong đợi,Pass
+U367-BB-04,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 0,-,_raw_score(0.00),Decimal('0.0'),Đúng như kết quả mong đợi,Pass
 U367-BB-05,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 2.25,-,_raw_score(2.25),Decimal('2.2') do định dạng float làm tròn nửa chẵn [NGHI LỖI: có thể kỳ vọng 2.3 (làm tròn nửa lên)],Đúng như kết quả mong đợi,Pass
-U367-BB-06,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,value: 2.249,-,_raw_score(2.249),Decimal('2.2'),Đúng như kết quả mong đợi,Pass
-U367-BB-07,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,value: 2.251,-,_raw_score(2.251),Decimal('2.3'),Đúng như kết quả mong đợi,Pass
+U367-BB-06,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,"value: 2.24 (cận biên dưới, bước -0.01)",-,_raw_score(2.24),Decimal('2.2'),Đúng như kết quả mong đợi,Pass
+U367-BB-07,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,"value: 2.26 (cận biên trên, bước +0.01)",-,_raw_score(2.26),Decimal('2.3'),Đúng như kết quả mong đợi,Pass
 U368-BB-01,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Phân hoạch,token: P1; pw_reset_time: P1,"user u token 'abc', pw_reset_time=now-1h",GET /orga/reset/abc,self.user==u; tiếp tục super().dispatch (200 form đặt mật khẩu),Đúng như kết quả mong đợi,Pass
 U368-BB-02,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Phân hoạch,token: P2,không user nào có token 'zzz',GET /orga/reset/zzz,messages.error phrases.cfp.auth_reset_fail; redirect 302 orga:auth.reset,Đúng như kết quả mong đợi,Pass
 U368-BB-03,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Phân hoạch,pw_reset_time: P2,"user u token 'abc', pw_reset_time=now-2 ngày",GET /orga/reset/abc,messages.error auth_reset_fail; redirect tới orga:auth.reset,Đúng như kết quả mong đợi,Pass

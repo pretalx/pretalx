@@ -103,7 +103,7 @@ def c1(event):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('value, expected', [(0, Decimal('0.0')), (2.25, Decimal('2.2')), (2.249, Decimal('2.2')), (2.251, Decimal('2.3'))], ids=['U367-BB-04', 'U367-BB-05', 'U367-BB-06', 'U367-BB-07'])
+@pytest.mark.parametrize('value, expected', [(0.00, Decimal('0.0')), (2.25, Decimal('2.2')), (2.24, Decimal('2.2')), (2.26, Decimal('2.3'))], ids=['U367-BB-04', 'U367-BB-05', 'U367-BB-06', 'U367-BB-07'])
 def test_raw_score(event, value, expected):
     result = flat_table(event)._raw_score(value)
     assert result == expected

@@ -11,7 +11,7 @@
 | options (file upload) | P1: có file; P2: không | - | không có biên số – chỉ phân hoạch |
 | số option form đã thay đổi (loại trừ form mới có DELETE) | P1: 0; P2: >=1 | - | 0, 1 |
 | formset.is_valid() | P1: True | P2: False | không có biên số – chỉ phân hoạch |
-| created (_state.adding) | P1: tạo mới -> log '.create'; P2: cập nhật -> log '.update' với old/new | - | không có biên số – chỉ phân hoạch |
+| Input [self, form] → created (_state.adding) | P1: tạo mới -> log '.create'; P2: cập nhật -> log '.update' với old/new | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

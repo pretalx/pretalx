@@ -10,7 +10,7 @@
 | self.event | P1: có event | P2: None (sinh tài liệu) | không có biên số – chỉ phân hoạch |
 | self.is_orga | P1: True (mọi slot của event); P2: False (public_talk_slots) |  | không có biên số – chỉ phân hoạch |
 | self.action | P1: 'list'; P2: khác ('retrieve') |  | không có biên số – chỉ phân hoạch |
-| expand | P1: rỗng; P2: 'submission' hoặc 'submission.*' (sau strip); P3: submission.track/submission.submission_type; P4: 'submissions' (không khớp) |  | không có biên số – chỉ phân hoạch |
+| Input [self] → expand | P1: rỗng; P2: 'submission' hoặc 'submission.*' (sau strip); P3: submission.track/submission.submission_type; P4: 'submissions' (không khớp) |  | không có biên số – chỉ phân hoạch |
 | query param filter (submission/schedule/schedule_version/speaker/room...) | P1: không có filter; P2: có ít nhất 1 |  | không có biên số – chỉ phân hoạch |
 | event.current_schedule | P1: có; P2: None |  | không có biên số – chỉ phân hoạch |
 

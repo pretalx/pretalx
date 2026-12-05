@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| c (kênh màu chuẩn hoá 0..1) | P1: c <= 0.03928 → c/12.92; P2: c > 0.03928 → ((c+0.055)/1.055)^2.4 | P3: ngoài [0,1] (không kiểm tra) | min-1=-0.01, min=0, min+1=0.01, ngưỡng-=0.03927, ngưỡng=0.03928, ngưỡng+=0.03929, nom=0.5, max-1=0.99, max=1, max+1=1.01 |
+| c (kênh màu chuẩn hoá 0..1) | P1: c <= 0.03928 → c/12.92; P2: c > 0.03928 → ((c+0.055)/1.055)^2.4 | P3: ngoài [0,1] (không kiểm tra) | min-1=-0.01, min=0, min+1=0.01, ngưỡng-=0.03, ngưỡng=0.03928, ngưỡng+=0.04, nom=0.5, max-1=0.99, max=1, max+1=1.01 |
 
 ## 2. Bảng Test Case Phân hoạch
 

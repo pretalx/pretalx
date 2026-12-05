@@ -2,7 +2,7 @@
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 EventPluginSignal._is_active,src/pretalx/common/signals.py,receiver.__module__,P1: bắt đầu bằng module trong CORE_MODULES → True; P2: module plugin có trong app_cache (trực tiếp hoặc qua module cha),P3: module không thuộc app nào,không có biên số – chỉ phân hoạch
 EventPluginSignal._is_active,src/pretalx/common/signals.py,sender,P1: Event có plugin_list khác rỗng,P2: None → False (non-core); P3: plugin_list rỗng → False,không có biên số – chỉ phân hoạch
-EventPluginSignal._is_active,src/pretalx/common/signals.py,app.name ∈ sender.plugin_list,P1: có → True,P2: không → False,không có biên số – chỉ phân hoạch
+EventPluginSignal._is_active,src/pretalx/common/signals.py,"Input [sender, receiver] → app.name ∈ sender.plugin_list",P1: có → True,P2: không → False,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

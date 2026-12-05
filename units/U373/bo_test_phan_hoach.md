@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | bảng export user dùng được | P1: bảng thuộc usable_export_tables; P2: bảng không được phép | - | không có biên số – chỉ phân hoạch |
-| event của TableExport | P1: event hiện tại; P2: event khác | - | số export hợp lệ: 0, 1 |
+| Input [self] → event của TableExport | P1: event hiện tại; P2: event khác | - | số export hợp lệ: 0, 1 |
 
 ## 2. Bảng Test Case Phân hoạch
 

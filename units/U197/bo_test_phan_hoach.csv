@@ -1,8 +1,8 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,start,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,end so với start,P1: None; P2: end >= start,P3: end < start,"start=10:00: end=09:59:59, 10:00:00, 10:00:01"
-SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,room,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → start,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → end so với start,P1: None; P2: end >= start,P3: end < start,"start=10:00: end=09:59:59, 10:00:00, 10:00:01"
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → room,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

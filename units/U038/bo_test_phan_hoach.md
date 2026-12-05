@@ -8,9 +8,9 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | self.event | P1: có | P2: chưa gán (ObjectDoesNotExist) -> True | không có biên số – chỉ phân hoạch |
-| deadline (type.deadline hoặc cfp.deadline) so với now | P1: None; P2: now <= deadline | P3: now > deadline | now=T: deadline=T-1s, T, T+1s |
+| self.submission_type.deadline / self.event.cfp.deadline (so với now) | P1: None; P2: now <= deadline | P3: now > deadline | now=T: deadline=T-1s, T, T+1s |
 | state | P1: DRAFT; P2: SUBMITTED; P3: ACCEPTED/CONFIRMED; P4: REJECTED/CANCELED/WITHDRAWN | - | không có biên số – chỉ phân hoạch |
-| access_code (draft) | P1: None; P2: có và time_valid; P3: có nhưng hết hạn | - | không có biên số – chỉ phân hoạch |
+| self.access_code (khi self.state=DRAFT) | P1: None; P2: có và time_valid; P3: có nhưng hết hạn | - | không có biên số – chỉ phân hoạch |
 | track/type requires_access_code | P1: không yêu cầu; P2: yêu cầu | - | không có biên số – chỉ phân hoạch |
 | feature flag speakers_can_edit_submissions | P1: bật; P2: tắt | - | không có biên số – chỉ phân hoạch |
 | active_review_phase.speakers_can_change_submissions | P1: None phase; P2: True; P3: False | - | không có biên số – chỉ phân hoạch |

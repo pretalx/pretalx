@@ -7,11 +7,11 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| target_talk_submissions (random_int 40..65) | P1: [40,65] | - | min=40, nom=52, max=65 |
-| target_workshop_submissions (13..20) | P1: [13,20] | - | min=13, max=20 |
-| target_speaker_count | P1: [int(total/1.8), int(total/1.1)] | - | total=53: 29..48; total=85: 47..77 |
+| Input [self] → target_talk_submissions (random_int 40..65) | P1: [40,65] | - | min=40, nom=52, max=65 |
+| Input [self] → target_workshop_submissions (13..20) | P1: [13,20] | - | min=13, max=20 |
+| Input [self] → target_speaker_count | P1: [int(total/1.8), int(total/1.1)] | - | total=53: 29..48; total=85: 47..77 |
 | event.cfp.deadline so với now() | P1: deadline < now → mốc = deadline; P2: deadline > now → mốc = now | P3: deadline None | deadline = now-1s, now, now+1s |
-| submission_types của event | P1: có 'talk' và 'workshop' (không phân biệt hoa thường) | P2: thiếu một loại → DoesNotExist | không có biên số – chỉ phân hoạch |
+| Input [self] → submission_types của event | P1: có 'talk' và 'workshop' (không phân biệt hoa thường) | P2: thiếu một loại → DoesNotExist | không có biên số – chỉ phân hoạch |
 | số lần thêm speaker phụ (random_int 5..15) | P1: [5,15] | - | 5, 15 |
 
 ## 2. Bảng Test Case Phân hoạch

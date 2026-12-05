@@ -7,10 +7,10 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| instance | P1: None/đang adding; P2: đã lưu, state accepted/confirmed; P3: đã lưu, state khác | - | không có biên số – chỉ phân hoạch |
-| slot wip của instance (start not null) | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
+| Input [self, event, anonymise] → instance | P1: None/đang adding; P2: đã lưu, state accepted/confirmed; P3: đã lưu, state khác | - | không có biên số – chỉ phân hoạch |
+| Input [self, event, anonymise] → slot wip của instance (start not null) | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 | anonymise | P1: False; P2: True | - | không có biên số – chỉ phân hoạch |
-| instance.anonymised (khi anonymise) | P1: có dữ liệu; P2: None/{} | - | không có biên số – chỉ phân hoạch |
+| Input [self, event, anonymise] → instance.anonymised (khi anonymise) | P1: có dữ liệu; P2: None/{} | - | không có biên số – chỉ phân hoạch |
 | event.tags tồn tại | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 | feature flag present_multiple_times | P1: bật; P2: tắt | - | không có biên số – chỉ phân hoạch |
 | event.has_active_tracks | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |

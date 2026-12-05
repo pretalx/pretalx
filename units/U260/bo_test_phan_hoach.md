@@ -7,9 +7,9 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| question.show_icon | P1: True | P2: False | không có biên số – chỉ phân hoạch |
-| question.icon | P1: khóa có trong PLATFORM_ICONS ('github','bsky',...) | P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS | không có biên số – chỉ phân hoạch |
-| question (get_object) | P1: tồn tại và user được xem | P2: không tồn tại/không được xem | không có biên số – chỉ phân hoạch |
+| Input [self, request] → question.show_icon | P1: True | P2: False | không có biên số – chỉ phân hoạch |
+| Input [self, request] → question.icon | P1: khóa có trong PLATFORM_ICONS ('github','bsky',...) | P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS | không có biên số – chỉ phân hoạch |
+| Input [self, request] → question (get_object) | P1: tồn tại và user được xem | P2: không tồn tại/không được xem | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

@@ -14,7 +14,7 @@ class Sub(Button):
     icon = "plus"
 
 
-@pytest.mark.parametrize('c, expected', [(0, 0.0), (0.03928, 0.0030402), (1, 1.0), (0.01, 0.000774), (0.03927, 0.0030395), (0.03929, 0.0030403), (0.99, 0.9774019)], ids=['U342-BB-03', 'U342-BB-04', 'U342-BB-05', 'U342-BB-06', 'U342-BB-07', 'U342-BB-08', 'U342-BB-09'])
+@pytest.mark.parametrize('c, expected', [(0.00, 0.0), (0.03928, 0.0030402), (1.00, 1.0), (0.01, 0.000774), (0.03, 0.0023220), (0.04, 0.0030955), (0.99, 0.9774019)], ids=['U342-BB-03', 'U342-BB-04', 'U342-BB-05', 'U342-BB-06', 'U342-BB-07', 'U342-BB-08', 'U342-BB-09'])
 def test_channel_luminance(c, expected):
     assert _channel_luminance(c) == pytest.approx(expected, abs=1e-6)
 

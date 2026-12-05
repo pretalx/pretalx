@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | exclude_columns | P1: None; P2: tập tên cột | - | không có biên số – chỉ phân hoạch |
-| record.code | P1: có; P2: None/'' -> dùng pk | - | không có biên số – chỉ phân hoạch |
+| Input [self, exclude_columns] → record.code | P1: có; P2: None/'' -> dùng pk | - | không có biên số – chỉ phân hoạch |
 | số dòng | P1: 0; P2: >=1 | - | 0, 1, nom=3 |
 
 ## 2. Bảng Test Case Phân hoạch

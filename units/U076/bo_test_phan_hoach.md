@@ -7,13 +7,13 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| gs.settings.update_check_enabled | P1: True | P2: False → không làm gì | không có biên số – chỉ phân hoạch |
+| Input [self] → gs.settings.update_check_enabled | P1: True | P2: False → không làm gì | không có biên số – chỉ phân hoạch |
 | update_check_id | P1: đã có; P2: rỗng → sinh uuid4().hex | - | không có biên số – chỉ phân hoạch |
 | sys.argv | P1: không có runserver/devserver | P2: có → kết quả {'error':'development'} | không có biên số – chỉ phân hoạch |
 | urllib3.request | P1: trả response | P2: HTTPError → {'error':'unavailable'} | không có biên số – chỉ phân hoạch |
-| response.status | P1: 200 | P2: khác 200 → {'error':'http_error'} | 199, 200, 201 |
-| rdata (JSON) | P1: version.updatable False và mọi plugin False; P2: có cái updatable True | P3: thiếu khóa 'version'/'plugins' | không có biên số – chỉ phân hoạch |
-| rdata so với update_check_result cũ | P1: khác → gửi email (khi có update); P2: giống → không gửi lại | - | không có biên số – chỉ phân hoạch |
+| Input [self] → response.status | P1: 200 | P2: khác 200 → {'error':'http_error'} | 199, 200, 201 |
+| Input [self] → rdata (JSON) | P1: version.updatable False và mọi plugin False; P2: có cái updatable True | P3: thiếu khóa 'version'/'plugins' | không có biên số – chỉ phân hoạch |
+| Input [self] → rdata so với update_check_result cũ | P1: khác → gửi email (khi có update); P2: giống → không gửi lại | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

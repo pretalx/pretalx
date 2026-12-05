@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| delta = event.date_from - source.date_from | P1: delta = 0; P2: delta > 0; P3: delta < 0 | - | delta: -1 ngày, 0, +1 ngày, nom +30 ngày |
+| event.date_from & source.date_from (chênh lệch ngày) | P1: delta = 0; P2: delta > 0; P3: delta < 0 | - | delta: -1 ngày, 0, +1 ngày, nom +30 ngày |
 | skip_attributes | P1: None/[] (copy đủ 14 thuộc tính); P2: list chứa tên thuộc tính hợp lệ; P3: list chứa tên không thuộc danh sách (bị bỏ qua) | - | không có biên số – chỉ phân hoạch |
 | teams | P1: () rỗng; P2: team có limit_tracks thuộc source; P3: team có limit_tracks không thuộc source | - | số team: 0, 1, 2 |
 | event.rooms | P1: event chưa có room → copy room visible + availability dời delta; P2: event đã có room → không copy | - | không có biên số – chỉ phân hoạch |

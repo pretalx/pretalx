@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-reviewer_can_create_tags,src/pretalx/submission/rules.py,event.active_review_phase,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
-reviewer_can_create_tags,src/pretalx/submission/rules.py,phase.can_tag_submissions,P1: 'create_tags'; P2: 'use_tags' / 'never',-,không có biên số – chỉ phân hoạch
+reviewer_can_create_tags,src/pretalx/submission/rules.py,"Input [user, obj] → event.active_review_phase",P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+reviewer_can_create_tags,src/pretalx/submission/rules.py,"Input [user, obj] → phase.can_tag_submissions",P1: 'create_tags'; P2: 'use_tags' / 'never',-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

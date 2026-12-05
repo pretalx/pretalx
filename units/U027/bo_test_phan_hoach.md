@@ -7,11 +7,11 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| answer | P1: có; P2: None | - | không có biên số – chỉ phân hoạch |
-| variant | P1: multiple_choice; P2: boolean; P3: file; P4: date; P5: datetime; P6: number; P7: text/string khác | - | không có biên số – chỉ phân hoạch |
+| Input [self, record, table] → answer | P1: có; P2: None | - | không có biên số – chỉ phân hoạch |
+| Input [self, record, table] → variant | P1: multiple_choice; P2: boolean; P3: file; P4: date; P5: datetime; P6: number; P7: text/string khác | - | không có biên số – chỉ phân hoạch |
 | answer_file (file) | P1: có; P2: rỗng | - | không có biên số – chỉ phân hoạch |
-| answer.answer (date/datetime) | P1: chuỗi ISO hợp lệ (naive/aware) | P2: không parse được | không có biên số – chỉ phân hoạch |
-| answer.answer (number) | P1: số hữu hạn | P2: không phải số; P3: NaN/Infinity | không có biên số – chỉ phân hoạch |
+| Input [self, record, table] → answer.answer (date/datetime) | P1: chuỗi ISO hợp lệ (naive/aware) | P2: không parse được | không có biên số – chỉ phân hoạch |
+| Input [self, record, table] → answer.answer (number) | P1: số hữu hạn | P2: không phải số; P3: NaN/Infinity | không có biên số – chỉ phân hoạch |
 | answer_string | P1: khác rỗng; P2: rỗng | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

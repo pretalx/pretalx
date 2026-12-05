@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | request.data['email'] | P1: email hợp lệ chưa là thành viên/chưa mời | P2: thiếu/sai định dạng; P3: đã là thành viên (iexact); P4: đã được mời (iexact) | không có biên số – chỉ phân hoạch |
-| team (get_object) | P1: tồn tại | P2: không tồn tại | không có biên số – chỉ phân hoạch |
+| Input [self, request] → team (get_object) | P1: tồn tại | P2: không tồn tại | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

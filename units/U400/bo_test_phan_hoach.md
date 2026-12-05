@@ -7,8 +7,8 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| event.active_review_phase | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
-| phase.can_see_reviewer_names | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
+| Input [user, obj] → event.active_review_phase | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
+| Input [user, obj] → phase.can_see_reviewer_names | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

@@ -1,8 +1,8 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,feature flag attendee_signup,P1: bật; P2: tắt (pop field),-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,field attendee_signup_required trong form,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,track/type attendee_signup_required (inherited),P1: một trong hai True; P2: cả hai False/không có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → field attendee_signup_required trong form,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → track/type attendee_signup_required (inherited),P1: một trong hai True; P2: cả hai False/không có,-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,instance._state.adding & instance.attendee_signup_required,"P1: đã lưu, True; P2: đã lưu, False; P3: đã lưu, None; P4: adding",-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

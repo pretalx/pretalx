@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 is_only_reviewer,src/pretalx/person/rules.py,user,P1: đăng nhập,P2: None; P3: anonymous,không có biên số – chỉ phân hoạch
-is_only_reviewer,src/pretalx/person/rules.py,permissions,"P1: có is_reviewer, không can_change_submissions; P2: có cả hai; P3: không is_reviewer",-,không có biên số – chỉ phân hoạch
+is_only_reviewer,src/pretalx/person/rules.py,"Input [user, obj] → permissions","P1: có is_reviewer, không can_change_submissions; P2: có cả hai; P3: không is_reviewer",-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

@@ -8,13 +8,13 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | value (kiểu) | P1: dict | P2: không phải dict (None, str) | không có biên số – chỉ phân hoạch |
-| action | P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload' | P5: chuỗi không xác định ('foo'); P6: None | không có biên số – chỉ phân hoạch |
+| Input [self, value, initial] → action | P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload' | P5: chuỗi không xác định ('foo'); P6: None | không có biên số – chỉ phân hoạch |
 | required | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
 | current_picture | P1: có; P2: None | - | không có biên số – chỉ phân hoạch |
 | upload_only | P1: False; P2: True | - | không có biên số – chỉ phân hoạch |
-| pk trong select_<pk> | P1: số nguyên của ProfilePicture thuộc user | P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại | không có biên số – chỉ phân hoạch |
-| file (khi upload) | P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ | P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng | không có biên số – chỉ phân hoạch |
-| file.size (MAX_SIZE=10485760) | P1: size <= MAX_SIZE | P2: size > MAX_SIZE | max-1=10485759, max=10485760, max+1=10485761 |
+| Input [self, value, initial] → pk trong select_<pk> | P1: số nguyên của ProfilePicture thuộc user | P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại | không có biên số – chỉ phân hoạch |
+| Input [self, value, initial] → file (khi upload) | P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ | P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng | không có biên số – chỉ phân hoạch |
+| Input [self, value, initial] → file.size (MAX_SIZE=10485760) | P1: size <= MAX_SIZE | P2: size > MAX_SIZE | max-1=10485759, max=10485760, max+1=10485761 |
 
 ## 2. Bảng Test Case Phân hoạch
 

@@ -9,7 +9,7 @@
 |---|---|---|---|
 | receiver.__module__ | P1: bắt đầu bằng module trong CORE_MODULES → True; P2: module plugin có trong app_cache (trực tiếp hoặc qua module cha) | P3: module không thuộc app nào | không có biên số – chỉ phân hoạch |
 | sender | P1: Event có plugin_list khác rỗng | P2: None → False (non-core); P3: plugin_list rỗng → False | không có biên số – chỉ phân hoạch |
-| app.name ∈ sender.plugin_list | P1: có → True | P2: không → False | không có biên số – chỉ phân hoạch |
+| Input [sender, receiver] → app.name ∈ sender.plugin_list | P1: có → True | P2: không → False | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

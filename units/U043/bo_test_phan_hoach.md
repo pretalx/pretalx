@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| schedule/event metadata | P1: event có slug, tên, timezone, tracks |  | daysCount: 1, 3 |
+| Input [self] → schedule/event metadata | P1: event có slug, tên, timezone, tracks |  | daysCount: 1, 3 |
 | room.description | P1: chuỗi; P2: rỗng → None |  | không có biên số – chỉ phân hoạch |
 | talk.submission.image | P1: có → URL; P2: không → None |  | không có biên số – chỉ phân hoạch |
 | talk.submission.track | P1: có; P2: None |  | không có biên số – chỉ phân hoạch |

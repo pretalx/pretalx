@@ -2,8 +2,8 @@
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,name,P1: thường; P2: 'code',"P3: thuộc exempt_columns (pk, actions)",không có biên số – chỉ phân hoạch
 TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,self.export,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.exclude_from_export,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
-TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.export_only,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,"Input [self, name, column] → inner.exclude_from_export",P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,"Input [self, name, column] → inner.export_only",P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
 TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,column có thuộc tính .column,P1: BoundColumn (có .column); P2: Column trần,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

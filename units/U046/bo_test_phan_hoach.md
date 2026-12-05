@@ -10,9 +10,9 @@
 | is_non_interactive(options) | P1: False (TTY); P2: True (có --command / stdin pipe) → verbosity=0 | - | không có biên số – chỉ phân hoạch |
 | print_sql | P1: False; P2: True → bật debug cursor | - | không có biên số – chỉ phân hoạch |
 | unsafe_disable_scopes | P1: False; P2: True → chạy không scope | - | không có biên số – chỉ phân hoạch |
-| event (slug) | P1: slug tồn tại (không phân biệt hoa thường, có khoảng trắng bao quanh) | P2: None/'' → lỗi; P3: không tồn tại → 'Event not found!' | không có biên số – chỉ phân hoạch |
+| Input [self] → event (slug) | P1: slug tồn tại (không phân biệt hoa thường, có khoảng trắng bao quanh) | P2: None/'' → lỗi; P3: không tồn tại → 'Event not found!' | không có biên số – chỉ phân hoạch |
 | no_startup / PYTHONSTARTUP | P1: không có → tạo file startup tạm; P2: có → chạy thẳng trong scope | - | không có biên số – chỉ phân hoạch |
-| interface / IPython | P1: 'python'/'bpython' → kiểu '>>>'; P2: khác + có IPython → 'In [0]'; P3: khác + không có IPython → '>>>' | - | không có biên số – chỉ phân hoạch |
+| Input [self] → interface / IPython | P1: 'python'/'bpython' → kiểu '>>>'; P2: khác + có IPython → 'In [0]'; P3: khác + không có IPython → '>>>' | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

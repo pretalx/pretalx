@@ -8,10 +8,10 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | ngày hôm nay so với event.date_from/date_to | P1: trước date_from -> tile đếm ngược; P2: trong khoảng (sự kiện nhiều ngày) -> running_day; P3: sau date_to -> tile 'since end'; P4: sự kiện 1 ngày và hôm nay = ngày đó -> không gì | - | (date_from 2026-06-10, date_to 2026-06-12) today: 06-08, 06-09 (from-1), 06-10 (from), 06-11 (from+1/nom), 06-12 (to), 06-13 (to+1) |
-| talk_count / accepted_count / confirmed_count | P1: talk>0; P2: talk=0, accepted>0; P3: cả hai 0 -> không tile sessions | - | accepted: 0, 1 |
-| submission_count | P1: 0 -> không tile; P2: >=1 | - | 0, 1 |
-| speaker_count | P1: >=1 -> tile speakers; P2: 0 -> tile submitters | - | 0, 1 |
-| can_change_settings & is_public | P1: có quyền và chưa public -> activation_blockers; P2: khác -> [] | - | không có biên số – chỉ phân hoạch |
+| Input [self] → talk_count / accepted_count / confirmed_count | P1: talk>0; P2: talk=0, accepted>0; P3: cả hai 0 -> không tile sessions | - | accepted: 0, 1 |
+| Input [self] → submission_count | P1: 0 -> không tile; P2: >=1 | - | 0, 1 |
+| Input [self] → speaker_count | P1: >=1 -> tile speakers; P2: 0 -> tile submitters | - | 0, 1 |
+| Input [self] → can_change_settings & is_public | P1: có quyền và chưa public -> activation_blockers; P2: khác -> [] | - | không có biên số – chỉ phân hoạch |
 | priority của tile (sắp xếp) | P1: có priority > 0; P2: priority thiếu/None -> 100 | P3: priority 0 (bị 'or 100' coi là 100) | 0, 10, 100 |
 
 ## 2. Bảng Test Case Phân hoạch

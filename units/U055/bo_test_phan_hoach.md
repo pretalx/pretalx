@@ -10,7 +10,7 @@
 | POST['pending'] | G1: 'on' (pending=True); G2: thiếu (False) | - | không có biên số – chỉ phân hoạch |
 | khoá POST | K1: bắt đầu 's-' | K2: không bắt đầu 's-' (bỏ qua) | không có biên số – chỉ phân hoạch |
 | giá trị POST['s-<code>'] | A1: 'accept'; A2: 'reject' | A3: giá trị khác (bỏ qua) | không có biên số – chỉ phân hoạch |
-| submission theo code | S1: tồn tại trong event và state=SUBMITTED | S2: không tồn tại; S3: tồn tại nhưng state khác SUBMITTED | không có biên số – chỉ phân hoạch |
+| Input [self, request] → submission theo code | S1: tồn tại trong event và state=SUBMITTED | S2: không tồn tại; S3: tồn tại nhưng state khác SUBMITTED | không có biên số – chỉ phân hoạch |
 | quyền accept_or_reject_submission trên submission | Q1: có | Q2: không (tính lỗi) | không có biên số – chỉ phân hoạch |
 | speaker.user_id của submission được đổi trạng thái | W1: có tài khoản; W2: không có tài khoản (cảnh báo) | - | không có biên số – chỉ phân hoạch |
 | số mục hợp lệ (accept+reject) / số lỗi | n_ok>=1 | n_ok=0 | n_ok: 0,1,2; n_error: 0,1 |

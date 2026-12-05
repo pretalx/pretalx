@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,emails (additional_speaker),P1: rỗng; P2: >=1 email,-,"số email: 0, 1, nhiều"
+InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → emails (additional_speaker),P1: rỗng; P2: >=1 email,-,"số email: 0, 1, nhiều"
 InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,instance._state.adding,"P1: True (current=1,pending=0); P2: False (đếm từ DB)",-,không có biên số – chỉ phân hoạch
 InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,email đã được mời (so sánh không phân biệt hoa thường),P1: chưa mời; P2: đã mời,-,không có biên số – chỉ phân hoạch
 InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,tổng current+pending+new so với max_speakers,P1: <= max,P2: > max,"max=3: tổng 2, 3, 4"

@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-MailContext.render_placeholder,src/pretalx/mail/domain/context.py,identifier trong cache,P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
+MailContext.render_placeholder,src/pretalx/mail/domain/context.py,"Input [self, placeholder] → identifier trong cache",P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
 MailContext.render_placeholder,src/pretalx/mail/domain/context.py,kết quả placeholder.render,P1: trả giá trị,P2: ném FieldFetchBlocked/DatabaseError (propagate nguyên); P3: ném Exception khác (bọc MailPlaceholderError),không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

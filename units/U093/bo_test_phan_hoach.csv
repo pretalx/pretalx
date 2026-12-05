@@ -4,7 +4,7 @@ PretalxTable.configure,src/pretalx/common/tables/table.py,header HX-Pretalx-Prin
 PretalxTable.configure,src/pretalx/common/tables/table.py,GET ?print=,P1: tên cột hợp lệ; P2: rỗng/không hợp lệ,-,không có biên số – chỉ phân hoạch
 PretalxTable.configure,src/pretalx/common/tables/table.py,request.user.is_authenticated,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 PretalxTable.configure,src/pretalx/common/tables/table.py,GET ordering (prefixed_order_by_field),"P1: có, hợp lệ; P2: có nhưng không hợp lệ; P3: không có",-,không có biên số – chỉ phân hoạch
-PretalxTable.configure,src/pretalx/common/tables/table.py,preferences đã lưu (ordering/columns/page_size),P1: có; P2: không có,-,không có biên số – chỉ phân hoạch
+PretalxTable.configure,src/pretalx/common/tables/table.py,"Input [self, request] → preferences đã lưu (ordering/columns/page_size)",P1: có; P2: không có,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

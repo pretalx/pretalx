@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 TableFilterSet.values,src/pretalx/common/tables/filters.py,apply_initials,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-TableFilterSet.values,src/pretalx/common/tables/filters.py,data có tham số filter nào,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+TableFilterSet.values,src/pretalx/common/tables/filters.py,Input [self] → data có tham số filter nào,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,filter.get_initial(),P1: None; P2: scalar; P3: list/set,-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,filter.is_available(),P1: True; P2: False (khi có param),-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,cache,P1: lần gọi đầu; P2: lần gọi lại,-,không có biên số – chỉ phân hoạch

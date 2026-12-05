@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-_handle_submission_move,src/pretalx/schedule/domain/changes.py,diff = len(old_filtered) - len(new_filtered),P1: >0 (canceled); P2: =0 (chỉ moved); P3: <0 (new),,"diff: -2, -1, 0, 1, 2"
+_handle_submission_move,src/pretalx/schedule/domain/changes.py,old_slots & new_slots (chênh lệch số slot hợp lệ),P1: >0 (canceled); P2: =0 (chỉ moved); P3: <0 (new),,"diff: -2, -1, 0, 1, 2"
 _handle_submission_move,src/pretalx/schedule/domain/changes.py,"chữ ký (room_id, start) trùng giữa cũ/mới",P1: trùng (bị loại khỏi so sánh); P2: khác,,không có biên số – chỉ phân hoạch
 _handle_submission_move,src/pretalx/schedule/domain/changes.py,slot của submission khác trong old/new_slots,P1: bị bỏ qua,,không có biên số – chỉ phân hoạch
 

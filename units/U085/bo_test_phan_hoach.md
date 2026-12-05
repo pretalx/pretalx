@@ -11,7 +11,7 @@
 | quyền schedule.view_widget_schedule | P1: có | P2: không → Http404 | không có biên số – chỉ phân hoạch |
 | version (tham số hoặc ?v=) | P1: rỗng; P2: 'wip'; P3: version tồn tại; P4: version không tồn tại | - | không có biên số – chỉ phân hoạch |
 | quyền schedule.orga_view_schedule (khi wip) | P1: có | P2: không → Http404 | không có biên số – chỉ phân hoạch |
-| schedule cuối cùng | P1: có | P2: None → Http404 | không có biên số – chỉ phân hoạch |
+| Input [request, event, version] → schedule cuối cùng | P1: có | P2: None → Http404 | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

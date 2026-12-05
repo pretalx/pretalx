@@ -8,8 +8,8 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | feature flag attendee_signup | P1: bật; P2: tắt (pop field) | - | không có biên số – chỉ phân hoạch |
-| field attendee_signup_required trong form | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
-| track/type attendee_signup_required (inherited) | P1: một trong hai True; P2: cả hai False/không có | - | không có biên số – chỉ phân hoạch |
+| Input [self] → field attendee_signup_required trong form | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
+| Input [self] → track/type attendee_signup_required (inherited) | P1: một trong hai True; P2: cả hai False/không có | - | không có biên số – chỉ phân hoạch |
 | instance._state.adding & instance.attendee_signup_required | P1: đã lưu, True; P2: đã lưu, False; P3: đã lưu, None; P4: adding | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

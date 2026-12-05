@@ -9,7 +9,7 @@
 |---|---|---|---|
 | current_picture | P1: None; P2: có nhưng has_avatar=False; P3: có avatar, thumbnail có; P4: có avatar, thumbnail None | - | không có biên số – chỉ phân hoạch |
 | user / upload_only | P1: user có, upload_only=False; P2: user None; P3: upload_only=True | - | không có biên số – chỉ phân hoạch |
-| event_count của từng ảnh | P1: 0; P2: 1; P3: >1 | - | 0, 1, 2 |
+| Input [self] → event_count của từng ảnh | P1: 0; P2: 1; P3: >1 | - | 0, 1, 2 |
 | avatar rỗng | P1: avatar khác '' | P2: avatar='' (bị lọc) | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

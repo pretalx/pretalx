@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| previous (submission.state) | P1: = new_state; P2: DRAFT/None; P3: SUBMITTED; P4: ACCEPTED; P5: CONFIRMED; P6: REJECTED/CANCELED/WITHDRAWN | - | không có biên số – chỉ phân hoạch |
+| Input [submission, new_state, person, orga, from_pending] → previous (submission.state) | P1: = new_state; P2: DRAFT/None; P3: SUBMITTED; P4: ACCEPTED; P5: CONFIRMED; P6: REJECTED/CANCELED/WITHDRAWN | - | không có biên số – chỉ phân hoạch |
 | new_state | P1: SUBMITTED; P2: ACCEPTED; P3: CONFIRMED; P4: REJECTED; P5: CANCELED/WITHDRAWN | P6: DRAFT (không có trong log_actions); P7: giá trị ngoài enum | không có biên số – chỉ phân hoạch |
 | phản hồi before_submission_state_change | P1: không veto | P2: veto (SubmissionError) | không có biên số – chỉ phân hoạch |
 | person / orga / from_pending | P1: mặc định; P2: có person, orga=True, from_pending=True | - | không có biên số – chỉ phân hoạch |

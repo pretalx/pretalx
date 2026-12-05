@@ -2,8 +2,8 @@
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,attrs,P1: None; P2: dict có 'id'; P3: dict không có 'id',-,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,value,P1: dict có action; P2: không phải dict,-,không có biên số – chỉ phân hoạch
-ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,action,P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác,-,không có biên số – chỉ phân hoạch
-ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,stored_filename,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,"Input [self, name, value, attrs] → action",P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác,-,không có biên số – chỉ phân hoạch
+ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,"Input [self, name, value, attrs] → stored_filename",P1: None; P2: có,-,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,is_required,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

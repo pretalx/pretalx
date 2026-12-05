@@ -3,7 +3,7 @@ Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Bou
 talk_card,src/pretalx/agenda/views/ascii.py,talk.duration (phút) -> height=duration//5-1,"P1: duration<=30 (height<=5, max_title_lines=1); P2: duration>30 (height>5, max_title_lines=height-4)",P3: duration<10 (height<=0),"duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35)"
 talk_card,src/pretalx/agenda/views/ascii.py,talk.submission,"P1: có submission; P2: None (break, dùng description)",-,không có biên số – chỉ phân hoạch
 talk_card,src/pretalx/agenda/views/ascii.py,số dòng tiêu đề sau wrap (text_width=col_width-4),"P1: <= max_title_lines; P2: > max_title_lines (cắt, thêm '…')",-,"len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1"
-talk_card,src/pretalx/agenda/views/ascii.py,height_after_title,P1: <=3 (gộp speaker+locale 1 dòng); P2: >3 (tách dòng); P3: >4 (thêm dòng trống),-,"2, 3, 4, 5"
+talk_card,src/pretalx/agenda/views/ascii.py,talk & col_width (độ dài title so với chiều cao ô),P1: <=3 (gộp speaker+locale 1 dòng); P2: >3 (tách dòng); P3: >4 (thêm dòng trống),-,"2, 3, 4, 5"
 talk_card,src/pretalx/agenda/views/ascii.py,độ dài speaker_str so với cutoff,P1: <= cutoff; P2: > cutoff (cắt + '…'); P3: rỗng,-,"cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20)"
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
