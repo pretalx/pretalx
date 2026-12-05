@@ -1,9 +1,21 @@
-# U006 (ReviewTable.__init__) — Bộ test Biên
+# U006 (ReviewTable.__init__) — Bộ test Biên & Cận biên
+
+
 from decimal import Decimal
+
+
 import pytest
+
+
 from pretalx.orga.tables.submission import ReviewTable, SubmissionTable
+
+
 from pretalx.person.models import User
+
+
 from pretalx.submission.enums import SubmissionStates
+
+
 from tests.factories import (
     ReviewFactory,
     ReviewScoreCategoryFactory,
@@ -13,7 +25,11 @@ from tests.factories import (
     TrackFactory,
     UserFactory,
 )
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
 
 
@@ -21,9 +37,11 @@ from tests.utils import make_orga_user
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -45,10 +63,12 @@ def make_reviewer(event):
 
 MOD = "pretalx.orga.tables.submission"
 
+
 def mock_perms(mocker, user, perms):
     return mocker.patch.object(
         user, "has_perm", side_effect=lambda perm, obj=None: perms.get(perm, False)
     )
+
 
 def flat_table(event, **kwargs):
     kwargs.setdefault("can_see_all_reviews", True)
@@ -58,20 +78,24 @@ def flat_table(event, **kwargs):
     data = kwargs.pop("data", event.submissions.all())
     return ReviewTable(data, event=event, user=kwargs.pop("user", None), **kwargs)
 
+
 def add_review(sub, values, user=None):
     review = ReviewFactory(submission=sub, **({"user": user} if user else {}))
     for cat, value in values.items():
         review.scores.add(ReviewScoreFactory(category=cat, value=value))
     return review
 
+
 def score_table(event, sub, cats, **kwargs):
     return flat_table(
         event, data=event.submissions.filter(pk=sub.pk), independent_categories=cats, **kwargs
     )
 
+
 @pytest.fixture
 def s1(event):
     return SubmissionFactory(event=event)
+
 
 @pytest.fixture
 def c1(event):
@@ -79,7 +103,7 @@ def c1(event):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('count', [0], ids=['U006-BB-08'])
+@pytest.mark.parametrize('count', [0, 2], ids=['U006-BB-08', 'U006-BB-10'])
 def test_independent_columns(event, orga_user, count):
     cats = [ReviewScoreCategoryFactory(event=event, is_independent=True) for __ in range(count)]
     table = ReviewTable(
@@ -90,7 +114,7 @@ def test_independent_columns(event, orga_user, count):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('submitted, expected', [(0, False)], ids=['U006-BB-09'])
+@pytest.mark.parametrize('submitted, expected', [(0, False), (1, True)], ids=['U006-BB-09', 'U006-BB-11'])
 def test_can_accept_submissions(event, orga_user, mocker, submitted, expected):
     if submitted:
         SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)

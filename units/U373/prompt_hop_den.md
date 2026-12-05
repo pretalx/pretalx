@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `TableExportView.get_queryset`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/exports.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U373_TableExportView_get_queryset.py, kiemthu_tests/Unit/bo_test_bien/test_U373_TableExportView_get_queryset.py, kiemthu_tests/Unit/bo_test_can_bien/test_U373_TableExportView_get_queryset.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U373_TableExportView_get_queryset.py, kiemthu_tests/Unit/bo_test_bien/test_U373_TableExportView_get_queryset.py`
 
 ```markdown
 ### U373 `TableExportView.get_queryset`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U373-BB-01` | `TableExportView.get_queryset` | `src/pretalx/orga/views/exports.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U373_TableExportView_get_queryset.py, kiemthu_tests/Unit/bo_test_bien/test_U373_TableExportView_get_queryset.py, kiemthu_tests/Unit/bo_test_can_bien/test_U373_TableExportView_get_queryset.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U373_TableExportView_get_queryset.py, kiemthu_tests/Unit/bo_test_bien/test_U373_TableExportView_get_queryset.py`.
 
 ---
 

@@ -26,7 +26,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U399_can_be_removed.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U399_can_be_removed.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U399_can_be_removed"

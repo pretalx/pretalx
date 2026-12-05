@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U155-BB-05,U155,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Cận biên,"choices: 1, group:P1","choices=[('a','A')]",table_filter._grouped_choices(),"[('a','A')]",Đúng như kết quả mong đợi,Pass

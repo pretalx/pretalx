@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U081-BB-05,U081,_serialize_changes,src/pretalx/schedule/domain/changes.py,Cận biên,new_canceled: P1 / số phần tử=1,"Slot id=5, submission code 'ABC'",new_talks=[slot5],"new_talks == [{'id':5,'submission_code':'ABC'}]",Đúng như kết quả mong đợi,Pass

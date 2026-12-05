@@ -58,7 +58,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U164_AsyncTaskProgressMixin__check_task_progress.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U164_AsyncTaskProgressMixin__check_task_progress.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U164_AsyncTaskProgressMixin._check_task_progress"

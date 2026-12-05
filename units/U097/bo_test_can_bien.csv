@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U097-BB-08,U097,MailDetailForm.save,src/pretalx/mail/interfaces/forms/queued_mail.py,Cận biên,"to: 2 địa chỉ, 1 khớp, 1 không",S email 's@x.org',"to='s@x.org, other@y.org'",to_speakers chứa S; obj.to=='other@y.org'; obj được save,Đúng như kết quả mong đợi,Pass

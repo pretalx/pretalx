@@ -1,10 +1,24 @@
-# U272 (Command.build_room) — Bộ test Biên
+# U272 (Command.build_room) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 import pytest
+
+
 from django.utils import timezone
+
+
 from freezegun import freeze_time
+
+
 from pretalx.common.management.commands.create_test_event import Command
+
+
 from pretalx.submission.models import SubmissionType
+
+
 from tests.factories import EventFactory, SubmissionFactory, SubmissionTypeFactory
 
 
@@ -35,7 +49,7 @@ def _setup_cfp_cmd(mocker, deadline, random_ints, with_workshop=True):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('color_name, digit, expected_name, expected_pos', [('Red', 0, 'Red Room', 0), ('Red', 9, 'Red Room', 9)], ids=['U272-BB-04', 'U272-BB-05'])
+@pytest.mark.parametrize('color_name, digit, expected_name, expected_pos', [('Red', 0, 'Red Room', 0), ('Red', 9, 'Red Room', 9), ('Red', 1, 'Red Room', 1), ('Red', 8, 'Red Room', 8)], ids=['U272-BB-04', 'U272-BB-05', 'U272-BB-06', 'U272-BB-07'])
 def test_build_room(mocker, color_name, digit, expected_name, expected_pos):
     cmd = Command()
     cmd.event = EventFactory()

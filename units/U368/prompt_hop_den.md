@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `RecoverView.dispatch`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/auth.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U368_RecoverView_dispatch.py, kiemthu_tests/Unit/bo_test_bien/test_U368_RecoverView_dispatch.py, kiemthu_tests/Unit/bo_test_can_bien/test_U368_RecoverView_dispatch.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U368_RecoverView_dispatch.py, kiemthu_tests/Unit/bo_test_bien/test_U368_RecoverView_dispatch.py`
 
 ```markdown
 ### U368 `RecoverView.dispatch`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U368-BB-01` | `RecoverView.dispatch` | `src/pretalx/orga/views/auth.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U368_RecoverView_dispatch.py, kiemthu_tests/Unit/bo_test_bien/test_U368_RecoverView_dispatch.py, kiemthu_tests/Unit/bo_test_can_bien/test_U368_RecoverView_dispatch.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U368_RecoverView_dispatch.py, kiemthu_tests/Unit/bo_test_bien/test_U368_RecoverView_dispatch.py`.
 
 ---
 

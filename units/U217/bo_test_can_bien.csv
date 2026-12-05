@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U217-BB-05,U217,ScheduleAvailabilities.get,src/pretalx/orga/views/schedule.py,Cận biên,phòng visible: R1 / số phòng=1 (min+1); availability phòng: A1,user orga quyền schedule.release_schedule; GET ScheduleAvailabilities; R1 pk=5 có 2 availability không chồng nhau,GET,"rooms == {'5': [2 dict serialize(full=False)]} (chỉ start/end, không có id/allDay)",Đúng như kết quả mong đợi,Pass

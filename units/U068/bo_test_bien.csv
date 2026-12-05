@@ -1,2 +1,3 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U068-BB-14,U068,Answer.answer_string,src/pretalx/submission/models/question.py,Biên,options: 0 (P1),Q choices,không option,'',Đúng như kết quả mong đợi,Pass
+U068-BB-15,U068,Answer.answer_string,src/pretalx/submission/models/question.py,Cận biên,options: 2 (P2),Q multiple_choice,"options A('Red'), B('Blue')","'Red, Blue'",Đúng như kết quả mong đợi,Pass

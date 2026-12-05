@@ -1,9 +1,21 @@
-# U249 (MailDetail.form_valid) — Bộ test Biên
+# U249 (MailDetail.form_valid) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from django.contrib import messages
+
+
 from django.contrib.messages import get_messages
+
+
 from tests.factories import EventFactory, QueuedMailFactory
+
+
 from tests.utils import make_orga_user
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
 
 
@@ -11,9 +23,11 @@ from tests.factories import EventFactory, TeamFactory, UserFactory
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -35,6 +49,7 @@ def make_reviewer(event):
 
 SAVED = "The email has been saved. When you send it, the updated text will be used."
 
+
 @pytest.fixture
 def mail_ctx(client):
     event = EventFactory()
@@ -42,18 +57,20 @@ def mail_ctx(client):
     client.force_login(make_orga_user(event, can_change_submissions=True))
     return client, event, mail
 
+
 def _post(client, mail, action, subject="New"):
     data = {"to": "a@example.com", "cc": "", "bcc": "", "reply_to": "", "subject": subject, "text": "Body"}
     if action is not None:
         data["form"] = action
     return client.post(mail.urls.base, data=data)
 
+
 def _msgs(response, level=None):
     return [str(m) for m in get_messages(response.wsgi_request) if level is None or m.level == level]
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('errors', [['SMTP not configured']], ids=['U249-BB-05'])
+@pytest.mark.parametrize('errors', [['SMTP not configured'], ['e1', 'e2']], ids=['U249-BB-05', 'U249-BB-06'])
 def test_mail_detail_send_blocked(mail_ctx, mocker, errors):
     client, event, mail = mail_ctx
     mocker.patch("pretalx.orga.views.mails.get_send_mail_exceptions", return_value=errors)

@@ -25,7 +25,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U271_add_attribute.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U271_add_attribute.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U271_add_attribute"

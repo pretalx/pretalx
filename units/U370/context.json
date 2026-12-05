@@ -37,7 +37,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U370_QuestionView_target_tables.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U370_QuestionView_target_tables.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U370_QuestionView_target_tables.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U370_QuestionView_target_tables.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U370_QuestionView.target_tables"

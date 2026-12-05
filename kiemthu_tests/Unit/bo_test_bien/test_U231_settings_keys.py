@@ -1,12 +1,30 @@
-# U231 (settings_keys) — Bộ test Biên
+# U231 (settings_keys) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.core.files import File
+
+
 from django.core.files.base import ContentFile
+
+
 from django.db.models import ManyToManyField
+
+
 from django.utils.html import escape
+
+
 from i18nfield.strings import LazyI18nString
+
+
 from pretalx.common.language import get_locale_name
+
+
 from pretalx.common.log import (
     activitylog_object_parts,
     resolve_log_changes,
@@ -14,9 +32,17 @@ from pretalx.common.log import (
     settings_keys,
     settings_snapshot,
 )
+
+
 from pretalx.common.models import ActivityLog
+
+
 from pretalx.event.models import Event
+
+
 from pretalx.person.models import SpeakerProfile
+
+
 from tests.factories import (
     AnswerFactory,
     AnswerOptionFactory,
@@ -43,6 +69,6 @@ def _make_form(json_fields=None, hierarkey_fields=None):
     return type("DynForm", (), {"Meta": type("Meta", (), attrs)})
 
 
-@pytest.mark.parametrize('forms, expected', [([], [])], ids=['U231-BB-04'])
+@pytest.mark.parametrize('forms, expected', [([], []), ([_make_form({'heading_font': 'display_settings'})], ['display_settings.heading_font']), ([_make_form({'a': 'p'}, ('b',)), _make_form(hierarkey_fields=('c',))], ['p.a', 'settings.b', 'settings.c'])], ids=['U231-BB-04', 'U231-BB-05', 'U231-BB-06'])
 def test_settings_keys(forms, expected):
     assert settings_keys(*forms) == expected

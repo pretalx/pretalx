@@ -1,10 +1,24 @@
-# U021 (ApiPermission._has_permission) — Bộ test Biên
+# U021 (ApiPermission._has_permission) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 from unittest.mock import MagicMock
+
+
 import pytest
+
+
 from pretalx.api.permissions import ApiPermission
+
+
 from pretalx.event.models import Event
+
+
 from pretalx.submission.models import Submission
+
+
 from tests.factories import EventFactory, OrganiserFactory, SubmissionFactory
 
 
@@ -17,6 +31,7 @@ def _make_token(all_events=True, limit_events=None, allowed_endpoints=None):
     allowed = allowed_endpoints or {}
     token.has_endpoint_permission.side_effect = lambda ep, act: act in allowed.get(ep, set())
     return token
+
 
 def _make_view(action="list", detail=False, endpoint=None, permission_map=None):
     view = SimpleNamespace(
@@ -55,3 +70,15 @@ def test_U021_BB_11():
     req = SimpleNamespace(event=None, organiser=org, auth=token, user=user)
     view = _make_view(action="list", detail=False, endpoint="organisers")
     assert ApiPermission()._has_permission(view, None, req) is True
+
+
+@pytest.mark.django_db
+def test_U021_BB_12():
+    org = OrganiserFactory()
+    e1 = EventFactory(organiser=org)
+    EventFactory(organiser=org)
+    token = _make_token(all_events=False, limit_events=[e1])
+    user = MagicMock()
+    req = SimpleNamespace(event=None, organiser=org, auth=token, user=user)
+    view = _make_view(action="list", detail=False, endpoint="organisers")
+    assert ApiPermission()._has_permission(view, None, req) is False

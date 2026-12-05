@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U212-BB-07,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Cận biên,cached_teams: 1,user có đúng 1 team T1 thuộc O,organiser=O,[T1],Đúng như kết quả mong đợi,Pass

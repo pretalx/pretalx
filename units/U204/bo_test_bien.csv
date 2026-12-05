@@ -1,3 +1,4 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U204-BB-04,U204,I18nLabelMixin.id_for_label,src/pretalx/common/forms/widgets.py,Biên,first=0,"locales=['en','de'], enabled=['en','de']",id_='id_name','id_name_0',Đúng như kết quả mong đợi,Pass
 U204-BB-05,U204,I18nLabelMixin.id_for_label,src/pretalx/common/forms/widgets.py,Biên,first=len-1,"locales=['en','de','fr'], enabled=['fr']",id_='id_name','id_name_2',Đúng như kết quả mong đợi,Pass
+U204-BB-06,U204,I18nLabelMixin.id_for_label,src/pretalx/common/forms/widgets.py,Cận biên,first=1,"locales=['en','de','fr'], enabled=['de']",id_='id_name','id_name_1',Đúng như kết quả mong đợi,Pass

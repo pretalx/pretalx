@@ -1,7 +1,15 @@
-# U013 (WriteSessionMailForm.clean) — Bộ test Biên
+# U013 (WriteSessionMailForm.clean) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from pretalx.mail.interfaces.forms.compose import WriteSessionMailForm
+
+
 from pretalx.person.enums import SpeakerProfileOrigin
+
+
 from tests.factories import (
     EventFactory,
     ScheduleFactory,
@@ -10,6 +18,8 @@ from tests.factories import (
     TalkSlotFactory,
     UserFactory,
 )
+
+
 from tests.factories import EventFactory, OrganiserFactory, UserFactory
 
 
@@ -17,9 +27,11 @@ from tests.factories import EventFactory, OrganiserFactory, UserFactory
 def organiser(db):
     return OrganiserFactory()
 
+
 @pytest.fixture
 def event(organiser):
     return EventFactory(organiser=organiser, name="Conf")
+
 
 @pytest.fixture
 def user(db):
@@ -28,9 +40,11 @@ def user(db):
 
 pytestmark = pytest.mark.django_db
 
+
 @pytest.fixture
 def ev():
     return EventFactory()
+
 
 def speaker(event, user=True, email=None):
     """Bare (orga-origin) speaker so that it is selectable in the form."""
@@ -41,14 +55,17 @@ def speaker(event, user=True, email=None):
         origin=SpeakerProfileOrigin.ORGA,
     )
 
+
 def submission(event, speakers, **kwargs):
     sub = SubmissionFactory(event=event, **kwargs)
     for pos, spk in enumerate(speakers):
         sub.speakers.add(spk, through_defaults={"position": pos})
     return sub
 
+
 def schedule(event):
     return ScheduleFactory(event=event, version="v1")
+
 
 def make_form(event, data=None, **kwargs):
     payload = {"subject_0": "Hi", "text_0": "Body", **(data or {})}
@@ -77,3 +94,15 @@ def test_U013_BB_07(ev):
     form = make_form(ev, filtered_submissions=ev.submissions.filter(pk=a.pk), has_filters=True)
     assert form.is_valid(), form.errors
     assert form._recipients == [{"submission": a, "slot": x, "speaker": s1}]
+
+
+def test_U013_BB_08(ev):
+    s1 = speaker(ev, email="s1@x.org")
+    a = submission(ev, [s1])
+    sched = schedule(ev)
+    x = TalkSlotFactory(submission=a, schedule=sched, is_visible=True)
+    y = TalkSlotFactory(submission=a, schedule=sched, is_visible=True)
+    form = make_form(ev, filtered_submissions=ev.submissions.filter(pk=a.pk), has_filters=True)
+    assert form.is_valid(), form.errors
+    got = [(e["submission"], e["slot"], e["speaker"]) for e in form._recipients]
+    assert len(got) == 2 and set(got) == {(a, x, s1), (a, y, s1)}

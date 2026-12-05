@@ -1,10 +1,24 @@
-# U112 (AnswerSerializer.validate) — Bộ test Biên
+# U112 (AnswerSerializer.validate) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.core.files.uploadedfile import SimpleUploadedFile
+
+
 from rest_framework import exceptions
+
+
 from pretalx.api.serializers.question import AnswerCreateSerializer, AnswerSerializer
+
+
 from pretalx.submission.models import Answer, AnswerOption, QuestionTarget, QuestionVariant
+
+
 from tests.factories import (
     AnswerOptionFactory,
     EventFactory,
@@ -13,11 +27,13 @@ from tests.factories import (
     SubmissionFactory,
     UserFactory,
 )
+
+
 from tests.utils import make_api_request, make_orga_user
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('count, min_opt, max_opt, valid, msg', [(2, 2, 4, True, None), (4, 2, 4, True, None), (0, None, None, True, None)], ids=['U112-BB-08', 'U112-BB-09', 'U112-BB-10'])
+@pytest.mark.parametrize('count, min_opt, max_opt, valid, msg', [(2, 2, 4, True, None), (4, 2, 4, True, None), (0, None, None, True, None), (1, 2, 4, False, 'You selected 1 options.'), (5, 2, 4, False, 'You selected 5 options.')], ids=['U112-BB-08', 'U112-BB-09', 'U112-BB-10', 'U112-BB-11', 'U112-BB-12'])
 def test_answer_serializer_multiple_options(count, min_opt, max_opt, valid, msg):
     event = EventFactory()
     q = QuestionFactory(

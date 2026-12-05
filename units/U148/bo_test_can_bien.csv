@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U148-BB-06,U148,SpeakerView.get_context_data,src/pretalx/agenda/views/speaker.py,Cận biên,số câu trả lời public: P2 (cận biên số câu trả lời=1),"speaker không avatar; đúng 1 câu trả lời public variant='string', show_icon=False",GET trang speaker,short_answers=[answer]; show_sidebar truthy (1),Đúng như kết quả mong đợi,Pass

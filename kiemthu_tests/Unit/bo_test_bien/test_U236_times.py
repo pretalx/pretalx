@@ -1,9 +1,13 @@
-# U236 (times) — Bộ test Biên
+# U236 (times) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from pretalx.common.templatetags.times import times
 
 
-@pytest.mark.parametrize('value, expected', [(2, 'twice')], ids=['U236-BB-04'])
+@pytest.mark.parametrize('value, expected', [(2, 'twice'), (0, '0 times'), (3, '3 times')], ids=['U236-BB-04', 'U236-BB-05', 'U236-BB-06'])
 def test_times(value, expected):
     assert str(times(value)) == expected
 

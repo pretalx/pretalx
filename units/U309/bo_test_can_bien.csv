@@ -1,5 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U309-BB-08,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,giá trị ký tự: min+1,-,code='AAAAAB',1,Đúng như kết quả mong đợi,Pass
-U309-BB-09,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,giá trị ký tự: max-1,-,code='000006',1544804414,Đúng như kết quả mong đợi,Pass
-U309-BB-10,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,độ dài: len=7 (P3),-,code='0000000',34**7-1 = 52523350143 > 2**31-1 [NGHI LỖI: vượt giới hạn int32 Engelsystem],XFAIL (NGHI LỖI: vượt giới hạn int32 Engelsystem),XFAIL
-U309-BB-11,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,độ dài: len=5 (P2),-,code='BAAAA',34**4 = 1336336,Đúng như kết quả mong đợi,Pass

@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U170-BB-06,U170,EventLive.post,src/pretalx/orga/views/event.py,Cận biên,extra: 2,"event chưa public; activate_event trả ([], ['m1','m2'])",POST action=activate,"3 messages.success: 'This event is now public.', 'm1', 'm2'",Đúng như kết quả mong đợi,Pass

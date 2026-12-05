@@ -1,12 +1,22 @@
-# U305 (submission_state_facets) — Bộ test Biên
+# U305 (submission_state_facets) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from pretalx.submission.domain.queries.submission import (
     search_submissions,
     submission_state_facets,
     talks_for_event,
 )
+
+
 from tests.factories import SpeakerFactory, SubmissionFactory, UserFactory
+
+
 from tests.utils import make_published_schedule
+
+
 from tests.factories import EventFactory
 
 
@@ -24,6 +34,6 @@ def facets_event(event):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('usable_states, expected', [([], {'submitted': 2, 'rejected': 1, 'pending_state__accepted': 1})], ids=['U305-BB-03'])
+@pytest.mark.parametrize('usable_states, expected', [([], {'submitted': 2, 'rejected': 1, 'pending_state__accepted': 1}), (['rejected'], {'rejected': 1})], ids=['U305-BB-03', 'U305-BB-04'])
 def test_submission_state_facets(facets_event, usable_states, expected):
     assert submission_state_facets(facets_event, usable_states=usable_states) == expected

@@ -25,7 +25,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U212_user_teams_in_organiser.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U212_user_teams_in_organiser.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U212_user_teams_in_organiser.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U212_user_teams_in_organiser.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U212_user_teams_in_organiser"

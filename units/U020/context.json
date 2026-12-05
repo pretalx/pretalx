@@ -41,7 +41,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U020_draw_grid_for_day.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U020_draw_grid_for_day.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U020_draw_grid_for_day.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U020_draw_grid_for_day.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U020_draw_grid_for_day"

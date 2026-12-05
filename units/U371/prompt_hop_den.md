@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `AccessCodeView.get_context_data`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/cfp.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U371_AccessCodeView_get_context_data.py, kiemthu_tests/Unit/bo_test_bien/test_U371_AccessCodeView_get_context_data.py, kiemthu_tests/Unit/bo_test_can_bien/test_U371_AccessCodeView_get_context_data.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U371_AccessCodeView_get_context_data.py, kiemthu_tests/Unit/bo_test_bien/test_U371_AccessCodeView_get_context_data.py`
 
 ```markdown
 ### U371 `AccessCodeView.get_context_data`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U371-BB-01` | `AccessCodeView.get_context_data` | `src/pretalx/orga/views/cfp.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U371_AccessCodeView_get_context_data.py, kiemthu_tests/Unit/bo_test_bien/test_U371_AccessCodeView_get_context_data.py, kiemthu_tests/Unit/bo_test_can_bien/test_U371_AccessCodeView_get_context_data.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U371_AccessCodeView_get_context_data.py, kiemthu_tests/Unit/bo_test_bien/test_U371_AccessCodeView_get_context_data.py`.
 
 ---
 

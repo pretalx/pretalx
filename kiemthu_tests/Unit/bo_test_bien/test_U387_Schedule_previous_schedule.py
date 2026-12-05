@@ -1,18 +1,26 @@
-# U387 (Schedule.previous_schedule) — Bộ test Biên
+# U387 (Schedule.previous_schedule) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 import pytest
+
+
 from tests.factories import EventFactory, ScheduleFactory
 
 
 T1 = dt.datetime(2026, 6, 1, 12, 0, tzinfo=dt.UTC)
 
+
 T2 = dt.datetime(2026, 6, 2, 12, 0, tzinfo=dt.UTC)
+
 
 SEC = dt.timedelta(seconds=1)
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('v1_published, expected_v1', [(T2, False)], ids=['U387-BB-03'])
+@pytest.mark.parametrize('v1_published, expected_v1', [(T2, False), (T2 - SEC, True), (T2 + SEC, False)], ids=['U387-BB-03', 'U387-BB-04', 'U387-BB-05'])
 def test_previous_schedule_boundary(v1_published, expected_v1):
     event = EventFactory()
     v1 = ScheduleFactory(event=event, version="v1", published=v1_published)

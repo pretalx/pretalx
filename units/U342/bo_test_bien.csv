@@ -2,3 +2,8 @@
 U342-BB-03,U342,_channel_luminance,src/pretalx/common/ui.py,Biên,c (kênh màu chuẩn hoá 0..1): min=0,-,c=0,Trả về 0.0,Đúng như kết quả mong đợi,Pass
 U342-BB-04,U342,_channel_luminance,src/pretalx/common/ui.py,Biên,c (kênh màu chuẩn hoá 0..1): ngưỡng=0.03928,-,c=0.03928,≈ 0.0030402 (nhánh tuyến tính),Đúng như kết quả mong đợi,Pass
 U342-BB-05,U342,_channel_luminance,src/pretalx/common/ui.py,Biên,c (kênh màu chuẩn hoá 0..1): max=1,-,c=1,Trả về 1.0,Đúng như kết quả mong đợi,Pass
+U342-BB-06,U342,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): min+1=0.01,-,c=0.01,≈ 0.000774,Đúng như kết quả mong đợi,Pass
+U342-BB-07,U342,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): ngưỡng-=0.03927,-,c=0.03927,≈ 0.0030395 (nhánh tuyến tính),Đúng như kết quả mong đợi,Pass
+U342-BB-08,U342,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): ngưỡng+=0.03929,-,c=0.03929,"≈ 0.0030403 (nhánh luỹ thừa, liên tục với nhánh trên)",Đúng như kết quả mong đợi,Pass
+U342-BB-09,U342,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): max-1=0.99,-,c=0.99,≈ 0.9774019,Đúng như kết quả mong đợi,Pass
+U342-BB-10,U342,_channel_luminance,src/pretalx/common/ui.py,Cận biên,c (kênh màu chuẩn hoá 0..1): P3 / min-1 / max+1,-,c=-0.01; c=1.01,≈ -0.000774; ≈ 1.0229 (không chặn miền),Đúng như kết quả mong đợi,Pass

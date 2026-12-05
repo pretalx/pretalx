@@ -1,3 +1,5 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U162-BB-07,U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,Biên,GET page_size: 1,user đăng nhập,GET ?page_size=1,Preferences lưu 1,Đúng như kết quả mong đợi,Pass
 U162-BB-08,U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,Biên,GET page_size: 250,user đăng nhập,GET ?page_size=250,Preferences lưu 250,Đúng như kết quả mong đợi,Pass
+U162-BB-09,U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 0,user đăng nhập,GET ?page_size=0,Không lưu preferences; trả dict super,Đúng như kết quả mong đợi,Pass
+U162-BB-10,U162,OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 251,user đăng nhập,GET ?page_size=251,Preferences lưu giá trị 250,Đúng như kết quả mong đợi,Pass

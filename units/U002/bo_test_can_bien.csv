@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U002-BB-05,U002,copy_event_data,src/pretalx/event/domain/event.py,Cận biên,delta: -1 ngày,event.date_from = source.date_from - 1 ngày; source có 1 room visible với availability 2026-06-10 09:00–17:00; event chưa có room,teams=(),event có 1 room mới; availability 2026-06-09 09:00–17:00,Đúng như kết quả mong đợi,Pass
-U002-BB-06,U002,copy_event_data,src/pretalx/event/domain/event.py,Cận biên,delta: +1 ngày,"event.date_from = source.date_from + 1 ngày; review_phase start=2026-05-01, end=None","copy_event_data(event, source), skip_attributes=None, teams=()","review_phase copy có start=2026-05-02, end=None, is_active=False",Đúng như kết quả mong đợi,Pass

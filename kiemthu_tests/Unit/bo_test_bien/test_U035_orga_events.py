@@ -1,11 +1,27 @@
-# U035 (orga_events) — Bộ test Biên
+# U035 (orga_events) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.conf import settings
+
+
 from django.contrib.auth.models import AnonymousUser
+
+
 from pretalx.orga import context_processors as cp
+
+
 from tests.utils import make_request
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
 
 
@@ -13,9 +29,11 @@ from tests.utils import make_orga_user
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -37,8 +55,10 @@ def make_reviewer(event):
 
 SETTINGS_URL = "/orga/event/demo/settings/mail/"
 
+
 def _user(*perms):
     return SimpleNamespace(is_authenticated=True, has_perm=lambda p, o=None: p in perms)
+
 
 @pytest.fixture
 def signals(mocker):
@@ -54,6 +74,7 @@ def signals(mocker):
     ]
     return mocks
 
+
 @pytest.fixture
 def demo(event):
     event.custom_domain = "https://conf.example.org"
@@ -64,3 +85,9 @@ def test_U035_BB_11(signals):
     request = make_request(None, user=_user(), path="/orga/")
     del request.event
     assert cp.orga_events(request) == {"settings": settings, "nav_global": []}
+
+
+@pytest.mark.django_db
+def test_U035_BB_12(event):
+    request = make_request(event, user=_user(), path="/orga")
+    assert cp.orga_events(request) == {}

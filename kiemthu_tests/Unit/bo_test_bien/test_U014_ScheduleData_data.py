@@ -1,10 +1,24 @@
-# U014 (ScheduleData.data) — Bộ test Biên
+# U014 (ScheduleData.data) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 from zoneinfo import ZoneInfo
+
+
 import pytest
+
+
 from django.db.models import Q
+
+
 from pretalx.schedule.enums import SlotType
+
+
 from pretalx.schedule.interfaces.exporters import FrabJsonExporter, ScheduleData
+
+
 from tests.factories import (
     EventFactory,
     ProfilePictureFactory,
@@ -20,8 +34,10 @@ from tests.factories import (
 
 BERLIN = ZoneInfo("Europe/Berlin")
 
+
 def B(day, h, m=0, s=0):
     return dt.datetime(2026, 6, day, h, m, s, tzinfo=BERLIN)
+
 
 def _event(date_to=12, **kwargs):
     return EventFactory(
@@ -30,6 +46,7 @@ def _event(date_to=12, **kwargs):
         date_to=dt.date(2026, 6, date_to),
         **kwargs,
     )
+
 
 def _slot(event, room, start, end=None, schedule=None, submission="new", **kwargs):
     if submission == "new":
@@ -43,11 +60,13 @@ def _slot(event, room, start, end=None, schedule=None, submission="new", **kwarg
         **kwargs,
     )
 
+
 def _days(data):
     return [
         (day["index"], [(r["id"], [t.pk for t in r["talks"]]) for r in day["rooms"]])
         for day in data
     ]
+
 
 def _day_index_of(data, slot):
     for day in data:
@@ -56,9 +75,11 @@ def _day_index_of(data, slot):
                 return day["index"]
     return None
 
+
 def _set_avatar_field(event, visibility):
     event.cfp.fields["avatar"] = {"visibility": visibility}
     event.cfp.save()
+
 
 def _frab_talk(event, room, speaker, **sub_kwargs):
     schedule = ScheduleFactory(event=event, version="v1")
@@ -66,6 +87,7 @@ def _frab_talk(event, room, speaker, **sub_kwargs):
     sub.speakers.add(speaker)
     slot = _slot(event, room, B(10, 10), B(10, 10, 30), schedule=schedule, submission=sub)
     return schedule, sub, slot
+
 
 def _only_talk(data):
     rooms = [r for day in data["conference"]["days"] for r in day["rooms"].values() if r]
@@ -84,14 +106,14 @@ def test_U014_BB_07():
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('date_to, indexes', [(10, [1])], ids=['U014-BB-08'])
+@pytest.mark.parametrize('date_to, indexes', [(10, [1]), (11, [1, 2])], ids=['U014-BB-08', 'U014-BB-12'])
 def test_schedule_data_day_count(date_to, indexes):
     event = _event(date_to=date_to)
     assert [d["index"] for d in ScheduleData(event.wip_schedule).data] == indexes
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('start, expected_index', [pytest.param(B(11, 3, 0), 1, marks=pytest.mark.xfail(reason='NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau', strict=True)), (B(10, 10), 1), (B(12, 10), 3)], ids=['U014-BB-09', 'U014-BB-10', 'U014-BB-11'])
+@pytest.mark.parametrize('start, expected_index', [pytest.param(B(11, 3, 0), 1, marks=pytest.mark.xfail(reason='NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau', strict=True)), (B(10, 10), 1), (B(12, 10), 3), (B(11, 2, 59), 1), pytest.param(B(11, 3, 1), 1, marks=pytest.mark.xfail(reason='NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau', strict=True)), (B(9, 10), None), (B(13, 10), None)], ids=['U014-BB-09', 'U014-BB-10', 'U014-BB-11', 'U014-BB-13', 'U014-BB-14', 'U014-BB-15', 'U014-BB-16'])
 def test_schedule_data_day_assignment(start, expected_index):
     event = _event()
     talk = _slot(event, RoomFactory(event=event), start)

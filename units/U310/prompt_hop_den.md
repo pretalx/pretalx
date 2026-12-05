@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `validate_speakers_within_limit`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/validators/speaker.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U310_validate_speakers_within_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U310_validate_speakers_within_limit.py, kiemthu_tests/Unit/bo_test_can_bien/test_U310_validate_speakers_within_limit.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U310_validate_speakers_within_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U310_validate_speakers_within_limit.py`
 
 ```markdown
 ### U310 `validate_speakers_within_limit`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U310-BB-01` | `validate_speakers_within_limit` | `src/pretalx/submission/validators/speaker.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U310_validate_speakers_within_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U310_validate_speakers_within_limit.py, kiemthu_tests/Unit/bo_test_can_bien/test_U310_validate_speakers_within_limit.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U310_validate_speakers_within_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U310_validate_speakers_within_limit.py`.
 
 ---
 

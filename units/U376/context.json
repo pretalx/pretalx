@@ -46,7 +46,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U376_ReviewDashboard_can_accept_submissions.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U376_ReviewDashboard_can_accept_submissions.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U376_ReviewDashboard_can_accept_submissions.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U376_ReviewDashboard_can_accept_submissions.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U376_ReviewDashboard.can_accept_submissions"

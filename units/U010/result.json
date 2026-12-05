@@ -57,8 +57,8 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U010_change_row.py",
-    "total": 1,
-    "passed": 0,
+    "total": 3,
+    "passed": 2,
     "xfail_nghi_loi": 1,
     "failed": 0,
     "cases": [
@@ -66,16 +66,7 @@
         "ma_tc": "U010-BB-09",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: change_row IndexError khi old/new đều là dict rỗng)"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U010_change_row.py",
-    "total": 2,
-    "passed": 2,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U010-BB-10",
         "pass_fail": "Pass",

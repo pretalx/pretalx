@@ -1,19 +1,43 @@
-# U373 (TableExportView.get_queryset) — Bộ test Biên
+# U373 (TableExportView.get_queryset) — Bộ test Biên & Cận biên
+
+
 import uuid
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.core.files.base import ContentFile
+
+
 from django.http import FileResponse, HttpResponse
+
+
 from freezegun import freeze_time
+
+
 from pretalx.common.forms.exports import TablePickerForm
+
+
 from pretalx.orga.views.exports import (
     ExportDownloadMixin,
     HtmlExportDownloadView,
     TableExportView,
 )
+
+
 from tests.factories import CachedFileFactory, EventFactory, TableExportFactory
+
+
 from tests.utils import make_orga_user, make_request, make_view
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
 
 
@@ -21,9 +45,11 @@ from tests.utils import make_orga_user
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -45,15 +71,19 @@ def make_reviewer(event):
 
 PATCH = "pretalx.orga.views.exports."
 
+
 CACHE_KEY = "schedule_export_cached_file"
+
 
 def _table(name):
     return type(name, (), {})
+
 
 def _queryset(event, mocker, usable):
     mocker.patch(PATCH + "usable_export_tables", return_value=[_table(n) for n in usable])
     request = make_request(event, user=make_orga_user(event))
     return set(make_view(TableExportView, request).get_queryset())
+
 
 def _picker(table_class, choices):
     view = make_view(TableExportView, make_request(None))
@@ -61,12 +91,14 @@ def _picker(table_class, choices):
     view.__dict__["export_table_choices"] = choices
     return view.table_picker_form
 
+
 class _Export(ExportDownloadMixin):
     def __init__(self, name):
         self.name = name
 
     def get_export_name(self):
         return self.name
+
 
 def _html_get(event, mocker, params=None):
     handle = mocker.patch.object(
@@ -83,3 +115,13 @@ def test_U373_BB_04(mocker):
     event = EventFactory()
     TableExportFactory(event=event, table="SubmissionTable")
     assert _queryset(event, mocker, []) == set()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('other_event', [False], ids=['U373-BB-05'])
+def test_table_export_queryset_single(mocker, other_event):
+    event = EventFactory()
+    e1 = TableExportFactory(event=event, table="SubmissionTable")
+    if other_event:
+        TableExportFactory(event=EventFactory(), table="SubmissionTable")
+    assert _queryset(event, mocker, ["SubmissionTable"]) == {e1}

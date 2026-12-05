@@ -76,7 +76,6 @@ def _unit_suite_files(uid: str, unit_name: str) -> dict[str, str | None]:
     suites = {
         "phan_hoach": f"kiemthu_tests/Unit/bo_test_phan_hoach/{fname}",
         "bien": f"kiemthu_tests/Unit/bo_test_bien/{fname}",
-        "can_bien": f"kiemthu_tests/Unit/bo_test_can_bien/{fname}",
         "c2": f"kiemthu_tests/Unit/bo_test_c2/{fname}",
     }
     return {
@@ -132,11 +131,9 @@ def _build_html_report(records: list[dict], out_path: Path) -> None:
         )
         suite_links = []
         if r["suite_files"]["phan_hoach"]:
-            suite_links.append(f"<a href='../{html.escape(r['suite_files']['phan_hoach'])}'>Test PH</a>")
+            suite_links.append(f"<a href='../{html.escape(r['suite_files']['phan_hoach'])}'>Test Phân hoạch</a>")
         if r["suite_files"]["bien"]:
             suite_links.append(f"<a href='../{html.escape(r['suite_files']['bien'])}'>Test Biên</a>")
-        if r["suite_files"]["can_bien"]:
-            suite_links.append(f"<a href='../{html.escape(r['suite_files']['can_bien'])}'>Test Cận biên</a>")
         if r["suite_files"]["c2"]:
             suite_links.append(f"<a href='../{html.escape(r['suite_files']['c2'])}'>Test C2</a>")
         rows_html.append(
@@ -329,7 +326,7 @@ def main() -> int:
         suite_files = _unit_suite_files(uid, unit.name)
         bb_files = [
             p
-            for k in ("phan_hoach", "bien", "can_bien")
+            for k in ("phan_hoach", "bien")
             if (p := suite_files[k]) is not None
         ]
         wb_sum = wb_summary_by_uid[uid]
@@ -407,21 +404,19 @@ def main() -> int:
         )
         (u_dir / "prompt_hop_trang.md").write_text(p_wb, encoding="utf-8")
 
-        # 4. Per-unit CSVs split by test suite (Phân hoạch / Biên / Cận biên / C2)
-        for old_name in ("blackbox_cases.csv", "whitebox_cases.csv"):
+        # 4. Per-unit CSVs split by test suite (Phân hoạch / Biên & Cận biên / C2)
+        for old_name in ("blackbox_cases.csv", "whitebox_cases.csv", "bo_test_can_bien.csv"):
             old_path = u_dir / old_name
             if old_path.is_file():
                 old_path.unlink()
 
         bb_cases = bb_cases_by_uid.get(uid, [])
         ph_cases = [r for r in bb_cases if r["ky_thuat"] == "Phân hoạch"]
-        bi_cases = [r for r in bb_cases if r["ky_thuat"] == "Biên"]
-        cb_cases = [r for r in bb_cases if r["ky_thuat"] == "Cận biên"]
+        bi_cases = [r for r in bb_cases if r["ky_thuat"] in ("Biên", "Cận biên")]
 
         for csv_name, subset in (
             ("bo_test_phan_hoach.csv", ph_cases),
             ("bo_test_bien.csv", bi_cases),
-            ("bo_test_can_bien.csv", cb_cases),
         ):
             csv_path = u_dir / csv_name
             if subset:
@@ -437,12 +432,11 @@ def main() -> int:
             w.writeheader()
             w.writerows(wb_cases)
 
-        # Script chạy đủ các bộ test của riêng unit
+        # Script chạy đủ 3 bộ test của riêng unit
         run_cmds = []
         for k, label in (
             ("phan_hoach", "Bộ test Phân hoạch"),
-            ("bien", "Bộ test Giá trị biên"),
-            ("can_bien", "Bộ test Cận biên"),
+            ("bien", "Bộ test Giá trị biên (Biên & Cận biên)"),
         ):
             if suite_files[k]:
                 rel_in_kt = suite_files[k].replace("kiemthu_tests/", "")
@@ -509,7 +503,6 @@ def main() -> int:
             "batch": context["batch"],
             "bo_test_phan_hoach": _bb_stats(ph_cases, suite_files["phan_hoach"]),
             "bo_test_bien": _bb_stats(bi_cases, suite_files["bien"]),
-            "bo_test_can_bien": _bb_stats(cb_cases, suite_files["can_bien"]),
             "bo_test_c2": {
                 "test_file": suite_files["c2"],
                 "nodes": int(wb_sum["Số khối N"]),

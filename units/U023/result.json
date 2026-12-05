@@ -57,8 +57,8 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U023_XLSXSerializer_render.py",
-    "total": 4,
-    "passed": 4,
+    "total": 9,
+    "passed": 9,
     "xfail_nghi_loi": 0,
     "failed": 0,
     "cases": [
@@ -81,16 +81,7 @@
         "ma_tc": "U023-BB-12",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U023_XLSXSerializer_render.py",
-    "total": 5,
-    "passed": 5,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U023-BB-13",
         "pass_fail": "Pass",

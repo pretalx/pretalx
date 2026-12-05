@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `_remap_filter`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/receivers.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U133_remap_filter.py, kiemthu_tests/Unit/bo_test_bien/test_U133_remap_filter.py, kiemthu_tests/Unit/bo_test_can_bien/test_U133_remap_filter.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U133_remap_filter.py, kiemthu_tests/Unit/bo_test_bien/test_U133_remap_filter.py`
 
 ```markdown
 ### U133 `_remap_filter`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U133-BB-01` | `_remap_filter` | `src/pretalx/common/receivers.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U133_remap_filter.py, kiemthu_tests/Unit/bo_test_bien/test_U133_remap_filter.py, kiemthu_tests/Unit/bo_test_can_bien/test_U133_remap_filter.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U133_remap_filter.py, kiemthu_tests/Unit/bo_test_bien/test_U133_remap_filter.py`.
 
 ---
 

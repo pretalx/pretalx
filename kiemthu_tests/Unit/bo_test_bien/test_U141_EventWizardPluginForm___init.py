@@ -1,19 +1,41 @@
-# U141 (EventWizardPluginForm.__init__) — Bộ test Biên
+# U141 (EventWizardPluginForm.__init__) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django import forms
+
+
 from django.conf import settings
+
+
 from pretalx.orga.forms.widgets import FontSelect
+
+
 from pretalx.event.interfaces.forms import event as mod
+
+
 from pretalx.event.interfaces.forms.event import (
     EventFooterLinkFormset,
     EventForm,
     EventWizardOrganiserForm,
     EventWizardPluginForm,
 )
+
+
 from pretalx.event.models import Event, Organiser
+
+
 from pretalx.event.models.event import EventExtraLink
+
+
 from tests.factories import OrganiserFactory, SubmissionTypeFactory, TrackFactory
+
+
 from tests.factories import EventFactory, OrganiserFactory, UserFactory
 
 
@@ -21,9 +43,11 @@ from tests.factories import EventFactory, OrganiserFactory, UserFactory
 def organiser(db):
     return OrganiserFactory()
 
+
 @pytest.fixture
 def event(organiser):
     return EventFactory(organiser=organiser, name="Conf")
+
 
 @pytest.fixture
 def user(db):
@@ -32,9 +56,11 @@ def user(db):
 
 FONT = {"src": "x"}
 
+
 @pytest.fixture
 def fonts(mocker):
     return lambda value: mocker.patch.object(mod, "get_fonts", return_value=value)
+
 
 @pytest.fixture
 def hidden_locale(mocker):
@@ -48,16 +74,20 @@ def hidden_locale(mocker):
         )
     return _setup
 
+
 def _locale_codes(form):
     return [c[0] for c in form.fields["locales"].choices]
+
 
 def _signup_form(event, mocker, use_tracks):
     mocker.patch.object(mod, "get_fonts", return_value={})
     event.feature_flags["use_tracks"] = use_tracks
     return EventForm(instance=event)
 
+
 def _plugin(module):
     return SimpleNamespace(module=module, name=module.upper())
+
 
 @pytest.fixture
 def grouped(mocker):
@@ -79,3 +109,11 @@ def test_U141_BB_06(grouped):
     assert isinstance(field, forms.MultipleChoiceField) and field.required is False
     assert field.choices == [("Features", [("pretalx_a", a.name)])]
     assert field.initial == []
+
+
+def test_U141_BB_07(grouped):
+    a, b = _plugin("pretalx_a"), _plugin("pretalx_b")
+    grouped({("g1", "Group 1"): [a], ("g2", "Group 2"): [b]})
+    field = EventWizardPluginForm().fields["plugins"]
+    assert [c[0] for c in field.choices] == ["Group 1", "Group 2"]
+    assert list(field.widget.plugins.values()) == [a, b]

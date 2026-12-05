@@ -1,13 +1,23 @@
-# U028 (get_talk_warnings) — Bộ test Biên
+# U028 (get_talk_warnings) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 import pytest
+
+
 from pretalx.schedule.domain.warnings import (
     _overlapping_pks,
     _signup_capacity_warnings,
     get_all_talk_warnings,
     get_talk_warnings,
 )
+
+
 from pretalx.schedule.models import Availability, TalkSlot
+
+
 from tests.factories import (
     EventFactory,
     RoomFactory,
@@ -19,8 +29,10 @@ from tests.factories import (
 
 ROOM_MSG = "Room “Hall” is not available at the scheduled time."
 
+
 def T(h, m=0, s=0, day=10):
     return dt.datetime(2026, 6, day, h, m, s, tzinfo=dt.UTC)
+
 
 def _event(signup=False, request_avail=True):
     event = EventFactory(
@@ -34,17 +46,20 @@ def _event(signup=False, request_avail=True):
     event.cfp.save()
     return event
 
+
 def _room(event, capacity=None, avail=None):
     room = RoomFactory(event=event, name="Hall", capacity=capacity)
     if avail:
         Availability.objects.create(event=event, room=room, start=avail[0], end=avail[1])
     return room
 
+
 def _speaker(event, name="Jane", avail=None):
     sp = SpeakerFactory(event=event, user__name=name)
     if avail:
         Availability.objects.create(event=event, person=sp, start=avail[0], end=avail[1])
     return sp
+
 
 def _talk(event, room, start, end, speakers=(), **sub_kwargs):
     sub = SubmissionFactory(event=event, state="confirmed", **sub_kwargs)
@@ -54,8 +69,10 @@ def _talk(event, room, start, end, speakers=(), **sub_kwargs):
         schedule=event.wip_schedule, submission=sub, room=room, start=start, end=end
     )
 
+
 def _types(warnings):
     return [w["type"] for w in warnings]
+
 
 def _signup_talk(flag=True, room_cap=10, cap=50, required=True, with_room=True):
     event = _event(signup=flag)
@@ -69,15 +86,17 @@ def _signup_talk(flag=True, room_cap=10, cap=50, required=True, with_room=True):
         attendee_signup_capacity=cap,
     )
 
+
 def _set_updated(slot, when):
     TalkSlot.objects.filter(pk=slot.pk).update(updated=when)
+
 
 def _result(res):
     return {talk.pk: _types(ws) for talk, ws in res.items()}
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('start, end, expect_room', [((16, 0), (17, 0), False)], ids=['U028-BB-08'])
+@pytest.mark.parametrize('start, end, expect_room', [((16, 0), (17, 0), False), ((16, 1), (17, 1), True), ((15, 59), (16, 59), False)], ids=['U028-BB-08', 'U028-BB-10', 'U028-BB-11'])
 def test_get_talk_warnings_room_availability_boundary(start, end, expect_room):
     event = _event()
     room = _room(event, avail=(T(9), T(17)))
@@ -93,7 +112,7 @@ def test_get_talk_warnings_room_availability_boundary(start, end, expect_room):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('other_end, expect_overlap', [((10, 0, 0), False)], ids=['U028-BB-09'])
+@pytest.mark.parametrize('other_end, expect_overlap', [((10, 0, 0), False), ((10, 0, 1), True)], ids=['U028-BB-09', 'U028-BB-12'])
 def test_get_talk_warnings_room_overlap_boundary(other_end, expect_overlap):
     event = _event()
     room = _room(event)

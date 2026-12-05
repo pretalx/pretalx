@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U036-BB-07,U036,ReviewTable._load_all_scores,src/pretalx/orga/tables/submission.py,Cận biên,2 giá trị (median chẵn),"median; giá trị 1,2",_load_all_scores(),_scores_cache[S1.pk][c1.pk] == 1.5,Đúng như kết quả mong đợi,Pass
-U036-BB-08,U036,ReviewTable._load_all_scores,src/pretalx/orga/tables/submission.py,Cận biên,làm tròn quanh x.x5: 2.26,mean; 1 review c1=2.26,_load_all_scores(),_scores_cache[S1.pk][c1.pk] == 2.3,Đúng như kết quả mong đợi,Pass

@@ -1,2 +1,4 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U119-BB-04,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Biên,forms (sau _flatten): P1 / số form 0,-,form_errors(),"Trả về {'errors': [], 'field_errors': []}",Đúng như kết quả mong đợi,Pass
+U119-BB-05,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Cận biên,forms (sau _flatten): P2 / số form 1; form.error_summary_rendered: P1; fields: P1,"Form có non_field_error 'Bad', hidden field lỗi 'H', visible field 'title' lỗi",form_errors(form),"errors==['Bad','H']; field_errors==[BoundField title]; form.error_summary_rendered=True",Đúng như kết quả mong đợi,Pass
+U119-BB-06,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Cận biên,forms (sau _flatten): số form 2 (+ None),"form A lỗi 'a', form B lỗi 'b'","form_errors(A, None, B)","errors==['a','b'] (None bị bỏ)",Đúng như kết quả mong đợi,Pass

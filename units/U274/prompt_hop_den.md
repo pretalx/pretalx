@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `generate_script_tag`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/templatetags/vite.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U274_generate_script_tag.py, kiemthu_tests/Unit/bo_test_bien/test_U274_generate_script_tag.py, kiemthu_tests/Unit/bo_test_can_bien/test_U274_generate_script_tag.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U274_generate_script_tag.py, kiemthu_tests/Unit/bo_test_bien/test_U274_generate_script_tag.py`
 
 ```markdown
 ### U274 `generate_script_tag`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U274-BB-01` | `generate_script_tag` | `src/pretalx/common/templatetags/vite.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U274_generate_script_tag.py, kiemthu_tests/Unit/bo_test_bien/test_U274_generate_script_tag.py, kiemthu_tests/Unit/bo_test_can_bien/test_U274_generate_script_tag.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U274_generate_script_tag.py, kiemthu_tests/Unit/bo_test_bien/test_U274_generate_script_tag.py`.
 
 ---
 

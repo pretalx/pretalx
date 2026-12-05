@@ -1,2 +1,3 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U287-BB-06,U287,TestMailView.post,src/pretalx/orga/views/admin.py,Biên,ADMINS: 1,ADMINS=['a@x.org']; task mock thành công,POST,task_send_transient.apply gọi với to=['a@x.org']; messages.success 'Test email sent successfully to: a@x.org'; redirect admin.dashboard,Đúng như kết quả mong đợi,Pass
+U287-BB-07,U287,TestMailView.post,src/pretalx/orga/views/admin.py,Cận biên,ADMINS: 2,"ADMINS=['a@x.org','b@x.org']; task thành công",POST,"messages.success '... to: a@x.org, b@x.org'",Đúng như kết quả mong đợi,Pass

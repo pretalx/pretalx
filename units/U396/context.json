@@ -35,7 +35,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U396_CfP_tag_limits.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U396_CfP_tag_limits.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U396_CfP.tag_limits"

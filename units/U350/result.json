@@ -33,14 +33,6 @@
     "failed": 0,
     "cases": []
   },
-  "bo_test_can_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
   "bo_test_c2": {
     "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U350_BaseEventExtraLinkFormSet_save_new.py",
     "nodes": 5,

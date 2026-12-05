@@ -1,2 +1,3 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U133-BB-09,U133,_remap_filter,src/pretalx/common/receivers.py,Biên,values: số phần tử 0,-,"_remap_filter('track', [], ...)","Trả về ('track', [])",Đúng như kết quả mong đợi,Pass
+U133-BB-10,U133,_remap_filter,src/pretalx/common/receivers.py,Cận biên,values: số phần tử 1,track_map={1: Track(pk=11)},"_remap_filter('track', [1], ...)","Trả về ('track', ['11'])",Đúng như kết quả mong đợi,Pass

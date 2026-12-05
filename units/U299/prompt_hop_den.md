@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `UserForm._increment_rate_limit`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/person/interfaces/forms/auth.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U299_UserForm__increment_rate_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U299_UserForm__increment_rate_limit.py, kiemthu_tests/Unit/bo_test_can_bien/test_U299_UserForm__increment_rate_limit.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U299_UserForm__increment_rate_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U299_UserForm__increment_rate_limit.py`
 
 ```markdown
 ### U299 `UserForm._increment_rate_limit`
@@ -110,7 +110,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U299-BB-01` | `UserForm._increment_rate_limit` | `src/pretalx/person/interfaces/forms/auth.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U299_UserForm__increment_rate_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U299_UserForm__increment_rate_limit.py, kiemthu_tests/Unit/bo_test_can_bien/test_U299_UserForm__increment_rate_limit.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U299_UserForm__increment_rate_limit.py, kiemthu_tests/Unit/bo_test_bien/test_U299_UserForm__increment_rate_limit.py`.
 
 ---
 

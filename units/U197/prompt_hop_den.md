@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `SubmissionOrgaForm.clean`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/interfaces/forms/submission.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U197_SubmissionOrgaForm_clean.py, kiemthu_tests/Unit/bo_test_bien/test_U197_SubmissionOrgaForm_clean.py, kiemthu_tests/Unit/bo_test_can_bien/test_U197_SubmissionOrgaForm_clean.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U197_SubmissionOrgaForm_clean.py, kiemthu_tests/Unit/bo_test_bien/test_U197_SubmissionOrgaForm_clean.py`
 
 ```markdown
 ### U197 `SubmissionOrgaForm.clean`
@@ -112,7 +112,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U197-BB-01` | `SubmissionOrgaForm.clean` | `src/pretalx/submission/interfaces/forms/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U197_SubmissionOrgaForm_clean.py, kiemthu_tests/Unit/bo_test_bien/test_U197_SubmissionOrgaForm_clean.py, kiemthu_tests/Unit/bo_test_can_bien/test_U197_SubmissionOrgaForm_clean.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U197_SubmissionOrgaForm_clean.py, kiemthu_tests/Unit/bo_test_bien/test_U197_SubmissionOrgaForm_clean.py`.
 
 ---
 

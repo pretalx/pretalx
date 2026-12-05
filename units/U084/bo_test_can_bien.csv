@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U084-BB-06,U084,ReviewScoreCategoryForm.clean,src/pretalx/submission/interfaces/forms/review.py,Cận biên,value_*: số trường trùng = 1 (P1),"score 1,2","value_1=1, value_2=2",Không lỗi,Đúng như kết quả mong đợi,Pass

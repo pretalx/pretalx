@@ -1,10 +1,24 @@
-# U004 (build_widget_data) — Bộ test Biên
+# U004 (build_widget_data) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 from zoneinfo import ZoneInfo
+
+
 import pytest
+
+
 from pretalx.schedule.enums import SlotType
+
+
 from pretalx.schedule.interfaces.widget import build_widget_data
+
+
 from pretalx.schedule.models import TalkSlot
+
+
 from tests.factories import (
     EventFactory,
     ProfilePictureFactory,
@@ -21,8 +35,10 @@ from tests.factories import (
 
 BERLIN = ZoneInfo("Europe/Berlin")
 
+
 def B(h, m=0):
     return dt.datetime(2026, 6, 10, h, m, tzinfo=BERLIN)
+
 
 def _event(signup, do_not_record, avatar):
     event = EventFactory(
@@ -36,11 +52,13 @@ def _event(signup, do_not_record, avatar):
     event.cfp.save()
     return event
 
+
 def _slot(schedule, room, start, submission=None, **kwargs):
     return TalkSlotFactory(
         schedule=schedule, submission=submission, room=room,
         start=start, end=start + dt.timedelta(hours=1) if start else None, **kwargs,
     )
+
 
 def _sub(event, speakers=(), tags=(), **kwargs):
     sub = SubmissionFactory(event=event, state="confirmed", **kwargs)
@@ -52,7 +70,7 @@ def _sub(event, speakers=(), tags=(), **kwargs):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('updated, expected', [((12, 0, 0), True)], ids=['U004-BB-04'])
+@pytest.mark.parametrize('updated, expected', [((12, 0, 0), True), ((11, 59, 59), False), ((12, 0, 1), True)], ids=['U004-BB-04', 'U004-BB-05', 'U004-BB-06'])
 def test_widget_filter_updated(updated, expected):
     event = _event(signup=False, do_not_record=False, avatar=False)
     sch = ScheduleFactory(event=event, version="v1")

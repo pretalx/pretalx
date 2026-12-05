@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `User.get_permissions_for_event`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/person/models/user.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U080_User_get_permissions_for_event.py, kiemthu_tests/Unit/bo_test_bien/test_U080_User_get_permissions_for_event.py, kiemthu_tests/Unit/bo_test_can_bien/test_U080_User_get_permissions_for_event.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U080_User_get_permissions_for_event.py, kiemthu_tests/Unit/bo_test_bien/test_U080_User_get_permissions_for_event.py`
 
 ```markdown
 ### U080 `User.get_permissions_for_event`
@@ -113,7 +113,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U080-BB-01` | `User.get_permissions_for_event` | `src/pretalx/person/models/user.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U080_User_get_permissions_for_event.py, kiemthu_tests/Unit/bo_test_bien/test_U080_User_get_permissions_for_event.py, kiemthu_tests/Unit/bo_test_can_bien/test_U080_User_get_permissions_for_event.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U080_User_get_permissions_for_event.py, kiemthu_tests/Unit/bo_test_bien/test_U080_User_get_permissions_for_event.py`.
 
 ---
 

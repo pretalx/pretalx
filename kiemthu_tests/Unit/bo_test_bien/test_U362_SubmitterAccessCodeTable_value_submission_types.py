@@ -1,9 +1,21 @@
-# U362 (SubmitterAccessCodeTable.value_submission_types) — Bộ test Biên
+# U362 (SubmitterAccessCodeTable.value_submission_types) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from pretalx.orga.tables.cfp import SubmitterAccessCodeTable, TrackTable
+
+
 from tests.factories import SubmissionTypeFactory, SubmitterAccessCodeFactory
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
 
 
@@ -11,9 +23,11 @@ from tests.utils import make_orga_user
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -34,7 +48,7 @@ def make_reviewer(event):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('names', [['Talk']], ids=['U362-BB-03'])
+@pytest.mark.parametrize('names', [['Talk'], ['Talk', 'Workshop']], ids=['U362-BB-03', 'U362-BB-04'])
 def test_value_submission_types(event, orga_user, names):
     code = SubmitterAccessCodeFactory(event=event)
     code.submission_types.set(

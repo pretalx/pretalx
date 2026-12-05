@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U118-BB-10,U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,Cận biên,"QUERY_STRING: '%0', '%01'",-,GET /?q=%0 và GET /?q=%01,Trả None cả hai,Đúng như kết quả mong đợi,Pass

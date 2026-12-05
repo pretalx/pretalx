@@ -1,7 +1,15 @@
-# U059 (draw_dt_line) — Bộ test Biên
+# U059 (draw_dt_line) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from pretalx.agenda.views.ascii import (
     draw_ascii_schedule,
     draw_dt_line,
@@ -28,3 +36,25 @@ def test_U059_BB_07():
     dt_val = dt.datetime(2026, 1, 1, 10, 0)
     res = draw_dt_line(dt_val, False, {"A": None}, {"A": None}, {"A": None}, ["A"], 4, {})
     assert res == " " * 14
+
+
+def test_U059_BB_08():
+    dt_val = dt.datetime(2026, 1, 1, 10, 0)
+    with pytest.raises(IndexError):
+        draw_dt_line(dt_val, False, {}, {}, {}, [], 4, {})
+
+
+def test_U059_BB_09():
+    t1 = SimpleNamespace(pk=1)
+    dt_val = dt.datetime(2026, 1, 1, 10, 0)
+    res = draw_dt_line(
+        dt_val,
+        False,
+        {"A": None, "B": None},
+        {"A": t1, "B": None},
+        {"A": None, "B": None},
+        ["A", "B"],
+        4,
+        {1: iter(["xxxx"])},
+    )
+    assert res == "        │xxxx│     "

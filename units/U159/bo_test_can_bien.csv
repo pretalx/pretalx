@@ -1,4 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U159-BB-06,U159,daterange_es,src/pretalx/common/text/daterange.py,Cận biên,quan hệ date_from / date_to: Δ=1 (P2),translation.activate('es'),"2025-05-05, 2025-05-06",Trả về '5 - 6 de mayo de 2025',Đúng như kết quả mong đợi,Pass
-U159-BB-07,U159,daterange_es,src/pretalx/common/text/daterange.py,Cận biên,quan hệ date_from / date_to: qua tháng 30/04→01/05 (P3),translation.activate('es'),"2025-04-30, 2025-05-01",Trả về '30 de abril - 1 de mayo de 2025',Đúng như kết quả mong đợi,Pass
-U159-BB-08,U159,daterange_es,src/pretalx/common/text/daterange.py,Cận biên,quan hệ date_from / date_to: qua năm 31/12→01/01 (P4),translation.activate('es'),"2024-12-31, 2025-01-01",Trả về '',Đúng như kết quả mong đợi,Pass

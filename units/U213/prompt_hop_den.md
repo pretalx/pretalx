@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `can_view_speaker_names`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/rules.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U213_can_view_speaker_names.py, kiemthu_tests/Unit/bo_test_bien/test_U213_can_view_speaker_names.py, kiemthu_tests/Unit/bo_test_can_bien/test_U213_can_view_speaker_names.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U213_can_view_speaker_names.py, kiemthu_tests/Unit/bo_test_bien/test_U213_can_view_speaker_names.py`
 
 ```markdown
 ### U213 `can_view_speaker_names`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U213-BB-01` | `can_view_speaker_names` | `src/pretalx/orga/rules.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U213_can_view_speaker_names.py, kiemthu_tests/Unit/bo_test_bien/test_U213_can_view_speaker_names.py, kiemthu_tests/Unit/bo_test_can_bien/test_U213_can_view_speaker_names.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U213_can_view_speaker_names.py, kiemthu_tests/Unit/bo_test_bien/test_U213_can_view_speaker_names.py`.
 
 ---
 

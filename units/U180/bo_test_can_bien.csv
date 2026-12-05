@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U180-BB-05,U180,SubmissionSerializer.get_tags,src/pretalx/api/serializers/submission.py,Cận biên,tags: 1,Submission có đúng 1 tag t1 public,context={},Trả về [t1.pk],Đúng như kết quả mong đợi,Pass

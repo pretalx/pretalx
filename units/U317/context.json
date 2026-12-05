@@ -34,7 +34,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U317_AnswerOptionViewSet.get_unversioned_serializer_class"

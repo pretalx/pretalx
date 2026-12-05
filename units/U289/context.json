@@ -37,7 +37,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U289_QuestionView_get_generic_title.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U289_QuestionView_get_generic_title.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U289_QuestionView.get_generic_title"

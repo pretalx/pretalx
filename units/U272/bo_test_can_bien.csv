@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U272-BB-06,U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Cận biên,fake.random_digit() (position): min+1=1,"mock color_name→'Red', random_digit→1",build_room(),Room.position==1,Đúng như kết quả mong đợi,Pass
-U272-BB-07,U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Cận biên,fake.random_digit() (position): max-1=8,"mock color_name→'Red', random_digit→8",build_room(),Room.position==8,Đúng như kết quả mong đợi,Pass

@@ -1,14 +1,26 @@
-# U071 (ProfilePictureWidget.picture_options) — Bộ test Biên
+# U071 (ProfilePictureWidget.picture_options) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.core.files.uploadedfile import SimpleUploadedFile
+
+
 from django.forms.models import ModelChoiceIteratorValue
+
+
 from pretalx.common.forms.widgets import (
     EnhancedSelectMixin,
     I18nLabelMixin,
     ProfilePictureWidget,
     add_attribute,
 )
+
+
 from tests.factories import (
     EventFactory,
     ProfilePictureFactory,
@@ -21,6 +33,7 @@ class _DummyI18nWidget(I18nLabelMixin):
     def __init__(self, locales, enabled_locales):
         self.locales = locales
         self.enabled_locales = enabled_locales
+
 
 def _make_pic_widget(is_required=False, stored_filename=None):
     widget = ProfilePictureWidget()
@@ -42,3 +55,24 @@ def test_U071_BB_07():
     ProfilePictureFactory(user=user, avatar=SimpleUploadedFile("b.png", b"img"))
     widget = ProfilePictureWidget(user=user, current_picture=None)
     assert widget.picture_options["other_pictures"][0]["label"] == ""
+
+
+@pytest.mark.django_db
+def test_U071_BB_08():
+    user = UserFactory()
+    event = EventFactory(name="PyCon")
+    pic = ProfilePictureFactory(user=user, avatar=SimpleUploadedFile("a.png", b"img"))
+    SpeakerFactory(user=user, event=event, profile_picture=pic)
+    widget = ProfilePictureWidget(user=user, current_picture=None)
+    assert widget.picture_options["other_pictures"][0]["label"] == "PyCon"
+
+
+@pytest.mark.django_db
+def test_U071_BB_09():
+    user = UserFactory()
+    e1, e2 = EventFactory(), EventFactory()
+    pic = ProfilePictureFactory(user=user, avatar=SimpleUploadedFile("a.png", b"img"))
+    SpeakerFactory(user=user, event=e1, profile_picture=pic)
+    SpeakerFactory(user=user, event=e2, profile_picture=pic)
+    widget = ProfilePictureWidget(user=user, current_picture=None)
+    assert widget.picture_options["other_pictures"][0]["label"] == "2 events"

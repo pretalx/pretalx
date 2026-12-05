@@ -27,9 +27,8 @@ BB_ROOT = UNIT_ROOT / "blackbox"
 WB_ROOT = UNIT_ROOT / "whitebox"
 
 OUT_SUITES = {
-    "Phân hoạch": UNIT_ROOT / "bo_test_phan_hoach",
-    "Biên": UNIT_ROOT / "bo_test_bien",
-    "Cận biên": UNIT_ROOT / "bo_test_can_bien",
+    "Phân hoạch": (UNIT_ROOT / "bo_test_phan_hoach", {"Phân hoạch"}),
+    "Biên & Cận biên": (UNIT_ROOT / "bo_test_bien", {"Biên", "Cận biên"}),
 }
 OUT_C2 = UNIT_ROOT / "bo_test_c2"
 
@@ -125,10 +124,10 @@ def _filter_parametrized_func(
     fn_node: ast.FunctionDef | ast.AsyncFunctionDef,
     lines: list[str],
     target_uid: str,
-    target_tech: str,
+    target_techs: set[str],
     tc_map: dict[str, tuple[str, str]],
 ) -> str | None:
-    """Return source for fn_node keeping only (target_uid, target_tech) items, or None."""
+    """Return source for fn_node keeping only (target_uid, target_techs) items, or None."""
     decs = fn_node.decorator_list
     param_idx = None
     for i, d in enumerate(decs):
@@ -142,7 +141,7 @@ def _filter_parametrized_func(
             return None
         ma_tc = f"{m.group(1)}-BB-{m.group(2)}"
         uid, tech = tc_map.get(ma_tc, (m.group(1), ""))
-        if uid == target_uid and tech == target_tech:
+        if uid == target_uid and tech in target_techs:
             return _extract_node_source(lines, fn_node)
         return None
 
@@ -170,7 +169,7 @@ def _filter_parametrized_func(
             continue
         ma_tc = f"{m.group(1)}-BB-{m.group(2)}"
         uid, tech = tc_map.get(ma_tc, (m.group(1), ""))
-        if uid == target_uid and tech == target_tech:
+        if uid == target_uid and tech in target_techs:
             kept_indices.append(idx)
 
     if not kept_indices:
@@ -214,7 +213,7 @@ def split_blackbox(units: list[wb_units.Unit], tc_map: dict[str, tuple[str, str]
         for uid in found_uids:
             uid_to_files[uid].append(path)
 
-    for out_dir in OUT_SUITES.values():
+    for out_dir, _ in OUT_SUITES.values():
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "__init__.py").write_text("", encoding="utf-8")
 
@@ -223,20 +222,20 @@ def split_blackbox(units: list[wb_units.Unit], tc_map: dict[str, tuple[str, str]
         uid = unit.uid
         fname = unit_test_filename(uid, unit.name)
         src_paths = uid_to_files.get(uid, [])
-        for tech, out_dir in OUT_SUITES.items():
+        for tech_label, (out_dir, tech_set) in OUT_SUITES.items():
             file_blocks: list[str] = []
             for p_idx, src_path in enumerate(src_paths):
                 lines, tree, conftest = parsed_cache[src_path]
                 fn_blocks: list[str] = []
                 for node in tree.body:
                     if _is_test_func(node):
-                        src = _filter_parametrized_func(node, lines, uid, tech, tc_map)
+                        src = _filter_parametrized_func(node, lines, uid, tech_set, tc_map)
                         if src:
                             fn_blocks.append(src)
                 if fn_blocks:
                     if not file_blocks:
                         preamble = _build_preamble(src_path, conftest)
-                        header = f"# {uid} ({unit.name}) — Bộ test {tech}\n"
+                        header = f"# {uid} ({unit.name}) — Bộ test {tech_label}\n"
                         file_blocks.append(header + preamble)
                     else:
                         # Rare case: unit spans >1 BB file; include second preamble cleanly
@@ -246,7 +245,7 @@ def split_blackbox(units: list[wb_units.Unit], tc_map: dict[str, tuple[str, str]
                 (out_dir / fname).write_text(
                     "\n\n\n".join(file_blocks) + "\n", encoding="utf-8"
                 )
-                counts[tech] += 1
+                counts[tech_label] += 1
     return counts
 
 

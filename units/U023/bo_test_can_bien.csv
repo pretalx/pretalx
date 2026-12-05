@@ -1,6 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U023-BB-13,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Cận biên,tên sheet: 32 ký tự,export_name='A'*32,"XLSXSerializer(event).render(table, file=BytesIO())",tên sheet cắt còn 'A'*31,Đúng như kết quả mong đợi,Pass
-U023-BB-14,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Cận biên,dòng: 1,"1 dòng ['S1','T']","XLSXSerializer(event).render(table, file=BytesIO())","ô A2='S1', B2='T'; autofilter A1:B2",Đúng như kết quả mong đợi,Pass
-U023-BB-15,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Cận biên,độ rộng cột: P2 – 65,text_width cột 0 = 65,"XLSXSerializer(event).render(table, file=BytesIO())","set_column_pixels(0,0,65)",Đúng như kết quả mong đợi,Pass
-U023-BB-16,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Cận biên,rộng: 499,text_width = 499,"XLSXSerializer(event).render(table, file=BytesIO())","set_column_pixels(0,0,499)",Đúng như kết quả mong đợi,Pass
-U023-BB-17,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Cận biên,độ rộng cột: P3 – 501,text_width = 501,"XLSXSerializer(event).render(table, file=BytesIO())","set_column_pixels(0,0,500) (cắt)",Đúng như kết quả mong đợi,Pass

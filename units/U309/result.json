@@ -37,9 +37,9 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U309_Submission_integer_uuid.py",
-    "total": 3,
-    "passed": 2,
-    "xfail_nghi_loi": 1,
+    "total": 7,
+    "passed": 5,
+    "xfail_nghi_loi": 2,
     "failed": 0,
     "cases": [
       {
@@ -56,16 +56,7 @@
         "ma_tc": "U309-BB-07",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không duy nhất với code rỗng/khác độ dài)"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U309_Submission_integer_uuid.py",
-    "total": 4,
-    "passed": 3,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U309-BB-08",
         "pass_fail": "Pass",

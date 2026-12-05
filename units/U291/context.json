@@ -42,7 +42,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U291_OrganiserDetail_get_context_data.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U291_OrganiserDetail_get_context_data.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U291_OrganiserDetail.get_context_data"

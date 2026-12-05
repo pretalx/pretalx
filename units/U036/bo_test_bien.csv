@@ -1,3 +1,5 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U036-BB-05,U036,ReviewTable._load_all_scores,src/pretalx/orga/tables/submission.py,Biên,1 giá trị,mean; 1 review c1=3,_load_all_scores(),_scores_cache[S1.pk][c1.pk] == 3.0,Đúng như kết quả mong đợi,Pass
 U036-BB-06,U036,ReviewTable._load_all_scores,src/pretalx/orga/tables/submission.py,Biên,làm tròn x.x5,mean; 1 review c1=2.25,_load_all_scores(),_scores_cache[S1.pk][c1.pk] == 2.2 (round nửa chẵn) [NGHI LỖI: có thể kỳ vọng 2.3],Đúng như kết quả mong đợi,Pass
+U036-BB-07,U036,ReviewTable._load_all_scores,src/pretalx/orga/tables/submission.py,Cận biên,2 giá trị (median chẵn),"median; giá trị 1,2",_load_all_scores(),_scores_cache[S1.pk][c1.pk] == 1.5,Đúng như kết quả mong đợi,Pass
+U036-BB-08,U036,ReviewTable._load_all_scores,src/pretalx/orga/tables/submission.py,Cận biên,làm tròn quanh x.x5: 2.26,mean; 1 review c1=2.26,_load_all_scores(),_scores_cache[S1.pk][c1.pk] == 2.3,Đúng như kết quả mong đợi,Pass

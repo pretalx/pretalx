@@ -92,8 +92,8 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U038_Submission_editable.py",
-    "total": 1,
-    "passed": 1,
+    "total": 3,
+    "passed": 3,
     "xfail_nghi_loi": 0,
     "failed": 0,
     "cases": [
@@ -101,16 +101,7 @@
         "ma_tc": "U038-BB-16",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U038_Submission_editable.py",
-    "total": 2,
-    "passed": 2,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U038-BB-17",
         "pass_fail": "Pass",

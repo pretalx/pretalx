@@ -39,7 +39,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U205_TableExport_config.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U205_TableExport_config.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U205_TableExport.config"

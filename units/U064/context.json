@@ -56,7 +56,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U064_QuestionView_form_valid.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U064_QuestionView_form_valid.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U064_QuestionView_form_valid.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U064_QuestionView_form_valid.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U064_QuestionView.form_valid"

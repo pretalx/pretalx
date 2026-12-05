@@ -1,6 +1,12 @@
-# U253 (Availability.union) — Bộ test Biên
+# U253 (Availability.union) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 import pytest
+
+
 from pretalx.schedule.models import Availability
 
 
@@ -11,6 +17,6 @@ def _av(h1, m1, s1, h2, m2, s2):
     )
 
 
-@pytest.mark.parametrize('items, expected', [([], []), ([_av(10, 0, 0, 11, 0, 0), _av(11, 0, 0, 12, 0, 0)], [_av(10, 0, 0, 12, 0, 0)])], ids=['U253-BB-04', 'U253-BB-05'])
+@pytest.mark.parametrize('items, expected', [([], []), ([_av(10, 0, 0, 11, 0, 0), _av(11, 0, 0, 12, 0, 0)], [_av(10, 0, 0, 12, 0, 0)]), ([_av(10, 0, 0, 11, 0, 0)], [_av(10, 0, 0, 11, 0, 0)]), ([_av(10, 0, 0, 11, 0, 0), _av(10, 59, 59, 12, 0, 0)], [_av(10, 0, 0, 12, 0, 0)]), ([_av(10, 0, 0, 11, 0, 0), _av(11, 0, 1, 12, 0, 0)], [_av(10, 0, 0, 11, 0, 0), _av(11, 0, 1, 12, 0, 0)])], ids=['U253-BB-04', 'U253-BB-05', 'U253-BB-06', 'U253-BB-07', 'U253-BB-08'])
 def test_availability_union(items, expected):
     assert Availability.union(items) == expected

@@ -42,7 +42,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U375_ExportDownloadMixin_get_async_download_filename.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U375_ExportDownloadMixin_get_async_download_filename.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U375_ExportDownloadMixin_get_async_download_filename.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U375_ExportDownloadMixin_get_async_download_filename.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U375_ExportDownloadMixin.get_async_download_filename"

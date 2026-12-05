@@ -1,3 +1,4 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U106-BB-04,U106,EventForm.__init__,src/pretalx/event/interfaces/forms/event.py,Biên,fonts: 0,get_fonts trả {},EventForm(instance=event),'heading_font' và 'text_font' bị xoá khỏi fields,Đúng như kết quả mong đợi,Pass
 U106-BB-05,U106,EventForm.__init__,src/pretalx/event/interfaces/forms/event.py,Biên,fonts: 1,get_fonts trả {'Roboto':...},EventForm(instance=event),"heading_font.choices == [('', 'Titillium Web (Default)'), ('Roboto','Roboto')]; text_font.choices == [('', 'Muli (Default)'), ('Roboto','Roboto')]; widget là FontSelect",Đúng như kết quả mong đợi,Pass
+U106-BB-06,U106,EventForm.__init__,src/pretalx/event/interfaces/forms/event.py,Cận biên,fonts: 2,"get_fonts trả {'Zilla':..., 'Arial':...}",EventForm(instance=event),"choices sau phần tử mặc định được sắp xếp: [('Arial','Arial'),('Zilla','Zilla')]",Đúng như kết quả mong đợi,Pass

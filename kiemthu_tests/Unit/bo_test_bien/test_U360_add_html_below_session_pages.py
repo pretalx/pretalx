@@ -1,10 +1,24 @@
-# U360 (add_html_below_session_pages) — Bộ test Biên
+# U360 (add_html_below_session_pages) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from pretalx.common.templatetags.rich_text import rich_text
+
+
 from pretalx.orga.receivers import add_html_below_session_pages
+
+
 from tests.factories import SubmissionFactory
+
+
 from tests.utils import make_request
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
 
 
@@ -12,9 +26,11 @@ from tests.utils import make_orga_user
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -42,7 +58,7 @@ def call_below(event):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('text', ['a'], ids=['U360-BB-05'])
+@pytest.mark.parametrize('text', ['a', 'ab'], ids=['U360-BB-05', 'U360-BB-06'])
 def test_below_length(event, text):
     event.display_settings = {"texts": {"agenda_session_below": text}}
     result = call_below(event)

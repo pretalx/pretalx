@@ -1,7 +1,15 @@
-# U395 (_locale_choices) — Bộ test Biên
+# U395 (_locale_choices) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from pretalx.common.tables.filters import FilterContext
+
+
 from pretalx.submission.interfaces.filters import (
     ANSWERED,
     UNANSWERED,
@@ -10,7 +18,11 @@ from pretalx.submission.interfaces.filters import (
     _locale_choices,
     question_scope_filters,
 )
+
+
 from pretalx.submission.models import Submission
+
+
 from tests.factories import (
     AnswerFactory,
     AnswerOptionFactory,
@@ -20,6 +32,8 @@ from tests.factories import (
     SubmissionFactory,
     TrackFactory,
 )
+
+
 from tests.factories import EventFactory
 
 
@@ -31,6 +45,7 @@ def event(db):
 def _qs(event):
     return Submission.all_objects.filter(event=event)
 
+
 @pytest.fixture
 def string_q(db):
     q = QuestionFactory(variant="string")
@@ -40,11 +55,13 @@ def string_q(db):
     AnswerFactory(question=q, submission=s4, answer="no")
     return q, (s1, s2, s3, s4)
 
+
 def _track_filter(event):
     filters = question_scope_filters(FilterContext(event=event))
     track = filters[1]
     track.context = FilterContext(event=event)
     return filters, track
+
 
 @pytest.fixture
 def resources(db):
@@ -54,8 +71,10 @@ def resources(db):
     ResourceFactory(submission=s2, link="")
     return event, s1, s2, s3
 
+
 def _bound(event):
     return SimpleNamespace(event=event, context=FilterContext(event=event))
+
 
 def _locale_event(locales, subs):
     event = EventFactory()
@@ -67,7 +86,7 @@ def _locale_event(locales, subs):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('subs, expected', [(['en'], {'en': 1, 'de': 0})], ids=['U395-BB-03'])
+@pytest.mark.parametrize('subs, expected', [(['en'], {'en': 1, 'de': 0}), (['de'], {'en': 0, 'de': 1})], ids=['U395-BB-03', 'U395-BB-04'])
 def test_locale_choices_counts(subs, expected):
     choices = _locale_choices(_bound(_locale_event(["en", "de"], subs)))
     assert {c.value: c.count for c in choices} == expected

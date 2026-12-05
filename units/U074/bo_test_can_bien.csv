@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U074-BB-10,U074,XLSXSerializer.format_value,src/pretalx/common/tables/export.py,Cận biên,năm: 1899,-,"date(1899,12,31)",'1899-12-31' (chuỗi),Đúng như kết quả mong đợi,Pass
-U074-BB-11,U074,XLSXSerializer.format_value,src/pretalx/common/tables/export.py,Cận biên,năm: 1901,-,"date(1901,1,1)","date(1901,1,1)",Đúng như kết quả mong đợi,Pass

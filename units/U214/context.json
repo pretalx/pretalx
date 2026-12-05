@@ -49,7 +49,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U214_QuestionView_order_handler.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U214_QuestionView_order_handler.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U214_QuestionView_order_handler.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U214_QuestionView_order_handler.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U214_QuestionView.order_handler"

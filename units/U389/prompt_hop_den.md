@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `TalkSlot.frab_slug`
 - Lô phân hệ: `api_schedule`
 - Tệp nguồn: `src/pretalx/schedule/models/slot.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U389_TalkSlot_frab_slug.py, kiemthu_tests/Unit/bo_test_bien/test_U389_TalkSlot_frab_slug.py, kiemthu_tests/Unit/bo_test_can_bien/test_U389_TalkSlot_frab_slug.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U389_TalkSlot_frab_slug.py, kiemthu_tests/Unit/bo_test_bien/test_U389_TalkSlot_frab_slug.py`
 
 ```markdown
 ### U389 `TalkSlot.frab_slug`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U389-BB-01` | `TalkSlot.frab_slug` | `src/pretalx/schedule/models/slot.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U389_TalkSlot_frab_slug.py, kiemthu_tests/Unit/bo_test_bien/test_U389_TalkSlot_frab_slug.py, kiemthu_tests/Unit/bo_test_can_bien/test_U389_TalkSlot_frab_slug.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U389_TalkSlot_frab_slug.py, kiemthu_tests/Unit/bo_test_bien/test_U389_TalkSlot_frab_slug.py`.
 
 ---
 

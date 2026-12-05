@@ -1,13 +1,33 @@
-# U090 (PretalxTable.order_by) — Bộ test Biên
+# U090 (PretalxTable.order_by) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import django_tables2 as tables
+
+
 import pytest
+
+
 from django.contrib.auth.models import AnonymousUser
+
+
 from django.db.models.functions import Lower
+
+
 from django_tables2.utils import OrderByTuple
+
+
 from pretalx.common.tables.columns import Column, QuestionColumn, SortableColumn
+
+
 from pretalx.common.tables.table import PretalxTable, QuestionColumnMixin
+
+
 from pretalx.submission.models import Submission
+
+
 from tests.factories import (
     AnswerFactory,
     EventFactory,
@@ -15,6 +35,8 @@ from tests.factories import (
     SubmissionFactory,
     UserFactory,
 )
+
+
 from tests.utils import make_orga_user, make_request
 
 
@@ -29,13 +51,16 @@ class _Table(PretalxTable):
         model = Submission
         fields = ()
 
+
 class _Plain(PretalxTable):
     default_columns = ("title",)
     title = tables.Column()
     state = tables.Column()
 
+
 class _QTable(QuestionColumnMixin, _Table):
     pass
+
 
 def _t(data=(), extra=None, cls=_Table, **kwargs):
     kwargs.setdefault("has_update_permission", False)
@@ -43,8 +68,10 @@ def _t(data=(), extra=None, cls=_Table, **kwargs):
     return cls(data=list(data) if isinstance(data, tuple) else data,
                extra_columns=extra or [], **kwargs)
 
+
 def _names(table):
     return [column.name for column in table.columns]
+
 
 @pytest.fixture
 def qsetup(db):
@@ -52,21 +79,27 @@ def qsetup(db):
     q1, q2 = QuestionFactory(event=event), QuestionFactory(event=event)
     return event, q1, q2
 
+
 def _qtable(event, questions, subs):
     qs = Submission.objects.filter(pk__in=[s.pk for s in subs]).order_by("pk")
     return _t(qs, cls=_QTable, event=event, questions=questions)
+
 
 @pytest.fixture
 def event(db):
     return EventFactory()
 
+
 def _rec(pk, title, state="submitted", code=None):
     return SimpleNamespace(pk=pk, title=title, state=state, code=code)
+
 
 def _str_rows(rows):
     return [[str(v) if not isinstance(v, int) else v for v in row] for row in rows]
 
+
 _SENTINEL = OrderByTuple(("state",))
+
 
 def _applied(old, extra=None):
     table = _t(extra=extra)
@@ -74,12 +107,15 @@ def _applied(old, extra=None):
     table._order_by = OrderByTuple(old)
     return table
 
+
 def _letters(names):
     return [(n, tables.Column()) for n in names]
+
 
 @pytest.fixture
 def subs_qs(db):
     return Submission.objects.all()
+
 
 def _configure(event, user=None, path="/", headers=None, prefs=None):
     if prefs:
@@ -94,7 +130,7 @@ def _configure(event, user=None, path="/", headers=None, prefs=None):
     return table, table.configure(request)
 
 
-@pytest.mark.parametrize('old, value, extra, expected', [(('state', '-track'), '-title', None, ('-title', '-track')), (tuple('abcde'), 'f', 'f', ('f', 'b', 'c', 'd', 'e'))], ids=['U090-BB-07', 'U090-BB-08'])
+@pytest.mark.parametrize('old, value, extra, expected', [(('state', '-track'), '-title', None, ('-title', '-track')), (tuple('abcde'), 'f', 'f', ('f', 'b', 'c', 'd', 'e')), (('state',), 'title', None, ('title',)), (tuple('abcdef'), 'g', 'g', ('g', 'b', 'c', 'd', 'e'))], ids=['U090-BB-07', 'U090-BB-08', 'U090-BB-09', 'U090-BB-10'])
 def test_order_by_setter_applied(old, value, extra, expected):
     table = _applied(old, extra=_letters(extra) if extra else None)
     table.order_by = value

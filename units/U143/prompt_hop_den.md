@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `CfPEditorMixin._get_ordered_field_keys`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/cfp.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U143_CfPEditorMixin__get_ordered_field_keys.py, kiemthu_tests/Unit/bo_test_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py, kiemthu_tests/Unit/bo_test_can_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U143_CfPEditorMixin__get_ordered_field_keys.py, kiemthu_tests/Unit/bo_test_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py`
 
 ```markdown
 ### U143 `CfPEditorMixin._get_ordered_field_keys`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U143-BB-01` | `CfPEditorMixin._get_ordered_field_keys` | `src/pretalx/orga/views/cfp.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U143_CfPEditorMixin__get_ordered_field_keys.py, kiemthu_tests/Unit/bo_test_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py, kiemthu_tests/Unit/bo_test_can_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U143_CfPEditorMixin__get_ordered_field_keys.py, kiemthu_tests/Unit/bo_test_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py`.
 
 ---
 

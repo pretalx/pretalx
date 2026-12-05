@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U088-BB-09,U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,Cận biên,event.cfp.deadline so với now(): deadline = now-1s (P1),freeze now=2025-05-01 12:00:00; deadline=2025-05-01 11:59:59,build_cfp_stage(),Mọi submission_time <= 11:59:59 và >= deadline-20 ngày,Đúng như kết quả mong đợi,Pass
-U088-BB-10,U088,Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,Cận biên,event.cfp.deadline so với now(): deadline = now+1s (P2),freeze now=2025-05-01 12:00:00; deadline=2025-05-01 12:00:01,build_cfp_stage(),Mốc = now (12:00:00); không thời điểm nào vượt now,Đúng như kết quả mong đợi,Pass

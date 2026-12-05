@@ -51,7 +51,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U287_TestMailView_post.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U287_TestMailView_post.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U287_TestMailView_post.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U287_TestMailView_post.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U287_TestMailView.post"

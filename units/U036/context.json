@@ -54,7 +54,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U036_ReviewTable__load_all_scores.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U036_ReviewTable__load_all_scores.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U036_ReviewTable__load_all_scores.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U036_ReviewTable__load_all_scores.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U036_ReviewTable._load_all_scores"

@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U143-BB-06,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Cận biên,fields_config: 1 phần tử,-,"_get_ordered_field_keys([{'key':'a'}], ['a','b'])","['a','b']",Đúng như kết quả mong đợi,Pass
-U143-BB-07,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Cận biên,thiếu 2 key bắt buộc,-,"_get_ordered_field_keys([{'key':'c'}], ['x','y','c'], always_required={'x','y'})","Mong đợi ['x','y','c'] (giữ thứ tự step); thực tế ['y','x','c'] do insert(0) lần lượt [NGHI LỖI: thứ tự các field bắt buộc bị đảo]",XFAIL (NGHI LỖI: thứ tự field bắt buộc bị đảo do insert(0)),XFAIL

@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U231-BB-05,U231,settings_keys,src/pretalx/common/log.py,Cận biên,số form: P2 / số form 1,FormA.Meta.json_fields={'heading_font':'display_settings'},settings_keys(FormA),Trả về ['display_settings.heading_font'],Đúng như kết quả mong đợi,Pass
-U231-BB-06,U231,settings_keys,src/pretalx/common/log.py,Cận biên,số form: P2 / số form 2,"FormA json {'a':'p'} + hierarkey ('b',); FormB hierarkey ('c',)","settings_keys(FormA, FormB)","Trả về ['p.a','settings.b','settings.c'] (json trước hierarkey, theo thứ tự form)",Đúng như kết quả mong đợi,Pass

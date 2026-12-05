@@ -1,6 +1,6 @@
 # Thư mục Kiểm thử Độc lập (`kiemthu_tests`)
 
-Thư mục này chứa toàn bộ mã nguồn `pytest` do nhóm viết cho **400 unit (`U001`–`U400`)**, tách biệt hoàn toàn khỏi bộ test gốc `src/tests/`, và được phân tách thành **4 bộ test độc lập theo đúng kỹ thuật kiểm thử** (mỗi unit là một file riêng):
+Thư mục này chứa toàn bộ mã nguồn `pytest` do nhóm viết cho **400 unit (`U001`–`U400`)**, tách biệt hoàn toàn khỏi bộ test gốc `src/tests/`, và được phân tách thành **3 bộ test độc lập theo kỹ thuật kiểm thử** (mỗi unit là một file riêng):
 
 ```text
 kiemthu_tests/
@@ -11,8 +11,7 @@ kiemthu_tests/
     ├── bo_test_phan_hoach/          ← 400 file test Phân hoạch lớp tương đương (1.910 TC)
     │   ├── test_U001_SpeakerProfileForm___init__.py
     │   └── ...
-    ├── bo_test_bien/                ← 212 file test Giá trị biên (313 TC)
-    ├── bo_test_can_bien/            ← 212 file test Cận biên (404 TC)
+    ├── bo_test_bien/                ← 212 file test Giá trị biên & Cận biên (717 TC: 313 Biên + 404 Cận biên)
     └── bo_test_c2/                  ← 400 file test Hộp trắng phủ nhánh C2 (991 TC chọn / 1.217 item)
 ```
 
@@ -24,18 +23,15 @@ Chạy từ thư mục `pretalx/kiemthu_tests/`:
 # 1. Bộ test Phân hoạch (1.830 passed, 80 xfailed)
 ..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/bo_test_phan_hoach -q --no-cov -n 4
 
-# 2. Bộ test Giá trị biên (308 passed, 5 xfailed)
+# 2. Bộ test Giá trị biên & Cận biên (700 passed, 17 xfailed)
 ..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/bo_test_bien -q --no-cov -n 4
 
-# 3. Bộ test Cận biên (392 passed, 12 xfailed)
-..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/bo_test_can_bien -q --no-cov -n 4
-
-# 4. Bộ test Hộp trắng C2 (1.217 passed, 100% C2 trên 400 unit)
+# 3. Bộ test Hộp trắng C2 (1.217 passed, 100% C2 trên 400 unit)
 $env:COVERAGE_FILE="../.wb_cache/.coverage"; $env:PYTHONPATH="../tools/whitebox"
 ..\.venv\Scripts\python.exe -m pytest Unit/bo_test_c2 -p wb_probe --wb-probe=../reports/whitebox/data/probe_wb.json --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-context=test --cov-report= -q
 ```
 
-## Chạy riêng tất cả các bộ test của 1 unit (ví dụ `U038`)
+## Chạy riêng tất cả 3 bộ test của 1 unit (ví dụ `U038`)
 
 ```powershell
 .\units\U038\chay_unit.ps1

@@ -37,25 +37,16 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U147_get_option_count_help_text.py",
-    "total": 1,
-    "passed": 1,
-    "xfail_nghi_loi": 0,
+    "total": 3,
+    "passed": 2,
+    "xfail_nghi_loi": 1,
     "failed": 0,
     "cases": [
       {
         "ma_tc": "U147-BB-05",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U147_get_option_count_help_text.py",
-    "total": 2,
-    "passed": 1,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U147-BB-06",
         "pass_fail": "Pass",

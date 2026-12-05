@@ -1,2 +1,3 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U173-BB-06,U173,UserEventPreferences._retrieve_parent,src/pretalx/person/models/preferences.py,Biên,độ sâu path (số khóa): P1 (biên 1 khóa),preferences={'a':1},_retrieve_parent('a'),"Trả (preferences, 'a')",Đúng như kết quả mong đợi,Pass
+U173-BB-07,U173,UserEventPreferences._retrieve_parent,src/pretalx/person/models/preferences.py,Cận biên,độ sâu path (số khóa): P2 (cận biên 2 khóa),preferences={},_retrieve_parent('x.y'),"Trả (None, 'y'); preferences không đổi",Đúng như kết quả mong đợi,Pass

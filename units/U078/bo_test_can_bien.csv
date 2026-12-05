@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U078-BB-08,U078,resolve_envelope,src/pretalx/mail/domain/smtp.py,Cận biên,reply_to str 2 địa chỉ có phần rỗng,-,"resolve_envelope(E, 'a@x.org,,b@y.org')","reply_to==['a@x.org','b@y.org']",Đúng như kết quả mong đợi,Pass

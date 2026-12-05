@@ -42,7 +42,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U304_redeem_access_code.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U304_redeem_access_code.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U304_redeem_access_code.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U304_redeem_access_code.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U304_redeem_access_code"

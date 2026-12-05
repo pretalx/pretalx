@@ -7,10 +7,8 @@ Push-Location (Join-Path $root "kiemthu_tests")
 try {
     Write-Host "=== Bộ test Phân hoạch ===" -ForegroundColor Cyan
     & $py -m pytest -c pytest.ini "Unit/bo_test_phan_hoach/test_U371_AccessCodeView_get_context_data.py" --no-cov -q
-    Write-Host "=== Bộ test Giá trị biên ===" -ForegroundColor Cyan
+    Write-Host "=== Bộ test Giá trị biên (Biên & Cận biên) ===" -ForegroundColor Cyan
     & $py -m pytest -c pytest.ini "Unit/bo_test_bien/test_U371_AccessCodeView_get_context_data.py" --no-cov -q
-    Write-Host "=== Bộ test Cận biên ===" -ForegroundColor Cyan
-    & $py -m pytest -c pytest.ini "Unit/bo_test_can_bien/test_U371_AccessCodeView_get_context_data.py" --no-cov -q
     Write-Host "=== Bộ test Hộp trắng C2 ===" -ForegroundColor Cyan
     $env:COVERAGE_FILE = $data
     & $py -m pytest -c pytest.ini "Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py" --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 -q

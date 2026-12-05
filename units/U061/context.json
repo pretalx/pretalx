@@ -54,7 +54,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U061_RequestRequire___init.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U061_RequestRequire___init.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U061_RequestRequire___init.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U061_RequestRequire___init.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U061_RequestRequire.__init__"

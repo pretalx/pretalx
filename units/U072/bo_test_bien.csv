@@ -1,2 +1,4 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U072-BB-08,U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,Biên,response.status_code: 500,"session có dữ liệu, modified=True",response status=500,session.save() KHÔNG được gọi; không có Set-Cookie; (Vary: Cookie nếu accessed),Đúng như kết quả mong đợi,Pass
+U072-BB-09,U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,Cận biên,response.status_code: 499,"session có dữ liệu, modified=True",response status=499,session.save() được gọi; có Set-Cookie,Đúng như kết quả mong đợi,Pass
+U072-BB-10,U072,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,Cận biên,response.status_code: 501,"session có dữ liệu, modified=True",response status=501,session.save() được gọi; có Set-Cookie,Đúng như kết quả mong đợi,Pass

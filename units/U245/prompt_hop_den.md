@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `task_create_mails_for_template`
 - Lô phân hệ: `mail_event`
 - Tệp nguồn: `src/pretalx/mail/tasks.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U245_task_create_mails_for_template.py, kiemthu_tests/Unit/bo_test_bien/test_U245_task_create_mails_for_template.py, kiemthu_tests/Unit/bo_test_can_bien/test_U245_task_create_mails_for_template.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U245_task_create_mails_for_template.py, kiemthu_tests/Unit/bo_test_bien/test_U245_task_create_mails_for_template.py`
 
 ```markdown
 ### U245 `task_create_mails_for_template`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U245-BB-01` | `task_create_mails_for_template` | `src/pretalx/mail/tasks.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U245_task_create_mails_for_template.py, kiemthu_tests/Unit/bo_test_bien/test_U245_task_create_mails_for_template.py, kiemthu_tests/Unit/bo_test_can_bien/test_U245_task_create_mails_for_template.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U245_task_create_mails_for_template.py, kiemthu_tests/Unit/bo_test_bien/test_U245_task_create_mails_for_template.py`.
 
 ---
 

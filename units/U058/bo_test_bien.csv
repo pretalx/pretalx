@@ -1,2 +1,3 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U058-BB-07,U058,apply_uploaded_options,src/pretalx/submission/domain/question.py,Biên,options: 1 phần tử (P2),question không có option,"options=['Only'], replace=False",Tạo 1 AnswerOption 'Only' position=1,Đúng như kết quả mong đợi,Pass
+U058-BB-08,U058,apply_uploaded_options,src/pretalx/submission/domain/question.py,Cận biên,options: 2 phần tử (P2),question không có option,"options=['A','B'], replace=False","Tạo 2 AnswerOption: A position=1, B position=2",Đúng như kết quả mong đợi,Pass

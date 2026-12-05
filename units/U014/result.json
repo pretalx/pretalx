@@ -47,9 +47,9 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U014_ScheduleData_data.py",
-    "total": 5,
-    "passed": 4,
-    "xfail_nghi_loi": 1,
+    "total": 10,
+    "passed": 8,
+    "xfail_nghi_loi": 2,
     "failed": 0,
     "cases": [
       {
@@ -76,16 +76,7 @@
         "ma_tc": "U014-BB-11",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U014_ScheduleData_data.py",
-    "total": 5,
-    "passed": 4,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U014-BB-12",
         "pass_fail": "Pass",

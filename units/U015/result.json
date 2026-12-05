@@ -62,8 +62,8 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U015_nav_typeahead.py",
-    "total": 4,
-    "passed": 2,
+    "total": 11,
+    "passed": 9,
     "xfail_nghi_loi": 2,
     "failed": 0,
     "cases": [
@@ -86,16 +86,7 @@
         "ma_tc": "U015-BB-13",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: off-by-one total >= 20)"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U015_nav_typeahead.py",
-    "total": 7,
-    "passed": 7,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U015-BB-14",
         "pass_fail": "Pass",

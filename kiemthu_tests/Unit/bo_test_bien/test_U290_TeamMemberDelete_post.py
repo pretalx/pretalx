@@ -1,13 +1,33 @@
-# U290 (TeamMemberDelete.post) — Bộ test Biên
+# U290 (TeamMemberDelete.post) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from django.contrib import messages
+
+
 from django.contrib.messages import get_messages
+
+
 from django.db import IntegrityError
+
+
 from django.urls import reverse
+
+
 from pretalx.common.models.log import ActivityLog
+
+
 from pretalx.common.ui import Button, LinkButton
+
+
 from tests.factories import EventFactory, OrganiserFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
 
 
@@ -15,9 +35,11 @@ from tests.factories import EventFactory, TeamFactory, UserFactory
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -39,6 +61,7 @@ def make_reviewer(event):
 
 REMOVED = "The member was removed from the team."
 
+
 FULL_PERMS = dict(
     can_change_teams=True,
     can_create_events=True,
@@ -47,8 +70,10 @@ FULL_PERMS = dict(
     all_events=True,
 )
 
+
 def _msgs(response, level):
     return [str(m) for m in get_messages(response.wsgi_request) if m.level == level]
+
 
 @pytest.fixture
 def team_ctx(client):
@@ -67,7 +92,7 @@ def team_ctx(client):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('warnings', [[('code', 'w1')]], ids=['U290-BB-05'])
+@pytest.mark.parametrize('warnings', [[('code', 'w1')], [('c1', 'w1'), ('c2', 'w2')]], ids=['U290-BB-05', 'U290-BB-06'])
 def test_team_member_delete_warnings(team_ctx, mocker, warnings):
     client, team, member, url = team_ctx
     mocker.patch("pretalx.orga.views.organiser.check_access_permissions", return_value=warnings)

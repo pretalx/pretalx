@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U373-BB-05,U373,TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Cận biên,số export: 1,demo có đúng 1 export hợp lệ E1,view.get_queryset(),QuerySet chỉ có E1,Đúng như kết quả mong đợi,Pass

@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U392-BB-04,U392,propagate_default_duration,src/pretalx/submission/domain/submission_type.py,Cận biên,số submission null: 1,"S1 duration=None, S2 duration=20 (đều có slot)",submission_type=ST,Chỉ S1 được cập nhật; slot S2 không đổi,Đúng như kết quả mong đợi,Pass

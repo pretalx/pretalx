@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U140-BB-06,U140,post_create_event,src/pretalx/event/domain/event.py,Cận biên,display_settings: 1 khoá truthy,event.display_settings ban đầu = {'header_pattern':''},"display_settings={'header_pattern':'topo','imprint_url':None}",event.display_settings['header_pattern']=='topo'; event.save(update_fields=['display_settings']) gọi đúng 1 lần,Đúng như kết quả mong đợi,Pass

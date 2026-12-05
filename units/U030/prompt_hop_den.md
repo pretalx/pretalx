@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `TableExportForm._get_columns`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/forms/exports.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U030_TableExportForm__get_columns.py, kiemthu_tests/Unit/bo_test_bien/test_U030_TableExportForm__get_columns.py, kiemthu_tests/Unit/bo_test_can_bien/test_U030_TableExportForm__get_columns.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U030_TableExportForm__get_columns.py, kiemthu_tests/Unit/bo_test_bien/test_U030_TableExportForm__get_columns.py`
 
 ```markdown
 ### U030 `TableExportForm._get_columns`
@@ -116,7 +116,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U030-BB-01` | `TableExportForm._get_columns` | `src/pretalx/common/forms/exports.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U030_TableExportForm__get_columns.py, kiemthu_tests/Unit/bo_test_bien/test_U030_TableExportForm__get_columns.py, kiemthu_tests/Unit/bo_test_can_bien/test_U030_TableExportForm__get_columns.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U030_TableExportForm__get_columns.py, kiemthu_tests/Unit/bo_test_bien/test_U030_TableExportForm__get_columns.py`.
 
 ---
 

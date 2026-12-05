@@ -1,3 +1,6 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U016-BB-07,U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,Biên,ordering: 0,-,ordering=[],sort_levels=[],Đúng như kết quả mong đợi,Pass
 U016-BB-08,U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,Biên,ordering: 5,6 cột orderable,"ordering=['a','b','c','d','e']",5 mức,Đúng như kết quả mong đợi,Pass
+U016-BB-09,U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,Cận biên,ordering: 1,-,ordering=['state'],"sort_levels=[{'column':'state','direction':'asc',...}]",Đúng như kết quả mong đợi,Pass
+U016-BB-10,U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,Cận biên,ordering: 4,6 cột orderable a..f,"ordering=['a','b','c','-d']","4 mức, mức d direction='desc'",Đúng như kết quả mong đợi,Pass
+U016-BB-11,U016,TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,Cận biên,ordering: 6,6 cột orderable,"ordering=['a','b','c','d','e','f']",chỉ 5 mức đầu (MAX_SORT_LEVELS),Đúng như kết quả mong đợi,Pass

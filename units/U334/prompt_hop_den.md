@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `TableSerializer.__init__`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/tables/export.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U334_TableSerializer___init.py, kiemthu_tests/Unit/bo_test_bien/test_U334_TableSerializer___init.py, kiemthu_tests/Unit/bo_test_can_bien/test_U334_TableSerializer___init.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U334_TableSerializer___init.py, kiemthu_tests/Unit/bo_test_bien/test_U334_TableSerializer___init.py`
 
 ```markdown
 ### U334 `TableSerializer.__init__`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U334-BB-01` | `TableSerializer.__init__` | `src/pretalx/common/tables/export.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U334_TableSerializer___init.py, kiemthu_tests/Unit/bo_test_bien/test_U334_TableSerializer___init.py, kiemthu_tests/Unit/bo_test_can_bien/test_U334_TableSerializer___init.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U334_TableSerializer___init.py, kiemthu_tests/Unit/bo_test_bien/test_U334_TableSerializer___init.py`.
 
 ---
 

@@ -1,10 +1,24 @@
-# U088 (Command.build_cfp_stage) — Bộ test Biên
+# U088 (Command.build_cfp_stage) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 import pytest
+
+
 from django.utils import timezone
+
+
 from freezegun import freeze_time
+
+
 from pretalx.common.management.commands.create_test_event import Command
+
+
 from pretalx.submission.models import SubmissionType
+
+
 from tests.factories import EventFactory, SubmissionFactory, SubmissionTypeFactory
 
 
@@ -76,7 +90,7 @@ def test_U088_BB_07(mocker):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('delta_seconds, expected_max_offset', [(0, 0)], ids=['U088-BB-08'])
+@pytest.mark.parametrize('delta_seconds, expected_max_offset', [(0, 0), (-1, -1), (1, 0)], ids=['U088-BB-08', 'U088-BB-09', 'U088-BB-10'])
 @freeze_time("2025-05-01 12:00:00")
 def test_build_cfp_stage_deadline_boundaries(mocker, delta_seconds, expected_max_offset):
     now_dt = timezone.now()

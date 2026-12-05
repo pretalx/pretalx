@@ -1,14 +1,26 @@
-# U204 (I18nLabelMixin.id_for_label) — Bộ test Biên
+# U204 (I18nLabelMixin.id_for_label) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.core.files.uploadedfile import SimpleUploadedFile
+
+
 from django.forms.models import ModelChoiceIteratorValue
+
+
 from pretalx.common.forms.widgets import (
     EnhancedSelectMixin,
     I18nLabelMixin,
     ProfilePictureWidget,
     add_attribute,
 )
+
+
 from tests.factories import (
     EventFactory,
     ProfilePictureFactory,
@@ -21,6 +33,7 @@ class _DummyI18nWidget(I18nLabelMixin):
     def __init__(self, locales, enabled_locales):
         self.locales = locales
         self.enabled_locales = enabled_locales
+
 
 def _make_pic_widget(is_required=False, stored_filename=None):
     widget = ProfilePictureWidget()
@@ -36,7 +49,7 @@ def _make_pic_widget(is_required=False, stored_filename=None):
     return widget
 
 
-@pytest.mark.parametrize('locales, enabled, id_, expected', [(['en', 'de'], ['en', 'de'], 'id_name', 'id_name_0'), (['en', 'de', 'fr'], ['fr'], 'id_name', 'id_name_2')], ids=['U204-BB-04', 'U204-BB-05'])
+@pytest.mark.parametrize('locales, enabled, id_, expected', [(['en', 'de'], ['en', 'de'], 'id_name', 'id_name_0'), (['en', 'de', 'fr'], ['fr'], 'id_name', 'id_name_2'), (['en', 'de', 'fr'], ['de'], 'id_name', 'id_name_1')], ids=['U204-BB-04', 'U204-BB-05', 'U204-BB-06'])
 def test_i18n_label_id_for_label(locales, enabled, id_, expected):
     widget = _DummyI18nWidget(locales, enabled)
     assert widget.id_for_label(id_) == expected

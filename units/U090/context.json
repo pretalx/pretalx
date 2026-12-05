@@ -48,7 +48,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U090_PretalxTable_order_by.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U090_PretalxTable_order_by.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U090_PretalxTable_order_by.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U090_PretalxTable_order_by.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U090_PretalxTable.order_by"

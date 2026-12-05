@@ -1,8 +1,18 @@
-# U213 (can_view_speaker_names) — Bộ test Biên
+# U213 (can_view_speaker_names) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from pretalx.orga.rules import can_view_speaker_names
+
+
 from tests.factories import SubmissionFactory, UserFactory
+
+
 from tests.factories import EventFactory, TeamFactory, UserFactory
+
+
 from tests.utils import make_orga_user
 
 
@@ -10,9 +20,11 @@ from tests.utils import make_orga_user
 def event():
     return EventFactory(name="Demo")
 
+
 @pytest.fixture
 def orga_user(event):
     return make_orga_user(event)
+
 
 @pytest.fixture
 def make_reviewer(event):
@@ -42,7 +54,7 @@ def set_phase(event, active=True, can_see=True):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('hides, active, can_see, expected', [(None, True, True, True)], ids=['U213-BB-04'])
+@pytest.mark.parametrize('hides, active, can_see, expected', [(None, True, True, True), ([False], True, True, True), ([True, False], True, True, True)], ids=['U213-BB-04', 'U213-BB-05', 'U213-BB-06'])
 def test_can_view_speaker_names(event, make_reviewer, hides, active, can_see, expected):
     user = UserFactory()
     for hide in hides or []:

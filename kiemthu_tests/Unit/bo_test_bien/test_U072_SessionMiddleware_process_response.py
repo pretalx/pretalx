@@ -1,14 +1,29 @@
-# U072 (SessionMiddleware.process_response) — Bộ test Biên
+# U072 (SessionMiddleware.process_response) — Bộ test Biên & Cận biên
+
+
 from unittest.mock import MagicMock
+
+
 import pytest
+
+
 from django.conf import settings
+
+
 from django.contrib.sessions.backends.base import UpdateError
+
+
 from django.http import HttpResponse
+
+
 from django.test import RequestFactory, override_settings
+
+
 from pretalx.common.middleware.domains import SessionMiddleware
 
 
 _rf = RequestFactory()
+
 
 def _make_session(
     *,
@@ -29,7 +44,7 @@ def _make_session(
     return session
 
 
-@pytest.mark.parametrize('status_code, should_save', [(500, False)], ids=['U072-BB-08'])
+@pytest.mark.parametrize('status_code, should_save', [(500, False), (499, True), (501, True)], ids=['U072-BB-08', 'U072-BB-09', 'U072-BB-10'])
 @override_settings(SESSION_COOKIE_NAME="pretalx_session", SITE_NETLOC="pretalx.example.com")
 def test_process_response_status_boundaries(status_code, should_save):
     request = _rf.get("/")

@@ -1,11 +1,20 @@
-# U080 (User.get_permissions_for_event) — Bộ test Biên
+# U080 (User.get_permissions_for_event) — Bộ test Biên & Cận biên
+
+
 import pytest
+
+
 from django.core.exceptions import ValidationError
+
+
 from pretalx.person.models.user import validate_username
+
+
 from tests.factories import EventFactory, OrganiserFactory, TeamFactory, TrackFactory, UserFactory
 
 
 MARKUP_MSG = "Your username must not contain HTML or other markup."
+
 
 def _team(user, organiser, **kwargs):
     events = kwargs.pop("limit_events", None)
@@ -29,3 +38,23 @@ def test_U080_BB_05():
         "permissions": set(),
         "reviewer_team_pks": set(),
     }
+
+
+@pytest.mark.django_db
+def test_U080_BB_06():
+    event = EventFactory()
+    user = UserFactory()
+    _team(user, event.organiser, all_events=True, can_change_submissions=True)
+    assert user.get_permissions_for_event(event) == {"can_change_submissions"}
+    assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == set()
+
+
+@pytest.mark.django_db
+def test_U080_BB_07():
+    event = EventFactory()
+    user = UserFactory()
+    track = TrackFactory(event=event)
+    _team(user, event.organiser, all_events=True, is_reviewer=True)
+    _team(user, event.organiser, all_events=True, is_reviewer=True, limit_tracks=[track])
+    user.get_permissions_for_event(event)
+    assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == {"__all__"}

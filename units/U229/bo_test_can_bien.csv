@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U229-BB-05,U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Cận biên,json_fields: 2 cùng path,"{'a':'flags','b':'flags'}","cleaned_data={'a':1,'b':2}","flags chứa a=1,b=2; trả {'flags'}",Đúng như kết quả mong đợi,Pass

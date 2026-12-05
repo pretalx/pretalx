@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U385-BB-04,U385,User.get_initials,src/pretalx/person/models/user.py,Cận biên,số từ trong display name: P2 (cận biên 2 từ),user.name='alice bob',get_initials(),'AB',Đúng như kết quả mong đợi,Pass
-U385-BB-05,U385,User.get_initials,src/pretalx/person/models/user.py,Cận biên,số từ trong display name: P3 (cận biên 3 từ),user.name='alice bob carol',get_initials(),'AB',Đúng như kết quả mong đợi,Pass

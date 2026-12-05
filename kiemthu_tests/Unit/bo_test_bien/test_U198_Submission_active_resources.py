@@ -1,9 +1,21 @@
-# U198 (Submission.active_resources) — Bộ test Biên
+# U198 (Submission.active_resources) — Bộ test Biên & Cận biên
+
+
 import datetime as dt
+
+
 import pytest
+
+
 from django.utils import timezone
+
+
 from freezegun import freeze_time
+
+
 from pretalx.submission.models import Submission
+
+
 from tests.factories import (
     EventFactory,
     ResourceFactory,
@@ -12,6 +24,8 @@ from tests.factories import (
     SubmitterAccessCodeFactory,
     TrackFactory,
 )
+
+
 from tests.factories import EventFactory
 
 
@@ -22,9 +36,12 @@ def event(db):
 
 T = "2026-12-01 12:00:00"
 
+
 DAY = dt.timedelta(days=1)
 
+
 SEC = dt.timedelta(seconds=1)
+
 
 def _sub(state="draft", deadline=None, flag=True, **kwargs):
     event = EventFactory(feature_flags={"speakers_can_edit_submissions": flag})
@@ -32,13 +49,14 @@ def _sub(state="draft", deadline=None, flag=True, **kwargs):
     event.cfp.save()
     return SubmissionFactory(event=event, state=state, **kwargs)
 
+
 def _code(sub, valid_until):
     sub.access_code = SubmitterAccessCodeFactory(event=sub.event, valid_until=valid_until)
     return sub
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('specs, expected', [([], [])], ids=['U198-BB-05'])
+@pytest.mark.parametrize('specs, expected', [([], []), ([('R1', 'https://b.org', None), ('R4', 'https://a.org', None), ('R2', '', 'slides.pdf')], ['R2', 'R4', 'R1'])], ids=['U198-BB-05', 'U198-BB-06'])
 def test_active_resources(specs, expected):
     sub = SubmissionFactory()
     names = {

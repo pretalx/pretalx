@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U245-BB-06,U245,task_create_mails_for_template,src/pretalx/mail/tasks.py,Cận biên,recipients: 1 (ngay trên biên 0); skip_queue P1,speaker S thuộc event,recipients=[{'speaker_id':S.pk}],"{'count':1,'render_failures':0,'skip_queue':False}; 1 QueuedMail DRAFT; send_draft không gọi",Đúng như kết quả mong đợi,Pass

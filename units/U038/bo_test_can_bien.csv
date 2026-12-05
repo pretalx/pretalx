@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U038-BB-17,U038,Submission.editable,src/pretalx/submission/models/submission.py,Cận biên,deadline: now-1s (P3),cfp.deadline=T-1s; draft không code,editable,False,Đúng như kết quả mong đợi,Pass
-U038-BB-18,U038,Submission.editable,src/pretalx/submission/models/submission.py,Cận biên,deadline: now+1s (P2),cfp.deadline=T+1s,editable,True,Đúng như kết quả mong đợi,Pass

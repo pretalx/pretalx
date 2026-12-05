@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U208-BB-06,U208,PretalxTable._reflect_data_ordering,src/pretalx/common/tables/table.py,Cận biên,data.data.query.order_by: P4 – 1 phần tử ['pk'],queryset.order_by('pk'),table._reflect_data_ordering(),_order_by không đổi (không có segment),Đúng như kết quả mong đợi,Pass

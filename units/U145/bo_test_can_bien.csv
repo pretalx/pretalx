@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U145-BB-09,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Cận biên,so_sanh: P1 / room=51 (cap+1),Flag bật; annotated True; cap 50,room.capacity=51,[],Đúng như kết quả mong đợi,Pass
-U145-BB-10,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Cận biên,so_sanh: P2 / room=49 (cap-1),Flag bật; annotated True; cap 50; room name 'Hall',room.capacity=49,"[{'type':'signup_room_too_small','message':'Room “Hall” has less space (49) than the session’s signup capacity (50).','url': submission.orga_urls.base}]",Đúng như kết quả mong đợi,Pass

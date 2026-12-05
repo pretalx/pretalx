@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `submission_state_facets`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/domain/queries/submission.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U305_submission_state_facets.py, kiemthu_tests/Unit/bo_test_bien/test_U305_submission_state_facets.py, kiemthu_tests/Unit/bo_test_can_bien/test_U305_submission_state_facets.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U305_submission_state_facets.py, kiemthu_tests/Unit/bo_test_bien/test_U305_submission_state_facets.py`
 
 ```markdown
 ### U305 `submission_state_facets`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U305-BB-01` | `submission_state_facets` | `src/pretalx/submission/domain/queries/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U305_submission_state_facets.py, kiemthu_tests/Unit/bo_test_bien/test_U305_submission_state_facets.py, kiemthu_tests/Unit/bo_test_can_bien/test_U305_submission_state_facets.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U305_submission_state_facets.py, kiemthu_tests/Unit/bo_test_bien/test_U305_submission_state_facets.py`.
 
 ---
 

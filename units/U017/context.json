@@ -45,7 +45,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U017_render_diff.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U017_render_diff.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U017_render_diff.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U017_render_diff.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U017_render_diff"

@@ -31,7 +31,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U337_TableFilter_template_name.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U337_TableFilter_template_name.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U337_TableFilter.template_name"

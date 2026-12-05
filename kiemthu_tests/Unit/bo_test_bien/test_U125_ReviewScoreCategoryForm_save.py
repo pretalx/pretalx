@@ -1,18 +1,32 @@
-# U125 (ReviewScoreCategoryForm.save) — Bộ test Biên
+# U125 (ReviewScoreCategoryForm.save) — Bộ test Biên & Cận biên
+
+
 from decimal import Decimal
+
+
 import pytest
+
+
 from django.forms.utils import ErrorDict
+
+
 from pretalx.submission.interfaces.forms.review import (
     ReviewForm,
     ReviewScoreCategoryForm,
 )
+
+
 from pretalx.submission.models import ReviewScore
+
+
 from tests.factories import (
     EventFactory,
     ReviewScoreCategoryFactory,
     ReviewScoreFactory,
     UserFactory,
 )
+
+
 from tests.factories import EventFactory
 
 
@@ -23,15 +37,18 @@ def event(db):
 
 DUP = "A score cannot be used twice in the same review category."
 
+
 @pytest.fixture
 def category(db):
     event = EventFactory()
     return ReviewScoreCategoryFactory(event=event, name="Cat")
 
+
 def make_scores(category, *values):
     return [
         ReviewScoreFactory(category=category, value=v, label=f"l{v}") for v in values
     ]
+
 
 def cat_form(category, data, new=None):
     """data keys: value_<x>/label_<x>; x = score object or a new label id."""
@@ -45,7 +62,9 @@ def cat_form(category, data, new=None):
         data=payload, instance=category, event=category.event, prefix="cat"
     )
 
+
 NEED = "Please provide at least one review score!"
+
 
 @pytest.fixture
 def review_setup(db):
@@ -57,6 +76,7 @@ def review_setup(db):
     s2 = ReviewScoreFactory(category=c2, value=2)
     return event, c1, c2, s1, s2
 
+
 def run_review_clean(event, categories, mandatory, values):
     event.review_settings["score_mandatory"] = mandatory
     form = ReviewForm(event, UserFactory(), categories=categories)
@@ -66,7 +86,7 @@ def run_review_clean(event, categories, mandatory, values):
     return form
 
 
-@pytest.mark.parametrize('old, new_value, label', [(1, 0, 'zero')], ids=['U125-BB-04'])
+@pytest.mark.parametrize('old, new_value, label', [(1, 0, 'zero'), (2, 1, 'one')], ids=['U125-BB-04', 'U125-BB-06'])
 def test_save_update_existing(category, old, new_value, label):
     (s1,) = make_scores(category, old)
     form = cat_form(category, {("value", s1): new_value, ("label", s1): label})

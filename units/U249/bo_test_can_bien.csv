@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U249-BB-06,U249,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Cận biên,lỗi: 2,"trả ['e1','e2']",POST form='send',"2 messages.error 'e1','e2'; send_draft không gọi; redirect",Đúng như kết quả mong đợi,Pass

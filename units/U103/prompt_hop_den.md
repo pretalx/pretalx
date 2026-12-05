@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `get_font_definitions`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/fonts.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U103_get_font_definitions.py, kiemthu_tests/Unit/bo_test_bien/test_U103_get_font_definitions.py, kiemthu_tests/Unit/bo_test_can_bien/test_U103_get_font_definitions.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U103_get_font_definitions.py, kiemthu_tests/Unit/bo_test_bien/test_U103_get_font_definitions.py`
 
 ```markdown
 ### U103 `get_font_definitions`
@@ -113,7 +113,7 @@ Kết quả là một chuỗi gồm các khối `@font-face`, mỗi dòng cách 
 |---|---|---|---|---|---|---|---|
 | `U103-BB-01` | `get_font_definitions` | `src/pretalx/common/fonts.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U103_get_font_definitions.py, kiemthu_tests/Unit/bo_test_bien/test_U103_get_font_definitions.py, kiemthu_tests/Unit/bo_test_can_bien/test_U103_get_font_definitions.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U103_get_font_definitions.py, kiemthu_tests/Unit/bo_test_bien/test_U103_get_font_definitions.py`.
 
 ---
 

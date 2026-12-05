@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U178-BB-07,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,tổng: max+1 (P2),max_speakers=3,"emails=['a@x','b@x','c@x']",ValidationError 'This would exceed the maximum of 3 speakers per proposal. Currently: 1 speaker(s) and 0 pending invitation(s).',Đúng như kết quả mong đợi,Pass
-U178-BB-08,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,tổng: max-1 (P1),max_speakers=3,emails=['a@x'],Hợp lệ,Đúng như kết quả mong đợi,Pass

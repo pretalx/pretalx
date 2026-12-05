@@ -29,7 +29,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U101_get_line_parts.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U101_get_line_parts.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U101_get_line_parts.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U101_get_line_parts.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U101_get_line_parts"

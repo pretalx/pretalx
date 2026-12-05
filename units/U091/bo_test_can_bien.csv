@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U091-BB-07,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Cận biên,selected: 1,như trên,['state'],"state, pk, actions visible; title ẩn; sequence=['pk','state','title','actions']",Đúng như kết quả mong đợi,Pass

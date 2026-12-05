@@ -1,26 +1,55 @@
-# U346 (OrgaTableMixin._clamp_page_size) — Bộ test Biên
+# U346 (OrgaTableMixin._clamp_page_size) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 from unittest.mock import MagicMock
+
+
 import pytest
+
+
 from django import forms
+
+
 from django.views.generic.edit import ModelFormMixin
+
+
 from pretalx.common.models.log import ActivityLog
+
+
 from pretalx.common.tables.table import PretalxTable
+
+
 from pretalx.common.tables.filters import TableFilterSet
+
+
 from pretalx.common.text.phrases import phrases
+
+
 from pretalx.common.views.generic import (
     CreateOrUpdateView,
     CRUDView,
     FormLoggingMixin,
     OrgaTableMixin,
 )
+
+
 from pretalx.orga.tables.submission import SubmissionTable
+
+
 from pretalx.submission.models import Submission
+
+
 from tests.factories import EventFactory, SubmissionFactory, UserFactory
+
+
 from tests.utils import make_orga_user, make_request, make_view
 
 
 G = "pretalx.common.views.generic"
+
 
 class _Logging(FormLoggingMixin):
     object = None
@@ -28,13 +57,16 @@ class _Logging(FormLoggingMixin):
     def get_success_url(self):
         return "/ok/"
 
+
 def _form(instance, changed=True):
     return MagicMock(instance=instance, has_changed=MagicMock(return_value=changed))
+
 
 class _SubmissionForm(forms.ModelForm):
     class Meta:
         model = Submission
         fields = ["title"]
+
 
 class _ModelFormView(FormLoggingMixin, ModelFormMixin):
     model = Submission
@@ -43,8 +75,10 @@ class _ModelFormView(FormLoggingMixin, ModelFormMixin):
     def get_success_url(self):
         return "/ok/"
 
+
 def _fake_reverse(name, kwargs=None):
     return f"R[{name}|{kwargs}]"
+
 
 def _crud(mocker, path="/", action="update", detail_is_update=True, obj=None):
     mocker.patch(f"{G}.reverse", side_effect=_fake_reverse)
@@ -58,14 +92,17 @@ def _crud(mocker, path="/", action="update", detail_is_update=True, obj=None):
     view.object = obj
     return view
 
+
 class _Base:
     table_pagination = None
 
     def get_queryset(self):
         return "SUPER_QS"
 
+
 class _Table(OrgaTableMixin, _Base):
     pass
+
 
 def _table_view(path="/", table_class=None, headers=None, user=None, event=None, **attrs):
     request = make_request(event, user=user, path=path, headers=headers)
@@ -75,7 +112,9 @@ def _table_view(path="/", table_class=None, headers=None, user=None, event=None,
         setattr(view, key, value)
     return view
 
+
 _NOATTR = object()
+
 
 @pytest.fixture
 def pref_setup(db, mocker):
@@ -87,7 +126,7 @@ def pref_setup(db, mocker):
     return event, user, prefs, table
 
 
-@pytest.mark.parametrize('max_page, size, expected', [(_NOATTR, 250, 250), (0, 10, 10)], ids=['U346-BB-04', 'U346-BB-05'])
+@pytest.mark.parametrize('max_page, size, expected', [(_NOATTR, 250, 250), (0, 10, 10), (_NOATTR, 249, 249), (_NOATTR, 251, 250), (1, 10, 1)], ids=['U346-BB-04', 'U346-BB-05', 'U346-BB-06', 'U346-BB-07', 'U346-BB-08'])
 def test_clamp_page_size(settings, max_page, size, expected):
     settings.MAX_PAGINATION_LIMIT = 250
     attrs = {} if max_page is _NOATTR else {"max_page_size": max_page}

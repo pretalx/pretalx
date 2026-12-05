@@ -32,7 +32,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U230_TablePreferencesForm__is_configurable.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U230_TablePreferencesForm__is_configurable.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U230_TablePreferencesForm._is_configurable"

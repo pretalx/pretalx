@@ -31,7 +31,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U143_CfPEditorMixin__get_ordered_field_keys.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U143_CfPEditorMixin__get_ordered_field_keys.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U143_CfPEditorMixin._get_ordered_field_keys"

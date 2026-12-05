@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U066-BB-08,U066,create_submission,src/pretalx/submission/domain/submission.py,Cận biên,tags: 1 (P2),event có tag T1,tags=[T1],submission.tags = {T1},Đúng như kết quả mong đợi,Pass
-U066-BB-09,U066,create_submission,src/pretalx/submission/domain/submission.py,Cận biên,speakers: 2 (P2),"user A, B","speakers=[A,B]","2 SpeakerRole được tạo (A, B) trên submission; không có log 'speakers.add' riêng",Đúng như kết quả mong đợi,Pass

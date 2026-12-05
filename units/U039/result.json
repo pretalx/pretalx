@@ -42,8 +42,8 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U039_talk_card.py",
-    "total": 3,
-    "passed": 3,
+    "total": 7,
+    "passed": 7,
     "xfail_nghi_loi": 0,
     "failed": 0,
     "cases": [
@@ -61,16 +61,7 @@
         "ma_tc": "U039-BB-08",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U039_talk_card.py",
-    "total": 4,
-    "passed": 4,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U039-BB-09",
         "pass_fail": "Pass",

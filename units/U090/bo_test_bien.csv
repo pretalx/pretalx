@@ -1,3 +1,5 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U090-BB-07,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Biên,len cũ: 2,"applied True; _order_by=('state','-track')",order_by='-title',"_order_by == ('-title','-track')",Đúng như kết quả mong đợi,Pass
 U090-BB-08,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Biên,tổng: 5,"_order_by cũ 5 mức a,b,c,d,e",order_by='f',"('f','b','c','d','e')",Đúng như kết quả mong đợi,Pass
+U090-BB-09,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Cận biên,số alias hợp lệ & len(_order_by) cũ: P2 – len cũ=1,"applied True; _order_by=('state',)",order_by='title',"_order_by == ('title',)",Đúng như kết quả mong đợi,Pass
+U090-BB-10,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Cận biên,tổng: 6,_order_by cũ 6 mức a..f (cột g tồn tại),order_by='g',"('g','b','c','d','e') (cắt MAX_SORT_LEVELS=5)",Đúng như kết quả mong đợi,Pass

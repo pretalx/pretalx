@@ -42,7 +42,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U157_task_cleanup_file.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U157_task_cleanup_file.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U157_task_cleanup_file"

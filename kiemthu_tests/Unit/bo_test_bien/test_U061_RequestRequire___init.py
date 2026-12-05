@@ -1,17 +1,31 @@
-# U061 (RequestRequire.__init__) — Bộ test Biên
+# U061 (RequestRequire.__init__) — Bộ test Biên & Cận biên
+
+
 from functools import partial
+
+
 import pytest
+
+
 from django import forms
+
+
 from pretalx.cfp.forms import CfPFormMixin, RequestRequire
+
+
 from pretalx.common.templatetags.rich_text import rich_text
+
+
 from tests.factories import EventFactory
 
 
 class _CfpForm(CfPFormMixin, forms.Form):
     title = forms.CharField(label="Orig", help_text="OrigHelp")
 
+
 class _NoTitleForm(CfPFormMixin, forms.Form):
     abstract = forms.CharField()
+
 
 def _make_rr_form(event, with_tags=True, tags_help="", extra_keys=()):
     class _RRForm(RequestRequire, forms.Form):
@@ -30,6 +44,7 @@ def _make_rr_form(event, with_tags=True, tags_help="", extra_keys=()):
 
     return _RRForm()
 
+
 def _cfp(event, abstract=None, tags=None, count_in="chars", **extra):
     fields = event.cfp.fields
     if abstract is not None:
@@ -40,6 +55,7 @@ def _cfp(event, abstract=None, tags=None, count_in="chars", **extra):
     event.cfp.settings["count_length_in"] = count_in
     event.cfp.save()
     return event
+
 
 def _has_partial(field, func_name):
     return any(
@@ -57,3 +73,16 @@ def test_U061_BB_07():
     f = form.fields["abstract"]
     assert not any(k.startswith("data-") for k in f.widget.attrs)
     assert not _has_partial(f, "validate_field_length")
+
+
+@pytest.mark.django_db
+def test_U061_BB_08():
+    event = _cfp(
+        EventFactory(),
+        abstract={"visibility": "required", "min_length": 1, "max_length": None},
+    )
+    form = _make_rr_form(event)
+    f = form.fields["abstract"]
+    assert f.widget.attrs["data-minlength"] == 1
+    assert f.widget.attrs["data-count-in"] == "chars"
+    assert "Please write at least 1 characters." in f.help_text

@@ -25,7 +25,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U400_can_view_reviewer_names.py",
     "bien": null,
-    "can_bien": null,
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U400_can_view_reviewer_names.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U400_can_view_reviewer_names"

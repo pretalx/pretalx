@@ -1,12 +1,30 @@
-# U227 (InfoStep.get_form_initial) — Bộ test Biên
+# U227 (InfoStep.get_form_initial) — Bộ test Biên & Cận biên
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django.contrib.messages import get_messages
+
+
 from django.contrib.messages.storage.fallback import FallbackStorage
+
+
 from pretalx.cfp.flow import steps as steps_module
+
+
 from pretalx.cfp.flow.steps import InfoStep, ProfileStep
+
+
 from pretalx.person.enums import EmailVerificationState
+
+
 from pretalx.submission.models import Resource, Submission, SubmissionStates
+
+
 from tests.factories import (
     EventFactory,
     ResourceFactory,
@@ -18,6 +36,8 @@ from tests.factories import (
     TrackFactory,
     UserFactory,
 )
+
+
 from tests.utils import make_request
 
 
@@ -27,12 +47,14 @@ def _init_session(request, data=None):
     request._messages = FallbackStorage(request)
     return request
 
+
 RES_MGMT = {
     "resource-TOTAL_FORMS": "1",
     "resource-INITIAL_FORMS": "0",
     "resource-MIN_NUM_FORMS": "0",
     "resource-MAX_NUM_FORMS": "1000",
 }
+
 
 def _info_setup(state, resources=True, info=None, res_data=None, code=None):
     event = EventFactory()
@@ -51,12 +73,13 @@ def _info_setup(state, resources=True, info=None, res_data=None, code=None):
         request.session["cfp"]["tmp1"]["code"] = code
     return event, st, user, request
 
+
 def _msgs(request):
     return [str(m) for m in get_messages(request)]
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('query, key, use_event_obj', [('?submission_type=0', None, False)], ids=['U227-BB-07'])
+@pytest.mark.parametrize('query, key, use_event_obj', [('?submission_type=0', None, False), ('?submission_type={st1}', 'submission_type', True)], ids=['U227-BB-07', 'U227-BB-08'])
 def test_info_step_get_form_initial(query, key, use_event_obj):
     event = EventFactory()
     other_event = EventFactory()

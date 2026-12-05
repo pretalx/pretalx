@@ -1,3 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U056-BB-07,U056,calculate_schedule_changes,src/pretalx/schedule/domain/changes.py,Cận biên,relation: P2 / count=1,v2 thêm B@R1 12:00,calculate_schedule_changes(v2),"new_talks==[slot B], count 1",Đúng như kết quả mong đợi,Pass
-U056-BB-08,U056,calculate_schedule_changes,src/pretalx/schedule/domain/changes.py,Cận biên,count=2,Thêm C và hủy B cùng lúc,calculate_schedule_changes(v2),"count 2; new_talks [C], canceled_talks [B]",Đúng như kết quả mong đợi,Pass

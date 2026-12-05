@@ -1,18 +1,32 @@
-# U084 (ReviewScoreCategoryForm.clean) — Bộ test Biên
+# U084 (ReviewScoreCategoryForm.clean) — Bộ test Biên & Cận biên
+
+
 from decimal import Decimal
+
+
 import pytest
+
+
 from django.forms.utils import ErrorDict
+
+
 from pretalx.submission.interfaces.forms.review import (
     ReviewForm,
     ReviewScoreCategoryForm,
 )
+
+
 from pretalx.submission.models import ReviewScore
+
+
 from tests.factories import (
     EventFactory,
     ReviewScoreCategoryFactory,
     ReviewScoreFactory,
     UserFactory,
 )
+
+
 from tests.factories import EventFactory
 
 
@@ -23,15 +37,18 @@ def event(db):
 
 DUP = "A score cannot be used twice in the same review category."
 
+
 @pytest.fixture
 def category(db):
     event = EventFactory()
     return ReviewScoreCategoryFactory(event=event, name="Cat")
 
+
 def make_scores(category, *values):
     return [
         ReviewScoreFactory(category=category, value=v, label=f"l{v}") for v in values
     ]
+
 
 def cat_form(category, data, new=None):
     """data keys: value_<x>/label_<x>; x = score object or a new label id."""
@@ -45,7 +62,9 @@ def cat_form(category, data, new=None):
         data=payload, instance=category, event=category.event, prefix="cat"
     )
 
+
 NEED = "Please provide at least one review score!"
+
 
 @pytest.fixture
 def review_setup(db):
@@ -56,6 +75,7 @@ def review_setup(db):
     s1 = ReviewScoreFactory(category=c1, value=1)
     s2 = ReviewScoreFactory(category=c2, value=2)
     return event, c1, c2, s1, s2
+
 
 def run_review_clean(event, categories, mandatory, values):
     event.review_settings["score_mandatory"] = mandatory
@@ -74,3 +94,9 @@ def test_clean_duplicate_existing(category, val):
     assert DUP in form.errors[f"value_{s1.id}"]
     assert DUP in form.errors[f"value_{s2.id}"]
     assert DUP in form.non_field_errors()
+
+
+def test_U084_BB_06(category):
+    s1, s2 = make_scores(category, 5, 6)
+    form = cat_form(category, {("value", s1): 1, ("value", s2): 2})
+    assert form.is_valid(), form.errors

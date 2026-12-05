@@ -38,7 +38,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U184_TableExportForm__get_ordering.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U184_TableExportForm__get_ordering.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U184_TableExportForm__get_ordering.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U184_TableExportForm._get_ordering"

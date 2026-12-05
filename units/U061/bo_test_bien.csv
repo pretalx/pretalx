@@ -1,2 +1,3 @@
 ﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
 U061-BB-07,U061,RequestRequire.__init__,src/pretalx/cfp/forms.py,Biên,min_length / max_length: P4 (biên min/max=0),"abstract min_length=0, max_length=0",khởi tạo form,Không thêm attrs data-* và validator độ dài,Đúng như kết quả mong đợi,Pass
+U061-BB-08,U061,RequestRequire.__init__,src/pretalx/cfp/forms.py,Cận biên,min_length / max_length: P1 (cận biên min=1),"abstract min_length=1, không max, chars",khởi tạo form,"attrs data-minlength=1, data-count-in='chars'; help_text chứa 'Please write at least 1 characters.'",Đúng như kết quả mong đợi,Pass

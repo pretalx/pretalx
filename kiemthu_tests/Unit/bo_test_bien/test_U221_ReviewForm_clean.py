@@ -1,18 +1,32 @@
-# U221 (ReviewForm.clean) — Bộ test Biên
+# U221 (ReviewForm.clean) — Bộ test Biên & Cận biên
+
+
 from decimal import Decimal
+
+
 import pytest
+
+
 from django.forms.utils import ErrorDict
+
+
 from pretalx.submission.interfaces.forms.review import (
     ReviewForm,
     ReviewScoreCategoryForm,
 )
+
+
 from pretalx.submission.models import ReviewScore
+
+
 from tests.factories import (
     EventFactory,
     ReviewScoreCategoryFactory,
     ReviewScoreFactory,
     UserFactory,
 )
+
+
 from tests.factories import EventFactory
 
 
@@ -23,15 +37,18 @@ def event(db):
 
 DUP = "A score cannot be used twice in the same review category."
 
+
 @pytest.fixture
 def category(db):
     event = EventFactory()
     return ReviewScoreCategoryFactory(event=event, name="Cat")
 
+
 def make_scores(category, *values):
     return [
         ReviewScoreFactory(category=category, value=v, label=f"l{v}") for v in values
     ]
+
 
 def cat_form(category, data, new=None):
     """data keys: value_<x>/label_<x>; x = score object or a new label id."""
@@ -45,7 +62,9 @@ def cat_form(category, data, new=None):
         data=payload, instance=category, event=category.event, prefix="cat"
     )
 
+
 NEED = "Please provide at least one review score!"
+
 
 @pytest.fixture
 def review_setup(db):
@@ -56,6 +75,7 @@ def review_setup(db):
     s1 = ReviewScoreFactory(category=c1, value=1)
     s2 = ReviewScoreFactory(category=c2, value=2)
     return event, c1, c2, s1, s2
+
 
 def run_review_clean(event, categories, mandatory, values):
     event.review_settings["score_mandatory"] = mandatory
@@ -73,3 +93,11 @@ def test_review_clean_no_score(review_setup, second):
     assert NEED in form._errors["__all__"]
     if second == "-":
         assert form.cleaned_data[f"score_{c2.id}"] == ""
+
+
+@pytest.mark.parametrize("both", [False, True], ids=["U221-BB-06", "U221-BB-07"])
+def test_review_clean_with_scores(review_setup, both):
+    event, c1, c2, s1, s2 = review_setup
+    values = [str(s2.id), str(s1.id) if both else ""]
+    form = run_review_clean(event, [c1, c2], True, values)
+    assert not form._errors

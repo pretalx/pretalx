@@ -48,7 +48,6 @@
   "suite_test_files": {
     "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U112_AnswerSerializer_validate.py",
     "bien": "kiemthu_tests/Unit/bo_test_bien/test_U112_AnswerSerializer_validate.py",
-    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U112_AnswerSerializer_validate.py",
     "c2": "kiemthu_tests/Unit/bo_test_c2/test_U112_AnswerSerializer_validate.py"
   },
   "whitebox_report_dir": "reports/whitebox/units/U112_AnswerSerializer.validate"

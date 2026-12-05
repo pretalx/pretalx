@@ -1,12 +1,30 @@
-# U229 (JsonSubfieldMixin._apply_json_subfields) — Bộ test Biên
+# U229 (JsonSubfieldMixin._apply_json_subfields) — Bộ test Biên & Cận biên
+
+
 from io import BytesIO
+
+
 from types import SimpleNamespace
+
+
 import pytest
+
+
 from django import forms
+
+
 from django.core.files import File
+
+
 from django.core.files.uploadedfile import SimpleUploadedFile
+
+
 from pretalx.common.forms.mixins import HierarkeyMixin, JsonSubfieldMixin
+
+
 from pretalx.event.models import Event
+
+
 from tests.factories import EventFactory
 
 
@@ -20,6 +38,7 @@ def _make_json_model_form(json_fields_map, field_names):
     for name in field_names:
         _Form.base_fields[name] = forms.BooleanField(required=False)
     return _Form
+
 
 def _make_json_plain_form(json_fields_map, field_names, preset_obj=None):
     class _Form(JsonSubfieldMixin, forms.Form):
@@ -35,6 +54,7 @@ def _make_json_plain_form(json_fields_map, field_names, preset_obj=None):
         _Form.base_fields[name] = forms.BooleanField(required=False)
     return _Form
 
+
 def _make_apply_form(json_fields_map, instance, cleaned_data):
     class _Form(JsonSubfieldMixin, forms.Form):
         class Meta:
@@ -44,6 +64,7 @@ def _make_apply_form(json_fields_map, instance, cleaned_data):
     form.instance = instance
     form.cleaned_data = cleaned_data
     return form
+
 
 def _make_hierarkey_form(hierarkey_fields_list, form_fields):
     class _Base(forms.Form):
@@ -59,7 +80,7 @@ def _make_hierarkey_form(hierarkey_fields_list, form_fields):
     return _Form
 
 
-@pytest.mark.parametrize('json_fields_map, init_attrs, cleaned_data, expected_attrs, expected_paths', [({}, {'flags': {}}, {'a': 1}, {'flags': {}}, set())], ids=['U229-BB-04'])
+@pytest.mark.parametrize('json_fields_map, init_attrs, cleaned_data, expected_attrs, expected_paths', [({}, {'flags': {}}, {'a': 1}, {'flags': {}}, set()), ({'a': 'flags', 'b': 'flags'}, {'flags': {}}, {'a': 1, 'b': 2}, {'flags': {'a': 1, 'b': 2}}, {'flags'})], ids=['U229-BB-04', 'U229-BB-05'])
 def test_json_subfield_apply(json_fields_map, init_attrs, cleaned_data, expected_attrs, expected_paths):
     inst = SimpleNamespace(**init_attrs)
     form = _make_apply_form(json_fields_map, inst, cleaned_data)

@@ -1,2 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U122-BB-06,U122,serialize_slot,src/pretalx/orga/views/schedule.py,Cận biên,submission.duration: U2 / duration=1 (min),"event E (tz Europe/Berlin), schedule wip, room R1 (pk=5); ABC.duration=1",serialize_slot(slot),'duration': 1,Đúng như kết quả mong đợi,Pass

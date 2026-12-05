@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `recalculate_event_scores`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/domain/review.py`
-- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U391_recalculate_event_scores.py, kiemthu_tests/Unit/bo_test_bien/test_U391_recalculate_event_scores.py, kiemthu_tests/Unit/bo_test_can_bien/test_U391_recalculate_event_scores.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U391_recalculate_event_scores.py, kiemthu_tests/Unit/bo_test_bien/test_U391_recalculate_event_scores.py`
 
 ```markdown
 ### U391 `recalculate_event_scores`
@@ -106,7 +106,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U391-BB-01` | `recalculate_event_scores` | `src/pretalx/submission/domain/review.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U391_recalculate_event_scores.py, kiemthu_tests/Unit/bo_test_bien/test_U391_recalculate_event_scores.py, kiemthu_tests/Unit/bo_test_can_bien/test_U391_recalculate_event_scores.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U391_recalculate_event_scores.py, kiemthu_tests/Unit/bo_test_bien/test_U391_recalculate_event_scores.py`.
 
 ---
 

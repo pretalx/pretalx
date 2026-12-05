@@ -37,8 +37,8 @@
   },
   "bo_test_bien": {
     "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U126_SpeakerSerializer_get_answers.py",
-    "total": 2,
-    "passed": 2,
+    "total": 3,
+    "passed": 3,
     "xfail_nghi_loi": 0,
     "failed": 0,
     "cases": [
@@ -51,16 +51,7 @@
         "ma_tc": "U126-BB-06",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_can_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U126_SpeakerSerializer_get_answers.py",
-    "total": 1,
-    "passed": 1,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
+      },
       {
         "ma_tc": "U126-BB-07",
         "pass_fail": "Pass",
