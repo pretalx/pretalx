@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L176–177: kwargs = getattr(self, "kwargs", None) … if kwargs and not any(_id in self.kwargs for…   đúng → 2   sai → 9
+2   L178: if permission := self.create_permission_required:   đúng → 3   sai → 6
+3   L180: if not self._check_permission(permission):   đúng → 4   sai → 5
+4   L181: raise Http404   → EXIT
+5   L182: return "create"   → EXIT
+6   L183: if self._check_permission(self.write_permission_required):   đúng → 7   sai → 8
+7   L185: return "create"   → EXIT
+8   L186: return "view"   → EXIT
+9   L187: if self._check_permission(self.write_permission_required):   đúng → 10   sai → 11
+10  L188: return "edit"   → EXIT
+11  L189: return "view"   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L177→L178 (Đúng)
+  2. L177→L187 (Sai)
+  3. L178→L180 (Đúng)
+  4. L178→L183 (Sai)
+  5. L180→L181 (Đúng)
+  6. L180→L182 (Sai)
+  7. L183→L185 (Đúng)
+  8. L183→L186 (Sai)
+  9. L187→L188 (Đúng)
+  10. L187→L189 (Sai)

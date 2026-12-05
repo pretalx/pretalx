@@ -1,0 +1,55 @@
+{
+  "uid": "V2-104",
+  "qualified_name": "check_celery",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/checks.py",
+  "short_file": "common/checks.py",
+  "module_import": "pretalx.common.checks",
+  "line_start": 30,
+  "line_end": 64,
+  "cc": 4,
+  "batch": "",
+  "signature": "def check_celery(app_configs, **kwargs)",
+  "decorators": [
+    "register()"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.checks import CheckMessage",
+    "from django.core.checks import ERROR",
+    "from django.core.checks import WARNING",
+    "from django.core.checks import register",
+    "from pretalx.celery_app import app"
+  ],
+  "module_symbols_referenced": {
+    "CONFIG_HINT": "CONFIG_HINT = 'https://docs.pretalx.org/administrator/configure/'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "CheckMessage",
+    "app.broker_connection",
+    "app.broker_connection().channel",
+    "client.llen",
+    "errors.append",
+    "register",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "31,33,39",
+    "driver": "from pretalx.common.checks import check_celery; check_celery(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): app.broker_connection().channel, app.broker_connection"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_104_check_celery.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_104_check_celery.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_104_check_celery.py"
+  }
+}

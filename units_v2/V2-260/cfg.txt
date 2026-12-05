@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L256–257: attrs = {"title": str(self.label or ""), "da… … if self.with_counts:   đúng → 2   sai → 3
+2   L258–259: widget = SelectMultipleWithCount(attrs=attrs… … widget.choices = [   → 4
+3   L264–265: widget = EnhancedSelectMultiple(attrs=attrs,… … widget.choices = [(choice.value, choice.labe…   → 4
+4   L266: return widget   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L257→L258 (Đúng)
+  2. L257→L264 (Sai)

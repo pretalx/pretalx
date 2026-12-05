@@ -1,0 +1,43 @@
+{
+  "uid": "V2-286",
+  "qualified_name": "activate_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/event.py",
+  "short_file": "event/domain/event.py",
+  "module_import": "pretalx.event.domain.event",
+  "line_start": 452,
+  "line_end": 465,
+  "cc": 2,
+  "batch": "",
+  "signature": "def activate_event(event, *, user, request=None)",
+  "decorators": [],
+  "docstring": "Returns a ``(exceptions, extra_messages)`` tuple. ``exceptions`` is\nnon-empty iff activation was vetoed; ``extra_messages`` is a list of\nplain-string plugin responses to display alongside the success.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "activation_blockers",
+    "event.log_action",
+    "event.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "460",
+    "driver": "from pretalx.event.domain.event import activate_event; activate_event(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): activation_blockers | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.save, event.log_action"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_286_activate_event.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_286_activate_event.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_286_activate_event.py"
+  }
+}

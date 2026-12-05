@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+
+START → 1
+1   L70: if not settings.ADMINS:   đúng → 2   sai → 3
+2   L71–78: messages.error( … return redirect(reverse("orga:admin.dashboar…   → EXIT
+3   L80–95: admin_emails = list(settings.ADMINS) … messages.success(   → 5
+4   L101–102: except (OSError, smtplib.SMTPException) as e: … messages.error(   → 5
+5   L106: return redirect(reverse("orga:admin.dashboard"))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L70→L71 (Đúng)
+  2. L70→L80 (Sai)

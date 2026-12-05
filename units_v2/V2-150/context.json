@@ -1,0 +1,60 @@
+{
+  "uid": "V2-150",
+  "qualified_name": "default_activitylog_display",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 474,
+  "line_end": 484,
+  "cc": 3,
+  "batch": "",
+  "signature": "def default_activitylog_display(sender: Event, activitylog: ActivityLog, **kwargs)",
+  "decorators": [
+    "receiver(activitylog_display)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.dispatch import receiver",
+    "from pretalx.common.models.log import ActivityLog",
+    "from pretalx.common.signals import activitylog_display",
+    "from pretalx.event.models.event import Event",
+    "import string"
+  ],
+  "module_symbols_referenced": {
+    "LOG_ALIASES": "LOG_ALIASES = {'pretalx.event.invite.orga.accept': 'pretalx.invite.orga.accept', 'pretalx.event.invite.orga.r…",
+    "LOG_NAMES": "LOG_NAMES = {'pretalx.cfp.update': _('The CfP has been modified.'), 'pretalx.event.activate': _('The event wa…",
+    "TEMPLATE_LOG_NAMES": "TEMPLATE_LOG_NAMES = {'pretalx.event.delete': _('The event {name} ({slug}) by {organiser} was deleted.'), 'pr…"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "LOG_ALIASES.get",
+    "LOG_NAMES.get",
+    "TEMPLATE_LOG_NAMES.get",
+    "activitylog.data.keys",
+    "isinstance",
+    "message.format",
+    "receiver",
+    "set",
+    "str",
+    "string.Formatter",
+    "string.Formatter().parse"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "475,479",
+    "driver": "from pretalx.common.log import default_activitylog_display; default_activitylog_display(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): LOG_ALIASES.get, LOG_NAMES.get, TEMPLATE_LOG_NAMES.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): activitylog.data.keys"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_150_default_activitylog_display.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_150_default_activitylog_display.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_150_default_activitylog_display.py"
+  }
+}

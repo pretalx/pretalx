@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U017-BB-08,render_diff,src/pretalx/common/text/diff.py,Biên,threshold: len = threshold (P2),-,"render_diff('a'*10, 'b'*9, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass
+U017-BB-09,render_diff,src/pretalx/common/text/diff.py,Cận biên,threshold: len = threshold-1,-,"render_diff('a'*9, 'b'*9, threshold=10)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
+U017-BB-10,render_diff,src/pretalx/common/text/diff.py,Cận biên,threshold: len = threshold+1,-,"render_diff('a'*11, 'b'*11, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass

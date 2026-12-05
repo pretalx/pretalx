@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L75: if self.object:   đúng → 2   sai → 3
+2   L76: return self.object.table_class   → EXIT
+3   L77: return get_exportable_table(self.request.event, self.request.GET.get("table"))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L75→L76 (Đúng)
+  2. L75→L77 (Sai)

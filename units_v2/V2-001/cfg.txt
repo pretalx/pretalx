@@ -1,0 +1,97 @@
+Số điểm rẽ nhánh: 20 (Tổng nhánh C2: 40; N = 54, E = 73, V(G) = 21)
+
+START → 1
+1   L160–178: delta = event.date_from - source.date_from … if skip_attributes:   đúng → 2   sai → 3
+2   L179: clonable_attributes = [   → 3
+3   L182: for attribute in clonable_attributes:   lặp → 4   thoát vòng lặp → 5
+4   L183: setattr(event, attribute, getattr(source, attribute))   → 3
+5   L184: event.save()   → 6
+6   L186: for extra_link in source.extra_links.all():   lặp → 7   thoát vòng lặp → 8
+7   L187–189: extra_link.pk = None … extra_link.save()   → 6
+8   L191: event.mail_templates.all().delete()   → 9
+9   L192: for mail_template in source.mail_templates.filter(is_auto_created=False):   lặp → 10   thoát vòng lặp → 11
+10  L193–195: mail_template.pk = None … mail_template.save()   → 9
+11  L200–201: event.submission_types.exclude(pk=event.cfp.… … submission_type_map = {}   → 12
+12  L202: for submission_type in source.submission_types.all():   lặp → 13   thoát vòng lặp → 15
+13  L203–209: old_pk = submission_type.pk … if is_default:   sai → 12   đúng → 14
+14  L210–213: old_default = event.cfp.default_type … old_default.delete(skip_log=True)   → 12
+15  L215: track_map = {}   → 16
+16  L216: for track in source.tracks.all():   lặp → 17   thoát vòng lặp → 18
+17  L217–221: old_pk = track.pk … track_map[old_pk] = track   → 16
+18  L223: for team in teams:   lặp → 19   thoát vòng lặp → 20
+19  L224–226: team.limit_events.add(event) … team.limit_tracks.add(*(track_map[pk] for pk…   → 18
+20  L228: tag_map = {}   → 21
+21  L229: for tag in source.tags.all():   lặp → 22   thoát vòng lặp → 23
+22  L230–234: old_pk = tag.pk … tag_map[old_pk] = tag   → 21
+23  L236: if not event.rooms.exists():   đúng → 24   sai → 28
+24  L239: for room in source.rooms.visible():   lặp → 25   thoát vòng lặp → 28
+25  L240–243: availabilities = list(room.availabilities.al… … room.save()   → 26
+26  L244: for availability in availabilities:   thoát vòng lặp → 24   lặp → 27
+27  L245–250: availability.pk = None … availability.save()   → 26
+28  L253: question_map = {}   → 29
+29  L254: for question in source.questions.all():   lặp → 30   thoát vòng lặp → 34
+30  L255–263: old_pk = question.pk … question.submission_types.set([submission_ty…   → 31
+31  L264: for option in options:   lặp → 32   thoát vòng lặp → 33
+32  L265–267: option.pk = None … option.save()   → 31
+33  L268: question_map[old_pk] = question   → 29
+34  L270: information_map = {}   → 35
+35  L271: for information in source.information.all():   lặp → 36   thoát vòng lặp → 37
+36  L272–280: old_pk = information.pk … information_map[old_pk] = information   → 35
+37  L282: event.review_phases.all().delete()   → 38
+38  L285: for review_phase in source.review_phases.all():   lặp → 39   thoát vòng lặp → 44
+39  L286–289: review_phase.pk = None … if review_phase.start:   đúng → 40   sai → 41
+40  L290: review_phase.start += delta   → 41
+41  L291: if review_phase.end:   đúng → 42   sai → 43
+42  L292: review_phase.end += delta   → 43
+43  L293: review_phase.save()   → 38
+44  L295–297: event.score_categories.all().delete() … score_category_map = {}   → 45
+45  L298–305: for score_category in source.score_categorie… … score_category.limit_tracks.set([track_map[p…   → 46
+46  L306: for score in scores:   lặp → 47   thoát vòng lặp → 48
+47  L307–309: score.pk = None … score.save()   → 46
+48  L310: score_category_map[old_pk] = score_category   → 45
+49  L318: event.settings.flush()   → 50
+50  L320: for user_prefs in source.user_preferences.all():   lặp → 51   thoát vòng lặp → 52
+51  L321–323: user_prefs.pk = None … user_prefs.save()   → 50
+52  L325–336: event.cfp.copy_data_from(source.cfp, skip_at… … initialise_event(event)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L178→L179 (Đúng)
+  2. L178→L182 (Sai)
+  3. L182→L183 (lặp)
+  4. L182→L184 (thoát vòng lặp)
+  5. L186→L187 (lặp)
+  6. L186→L191 (thoát vòng lặp)
+  7. L192→L193 (lặp)
+  8. L192→L200 (thoát vòng lặp)
+  9. L202→L203 (lặp)
+  10. L202→L215 (thoát vòng lặp)
+  11. L209→L202 (Sai)
+  12. L209→L210 (Đúng)
+  13. L216→L217 (lặp)
+  14. L216→L223 (thoát vòng lặp)
+  15. L223→L224 (lặp)
+  16. L223→L228 (thoát vòng lặp)
+  17. L229→L230 (lặp)
+  18. L229→L236 (thoát vòng lặp)
+  19. L236→L239 (Đúng)
+  20. L236→L253 (Sai)
+  21. L239→L240 (lặp)
+  22. L239→L253 (thoát vòng lặp)
+  23. L244→L239 (thoát vòng lặp)
+  24. L244→L245 (lặp)
+  25. L254→L255 (lặp)
+  26. L254→L270 (thoát vòng lặp)
+  27. L264→L265 (lặp)
+  28. L264→L268 (thoát vòng lặp)
+  29. L271→L272 (lặp)
+  30. L271→L282 (thoát vòng lặp)
+  31. L285→L286 (lặp)
+  32. L285→L295 (thoát vòng lặp)
+  33. L289→L290 (Đúng)
+  34. L289→L291 (Sai)
+  35. L291→L292 (Đúng)
+  36. L291→L293 (Sai)
+  37. L306→L307 (lặp)
+  38. L306→L310 (thoát vòng lặp)
+  39. L320→L321 (lặp)
+  40. L320→L325 (thoát vòng lặp)

@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L895–896: step = self.flow.steps_dict.get(step_id) … if not step:   đúng → 2   sai → 3
+2   L897: return {"error": "Step not found", "step_id": step_id}   → EXIT
+3   L899–908: step_config = self.flow.get_step_config(step… … case CfPFlow.STEP_USER:   khớp → 4   không khớp → 5
+4   L909–911: ctx["is_static"] = True … ctx["available_fields"] = []   → 10
+5   L912: case CfPFlow.STEP_QUESTIONS:   khớp → 6   không khớp → 9
+6   L913–915: ctx["is_questions"] = True … ctx["available_fields"] = []   → 7
+7   L916: for target, prefix in [   thoát vòng lặp → 10   lặp → 8
+8   L920–923: ctx[f"{prefix}_questions"] = self._get_quest… … ctx[f"inactive_{prefix}_questions"] = self._…   → 7
+9   L926–929: case _: … ctx["available_fields"] = self._get_availabl…   → 10
+10  L930: return ctx   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L896→L897 (Đúng)
+  2. L896→L899 (Sai)
+  3. L908→L909 (khớp)
+  4. L908→L912 (không khớp)
+  5. L912→L913 (khớp)
+  6. L912→L926 (không khớp)
+  7. L916→L920 (lặp)
+  8. L916→L930 (thoát vòng lặp)

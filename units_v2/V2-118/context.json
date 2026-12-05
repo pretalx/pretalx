@@ -1,0 +1,55 @@
+{
+  "uid": "V2-118",
+  "qualified_name": "LanguageWidgetMixin.optgroups",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/forms/widgets.py",
+  "short_file": "orga/forms/widgets.py",
+  "module_import": "pretalx.orga.forms.widgets",
+  "line_start": 68,
+  "line_end": 91,
+  "cc": 4,
+  "batch": "",
+  "signature": "def optgroups(self, name, value, attrs=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LanguageWidgetMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "choices",
+    "community_label",
+    "create_option",
+    "official_group_label"
+  ],
+  "calls_made": [
+    "enumerate",
+    "group.append",
+    "groups.append",
+    "language.get",
+    "len",
+    "self.create_option",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "71,85,89",
+    "driver": "from pretalx.orga.forms.widgets import LanguageWidgetMixin; LanguageWidgetMixin.optgroups(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.create_option"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_118_LanguageWidgetMixin_optgroups.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_118_LanguageWidgetMixin_optgroups.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_118_LanguageWidgetMixin_optgroups.py"
+  }
+}

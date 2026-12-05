@@ -1,0 +1,60 @@
+{
+  "uid": "V2-229",
+  "qualified_name": "SubmissionsListView.drafts",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 249,
+  "line_end": 259,
+  "cc": 2,
+  "batch": "",
+  "signature": "def drafts(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionsListView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "ListView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.submission.models import Submission",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "Submission.all_objects.filter",
+    "Submission.all_objects.filter(event=self.request.event, spe…",
+    "list"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "257",
+    "driver": "from pretalx.cfp.views.user import SubmissionsListView; SubmissionsListView.drafts(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Submission.all_objects.filter(event=self.request.event, spe…, Submission.all_objects.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_229_SubmissionsListView_drafts.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_229_SubmissionsListView_drafts.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_229_SubmissionsListView_drafts.py"
+  }
+}

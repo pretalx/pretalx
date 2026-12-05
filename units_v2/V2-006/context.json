@@ -1,0 +1,82 @@
+{
+  "uid": "V2-006",
+  "qualified_name": "WriteSessionMailForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/interfaces/forms/compose.py",
+  "short_file": "mail/interfaces/forms/compose.py",
+  "module_import": "pretalx.mail.interfaces.forms.compose",
+  "line_start": 169,
+  "line_end": 248,
+  "cc": 13,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "WriteSessionMailForm",
+    "bases": [
+      "WriteMailBaseForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, filtered_submissions=None, has_filters=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.db.models import Prefetch",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_account_link_warning",
+    "_recipients",
+    "_submissionless_placeholder_recipients",
+    "account_link_placeholders",
+    "account_link_recipients",
+    "event",
+    "filtered_submissions",
+    "has_filters",
+    "submissionless_placeholder_recipients",
+    "unreachable_recipients"
+  ],
+  "calls_made": [
+    "Prefetch",
+    "_",
+    "cleaned_data.get",
+    "current_schedule.talks.filter",
+    "current_schedule.talks.filter(is_visible=True).select_relat…",
+    "forms.ValidationError",
+    "getattr",
+    "result.extend",
+    "seen.add",
+    "self._account_link_warning",
+    "self._submissionless_placeholder_recipients",
+    "self.event.submissions.filter",
+    "self.event.submissions.filter(code__in=added_submissions).s…",
+    "self.event.submissions.none",
+    "self.filtered_submissions.select_related",
+    "self.filtered_submissions.select_related('track', 'submissi…",
+    "self.unreachable_recipients.append",
+    "set",
+    "submissions.prefetch_related",
+    "super",
+    "super().clean"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U013",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 13,
+    "decision_lines": "174,181,188,197,209,212,213,223,228,230,236,238",
+    "driver": "from pretalx.mail.interfaces.forms.compose import WriteSessionMailForm; WriteSessionMailForm.clean(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Prefetch | phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self._submissionless_placeholder_recipients, self._account_link_warning, self.filtered_submissions.select_related('track', 'submissi…, self.event.submissions.none, self.event.submissions.filter(code__in=added_submissions).s…, self.unreachable_recipients.append, … (+2)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_006_WriteSessionMailForm_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_006_WriteSessionMailForm_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_006_WriteSessionMailForm_clean.py"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "uid": "V2-270",
+  "qualified_name": "I18nStrJSONEncoder.default",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/text/serialize.py",
+  "short_file": "common/text/serialize.py",
+  "module_import": "pretalx.common.text.serialize",
+  "line_start": 33,
+  "line_end": 36,
+  "cc": 2,
+  "batch": "",
+  "signature": "def default(self, obj)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "I18nStrJSONEncoder",
+    "bases": [
+      "I18nJSONEncoder"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from i18nfield.strings import LazyI18nString"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "isinstance",
+    "str",
+    "super",
+    "super().default"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "34",
+    "driver": "from pretalx.common.text.serialize import I18nStrJSONEncoder; I18nStrJSONEncoder.default(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().default"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_270_I18nStrJSONEncoder_default.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_270_I18nStrJSONEncoder_default.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_270_I18nStrJSONEncoder_default.py"
+  }
+}

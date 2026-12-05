@@ -1,0 +1,43 @@
+{
+  "uid": "V2-381",
+  "qualified_name": "replace_question_options",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/question.py",
+  "short_file": "submission/domain/question.py",
+  "module_import": "pretalx.submission.domain.question",
+  "line_start": 30,
+  "line_end": 39,
+  "cc": 2,
+  "batch": "",
+  "signature": "def replace_question_options(*, question, options_data)",
+  "decorators": [],
+  "docstring": "Replace all options of ``question`` with ``options_data``.\n\n``options_data`` is a list of dicts of validated option attributes\n(``answer``, optionally ``position``, ``identifier``).",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "question.options.all",
+    "question.options.all().delete",
+    "question.options.create",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "38",
+    "driver": "from pretalx.submission.domain.question import replace_question_options; replace_question_options(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): question.options.all().delete, question.options.create, question.options.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_381_replace_question_options.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_381_replace_question_options.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_381_replace_question_options.py"
+  }
+}

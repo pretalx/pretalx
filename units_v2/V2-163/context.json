@@ -1,0 +1,47 @@
+{
+  "uid": "V2-163",
+  "qualified_name": "error_view",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/errors.py",
+  "short_file": "common/views/errors.py",
+  "module_import": "pretalx.common.views.errors",
+  "line_start": 106,
+  "line_end": 123,
+  "cc": 3,
+  "batch": "",
+  "signature": "def error_view(status_code)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import PermissionDenied",
+    "from django.core.exceptions import SuspiciousOperation",
+    "from django.http import Http404"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Http404",
+    "PermissionDenied",
+    "SuspiciousOperation",
+    "handler"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U276",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "109,111",
+    "driver": "from pretalx.common.views.errors import error_view; error_view(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_163_error_view.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_163_error_view.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_163_error_view.py"
+  }
+}

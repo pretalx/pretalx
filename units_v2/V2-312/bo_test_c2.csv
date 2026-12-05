@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
+U363-WB-01,U363,TrackTable.__init__,test_U363_TrackTable___init.py,test_track_table_init_attendee_signup_exclude[False-expected_excluded1],L184→L185 (Đúng),attendee_signup=False,expected_excluded=['attendee_signup_required'] | assert table.exclude == expected_excluded,Pass
+U363-WB-02,U363,TrackTable.__init__,test_U363_TrackTable___init.py,test_track_table_init_attendee_signup_exclude[True-expected_excluded0],L184→thoát hàm (Sai),attendee_signup=True,expected_excluded=[] | assert table.exclude == expected_excluded,Pass

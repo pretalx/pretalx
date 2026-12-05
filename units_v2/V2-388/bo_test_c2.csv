@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
+U308-WB-01,U308,ReviewScoreCategory.clean,test_U308_ReviewScoreCategory_clean.py,test_review_score_category_clean_branches[False-False-0],L62→thoát hàm (Sai),is_independent=False; adding=False,expected_calls=0 | assert len(calls) == expected_calls; assert calls[0] is category,Pass
+U308-WB-02,U308,ReviewScoreCategory.clean,test_U308_ReviewScoreCategory_clean.py,test_review_score_category_clean_branches[True-False-1],L62→L65 (Đúng),is_independent=True; adding=False,expected_calls=1 | assert len(calls) == expected_calls; assert calls[0] is category,Pass

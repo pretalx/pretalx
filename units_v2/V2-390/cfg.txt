@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L68: if not event.current_schedule:   đúng → 2   sai → 3
+2   L69: return self   → EXIT
+3   L70: return self.prefetch_related(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L68→L69 (Đúng)
+  2. L68→L70 (Sai)

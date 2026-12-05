@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L68–69: obj = getattr(obj, "submission", obj) … if not obj or obj._state.adding or user.is_a…   đúng → 2   sai → 3
+2   L70: return False   → EXIT
+3   L71: return any(s.user_id == user.pk for s in obj.speakers.all())   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L69→L70 (Đúng)
+  2. L69→L71 (Sai)

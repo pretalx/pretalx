@@ -1,0 +1,24 @@
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Answer.answer_string,src/pretalx/submission/models/question.py,question.variant,P1: number/string/text/url; P2: boolean; P3: date; P4: datetime; P5: file; P6: choices/multiple_choice,-,không có biên số – chỉ phân hoạch
+Answer.answer_string,src/pretalx/submission/models/question.py,answer (text),P1: có giá trị; P2: None/'',P3: chuỗi ngày không hợp lệ (date/datetime),không có biên số – chỉ phân hoạch
+Answer.answer_string,src/pretalx/submission/models/question.py,boolean_answer,P1: True; P2: False; P3: None,-,không có biên số – chỉ phân hoạch
+Answer.answer_string,src/pretalx/submission/models/question.py,datetime answer có tz,P1: aware; P2: naive (gán tz event),-,không có biên số – chỉ phân hoạch
+Answer.answer_string,src/pretalx/submission/models/question.py,answer_file,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+Answer.answer_string,src/pretalx/submission/models/question.py,options,P1: 0 option; P2: >=1,-,"số option: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U068-BB-01,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P1; answer: P1,Q string,answer='hello','hello',Đúng như kết quả mong đợi,Pass
+U068-BB-02,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P1; answer: P2,Q number,answer=None,'',Đúng như kết quả mong đợi,Pass
+U068-BB-03,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P2; boolean_answer: P1,Q boolean,boolean_answer=True,'Yes',Đúng như kết quả mong đợi,Pass
+U068-BB-04,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P2; boolean_answer: P2,Q boolean,boolean_answer=False,'No',Đúng như kết quả mong đợi,Pass
+U068-BB-05,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P2; boolean_answer: P3,Q boolean,boolean_answer=None,'',Đúng như kết quả mong đợi,Pass
+U068-BB-06,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P3; answer: P1,"Q date, locale en",answer='2026-03-05',"date_format(2026-03-05,'SHORT_DATE_FORMAT') vd '03/05/2026'",Đúng như kết quả mong đợi,Pass
+U068-BB-07,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P4; answer: P1; datetime tz: P1,"Q datetime, event tz Europe/Berlin",answer='2026-03-05T10:00:00+00:00',Chuỗi SHORT_DATETIME_FORMAT của 2026-03-05 11:00 (Berlin),Đúng như kết quả mong đợi,Pass
+U068-BB-08,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P4; answer: P1; datetime tz: P2,event tz Europe/Berlin,answer='2026-03-05T10:00:00',Hiểu là 10:00 Berlin -> SHORT_DATETIME_FORMAT 2026-03-05 10:00,Đúng như kết quả mong đợi,Pass
+U068-BB-09,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P5; answer_file: P1,Q file,answer_file='q/x.pdf',URL file (vd '/media/q/x.pdf'),Đúng như kết quả mong đợi,Pass
+U068-BB-10,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P5; answer_file: P2,Q file,không có answer_file,'',Đúng như kết quả mong đợi,Pass
+U068-BB-11,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P6; options: P2,Q choices,options A('Red'),'Red',Đúng như kết quả mong đợi,Pass
+U068-BB-12,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,variant: P3; answer: P2,Q date,answer=None,"fromisoformat('None') lỗi -> trả về None thay vì '' [NGHI LỖI: answer_string trả None, không phải chuỗi]","XFAIL (NGHI LỖI: answer_string trả None, không phải chuỗi)",XFAIL
+U068-BB-13,Answer.answer_string,src/pretalx/submission/models/question.py,Phân hoạch,answer: P3,Q date,answer='not-a-date',Trả về nguyên 'not-a-date',Đúng như kết quả mong đợi,Pass

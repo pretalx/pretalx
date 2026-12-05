@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L523: if self.submission.speakers.filter(user=self.request.user).exists():   đúng → 2   sai → 3
+2   L524: return True   → EXIT
+3   L525: if self.object and not self.object._state.adding:   đúng → 4   sai → 5
+4   L526: return not self.request.user.has_perm(   → EXIT
+5   L529: return not self.request.user.has_perm(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L523→L524 (Đúng)
+  2. L523→L525 (Sai)
+  3. L525→L526 (Đúng)
+  4. L525→L529 (Sai)

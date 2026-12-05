@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 12, V(G) = 4)
+
+START → 1
+1   L31: if app_configs:   đúng → 2   sai → 3
+2   L32: return []   → EXIT
+3   L33: if settings.CELERY_TASK_ALWAYS_EAGER:   đúng → 4   sai → 5
+4   L36: return []   → EXIT
+5   L38–39: errors = [] … if not settings.CELERY_RESULT_BACKEND:   đúng → 6   sai → 7
+6   L40: errors.append(   → 9
+7   L49–50: try: … client = app.broker_connection().channel().c…
+8   L54–56: except OSError as e: … errors.append(   → 9
+9   L64: return errors   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L31→L32 (Đúng)
+  2. L31→L33 (Sai)
+  3. L33→L36 (Đúng)
+  4. L33→L38 (Sai)
+  5. L39→L40 (Đúng)
+  6. L39→L49 (Sai)

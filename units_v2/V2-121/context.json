@@ -1,0 +1,60 @@
+{
+  "uid": "V2-121",
+  "qualified_name": "ReviewAssignment.get_form",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 892,
+  "line_end": 915,
+  "cc": 4,
+  "batch": "",
+  "signature": "def get_form(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewAssignment",
+    "bases": [
+      "EventPermissionRequired",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.views.helpers import is_htmx",
+    "from pretalx.orga.forms.review import ProposalForReviewerForm",
+    "from pretalx.orga.forms.review import ReviewerForProposalForm"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "form_type",
+    "request",
+    "review_mapping"
+  ],
+  "calls_made": [
+    "form_class",
+    "is_htmx",
+    "self.request.POST.get",
+    "self.request.event.reviewers.filter",
+    "self.request.event.submissions.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "893,898,900",
+    "driver": "from pretalx.orga.views.review import ReviewAssignment; ReviewAssignment.get_form(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): is_htmx | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.POST.get, self.request.event.submissions.filter, self.request.event.reviewers.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_121_ReviewAssignment_get_form.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_121_ReviewAssignment_get_form.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_121_ReviewAssignment_get_form.py"
+  }
+}

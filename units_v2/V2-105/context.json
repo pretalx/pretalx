@@ -1,0 +1,55 @@
+{
+  "uid": "V2-105",
+  "qualified_name": "get_language_scores",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/management/commands/update_translation_percentages.py",
+  "short_file": "common/management/commands/update_translation_percentages.py",
+  "module_import": "pretalx.common.management.commands.update_translation_percentages",
+  "line_start": 14,
+  "line_end": 37,
+  "cc": 4,
+  "batch": "",
+  "signature": "def get_language_scores()",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.utils.translation import to_locale",
+    "from pathlib import Path",
+    "import gettext as gettext_module",
+    "import polib"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Path",
+    "Path(mo_path).with_suffix",
+    "gettext_module.find",
+    "len",
+    "po.translated_entries",
+    "polib.pofile",
+    "round",
+    "str",
+    "sum",
+    "to_locale"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "21,22,27",
+    "driver": "from pretalx.common.management.commands.update_translation_percentages import get_language_scores; get_language_scores(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_105_get_language_scores.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_105_get_language_scores.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_105_get_language_scores.py"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "uid": "V2-321",
+  "qualified_name": "TestMailView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/admin.py",
+  "short_file": "orga/views/admin.py",
+  "module_import": "pretalx.orga.views.admin",
+  "line_start": 69,
+  "line_end": 106,
+  "cc": 2,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TestMailView",
+    "bases": [
+      "PermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.contrib import messages",
+    "from django.shortcuts import redirect",
+    "from django.urls import reverse",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.mail.tasks import task_send_transient",
+    "import smtplib"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "_",
+    "_('Failed to send test email: {error}').format",
+    "_('Test email sent successfully to: {emails}').format",
+    "list",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "reverse",
+    "str",
+    "task_send_transient.apply"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U287",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "70",
+    "driver": "from pretalx.orga.views.admin import TestMailView; TestMailView.post(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): task_send_transient.apply"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_321_TestMailView_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_321_TestMailView_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_321_TestMailView_post.py"
+  }
+}

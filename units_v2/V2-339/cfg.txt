@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L340–341: cached_file_id = request.event.cache.get("sc… … if cached_file_id:   đúng → 2   sai → 3
+2   L342–343: CachedFile.objects.filter(id=cached_file_id)… … request.event.cache.delete("schedule_export_…   → 3
+3   L344: return redirect(request.event.orga_urls.html_export_download)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L341→L342 (Đúng)
+  2. L341→L344 (Sai)

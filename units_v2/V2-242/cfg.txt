@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L36: if self.read_only:   đúng → 2   sai → 3
+2   L37: raise forms.ValidationError(_("You are trying to change read-only data."))   → EXIT
+3   L38: return super().clean()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L36→L37 (Đúng)
+  2. L36→L38 (Sai)

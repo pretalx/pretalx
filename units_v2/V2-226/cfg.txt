@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L162: if not min_length and not max_length:   đúng → 2   sai → 3
+2   L163: return text   → EXIT
+3   L164–181: text = str(text) + " " if text else "" … return (text + str(message)).strip()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L162→L163 (Đúng)
+  2. L162→L164 (Sai)

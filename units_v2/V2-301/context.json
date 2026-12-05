@@ -1,0 +1,45 @@
+{
+  "uid": "V2-301",
+  "qualified_name": "Recipient.get_locale_for_event",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/domain/recipient.py",
+  "short_file": "mail/domain/recipient.py",
+  "module_import": "pretalx.mail.domain.recipient",
+  "line_start": 57,
+  "line_end": 60,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_locale_for_event(self, event) -> str",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Recipient",
+    "bases": [],
+    "init_signature": "def __init__(self, speaker_or_user)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_speaker",
+    "user"
+  ],
+  "calls_made": [
+    "self.user.get_locale_for_event"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "58",
+    "driver": "from pretalx.mail.domain.recipient import Recipient; Recipient.get_locale_for_event(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.user.get_locale_for_event"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_301_Recipient_get_locale_for_event.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_301_Recipient_get_locale_for_event.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_301_Recipient_get_locale_for_event.py"
+  }
+}

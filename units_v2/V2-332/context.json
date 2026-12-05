@@ -1,0 +1,58 @@
+{
+  "uid": "V2-332",
+  "qualified_name": "EventDashboardView.reviews_missing",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/dashboard.py",
+  "short_file": "orga/views/dashboard.py",
+  "module_import": "pretalx.orga.views.dashboard",
+  "line_start": 195,
+  "line_end": 203,
+  "cc": 2,
+  "batch": "",
+  "signature": "def reviews_missing(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventDashboardView",
+    "bases": [
+      "EventPermissionRequired",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from pretalx.event.domain.queries.team import user_reviewer_teams_in_event",
+    "from pretalx.submission.domain.queries.submission import unreviewed_submissions_for_user"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "bool",
+    "unreviewed_submissions_for_user",
+    "unreviewed_submissions_for_user(self.request.event, self.re…",
+    "user_reviewer_teams_in_event"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "199",
+    "driver": "from pretalx.orga.views.dashboard import EventDashboardView; EventDashboardView.reviews_missing(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): unreviewed_submissions_for_user(self.request.event, self.re…, user_reviewer_teams_in_event, unreviewed_submissions_for_user"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_332_EventDashboardView_reviews_missing.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_332_EventDashboardView_reviews_missing.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_332_EventDashboardView_reviews_missing.py"
+  }
+}

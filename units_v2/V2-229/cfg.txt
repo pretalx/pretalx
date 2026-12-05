@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L250: drafts = list(   → 2
+2   L257: for draft in drafts:   lặp → 3   thoát vòng lặp → 4
+3   L258: draft.event = self.request.event   → 2
+4   L259: return drafts   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L257→L258 (lặp)
+  2. L257→L259 (thoát vòng lặp)

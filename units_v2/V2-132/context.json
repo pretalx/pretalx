@@ -1,0 +1,47 @@
+{
+  "uid": "V2-132",
+  "qualified_name": "PretalxSerializer.get_with_fallback",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/mixins.py",
+  "short_file": "api/serializers/mixins.py",
+  "module_import": "pretalx.api.serializers.mixins",
+  "line_start": 117,
+  "line_end": 126,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_with_fallback(self, data, key)",
+  "decorators": [],
+  "docstring": "Get key from dictionary, or fall back to `self.instance` if it exists.\nHandy for validating data in partial updates.\n(Yes, not terribly safe, but better than nothing.)",
+  "enclosing_class": {
+    "name": "PretalxSerializer",
+    "bases": [
+      "FlexFieldsSerializerMixin",
+      "ModelSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "instance"
+  ],
+  "calls_made": [
+    "getattr"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "123,125",
+    "driver": "from pretalx.api.serializers.mixins import PretalxSerializer; PretalxSerializer.get_with_fallback(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_132_PretalxSerializer_get_with_fallback.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_132_PretalxSerializer_get_with_fallback.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_132_PretalxSerializer_get_with_fallback.py"
+  }
+}

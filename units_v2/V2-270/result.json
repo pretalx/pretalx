@@ -1,0 +1,25 @@
+{
+  "v2_uid": "V2-270",
+  "legacy_uid": null,
+  "qualified_name": "I18nStrJSONEncoder.default",
+  "source_file": "src/pretalx/common/text/serialize.py",
+  "line_start": 33,
+  "line_end": 36,
+  "vg": 2,
+  "c2_branches_total": 2,
+  "status": "pending_generation",
+  "ready_artifacts": [
+    "source.py",
+    "context.json",
+    "cfg.txt",
+    "prompt_dac_ta.md",
+    "prompt_hop_trang.md"
+  ],
+  "missing_artifacts": [
+    "dac_ta.md",
+    "prompt_hop_den.md",
+    "bo_test_phan_hoach",
+    "bo_test_bien",
+    "bo_test_c2"
+  ]
+}

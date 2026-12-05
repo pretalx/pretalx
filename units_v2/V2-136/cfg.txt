@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L99: if not self.event:   đúng → 2   sai → 3
+2   L100: return self.queryset   → EXIT
+3   L101–104: current_schedule = ( … if self.request.user.has_perm("schedule.orga…   đúng → 4   sai → 5
+4   L105: return self.event.schedules.all()   → EXIT
+5   L106: return self.event.schedules.filter(pk=current_schedule)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L99→L100 (Đúng)
+  2. L99→L101 (Sai)
+  3. L104→L105 (Đúng)
+  4. L104→L106 (Sai)

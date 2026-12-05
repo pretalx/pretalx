@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L325: if promote_on_invitation_match(user, invited_email):   đúng → 2   sai → 3
+2   L326: return   → EXIT
+3   L327: send_verification_mail(user, KIND_VERIFY, event=event, orga=orga)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L325→L326 (Đúng)
+  2. L325→L327 (Sai)

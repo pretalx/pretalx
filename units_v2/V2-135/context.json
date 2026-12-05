@@ -1,0 +1,49 @@
+{
+  "uid": "V2-135",
+  "qualified_name": "get_api_version_from_request",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/api/versions.py",
+  "short_file": "api/versions.py",
+  "module_import": "pretalx.api.versions",
+  "line_start": 54,
+  "line_end": 67,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_api_version_from_request(request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from rest_framework import exceptions"
+  ],
+  "module_symbols_referenced": {
+    "CURRENT_VERSION": "CURRENT_VERSION = 'v2'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "exceptions.APIException",
+    "get_unsupported_version_message",
+    "getattr",
+    "request.auth.save",
+    "request.headers.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "60,63",
+    "driver": "from pretalx.api.versions import get_api_version_from_request; get_api_version_from_request(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): get_unsupported_version_message | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.headers.get, request.auth.save"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_135_get_api_version_from_request.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_135_get_api_version_from_request.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_135_get_api_version_from_request.py"
+  }
+}

@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L300: tiles = []   → 2
+2   L301: for __, response in dashboard_tile.send_robust(sender=self.request.event):   lặp → 3   thoát vòng lặp → 6
+3   L302: if isinstance(response, list):   đúng → 4   sai → 5
+4   L303: tiles.extend(response)   → 2
+5   L305: tiles.append(response)   → 2
+6   L306: return tiles   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L301→L302 (lặp)
+  2. L301→L306 (thoát vòng lặp)
+  3. L302→L303 (Đúng)
+  4. L302→L305 (Sai)

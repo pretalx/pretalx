@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L35–40: name = (name or "").strip() … if password is None:   đúng → 2   sai → 3
+2   L41: user.set_unusable_password()   → 4
+3   L43: user.set_password(password)   → 4
+4   L44–46: user.clean() … return user   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L40→L41 (Đúng)
+  2. L40→L43 (Sai)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L154: if request.user.has_perm(permission, obj):   đúng → 2   sai → 3
+2   L155: return True   → EXIT
+3   L156–157: user = get_event_access_user(request) … return bool(user and user.has_perm(permissio…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L154→L155 (Đúng)
+  2. L154→L156 (Sai)

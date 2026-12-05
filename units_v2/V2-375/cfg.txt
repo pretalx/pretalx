@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L123–124: super().clean() … if self.hidden and self.pk and self.is_in_us…   đúng → 2   sai → EXIT
+2   L125: raise ValidationError({"hidden": ROOM_IN_USE_ERROR})   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L124→L125 (Đúng)
+  2. L124→thoát hàm (Sai)

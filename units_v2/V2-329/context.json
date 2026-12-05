@@ -1,0 +1,61 @@
+{
+  "uid": "V2-329",
+  "qualified_name": "TrackView.delete_handler",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 731,
+  "line_end": 743,
+  "cc": 2,
+  "batch": "",
+  "signature": "def delete_handler(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TrackView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db.models.deletion import ProtectedError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.submission.domain.track import can_delete_track"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "delete_view",
+    "object"
+  ],
+  "calls_made": [
+    "_",
+    "can_delete_track",
+    "messages.error",
+    "self.delete_view",
+    "super",
+    "super().delete_handler"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "732",
+    "driver": "from pretalx.orga.views.cfp import TrackView; TrackView.delete_handler(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): can_delete_track | phương thức lớp cha qua super() (thay bằng stub): super().delete_handler | phương thức/thuộc tính của self/cls (đối tượng giả): self.delete_view"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_329_TrackView_delete_handler.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_329_TrackView_delete_handler.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_329_TrackView_delete_handler.py"
+  }
+}

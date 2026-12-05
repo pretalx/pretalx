@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L169: if callable(self._sample):   đúng → 2   sai → 3
+2   L170: return self._sample(event)   → EXIT
+3   L171: return self._sample   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L169→L170 (Đúng)
+  2. L169→L171 (Sai)

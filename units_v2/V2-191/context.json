@@ -1,0 +1,61 @@
+{
+  "uid": "V2-191",
+  "qualified_name": "TalkSlot.id_suffix",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/schedule/models/slot.py",
+  "short_file": "schedule/models/slot.py",
+  "module_import": "pretalx.schedule.models.slot",
+  "line_start": 220,
+  "line_end": 230,
+  "cc": 3,
+  "batch": "",
+  "signature": "def id_suffix(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlot",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "schedule_id",
+    "submission_id"
+  ],
+  "calls_made": [
+    "TalkSlot.objects.filter",
+    "TalkSlot.objects.filter(submission_id=self.submission_id, s…",
+    "all_slots.index",
+    "len",
+    "list",
+    "self.event.get_feature_flag",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "221,228",
+    "driver": "from pretalx.schedule.models.slot import TalkSlot; TalkSlot.id_suffix(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): TalkSlot.objects.filter(submission_id=self.submission_id, s…, TalkSlot.objects.filter | phương thức/thuộc tính của self/cls (đối tượng giả): self.event.get_feature_flag"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_191_TalkSlot_id_suffix.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_191_TalkSlot_id_suffix.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_191_TalkSlot_id_suffix.py"
+  }
+}

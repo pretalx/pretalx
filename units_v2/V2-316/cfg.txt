@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L324: if not hasattr(record, "visible_submissions"):   đúng → 2   sai → 3
+2   L325: prefetch_related_objects(   → 3
+3   L335: return record.visible_submissions   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L324→L325 (Đúng)
+  2. L324→L335 (Sai)

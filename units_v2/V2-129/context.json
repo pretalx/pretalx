@@ -1,0 +1,60 @@
+{
+  "uid": "V2-129",
+  "qualified_name": "TalkView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/talk.py",
+  "short_file": "agenda/views/talk.py",
+  "module_import": "pretalx.agenda.views.talk",
+  "line_start": 110,
+  "line_end": 125,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkView",
+    "bases": [
+      "TalkMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_slot_context",
+    "request",
+    "scheduling_information_visible",
+    "submission"
+  ],
+  "calls_made": [
+    "ctx.update",
+    "list",
+    "schedule.talks.filter",
+    "schedule.talks.filter(submission=self.submission, room__isn…",
+    "self.get_slot_context",
+    "self.request.user.has_perm",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "116,123",
+    "driver": "from pretalx.agenda.views.talk import TalkView; TalkView.get_context_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_context_data | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.user.has_perm, self.get_slot_context"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_129_TalkView_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_129_TalkView_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_129_TalkView_get_context_data.py"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "V2-186",
+  "qualified_name": "SpeakerInviteForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "short_file": "person/interfaces/forms/profile.py",
+  "module_import": "pretalx.person.interfaces.forms.profile",
+  "line_start": 233,
+  "line_end": 244,
+  "cc": 3,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerInviteForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, profile, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from pretalx.mail.domain.placeholders import placeholders_for_template",
+    "from pretalx.mail.validators import validate_invitation_text"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "add_error",
+    "template"
+  ],
+  "calls_made": [
+    "data.get",
+    "placeholders_for_template",
+    "self.add_error",
+    "super",
+    "super().clean",
+    "validate_invitation_text"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "236,237",
+    "driver": "from pretalx.person.interfaces.forms.profile import SpeakerInviteForm; SpeakerInviteForm.clean(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): placeholders_for_template, validate_invitation_text | phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self.add_error"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_186_SpeakerInviteForm_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_186_SpeakerInviteForm_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_186_SpeakerInviteForm_clean.py"
+  }
+}

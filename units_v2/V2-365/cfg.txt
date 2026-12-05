@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L422–423: data = self.cleaned_data … if user_id := data.get("user_id"):   đúng → 2   sai → 3
+2   L424: return user_id   → EXIT
+3   L426–432: user = create_user( … return user.pk   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L423→L424 (Đúng)
+  2. L423→L426 (Sai)

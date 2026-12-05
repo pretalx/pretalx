@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L101: if getattr(self.request, "event", None):   đúng → 2   sai → 3
+2   L102: return reverse(   → EXIT
+3   L105: return reverse("orga:login")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L101→L102 (Đúng)
+  2. L101→L105 (Sai)

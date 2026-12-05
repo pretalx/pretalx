@@ -1,0 +1,49 @@
+{
+  "uid": "V2-062",
+  "qualified_name": "apply_plugin_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/plugins.py",
+  "short_file": "event/domain/plugins.py",
+  "module_import": "pretalx.event.domain.plugins",
+  "line_start": 7,
+  "line_end": 23,
+  "cc": 6,
+  "batch": "",
+  "signature": "def apply_plugin_changes(event, modules) -> None",
+  "decorators": [],
+  "docstring": "Fire install/uninstall hooks and persist ``modules`` as ``event.plugins``.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.plugins import get_all_plugins"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "','.join",
+    "available.keys",
+    "available[module].app.installed",
+    "available[module].app.uninstalled",
+    "event.save",
+    "get_all_plugins",
+    "hasattr",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "12,15,16,18,19",
+    "driver": "from pretalx.event.domain.plugins import apply_plugin_changes; apply_plugin_changes(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_all_plugins | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.save"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_062_apply_plugin_changes.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_062_apply_plugin_changes.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_062_apply_plugin_changes.py"
+  }
+}

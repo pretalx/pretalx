@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L220: if app_configs:   đúng → 2   sai → 3
+2   L221: return []   → EXIT
+3   L222: return _postgres_version_messages()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L220→L221 (Đúng)
+  2. L220→L222 (Sai)

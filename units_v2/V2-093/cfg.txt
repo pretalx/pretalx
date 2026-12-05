@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L27: if not event.current_schedule:   đúng → 2   sai → 3
+2   L28: return "0.1"   → EXIT
+3   L30–32: version = event.current_schedule.version … separator = ""   → 4
+4   L33: for separator in (",", ".", "-", "_"):   lặp → 5   thoát vòng lặp → 7
+5   L34: if separator in version:   sai → 4   đúng → 6
+6   L35–36: prefix, version = version.rsplit(separator, … … break   → 7
+7   L37: if version.isdigit():   đúng → 8   sai → 9
+8   L38–39: version = str(int(version) + 1) … return prefix + separator + version   → EXIT
+9   L40: return ""   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L27→L28 (Đúng)
+  2. L27→L30 (Sai)
+  3. L33→L34 (lặp)
+  4. L33→L37 (thoát vòng lặp)
+  5. L34→L33 (Sai)
+  6. L34→L35 (Đúng)
+  7. L37→L38 (Đúng)
+  8. L37→L40 (Sai)

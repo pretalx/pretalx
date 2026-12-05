@@ -1,0 +1,64 @@
+{
+  "uid": "V2-030",
+  "qualified_name": "ActionsColumn.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 376,
+  "line_end": 418,
+  "cc": 7,
+  "batch": "",
+  "signature": "def render(self, record, table, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActionsColumn",
+    "bases": [
+      "tables.Column"
+    ],
+    "init_signature": "def __init__(self, *args, actions=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.safestring import mark_safe"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_get_url",
+    "_render_button",
+    "_render_menu_item",
+    "_visible_actions",
+    "actions",
+    "menu_label",
+    "render_component"
+  ],
+  "calls_made": [
+    "action.get",
+    "getattr",
+    "getattr(table, 'context', {}).get",
+    "mark_safe",
+    "self._get_url",
+    "self._render_button",
+    "self._render_menu_item",
+    "self._visible_actions",
+    "self.render_component"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U047",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "377,386,389,394,396,400",
+    "driver": "from pretalx.common.tables.columns import ActionsColumn; ActionsColumn.render(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self._visible_actions, self._get_url, self.render_component, self._render_menu_item, self._render_button"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_030_ActionsColumn_render.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_030_ActionsColumn_render.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_030_ActionsColumn_render.py"
+  }
+}

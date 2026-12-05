@@ -1,0 +1,54 @@
+{
+  "uid": "V2-352",
+  "qualified_name": "SubmissionSpeakers.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 475,
+  "line_end": 478,
+  "cc": 2,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionSpeakers",
+    "bases": [
+      "ReviewerSubmissionFilter",
+      "SubmissionViewMixin",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object"
+  ],
+  "calls_made": [
+    "request.user.has_perm",
+    "super",
+    "super().post"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "476",
+    "driver": "from pretalx.orga.views.submission import SubmissionSpeakers; SubmissionSpeakers.post(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().post | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.user.has_perm"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_352_SubmissionSpeakers_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_352_SubmissionSpeakers_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_352_SubmissionSpeakers_post.py"
+  }
+}

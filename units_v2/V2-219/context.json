@@ -1,0 +1,52 @@
+{
+  "uid": "V2-219",
+  "qualified_name": "ReviewViewSet.get_unversioned_serializer_class",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/review.py",
+  "short_file": "api/views/review.py",
+  "module_import": "pretalx.api.views.review",
+  "line_start": 96,
+  "line_end": 99,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_unversioned_serializer_class(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.api.serializers.review import ReviewSerializer",
+    "from pretalx.api.serializers.review import ReviewWriteSerializer",
+    "from rest_framework.permissions import SAFE_METHODS"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "97",
+    "driver": "from pretalx.api.views.review import ReviewViewSet; ReviewViewSet.get_unversioned_serializer_class(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_219_ReviewViewSet_get_unversioned_serializer_class.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_219_ReviewViewSet_get_unversioned_serializer_class.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_219_ReviewViewSet_get_unversioned_serializer_class.py"
+  }
+}

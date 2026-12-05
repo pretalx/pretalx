@@ -1,0 +1,62 @@
+{
+  "uid": "V2-049",
+  "qualified_name": "AvailabilitiesField.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 643,
+  "line_end": 667,
+  "cc": 6,
+  "batch": "",
+  "signature": "def clean(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AvailabilitiesField",
+    "bases": [
+      "CharField"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, instance=None, resolution=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.forms import ValidationError",
+    "from pretalx.schedule.models import Availability",
+    "import json"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_parse_availabilities_json",
+    "_validate_availability",
+    "error_messages",
+    "event",
+    "required"
+  ],
+  "calls_made": [
+    "Availability",
+    "ValidationError",
+    "availabilities.append",
+    "isinstance",
+    "json.dumps",
+    "self._parse_availabilities_json",
+    "self._validate_availability",
+    "super",
+    "super().clean"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "644,646,649,657,661",
+    "driver": "from pretalx.common.forms.fields import AvailabilitiesField; AvailabilitiesField.clean(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Availability | phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self._parse_availabilities_json, self._validate_availability"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_049_AvailabilitiesField_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_049_AvailabilitiesField_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_049_AvailabilitiesField_clean.py"
+  }
+}

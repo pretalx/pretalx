@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L172–173: super().clean() … if self.email:   đúng → 2   sai → 3
+2   L174: self.email = self.email.lower().strip()   → 3
+3   L175: validate_email_unique(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L173→L174 (Đúng)
+  2. L173→L175 (Sai)

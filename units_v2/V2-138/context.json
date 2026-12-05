@@ -1,0 +1,46 @@
+{
+  "uid": "V2-138",
+  "qualified_name": "BaseCfPStep.get_prev_applicable",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/base.py",
+  "short_file": "cfp/flow/base.py",
+  "module_import": "pretalx.cfp.flow.base",
+  "line_start": 65,
+  "line_end": 70,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_prev_applicable(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BaseCfPStep",
+    "bases": [],
+    "init_signature": "def __init__(self, event)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "previous_step.get_prev_applicable",
+    "previous_step.is_applicable"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "67,68",
+    "driver": "from pretalx.cfp.flow.base import BaseCfPStep; BaseCfPStep.get_prev_applicable(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_138_BaseCfPStep_get_prev_applicable.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_138_BaseCfPStep_get_prev_applicable.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_138_BaseCfPStep_get_prev_applicable.py"
+  }
+}

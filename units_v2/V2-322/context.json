@@ -1,0 +1,62 @@
+{
+  "uid": "V2-322",
+  "qualified_name": "AdminUserView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/admin.py",
+  "short_file": "orga/views/admin.py",
+  "module_import": "pretalx.orga.views.admin",
+  "line_start": 196,
+  "line_end": 215,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AdminUserView",
+    "bases": [
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.person.domain.verification import pending_email_expired",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action",
+    "history_tablist",
+    "object"
+  ],
+  "calls_made": [
+    "Submission.objects.with_scopes_disabled",
+    "Submission.objects.with_scopes_disabled().filter",
+    "Submission.objects.with_scopes_disabled().filter(speakers__…",
+    "_",
+    "pending_email_expired",
+    "self.object.teams.prefetch_related",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "198",
+    "driver": "from pretalx.orga.views.admin import AdminUserView; AdminUserView.get_context_data(self_gia, ...)",
+    "stub_count": 5,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): pending_email_expired | truy cập CSDL qua ORM/transaction (thay bằng stub): Submission.objects.with_scopes_disabled().filter(speakers__…, Submission.objects.with_scopes_disabled().filter, Submission.objects.with_scopes_disabled | phương thức lớp cha qua super() (thay bằng stub): super().get_context_data | phương thức/thuộc tính của self/cls (đối tượng giả): self.object.teams.prefetch_related"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_322_AdminUserView_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_322_AdminUserView_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_322_AdminUserView_get_context_data.py"
+  }
+}

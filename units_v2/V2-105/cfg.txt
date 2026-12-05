@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L15–19: localedir = settings.LOCALE_PATHS[0] … percentages = {}   → 2
+2   L21: for lang_code in settings.LANGUAGES_INFORMATION:   lặp → 3   thoát vòng lặp → 8
+3   L22: if lang_code == "en":   đúng → 4   sai → 5
+4   L23–24: percentages[lang_code] = 100 … continue   → 2
+5   L25–27: locale = to_locale(lang_code) … if not mo_path:   đúng → 6   sai → 7
+6   L28–29: percentages[lang_code] = 0 … continue   → 2
+7   L30–36: po = polib.pofile(str(Path(mo_path).with_suf… … percentages[lang_code] = round(translated / …   → 2
+8   L37: return percentages   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L21→L22 (lặp)
+  2. L21→L37 (thoát vòng lặp)
+  3. L22→L23 (Đúng)
+  4. L22→L25 (Sai)
+  5. L27→L28 (Đúng)
+  6. L27→L30 (Sai)

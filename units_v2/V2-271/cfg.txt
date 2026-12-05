@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L101: if response := _api_error_response(request, f"CSRF Failed: {reason}", 403):   đúng → 2   sai → 3
+2   L102: return response   → EXIT
+3   L103: return _render_in_event_context(request, lambda: csrf.csrf_failure(request, reason))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L101→L102 (Đúng)
+  2. L101→L103 (Sai)

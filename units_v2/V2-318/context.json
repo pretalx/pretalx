@@ -1,0 +1,50 @@
+{
+  "uid": "V2-318",
+  "qualified_name": "SubmissionValuesMixin.get_filter_options",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 178,
+  "line_end": 183,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_filter_options(cls, event, user)",
+  "decorators": [
+    "classmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionValuesMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, show_tracks=None, show_submission_types=None, show_tags=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.person.rules import is_only_reviewer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "cls.get_can_view_speakers",
+    "is_only_reviewer",
+    "super",
+    "super().get_filter_options",
+    "user.get_reviewer_tracks"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U246",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "181",
+    "driver": "from pretalx.orga.tables.submission import SubmissionValuesMixin; SubmissionValuesMixin.get_filter_options(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): is_only_reviewer | phương thức lớp cha qua super() (thay bằng stub): super().get_filter_options | phương thức/thuộc tính của self/cls (đối tượng giả): cls.get_can_view_speakers | gọi trên tham số đầu vào (driver truyền đối tượng giả): user.get_reviewer_tracks"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_318_SubmissionValuesMixin_get_filter_options.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_318_SubmissionValuesMixin_get_filter_options.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_318_SubmissionValuesMixin_get_filter_options.py"
+  }
+}

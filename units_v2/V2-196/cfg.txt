@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L199: for key, value in self.default_values.items():   lặp → 2   thoát vòng lặp → 3
+2   L200: setattr(self.instance, key, value)   → 1
+3   L201–204: result = super().save(commit=commit, **kwarg… … if commit and "image" in self.cleaned_data:   đúng → 4   sai → 5
+4   L205: self.instance.process_image("image")   → 5
+5   L206: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L199→L200 (lặp)
+  2. L199→L201 (thoát vòng lặp)
+  3. L204→L205 (Đúng)
+  4. L204→L206 (Sai)

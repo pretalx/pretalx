@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L126: if not profile.is_managed:   đúng → 2   sai → 3
+2   L127: raise ValueError("Only managed speaker profiles can be deleted this way.")   → EXIT
+3   L128: if profile.submissions.exists():   đúng → 4   sai → 5
+4   L129: raise ValueError("Speaker profiles with submissions cannot be deleted.")   → EXIT
+5   L131–137: data = { … profile.mails.all().delete()   → 6
+6   L138: for answer in profile.answers.select_related("question", "speaker__event"):   lặp → 7   thoát vòng lặp → 8
+7   L139: answer.delete() # iterate to delete answer files too   → 6
+8   L140–142: profile.feedback.all().delete() … if picture := profile.profile_picture:   sai → 10   đúng → 9
+9   L144: picture.save(update_fields=["updated"])   → 10
+10  L145–146: profile.delete() … event.log_action("pretalx.speaker.delete", p…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L126→L127 (Đúng)
+  2. L126→L128 (Sai)
+  3. L128→L129 (Đúng)
+  4. L128→L131 (Sai)
+  5. L138→L139 (lặp)
+  6. L138→L140 (thoát vòng lặp)
+  7. L142→L144 (Đúng)
+  8. L142→L145 (Sai)

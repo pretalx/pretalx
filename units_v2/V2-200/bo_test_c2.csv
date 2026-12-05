@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
+U400-WB-01,U400,can_view_reviewer_names,test_U400_can_view_reviewer_names.py,test_can_view_reviewer_names_branches[phase1-True],L125→L127 (Sai); L127→L128 (Đúng),phase=namespace(can_see_reviewer_names=True),"expected=True | assert can_view_reviewer_names(None, obj) is expected",Pass
+U400-WB-02,U400,can_view_reviewer_names,test_U400_can_view_reviewer_names.py,test_can_view_reviewer_names_branches[None-False],L125→L126 (Đúng),phase=None,"expected=False | assert can_view_reviewer_names(None, obj) is expected",Pass
+U400-WB-03,U400,can_view_reviewer_names,test_U400_can_view_reviewer_names.py,test_can_view_reviewer_names_branches[phase2-False],L125→L127 (Sai); L127→L129 (Sai),phase=namespace(can_see_reviewer_names=False),"expected=False | assert can_view_reviewer_names(None, obj) is expected",Pass

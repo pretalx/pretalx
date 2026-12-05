@@ -1,0 +1,12 @@
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,self.event,P1: có event,P2: None,không có biên số – chỉ phân hoạch
+SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,field có trong self.fields,P1: có; P2: đã bị loại bởi ?fields/omit,,không có biên số – chỉ phân hoạch
+SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,cfp.request_<field> / cfp.require_<field>,"P1: request=False (bỏ field); P2: request=True, require=False (optional); P3: request=True, require=True (required)",,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U179-BB-01,SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,Phân hoạch,event: P1; field: P1; cfp: P1,"cfp.request_avatar=False, request_availabilities=False",SpeakerOrgaSerializer(context có event),'avatar' và 'availabilities' bị pop khỏi fields,Đúng như kết quả mong đợi,Pass
+U179-BB-02,SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,Phân hoạch,event: P1; field: P1; cfp: P2,"request_avatar=True, require_avatar=False",SpeakerOrgaSerializer(context có event),"'avatar' còn trong fields, required=False",Đúng như kết quả mong đợi,Pass
+U179-BB-03,SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,Phân hoạch,event: P1; field: P2; cfp: P3,"request_availabilities=True, require_availabilities=True; cfp.request_avatar=False","SpeakerOrgaSerializer(context có event, omit=['avatar'])",Không lỗi KeyError ('avatar' bị bỏ qua vì không có trong fields); fields['availabilities'].required=True,Đúng như kết quả mong đợi,Pass
+U179-BB-04,SpeakerOrgaSerializer.__init__,src/pretalx/api/serializers/speaker.py,Phân hoạch,event: P2,Không event,SpeakerOrgaSerializer(),Không lỗi; 'avatar' và 'availabilities' vẫn trong fields với required mặc định,Đúng như kết quả mong đợi,Pass

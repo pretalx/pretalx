@@ -1,0 +1,48 @@
+{
+  "uid": "V2-254",
+  "qualified_name": "LogMixin.delete",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 181,
+  "line_end": 192,
+  "cc": 2,
+  "batch": "",
+  "signature": "def delete(self, *args, log_kwargs=None, skip_log=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LogMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "log_parent",
+    "log_prefix"
+  ],
+  "calls_made": [
+    "getattr",
+    "parent.log_action",
+    "super",
+    "super().delete"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U185",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "184",
+    "driver": "from pretalx.common.models.mixins import LogMixin; LogMixin.delete(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().delete"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_254_LogMixin_delete.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_254_LogMixin_delete.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_254_LogMixin_delete.py"
+  }
+}

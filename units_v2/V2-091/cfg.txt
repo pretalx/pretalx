@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L214: if speaker := self.speaker_cache.get(event.pk):   đúng → 2   sai → 3
+2   L215: return speaker   → EXIT
+3   L217: if hasattr(self, "_speakers") and len(self._speakers) == 1:   đúng → 4   sai → 6
+4   L218–219: speaker = self._speakers[0] … if speaker.event_id == event.pk:   đúng → 5   sai → 6
+5   L220–221: self.speaker_cache[event.pk] = speaker … return speaker   → EXIT
+6   L223–226: try: … speaker.event = event   → 10
+7   L227–228: except ObjectDoesNotExist: … if not create:   đúng → 8   sai → 9
+8   L229: return None   → EXIT
+9   L230–233: speaker = SpeakerProfile( … speaker.save()   → 10
+10  L235–236: self.speaker_cache[event.pk] = speaker … return speaker   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L214→L215 (Đúng)
+  2. L214→L217 (Sai)
+  3. L217→L218 (Đúng)
+  4. L217→L223 (Sai)
+  5. L219→L220 (Đúng)
+  6. L219→L223 (Sai)
+  7. L228→L229 (Đúng)
+  8. L228→L230 (Sai)

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L475: if instance:   đúng → 2   sai → 3
+2   L476: return (   → EXIT
+3   L480: if self.action == "create":   đúng → 4   sai → 5
+4   L481: return _("New room")   → EXIT
+5   L482: return _("Rooms")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L475→L476 (Đúng)
+  2. L475→L480 (Sai)
+  3. L480→L481 (Đúng)
+  4. L480→L482 (Sai)

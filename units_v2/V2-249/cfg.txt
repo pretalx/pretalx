@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L22: for address in options["email"]:   lặp → 2   thoát vòng lặp → EXIT
+2   L23–32: try: … self.stdout.write(self.style.SUCCESS(f"Test …   → 1
+3   L33–34: except (OSError, smtplib.SMTPException) as e: … self.stderr.write(   → 1
+
+Danh sách nhánh C2 cần phủ:
+  1. L22→L23 (lặp)
+  2. L22→thoát hàm (thoát vòng lặp)

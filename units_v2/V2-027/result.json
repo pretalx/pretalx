@@ -1,0 +1,25 @@
+{
+  "v2_uid": "V2-027",
+  "legacy_uid": null,
+  "qualified_name": "compute_signup_warnings",
+  "source_file": "src/pretalx/schedule/domain/warnings.py",
+  "line_start": 353,
+  "line_end": 449,
+  "vg": 8,
+  "c2_branches_total": 14,
+  "status": "pending_generation",
+  "ready_artifacts": [
+    "source.py",
+    "context.json",
+    "cfg.txt",
+    "prompt_dac_ta.md",
+    "prompt_hop_trang.md"
+  ],
+  "missing_artifacts": [
+    "dac_ta.md",
+    "prompt_hop_den.md",
+    "bo_test_phan_hoach",
+    "bo_test_bien",
+    "bo_test_c2"
+  ]
+}

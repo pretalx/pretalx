@@ -1,0 +1,87 @@
+{
+  "uid": "V2-009",
+  "qualified_name": "Command.handle",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/management/commands/shell.py",
+  "short_file": "common/management/commands/shell.py",
+  "module_import": "pretalx.common.management.commands.shell",
+  "line_start": 59,
+  "line_end": 141,
+  "cc": 11,
+  "batch": "",
+  "signature": "def handle(self, *args, **options)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Command",
+    "bases": [
+      "shell.Command"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django.db import connection",
+    "from django_scopes import scope",
+    "from django_scopes import scopes_disabled",
+    "from pathlib import Path",
+    "from pretalx.event.models import Event",
+    "import logging",
+    "import os",
+    "import sys",
+    "import tempfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "is_non_interactive",
+    "scoped_event",
+    "stdout",
+    "style"
+  ],
+  "calls_made": [
+    "Event.objects.filter",
+    "Event.objects.filter(slug__iexact=event_slug_str.strip()).f…",
+    "Path",
+    "event_slug_str.strip",
+    "f.write",
+    "logger.addHandler",
+    "logger.setLevel",
+    "logging.StreamHandler",
+    "logging.getLogger",
+    "options.get",
+    "options.pop",
+    "os.environ.get",
+    "repr",
+    "scope",
+    "scopes_disabled",
+    "self.is_non_interactive",
+    "self.stdout.write",
+    "self.style.ERROR",
+    "self.style.SUCCESS",
+    "startup_file.exists",
+    "startup_file.unlink",
+    "super",
+    "super().handle",
+    "suppress",
+    "sys.exit",
+    "tempfile.NamedTemporaryFile"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U046",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 11,
+    "decision_lines": "60,63,69,73,78,87,92,116,122",
+    "driver": "from pretalx.common.management.commands.shell import Command; Command.handle(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Event.objects.filter(slug__iexact=event_slug_str.strip()).f…, Event.objects.filter | phương thức lớp cha qua super() (thay bằng stub): super().handle | phương thức/thuộc tính của self/cls (đối tượng giả): self.is_non_interactive, self.stdout.write, self.style.ERROR, self.style.SUCCESS | gọi trên tham số đầu vào (driver truyền đối tượng giả): options.pop, options.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_009_Command_handle.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_009_Command_handle.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_009_Command_handle.py"
+  }
+}

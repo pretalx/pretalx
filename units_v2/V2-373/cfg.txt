@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L41: if not event.current_schedule or speaker is None:   đúng → 2   sai → 3
+2   L42: return {"create": [], "update": []}   → EXIT
+3   L43: return {   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L41→L42 (Đúng)
+  2. L41→L43 (Sai)

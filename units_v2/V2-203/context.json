@@ -1,0 +1,53 @@
+{
+  "uid": "V2-203",
+  "qualified_name": "ScheduleMixin.dispatch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/schedule.py",
+  "short_file": "agenda/views/schedule.py",
+  "module_import": "pretalx.agenda.views.schedule",
+  "line_start": 79,
+  "line_end": 91,
+  "cc": 2,
+  "batch": "",
+  "signature": "def dispatch(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404",
+    "from django.http import HttpResponsePermanentRedirect",
+    "from django.urls import NoReverseMatch",
+    "from django.urls import reverse"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "HttpResponsePermanentRedirect",
+    "request.GET.get",
+    "reverse",
+    "super",
+    "super().dispatch"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "80",
+    "driver": "from pretalx.agenda.views.schedule import ScheduleMixin; ScheduleMixin.dispatch(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().dispatch | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.GET.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_203_ScheduleMixin_dispatch.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_203_ScheduleMixin_dispatch.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_203_ScheduleMixin_dispatch.py"
+  }
+}

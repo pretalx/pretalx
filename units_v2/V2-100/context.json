@@ -1,0 +1,48 @@
+{
+  "uid": "V2-100",
+  "qualified_name": "get_option_count_help_text",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/question.py",
+  "short_file": "submission/validators/question.py",
+  "module_import": "pretalx.submission.validators.question",
+  "line_start": 11,
+  "line_end": 28,
+  "cc": 5,
+  "batch": "",
+  "signature": "def get_option_count_help_text(text, min_number, max_number)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(text + str(message)).strip",
+    "_",
+    "_('Please select at least {min} options.').format",
+    "_('Please select at most {max} options.').format",
+    "_('Please select between {min} and {max} options.').format",
+    "_('Please select exactly {count} options.').format",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U147",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "12,15,16,24",
+    "driver": "from pretalx.submission.validators.question import get_option_count_help_text; get_option_count_help_text(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_100_get_option_count_help_text.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_100_get_option_count_help_text.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_100_get_option_count_help_text.py"
+  }
+}

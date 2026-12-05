@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L488–489: locale_names = dict(self.event.named_content… … if self.content_locale not in locale_names:   đúng → 2   sai → 3
+2   L490: locale_names = dict(self.event.available_content_locales)   → 3
+3   L491: return str(locale_names.get(self.content_locale, self.content_locale))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L489→L490 (Đúng)
+  2. L489→L491 (Sai)

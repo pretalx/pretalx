@@ -1,0 +1,92 @@
+{
+  "uid": "U216",
+  "qualified_name": "ReviewSubmission.post",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "line_start": 693,
+  "line_end": 706,
+  "cc": 5,
+  "batch": "orga_a",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U216_ReviewSubmission_post.py",
+    "total": 6,
+    "passed": 5,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U216-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U216-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U216-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U216-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U216-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U216-BB-06",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không loại trùng pk trong ignore list)"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U216_ReviewSubmission_post.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U216-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U216-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U216_ReviewSubmission_post.py",
+    "nodes": 7,
+    "edges": 8,
+    "vg": 3,
+    "c2_branches_covered": 4,
+    "c2_branches_total": 4,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "chay_test_ps1": "reports/whitebox/units/U216_ReviewSubmission.post/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U216_ReviewSubmission.post/README.md"
+  },
+  "v2_uid": "V2-182",
+  "legacy_uid": "U216",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_182_ReviewSubmission_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_182_ReviewSubmission_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_182_ReviewSubmission_post.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 4,
+    "total_arcs": 4,
+    "c2_pct": 100.0
+  }
+}

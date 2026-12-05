@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L196–199: is_reviewer = bool( … if not is_reviewer:   đúng → 2   sai → 3
+2   L200: return 0   → EXIT
+3   L201: return unreviewed_submissions_for_user(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L199→L200 (Đúng)
+  2. L199→L201 (Sai)

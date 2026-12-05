@@ -1,0 +1,82 @@
+{
+  "uid": "U213",
+  "qualified_name": "can_view_speaker_names",
+  "source_file": "src/pretalx/orga/rules.py",
+  "line_start": 8,
+  "line_end": 18,
+  "cc": 5,
+  "batch": "orga_b",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U213_can_view_speaker_names.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U213-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U213-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U213-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U213_can_view_speaker_names.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U213-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U213-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U213-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U213_can_view_speaker_names.py",
+    "nodes": 6,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "chay_test_ps1": "reports/whitebox/units/U213_can_view_speaker_names/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U213_can_view_speaker_names/README.md"
+  },
+  "v2_uid": "V2-311",
+  "legacy_uid": "U213",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_311_can_view_speaker_names.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_311_can_view_speaker_names.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_311_can_view_speaker_names.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 2,
+    "total_arcs": 2,
+    "c2_pct": 100.0
+  }
+}

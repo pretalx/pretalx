@@ -1,0 +1,57 @@
+{
+  "uid": "V2-112",
+  "qualified_name": "Event.named_plugin_locales",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/event/models/event.py",
+  "short_file": "event/models/event.py",
+  "module_import": "pretalx.event.models.event",
+  "line_start": 514,
+  "line_end": 524,
+  "cc": 4,
+  "batch": "",
+  "signature": "def named_plugin_locales(self) -> list",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Event",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from pretalx.common.language import LANGUAGE_NAMES",
+    "from pretalx.common.signals import register_locales",
+    "import copy"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "named_locales"
+  ],
+  "calls_made": [
+    "copy.copy",
+    "isinstance",
+    "locale_names.get",
+    "locale_names.update",
+    "register_locales.send"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "518,519,520",
+    "driver": "from pretalx.event.models.event import Event; Event.named_plugin_locales(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): register_locales.send"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_112_Event_named_plugin_locales.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_112_Event_named_plugin_locales.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_112_Event_named_plugin_locales.py"
+  }
+}

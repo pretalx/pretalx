@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L30: result = input(prompt).strip()   → 2
+2   L31: while not result:   đúng → 3   sai → 4
+3   L32: result = input("This value is required, please enter some value to proceed: ")   → 2
+4   L33: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L31→L32 (Đúng)
+  2. L31→L33 (Sai)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L219: if "_annotated_requires_signup" in queryset.query.annotations:   đúng → 2   sai → 3
+2   L220: return queryset   → EXIT
+3   L221–222: prefix = f"{target}__" if target else "" … return queryset.annotate(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L219→L220 (Đúng)
+  2. L219→L221 (Sai)

@@ -1,0 +1,49 @@
+{
+  "uid": "V2-081",
+  "qualified_name": "resolve_envelope",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/smtp.py",
+  "short_file": "mail/domain/smtp.py",
+  "module_import": "pretalx.mail.domain.smtp",
+  "line_start": 102,
+  "line_end": 127,
+  "cc": 5,
+  "batch": "",
+  "signature": "def resolve_envelope(event, reply_to)",
+  "decorators": [],
+  "docstring": "Return ``(sender, reply_to, backend)`` for an outgoing message.\n\n``event`` may be ``None`` for system mails. ``reply_to`` may be a list, a\ncomma-separated string, or falsy; this normalises it to a list and fills in\nthe event default when appropriate.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.mail import mailers",
+    "from email.utils import formataddr",
+    "from email.utils import parseaddr"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_format_email",
+    "formataddr",
+    "isinstance",
+    "mail_backend_for_event",
+    "parseaddr",
+    "reply_to.split",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U078",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "112,117,121,123",
+    "driver": "from pretalx.mail.domain.smtp import resolve_envelope; resolve_envelope(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): mail_backend_for_event, _format_email | gọi trên tham số đầu vào (driver truyền đối tượng giả): reply_to.split"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_081_resolve_envelope.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_081_resolve_envelope.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_081_resolve_envelope.py"
+  }
+}

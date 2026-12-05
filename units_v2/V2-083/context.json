@@ -1,0 +1,64 @@
+{
+  "uid": "V2-083",
+  "qualified_name": "AddSpeakerForm.clean_speaker",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 167,
+  "line_end": 185,
+  "cc": 5,
+  "batch": "",
+  "signature": "def clean_speaker(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AddSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, submission=None, form_renderer=None, standalone=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "event",
+    "standalone"
+  ],
+  "calls_made": [
+    "(self.cleaned_data.get('speaker') or '').strip",
+    "SpeakerProfile.objects.filter",
+    "SpeakerProfile.objects.filter(event=self.event, code__iexac…",
+    "_",
+    "forms.EmailField",
+    "forms.EmailField().clean",
+    "forms.ValidationError",
+    "self.cleaned_data.get",
+    "value.removeprefix",
+    "value.startswith"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "169,171,172,180",
+    "driver": "from pretalx.orga.forms.submission import AddSpeakerForm; AddSpeakerForm.clean_speaker(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): SpeakerProfile.objects.filter(event=self.event, code__iexac…, SpeakerProfile.objects.filter | phương thức/thuộc tính của self/cls (đối tượng giả): self.cleaned_data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_083_AddSpeakerForm_clean_speaker.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_083_AddSpeakerForm_clean_speaker.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_083_AddSpeakerForm_clean_speaker.py"
+  }
+}

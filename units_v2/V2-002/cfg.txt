@@ -1,0 +1,74 @@
+Số điểm rẽ nhánh: 17 (Tổng nhánh C2: 34; N = 37, E = 53, V(G) = 18)
+
+START → 1
+1   L321–324: self.event = event … if instance and not instance._state.adding:   đúng → 2   sai → 4
+2   L325–332: slot = ( … if slot:   đúng → 3   sai → 4
+3   L333: initial_slot = {   → 4
+4   L338: if anonymise:   sai → 10   đúng → 5
+5   L339–342: kwargs.pop("initial", None) … previous_data = instance.anonymised or {}   → 6
+6   L343: for key in self._meta.fields:   lặp → 7   thoát vòng lặp → 9
+7   L344–347: initial[key] = ( … if hasattr(initial[key], "all"): # Tags, for…   sai → 6   đúng → 8
+8   L348: initial[key] = initial[key].all()   → 6
+9   L349: kwargs["initial"] = initial   → 10
+10  L350–353: kwargs["initial"] = kwargs.get("initial") or… … if "submission_type" in self.fields:   đúng → 11   sai → 12
+11  L354: self.fields["submission_type"].queryset = self.event.submission_types.all()   → 12
+12  L355: if not self.event.tags.exists():   đúng → 13   sai → 14
+13  L356: self.fields.pop("tags", None)   → 16
+14  L357: elif "tags" in self.fields:   đúng → 15   sai → 16
+15  L358–359: self.fields["tags"].queryset = self.event.ta… … self.fields["tags"].required = False   → 16
+16  L361: if self.instance._state.adding and not anonymise:   đúng → 17   sai → 18
+17  L362–368: state_field = self.fields["state"] … state_field.initial = SubmissionStates.SUBMI…   → 19
+18  L370: self.fields.pop("state", None)   → 19
+19  L371: if (   đúng → 20   sai → 21
+20  L375–388: self.fields["room"] = forms.ModelChoiceField( … self.fields["end"] = DateTimeField(   → 21
+21  L394: if "abstract" in self.fields:   đúng → 22   sai → 23
+22  L395: self.fields["abstract"].widget.attrs["rows"] = 2   → 23
+23  L396: if not event.get_feature_flag("present_multiple_times"):   đúng → 24   sai → 25
+24  L397: self.fields.pop("slot_count", None)   → 25
+25  L398: if not event.has_active_tracks:   đúng → 26   sai → 27
+26  L399: self.fields.pop("track", None)   → 29
+27  L400: elif "track" in self.fields:   đúng → 28   sai → 29
+28  L401: self.fields["track"].queryset = event.tracks.all()   → 29
+29  L402: if "content_locale" in self.fields:   đúng → 30   sai → 33
+30  L403: if len(event.content_locales) == 1:   đúng → 31   sai → 32
+31  L404: self.fields.pop("content_locale")   → 33
+32  L406: self.fields["content_locale"].choices = self.event.named_content_locales   → 33
+33  L410: if (   đúng → 34   sai → 35
+34  L416: self.fields["duration"].help_text += " " + str(phrases.base.duration_help)   → 35
+35  L417: self._configure_attendee_signup_required()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L324→L325 (Đúng)
+  2. L324→L338 (Sai)
+  3. L332→L333 (Đúng)
+  4. L332→L338 (Sai)
+  5. L338→L339 (Đúng)
+  6. L338→L350 (Sai)
+  7. L343→L344 (lặp)
+  8. L343→L349 (thoát vòng lặp)
+  9. L347→L343 (Sai)
+  10. L347→L348 (Đúng)
+  11. L353→L354 (Đúng)
+  12. L353→L355 (Sai)
+  13. L355→L356 (Đúng)
+  14. L355→L357 (Sai)
+  15. L357→L358 (Đúng)
+  16. L357→L361 (Sai)
+  17. L361→L362 (Đúng)
+  18. L361→L370 (Sai)
+  19. L371→L375 (Đúng)
+  20. L371→L394 (Sai)
+  21. L394→L395 (Đúng)
+  22. L394→L396 (Sai)
+  23. L396→L397 (Đúng)
+  24. L396→L398 (Sai)
+  25. L398→L399 (Đúng)
+  26. L398→L400 (Sai)
+  27. L400→L401 (Đúng)
+  28. L400→L402 (Sai)
+  29. L402→L403 (Đúng)
+  30. L402→L410 (Sai)
+  31. L403→L404 (Đúng)
+  32. L403→L406 (Sai)
+  33. L410→L416 (Đúng)
+  34. L410→L417 (Sai)

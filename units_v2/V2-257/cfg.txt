@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L219–220: result = super().value(**kwargs) … if result == self.placeholder:   đúng → 2   sai → 3
+2   L221: return ""   → EXIT
+3   L222: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L220→L221 (Đúng)
+  2. L220→L222 (Sai)

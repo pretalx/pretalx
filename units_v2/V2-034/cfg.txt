@@ -1,0 +1,29 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 14, E = 19, V(G) = 7)
+
+START → 1
+1   L93–95: data = self.cleaned_data … if password == ENCRYPTED_PASSWORD_PLACEHOLDE…   đúng → 2   sai → 3
+2   L98: data["smtp_password"] = self.stored_password   → 3
+3   L100: if not data.get("smtp_use_custom"):   đúng → 4   sai → 5
+4   L102: return data   → EXIT
+5   L104: if not data.get("smtp_host"):   đúng → 6   sai → 7
+6   L105: self.add_error(   → 7
+7   L111: if not data.get("mail_from"):   đúng → 8   sai → 9
+8   L112: self.add_error(   → 9
+9   L120: if data.get("smtp_use_tls") and data.get("smtp_use_ssl"):   đúng → 10   sai → 11
+10  L121: self.add_error(   → 11
+11  L129–137: uses_encryption = data.get("smtp_use_tls") o… … if not uses_encryption and data.get("smtp_ho…   đúng → 12   sai → EXIT
+12  L138: self.add_error(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L95→L100 (Sai)
+  2. L95→L98 (Đúng)
+  3. L100→L102 (Đúng)
+  4. L100→L104 (Sai)
+  5. L104→L105 (Đúng)
+  6. L104→L111 (Sai)
+  7. L111→L112 (Đúng)
+  8. L111→L120 (Sai)
+  9. L120→L121 (Đúng)
+  10. L120→L129 (Sai)
+  11. L137→L138 (Đúng)
+  12. L137→thoát hàm (Sai)

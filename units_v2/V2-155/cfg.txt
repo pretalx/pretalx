@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L101: if config_file := os.environ.get("PRETALX_CONFIG_FILE"):   đúng → 2   sai → 3
+2   L102–104: config_files = [Path(config_file)] … config.read_file(fp)   → 6
+3   L105: elif os.environ.get("PRETALX_SKIP_DEFAULT_CONFIG_FILES"):   đúng → 4   sai → 5
+4   L108: config_files = []   → 6
+5   L110: config_files = [   → 6
+6   L121: return (config, config_files or [])   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L101→L102 (Đúng)
+  2. L101→L105 (Sai)
+  3. L105→L108 (Đúng)
+  4. L105→L110 (Sai)

@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L245–251: model_class = { … if model_class is None:   đúng → 2   sai → 3
+2   L252: return None   → EXIT
+3   L253–255: with scopes_disabled(): … if model == "Submission":   đúng → 4   sai → 5
+4   L256: queryset = queryset.select_related("event")   → 7
+5   L257: elif model == "Answer":   đúng → 6   sai → 7
+6   L258: queryset = queryset.select_related(   → 7
+7   L261–262: instance = queryset.first() … if not instance:   đúng → 8   sai → 9
+8   L263: return None   → EXIT
+9   L264: return getattr(instance, field, None) or None   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L251→L252 (Đúng)
+  2. L251→L253 (Sai)
+  3. L255→L256 (Đúng)
+  4. L255→L257 (Sai)
+  5. L257→L258 (Đúng)
+  6. L257→L261 (Sai)
+  7. L262→L263 (Đúng)
+  8. L262→L264 (Sai)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L143–144: cleaned_data = getattr(self, "cleaned_data",… … if not cleaned_data or not cleaned_data.get(…   đúng → 2   sai → 3
+2   L145: return False   → EXIT
+3   L146–147: has_submission_recipients = cleaned_data.get… … return not has_submission_recipients   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L144→L145 (Đúng)
+  2. L144→L146 (Sai)

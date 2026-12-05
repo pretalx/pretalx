@@ -1,0 +1,58 @@
+{
+  "uid": "V2-354",
+  "qualified_name": "SubmissionContent.new_speaker_form",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 608,
+  "line_end": 614,
+  "cc": 2,
+  "batch": "",
+  "signature": "def new_speaker_form(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionContent",
+    "bases": [
+      "ReviewerSubmissionFilter",
+      "SubmissionViewMixin",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.orga.forms.submission import AddSpeakerForm"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request",
+    "submission"
+  ],
+  "calls_made": [
+    "AddSpeakerForm"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "609",
+    "driver": "from pretalx.orga.views.submission import SubmissionContent; SubmissionContent.new_speaker_form(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): AddSpeakerForm"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_354_SubmissionContent_new_speaker_form.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_354_SubmissionContent_new_speaker_form.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_354_SubmissionContent_new_speaker_form.py"
+  }
+}

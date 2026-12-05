@@ -1,0 +1,71 @@
+{
+  "uid": "V2-345",
+  "qualified_name": "TeamMemberDelete.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/organiser.py",
+  "short_file": "orga/views/organiser.py",
+  "module_import": "pretalx.orga.views.organiser",
+  "line_start": 289,
+  "line_end": 304,
+  "cc": 2,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TeamMemberDelete",
+    "bases": [
+      "TeamMemberMixin",
+      "ActionConfirmMixin",
+      "DetailView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.core.exceptions import ValidationError",
+    "from django.db import IntegrityError",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.event.domain.team import remove_team_member",
+    "from pretalx.event.validators.organiser import check_access_permissions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action_back_url",
+    "member",
+    "request",
+    "team"
+  ],
+  "calls_made": [
+    "_",
+    "check_access_permissions",
+    "messages.error",
+    "messages.success",
+    "messages.warning",
+    "redirect",
+    "remove_team_member",
+    "str",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U290",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "302",
+    "driver": "from pretalx.orga.views.organiser import TeamMemberDelete; TeamMemberDelete.post(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): remove_team_member, check_access_permissions | truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_345_TeamMemberDelete_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_345_TeamMemberDelete_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_345_TeamMemberDelete_post.py"
+  }
+}

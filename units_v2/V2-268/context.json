@@ -1,0 +1,41 @@
+{
+  "uid": "V2-268",
+  "qualified_name": "form_field_choices",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/history.py",
+  "short_file": "common/templatetags/history.py",
+  "module_import": "pretalx.common.templatetags.history",
+  "line_start": 33,
+  "line_end": 38,
+  "cc": 2,
+  "batch": "",
+  "signature": "def form_field_choices(field)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django import forms"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "dict",
+    "isinstance"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "34",
+    "driver": "from pretalx.common.templatetags.history import form_field_choices; form_field_choices(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_268_form_field_choices.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_268_form_field_choices.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_268_form_field_choices.py"
+  }
+}

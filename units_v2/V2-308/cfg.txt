@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L83–84: super().__init__(*args, **kwargs) … self._review_choices_by_track = {}   → 2
+2   L85: for submission in self.submissions:   lặp → 3   thoát vòng lặp → EXIT
+3   L86–90: initial_assignments = self.review_mapping[ … self.fields[submission.code] = forms.Multipl…   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L85→L86 (lặp)
+  2. L85→thoát hàm (thoát vòng lặp)

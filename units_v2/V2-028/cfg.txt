@@ -1,0 +1,31 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 21, V(G) = 7)
+
+START → 1
+1   L57: if not request.auth.has_any_write_permission():   đúng → 2   sai → 3
+2   L58: raise PermissionDenied   → EXIT
+3   L59–60: file_obj = request.data.get("file") … if not file_obj:   đúng → 4   sai → 5
+4   L61: raise ValidationError("No file has been submitted.")   → EXIT
+5   L62: if file_obj.size > settings.FILE_UPLOAD_DEFAULT_LIMIT:   đúng → 6   sai → 7
+6   L63: raise ValidationError(str(SizeFileInput.get_size_warning()))   → EXIT
+7   L65–66: content_type = file_obj.content_type.split("… … if not (allowed_extensions := self.allowed_t…   đúng → 8   sai → 9
+8   L67: raise ValidationError("Content type is not allowed.")   → EXIT
+9   L68: if not any(file_obj.name.lower().endswith(ext) for ext in allowed_extensions):   đúng → 10   sai → 11
+10  L69: raise ValidationError(   → EXIT
+11  L73: if content_type in IMAGE_UPLOAD_TYPES:   đúng → 12   sai → 14
+12  L74–75: try: … validate_image(file_obj)   → 14
+13  L76–77: except DjangoValidationError as e: … raise ValidationError(e.message) from None   → EXIT
+14  L79–88: cf = CachedFile.objects.create( … return Response({"id": f"file:{cf.pk}"}, sta…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L57→L58 (Đúng)
+  2. L57→L59 (Sai)
+  3. L60→L61 (Đúng)
+  4. L60→L62 (Sai)
+  5. L62→L63 (Đúng)
+  6. L62→L65 (Sai)
+  7. L66→L67 (Đúng)
+  8. L66→L68 (Sai)
+  9. L68→L69 (Đúng)
+  10. L68→L73 (Sai)
+  11. L73→L74 (Đúng)
+  12. L73→L79 (Sai)

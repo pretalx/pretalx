@@ -1,0 +1,53 @@
+{
+  "uid": "V2-079",
+  "qualified_name": "validate_key",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/css.py",
+  "short_file": "common/text/css.py",
+  "module_import": "pretalx.common.text.css",
+  "line_start": 112,
+  "line_end": 130,
+  "cc": 5,
+  "batch": "",
+  "signature": "def validate_key(*, key, style)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {
+    "acceptable_css_keywords": "acceptable_css_keywords = {'auto', 'aqua', 'black', 'block', 'blue', 'bold', 'both', 'bottom', 'brown', 'cent…",
+    "acceptable_css_properties": "acceptable_css_properties = {'azimuth', 'background-color', 'border-bottom-color', 'border-collapse', 'border…",
+    "valid_css_values": "valid_css_values = re.compile('^(#[0-9a-f]+|rgb\\\\(\\\\d+%?,\\\\d*%?,?\\\\d*%?\\\\)?|\\\\d{0,2}\\\\.?\\\\d{0,2}(cm|em|ex|in|…"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "_('You are not allowed to include “{key}” keys in your CSS.…",
+    "_('“{value}” is not allowed as attribute of “{key}”').format",
+    "key.split",
+    "style[key].split",
+    "valid_css_values.match"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U187",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "113,115,116,117",
+    "driver": "from pretalx.common.text.css import validate_key; validate_key(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): valid_css_values.match | gọi trên tham số đầu vào (driver truyền đối tượng giả): style[key].split, key.split"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_079_validate_key.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_079_validate_key.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_079_validate_key.py"
+  }
+}

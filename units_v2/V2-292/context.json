@@ -1,0 +1,53 @@
+{
+  "uid": "V2-292",
+  "qualified_name": "BaseEventExtraLinkFormSet.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 424,
+  "line_end": 427,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BaseEventExtraLinkFormSet",
+    "bases": [
+      "I18nFormSetMixin",
+      "forms.BaseInlineFormSet"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_queryset",
+    "role"
+  ],
+  "calls_made": [
+    "hasattr",
+    "super",
+    "super().get_queryset",
+    "super().get_queryset().filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "425",
+    "driver": "from pretalx.event.interfaces.forms.event import BaseEventExtraLinkFormSet; BaseEventExtraLinkFormSet.get_queryset(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_queryset().filter, super().get_queryset"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py"
+  }
+}

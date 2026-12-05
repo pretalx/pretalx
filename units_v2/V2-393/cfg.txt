@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L588–591: title = ( … if not self.sorted_speakers:   đúng → 2   sai → 3
+2   L592: return title   → EXIT
+3   L593: return _("{title_in_quotes} by {list_of_speakers}").format(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L591→L592 (Đúng)
+  2. L591→L593 (Sai)

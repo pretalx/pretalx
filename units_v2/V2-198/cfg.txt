@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L173: if self.score is None:   đúng → 2   sai → 3
+2   L174: return "×"   → EXIT
+3   L175: if int(self.score) == self.score:   đúng → 4   sai → 5
+4   L176: return str(int(self.score))   → EXIT
+5   L177: return str(self.score)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L173→L174 (Đúng)
+  2. L173→L175 (Sai)
+  3. L175→L176 (Đúng)
+  4. L175→L177 (Sai)

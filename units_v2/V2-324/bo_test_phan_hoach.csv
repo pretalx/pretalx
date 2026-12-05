@@ -1,0 +1,10 @@
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+VerifyView.get_success_url,src/pretalx/orga/views/auth.py,request.user == user,P1: cùng user; P2: khác user/anonymous,-,không có biên số – chỉ phân hoạch
+VerifyView.get_success_url,src/pretalx/orga/views/auth.py,session['verification_next'],P1: có URL; P2: thiếu hoặc rỗng -> dùng target,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U288-BB-01,VerifyView.get_success_url,src/pretalx/orga/views/auth.py,Phân hoạch,request.user == user: P1; session['verification_next']: P1,request.user=u; session['verification_next']='/orga/event/demo/',get_success_url(u),Trả về '/orga/event/demo/'; khóa verification_next bị xóa khỏi session,Đúng như kết quả mong đợi,Pass
+U288-BB-02,VerifyView.get_success_url,src/pretalx/orga/views/auth.py,Phân hoạch,session['verification_next']: P2,request.user=u; session['verification_next']='',get_success_url(u),Trả về reverse('orga:event.list'); khóa bị pop,Đúng như kết quả mong đợi,Pass
+U288-BB-03,VerifyView.get_success_url,src/pretalx/orga/views/auth.py,Phân hoạch,request.user == user: P2,request.user=AnonymousUser; session có verification_next,get_success_url(u),Trả về reverse('orga:login') + '?next=' + quote(reverse('orga:event.list')); session không bị pop,Đúng như kết quả mong đợi,Pass

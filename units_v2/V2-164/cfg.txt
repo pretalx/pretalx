@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L354: if not self.is_generic:   đúng → 2   sai → 3
+2   L355: self.object = self.get_object()   → 3
+3   L356: if not self.has_permission(self.get_permission_required()):   đúng → 4   sai → 5
+4   L357: return self.permission_denied()   → EXIT
+5   L358: return super().dispatch(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L354→L355 (Đúng)
+  2. L354→L356 (Sai)
+  3. L356→L357 (Đúng)
+  4. L356→L358 (Sai)

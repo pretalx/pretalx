@@ -1,0 +1,47 @@
+{
+  "uid": "V2-400",
+  "qualified_name": "validate_non_independent_category_remains",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/review.py",
+  "short_file": "submission/validators/review.py",
+  "module_import": "pretalx.submission.validators.review",
+  "line_start": 18,
+  "line_end": 26,
+  "cc": 2,
+  "batch": "",
+  "signature": "def validate_non_independent_category_remains(category)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "category.event.score_categories.exclude",
+    "category.event.score_categories.exclude(pk=category.pk).fil…"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "19",
+    "driver": "from pretalx.submission.validators.review import validate_non_independent_category_remains; validate_non_independent_category_remains(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): category.event.score_categories.exclude(pk=category.pk).fil…, category.event.score_categories.exclude"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_400_validate_non_independent_category_remains.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_400_validate_non_independent_category_remains.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_400_validate_non_independent_category_remains.py"
+  }
+}

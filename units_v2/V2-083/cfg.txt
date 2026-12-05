@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L168–169: value = (self.cleaned_data.get("speaker") or… … if not value:   đúng → 2   sai → 3
+2   L170: return None   → EXIT
+3   L171: if value.startswith("profile:"):   đúng → 4   sai → 9
+4   L172: if self.standalone:   đúng → 5   sai → 6
+5   L173: raise forms.ValidationError(_("This speaker already exists."))   → EXIT
+6   L174–180: code = value.removeprefix("profile:") … if not profile:   đúng → 7   sai → 8
+7   L181: raise forms.ValidationError(   → EXIT
+8   L184: return profile   → EXIT
+9   L185: return forms.EmailField().clean(value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L169→L170 (Đúng)
+  2. L169→L171 (Sai)
+  3. L171→L172 (Đúng)
+  4. L171→L185 (Sai)
+  5. L172→L173 (Đúng)
+  6. L172→L174 (Sai)
+  7. L180→L181 (Đúng)
+  8. L180→L184 (Sai)

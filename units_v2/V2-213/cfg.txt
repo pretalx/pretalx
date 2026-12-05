@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L164–165: data = super().to_representation(instance) … if self._hide_reviewer_identity:   đúng → 2   sai → 3
+2   L166: data.pop("user", None)   → 3
+3   L167: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L165→L166 (Đúng)
+  2. L165→L167 (Sai)

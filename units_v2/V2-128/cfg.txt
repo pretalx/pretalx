@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L15: result = ""   → 2
+2   L16: for date in data:   lặp → 3   thoát vòng lặp → 5
+3   L17–21: talk_list = sorted( … if talk_list:   sai → 2   đúng → 4
+4   L22–23: result += "\n\033[33m{:%Y-%m-%d}\033[0m\n".f… … result += "".join(   → 2
+5   L38: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L16→L17 (lặp)
+  2. L16→L38 (thoát vòng lặp)
+  3. L21→L16 (Sai)
+  4. L21→L22 (Đúng)

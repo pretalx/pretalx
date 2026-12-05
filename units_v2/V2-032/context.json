@@ -1,0 +1,74 @@
+{
+  "uid": "V2-032",
+  "qualified_name": "PretalxTable.configure",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 530,
+  "line_end": 578,
+  "cc": 7,
+  "batch": "",
+  "signature": "def configure(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django_tables2.utils import OrderByTuple"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_apply_ordering",
+    "_merge_ordering",
+    "_order_by",
+    "_ordering_applied",
+    "_prefetch_column_data",
+    "_set_columns",
+    "_validate_ordering",
+    "columns",
+    "data",
+    "default_columns",
+    "event",
+    "name",
+    "prefixed_order_by_field"
+  ],
+  "calls_made": [
+    "OrderByTuple",
+    "preferences.get",
+    "preferences.set",
+    "request.GET.getlist",
+    "request.headers.get",
+    "request.user.get_event_preferences",
+    "self._apply_ordering",
+    "self._merge_ordering",
+    "self._prefetch_column_data",
+    "self._set_columns",
+    "self._validate_ordering",
+    "self.columns.names",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U093",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "536,546,550,552,564,570",
+    "driver": "from pretalx.common.tables.table import PretalxTable; PretalxTable.configure(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self._set_columns, self._prefetch_column_data, self._apply_ordering, self.columns.names, self._merge_ordering, self._validate_ordering | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.headers.get, request.user.get_event_preferences, request.GET.getlist"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_032_PretalxTable_configure.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_032_PretalxTable_configure.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_032_PretalxTable_configure.py"
+  }
+}

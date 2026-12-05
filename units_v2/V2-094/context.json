@@ -1,0 +1,52 @@
+{
+  "uid": "V2-094",
+  "qualified_name": "ScheduleData.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/schedule/interfaces/exporters.py",
+  "short_file": "schedule/interfaces/exporters.py",
+  "module_import": "pretalx.schedule.interfaces.exporters",
+  "line_start": 34,
+  "line_end": 50,
+  "cc": 5,
+  "batch": "",
+  "signature": "def __init__(self, schedule, with_accepted=None, with_breaks=None, talks_filter=None, with_tags=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleData",
+    "bases": [
+      "BaseExporter"
+    ],
+    "init_signature": "def __init__(self, schedule, with_accepted=None, with_breaks=None, talks_filter=None, with_tags=None)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "talks_filter",
+    "with_accepted",
+    "with_breaks",
+    "with_tags"
+  ],
+  "calls_made": [
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "43,45,47,49",
+    "driver": "from pretalx.schedule.interfaces.exporters import ScheduleData; ScheduleData.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_094_ScheduleData___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_094_ScheduleData___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_094_ScheduleData___init.py"
+  }
+}

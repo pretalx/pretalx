@@ -1,0 +1,63 @@
+{
+  "uid": "V2-027",
+  "qualified_name": "compute_signup_warnings",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/warnings.py",
+  "short_file": "schedule/domain/warnings.py",
+  "module_import": "pretalx.schedule.domain.warnings",
+  "line_start": 353,
+  "line_end": 449,
+  "cc": 8,
+  "batch": "",
+  "signature": "def compute_signup_warnings(schedule) -> dict",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.submission.domain.queries.submission import annotate_confirmed_signup_count",
+    "from pretalx.submission.domain.queries.submission import annotate_slot_confirmed_signup_count",
+    "from pretalx.submission.domain.queries.submission import annotate_slot_requires_signup",
+    "from pretalx.submission.enums import SubmissionStates",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Submission.objects.filter",
+    "Submission.objects.filter(pk__in=dropped_ids).select_related",
+    "annotate_confirmed_signup_count",
+    "annotate_confirmed_signup_count(Submission.objects.filter(p…",
+    "annotate_slot_confirmed_signup_count",
+    "annotate_slot_confirmed_signup_count(annotate_slot_requires…",
+    "annotate_slot_requires_signup",
+    "annotate_slot_requires_signup(no_capacity_slots).filter",
+    "getattr",
+    "previous.scheduled_talks.values_list",
+    "result['signup_dropped_with_attendees'].append",
+    "result['signup_no_capacity'].append",
+    "result['signup_overfull'].append",
+    "result['signup_room_too_large'].append",
+    "schedule.talks.filter",
+    "schedule.talks.filter(submission__isnull=False, room__isnul…",
+    "schedule.talks.filter(submission__isnull=False, submission_…",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "377,396,404,415,425,438,442",
+    "driver": "from pretalx.schedule.domain.warnings import compute_signup_warnings; compute_signup_warnings(...)",
+    "stub_count": 8,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): annotate_slot_requires_signup(no_capacity_slots).filter, annotate_slot_confirmed_signup_count(annotate_slot_requires…, annotate_slot_requires_signup, annotate_slot_confirmed_signup_count, annotate_confirmed_signup_count(Submission.objects.filter(p…, annotate_confirmed_signup_count | truy cập CSDL qua ORM/transaction (thay bằng stub): Submission.objects.filter(pk__in=dropped_ids).select_related, Submission.objects.filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): schedule.talks.filter(submission__isnull=False, submission_…, schedule.talks.filter(submission__isnull=False, room__isnul…, schedule.talks.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_027_compute_signup_warnings.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_027_compute_signup_warnings.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_027_compute_signup_warnings.py"
+  }
+}

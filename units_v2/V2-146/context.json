@@ -1,0 +1,49 @@
+{
+  "uid": "V2-146",
+  "qualified_name": "CssWidget.get_context",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 197,
+  "line_end": 206,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_context(self, name, value, attrs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CssWidget",
+    "bases": [
+      "forms.MultiWidget"
+    ],
+    "init_signature": "def __init__(self, attrs=None)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "widgets_names"
+  ],
+  "calls_made": [
+    "context['widget']['attrs'].get",
+    "super",
+    "super().get_context",
+    "zip"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "201,202",
+    "driver": "from pretalx.common.forms.widgets import CssWidget; CssWidget.get_context(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_context"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_146_CssWidget_get_context.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_146_CssWidget_get_context.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_146_CssWidget_get_context.py"
+  }
+}

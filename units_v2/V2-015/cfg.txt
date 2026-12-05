@@ -1,0 +1,35 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 16, E = 23, V(G) = 9)
+
+START → 1
+1   L356–358: question = self.get_with_fallback(data, "que… … if question.variant in (QuestionVariant.CHOI…   đúng → 2   sai → 7
+2   L359–360: options = self.get_with_fallback(data, "opti… … if not options:   đúng → 3   sai → 4
+3   L361: raise exceptions.ValidationError(   → EXIT
+4   L366: for option in options:   lặp → 5   thoát vòng lặp → 7
+5   L367: if option.question_id != question.pk:   sai → 4   đúng → 6
+6   L368: raise exceptions.ValidationError(   → EXIT
+7   L374–376: target = question.target … if not self.get_with_fallback(data, self.fie…   đúng → 8   sai → 9
+8   L377: raise exceptions.ValidationError(   → EXIT
+9   L380: for other_target, other_input in self._INPUT_FIELDS.items():   lặp → 10   thoát vòng lặp → 14
+10  L381: if other_target == target:   đúng → 11   sai → 12
+11  L382: continue   → 9
+12  L383: if self.get_with_fallback(data, self.fields[other_input].source):   đúng → 13   sai → 9
+13  L384: raise exceptions.ValidationError(   → EXIT
+14  L388: return super().validate(data)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L358→L359 (Đúng)
+  2. L358→L374 (Sai)
+  3. L360→L361 (Đúng)
+  4. L360→L366 (Sai)
+  5. L366→L367 (lặp)
+  6. L366→L374 (thoát vòng lặp)
+  7. L367→L366 (Sai)
+  8. L367→L368 (Đúng)
+  9. L376→L377 (Đúng)
+  10. L376→L380 (Sai)
+  11. L380→L381 (lặp)
+  12. L380→L388 (thoát vòng lặp)
+  13. L381→L382 (Đúng)
+  14. L381→L383 (Sai)
+  15. L383→L380 (Sai)
+  16. L383→L384 (Đúng)

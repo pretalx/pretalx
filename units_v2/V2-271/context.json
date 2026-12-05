@@ -1,0 +1,44 @@
+{
+  "uid": "V2-271",
+  "qualified_name": "handle_csrf_failure",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/errors.py",
+  "short_file": "common/views/errors.py",
+  "module_import": "pretalx.common.views.errors",
+  "line_start": 100,
+  "line_end": 103,
+  "cc": 2,
+  "batch": "",
+  "signature": "def handle_csrf_failure(request, reason='')",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.views import csrf"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_api_error_response",
+    "_render_in_event_context",
+    "csrf.csrf_failure"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "101",
+    "driver": "from pretalx.common.views.errors import handle_csrf_failure; handle_csrf_failure(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _render_in_event_context, _api_error_response"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_271_handle_csrf_failure.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_271_handle_csrf_failure.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_271_handle_csrf_failure.py"
+  }
+}

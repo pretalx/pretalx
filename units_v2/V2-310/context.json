@@ -1,0 +1,48 @@
+{
+  "uid": "V2-310",
+  "qualified_name": "add_html_below_session_pages",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/orga/receivers.py",
+  "short_file": "orga/receivers.py",
+  "module_import": "pretalx.orga.receivers",
+  "line_start": 37,
+  "line_end": 45,
+  "cc": 2,
+  "batch": "",
+  "signature": "def add_html_below_session_pages(sender, request, submission, **kwargs)",
+  "decorators": [
+    "receiver(html_below_session_pages, dispatch_uid='html_above_sessions_settings')"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.dispatch import receiver",
+    "from pretalx.agenda.signals import html_below_session_pages"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "receiver",
+    "request.event.display_settings.get",
+    "request.event.display_settings.get('texts', {}).get",
+    "rich_text"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U360",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "43",
+    "driver": "from pretalx.orga.receivers import add_html_below_session_pages; add_html_below_session_pages(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): rich_text | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.event.display_settings.get('texts', {}).get, request.event.display_settings.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_310_add_html_below_session_pages.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_310_add_html_below_session_pages.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_310_add_html_below_session_pages.py"
+  }
+}

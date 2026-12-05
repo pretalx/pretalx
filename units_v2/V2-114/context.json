@@ -1,0 +1,46 @@
+{
+  "uid": "V2-114",
+  "qualified_name": "custom_domain_points_to_site",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/validators/event.py",
+  "short_file": "event/validators/event.py",
+  "module_import": "pretalx.event.validators.event",
+  "line_start": 114,
+  "line_end": 146,
+  "cc": 4,
+  "batch": "",
+  "signature": "def custom_domain_points_to_site(value, custom_resolution=None)",
+  "decorators": [],
+  "docstring": "The custom domain SHOULD resolve to the main site.\n\nDNS is complex, so we can’t block on this, but we can show a\nwarning when an organiser changes their domain and the value\ndoes not look right. Supports CNAME.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_resolve_host",
+    "bool",
+    "len",
+    "logger.warning",
+    "value[len('https://'):].split"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U165",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "121,124,126",
+    "driver": "from pretalx.event.validators.event import custom_domain_points_to_site; custom_domain_points_to_site(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _resolve_host, logger.warning | gọi trên tham số đầu vào (driver truyền đối tượng giả): value[len('https://'):].split"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_114_custom_domain_points_to_site.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_114_custom_domain_points_to_site.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_114_custom_domain_points_to_site.py"
+  }
+}

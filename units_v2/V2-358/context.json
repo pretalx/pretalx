@@ -1,0 +1,47 @@
+{
+  "uid": "V2-358",
+  "qualified_name": "create_speaker_profile",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/profile.py",
+  "short_file": "person/domain/profile.py",
+  "module_import": "pretalx.person.domain.profile",
+  "line_start": 21,
+  "line_end": 41,
+  "cc": 2,
+  "batch": "",
+  "signature": "def create_speaker_profile(event, *, name=None, email=None, locale=None, log_user=None)",
+  "decorators": [],
+  "docstring": "Create a managed, organiser-created speaker profile.\n\nInvitation sending must be handled separately.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.person.enums import SpeakerProfileOrigin",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "SpeakerProfile",
+    "ValueError",
+    "profile.get_display_name",
+    "profile.log_action",
+    "profile.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U191",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "25",
+    "driver": "from pretalx.person.domain.profile import create_speaker_profile; create_speaker_profile(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): SpeakerProfile"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_358_create_speaker_profile.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_358_create_speaker_profile.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_358_create_speaker_profile.py"
+  }
+}

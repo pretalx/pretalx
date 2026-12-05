@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L202–204: result = super().get_context_data(**kwargs) … if formset:   đúng → 2   sai → 5
+2   L205: stored_files = self._get_stored_resource_files()   → 3
+3   L206: for form in formset.forms:   lặp → 4   thoát vòng lặp → 5
+4   L207–209: file_key = f"{form.prefix}-resource" … form.fields["resource"].widget.stored_filena…   → 3
+5   L212–214: result["resource_formset"] = formset … if self._resources_enabled:   đúng → 6   sai → 7
+6   L215: result["force_multipart"] = True   → 7
+7   L216: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L204→L205 (Đúng)
+  2. L204→L212 (Sai)
+  3. L206→L207 (lặp)
+  4. L206→L212 (thoát vòng lặp)
+  5. L214→L215 (Đúng)
+  6. L214→L216 (Sai)

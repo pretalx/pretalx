@@ -1,0 +1,87 @@
+{
+  "uid": "U080",
+  "qualified_name": "User.get_permissions_for_event",
+  "source_file": "src/pretalx/person/models/user.py",
+  "line_start": 334,
+  "line_end": 371,
+  "cc": 12,
+  "batch": "cfp_agenda_person",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U080_User_get_permissions_for_event.py",
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U080-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U080-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U080-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U080-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U080_User_get_permissions_for_event.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U080-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U080-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U080-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U080_User_get_permissions_for_event.py",
+    "nodes": 14,
+    "edges": 18,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "chay_test_ps1": "reports/whitebox/units/U080_User.get_permissions_for_event/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U080_User.get_permissions_for_event/README.md"
+  },
+  "v2_uid": "V2-066",
+  "legacy_uid": "U080",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_066_User_get_permissions_for_event.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_066_User_get_permissions_for_event.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_066_User_get_permissions_for_event.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 10,
+    "total_arcs": 10,
+    "c2_pct": 100.0
+  }
+}

@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 15, E = 21, V(G) = 8)
+
+START → 1
+1   L163–167: table_export = get_object_or_404( … if not can_export(table_class, request.event…   đúng → 2   sai → 3
+2   L168: raise Http404   → EXIT
+3   L169–170: list_url = table_class.get_list_url(request.… … if not list_url:   đúng → 4   sai → 5
+4   L171: raise Http404   → EXIT
+5   L172–176: query = filters_to_querydict(table_export.fi… … if filterset:   đúng → 6   sai → 9
+6   L177: for table_filter in filterset.filters.values():   lặp → 7   thoát vòng lặp → 9
+7   L178: if (   sai → 6   đúng → 8
+8   L182: query[table_filter.param] = EMPTY_VALUE   → 6
+9   L183: if table_export.ordering:   đúng → 10   sai → 11
+10  L184–185: meta = table_class._meta … query.setlist(   → 11
+11  L188: if not query:   đúng → 12   sai → 13
+12  L189: return redirect(list_url)   → EXIT
+13  L190: return redirect(f"{list_url}?{query.urlencode()}")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L167→L168 (Đúng)
+  2. L167→L169 (Sai)
+  3. L170→L171 (Đúng)
+  4. L170→L172 (Sai)
+  5. L176→L177 (Đúng)
+  6. L176→L183 (Sai)
+  7. L177→L178 (lặp)
+  8. L177→L183 (thoát vòng lặp)
+  9. L178→L177 (Sai)
+  10. L178→L182 (Đúng)
+  11. L183→L184 (Đúng)
+  12. L183→L188 (Sai)
+  13. L188→L189 (Đúng)
+  14. L188→L190 (Sai)

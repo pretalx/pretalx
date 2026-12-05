@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L14–17: organiser = Organiser(name=name, slug=slug) … team = Team.objects.create(   → 2
+2   L24: for user in users:   lặp → 3   thoát vòng lặp → 4
+3   L25: team.members.add(user)   → 2
+4   L26: return organiser, team   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L24→L25 (lặp)
+  2. L24→L26 (thoát vòng lặp)

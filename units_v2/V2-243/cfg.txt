@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L278–279: css_classes = "i18n-form-group i18n-markdown… … if len(rendered_widgets) <= 1:   đúng → 2   sai → 3
+2   L280: css_classes += " i18n-form-single-language"   → 3
+3   L281: return f'<div class="{css_classes}" id="{escape(id_)}">{"".join(rendered_widgets)}</div…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L279→L280 (Đúng)
+  2. L279→L281 (Sai)

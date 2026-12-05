@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L139: if hasattr(value, "color"):   đúng → 2   sai → 3
+2   L140: color, label = value.color, str(value)   → 4
+3   L142: color, label = record.color, value   → 4
+4   L143: return color_dot(color=color, label=label)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L139→L140 (Đúng)
+  2. L139→L142 (Sai)

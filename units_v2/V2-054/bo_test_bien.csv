@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U072-BB-08,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,Biên,response.status_code: 500,"session có dữ liệu, modified=True",response status=500,session.save() KHÔNG được gọi; không có Set-Cookie; (Vary: Cookie nếu accessed),Đúng như kết quả mong đợi,Pass
+U072-BB-09,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,Cận biên,response.status_code: 499,"session có dữ liệu, modified=True",response status=499,session.save() được gọi; có Set-Cookie,Đúng như kết quả mong đợi,Pass
+U072-BB-10,SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,Cận biên,response.status_code: 501,"session có dữ liệu, modified=True",response status=501,session.save() được gọi; có Set-Cookie,Đúng như kết quả mong đợi,Pass

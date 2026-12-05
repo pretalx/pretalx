@@ -1,0 +1,53 @@
+{
+  "uid": "V2-231",
+  "qualified_name": "SubmissionsEditView.signup_capacity",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 515,
+  "line_end": 518,
+  "cc": 2,
+  "batch": "",
+  "signature": "def signup_capacity(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionsEditView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "SubmissionViewMixin",
+      "UpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object",
+    "signup_enabled"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "516",
+    "driver": "from pretalx.cfp.views.user import SubmissionsEditView; SubmissionsEditView.signup_capacity(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_231_SubmissionsEditView_signup_capacity.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_231_SubmissionsEditView_signup_capacity.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_231_SubmissionsEditView_signup_capacity.py"
+  }
+}

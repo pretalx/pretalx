@@ -1,0 +1,46 @@
+{
+  "uid": "V2-106",
+  "qualified_name": "get_all_plugins",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/plugins.py",
+  "short_file": "common/plugins.py",
+  "module_import": "pretalx.common.plugins",
+  "line_start": 23,
+  "line_end": 43,
+  "cc": 4,
+  "batch": "",
+  "signature": "def get_all_plugins(event=None)",
+  "decorators": [],
+  "docstring": "Return the PretalxPluginMeta classes of all plugins found in the\ninstalled Django apps, sorted by highlight status and name. If an\nevent is provided, only plugins available for that event are returned.\n\nEach plugin meta class will have a `highlighted` attribute set based on\nthe HIGHLIGHTED_PLUGINS setting.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.apps import apps",
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "app.is_available",
+    "apps.get_app_configs",
+    "getattr",
+    "hasattr",
+    "plugins.append",
+    "sorted"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "32,33,39",
+    "driver": "from pretalx.common.plugins import get_all_plugins; get_all_plugins(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_106_get_all_plugins.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_106_get_all_plugins.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_106_get_all_plugins.py"
+  }
+}

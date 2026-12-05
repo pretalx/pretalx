@@ -1,0 +1,44 @@
+{
+  "uid": "V2-311",
+  "qualified_name": "can_view_speaker_names",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/orga/rules.py",
+  "short_file": "orga/rules.py",
+  "module_import": "pretalx.orga.rules",
+  "line_start": 8,
+  "line_end": 18,
+  "cc": 2,
+  "batch": "",
+  "signature": "def can_view_speaker_names(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "ONLY in use with users who don't have change permissions.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "all",
+    "bool",
+    "user_reviewer_teams_in_event"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U213",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "14",
+    "driver": "from pretalx.orga.rules import can_view_speaker_names; can_view_speaker_names(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): user_reviewer_teams_in_event"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_311_can_view_speaker_names.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_311_can_view_speaker_names.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_311_can_view_speaker_names.py"
+  }
+}

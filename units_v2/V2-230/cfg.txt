@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L440: if not self._resources_enabled:   đúng → 2   sai → 3
+2   L441: return None   → EXIT
+3   L442–451: formset_class = inlineformset_factory( … return formset_class(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L440→L441 (Đúng)
+  2. L440→L442 (Sai)

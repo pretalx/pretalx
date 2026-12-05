@@ -1,0 +1,86 @@
+{
+  "uid": "V2-028",
+  "qualified_name": "UploadView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/upload.py",
+  "short_file": "api/views/upload.py",
+  "module_import": "pretalx.api.views.upload",
+  "line_start": 56,
+  "line_end": 88,
+  "cc": 7,
+  "batch": "",
+  "signature": "def post(self, request)",
+  "decorators": [
+    "extend_schema(operation_id='File upload', description='Upload a file (image, PDF or office document) for temporary storage. Allowed file types match the web interface: images (PNG, JPEG, GIF, WebP), PDF, office documents (DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS, ODP, RTF, TXT, CSV), and ZIP archives.', request={'multipart/form-data': {'type': 'object', 'properties': {'file': {'type': 'string', 'format': 'binary'}}}}, responses={201: FileResponseSerializer, 400: {'type': 'object', 'description': 'Validation error'}}, tags=['file-uploads'])"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UploadView",
+    "bases": [
+      "APIView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.exceptions import ValidationError as DjangoValidationError",
+    "from django.utils.timezone import now",
+    "from pretalx.api.documentation import extend_schema",
+    "from pretalx.common.files import IMAGE_UPLOAD_TYPES",
+    "from pretalx.common.forms.fields import SizeFileInput",
+    "from pretalx.common.image import validate_image",
+    "from pretalx.common.models import CachedFile",
+    "from rest_framework.exceptions import PermissionDenied",
+    "from rest_framework.exceptions import ValidationError",
+    "from rest_framework.response import Response",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {
+    "FileResponseSerializer": "class FileResponseSerializer(...)"
+  },
+  "self_attributes_accessed": [
+    "allowed_types"
+  ],
+  "calls_made": [
+    "CachedFile.objects.create",
+    "Response",
+    "SizeFileInput.get_size_warning",
+    "ValidationError",
+    "any",
+    "cf.file.save",
+    "cf.save",
+    "dt.timedelta",
+    "extend_schema",
+    "file_obj.content_type.split",
+    "file_obj.content_type.split(';')[0].strip",
+    "file_obj.content_type.split(';')[0].strip().lower",
+    "file_obj.name.lower",
+    "file_obj.name.lower().endswith",
+    "now",
+    "request.auth.has_any_write_permission",
+    "request.data.get",
+    "self.allowed_types.get",
+    "str",
+    "validate_image"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "57,60,62,66,68,73",
+    "driver": "from pretalx.api.views.upload import UploadView; UploadView.post(self_gia, ...)",
+    "stub_count": 4,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): extend_schema, validate_image, SizeFileInput.get_size_warning | truy cập CSDL qua ORM/transaction (thay bằng stub): CachedFile.objects.create | phương thức/thuộc tính của self/cls (đối tượng giả): self.allowed_types.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.data.get, request.auth.has_any_write_permission"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_028_UploadView_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_028_UploadView_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_028_UploadView_post.py"
+  }
+}

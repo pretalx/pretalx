@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L425: if not hasattr(self, "_queryset"):   đúng → 2   sai → 3
+2   L426: self._queryset = super().get_queryset().filter(role=self.role)   → 3
+3   L427: return self._queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L425→L426 (Đúng)
+  2. L425→L427 (Sai)

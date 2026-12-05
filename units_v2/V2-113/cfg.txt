@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L73–74: super().clean() … if not self.slug:   đúng → 2   sai → 3
+2   L75: return   → EXIT
+3   L76–78: self.slug = self.slug.lower() … if not self._state.adding:   đúng → 4   sai → 5
+4   L79: qs = qs.exclude(pk=self.pk)   → 5
+5   L80: if qs.exists():   đúng → 6   sai → EXIT
+6   L81: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L74→L75 (Đúng)
+  2. L74→L76 (Sai)
+  3. L78→L79 (Đúng)
+  4. L78→L80 (Sai)
+  5. L80→L81 (Đúng)
+  6. L80→thoát hàm (Sai)

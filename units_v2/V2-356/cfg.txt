@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L970–971: form = self.capacity_form … if form.is_valid():   đúng → 2   sai → 3
+2   L972–974: form.save() … return redirect(self.submission.orga_urls.si…   → EXIT
+3   L975: return self.get(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L971→L972 (Đúng)
+  2. L971→L975 (Sai)

@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L133–136: track = validated_data.pop("track", None) … if track is not None:   đúng → 2   sai → 3
+2   L137: instance.tracks.set([track])   → 5
+3   L138: elif "track" in self.initial_data:   đúng → 4   sai → 5
+4   L139: instance.tracks.clear()   → 5
+5   L140: if submission_type is not None:   đúng → 6   sai → 7
+6   L141: instance.submission_types.set([submission_type])   → 9
+7   L142: elif "submission_type" in self.initial_data:   đúng → 8   sai → 9
+8   L143: instance.submission_types.clear()   → 9
+9   L144: return instance   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L136→L137 (Đúng)
+  2. L136→L138 (Sai)
+  3. L138→L139 (Đúng)
+  4. L138→L140 (Sai)
+  5. L140→L141 (Đúng)
+  6. L140→L142 (Sai)
+  7. L142→L143 (Đúng)
+  8. L142→L144 (Sai)

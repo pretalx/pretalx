@@ -1,0 +1,101 @@
+{
+  "uid": "V2-003",
+  "qualified_name": "SpeakerProfileForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "short_file": "person/interfaces/forms/profile.py",
+  "module_import": "pretalx.person.interfaces.forms.profile",
+  "line_start": 31,
+  "line_end": 150,
+  "cc": 16,
+  "batch": "",
+  "signature": "def __init__(self, *args, event, name=None, with_email=True, essential_only=False, is_orga=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerProfileForm",
+    "bases": [
+      "CfPFormMixin",
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, name=None, with_email=True, essential_only=False, is_orga=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.cfp.forms import cfp_field_label",
+    "from pretalx.person.domain.queries.profile import other_speaker_profiles",
+    "from pretalx.person.interfaces.forms.widgets import BiographyWidget",
+    "from pretalx.person.models import User"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_reorder_fields",
+    "_show_email",
+    "_show_locale",
+    "_update_cfp_texts",
+    "data",
+    "errors",
+    "essential_only",
+    "event",
+    "field_configuration",
+    "fields",
+    "initial",
+    "instance",
+    "is_bound",
+    "is_orga",
+    "is_valid",
+    "read_only",
+    "user"
+  ],
+  "calls_made": [
+    "BiographyWidget",
+    "User._meta.get_field",
+    "_",
+    "_('Automatic ({locale})').format",
+    "_('Leave empty to use the account email address ({email}).'…",
+    "cfp_field_label",
+    "dict",
+    "email_field.widget.attrs.setdefault",
+    "getattr",
+    "kwargs.get",
+    "len",
+    "list",
+    "locale_names.get",
+    "name_field.formfield",
+    "other_speaker_profiles",
+    "other_speaker_profiles(self.instance).filter",
+    "other_speaker_profiles(self.instance).filter(biography__gt=…",
+    "self._reorder_fields",
+    "self._update_cfp_texts",
+    "self.data.copy",
+    "self.field_configuration.values",
+    "self.fields.items",
+    "self.fields.pop",
+    "self.fields['availabilities'].set_initial_from_instance",
+    "self.fields['avatar'].set_widget_data",
+    "self.is_valid",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U001",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 16,
+    "decision_lines": "56,62,74,77,79,86,90,104,115,121,122,125,137,145,148",
+    "driver": "from pretalx.person.interfaces.forms.profile import SpeakerProfileForm; SpeakerProfileForm.__init__(self_gia, ...)",
+    "stub_count": 7,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): User._meta.get_field, other_speaker_profiles(self.instance).filter(biography__gt=…, BiographyWidget, cfp_field_label, other_speaker_profiles(self.instance).filter, other_speaker_profiles | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self._update_cfp_texts, self.fields['availabilities'].set_initial_from_instance, self.fields.pop, self.fields['avatar'].set_widget_data, self._reorder_fields, self.fields.items, … (+3) | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_003_SpeakerProfileForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_003_SpeakerProfileForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_003_SpeakerProfileForm___init.py"
+  }
+}

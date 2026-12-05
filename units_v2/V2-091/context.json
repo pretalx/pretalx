@@ -1,0 +1,67 @@
+{
+  "uid": "V2-091",
+  "qualified_name": "User.get_speaker",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/user.py",
+  "short_file": "person/models/user.py",
+  "module_import": "pretalx.person.models.user",
+  "line_start": 207,
+  "line_end": 236,
+  "cc": 5,
+  "batch": "",
+  "signature": "def get_speaker(self, event, create=True, origin=SpeakerProfileOrigin.CFP)",
+  "decorators": [],
+  "docstring": "Retrieve (and/or create) SpeakerProfile for this user.\n\nWith create=False, returns None instead of creating a profile when the\nuser has none for the event.\norigin is only applied when a profile is created.",
+  "enclosing_class": {
+    "name": "User",
+    "bases": [
+      "ProfilePictureMixin",
+      "PermissionsMixin",
+      "RulesModelMixin",
+      "GenerateCode",
+      "LogMixin",
+      "FileCleanupMixin",
+      "AbstractBaseUser"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ObjectDoesNotExist",
+    "from pretalx.person.enums import SpeakerProfileOrigin",
+    "from pretalx.person.models.profile import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_speakers",
+    "name",
+    "profiles",
+    "speaker_cache"
+  ],
+  "calls_made": [
+    "SpeakerProfile",
+    "hasattr",
+    "len",
+    "self.profiles.select_related",
+    "self.profiles.select_related('profile_picture').get",
+    "self.speaker_cache.get",
+    "speaker.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "214,217,219,228",
+    "driver": "from pretalx.person.models.user import User; User.get_speaker(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): SpeakerProfile | phương thức/thuộc tính của self/cls (đối tượng giả): self.speaker_cache.get, self.profiles.select_related('profile_picture').get, self.profiles.select_related"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_091_User_get_speaker.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_091_User_get_speaker.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_091_User_get_speaker.py"
+  }
+}

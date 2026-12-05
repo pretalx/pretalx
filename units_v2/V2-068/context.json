@@ -1,0 +1,44 @@
+{
+  "uid": "V2-068",
+  "qualified_name": "get_line_parts",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 111,
+  "line_end": 124,
+  "cc": 5,
+  "batch": "",
+  "signature": "def get_line_parts(start1, start2, end1, end2, run1, run2, fill_char)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.text.console import UD",
+    "from pretalx.common.text.console import get_separator"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "any",
+    "get_separator",
+    "map",
+    "result.append"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U101",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "114,116,118,120",
+    "driver": "from pretalx.agenda.views.ascii import get_line_parts; get_line_parts(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_separator"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_068_get_line_parts.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_068_get_line_parts.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_068_get_line_parts.py"
+  }
+}

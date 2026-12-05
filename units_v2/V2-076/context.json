@@ -1,0 +1,43 @@
+{
+  "uid": "V2-076",
+  "qualified_name": "should_block_access",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/ssrf.py",
+  "short_file": "common/ssrf.py",
+  "module_import": "pretalx.common.ssrf",
+  "line_start": 30,
+  "line_end": 46,
+  "cc": 5,
+  "batch": "",
+  "signature": "def should_block_access(sa)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import ipaddress"
+  ],
+  "module_symbols_referenced": {
+    "CGNAT_NET": "CGNAT_NET = ipaddress.ip_network('100.64.0.0/10')"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "ipaddress.ip_address"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "37,39,41,43",
+    "driver": "from pretalx.common.ssrf import should_block_access; should_block_access(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_076_should_block_access.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_076_should_block_access.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_076_should_block_access.py"
+  }
+}

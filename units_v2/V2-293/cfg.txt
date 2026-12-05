@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L430–432: instance = super().save_new(form, commit=Fal… … if commit:   đúng → 2   sai → 3
+2   L433: instance.save()   → 3
+3   L434: return instance   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L432→L433 (Đúng)
+  2. L432→L434 (Sai)

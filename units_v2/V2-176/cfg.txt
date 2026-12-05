@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L722: if instance:   đúng → 2   sai → 3
+2   L723: return (   → EXIT
+3   L727: if self.action == "create":   đúng → 4   sai → 5
+4   L728: return _("New track")   → EXIT
+5   L729: return _("Tracks")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L722→L723 (Đúng)
+  2. L722→L727 (Sai)
+  3. L727→L728 (Đúng)
+  4. L727→L729 (Sai)

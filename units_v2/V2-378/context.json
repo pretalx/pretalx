@@ -1,0 +1,47 @@
+{
+  "uid": "V2-378",
+  "qualified_name": "annotate_requires_signup",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "short_file": "submission/domain/queries/submission.py",
+  "module_import": "pretalx.submission.domain.queries.submission",
+  "line_start": 218,
+  "line_end": 236,
+  "cc": 2,
+  "batch": "",
+  "signature": "def annotate_requires_signup(queryset, target=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import BooleanField",
+    "from django.db.models import Case",
+    "from django.db.models import Value",
+    "from django.db.models import When"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "BooleanField",
+    "Case",
+    "Value",
+    "When",
+    "queryset.annotate"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "219",
+    "driver": "from pretalx.submission.domain.queries.submission import annotate_requires_signup; annotate_requires_signup(...)",
+    "stub_count": 4,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Case, When, Value, BooleanField | gọi trên tham số đầu vào (driver truyền đối tượng giả): queryset.annotate"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_378_annotate_requires_signup.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_378_annotate_requires_signup.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_378_annotate_requires_signup.py"
+  }
+}

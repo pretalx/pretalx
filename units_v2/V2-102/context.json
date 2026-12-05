@@ -1,0 +1,63 @@
+{
+  "uid": "V2-102",
+  "qualified_name": "FormFlowStep.get_form",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/base.py",
+  "short_file": "cfp/flow/base.py",
+  "module_import": "pretalx.cfp.flow.base",
+  "line_start": 157,
+  "line_end": 178,
+  "cc": 4,
+  "batch": "",
+  "signature": "def get_form(self, from_storage=False)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FormFlowStep",
+    "bases": [
+      "TemplateFlowStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_annotate_stored_filenames",
+    "_is_cleared",
+    "form_class",
+    "get_files",
+    "get_form_data",
+    "get_form_initial",
+    "get_form_kwargs",
+    "request"
+  ],
+  "calls_made": [
+    "(stored_files or {}).items",
+    "self._annotate_stored_filenames",
+    "self._is_cleared",
+    "self.form_class",
+    "self.get_files",
+    "self.get_form_data",
+    "self.get_form_initial",
+    "self.get_form_kwargs",
+    "self.request.FILES.copy"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "159,171,172",
+    "driver": "from pretalx.cfp.flow.base import FormFlowStep; FormFlowStep.get_form(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.get_files, self._annotate_stored_filenames, self.get_form_data, self.form_class, self.request.FILES.copy, self.get_form_kwargs, … (+2)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_102_FormFlowStep_get_form.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_102_FormFlowStep_get_form.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_102_FormFlowStep_get_form.py"
+  }
+}

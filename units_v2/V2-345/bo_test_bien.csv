@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U290-BB-05,TeamMemberDelete.post,src/pretalx/orga/views/organiser.py,Biên,warnings: 1,"check_access_permissions trả [('code','w1')]",POST xóa m,1 messages.warning 'w1'; success; redirect,Đúng như kết quả mong đợi,Pass
+U290-BB-06,TeamMemberDelete.post,src/pretalx/orga/views/organiser.py,Cận biên,warnings: 2,"trả [('c1','w1'),('c2','w2')]",POST xóa m,"2 messages.warning 'w1','w2' theo thứ tự",Đúng như kết quả mong đợi,Pass

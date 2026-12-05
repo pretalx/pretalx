@@ -1,0 +1,54 @@
+{
+  "uid": "V2-136",
+  "qualified_name": "ScheduleViewSet.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/schedule.py",
+  "short_file": "api/views/schedule.py",
+  "module_import": "pretalx.api.views.schedule",
+  "line_start": 98,
+  "line_end": 106,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleViewSet",
+    "bases": [
+      "PretalxViewSetMixin",
+      "viewsets.ReadOnlyModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "queryset",
+    "request"
+  ],
+  "calls_made": [
+    "self.event.schedules.all",
+    "self.event.schedules.filter",
+    "self.request.user.has_perm"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "99,104",
+    "driver": "from pretalx.api.views.schedule import ScheduleViewSet; ScheduleViewSet.get_queryset(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.request.user.has_perm, self.event.schedules.filter, self.event.schedules.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_136_ScheduleViewSet_get_queryset.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_136_ScheduleViewSet_get_queryset.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_136_ScheduleViewSet_get_queryset.py"
+  }
+}

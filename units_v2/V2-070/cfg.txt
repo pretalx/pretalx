@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L140: if extra_field not in self.extra_flex_field_config["expand"][0]:   đúng → 2   sai → 3
+2   L141: return None   → EXIT
+3   L143: if extra_field not in self._extra_flex_field_serializers:   đúng → 4   sai → 9
+4   L144–148: klass, settings = self.Meta.extra_expandable… … settings["parent"] = self   → 5
+5   L149: for key, value in self.extra_flex_field_config.items():   lặp → 6   thoát vòng lặp → 8
+6   L150: if value[1] and extra_field in value[1]:   sai → 5   đúng → 7
+7   L151: settings[key] = value[1][extra_field]   → 5
+8   L152: self._extra_flex_field_serializers[extra_field] = serializer_class(   → 9
+9   L155: return self._extra_flex_field_serializers[extra_field]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L140→L141 (Đúng)
+  2. L140→L143 (Sai)
+  3. L143→L144 (Đúng)
+  4. L143→L155 (Sai)
+  5. L149→L150 (lặp)
+  6. L149→L152 (thoát vòng lặp)
+  7. L150→L149 (Sai)
+  8. L150→L151 (Đúng)

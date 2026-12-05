@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L18: if not any(data.get(field) for field in TEAM_PERMISSION_FIELDS):   đúng → 2   sai → EXIT
+2   L19: raise ValidationError(_("Please pick at least one permission for this team!"))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L18→L19 (Đúng)
+  2. L18→thoát hàm (Sai)

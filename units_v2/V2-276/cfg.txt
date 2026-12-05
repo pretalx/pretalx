@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L495–496: url_name = f"{self.url_name}.{action}" … if self.namespace:   đúng → 2   sai → 3
+2   L497: url_name = f"{self.namespace}:{url_name}"   → 3
+3   L498: return reverse(url_name, kwargs=self.get_reverse_kwargs(action, instance))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L496→L497 (Đúng)
+  2. L496→L498 (Sai)

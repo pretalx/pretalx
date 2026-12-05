@@ -1,0 +1,47 @@
+{
+  "uid": "V2-012",
+  "qualified_name": "talk_card",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 41,
+  "line_end": 108,
+  "cc": 10,
+  "batch": "",
+  "signature": "def talk_card(talk, col_width)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from itertools import repeat",
+    "from pretalx.common.text.xml import strip_control_characters",
+    "import textwrap"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "' '.join",
+    "len",
+    "repeat",
+    "str",
+    "strip_control_characters",
+    "textwrap.wrap"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U039",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 10,
+    "decision_lines": "54,74,77,80,83,84,93,101,107",
+    "driver": "from pretalx.agenda.views.ascii import talk_card; talk_card(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): strip_control_characters"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_012_talk_card.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_012_talk_card.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_012_talk_card.py"
+  }
+}

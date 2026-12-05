@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L171: result = []   → 2
+2   L172: for endpoint in ENDPOINTS:   lặp → 3   thoát vòng lặp → 5
+3   L173–174: permissions = self.endpoints.get(endpoint, [… … if permissions:   sai → 2   đúng → 4
+4   L175–180: permission_labels = [ … result.append((f"/{endpoint}", permission_la…   → 2
+5   L181: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L172→L173 (lặp)
+  2. L172→L181 (thoát vòng lặp)
+  3. L174→L172 (Sai)
+  4. L174→L175 (Đúng)

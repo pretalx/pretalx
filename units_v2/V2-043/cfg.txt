@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 10, E = 14, V(G) = 6)
+
+START → 1
+1   L116–117: super().__init__(*args, **kwargs) … if self.event:   đúng → 2   sai → EXIT
+2   L118: for field in ("avatar", "availabilities"):   lặp → 3   thoát vòng lặp → EXIT
+3   L119: if field not in self.fields:   đúng → 4   sai → 5
+4   L120: continue   → 2
+5   L121: if not getattr(self.event.cfp, f"request_{field}"):   đúng → 6   sai → 7
+6   L122: self.fields.pop(field, None)   → 2
+7   L123: elif getattr(self.event.cfp, f"require_{field}"):   sai → 2   đúng → 8
+8   L124: self.fields[field].required = True   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L117→L118 (Đúng)
+  2. L117→thoát hàm (Sai)
+  3. L118→L119 (lặp)
+  4. L118→thoát hàm (thoát vòng lặp)
+  5. L119→L120 (Đúng)
+  6. L119→L121 (Sai)
+  7. L121→L122 (Đúng)
+  8. L121→L123 (Sai)
+  9. L123→L118 (Sai)
+  10. L123→L124 (Đúng)

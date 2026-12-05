@@ -1,0 +1,72 @@
+{
+  "uid": "V2-007",
+  "qualified_name": "ProfilePictureField.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 291,
+  "line_end": 350,
+  "cc": 12,
+  "batch": "",
+  "signature": "def clean(self, value, initial=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfilePictureField",
+    "bases": [
+      "FileField"
+    ],
+    "init_signature": "def __init__(self, *args, user=None, current_picture=None, upload_only=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.forms import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pathlib import Path",
+    "from pretalx.common.files import IMAGE_EXTENSIONS",
+    "from pretalx.common.image import validate_image",
+    "from pretalx.person.models import ProfilePicture"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "ALLOWED_TYPES",
+    "MAX_SIZE",
+    "current_picture",
+    "required",
+    "upload_only",
+    "user"
+  ],
+  "calls_made": [
+    "Path",
+    "Path(file.name).suffix.lower",
+    "ProfilePicture.objects.get",
+    "ValidationError",
+    "_",
+    "_('Please do not upload files larger than {size}!').format",
+    "action.startswith",
+    "int",
+    "isinstance",
+    "len",
+    "validate_image",
+    "value.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U041",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 12,
+    "decision_lines": "292,298,299,305,306,312,313,329,330,337,342",
+    "driver": "from pretalx.common.forms.fields import ProfilePictureField; ProfilePictureField.clean(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): validate_image | truy cập CSDL qua ORM/transaction (thay bằng stub): ProfilePicture.objects.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): value.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_007_ProfilePictureField_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_007_ProfilePictureField_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_007_ProfilePictureField_clean.py"
+  }
+}

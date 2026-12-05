@@ -1,0 +1,52 @@
+{
+  "uid": "V2-069",
+  "qualified_name": "V1SubmitterAccessCodeSerializer.update",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/access_code.py",
+  "short_file": "api/serializers/access_code.py",
+  "module_import": "pretalx.api.serializers.access_code",
+  "line_start": 132,
+  "line_end": 144,
+  "cc": 5,
+  "batch": "",
+  "signature": "def update(self, instance, validated_data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "V1SubmitterAccessCodeSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "initial_data"
+  ],
+  "calls_made": [
+    "instance.submission_types.clear",
+    "instance.submission_types.set",
+    "instance.tracks.clear",
+    "instance.tracks.set",
+    "super",
+    "super().update",
+    "validated_data.pop"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "136,138,140,142",
+    "driver": "from pretalx.api.serializers.access_code import V1SubmitterAccessCodeSerializer; V1SubmitterAccessCodeSerializer.update(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().update | gọi trên tham số đầu vào (driver truyền đối tượng giả): validated_data.pop, instance.tracks.set, instance.submission_types.set, instance.tracks.clear, instance.submission_types.clear"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_069_V1SubmitterAccessCodeSerializer_update.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_069_V1SubmitterAccessCodeSerializer_update.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_069_V1SubmitterAccessCodeSerializer_update.py"
+  }
+}

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L13–14: show_featured = event.get_feature_flag("show… … if not event.is_public or show_featured == "…   đúng → 2   sai → 3
+2   L15: return False   → EXIT
+3   L16: if show_featured == "always":   đúng → 4   sai → 5
+4   L17: return True   → EXIT
+5   L18: return (not is_agenda_visible(user, event)) or not event.current_schedule   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L14→L15 (Đúng)
+  2. L14→L16 (Sai)
+  3. L16→L17 (Đúng)
+  4. L16→L18 (Sai)

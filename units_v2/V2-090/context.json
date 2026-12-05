@@ -1,0 +1,57 @@
+{
+  "uid": "V2-090",
+  "qualified_name": "shred_speaker_profile",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/profile.py",
+  "short_file": "person/domain/profile.py",
+  "module_import": "pretalx.person.domain.profile",
+  "line_start": 124,
+  "line_end": 146,
+  "cc": 5,
+  "batch": "",
+  "signature": "def shred_speaker_profile(profile, *, user=None)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "Delete a submission-less speaker profile.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValueError",
+    "answer.delete",
+    "event.log_action",
+    "picture.save",
+    "profile.answers.select_related",
+    "profile.delete",
+    "profile.feedback.all",
+    "profile.feedback.all().delete",
+    "profile.get_display_name",
+    "profile.logged_actions",
+    "profile.logged_actions().delete",
+    "profile.mails.all",
+    "profile.mails.all().delete",
+    "profile.submissions.exists"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "126,128,138,142",
+    "driver": "from pretalx.person.domain.profile import shred_speaker_profile; shred_speaker_profile(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): profile.submissions.exists, profile.mails.all().delete, profile.answers.select_related, profile.feedback.all().delete, profile.logged_actions().delete, profile.delete, … (+4)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_090_shred_speaker_profile.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_090_shred_speaker_profile.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_090_shred_speaker_profile.py"
+  }
+}

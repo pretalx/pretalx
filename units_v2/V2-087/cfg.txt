@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 9, E = 12, V(G) = 5)
+
+START → 1
+1   L462–465: kwargs = super().get_form_kwargs() … if "template" in self.request.GET:   đúng → 2   sai → 4
+2   L466–469: template = MailTemplate.objects.filter( … if template:   đúng → 3   sai → 4
+3   L470–473: initial["subject"] = template.subject … initial["bcc"] = template.bcc   → 4
+4   L474: for key in self.form_class.base_fields:   lặp → 5   thoát vòng lặp → 7
+5   L475: if key in self.request.GET:   sai → 4   đúng → 6
+6   L476: initial[key] = self.request.GET.get(key)   → 4
+7   L477–481: kwargs["initial"] = initial … return kwargs   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L465→L466 (Đúng)
+  2. L465→L474 (Sai)
+  3. L469→L470 (Đúng)
+  4. L469→L474 (Sai)
+  5. L474→L475 (lặp)
+  6. L474→L477 (thoát vòng lặp)
+  7. L475→L474 (Sai)
+  8. L475→L476 (Đúng)

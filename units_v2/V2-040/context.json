@@ -1,0 +1,68 @@
+{
+  "uid": "V2-040",
+  "qualified_name": "User.get_events_with_any_permission",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/user.py",
+  "short_file": "person/models/user.py",
+  "module_import": "pretalx.person.models.user",
+  "line_start": 289,
+  "line_end": 311,
+  "cc": 7,
+  "batch": "",
+  "signature": "def get_events_with_any_permission(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "User",
+    "bases": [
+      "ProfilePictureMixin",
+      "PermissionsMixin",
+      "RulesModelMixin",
+      "GenerateCode",
+      "LogMixin",
+      "FileCleanupMixin",
+      "AbstractBaseUser"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.db import models",
+    "from pretalx.event.models import Event"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "is_administrator",
+    "teams"
+  ],
+  "calls_made": [
+    "Event.objects.all",
+    "Event.objects.filter",
+    "events.values",
+    "getattr",
+    "models.Q",
+    "self.teams.all",
+    "self.teams.filter",
+    "self.teams.filter(all_events=True).values_list",
+    "self.teams.values_list",
+    "team.limit_events.all",
+    "team.organiser.events.all"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "290,293,295,296,297,300",
+    "driver": "from pretalx.person.models.user import User; User.get_events_with_any_permission(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Event.objects.filter, Event.objects.all, models.Q | phương thức/thuộc tính của self/cls (đối tượng giả): self.teams.all, self.teams.filter(all_events=True).values_list, self.teams.values_list, self.teams.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_040_User_get_events_with_any_permission.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_040_User_get_events_with_any_permission.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_040_User_get_events_with_any_permission.py"
+  }
+}

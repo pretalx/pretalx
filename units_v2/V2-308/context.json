@@ -1,0 +1,59 @@
+{
+  "uid": "V2-308",
+  "qualified_name": "ReviewerForProposalForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/forms/review.py",
+  "short_file": "orga/forms/review.py",
+  "module_import": "pretalx.orga.forms.review",
+  "line_start": 82,
+  "line_end": 96,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewerForProposalForm",
+    "bases": [
+      "ReviewAssignmentForm"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from pretalx.common.forms.widgets import EnhancedSelectMultiple"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_review_choices_by_track",
+    "fields",
+    "get_review_choices_by_track",
+    "review_mapping",
+    "submissions"
+  ],
+  "calls_made": [
+    "forms.MultipleChoiceField",
+    "self.get_review_choices_by_track",
+    "self.review_mapping['submission_to_assigned_reviewers'].get",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "85",
+    "driver": "from pretalx.orga.forms.review import ReviewerForProposalForm; ReviewerForProposalForm.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.review_mapping['submission_to_assigned_reviewers'].get, self.get_review_choices_by_track"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_308_ReviewerForProposalForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_308_ReviewerForProposalForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_308_ReviewerForProposalForm___init.py"
+  }
+}

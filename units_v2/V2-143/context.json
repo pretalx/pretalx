@@ -1,0 +1,48 @@
+{
+  "uid": "V2-143",
+  "qualified_name": "check_admin_email",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/checks.py",
+  "short_file": "common/checks.py",
+  "module_import": "pretalx.common.checks",
+  "line_start": 103,
+  "line_end": 115,
+  "cc": 3,
+  "batch": "",
+  "signature": "def check_admin_email(app_configs, **kwargs)",
+  "decorators": [
+    "register(deploy=True)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.checks import CheckMessage",
+    "from django.core.checks import INFO",
+    "from django.core.checks import register"
+  ],
+  "module_symbols_referenced": {
+    "CONFIG_HINT": "CONFIG_HINT = 'https://docs.pretalx.org/administrator/configure/'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "CheckMessage",
+    "register"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U266",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "104,106",
+    "driver": "from pretalx.common.checks import check_admin_email; check_admin_email(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_143_check_admin_email.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_143_check_admin_email.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_143_check_admin_email.py"
+  }
+}

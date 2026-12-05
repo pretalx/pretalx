@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L198–201: context = super().get_context(name, value, a… … if widget_id:   đúng → 2   sai → 4
+2   L202: for subwidget, suffix in zip(   lặp → 3   thoát vòng lặp → 4
+3   L205: subwidget["attrs"]["id"] = f"{widget_id}{suffix}"   → 2
+4   L206: return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L201→L202 (Đúng)
+  2. L201→L206 (Sai)
+  3. L202→L205 (lặp)
+  4. L202→L206 (thoát vòng lặp)

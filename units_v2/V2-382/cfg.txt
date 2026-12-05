@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L25: with transaction.atomic():   → 2
+2   L27: for answer in review.answers.all():   lặp → 3   thoát vòng lặp → 4
+3   L28: answer.delete(skip_log=True)   → 2
+4   L29: review.delete(log_kwargs={"person": person, "orga": True})   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L27→L28 (lặp)
+  2. L27→L29 (thoát vòng lặp)

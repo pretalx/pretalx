@@ -1,0 +1,46 @@
+{
+  "uid": "V2-294",
+  "qualified_name": "validate_event_slug_permitted",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/models/event.py",
+  "short_file": "event/models/event.py",
+  "module_import": "pretalx.event.models.event",
+  "line_start": 57,
+  "line_end": 86,
+  "cc": 2,
+  "batch": "",
+  "signature": "def validate_event_slug_permitted(value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "_('Invalid event slug – this slug is reserved: {value}.').f…",
+    "value.lower"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "79",
+    "driver": "from pretalx.event.models.event import validate_event_slug_permitted; validate_event_slug_permitted(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): value.lower"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_294_validate_event_slug_permitted.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_294_validate_event_slug_permitted.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_294_validate_event_slug_permitted.py"
+  }
+}

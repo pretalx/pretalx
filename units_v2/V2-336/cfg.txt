@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L651–653: stored = self.storage.get_step_data("localis… … if tz:   đúng → 2   sai → 3
+2   L654–655: with suppress(KeyError, ValueError): … timezone.activate(tz)   → 3
+3   L656: return super().post(*args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L653→L654 (Đúng)
+  2. L653→L656 (Sai)

@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L709–710: action = self.request.POST.get("review_submi… … if action == "save":   đúng → 2   sai → 3
+2   L711: return self.submission.orga_urls.reviews   → EXIT
+3   L714–720: key = f"{self.request.event.slug}_ignored_re… … if not next_submission:   đúng → 4   sai → 7
+4   L725–726: new_ignored = [self.submission.pk] if action… … if set(new_ignored) != set(ignored_submissio…   đúng → 5   sai → 6
+5   L727: next_submission = unreviewed.exclude(pk__in=new_ignored).first()   → 6
+6   L728: ignored_submissions = new_ignored   → 7
+7   L729–730: self.request.session[key] = ignored_submissi… … if next_submission:   đúng → 8   sai → 9
+8   L731: return next_submission.orga_urls.reviews   → EXIT
+9   L732–733: messages.success(self.request, _("You have n… … return self.request.event.orga_urls.reviews   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L710→L711 (Đúng)
+  2. L710→L714 (Sai)
+  3. L720→L725 (Đúng)
+  4. L720→L729 (Sai)
+  5. L726→L727 (Đúng)
+  6. L726→L728 (Sai)
+  7. L730→L731 (Đúng)
+  8. L730→L732 (Sai)

@@ -1,0 +1,73 @@
+{
+  "uid": "V2-024",
+  "qualified_name": "CfPEditorField.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 1301,
+  "line_end": 1345,
+  "cc": 8,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPEditorField",
+    "bases": [
+      "CfPEditorMixin",
+      "EventPermissionRequired",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django.shortcuts import render",
+    "from pretalx.common.text.serialize import serialize_i18n",
+    "from pretalx.orga.forms.cfp import CfPFieldConfigForm",
+    "from pretalx.submission.models.cfp import default_fields"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "field_key",
+    "field_label",
+    "flow",
+    "get_step_context",
+    "step_id"
+  ],
+  "calls_made": [
+    "CfPFieldConfigForm",
+    "cfp.save",
+    "default_fields",
+    "default_fields().get",
+    "default_fields().get(self.field_key, {}).copy",
+    "form.cleaned_data.get",
+    "form.is_valid",
+    "render",
+    "self.flow.update_field_config",
+    "self.get_step_context",
+    "serialize_i18n"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "1307,1316,1321,1325,1329,1331,1333",
+    "driver": "from pretalx.orga.views.cfp import CfPEditorField; CfPEditorField.post(self_gia, ...)",
+    "stub_count": 6,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): CfPFieldConfigForm, serialize_i18n, default_fields().get(self.field_key, {}).copy, default_fields().get, default_fields | truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.flow.update_field_config, self.get_step_context"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_024_CfPEditorField_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_024_CfPEditorField_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_024_CfPEditorField_post.py"
+  }
+}

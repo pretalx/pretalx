@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L280–281: schedule = self.get_object() … data = ScheduleData(   → 2
+2   L287: for date in data:   lặp → 3   thoát vòng lặp → 4
+3   L288–291: rooms = date.pop("rooms") … date["talks"] = talks   → 2
+4   L292: return {"data": list(data)}   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L287→L288 (lặp)
+  2. L287→L292 (thoát vòng lặp)

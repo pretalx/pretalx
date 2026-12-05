@@ -1,0 +1,97 @@
+{
+  "uid": "U024",
+  "qualified_name": "check_access_permissions",
+  "source_file": "src/pretalx/event/validators/organiser.py",
+  "line_start": 9,
+  "line_end": 74,
+  "cc": 19,
+  "batch": "mail_event",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U024_check_access_permissions.py",
+    "total": 5,
+    "passed": 5,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U024-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U024_check_access_permissions.py",
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U024-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U024-BB-09",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U024_check_access_permissions.py",
+    "nodes": 16,
+    "edges": 22,
+    "vg": 8,
+    "c2_branches_covered": 14,
+    "c2_branches_total": 14,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "chay_test_ps1": "reports/whitebox/units/U024_check_access_permissions/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U024_check_access_permissions/README.md"
+  },
+  "v2_uid": "V2-022",
+  "legacy_uid": "U024",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_022_check_access_permissions.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_022_check_access_permissions.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_022_check_access_permissions.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 14,
+    "total_arcs": 14,
+    "c2_pct": 100.0
+  }
+}

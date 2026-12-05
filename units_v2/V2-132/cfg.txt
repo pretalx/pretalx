@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L123: if key in data:   đúng → 2   sai → 3
+2   L124: return data[key]   → EXIT
+3   L125: if self.instance:   đúng → 4   sai → EXIT
+4   L126: return getattr(self.instance, key, None)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L123→L124 (Đúng)
+  2. L123→L125 (Sai)
+  3. L125→L126 (Đúng)
+  4. L125→thoát hàm (Sai)

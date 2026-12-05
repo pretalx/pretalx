@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L96: order_keys = []   → 2
+2   L97: for plain_field, func in self.order_function_lookup.items():   lặp → 3   thoát vòng lặp → 6
+3   L98–100: annotation_key = f"_sort_{plain_field.replac… … if descending:   đúng → 4   sai → 5
+4   L101: annotation_key = f"-{annotation_key}"   → 5
+5   L102: order_keys.append(annotation_key)   → 2
+6   L103: return queryset, order_keys   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L97→L103 (thoát vòng lặp)
+  2. L97→L98 (lặp)
+  3. L100→L101 (Đúng)
+  4. L100→L102 (Sai)

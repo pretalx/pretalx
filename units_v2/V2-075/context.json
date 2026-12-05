@@ -1,0 +1,57 @@
+{
+  "uid": "V2-075",
+  "qualified_name": "GenerateCode.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 358,
+  "line_end": 377,
+  "cc": 5,
+  "batch": "",
+  "signature": "def save(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "GenerateCode",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import IntegrityError",
+    "from django.db import transaction"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "assign_code",
+    "code_property"
+  ],
+  "calls_made": [
+    "getattr",
+    "range",
+    "self.assign_code",
+    "setattr",
+    "super",
+    "super().save",
+    "transaction.atomic",
+    "{self.code_property}.union"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "359,363,375",
+    "driver": "from pretalx.common.models.mixins import GenerateCode; GenerateCode.save(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | phương thức lớp cha qua super() (thay bằng stub): super().save | phương thức/thuộc tính của self/cls (đối tượng giả): self.assign_code"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_075_GenerateCode_save.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_075_GenerateCode_save.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_075_GenerateCode_save.py"
+  }
+}

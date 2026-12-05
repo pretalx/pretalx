@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L97: if self.request.method not in SAFE_METHODS:   đúng → 2   sai → 3
+2   L98: return ReviewWriteSerializer   → EXIT
+3   L99: return ReviewSerializer   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L97→L98 (Đúng)
+  2. L97→L99 (Sai)

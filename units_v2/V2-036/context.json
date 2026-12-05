@@ -1,0 +1,90 @@
+{
+  "uid": "V2-036",
+  "qualified_name": "EventDashboardView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/dashboard.py",
+  "short_file": "orga/views/dashboard.py",
+  "module_import": "pretalx.orga.views.dashboard",
+  "line_start": 314,
+  "line_end": 466,
+  "cc": 7,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventDashboardView",
+    "bases": [
+      "EventPermissionRequired",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.timezone import now",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django.utils.translation import ngettext_lazy",
+    "from pretalx.event.domain.event import activation_blockers",
+    "from pretalx.mail.enums import QueuedMailStates",
+    "from pretalx.person.domain.queries.profile import submitters_for_event",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_attention_items",
+    "get_cfp_tiles",
+    "get_plugin_tiles",
+    "get_review_tiles",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "_now.date",
+    "activation_blockers",
+    "event.queued_mails.filter",
+    "event.queued_mails.filter(state=QueuedMailStates.SENT).count",
+    "event.speakers.count",
+    "event.submissions.count",
+    "event.submissions.filter",
+    "event.submissions.filter(pending_state__isnull=False).count",
+    "event.submissions.filter(state=SubmissionStates.ACCEPTED).c…",
+    "event.submissions.filter(state=SubmissionStates.CONFIRMED).…",
+    "event.submissions.filter(state=SubmissionStates.REJECTED).c…",
+    "event.talks.count",
+    "ngettext_lazy",
+    "now",
+    "result['tiles'].append",
+    "result['tiles'].sort",
+    "self.get_attention_items",
+    "self.get_cfp_tiles",
+    "self.get_plugin_tiles",
+    "self.get_review_tiles",
+    "self.request.user.has_perm",
+    "submitters_for_event",
+    "submitters_for_event(event, include_bare=True).count",
+    "super",
+    "super().get_context_data",
+    "tile.get"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U065",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "332,343,354,372,400,426",
+    "driver": "from pretalx.orga.views.dashboard import EventDashboardView; EventDashboardView.get_context_data(self_gia, ...)",
+    "stub_count": 4,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): submitters_for_event(event, include_bare=True).count, activation_blockers, submitters_for_event | phương thức lớp cha qua super() (thay bằng stub): super().get_context_data | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.user.has_perm, self.get_cfp_tiles, self.get_review_tiles, self.get_plugin_tiles, self.get_attention_items"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_036_EventDashboardView_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_036_EventDashboardView_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_036_EventDashboardView_get_context_data.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L627–629: track = self.track … if track:   đúng → 2   sai → 3
+2   L630: track_filter |= models.Q(limit_tracks__in=[track])   → 3
+3   L631: return self.event.score_categories.filter(track_filter, active=True).order_by(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L629→L630 (Đúng)
+  2. L629→L631 (Sai)

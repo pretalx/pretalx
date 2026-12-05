@@ -1,0 +1,52 @@
+{
+  "uid": "V2-251",
+  "qualified_name": "ActivityLog.detail_url",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/models/log.py",
+  "short_file": "common/models/log.py",
+  "module_import": "pretalx.common.models.log",
+  "line_start": 106,
+  "line_end": 112,
+  "cc": 2,
+  "batch": "",
+  "signature": "def detail_url(self) -> str",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActivityLog",
+    "bases": [
+      "models.Model"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.urls import reverse",
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "pk"
+  ],
+  "calls_made": [
+    "reverse"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "107",
+    "driver": "from pretalx.common.models.log import ActivityLog; ActivityLog.detail_url(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_251_ActivityLog_detail_url.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_251_ActivityLog_detail_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_251_ActivityLog_detail_url.py"
+  }
+}

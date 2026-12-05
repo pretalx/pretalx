@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L102–105: with transaction.atomic(): … if not signup:   đúng → 2   sai → 3
+2   L106: return None   → EXIT
+3   L107–110: signup.state = AttendeeSignupStates.CANCELED … return signup   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L105→L106 (Đúng)
+  2. L105→L107 (Sai)

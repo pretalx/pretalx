@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L267–268: super().clean() … if self.start and self.end and self.start > …   đúng → 2   sai → EXIT
+2   L269: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L268→L269 (Đúng)
+  2. L268→thoát hàm (Sai)

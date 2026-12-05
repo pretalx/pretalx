@@ -1,0 +1,50 @@
+{
+  "uid": "V2-309",
+  "qualified_name": "RemoveSpeakerForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 45,
+  "line_end": 48,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, can_delete_profile=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RemoveSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, can_delete_profile=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "fields"
+  ],
+  "calls_made": [
+    "self.fields.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U358",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "47",
+    "driver": "from pretalx.orga.forms.submission import RemoveSpeakerForm; RemoveSpeakerForm.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.fields.pop"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_309_RemoveSpeakerForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_309_RemoveSpeakerForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_309_RemoveSpeakerForm___init.py"
+  }
+}

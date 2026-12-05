@@ -1,0 +1,53 @@
+{
+  "uid": "V2-205",
+  "qualified_name": "ScheduleNoJsView.get_schedule_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/schedule.py",
+  "short_file": "agenda/views/schedule.py",
+  "module_import": "pretalx.agenda.views.schedule",
+  "line_start": 279,
+  "line_end": 292,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_schedule_data(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleNoJsView",
+    "bases": [
+      "ScheduleView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.schedule.interfaces.exporters import ScheduleData"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_object"
+  ],
+  "calls_made": [
+    "ScheduleData",
+    "date.pop",
+    "list",
+    "room.get",
+    "self.get_object",
+    "talks.sort"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "287",
+    "driver": "from pretalx.agenda.views.schedule import ScheduleNoJsView; ScheduleNoJsView.get_schedule_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): ScheduleData | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_object"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_205_ScheduleNoJsView_get_schedule_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_205_ScheduleNoJsView_get_schedule_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_205_ScheduleNoJsView_get_schedule_data.py"
+  }
+}

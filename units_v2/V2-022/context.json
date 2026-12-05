@@ -1,0 +1,58 @@
+{
+  "uid": "V2-022",
+  "qualified_name": "check_access_permissions",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/validators/organiser.py",
+  "short_file": "event/validators/organiser.py",
+  "module_import": "pretalx.event.validators.organiser",
+  "line_start": 9,
+  "line_end": 74,
+  "cc": 8,
+  "batch": "",
+  "signature": "def check_access_permissions(organiser, exclude_team=None)",
+  "decorators": [],
+  "docstring": "Validate that an organiser still has the required team coverage.\n\nRun inside a transaction after any team or permission change. Raises if\ncoverage is broken, returns a list of ``(code, message)`` warnings for\nsofter issues that should be surfaced but not block the change.\n\nPass ``exclude_team`` to dry-run the deletion of that team.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.db.models import Count",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Count",
+    "ValidationError",
+    "_",
+    "list",
+    "organiser.events.all",
+    "organiser.teams.all",
+    "organiser.teams.all().annotate",
+    "organiser.teams.all().annotate(member_count=Count('members'…",
+    "qs.exclude",
+    "str",
+    "str(_('Nobody on your teams has the permissions to change s…",
+    "str(_('There must be at least one team with access to every…",
+    "t.limit_events.all",
+    "warnings.append"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U024",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "25,28,34,41,51,55,63",
+    "driver": "from pretalx.event.validators.organiser import check_access_permissions; check_access_permissions(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Count | gọi trên tham số đầu vào (driver truyền đối tượng giả): organiser.teams.all().annotate(member_count=Count('members'…, organiser.events.all, organiser.teams.all().annotate, organiser.teams.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_022_check_access_permissions.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_022_check_access_permissions.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_022_check_access_permissions.py"
+  }
+}

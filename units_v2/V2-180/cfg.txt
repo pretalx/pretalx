@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L91: if instance:   đúng → 2   sai → 3
+2   L92: return (   → EXIT
+3   L96: if self.action == "create":   đúng → 4   sai → 5
+4   L97: return _("New team")   → EXIT
+5   L98: return _("Teams")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L91→L92 (Đúng)
+  2. L91→L96 (Sai)
+  3. L96→L97 (Đúng)
+  4. L96→L98 (Sai)

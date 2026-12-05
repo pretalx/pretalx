@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L179–183: old_obj = obj.__class__.objects.get(pk=obj.p… … if old_data.get("custom_css") != new_data.ge…   đúng → 2   sai → 3
+2   L184–185: old_data["custom_css"] = custom_css_text(old… … new_data["custom_css"] = custom_css_text(obj…   → 3
+3   L186–189: log = obj.log_action( … if force and not log:   đúng → 4   sai → EXIT
+4   L190: obj.log_action(action, person=person, orga=True)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L183→L184 (Đúng)
+  2. L183→L186 (Sai)
+  3. L189→L190 (Đúng)
+  4. L189→thoát hàm (Sai)

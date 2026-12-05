@@ -1,0 +1,45 @@
+{
+  "uid": "V2-072",
+  "qualified_name": "parse_attributes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/components.py",
+  "short_file": "common/components.py",
+  "module_import": "pretalx.common.components",
+  "line_start": 91,
+  "line_end": 113,
+  "cc": 5,
+  "batch": "",
+  "signature": "def parse_attributes(parser, token, props, slots=())",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.template.base import TemplateSyntaxError"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "TemplateSyntaxError",
+    "bit.partition",
+    "parser.compile_filter",
+    "sorted",
+    "token.split_contents"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U131",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "95,97,101,108",
+    "driver": "from pretalx.common.components import parse_attributes; parse_attributes(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): token.split_contents, parser.compile_filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_072_parse_attributes.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_072_parse_attributes.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_072_parse_attributes.py"
+  }
+}

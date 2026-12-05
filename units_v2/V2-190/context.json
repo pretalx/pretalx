@@ -1,0 +1,49 @@
+{
+  "uid": "V2-190",
+  "qualified_name": "validate_email_unique",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/validators.py",
+  "short_file": "person/validators.py",
+  "module_import": "pretalx.person.validators",
+  "line_start": 8,
+  "line_end": 27,
+  "cc": 3,
+  "batch": "",
+  "signature": "def validate_email_unique(email, *, exclude_user=None)",
+  "decorators": [],
+  "docstring": "Raise ``ValidationError`` when ``email`` collides with another\nuser's address (case-insensitive).\n\n``exclude_user`` is for the editing case: an unchanged email would\notherwise collide with the caller's own row.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "User.objects.all",
+    "ValidationError",
+    "_",
+    "qs.exclude",
+    "qs.filter",
+    "qs.filter(email__iexact=email).exists"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "18,20",
+    "driver": "from pretalx.person.validators import validate_email_unique; validate_email_unique(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): User.objects.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_190_validate_email_unique.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_190_validate_email_unique.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_190_validate_email_unique.py"
+  }
+}

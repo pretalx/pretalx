@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L570: if not can_delete_submission_type(instance):   đúng → 2   sai → 3
+2   L571: raise serializers.ValidationError(   → EXIT
+3   L574–575: try: … super().perform_destroy(instance)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L570→L571 (Đúng)
+  2. L570→L574 (Sai)

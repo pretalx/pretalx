@@ -1,0 +1,66 @@
+Số điểm rẽ nhánh: 14 (Tổng nhánh C2: 28; N = 35, E = 48, V(G) = 15)
+
+START → 1
+1   L173: log_data = {"merged_code": merged.code, "choices": dict(choices)}   → 2
+2   L175: for field in MERGE_PROFILE_FIELDS:   lặp → 3   thoát vòng lặp → 5
+3   L176: if choices.get(field) == "merged":   sai → 2   đúng → 4
+4   L177: setattr(survivor, field, getattr(merged, field))   → 2
+5   L179: if merged.internal_notes:   đúng → 6   sai → 9
+6   L180–181: log_data["internal_notes_merged"] = True … if survivor.internal_notes:   đúng → 7   sai → 8
+7   L182: survivor.internal_notes = (   → 9
+8   L186: survivor.internal_notes = merged.internal_notes   → 9
+9   L187: if merged.has_arrived and not survivor.has_arrived:   đúng → 10   sai → 11
+10  L188–189: survivor.has_arrived = True … log_data["has_arrived_merged"] = True   → 11
+11  L191–192: discarded_picture = merged.profile_picture … if choices.get("picture") == "merged" and me…   đúng → 12   sai → 13
+12  L193–197: discarded_picture = survivor.profile_picture … adopt_profile_picture(survivor, survivor.use…   → 13
+13  L198: if discarded_picture:   đúng → 14   sai → 15
+14  L200: discarded_picture.save(update_fields=["updated"])   → 15
+15  L202: if choices.get("availability") == "merged":   đúng → 16   sai → 17
+16  L203–204: survivor.availabilities.all().delete() … merged.availabilities.update(person=survivor)   → 18
+17  L206: merged.availabilities.all().delete()   → 18
+18  L208: survivor_answers = {   → 19
+19  L212: for answer in merged.answers.select_related("question", "speaker__event"):   lặp → 20   thoát vòng lặp → 25
+20  L213–215: choice = choices.get(f"question_{answer.ques… … if choice == "merged" or (choice is None and…   đúng → 21   sai → 24
+21  L216: if existing:   đúng → 22   sai → 23
+22  L217: existing.delete()   → 23
+23  L218–219: answer.speaker = survivor … answer.save(update_fields=["speaker"])   → 19
+24  L221: answer.delete()   → 19
+25  L223: survivor_submissions = set(   → 26
+26  L228: for role in SpeakerRole.objects.filter(speaker=merged):   lặp → 27   thoát vòng lặp → 30
+27  L229: if role.submission_id in survivor_submissions:   đúng → 28   sai → 29
+28  L230: role.delete()   → 26
+29  L232–233: role.speaker = survivor … role.save(update_fields=["speaker"])   → 26
+30  L235: merged.feedback.update(speaker=survivor)   → 31
+31  L237: for mail in merged.mails.all():   lặp → 32   thoát vòng lặp → 33
+32  L238–239: mail.to_speakers.add(survivor) … mail.to_speakers.remove(merged)   → 31
+33  L241–244: merged.delete() … return survivor   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L175→L176 (lặp)
+  2. L175→L179 (thoát vòng lặp)
+  3. L176→L175 (Sai)
+  4. L176→L177 (Đúng)
+  5. L179→L180 (Đúng)
+  6. L179→L187 (Sai)
+  7. L181→L182 (Đúng)
+  8. L181→L186 (Sai)
+  9. L187→L188 (Đúng)
+  10. L187→L191 (Sai)
+  11. L192→L193 (Đúng)
+  12. L192→L198 (Sai)
+  13. L198→L200 (Đúng)
+  14. L198→L202 (Sai)
+  15. L202→L203 (Đúng)
+  16. L202→L206 (Sai)
+  17. L212→L213 (lặp)
+  18. L212→L223 (thoát vòng lặp)
+  19. L215→L216 (Đúng)
+  20. L215→L221 (Sai)
+  21. L216→L217 (Đúng)
+  22. L216→L218 (Sai)
+  23. L228→L229 (lặp)
+  24. L228→L235 (thoát vòng lặp)
+  25. L229→L230 (Đúng)
+  26. L229→L232 (Sai)
+  27. L237→L238 (lặp)
+  28. L237→L241 (thoát vòng lặp)

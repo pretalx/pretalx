@@ -1,0 +1,29 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 16, E = 19, V(G) = 6)
+
+START → 1
+1   L55–56: administrators = User.objects.filter(is_admi… … if not administrators:   đúng → 2   sai → 3
+2   L57–62: self.stdout.write( … return None   → EXIT
+3   L63–67: organiser, team = create_organiser_with_team( … case "cfp":   khớp → 4   không khớp → 5
+4   L68: event_start = now() + dt.timedelta(days=35)   → 10
+5   L69: case "review":   khớp → 6   không khớp → 7
+6   L70: event_start = now() + dt.timedelta(days=25)   → 10
+7   L71: case "over":   khớp → 8   không khớp → 9
+8   L72: event_start = now() - dt.timedelta(days=10)   → 10
+9   L73–74: case _: # end_stage == 'schedule' … event_start = now() - dt.timedelta(days=1)   → 10
+10  L75–80: self.bs = self.fake.bs() … with scopes_disabled():
+12  L104: event.save()   → 13
+13  L106: for _ in range(self.fake.random_int(min=2, max=5)):   lặp → 14   thoát vòng lặp → 15
+14  L107: Track.objects.create(   → 13
+15  L112–132: state = "open" if end_stage == "cfp" else "c… … return event   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L56→L57 (Đúng)
+  2. L56→L63 (Sai)
+  3. L67→L68 (khớp)
+  4. L67→L69 (không khớp)
+  5. L69→L70 (khớp)
+  6. L69→L71 (không khớp)
+  7. L71→L72 (khớp)
+  8. L71→L73 (không khớp)
+  9. L106→L107 (lặp)
+  10. L106→L112 (thoát vòng lặp)

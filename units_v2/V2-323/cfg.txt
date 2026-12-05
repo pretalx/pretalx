@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L235–237: user = get_object_or_404(User, code=kwargs["… … if state in (   đúng → 2   sai → 3
+2   L241–242: set_verification_state(user, state, actor=re… … messages.success(request, phrases.base.saved)   → 4
+3   L244: messages.error(request, phrases.base.error_saving_changes)   → 4
+4   L245: return redirect(reverse("orga:admin.user.detail", kwargs={"code": user.code}))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L237→L241 (Đúng)
+  2. L237→L244 (Sai)

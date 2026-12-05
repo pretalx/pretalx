@@ -1,0 +1,40 @@
+{
+  "uid": "V2-184",
+  "qualified_name": "filter_by_accepted_role",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/queries/profile.py",
+  "short_file": "person/domain/queries/profile.py",
+  "module_import": "pretalx.person.domain.queries.profile",
+  "line_start": 155,
+  "line_end": 164,
+  "cc": 3,
+  "batch": "",
+  "signature": "def filter_by_accepted_role(qs, role)",
+  "decorators": [],
+  "docstring": "Filter speakers/users on the ``accepted_submission_count`` annotation.\nThe caller must have annotated ``accepted_submission_count`` first (see\n``annotate_speaker_submission_counts`` / ``annotate_user_submission_counts``).",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "qs.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "160,162",
+    "driver": "from pretalx.person.domain.queries.profile import filter_by_accepted_role; filter_by_accepted_role(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): qs.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_184_filter_by_accepted_role.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_184_filter_by_accepted_role.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_184_filter_by_accepted_role.py"
+  }
+}

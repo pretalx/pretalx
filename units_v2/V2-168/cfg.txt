@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L59: if team.members.filter(email__iexact=email).exists():   đúng → 2   sai → 3
+2   L60: raise ValidationError(_("This user is already a member of the team."))   → EXIT
+3   L61: if team.invites.filter(email__iexact=email).exists():   đúng → 4   sai → 5
+4   L62: raise ValidationError(_("This user has already been invited to the team."))   → EXIT
+5   L63–65: invite = TeamInvite.objects.create(team=team… … return invite   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L59→L60 (Đúng)
+  2. L59→L61 (Sai)
+  3. L61→L62 (Đúng)
+  4. L61→L63 (Sai)

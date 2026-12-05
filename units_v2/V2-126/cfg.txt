@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 13, V(G) = 4)
+
+START → 1
+1   L441–448: super().__init__(*args, **kwargs) … if self.target == QuestionTarget.REVIEWER:   đúng → 2   sai → 3
+2   L449: self.fields.pop("is_visible_to_reviewers")   → 3
+3   L450: if self.target != QuestionTarget.SUBMISSION or not event.has_active_tracks:   đúng → 4   sai → 5
+4   L451: self.fields.pop("tracks")   → 6
+5   L453: self.fields["tracks"].queryset = event.tracks.all()   → 6
+6   L454: if (   đúng → 7   sai → 8
+7   L458: self.fields.pop("submission_types")   → 9
+8   L460: self.fields["submission_types"].queryset = event.submission_types.all()   → 9
+9   L461: self.fields["limit_teams"].queryset = event.teams.all()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L448→L449 (Đúng)
+  2. L448→L450 (Sai)
+  3. L450→L451 (Đúng)
+  4. L450→L453 (Sai)
+  5. L454→L458 (Đúng)
+  6. L454→L460 (Sai)

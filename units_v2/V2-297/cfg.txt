@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L22–23: event = getattr(obj, "event", None) … if not event or not obj or not user or user.…   đúng → 2   sai → 3
+2   L24: return False   → EXIT
+3   L25: return check_team_permission(user, event, "can_change_event_settings")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L23→L24 (Đúng)
+  2. L23→L25 (Sai)

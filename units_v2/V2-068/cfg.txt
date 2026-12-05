@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L112–114: start_end = [end2, start2, start1, end1] … if run1 and (start2 or end2):   đúng → 2   sai → 3
+2   L115: result.append("├")   → 10
+3   L116: elif run2 and (start1 or end1):   đúng → 4   sai → 5
+4   L117: result.append("┤")   → 10
+5   L118: elif any(start_end):   đúng → 6   sai → 7
+6   L119: result.append(get_separator(*map(bool, start_end)))   → 10
+7   L120: elif run1 or run2:   đúng → 8   sai → 9
+8   L121: result.append(UD)   → 10
+9   L123: result.append(fill_char)   → 10
+10  L124: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L114→L115 (Đúng)
+  2. L114→L116 (Sai)
+  3. L116→L117 (Đúng)
+  4. L116→L118 (Sai)
+  5. L118→L119 (Đúng)
+  6. L118→L120 (Sai)
+  7. L120→L121 (Đúng)
+  8. L120→L123 (Sai)

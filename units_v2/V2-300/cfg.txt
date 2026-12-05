@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L46–47: speaker = self._speaker … if speaker is None and event is not None:   đúng → 2   sai → 3
+2   L48: speaker = self.user.get_speaker(event, create=False)   → 3
+3   L49: return (speaker or self.user).get_display_name(allow_empty=allow_empty)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L47→L48 (Đúng)
+  2. L47→L49 (Sai)

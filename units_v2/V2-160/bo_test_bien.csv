@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U207-BB-05,filters_to_querydict,src/pretalx/common/tables/export.py,Biên,list: 0,-,{'state':[]},'state' trong QueryDict với getlist=[],Đúng như kết quả mong đợi,Pass
+U207-BB-06,filters_to_querydict,src/pretalx/common/tables/export.py,Cận biên,list: 1,-,{'state':['a']},getlist('state')=['a'],Đúng như kết quả mong đợi,Pass
+U207-BB-07,filters_to_querydict,src/pretalx/common/tables/export.py,Cận biên,list: 2 (tuple),-,"{'state':(1,2)}","getlist('state')=['1','2']",Đúng như kết quả mong đợi,Pass

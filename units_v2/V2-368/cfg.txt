@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L168–169: name = self.name or (self.user.name if self.… … if name or allow_empty:   đúng → 2   sai → 3
+2   L170: return name or ""   → EXIT
+3   L171: return str(_("Unnamed speaker"))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L169→L170 (Đúng)
+  2. L169→L171 (Sai)

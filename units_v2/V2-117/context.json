@@ -1,0 +1,68 @@
+{
+  "uid": "V2-117",
+  "qualified_name": "ReviewAssignmentForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/forms/review.py",
+  "short_file": "orga/forms/review.py",
+  "module_import": "pretalx.orga.forms.review",
+  "line_start": 36,
+  "line_end": 70,
+  "cc": 4,
+  "batch": "",
+  "signature": "def __init__(self, *args, event=None, review_mapping=None, submissions=None, reviewers=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewAssignmentForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, review_mapping=None, submissions=None, reviewers=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from collections import defaultdict",
+    "from pretalx.event.domain.queries.team import event_reviewer_teams"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "review_mapping",
+    "reviewers",
+    "reviewers_by_track",
+    "submissions"
+  ],
+  "calls_made": [
+    "(reviewers if reviewers is not None else self.event.reviewe…",
+    "(submissions if submissions is not None else self.event.sub…",
+    "defaultdict",
+    "event_reviewer_teams",
+    "event_reviewer_teams(self.event).prefetch_related",
+    "self.event.reviewers.order_by",
+    "self.event.submissions.order_by",
+    "self.reviewers_by_track[None].update",
+    "self.reviewers_by_track[track].update",
+    "super",
+    "super().__init__",
+    "team.limit_tracks.all",
+    "team.limit_tracks.exists",
+    "team.members.all"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U166",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "62,65,66",
+    "driver": "from pretalx.orga.forms.review import ReviewAssignmentForm; ReviewAssignmentForm.__init__(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): event_reviewer_teams(self.event).prefetch_related, event_reviewer_teams | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.reviewers_by_track[None].update, self.event.reviewers.order_by, self.reviewers_by_track[track].update, self.event.submissions.order_by"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_117_ReviewAssignmentForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_117_ReviewAssignmentForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_117_ReviewAssignmentForm___init.py"
+  }
+}

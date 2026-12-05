@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L319: if record.is_managed:   đúng → 2   sai → 3
+2   L320: return _("Managed")   → EXIT
+3   L321: return _("Self-managed")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L319→L320 (Đúng)
+  2. L319→L321 (Sai)

@@ -1,0 +1,41 @@
+{
+  "uid": "V2-380",
+  "qualified_name": "signed_up_submission_codes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "short_file": "submission/domain/queries/submission.py",
+  "module_import": "pretalx.submission.domain.queries.submission",
+  "line_start": 391,
+  "line_end": 398,
+  "cc": 2,
+  "batch": "",
+  "signature": "def signed_up_submission_codes(event, user)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "set",
+    "signed_up_submissions_for_user",
+    "signed_up_submissions_for_user(event, user).values_list",
+    "signed_up_submissions_for_user(event, user).values_list('co…"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "392",
+    "driver": "from pretalx.submission.domain.queries.submission import signed_up_submission_codes; signed_up_submission_codes(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): signed_up_submissions_for_user(event, user).values_list('co…, signed_up_submissions_for_user(event, user).values_list, signed_up_submissions_for_user"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_380_signed_up_submission_codes.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_380_signed_up_submission_codes.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_380_signed_up_submission_codes.py"
+  }
+}

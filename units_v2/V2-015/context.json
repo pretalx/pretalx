@@ -1,0 +1,55 @@
+{
+  "uid": "V2-015",
+  "qualified_name": "AnswerCreateSerializer.validate",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/question.py",
+  "short_file": "api/serializers/question.py",
+  "module_import": "pretalx.api.serializers.question",
+  "line_start": 355,
+  "line_end": 388,
+  "cc": 9,
+  "batch": "",
+  "signature": "def validate(self, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerCreateSerializer",
+    "bases": [
+      "AnswerSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.models import QuestionVariant",
+    "from rest_framework import exceptions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_INPUT_FIELDS",
+    "fields",
+    "get_with_fallback"
+  ],
+  "calls_made": [
+    "exceptions.ValidationError",
+    "self._INPUT_FIELDS.items",
+    "self.get_with_fallback",
+    "super",
+    "super().validate"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 9,
+    "decision_lines": "358,360,366,367,376,380,381,383",
+    "driver": "from pretalx.api.serializers.question import AnswerCreateSerializer; AnswerCreateSerializer.validate(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().validate | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_with_fallback, self._INPUT_FIELDS.items"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_015_AnswerCreateSerializer_validate.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_015_AnswerCreateSerializer_validate.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_015_AnswerCreateSerializer_validate.py"
+  }
+}

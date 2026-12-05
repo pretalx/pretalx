@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 8, E = 8, V(G) = 2)
+
+START → 1
+1   L175–200: target_talk_submissions = self.fake.random_i… … submission_times.extend(   → 2
+2   L207: while len(submission_times) < total_submissions:   đúng → 3   sai → 4
+3   L208: submission_times.append(   → 2
+4   L214–220: talk = self.event.submission_types.get(name_… … submissions = [   → 5
+5   L226: for _ in range(self.fake.random_int(min=5, max=15)):   → EXIT
+6   L229: submission.speakers.add(speaker)   → 5
+
+Danh sách nhánh C2 cần phủ:
+  1. L207→L208 (Đúng)
+  2. L207→L214 (Sai)

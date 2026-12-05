@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L124: if not schedule.event.get_feature_flag("attendee_signup"):   đúng → 2   sai → 3
+2   L125: return   → EXIT
+3   L126–142: scheduled_in_schedule = Q( … apply_signup_capacity_changes(schedule.event…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L124→L125 (Đúng)
+  2. L124→L126 (Sai)

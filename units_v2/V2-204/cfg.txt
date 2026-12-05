@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L99–102: name = self.exporter or kwargs["name"] … if not response:   đúng → 2   sai → 3
+2   L103: raise Http404   → EXIT
+3   L104: return response   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L102→L103 (Đúng)
+  2. L102→L104 (Sai)

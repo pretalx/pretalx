@@ -1,0 +1,62 @@
+{
+  "uid": "V2-323",
+  "qualified_name": "AdminUserVerificationView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/admin.py",
+  "short_file": "orga/views/admin.py",
+  "module_import": "pretalx.orga.views.admin",
+  "line_start": 234,
+  "line_end": 245,
+  "cc": 2,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AdminUserVerificationView",
+    "bases": [
+      "PermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.shortcuts import get_object_or_404",
+    "from django.shortcuts import redirect",
+    "from django.urls import reverse",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.person.domain.verification import set_verification_state",
+    "from pretalx.person.enums import EmailVerificationState",
+    "from pretalx.person.models import User"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "get_object_or_404",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "request.POST.get",
+    "reverse",
+    "set_verification_state"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "237",
+    "driver": "from pretalx.orga.views.admin import AdminUserVerificationView; AdminUserVerificationView.post(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): set_verification_state | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.POST.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_323_AdminUserVerificationView_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_323_AdminUserVerificationView_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_323_AdminUserVerificationView_post.py"
+  }
+}

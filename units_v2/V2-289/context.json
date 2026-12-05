@@ -1,0 +1,51 @@
+{
+  "uid": "V2-289",
+  "qualified_name": "accept_team_invite",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/team.py",
+  "short_file": "event/domain/team.py",
+  "module_import": "pretalx.event.domain.team",
+  "line_start": 69,
+  "line_end": 83,
+  "cc": 2,
+  "batch": "",
+  "signature": "def accept_team_invite(invite, *, user)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.event.models import TeamInvite"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "TeamInvite.objects.select_for_update",
+    "TeamInvite.objects.select_for_update(of=('self',)).with_team",
+    "TeamInvite.objects.select_for_update(of=('self',)).with_tea…",
+    "invite.delete",
+    "team.members.add",
+    "team.organiser.log_action",
+    "team.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "77",
+    "driver": "from pretalx.event.domain.team import accept_team_invite; accept_team_invite(...)",
+    "stub_count": 4,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): TeamInvite.objects.select_for_update(of=('self',)).with_tea…, TeamInvite.objects.select_for_update(of=('self',)).with_team, TeamInvite.objects.select_for_update, @transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): invite.delete"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_289_accept_team_invite.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_289_accept_team_invite.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_289_accept_team_invite.py"
+  }
+}

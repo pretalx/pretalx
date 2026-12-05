@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L359: if getattr(self, self.code_property, None):   đúng → 2   sai → 3
+2   L360: return super().save(*args, **kwargs)   → EXIT
+3   L363: if "update_fields" in kwargs:   đúng → 4   sai → 5
+4   L364: kwargs["update_fields"] = {self.code_property}.union(   → 5
+5   L367: for attempt in range(   nhánh → 6   nhánh → EXIT
+6   L370–373: self.assign_code() … return super().save(*args, **kwargs)   → EXIT
+7   L374–375: except IntegrityError: … if attempt == 2:   đúng → 8   sai → 9
+8   L376: raise   → EXIT
+9   L377: setattr(self, self.code_property, None)   → 5
+
+Danh sách nhánh C2 cần phủ:
+  1. L359→L360 (Đúng)
+  2. L359→L363 (Sai)
+  3. L363→L364 (Đúng)
+  4. L363→L367 (Sai)
+  5. L375→L376 (Đúng)
+  6. L375→L377 (Sai)

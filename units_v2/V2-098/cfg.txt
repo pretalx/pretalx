@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L732: if hasattr(self, "_annotated_signup_status"):   đúng → 2   sai → 3
+2   L733: return self._annotated_signup_status   → EXIT
+3   L734: if not self.event.get_feature_flag("attendee_signup"):   đúng → 4   sai → 5
+4   L735: return None   → EXIT
+5   L736: if not self.requires_signup:   đúng → 6   sai → 7
+6   L737: return None   → EXIT
+7   L738–739: capacity = self.effective_signup_capacity … if capacity is not None and self.confirmed_s…   đúng → 8   sai → 9
+8   L740: return SignupStatus.FULL   → EXIT
+9   L741: return SignupStatus.OPEN   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L732→L733 (Đúng)
+  2. L732→L734 (Sai)
+  3. L734→L735 (Đúng)
+  4. L734→L736 (Sai)
+  5. L736→L737 (Đúng)
+  6. L736→L738 (Sai)
+  7. L739→L740 (Đúng)
+  8. L739→L741 (Sai)

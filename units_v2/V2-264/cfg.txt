@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L36: if not event or not user or not user.pk:   đúng → 2   sai → 3
+2   L37: return []   → EXIT
+3   L38: return questions_for_user(event, user).filter(target=cls.question_target)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L36→L37 (Đúng)
+  2. L36→L38 (Sai)

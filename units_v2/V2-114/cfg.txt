@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 13, V(G) = 4)
+
+START → 1
+1   L121: if not value:   đúng → 2   sai → 3
+2   L122: return True   → EXIT
+3   L123–124: site_host = settings.SITE_HOST … if not site_host:   đúng → 4   sai → 5
+4   L125: return True   → EXIT
+5   L126: if custom_resolution is None:   đúng → 6   sai → 8
+6   L127–129: custom_host = value[len("https://") :].split… … custom_resolution = _resolve_host(custom_hos…   → 8
+7   L130–133: except OSError: … return True   → EXIT
+8   L134–146: custom_canonical, custom_ips = custom_resolu… … return custom_canonical == site_canonical or…   → EXIT
+9   L137–145: except OSError: … return True   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L121→L122 (Đúng)
+  2. L121→L123 (Sai)
+  3. L124→L125 (Đúng)
+  4. L124→L126 (Sai)
+  5. L126→L127 (Đúng)
+  6. L126→L134 (Sai)

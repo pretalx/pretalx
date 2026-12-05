@@ -1,0 +1,67 @@
+{
+  "uid": "V2-077",
+  "qualified_name": "PretalxTable.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 133,
+  "line_end": 161,
+  "cc": 5,
+  "batch": "",
+  "signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ImproperlyConfigured"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_order_by",
+    "_ordering_applied",
+    "_reflect_data_ordering",
+    "default_columns",
+    "delete_permission",
+    "event",
+    "filterset",
+    "for_export",
+    "has_delete_permission",
+    "has_event_permission",
+    "has_update_permission",
+    "update_permission",
+    "user"
+  ],
+  "calls_made": [
+    "ImproperlyConfigured",
+    "self._reflect_data_ordering",
+    "self.has_event_permission",
+    "super",
+    "super().__init__",
+    "type"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "149,151,155,160",
+    "driver": "from pretalx.common.tables.table import PretalxTable; PretalxTable.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.has_event_permission, self._reflect_data_ordering"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_077_PretalxTable___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_077_PretalxTable___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_077_PretalxTable___init.py"
+  }
+}

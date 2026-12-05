@@ -1,0 +1,51 @@
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 26, E = 36, V(G) = 12)
+
+START → 1
+1   L66–85: event = self.event … if self.with_resources:   đúng → 2   sai → 3
+2   L86: talks = talks.prefetch_related("submission__resources")   → 3
+3   L87: if self.with_tags:   đúng → 4   sai → 5
+4   L88: talks = talks.prefetch_related("submission__tags")   → 5
+5   L89: if event.get_feature_flag("attendee_signup"):   đúng → 6   sai → 7
+6   L90: talks = annotate_slot_signup_status(talks)   → 7
+7   L91: data = {   → 8
+8   L111: for talk in talks:   thoát vòng lặp → 22   lặp → 9
+9   L112: if (   đúng → 10   sai → 11
+10  L117: continue   → 8
+11  L118–119: talk_date = talk.local_start.date() … if talk.local_start.hour < 3 and talk_date !…   đúng → 12   sai → 13
+12  L120: talk_date -= dt.timedelta(days=1)   → 13
+13  L121–122: day_data = data.get(talk_date) … if not day_data:   đúng → 14   sai → 15
+14  L123: continue   → 8
+15  L124: if str(talk.room.name) not in day_data["rooms"]:   đúng → 16   sai → 17
+16  L125: day_data["rooms"][str(talk.room.name)] = {   → 18
+17  L134: day_data["rooms"][str(talk.room.name)]["talks"].append(talk)   → 18
+18  L135: if not day_data["first_start"] or talk.start < day_data["first_start"]:   đúng → 19   sai → 20
+19  L136: day_data["first_start"] = talk.start   → 20
+20  L137: if not day_data["last_end"] or talk.local_end > day_data["last_end"]:   đúng → 21   sai → 8
+21  L138: day_data["last_end"] = talk.local_end   → 8
+22  L140: for day in data.values():   lặp → 23   thoát vòng lặp → 24
+23  L141: day["rooms"] = sorted(   → 22
+24  L147: return data.values()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L85→L86 (Đúng)
+  2. L85→L87 (Sai)
+  3. L87→L88 (Đúng)
+  4. L87→L89 (Sai)
+  5. L89→L90 (Đúng)
+  6. L89→L91 (Sai)
+  7. L111→L112 (lặp)
+  8. L111→L140 (thoát vòng lặp)
+  9. L112→L117 (Đúng)
+  10. L112→L118 (Sai)
+  11. L119→L120 (Đúng)
+  12. L119→L121 (Sai)
+  13. L122→L123 (Đúng)
+  14. L122→L124 (Sai)
+  15. L124→L125 (Đúng)
+  16. L124→L134 (Sai)
+  17. L135→L136 (Đúng)
+  18. L135→L137 (Sai)
+  19. L137→L111 (Sai)
+  20. L137→L138 (Đúng)
+  21. L140→L141 (lặp)
+  22. L140→L147 (thoát vòng lặp)

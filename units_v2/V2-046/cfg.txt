@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L107: if not self._resources_enabled:   đúng → 2   sai → 3
+2   L108: return None   → EXIT
+3   L109–113: queryset = submission.resources.all() if sub… … if self.request.method == "POST" and not fro…   đúng → 4   sai → 9
+4   L115: files = self.request.FILES.copy()   → 5
+5   L116: for key, value in self._get_stored_resource_files().items():   lặp → 6   thoát vòng lặp → 8
+6   L117: if key not in files:   sai → 5   đúng → 7
+7   L118: files[key] = value   → 5
+8   L119: return formset_class(   → EXIT
+9   L125–126: stored = self.cfp_session.get("data", {}).ge… … if stored:   đúng → 10   sai → 11
+10  L127–129: data = QueryDict(mutable=True) … return formset_class(   → EXIT
+11  L132: return formset_class(queryset=queryset, prefix="resource")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L107→L108 (Đúng)
+  2. L107→L109 (Sai)
+  3. L113→L115 (Đúng)
+  4. L113→L125 (Sai)
+  5. L116→L117 (lặp)
+  6. L116→L119 (thoát vòng lặp)
+  7. L117→L116 (Sai)
+  8. L117→L118 (Đúng)
+  9. L126→L127 (Đúng)
+  10. L126→L132 (Sai)

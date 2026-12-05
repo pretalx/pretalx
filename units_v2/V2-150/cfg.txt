@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L475: if templated_entry := TEMPLATE_LOG_NAMES.get(activitylog.action_type):   đúng → 2   sai → 4
+2   L476–479: message = str(templated_entry) … if isinstance(activitylog.data, dict) and pl…   đúng → 3   sai → 4
+3   L482: return message.format(**activitylog.data)   → EXIT
+4   L483–484: action_type = LOG_ALIASES.get(activitylog.ac… … return LOG_NAMES.get(action_type)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L475→L476 (Đúng)
+  2. L475→L483 (Sai)
+  3. L479→L482 (Đúng)
+  4. L479→L483 (Sai)

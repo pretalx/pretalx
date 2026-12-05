@@ -1,0 +1,48 @@
+{
+  "uid": "V2-379",
+  "qualified_name": "annotate_assigned_reviews",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "short_file": "submission/domain/queries/submission.py",
+  "module_import": "pretalx.submission.domain.queries.submission",
+  "line_start": 324,
+  "line_end": 328,
+  "cc": 2,
+  "batch": "",
+  "signature": "def annotate_assigned_reviews(queryset, event, user)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Exists",
+    "from django.db.models import OuterRef",
+    "from django.db.models import Subquery"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Exists",
+    "OuterRef",
+    "Subquery",
+    "queryset.annotate",
+    "user.assigned_reviews.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "325",
+    "driver": "from pretalx.submission.domain.queries.submission import annotate_assigned_reviews; annotate_assigned_reviews(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): OuterRef, Exists, Subquery | gọi trên tham số đầu vào (driver truyền đối tượng giả): user.assigned_reviews.filter, queryset.annotate"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_379_annotate_assigned_reviews.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_379_annotate_assigned_reviews.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_379_annotate_assigned_reviews.py"
+  }
+}

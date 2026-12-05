@@ -1,0 +1,34 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+
+START → 1
+1   L1302–1307: cfp = request.event.cfp … if not form.is_valid():   đúng → 2   sai → 3
+2   L1308–1314: ctx = { … return render(request, "orga/cfp/editor.html…   → EXIT
+3   L1316: if self.field_key not in cfp.fields:   đúng → 4   sai → 5
+4   L1317: cfp.fields[self.field_key] = default_fields().get(self.field_key, {}).copy()   → 5
+5   L1319–1321: cfp.fields[self.field_key]["visibility"] = f… … if "min_length" in form.fields:   đúng → 6   sai → 7
+6   L1322: cfp.fields[self.field_key]["min_length"] = form.cleaned_data.get(   → 7
+7   L1325: if "max_length" in form.fields:   đúng → 8   sai → 9
+8   L1326: cfp.fields[self.field_key]["max_length"] = form.cleaned_data.get(   → 9
+9   L1329: if "max" in form.fields:   đúng → 10   sai → 11
+10  L1330: cfp.fields[self.field_key]["max"] = form.cleaned_data.get("max")   → 11
+11  L1331: if "min_number" in form.fields:   đúng → 12   sai → 13
+12  L1332: cfp.fields[self.field_key]["min"] = form.cleaned_data.get("min_number")   → 13
+13  L1333: if "max_number" in form.fields:   đúng → 14   sai → 15
+14  L1334: cfp.fields[self.field_key]["max"] = form.cleaned_data.get("max_number")   → 15
+15  L1336–1345: cfp.save() … return response   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L1307→L1308 (Đúng)
+  2. L1307→L1316 (Sai)
+  3. L1316→L1317 (Đúng)
+  4. L1316→L1319 (Sai)
+  5. L1321→L1322 (Đúng)
+  6. L1321→L1325 (Sai)
+  7. L1325→L1326 (Đúng)
+  8. L1325→L1329 (Sai)
+  9. L1329→L1330 (Đúng)
+  10. L1329→L1331 (Sai)
+  11. L1331→L1332 (Đúng)
+  12. L1331→L1333 (Sai)
+  13. L1333→L1334 (Đúng)
+  14. L1333→L1336 (Sai)

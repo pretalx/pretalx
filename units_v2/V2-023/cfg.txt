@@ -1,0 +1,33 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 16, E = 22, V(G) = 8)
+
+START → 1
+1   L188–190: data = super().clean() … if isinstance(speaker, SpeakerProfile):   đúng → 2   sai → 7
+2   L191: if speaker.is_managed and data.get("send_invite"):   đúng → 3   sai → 6
+3   L192: if not speaker.effective_email:   đúng → 4   sai → 5
+4   L193: self.add_error(   → 6
+5   L200: self._validate_invite_text(data)   → 6
+6   L201: return data   → EXIT
+7   L203: if speaker:   đúng → 8   sai → 9
+8   L204: data["email"] = speaker   → 9
+9   L205: if data.get("email"):   đúng → 10   sai → 12
+10  L206: if data.get("send_invite"):   đúng → 11   sai → 14
+11  L207: self._validate_invite_text(data)   → 14
+12  L208: elif data.get("name") and not data.get("confirm_email_less"):   đúng → 13   sai → 14
+13  L209: self.add_error(   → 14
+14  L215: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L190→L191 (Đúng)
+  2. L190→L203 (Sai)
+  3. L191→L192 (Đúng)
+  4. L191→L201 (Sai)
+  5. L192→L193 (Đúng)
+  6. L192→L200 (Sai)
+  7. L203→L204 (Đúng)
+  8. L203→L205 (Sai)
+  9. L205→L206 (Đúng)
+  10. L205→L208 (Sai)
+  11. L206→L207 (Đúng)
+  12. L206→L215 (Sai)
+  13. L208→L209 (Đúng)
+  14. L208→L215 (Sai)

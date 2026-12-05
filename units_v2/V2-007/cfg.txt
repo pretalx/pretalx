@@ -1,0 +1,51 @@
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 26, E = 36, V(G) = 12)
+
+START → 1
+1   L292: if not isinstance(value, dict):   đúng → 2   sai → 3
+2   L293: return None   → EXIT
+3   L295–298: action = value.get("action", "keep") … if action == "keep":   đúng → 4   sai → 7
+4   L299: if self.required and not self.current_picture:   đúng → 5   sai → 6
+5   L300: raise ValidationError(   → EXIT
+6   L303: return None   → EXIT
+7   L305: if action == "remove":   sai → 11   đúng → 8
+8   L306: if self.required:   sai → 10   đúng → 9
+9   L307: raise ValidationError(   → EXIT
+10  L310: return False   → EXIT
+11  L312: if action.startswith("select_"):   đúng → 12   sai → 17
+12  L313: if self.upload_only:   đúng → 13   sai → 14
+13  L314: raise ValidationError(_("Invalid picture selection."), code="invalid")   → EXIT
+14  L315–323: pk_str = action[len("select_") :] … return ProfilePicture.objects.get(pk=pk, use…   → EXIT
+15  L318–319: except (ValueError, TypeError): … raise ValidationError(   → EXIT
+16  L324–325: except ProfilePicture.DoesNotExist: … raise ValidationError(   → EXIT
+17  L329: if action == "upload":   đúng → 18   sai → EXIT
+18  L330: if not file:   đúng → 19   sai → 20
+19  L331: raise ValidationError(_("No file was uploaded."), code="required")   → EXIT
+20  L332–337: extension = Path(file.name).suffix.lower() … if not valid_type:   đúng → 21   sai → 22
+21  L338: raise ValidationError(   → EXIT
+22  L342: if file.size > self.MAX_SIZE:   đúng → 23   sai → 24
+23  L343: raise ValidationError(   → EXIT
+24  L349–350: validate_image(file) … return file   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L292→L293 (Đúng)
+  2. L292→L295 (Sai)
+  3. L298→L299 (Đúng)
+  4. L298→L305 (Sai)
+  5. L299→L300 (Đúng)
+  6. L299→L303 (Sai)
+  7. L305→L306 (Đúng)
+  8. L305→L312 (Sai)
+  9. L306→L307 (Đúng)
+  10. L306→L310 (Sai)
+  11. L312→L313 (Đúng)
+  12. L312→L329 (Sai)
+  13. L313→L314 (Đúng)
+  14. L313→L315 (Sai)
+  15. L329→L330 (Đúng)
+  16. L329→thoát hàm (Sai)
+  17. L330→L331 (Đúng)
+  18. L330→L332 (Sai)
+  19. L337→L338 (Đúng)
+  20. L337→L342 (Sai)
+  21. L342→L343 (Đúng)
+  22. L342→L349 (Sai)

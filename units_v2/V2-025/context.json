@@ -1,0 +1,67 @@
+{
+  "uid": "V2-025",
+  "qualified_name": "TableExportViewData.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/exports.py",
+  "short_file": "orga/views/exports.py",
+  "module_import": "pretalx.orga.views.exports",
+  "line_start": 162,
+  "line_end": 190,
+  "cc": 8,
+  "batch": "",
+  "signature": "def get(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableExportViewData",
+    "bases": [
+      "EventPermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404",
+    "from django.shortcuts import get_object_or_404",
+    "from django.shortcuts import redirect",
+    "from pretalx.common.tables.export import build_filterset",
+    "from pretalx.common.tables.export import filters_to_querydict",
+    "from pretalx.common.tables.filters import EMPTY_VALUE"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "kwargs"
+  ],
+  "calls_made": [
+    "build_filterset",
+    "can_export",
+    "filters_to_querydict",
+    "filterset.filters.values",
+    "get_object_or_404",
+    "list",
+    "query.setlist",
+    "query.urlencode",
+    "redirect",
+    "self.kwargs.get",
+    "table_class.get_list_url",
+    "table_filter.get_initial"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "167,170,176,177,178,183,188",
+    "driver": "from pretalx.orga.views.exports import TableExportViewData; TableExportViewData.get(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): filters_to_querydict, build_filterset | hàm/lớp/biến cùng module (thay bằng stub): can_export | phương thức/thuộc tính của self/cls (đối tượng giả): self.kwargs.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_025_TableExportViewData_get.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_025_TableExportViewData_get.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_025_TableExportViewData_get.py"
+  }
+}

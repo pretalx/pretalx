@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
+U371-WB-01,U371,AccessCodeView.get_context_data,test_U371_AccessCodeView_get_context_data.py,test_access_code_view_get_context_data[detail],L768→L769 (Đúng),action='detail',"assert ctx[""submissions""] == [""sub1""]; assert ""submissions"" not in ctx",Pass
+U371-WB-02,U371,AccessCodeView.get_context_data,test_U371_AccessCodeView_get_context_data.py,test_access_code_view_get_context_data[list],L768→L774 (Sai),action='list',"assert ctx[""submissions""] == [""sub1""]; assert ""submissions"" not in ctx",Pass

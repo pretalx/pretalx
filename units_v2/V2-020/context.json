@@ -1,0 +1,67 @@
+{
+  "uid": "V2-020",
+  "qualified_name": "FormLoggingMixin.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 134,
+  "line_end": 168,
+  "cc": 8,
+  "batch": "",
+  "signature": "def form_valid(self, form, skip_logging=False)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FormLoggingMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_save_form",
+    "get_log_action",
+    "get_log_kwargs",
+    "messages",
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "form.has_changed",
+    "getattr",
+    "hasattr",
+    "messages.success",
+    "old_object.get_instance_data",
+    "self._save_form",
+    "self.get_log_action",
+    "self.get_log_kwargs",
+    "self.messages.get",
+    "self.object.__class__.objects.get",
+    "self.object.get_instance_data",
+    "self.object.log_action",
+    "super",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U062",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "137,138,143,154,157,159,163",
+    "driver": "from pretalx.common.views.generic import FormLoggingMixin; FormLoggingMixin.form_valid(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().form_valid | phương thức/thuộc tính của self/cls (đối tượng giả): self._save_form, self.object.__class__.objects.get, self.messages.get, self.get_log_kwargs, self.object.log_action, self.object.get_instance_data, … (+1) | gọi trên tham số đầu vào (driver truyền đối tượng giả): form.has_changed"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_020_FormLoggingMixin_form_valid.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_020_FormLoggingMixin_form_valid.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_020_FormLoggingMixin_form_valid.py"
+  }
+}

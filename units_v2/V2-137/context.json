@@ -1,0 +1,51 @@
+{
+  "uid": "V2-137",
+  "qualified_name": "SubmissionViewSet.get_unversioned_serializer_class",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/submission.py",
+  "short_file": "api/views/submission.py",
+  "module_import": "pretalx.api.views.submission",
+  "line_start": 222,
+  "line_end": 227,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_unversioned_serializer_class(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.api.serializers.submission import SubmissionOrgaSerializer",
+    "from pretalx.api.serializers.submission import SubmissionReviewerSerializer",
+    "from pretalx.api.serializers.submission import SubmissionSerializer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "can_change_submissions",
+    "is_orga"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "223,225",
+    "driver": "from pretalx.api.views.submission import SubmissionViewSet; SubmissionViewSet.get_unversioned_serializer_class(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_137_SubmissionViewSet_get_unversioned_serializer_class.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_137_SubmissionViewSet_get_unversioned_serializer_class.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_137_SubmissionViewSet_get_unversioned_serializer_class.py"
+  }
+}

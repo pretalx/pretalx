@@ -1,0 +1,67 @@
+{
+  "uid": "V2-305",
+  "qualified_name": "WriteSessionMailForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/mail/interfaces/forms/compose.py",
+  "short_file": "mail/interfaces/forms/compose.py",
+  "module_import": "pretalx.mail.interfaces.forms.compose",
+  "line_start": 116,
+  "line_end": 139,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, event, filtered_submissions=None, has_filters=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "WriteSessionMailForm",
+    "bases": [
+      "WriteMailBaseForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, filtered_submissions=None, has_filters=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.db.models.functions import Lower",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.person.domain.queries.profile import filter_reachable",
+    "from pretalx.person.domain.queries.profile import submitters_for_event"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields",
+    "filtered_submissions",
+    "has_filters",
+    "warnings"
+  ],
+  "calls_made": [
+    "Lower",
+    "_",
+    "event.submissions.none",
+    "filter_reachable",
+    "filter_reachable(submitters_for_event(self.event, include_b…",
+    "len",
+    "obj.get_display_name",
+    "self.event.submissions.order_by",
+    "submitters_for_event",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "135",
+    "driver": "from pretalx.mail.interfaces.forms.compose import WriteSessionMailForm; WriteSessionMailForm.__init__(self_gia, ...)",
+    "stub_count": 5,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): filter_reachable(submitters_for_event(self.event, include_b…, filter_reachable, submitters_for_event | truy cập CSDL qua ORM/transaction (thay bằng stub): Lower | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.event.submissions.order_by | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.submissions.none"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_305_WriteSessionMailForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_305_WriteSessionMailForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_305_WriteSessionMailForm___init.py"
+  }
+}

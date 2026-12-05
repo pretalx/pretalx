@@ -1,0 +1,48 @@
+{
+  "uid": "V2-213",
+  "qualified_name": "ReviewSerializer.to_representation",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/review.py",
+  "short_file": "api/serializers/review.py",
+  "module_import": "pretalx.api.serializers.review",
+  "line_start": 163,
+  "line_end": 167,
+  "cc": 2,
+  "batch": "",
+  "signature": "def to_representation(self, instance)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewSerializer",
+    "bases": [
+      "ReviewWriteSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_hide_reviewer_identity"
+  ],
+  "calls_made": [
+    "data.pop",
+    "super",
+    "super().to_representation"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "165",
+    "driver": "from pretalx.api.serializers.review import ReviewSerializer; ReviewSerializer.to_representation(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().to_representation"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_213_ReviewSerializer_to_representation.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_213_ReviewSerializer_to_representation.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_213_ReviewSerializer_to_representation.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L757: if self.object and self.object.user != self.request.user:   đúng → 2   sai → 3
+2   L758: return _("{name}'s review").format(name=self.object.user.get_display_name())   → EXIT
+3   L759: return _("Your review")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L757→L758 (Đúng)
+  2. L757→L759 (Sai)

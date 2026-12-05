@@ -1,0 +1,44 @@
+{
+  "uid": "V2-160",
+  "qualified_name": "filters_to_querydict",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 366,
+  "line_end": 373,
+  "cc": 3,
+  "batch": "",
+  "signature": "def filters_to_querydict(filters)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.http import QueryDict"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(filters or {}).items",
+    "QueryDict",
+    "data.setlist",
+    "isinstance",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U207",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "368,369",
+    "driver": "from pretalx.common.tables.export import filters_to_querydict; filters_to_querydict(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_160_filters_to_querydict.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_160_filters_to_querydict.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_160_filters_to_querydict.py"
+  }
+}

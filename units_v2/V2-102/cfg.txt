@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L158–159: stored_files = self.get_files() … if self.request.method == "GET" or from_stor…   đúng → 2   sai → 3
+2   L160–161: data = self.get_form_data() … form = self.form_class(   → 8
+3   L170: files = self.request.FILES.copy()   → 4
+4   L171: for key, value in (stored_files or {}).items():   lặp → 5   thoát vòng lặp → 7
+5   L172: if key not in files and not self._is_cleared(key):   sai → 4   đúng → 6
+6   L173: files[key] = value   → 4
+7   L174: form = self.form_class(   → 8
+8   L177–178: self._annotate_stored_filenames(form, stored… … return form   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L159→L160 (Đúng)
+  2. L159→L170 (Sai)
+  3. L171→L172 (lặp)
+  4. L171→L174 (thoát vòng lặp)
+  5. L172→L171 (Sai)
+  6. L172→L173 (Đúng)

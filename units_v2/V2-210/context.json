@@ -1,0 +1,50 @@
+{
+  "uid": "V2-210",
+  "qualified_name": "FeedbackWriteSerializer.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/api/serializers/feedback.py",
+  "short_file": "api/serializers/feedback.py",
+  "module_import": "pretalx.api.serializers.feedback",
+  "line_start": 26,
+  "line_end": 30,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FeedbackWriteSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields"
+  ],
+  "calls_made": [
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U314",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "28",
+    "driver": "from pretalx.api.serializers.feedback import FeedbackWriteSerializer; FeedbackWriteSerializer.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_210_FeedbackWriteSerializer___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_210_FeedbackWriteSerializer___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_210_FeedbackWriteSerializer___init.py"
+  }
+}

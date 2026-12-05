@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 10, V(G) = 3)
+
+START → 1
+1   L101–108: data = super().to_representation(instance) … if track and request and is_expanded(request…   đúng → 2   sai → 3
+2   L109: data["track"] = self._track_serializer.to_representation(track)   → 4
+3   L111: data["track"] = track.pk if track else None   → 4
+4   L113: if submission_type and request and is_expanded(request, "submission_type"):   đúng → 5   sai → 6
+5   L114: data["submission_type"] = (   → 7
+6   L118: data["submission_type"] = submission_type.pk if submission_type else None   → 7
+7   L120: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L108→L109 (Đúng)
+  2. L108→L111 (Sai)
+  3. L113→L114 (Đúng)
+  4. L113→L118 (Sai)

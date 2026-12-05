@@ -1,0 +1,59 @@
+{
+  "uid": "V2-364",
+  "qualified_name": "SpeakerLoginInfoForm.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 203,
+  "line_end": 209,
+  "cc": 2,
+  "batch": "",
+  "signature": "def save(self)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerLoginInfoForm",
+    "bases": [
+      "LoginInfoForm"
+    ],
+    "init_signature": "def __init__(self, *args, speaker, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.person.domain.profile import apply_speaker_profile_changes"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "changed_data",
+    "cleaned_data",
+    "speaker"
+  ],
+  "calls_made": [
+    "apply_speaker_profile_changes",
+    "self.cleaned_data.get",
+    "self.speaker.save",
+    "super",
+    "super().save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "205",
+    "driver": "from pretalx.person.interfaces.forms.auth import SpeakerLoginInfoForm; SpeakerLoginInfoForm.save(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): apply_speaker_profile_changes | truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | phương thức lớp cha qua super() (thay bằng stub): super().save | phương thức/thuộc tính của self/cls (đối tượng giả): self.speaker.save, self.cleaned_data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_364_SpeakerLoginInfoForm_save.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_364_SpeakerLoginInfoForm_save.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_364_SpeakerLoginInfoForm_save.py"
+  }
+}

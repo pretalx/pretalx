@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L644: if isinstance(value, list):   đúng → 2   sai → 3
+2   L645: value = {"availabilities": value}   → 3
+3   L646: if isinstance(value, dict):   đúng → 4   sai → 5
+4   L647: value = json.dumps(value)   → 5
+5   L648–649: value = super().clean(value) … if not value:   đúng → 6   sai → 7
+6   L652: return []   → EXIT
+7   L654–655: rawavailabilities = self._parse_availabiliti… … availabilities = []   → 8
+8   L657: for rawavail in rawavailabilities:   thoát vòng lặp → 10   lặp → 9
+9   L658–659: self._validate_availability(rawavail) … availabilities.append(Availability(event_id=…   → 8
+10  L661: if not availabilities and self.required:   đúng → 11   sai → 12
+11  L662: raise ValidationError(   → EXIT
+12  L667: return availabilities   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L644→L645 (Đúng)
+  2. L644→L646 (Sai)
+  3. L646→L647 (Đúng)
+  4. L646→L648 (Sai)
+  5. L649→L652 (Đúng)
+  6. L649→L654 (Sai)
+  7. L657→L658 (lặp)
+  8. L657→L661 (thoát vòng lặp)
+  9. L661→L662 (Đúng)
+  10. L661→L667 (Sai)

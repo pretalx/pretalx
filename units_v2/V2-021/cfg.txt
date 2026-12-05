@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 15, E = 21, V(G) = 8)
+
+START → 1
+1   L55: if deadline is not None:   đúng → 2   sai → 3
+2   L56–57: event.cfp.deadline = deadline.replace(tzinfo… … event.cfp.save()   → 3
+3   L59: if display_settings:   sai → 10   đúng → 4
+4   L60: changed = False   → 5
+5   L61: for key, value in display_settings.items():   lặp → 6   thoát vòng lặp → 8
+6   L62: if value:   sai → 5   đúng → 7
+7   L63–64: event.display_settings[key] = value … changed = True   → 5
+8   L65: if changed:   sai → 10   đúng → 9
+9   L66: event.save(update_fields=["display_settings"])   → 10
+10  L68: if event.logo:   đúng → 11   sai → 12
+11  L69: event.process_image("logo")   → 12
+12  L71–77: has_control_rights = user.teams.filter( … if not has_control_rights:   đúng → 13   sai → EXIT
+13  L78–84: team = event.organiser.teams.create( … team.limit_events.add(event)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L55→L56 (Đúng)
+  2. L55→L59 (Sai)
+  3. L59→L60 (Đúng)
+  4. L59→L68 (Sai)
+  5. L61→L62 (lặp)
+  6. L61→L65 (thoát vòng lặp)
+  7. L62→L61 (Sai)
+  8. L62→L63 (Đúng)
+  9. L65→L66 (Đúng)
+  10. L65→L68 (Sai)
+  11. L68→L69 (Đúng)
+  12. L68→L71 (Sai)
+  13. L77→L78 (Đúng)
+  14. L77→thoát hàm (Sai)

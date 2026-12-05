@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U213-BB-04,can_view_speaker_names,src/pretalx/orga/rules.py,Biên,số team: 0,user không thuộc team reviewer; phase cho phép (can_see_speaker_names=True),"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U213-BB-05,can_view_speaker_names,src/pretalx/orga/rules.py,Cận biên,số team: 1 không force_hide,user ở 1 team force_hide=False; phase cho phép,"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U213-BB-06,can_view_speaker_names,src/pretalx/orga/rules.py,Cận biên,"số team: 2, 1 không force_hide","team A force_hide=True, team B False; phase cho phép","can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass

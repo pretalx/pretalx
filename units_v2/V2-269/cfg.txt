@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L53: if not isinstance(plain, str) or not isinstance(html, str):   đúng → 2   sai → 3
+2   L54: raise TypeError(   → EXIT
+3   L59–60: self.plain = plain … self.html = html   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L53→L54 (Đúng)
+  2. L53→L59 (Sai)

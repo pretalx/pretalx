@@ -1,0 +1,12 @@
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+drop_sensitive_keys,src/pretalx/common/models/mixins.py,kiểu data,"P1: dict; P2: không phải dict (str, None, list) → trả nguyên",-,không có biên số – chỉ phân hoạch
+drop_sensitive_keys,src/pretalx/common/models/mixins.py,khóa,P1: không chứa 'password'/'secret'/'api_key' → giữ; P2: chứa (kể cả chuỗi con) → loại,-,không có biên số – chỉ phân hoạch
+drop_sensitive_keys,src/pretalx/common/models/mixins.py,độ sâu lồng,P1: dict lồng dict → đệ quy,P2: dict nằm trong list → không đệ quy,"độ sâu 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U232-BB-01,drop_sensitive_keys,src/pretalx/common/models/mixins.py,Phân hoạch,kiểu data: P1; khóa: P1; độ sâu lồng: P1,-,"data={'title':4,'mail':{'host':'h'}}","Trả về {'title':4,'mail':{'host':'h'}} (bản sao, không loại khóa nào)",Đúng như kết quả mong đợi,Pass
+U232-BB-02,drop_sensitive_keys,src/pretalx/common/models/mixins.py,Phân hoạch,kiểu data: P1; khóa: P2,-,"data={'smtp_password_hint':1,'client_secret':2,'api_key':3,'password':'x'}",Trả về {} (mọi khóa chứa chuỗi con nhạy cảm bị loại),Đúng như kết quả mong đợi,Pass
+U232-BB-03,drop_sensitive_keys,src/pretalx/common/models/mixins.py,Phân hoạch,kiểu data: P2,-,data='plain'; data=None,Trả về 'plain'; None,Đúng như kết quả mong đợi,Pass
+U232-BB-04,drop_sensitive_keys,src/pretalx/common/models/mixins.py,Phân hoạch,độ sâu lồng: P2,-,data={'items':[{'password':'x'}]},Mong đợi khóa nhạy cảm trong list cũng bị loại; thực tế trả nguyên {'items':[{'password':'x'}]} [NGHI LỖI: không đệ quy vào list],XFAIL (NGHI LỖI: không đệ quy vào list),XFAIL

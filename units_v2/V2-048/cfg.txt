@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 9, E = 13, V(G) = 6)
+
+START → 1
+1   L81: for node in nodelist:   lặp → 2   thoát vòng lặp → EXIT
+2   L82: if isinstance(node, SlotNode):   đúng → 3   sai → 4
+3   L83: yield node   → 1
+4   L84: elif not isinstance(node, ComponentNode):   sai → 1   đúng → 5
+5   L85: for attribute in node.child_nodelists:   thoát vòng lặp → 1   lặp → 6
+6   L86–87: child = getattr(node, attribute, None) … if child:   sai → 5   đúng → 7
+7   L88: yield from find_slots(child)   → 5
+
+Danh sách nhánh C2 cần phủ:
+  1. L81→L82 (lặp)
+  2. L81→thoát hàm (thoát vòng lặp)
+  3. L82→L83 (Đúng)
+  4. L82→L84 (Sai)
+  5. L84→L81 (Sai)
+  6. L84→L85 (Đúng)
+  7. L85→L81 (thoát vòng lặp)
+  8. L85→L86 (lặp)
+  9. L87→L85 (Sai)
+  10. L87→L88 (Đúng)

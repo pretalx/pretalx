@@ -1,0 +1,50 @@
+{
+  "uid": "V2-278",
+  "qualified_name": "OrgaTableMixin.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 744,
+  "line_end": 754,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OrgaTableMixin",
+    "bases": [
+      "SingleTableMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django_context_decorator import context"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "context.get",
+    "hasattr",
+    "super",
+    "super().get_context_data",
+    "table.page.has_other_pages"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "746",
+    "driver": "from pretalx.common.views.generic import OrgaTableMixin; OrgaTableMixin.get_context_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_context_data"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_278_OrgaTableMixin_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_278_OrgaTableMixin_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_278_OrgaTableMixin_get_context_data.py"
+  }
+}

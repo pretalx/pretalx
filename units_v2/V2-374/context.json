@@ -1,0 +1,53 @@
+{
+  "uid": "V2-374",
+  "qualified_name": "apply_signup_capacity_defaults",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/release.py",
+  "short_file": "schedule/domain/release.py",
+  "module_import": "pretalx.schedule.domain.release",
+  "line_start": 118,
+  "line_end": 142,
+  "cc": 2,
+  "batch": "",
+  "signature": "def apply_signup_capacity_defaults(schedule, user=None)",
+  "decorators": [],
+  "docstring": "Set the session capacity to the room capacity.\n\nRuns on non-visible sessions too, so that warnings and other integrations\nlike expansion on room update work.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Min",
+    "from django.db.models import Q",
+    "from pretalx.submission.domain.queries.submission import annotate_requires_signup",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Min",
+    "Q",
+    "Submission.objects.filter",
+    "Submission.objects.filter(scheduled_in_schedule, attendee_s…",
+    "annotate_requires_signup",
+    "annotate_requires_signup(Submission.objects.filter(schedule…",
+    "apply_signup_capacity_changes",
+    "schedule.event.get_feature_flag"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "124",
+    "driver": "from pretalx.schedule.domain.release import apply_signup_capacity_defaults; apply_signup_capacity_defaults(...)",
+    "stub_count": 7,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): annotate_requires_signup(Submission.objects.filter(schedule…, annotate_requires_signup | hàm/lớp/biến cùng module (thay bằng stub): apply_signup_capacity_changes | truy cập CSDL qua ORM/transaction (thay bằng stub): Q, Submission.objects.filter(scheduled_in_schedule, attendee_s…, Min, Submission.objects.filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): schedule.event.get_feature_flag"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_374_apply_signup_capacity_defaults.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_374_apply_signup_capacity_defaults.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_374_apply_signup_capacity_defaults.py"
+  }
+}

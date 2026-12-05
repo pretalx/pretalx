@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L32–40: signer = signing.Signer(salt="safe-redirect") … if scheme and scheme not in ("http", "https"…   đúng → 3   sai → 4
+2   L35–36: except signing.BadSignature: … return HttpResponseBadRequest("Invalid param…   → EXIT
+3   L41: return HttpResponseBadRequest("Invalid parameter")   → EXIT
+4   L43: if not _is_samesite_referer(request):   đúng → 5   sai → 6
+5   L44–46: hostname = urllib.parse.urlparse(url).hostna… … return render(   → EXIT
+6   L51: return HttpResponseRedirect(url)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L40→L41 (Đúng)
+  2. L40→L43 (Sai)
+  3. L43→L44 (Đúng)
+  4. L43→L51 (Sai)

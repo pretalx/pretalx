@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L123–125: event = obj.event … if not phase:   đúng → 2   sai → 3
+2   L126: return False   → EXIT
+3   L127: if phase.can_see_reviewer_names:   đúng → 4   sai → 5
+4   L128: return True   → EXIT
+5   L129: return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L125→L126 (Đúng)
+  2. L125→L127 (Sai)
+  3. L127→L128 (Đúng)
+  4. L127→L129 (Sai)

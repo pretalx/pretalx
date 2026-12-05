@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L9: if talk and speaker and not talk.speakers.filter(pk=speaker.pk).exists():   đúng → 2   sai → EXIT
+2   L10: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L9→L10 (Đúng)
+  2. L9→thoát hàm (Sai)

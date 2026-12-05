@@ -1,0 +1,82 @@
+{
+  "uid": "U001",
+  "qualified_name": "SpeakerProfileForm.__init__",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "line_start": 31,
+  "line_end": 150,
+  "cc": 38,
+  "batch": "cfp_agenda_person",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U001_SpeakerProfileForm___init.py",
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U001-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U001-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U001-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U001-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U001_SpeakerProfileForm___init.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U001-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U001-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py",
+    "nodes": 31,
+    "edges": 45,
+    "vg": 16,
+    "c2_branches_covered": 30,
+    "c2_branches_total": 30,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 5,
+    "chay_test_ps1": "reports/whitebox/units/U001_SpeakerProfileForm.__init__/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U001_SpeakerProfileForm.__init__/README.md"
+  },
+  "v2_uid": "V2-003",
+  "legacy_uid": "U001",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_003_SpeakerProfileForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_003_SpeakerProfileForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_003_SpeakerProfileForm___init.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 30,
+    "total_arcs": 30,
+    "c2_pct": 100.0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "V2-218",
+  "qualified_name": "AnswerOptionViewSet.perform_destroy",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/question.py",
+  "short_file": "api/views/question.py",
+  "module_import": "pretalx.api.views.question",
+  "line_start": 201,
+  "line_end": 208,
+  "cc": 2,
+  "batch": "",
+  "signature": "def perform_destroy(self, instance)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerOptionViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from rest_framework import exceptions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "exceptions.ValidationError",
+    "instance.answers.exists",
+    "instance.logged_actions",
+    "instance.logged_actions().delete",
+    "super",
+    "super().perform_destroy",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "202",
+    "driver": "from pretalx.api.views.question import AnswerOptionViewSet; AnswerOptionViewSet.perform_destroy(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | phương thức lớp cha qua super() (thay bằng stub): super().perform_destroy | gọi trên tham số đầu vào (driver truyền đối tượng giả): instance.answers.exists, instance.logged_actions().delete, instance.logged_actions"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_218_AnswerOptionViewSet_perform_destroy.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_218_AnswerOptionViewSet_perform_destroy.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_218_AnswerOptionViewSet_perform_destroy.py"
+  }
+}

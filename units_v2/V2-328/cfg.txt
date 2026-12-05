@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L652: if not can_delete_submission_type(self.object):   đúng → 2   sai → 3
+2   L653–657: messages.error( … return self.delete_view(request, *args, **kw…   → EXIT
+3   L658–659: try: … return super().delete_handler(request, *args…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L652→L653 (Đúng)
+  2. L652→L658 (Sai)

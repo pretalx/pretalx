@@ -1,0 +1,10 @@
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,self.action,"P1: 'detail' hoặc 'update' -> thêm submissions; P2: khác ('list','create')",-,không có biên số – chỉ phân hoạch
+AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,state của submission dùng access code,P1: khác DRAFT -> hiện; P2: DRAFT -> loại,-,"số submission: 0, 1"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U371-BB-01,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Phân hoạch,self.action: P1; state của submission dùng access code: P1,"access code AC dùng bởi S1, S3 (submitted)","GET chi tiết AC (action update, vì detail_is_update=True)",context['submissions'] chứa S1 và S3,Đúng như kết quả mong đợi,Pass
+U371-BB-02,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Phân hoạch,state của submission dùng access code: P2,AC chỉ dùng bởi S2 (draft); action update,GET trang sửa AC,context['submissions'] có mặt nhưng không chứa S2 (rỗng),Đúng như kết quả mong đợi,Pass
+U371-BB-03,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Phân hoạch,self.action: P2,action list,GET danh sách access code,'submissions' không có trong context,Đúng như kết quả mong đợi,Pass

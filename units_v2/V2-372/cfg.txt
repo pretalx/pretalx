@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L347–348: cache_key = "has_unreleased_schedule_changes" … if value is None:   đúng → 2   sai → 3
+2   L349–350: invalidate_cached_schedule_changes(event.wip… … value = _get_boolean_changes(event.wip_sched…   → 3
+3   L351: event.cache.set(cache_key, value, 24 * 60 * 60)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L348→L349 (Đúng)
+  2. L348→L351 (Sai)

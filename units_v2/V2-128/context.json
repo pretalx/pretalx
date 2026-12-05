@@ -1,0 +1,49 @@
+{
+  "uid": "V2-128",
+  "qualified_name": "draw_schedule_list",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 14,
+  "line_end": 38,
+  "cc": 3,
+  "batch": "",
+  "signature": "def draw_schedule_list(data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.xml import strip_control_characters"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "''.join",
+    "'\\n\\x1b[33m{:%Y-%m-%d}\\x1b[0m\\n'.format",
+    "'{}, {} ({}); in {}\\n'.format",
+    "_",
+    "room.get",
+    "sorted",
+    "strip_control_characters"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "16,21",
+    "driver": "from pretalx.agenda.views.ascii import draw_schedule_list; draw_schedule_list(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): strip_control_characters"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_128_draw_schedule_list.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_128_draw_schedule_list.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_128_draw_schedule_list.py"
+  }
+}

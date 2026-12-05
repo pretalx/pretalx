@@ -1,0 +1,41 @@
+{
+  "uid": "V2-253",
+  "qualified_name": "drop_sensitive_keys",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 29,
+  "line_end": 36,
+  "cc": 2,
+  "batch": "",
+  "signature": "def drop_sensitive_keys(data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "data.items",
+    "drop_sensitive_keys",
+    "is_sensitive_key",
+    "isinstance"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U232",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "30",
+    "driver": "from pretalx.common.models.mixins import drop_sensitive_keys; drop_sensitive_keys(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): drop_sensitive_keys, is_sensitive_key | gọi trên tham số đầu vào (driver truyền đối tượng giả): data.items"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_253_drop_sensitive_keys.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_253_drop_sensitive_keys.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_253_drop_sensitive_keys.py"
+  }
+}

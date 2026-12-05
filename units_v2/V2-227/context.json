@@ -1,0 +1,53 @@
+{
+  "uid": "V2-227",
+  "qualified_name": "VerifyView.get_success_url",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/auth.py",
+  "short_file": "cfp/views/auth.py",
+  "module_import": "pretalx.cfp.views.auth",
+  "line_start": 45,
+  "line_end": 51,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_success_url(self, user)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "VerifyView",
+    "bases": [
+      "GenericVerifyView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.urls import reverse",
+    "from pretalx.common.views.redirect import build_login_redirect_url"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "build_login_redirect_url",
+    "reverse",
+    "self.request.session.pop"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "49",
+    "driver": "from pretalx.cfp.views.auth import VerifyView; VerifyView.get_success_url(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): build_login_redirect_url | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.session.pop"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_227_VerifyView_get_success_url.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_227_VerifyView_get_success_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_227_VerifyView_get_success_url.py"
+  }
+}

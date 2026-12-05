@@ -89,11 +89,9 @@ def test_review_submission_post_abstain(monkeypatch):
     view.get_success_url = lambda: "/orga/review/next/"
     calls = []
     monkeypatch.setattr(
-        review_views.Review,
-        "objects",
-        SimpleNamespace(
-            get_or_create=lambda **kw: calls.append(kw),
-        ),
+        review_views.Review.objects,
+        "get_or_create",
+        lambda **kw: calls.append(kw),
     )
 
     response = view.post(request)

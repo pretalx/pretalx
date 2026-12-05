@@ -1,0 +1,70 @@
+{
+  "uid": "V2-085",
+  "qualified_name": "OutboxSend.single_send",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/mails.py",
+  "short_file": "orga/views/mails.py",
+  "module_import": "pretalx.orga.views.mails",
+  "line_start": 164,
+  "line_end": 189,
+  "cc": 5,
+  "batch": "",
+  "signature": "def single_send(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OutboxSend",
+    "bases": [
+      "AsyncTaskProgressMixin",
+      "ActionConfirmMixin",
+      "OutboxList"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.http import HttpResponse",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.mail.domain.send import get_send_mail_exceptions",
+    "from pretalx.mail.domain.send import send_draft",
+    "from pretalx.mail.enums import QueuedMailStates",
+    "from pretalx.mail.models import QueuedMail"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "kwargs",
+    "request"
+  ],
+  "calls_made": [
+    "HttpResponse",
+    "_",
+    "get_send_mail_exceptions",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "request.headers.get",
+    "self.kwargs.get",
+    "self.request.event.queued_mails.get",
+    "send_draft"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "175,179,180,184",
+    "driver": "from pretalx.orga.views.mails import OutboxSend; OutboxSend.single_send(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_send_mail_exceptions, send_draft | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.event.queued_mails.get, self.kwargs.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.headers.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_085_OutboxSend_single_send.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_085_OutboxSend_single_send.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_085_OutboxSend_single_send.py"
+  }
+}

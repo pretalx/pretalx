@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L170: if isinstance(value, LazyI18nString):   đúng → 2   sai → 3
+2   L171: return str(value) if self.locale else value   → EXIT
+3   L172: if isinstance(value, (list, tuple, set)):   đúng → 4   sai → 5
+4   L173: return [self.format_value(entry) for entry in value]   → EXIT
+5   L174: if isinstance(value, dt.datetime):   đúng → 6   sai → 7
+6   L175: return _localize_datetime(value).isoformat()   → EXIT
+7   L176: if isinstance(value, (dt.date, dt.time)):   đúng → 8   sai → 9
+8   L177: return value.isoformat()   → EXIT
+9   L178: if isinstance(value, Decimal):   đúng → 10   sai → 11
+10  L179: return str(value)   → EXIT
+11  L180: if value is None or isinstance(value, (bool, int, float, str, dict)):   đúng → 12   sai → 13
+12  L181: return value   → EXIT
+13  L182: return str(value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L170→L171 (Đúng)
+  2. L170→L172 (Sai)
+  3. L172→L173 (Đúng)
+  4. L172→L174 (Sai)
+  5. L174→L175 (Đúng)
+  6. L174→L176 (Sai)
+  7. L176→L177 (Đúng)
+  8. L176→L178 (Sai)
+  9. L178→L179 (Đúng)
+  10. L178→L180 (Sai)
+  11. L180→L181 (Đúng)
+  12. L180→L182 (Sai)

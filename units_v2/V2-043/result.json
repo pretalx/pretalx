@@ -1,0 +1,71 @@
+{
+  "uid": "U179",
+  "qualified_name": "SpeakerOrgaSerializer.__init__",
+  "source_file": "src/pretalx/api/serializers/speaker.py",
+  "line_start": 115,
+  "line_end": 124,
+  "cc": 6,
+  "batch": "api_schedule",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U179_SpeakerOrgaSerializer___init.py",
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U179-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U179-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U179-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U179-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py",
+    "nodes": 10,
+    "edges": 14,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "chay_test_ps1": "reports/whitebox/units/U179_SpeakerOrgaSerializer.__init__/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U179_SpeakerOrgaSerializer.__init__/README.md"
+  },
+  "v2_uid": "V2-043",
+  "legacy_uid": "U179",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_043_SpeakerOrgaSerializer___init.py",
+    "bien": null,
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_043_SpeakerOrgaSerializer___init.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 10,
+    "total_arcs": 10,
+    "c2_pct": 100.0
+  }
+}

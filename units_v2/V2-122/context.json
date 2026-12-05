@@ -1,0 +1,41 @@
+{
+  "uid": "V2-122",
+  "qualified_name": "adopt_profile_picture",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/profile.py",
+  "short_file": "person/domain/profile.py",
+  "module_import": "pretalx.person.domain.profile",
+  "line_start": 149,
+  "line_end": 158,
+  "cc": 4,
+  "batch": "",
+  "signature": "def adopt_profile_picture(profile, user)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "picture.save",
+    "user.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "151,153,156",
+    "driver": "from pretalx.person.domain.profile import adopt_profile_picture; adopt_profile_picture(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): user.save"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_122_adopt_profile_picture.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_122_adopt_profile_picture.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_122_adopt_profile_picture.py"
+  }
+}

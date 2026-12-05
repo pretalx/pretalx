@@ -1,0 +1,50 @@
+{
+  "uid": "V2-387",
+  "qualified_name": "Answer.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/models/question.py",
+  "short_file": "submission/models/question.py",
+  "module_import": "pretalx.submission.models.question",
+  "line_start": 519,
+  "line_end": 523,
+  "cc": 2,
+  "batch": "",
+  "signature": "def save(self, *args, update_fields=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Answer",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "answer",
+    "answer_file"
+  ],
+  "calls_made": [
+    "super",
+    "super().save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "520",
+    "driver": "from pretalx.submission.models.question import Answer; Answer.save(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().save"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_387_Answer_save.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_387_Answer_save.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_387_Answer_save.py"
+  }
+}

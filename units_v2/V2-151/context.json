@@ -1,0 +1,48 @@
+{
+  "uid": "V2-151",
+  "qualified_name": "default_activitylog_object_link",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 636,
+  "line_end": 642,
+  "cc": 3,
+  "batch": "",
+  "signature": "def default_activitylog_object_link(sender: Event, activitylog: ActivityLog, **kwargs)",
+  "decorators": [
+    "receiver(activitylog_object_link)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.dispatch import receiver",
+    "from pretalx.common.models.log import ActivityLog",
+    "from pretalx.common.signals import activitylog_object_link",
+    "from pretalx.event.models.event import Event"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "activitylog_object_parts",
+    "f'{text} {url_string}'.strip",
+    "receiver",
+    "url_string.strip"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "637,641",
+    "driver": "from pretalx.common.log import default_activitylog_object_link; default_activitylog_object_link(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): activitylog_object_parts"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_151_default_activitylog_object_link.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_151_default_activitylog_object_link.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_151_default_activitylog_object_link.py"
+  }
+}

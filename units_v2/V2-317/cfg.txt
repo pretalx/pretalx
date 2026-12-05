@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L117–127: lookups = [name for name in ("tags", "resour… … if self.event and columns & slot_columns:   đúng → 2   sai → 3
+2   L128: lookups.append(current_slots_prefetch(self.event))   → 3
+3   L129: return lookups   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L127→L128 (Đúng)
+  2. L127→L129 (Sai)

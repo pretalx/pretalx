@@ -1,0 +1,65 @@
+{
+  "uid": "V2-011",
+  "qualified_name": "QuestionColumn.value",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 527,
+  "line_end": 557,
+  "cc": 11,
+  "batch": "",
+  "signature": "def value(self, record, table, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionColumn",
+    "bases": [
+      "TemplateColumn"
+    ],
+    "init_signature": "def __init__(self, *args, question=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from decimal import Decimal",
+    "from decimal import InvalidOperation",
+    "from django.utils import timezone as dj_timezone",
+    "from pretalx.common.urls import get_base_url",
+    "import datetime as dt",
+    "import math"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "question"
+  ],
+  "calls_made": [
+    "Decimal",
+    "answer.options.all",
+    "dj_timezone.is_naive",
+    "dt.datetime.fromisoformat",
+    "get_base_url",
+    "math.isfinite",
+    "number.is_finite",
+    "str",
+    "table.get_answer_for_question",
+    "value.date",
+    "value.replace"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "legacy_uid": "U027",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 11,
+    "decision_lines": "529,532,534,536,537,540,545,547,550,555",
+    "driver": "from pretalx.common.tables.columns import QuestionColumn; QuestionColumn.value(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_base_url | gọi trên tham số đầu vào (driver truyền đối tượng giả): table.get_answer_for_question"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_011_QuestionColumn_value.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_011_QuestionColumn_value.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_011_QuestionColumn_value.py"
+  }
+}

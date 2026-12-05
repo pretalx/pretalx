@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L108–152: self.text_location = 0 … if self.submission.abstract:   đúng → 2   sai → 3
+2   L153: self.render_paragraph(   → 3
+3   L159: if self.submission.notes:   đúng → 4   sai → EXIT
+4   L160: self.render_paragraph(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L152→L153 (Đúng)
+  2. L152→L159 (Sai)
+  3. L159→L160 (Đúng)
+  4. L159→thoát hàm (Sai)

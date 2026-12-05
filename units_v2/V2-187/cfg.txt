@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L111: if method == "partial_update":   đúng → 2   sai → 3
+2   L113: method = "update"   → 5
+3   L114: elif method not in dict(PERMISSION_CHOICES):   đúng → 4   sai → 5
+4   L115: method = "actions"   → 5
+5   L116: return method in self.endpoints.get(endpoint, [])   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L111→L113 (Đúng)
+  2. L111→L114 (Sai)
+  3. L114→L115 (Đúng)
+  4. L114→L116 (Sai)

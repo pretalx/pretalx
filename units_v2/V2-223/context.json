@@ -1,0 +1,53 @@
+{
+  "uid": "V2-223",
+  "qualified_name": "TrackViewSet.perform_destroy",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/submission.py",
+  "short_file": "api/views/submission.py",
+  "module_import": "pretalx.api.views.submission",
+  "line_start": 601,
+  "line_end": 611,
+  "cc": 2,
+  "batch": "",
+  "signature": "def perform_destroy(self, instance)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TrackViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models.deletion import ProtectedError",
+    "from pretalx.submission.domain.track import can_delete_track",
+    "from rest_framework import serializers"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "can_delete_track",
+    "serializers.ValidationError",
+    "super",
+    "super().perform_destroy"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "602",
+    "driver": "from pretalx.api.views.submission import TrackViewSet; TrackViewSet.perform_destroy(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): can_delete_track | phương thức lớp cha qua super() (thay bằng stub): super().perform_destroy"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_223_TrackViewSet_perform_destroy.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_223_TrackViewSet_perform_destroy.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_223_TrackViewSet_perform_destroy.py"
+  }
+}

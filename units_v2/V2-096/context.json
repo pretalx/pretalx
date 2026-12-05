@@ -1,0 +1,49 @@
+{
+  "uid": "V2-096",
+  "qualified_name": "send_state_mail",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission.py",
+  "short_file": "submission/domain/submission.py",
+  "module_import": "pretalx.submission.domain.submission",
+  "line_start": 383,
+  "line_end": 404,
+  "cc": 5,
+  "batch": "",
+  "signature": "def send_state_mail(submission)",
+  "decorators": [],
+  "docstring": "Queue the per-state notification mail for accept/reject.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.mail.domain.queue import save_draft",
+    "from pretalx.mail.domain.recipient import Recipient",
+    "from pretalx.mail.domain.render import render_template_to_mail",
+    "from pretalx.mail.domain.template import mail_template_by_role",
+    "from pretalx.mail.enums import MailTemplateRoles",
+    "from pretalx.submission.enums import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Recipient",
+    "mail_template_by_role",
+    "render_template_to_mail",
+    "save_draft",
+    "submission.get_email_locale"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "386,388,394,397",
+    "driver": "from pretalx.submission.domain.submission import send_state_mail; send_state_mail(...)",
+    "stub_count": 4,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): mail_template_by_role, render_template_to_mail, save_draft, Recipient | gọi trên tham số đầu vào (driver truyền đối tượng giả): submission.get_email_locale"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_096_send_state_mail.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_096_send_state_mail.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_096_send_state_mail.py"
+  }
+}

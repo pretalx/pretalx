@@ -1,0 +1,56 @@
+{
+  "uid": "V2-355",
+  "qualified_name": "Anonymise.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 899,
+  "line_end": 911,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Anonymise",
+    "bases": [
+      "SubmissionViewMixin",
+      "UpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from django_context_decorator import context",
+    "from pretalx.common.ui import Button"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "next_unanonymised"
+  ],
+  "calls_made": [
+    "Button",
+    "_",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "902",
+    "driver": "from pretalx.orga.views.submission import Anonymise; Anonymise.get_context_data(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Button | phương thức lớp cha qua super() (thay bằng stub): super().get_context_data"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_355_Anonymise_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_355_Anonymise_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_355_Anonymise_get_context_data.py"
+  }
+}

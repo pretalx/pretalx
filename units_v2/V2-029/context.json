@@ -1,0 +1,52 @@
+{
+  "uid": "V2-029",
+  "qualified_name": "i18n_string",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/cfp/flow/utils.py",
+  "short_file": "cfp/flow/utils.py",
+  "module_import": "pretalx.cfp.flow.utils",
+  "line_start": 43,
+  "line_end": 67,
+  "cc": 7,
+  "batch": "",
+  "signature": "def i18n_string(data, locales)",
+  "decorators": [],
+  "docstring": "Normalize ``data`` to a :class:`LazyI18nString` covering ``locales``.\n\nAccepts a plain string, a dict, or a lazy/translatable string. Missing\nlocale entries are filled by running the English source through\n``gettext`` under each target locale, so values authored in English in the\nCfP editor automatically pick up existing translations.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from copy import deepcopy",
+    "from django.utils.functional import Promise",
+    "from django.utils.translation import gettext",
+    "from i18nfield.strings import LazyI18nString",
+    "from pretalx.common.language import language"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "LazyI18nString",
+    "data.get",
+    "deepcopy",
+    "gettext",
+    "isinstance",
+    "language",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "51,55,57,59,63,64",
+    "driver": "from pretalx.cfp.flow.utils import i18n_string; i18n_string(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): language | gọi trên tham số đầu vào (driver truyền đối tượng giả): data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_029_i18n_string.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_029_i18n_string.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_029_i18n_string.py"
+  }
+}

@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L153–154: data = obj.get_instance_data() … columns = {}   → 2
+2   L155: for key in settings_keys(*forms):   lặp → 3   thoát vòng lặp → 8
+3   L156–157: path, name = key.split(".", 1) … if path in data:   đúng → 4   sai → 7
+4   L158–160: columns.setdefault(path, set()).add(name) … if name in values:   đúng → 5   sai → 6
+5   L161: data[key] = values[name]   → 2
+6   L163: data[key] = obj._meta.get_field(path).default().get(name)   → 2
+7   L165: data[key] = serialize_setting_value(   → 2
+8   L168: for column, broken_out in columns.items():   thoát vòng lặp → 10   lặp → 9
+9   L169: data[column] = {   → 8
+10  L174: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L155→L156 (lặp)
+  2. L155→L168 (thoát vòng lặp)
+  3. L157→L158 (Đúng)
+  4. L157→L165 (Sai)
+  5. L160→L161 (Đúng)
+  6. L160→L163 (Sai)
+  7. L168→L169 (lặp)
+  8. L168→L174 (thoát vòng lặp)

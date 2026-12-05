@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L767–768: context = super().get_context_data(**kwargs) … if self.action in ("detail", "update"):   đúng → 2   sai → 3
+2   L769: context["submissions"] = (   → 3
+3   L774: return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L768→L769 (Đúng)
+  2. L768→L774 (Sai)

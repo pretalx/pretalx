@@ -1,0 +1,61 @@
+{
+  "uid": "V2-010",
+  "qualified_name": "LogMixin.log_action",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 71,
+  "line_end": 120,
+  "cc": 11,
+  "batch": "",
+  "signature": "def log_action(self, action, data=None, person=None, orga=False, content_object=None, old_data=None, new_data=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LogMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.models.log import ActivityLog",
+    "from pretalx.common.text.serialize import json_roundtrip"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_log_event_kwargs",
+    "_state",
+    "log_prefix",
+    "pk"
+  ],
+  "calls_made": [
+    "ActivityLog.objects.create",
+    "TypeError",
+    "action.startswith",
+    "compute_log_changes",
+    "drop_sensitive_keys",
+    "is_sensitive_key",
+    "isinstance",
+    "json_roundtrip",
+    "self._log_event_kwargs",
+    "type"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U032",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 11,
+    "decision_lines": "81,84,85,96,98,99,103,104,108,109",
+    "driver": "from pretalx.common.models.mixins import LogMixin; LogMixin.log_action(self_gia, ...)",
+    "stub_count": 5,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): compute_log_changes, json_roundtrip | hàm/lớp/biến cùng module (thay bằng stub): drop_sensitive_keys, is_sensitive_key | truy cập CSDL qua ORM/transaction (thay bằng stub): ActivityLog.objects.create | phương thức/thuộc tính của self/cls (đối tượng giả): self._log_event_kwargs | gọi trên tham số đầu vào (driver truyền đối tượng giả): action.startswith"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_010_LogMixin_log_action.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_010_LogMixin_log_action.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_010_LogMixin_log_action.py"
+  }
+}

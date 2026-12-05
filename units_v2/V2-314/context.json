@@ -1,0 +1,42 @@
+{
+  "uid": "V2-314",
+  "qualified_name": "OutboxMailTable.value_template_role",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/mail.py",
+  "short_file": "orga/tables/mail.py",
+  "module_import": "pretalx.orga.tables.mail",
+  "line_start": 197,
+  "line_end": 200,
+  "cc": 2,
+  "batch": "",
+  "signature": "def value_template_role(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OutboxMailTable",
+    "bases": [
+      "PretalxTable"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "198",
+    "driver": "from pretalx.orga.tables.mail import OutboxMailTable; OutboxMailTable.value_template_role(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_314_OutboxMailTable_value_template_role.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_314_OutboxMailTable_value_template_role.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_314_OutboxMailTable_value_template_role.py"
+  }
+}

@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L80: if version := request.GET.get("version"):   đúng → 2   sai → 4
+2   L81–90: kwargs["version"] = version … return HttpResponsePermanentRedirect(target)   → EXIT
+3   L88–89: except NoReverseMatch: … raise Http404 from None   → EXIT
+4   L91: return super().dispatch(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L80→L81 (Đúng)
+  2. L80→L91 (Sai)

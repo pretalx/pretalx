@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L397–400: image = validated_data.pop("image", None) … if "get_duration" in validated_data:   đúng → 2   sai → 3
+2   L401: validated_data["duration"] = validated_data.pop("get_duration")   → 3
+3   L402: if not validated_data.get("content_locale"):   đúng → 4   sai → 5
+4   L403: validated_data["content_locale"] = self.event.locale   → 5
+5   L405–411: submission = create_submission( … if assigned_reviewers is not None:   đúng → 6   sai → 7
+6   L412: submission.assigned_reviewers.set(assigned_reviewers)   → 7
+7   L413: if image:   đúng → 8   sai → 9
+8   L414: self._store_image(submission, image)   → 9
+9   L415: return submission   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L400→L401 (Đúng)
+  2. L400→L402 (Sai)
+  3. L402→L403 (Đúng)
+  4. L402→L405 (Sai)
+  5. L411→L412 (Đúng)
+  6. L411→L413 (Sai)
+  7. L413→L414 (Đúng)
+  8. L413→L415 (Sai)

@@ -1,0 +1,61 @@
+{
+  "uid": "V2-126",
+  "qualified_name": "QuestionOrgaForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/submission/interfaces/forms/question.py",
+  "short_file": "submission/interfaces/forms/question.py",
+  "module_import": "pretalx.submission.interfaces.forms.question",
+  "line_start": 440,
+  "line_end": 461,
+  "cc": 4,
+  "batch": "",
+  "signature": "def __init__(self, *args, event, option_formset=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, option_formset=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.models import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields",
+    "instance",
+    "option_formset",
+    "target"
+  ],
+  "calls_made": [
+    "event.submission_types.all",
+    "event.submission_types.count",
+    "event.teams.all",
+    "event.tracks.all",
+    "self.fields.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "448,450,454",
+    "driver": "from pretalx.submission.interfaces.forms.question import QuestionOrgaForm; QuestionOrgaForm.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.fields.pop | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.teams.all, event.tracks.all, event.submission_types.all, event.submission_types.count"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_126_QuestionOrgaForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_126_QuestionOrgaForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_126_QuestionOrgaForm___init.py"
+  }
+}

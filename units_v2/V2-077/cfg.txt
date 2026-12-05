@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 10, E = 13, V(G) = 5)
+
+START → 1
+1   L144–149: self.event = event … if has_update_permission is None:   đúng → 2   sai → 3
+2   L150: has_update_permission = self.has_event_permission(self.update_permission)   → 3
+3   L151: if has_delete_permission is None:   đúng → 4   sai → 5
+4   L152: has_delete_permission = self.has_event_permission(self.delete_permission)   → 5
+5   L153–155: self.has_update_permission = has_update_perm… … if self.default_columns is None:   đúng → 6   sai → 7
+6   L156: raise ImproperlyConfigured(   → EXIT
+7   L159–160: super().__init__(*args, **kwargs) … if not self._order_by:   đúng → 8   sai → EXIT
+8   L161: self._reflect_data_ordering()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L149→L150 (Đúng)
+  2. L149→L151 (Sai)
+  3. L151→L152 (Đúng)
+  4. L151→L153 (Sai)
+  5. L155→L156 (Đúng)
+  6. L155→L159 (Sai)
+  7. L160→L161 (Đúng)
+  8. L160→thoát hàm (Sai)

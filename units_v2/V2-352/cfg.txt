@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L476: if not request.user.has_perm("submission.update_submission", self.object):   đúng → 2   sai → 3
+2   L477: raise Http404   → EXIT
+3   L478: return super().post(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L476→L477 (Đúng)
+  2. L476→L478 (Sai)

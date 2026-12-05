@@ -1,0 +1,43 @@
+{
+  "uid": "V2-048",
+  "qualified_name": "find_slots",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/components.py",
+  "short_file": "common/components.py",
+  "module_import": "pretalx.common.components",
+  "line_start": 79,
+  "line_end": 88,
+  "cc": 6,
+  "batch": "",
+  "signature": "def find_slots(nodelist)",
+  "decorators": [],
+  "docstring": "Slots of this component only – nested components own the ones inside them.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "ComponentNode": "class ComponentNode(...)",
+    "SlotNode": "class SlotNode(...)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "find_slots",
+    "getattr",
+    "isinstance"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "81,82,84,85,87",
+    "driver": "from pretalx.common.components import find_slots; find_slots(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): find_slots"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_048_find_slots.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_048_find_slots.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_048_find_slots.py"
+  }
+}

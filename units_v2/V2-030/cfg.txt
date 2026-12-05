@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 18, V(G) = 7)
+
+START → 1
+1   L377: if not self.actions or not getattr(record, "pk", None):   đúng → 2   sai → 3
+2   L378: return ""   → EXIT
+3   L380–385: request = getattr(table, "context", {}).get(… … danger_items = ""   → 4
+4   L386: for action in self._visible_actions(record, table, user):   thoát vòng lặp → 11   lặp → 5
+5   L387–389: url = self._get_url(action, record, request) … if action.get("destructive"):   đúng → 6   sai → 7
+6   L390–393: danger_items += self._render_menu_item( … continue   → 4
+7   L394: if action.get("as_button", True):   đúng → 8   sai → 9
+8   L395: buttons += self._render_button(action, record, url, label)   → 9
+9   L396: if action.get("in_menu", True) and (text := action.get("title") or label):   đúng → 10   sai → 4
+10  L397: menu_items += self._render_menu_item(action, record, url, text)   → 4
+11  L399–400: menu = "" … if menu_items or danger_items:   đúng → 12   sai → 13
+12  L401: divider = "<hr>" if menu_items and danger_items else ""
+13  L417: html = f'<div class="action-column">{buttons}{menu}</div>'
+
+Danh sách nhánh C2 cần phủ:
+  1. L377→L378 (Đúng)
+  2. L377→L380 (Sai)
+  3. L386→L387 (lặp)
+  4. L386→L399 (thoát vòng lặp)
+  5. L389→L390 (Đúng)
+  6. L389→L394 (Sai)
+  7. L394→L395 (Đúng)
+  8. L394→L396 (Sai)
+  9. L396→L386 (Sai)
+  10. L396→L397 (Đúng)
+  11. L400→L401 (Đúng)
+  12. L400→L417 (Sai)

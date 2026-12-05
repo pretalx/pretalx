@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L144–150: version = ( … if not schedule or not self.has_perm("view",…   đúng → 2   sai → 3
+2   L151: raise Http404   → EXIT
+3   L152–156: redirect_url = reverse( … return HttpResponse(full_url, content_type="…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L150→L151 (Đúng)
+  2. L150→L152 (Sai)

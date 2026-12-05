@@ -1,0 +1,49 @@
+{
+  "uid": "V2-264",
+  "qualified_name": "QuestionColumnMixin.get_questions",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 35,
+  "line_end": 38,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_questions(cls, event, user)",
+  "decorators": [
+    "classmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionColumnMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, questions=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.domain.queries.question import questions_for_user"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "questions_for_user",
+    "questions_for_user(event, user).filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "36",
+    "driver": "from pretalx.common.tables.table import QuestionColumnMixin; QuestionColumnMixin.get_questions(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): questions_for_user(event, user).filter, questions_for_user"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_264_QuestionColumnMixin_get_questions.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_264_QuestionColumnMixin_get_questions.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_264_QuestionColumnMixin_get_questions.py"
+  }
+}

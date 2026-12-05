@@ -1,0 +1,42 @@
+{
+  "uid": "V2-162",
+  "qualified_name": "conditional_cache_page",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/cache.py",
+  "short_file": "common/views/cache.py",
+  "module_import": "pretalx.common.views.cache",
+  "line_start": 27,
+  "line_end": 68,
+  "cc": 3,
+  "batch": "",
+  "signature": "def conditional_cache_page(timeout, *, cache=None, key_prefix=None, condition=None, server_timeout=None, headers=None)",
+  "decorators": [],
+  "docstring": "This decorator wraps Django's cache_page decorator, and adds some features:\n\n- The option to skip caching entirely based on a condition.\n  If the condition function returns False, the page will not be cached at all.\n- Allow the response to be cached for a different amount of time on the server\n  than we tell to the client (useful because we can invalidate the cache).\n- Calculate an ETag based on the response content, and cache it along with the\n  cached response. If an ETag is requested, but not found in the cache, the\n  response will be recalculated and cached with the ETag.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "condition",
+    "etag_cache_page",
+    "func"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "49,51",
+    "driver": "from pretalx.common.views.cache import conditional_cache_page; conditional_cache_page(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): etag_cache_page | gọi trên tham số đầu vào (driver truyền đối tượng giả): condition"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_162_conditional_cache_page.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_162_conditional_cache_page.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_162_conditional_cache_page.py"
+  }
+}

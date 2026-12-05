@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L396: if value is None:   đúng → 2   sai → 3
+2   L397: return [EMPTY_VALUE]   → EXIT
+3   L398: return ["true" if value else "false"]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L396→L397 (Đúng)
+  2. L396→L398 (Sai)

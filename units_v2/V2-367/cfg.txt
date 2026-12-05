@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L188–192: self.event = event … if self.event and self.speaker and self.even…   đúng → 2   sai → EXIT
+2   L193: self.fields["availabilities"] = AvailabilitiesField(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L192→L193 (Đúng)
+  2. L192→thoát hàm (Sai)

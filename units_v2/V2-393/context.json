@@ -1,0 +1,58 @@
+{
+  "uid": "V2-393",
+  "qualified_name": "Submission.display_title_with_speakers",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "short_file": "submission/models/submission.py",
+  "module_import": "pretalx.submission.models.submission",
+  "line_start": 587,
+  "line_end": 595,
+  "cc": 2,
+  "batch": "",
+  "signature": "def display_title_with_speakers(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Submission",
+    "bases": [
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "display_speaker_names",
+    "sorted_speakers",
+    "title"
+  ],
+  "calls_made": [
+    "_",
+    "_('{title_in_quotes} by {list_of_speakers}').format"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "591",
+    "driver": "from pretalx.submission.models.submission import Submission; Submission.display_title_with_speakers(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_393_Submission_display_title_with_speakers.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_393_Submission_display_title_with_speakers.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_393_Submission_display_title_with_speakers.py"
+  }
+}

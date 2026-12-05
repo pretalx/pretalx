@@ -1,0 +1,44 @@
+{
+  "uid": "V2-384",
+  "qualified_name": "ReviewScoreCategoryForm.get_label_fields",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/review.py",
+  "short_file": "submission/interfaces/forms/review.py",
+  "module_import": "pretalx.submission.interfaces.forms.review",
+  "line_start": 181,
+  "line_end": 184,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_label_fields(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewScoreCategoryForm",
+    "bases": [
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "label_fields"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "182",
+    "driver": "from pretalx.submission.interfaces.forms.review import ReviewScoreCategoryForm; ReviewScoreCategoryForm.get_label_fields(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_384_ReviewScoreCategoryForm_get_label_fields.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_384_ReviewScoreCategoryForm_get_label_fields.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_384_ReviewScoreCategoryForm_get_label_fields.py"
+  }
+}

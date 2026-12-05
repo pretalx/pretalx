@@ -1,0 +1,47 @@
+{
+  "uid": "V2-399",
+  "qualified_name": "validate_speaker_on_talk",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/feedback.py",
+  "short_file": "submission/validators/feedback.py",
+  "module_import": "pretalx.submission.validators.feedback",
+  "line_start": 8,
+  "line_end": 12,
+  "cc": 2,
+  "batch": "",
+  "signature": "def validate_speaker_on_talk(talk, speaker)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "talk.speakers.filter",
+    "talk.speakers.filter(pk=speaker.pk).exists"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "9",
+    "driver": "from pretalx.submission.validators.feedback import validate_speaker_on_talk; validate_speaker_on_talk(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): talk.speakers.filter(pk=speaker.pk).exists, talk.speakers.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_399_validate_speaker_on_talk.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_399_validate_speaker_on_talk.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_399_validate_speaker_on_talk.py"
+  }
+}

@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L150–151: picture = profile.profile_picture … if not picture:   đúng → 2   sai → 3
+2   L152: return   → EXIT
+3   L153: if picture.user_id is None:   đúng → 4   sai → 5
+4   L154–155: picture.user = user … picture.save(update_fields=["user"])   → 5
+5   L156: if not user.profile_picture_id:   đúng → 6   sai → EXIT
+6   L157–158: user.profile_picture = picture … user.save(update_fields=["profile_picture"])   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L151→L152 (Đúng)
+  2. L151→L153 (Sai)
+  3. L153→L154 (Đúng)
+  4. L153→L156 (Sai)
+  5. L156→L157 (Đúng)
+  6. L156→thoát hàm (Sai)

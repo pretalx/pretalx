@@ -1,0 +1,57 @@
+{
+  "uid": "V2-041",
+  "qualified_name": "questions_for_user",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/question.py",
+  "short_file": "submission/domain/queries/question.py",
+  "module_import": "pretalx.submission.domain.queries.question",
+  "line_start": 53,
+  "line_end": 90,
+  "cc": 7,
+  "batch": "",
+  "signature": "def questions_for_user(event, user)",
+  "decorators": [],
+  "docstring": "Questions the user can see, with team-access filtering.\n\nA reviewer without submission edit perms is treated as a reviewer here\nregardless of any other perms (e.g. event settings) they may also hold,\nso they never see questions hidden from reviewers in review/listing views.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Q",
+    "from pretalx.orga.rules import can_view_speaker_names",
+    "from pretalx.person.rules import is_reviewer",
+    "from pretalx.submission.enums import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Q",
+    "can_view_speaker_names",
+    "event.questions",
+    "event.questions(manager='all_objects').all",
+    "event.questions(manager='all_objects').filter",
+    "event.questions.filter",
+    "event.questions.none",
+    "is_reviewer",
+    "queryset.filter",
+    "queryset.filter(team_filter).select_related",
+    "queryset.filter(team_filter).select_related('event', 'event…",
+    "user.has_perm",
+    "user.teams.all"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U108",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "65,70,73,76,80,86",
+    "driver": "from pretalx.submission.domain.queries.question import questions_for_user; questions_for_user(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): is_reviewer, can_view_speaker_names | truy cập CSDL qua ORM/transaction (thay bằng stub): Q | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.questions(manager='all_objects').filter, user.has_perm, event.questions.filter, event.questions, event.questions(manager='all_objects').all, user.teams.all, … (+1)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_041_questions_for_user.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_041_questions_for_user.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_041_questions_for_user.py"
+  }
+}

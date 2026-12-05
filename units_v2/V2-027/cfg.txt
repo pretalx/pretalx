@@ -1,0 +1,34 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+
+START → 1
+1   L354–374: result = { … no_capacity_slots = annotate_slot_requires_s…   → 2
+2   L377: for slot in no_capacity_slots:   lặp → 3   thoát vòng lặp → 4
+3   L378: result["signup_no_capacity"].append(   → 2
+4   L381–393: scheduled_slots = schedule.talks.filter( … scheduled_slots = annotate_slot_confirmed_si…   → 5
+5   L396: for slot in scheduled_slots:   thoát vòng lặp → 10   lặp → 6
+6   L397–404: submission = slot.submission … if room_capacity > current_capacity:   đúng → 7   sai → 8
+7   L405: result["signup_room_too_large"].append(   → 8
+8   L415: if signup_count > room_capacity:   sai → 5   đúng → 9
+9   L416: result["signup_overfull"].append(   → 5
+10  L424–425: previous = schedule.previous_schedule … if previous:   đúng → 11   sai → 15
+11  L426–438: previous_submission_ids = set( … if dropped_ids:   đúng → 12   sai → 15
+12  L439: dropped = annotate_confirmed_signup_count(   → 13
+13  L442: for submission in dropped:   lặp → 14   thoát vòng lặp → 15
+14  L443–446: signup_count = getattr( … result["signup_dropped_with_attendees"].appe…   → 13
+15  L449: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L377→L378 (lặp)
+  2. L377→L381 (thoát vòng lặp)
+  3. L396→L397 (lặp)
+  4. L396→L424 (thoát vòng lặp)
+  5. L404→L405 (Đúng)
+  6. L404→L415 (Sai)
+  7. L415→L396 (Sai)
+  8. L415→L416 (Đúng)
+  9. L425→L426 (Đúng)
+  10. L425→L449 (Sai)
+  11. L438→L439 (Đúng)
+  12. L438→L449 (Sai)
+  13. L442→L443 (lặp)
+  14. L442→L449 (thoát vòng lặp)

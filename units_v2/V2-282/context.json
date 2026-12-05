@@ -1,0 +1,43 @@
+{
+  "uid": "V2-282",
+  "qualified_name": "has_event_access_perm",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 153,
+  "line_end": 157,
+  "cc": 2,
+  "batch": "",
+  "signature": "def has_event_access_perm(request, permission, obj)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "bool",
+    "get_event_access_user",
+    "request.user.has_perm",
+    "user.has_perm"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "154",
+    "driver": "from pretalx.common.views.mixins import has_event_access_perm; has_event_access_perm(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): get_event_access_user | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.user.has_perm"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_282_has_event_access_perm.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_282_has_event_access_perm.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_282_has_event_access_perm.py"
+  }
+}

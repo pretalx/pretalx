@@ -1,0 +1,60 @@
+{
+  "uid": "V2-175",
+  "qualified_name": "QuestionView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 464,
+  "line_end": 473,
+  "cc": 3,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import HttpResponseBadRequest",
+    "from django.shortcuts import get_object_or_404"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get",
+    "object"
+  ],
+  "calls_made": [
+    "HttpResponseBadRequest",
+    "enumerate",
+    "get_object_or_404",
+    "option.save",
+    "order.split",
+    "request.POST.get",
+    "self.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "466,469",
+    "driver": "from pretalx.orga.views.cfp import QuestionView; QuestionView.post(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.POST.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_175_QuestionView_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_175_QuestionView_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_175_QuestionView_post.py"
+  }
+}

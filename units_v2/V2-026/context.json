@@ -1,0 +1,78 @@
+{
+  "uid": "V2-026",
+  "qualified_name": "BulkTagging.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 409,
+  "line_end": 450,
+  "cc": 8,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BulkTagging",
+    "bases": [
+      "EventPermissionRequired",
+      "SubmissionListMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.common.views.redirect import get_next_url"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get",
+    "submissions",
+    "tag_form"
+  ],
+  "calls_made": [
+    "_",
+    "_('Added tags to {count} proposals.').format",
+    "_('Removed tags from {count} proposals.').format",
+    "get_next_url",
+    "key.removeprefix",
+    "key.startswith",
+    "messages.error",
+    "messages.success",
+    "messages.warning",
+    "redirect",
+    "request.POST.items",
+    "self.get",
+    "self.submissions.filter",
+    "self.tag_form.is_valid",
+    "submission.tags.add",
+    "submission.tags.remove"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U099",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "410,422,428,429,435,436,448",
+    "driver": "from pretalx.orga.views.review import BulkTagging; BulkTagging.post(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_next_url | truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.submissions.filter, self.get, self.tag_form.is_valid | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.POST.items"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_026_BulkTagging_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_026_BulkTagging_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_026_BulkTagging_post.py"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "uid": "U366",
+  "qualified_name": "SpeakerTable.render_speaker_type",
+  "source_file": "src/pretalx/orga/tables/speaker.py",
+  "line_start": 318,
+  "line_end": 321,
+  "cc": 2,
+  "batch": "orga_b",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U366_SpeakerTable_render_speaker_type.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U366-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U366-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U366_SpeakerTable_render_speaker_type.py",
+    "nodes": 5,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "chay_test_ps1": "reports/whitebox/units/U366_SpeakerTable.render_speaker_type/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U366_SpeakerTable.render_speaker_type/README.md"
+  },
+  "v2_uid": "V2-315",
+  "legacy_uid": "U366",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_315_SpeakerTable_render_speaker_type.py",
+    "bien": null,
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_315_SpeakerTable_render_speaker_type.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 2,
+    "total_arcs": 2,
+    "c2_pct": 100.0
+  }
+}

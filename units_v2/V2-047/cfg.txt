@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L146–168: store = SessionStore(request.POST.get("sessi… … if f"child_session_{request.event.pk}" not i…   đúng → 2   sai → 3
+2   L169: raise PermissionDenied(phrases.base.back_try_again)   → EXIT
+3   L171–173: request.session[key] = parent … if target := request.POST.get("target"):   sai → 10   đúng → 4
+4   L174–175: match target: … case "cfp":   khớp → 5   không khớp → 6
+5   L176: url = request.event.cfp.urls.public   → 10
+6   L177: case "schedule":   khớp → 7   không khớp → 8
+7   L178: url = request.event.urls.schedule   → 10
+8   L179: case "wip_schedule":   không khớp → 10   khớp → 9
+9   L180: url = request.event.wip_schedule.urls.public   → 10
+10  L181: return redirect(url)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L168→L169 (Đúng)
+  2. L168→L171 (Sai)
+  3. L173→L174 (Đúng)
+  4. L173→L181 (Sai)
+  5. L175→L176 (khớp)
+  6. L175→L177 (không khớp)
+  7. L177→L178 (khớp)
+  8. L177→L179 (không khớp)
+  9. L179→L180 (khớp)
+  10. L179→L181 (không khớp)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L23: if not self.event:   đúng → 2   sai → 3
+2   L24: return []   → EXIT
+3   L25–36: content_type_ids = ( … return sorted(choices, key=lambda choice: st…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L23→L24 (Đúng)
+  2. L23→L25 (Sai)

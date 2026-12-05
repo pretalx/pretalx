@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L213–219: answers = ( … case QuestionVariant.CHOICES | QuestionVaria…   khớp → 2   không khớp → 3
+2   L220: grouped_answers = (   → 6
+3   L226: case QuestionVariant.FILE:   khớp → 4   không khớp → 5
+4   L227: grouped_answers = [{"answer": answer, "count": 1} for answer in answers]   → 6
+5   L228–229: case _: … grouped_answers = (   → 6
+6   L235: return {   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L219→L220 (khớp)
+  2. L219→L226 (không khớp)
+  3. L226→L227 (khớp)
+  4. L226→L228 (không khớp)

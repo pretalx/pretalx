@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L818: if self.event:   đúng → 2   sai → 3
+2   L819: return self.event   → EXIT
+3   L820: return getattr(self.request, "organiser", None)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L818→L819 (Đúng)
+  2. L818→L820 (Sai)

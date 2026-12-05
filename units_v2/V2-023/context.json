@@ -1,0 +1,58 @@
+{
+  "uid": "V2-023",
+  "qualified_name": "AddSpeakerForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 187,
+  "line_end": 215,
+  "cc": 8,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AddSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, submission=None, form_renderer=None, standalone=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_validate_invite_text",
+    "add_error"
+  ],
+  "calls_made": [
+    "_",
+    "data.get",
+    "isinstance",
+    "self._validate_invite_text",
+    "self.add_error",
+    "super",
+    "super().clean"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "190,191,192,203,205,206,208",
+    "driver": "from pretalx.orga.forms.submission import AddSpeakerForm; AddSpeakerForm.clean(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self._validate_invite_text, self.add_error"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_023_AddSpeakerForm_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_023_AddSpeakerForm_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_023_AddSpeakerForm_clean.py"
+  }
+}

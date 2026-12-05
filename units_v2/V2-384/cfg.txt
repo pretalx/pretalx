@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L182: for score in self.label_fields:   lặp → 2   thoát vòng lặp → EXIT
+2   L183–184: score_id = score["score"].id … yield (self[f"value_{score_id}"], self[f"lab…   → 1
+
+Danh sách nhánh C2 cần phủ:
+  1. L182→L183 (lặp)
+  2. L182→thoát hàm (thoát vòng lặp)

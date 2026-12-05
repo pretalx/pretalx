@@ -1,0 +1,88 @@
+{
+  "uid": "V2-002",
+  "qualified_name": "SubmissionOrgaForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 320,
+  "line_end": 417,
+  "cc": 18,
+  "batch": "",
+  "signature": "def __init__(self, event, anonymise=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, anonymise=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from pretalx.common.forms.fields import DateTimeField",
+    "from pretalx.common.forms.widgets import EnhancedSelect",
+    "from pretalx.common.forms.widgets import HtmlDateTimeInput",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.schedule.models import TalkSlot",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_configure_attendee_signup_required",
+    "_meta",
+    "event",
+    "fields",
+    "instance"
+  ],
+  "calls_made": [
+    "DateTimeField",
+    "TalkSlot._meta.get_field",
+    "event.get_feature_flag",
+    "event.rooms.visible",
+    "event.tracks.all",
+    "forms.ModelChoiceField",
+    "getattr",
+    "hasattr",
+    "initial[key].all",
+    "initial_slot.get",
+    "instance.slots.filter",
+    "instance.slots.filter(schedule__version__isnull=True).selec…",
+    "kwargs.get",
+    "kwargs.pop",
+    "kwargs['initial'].update",
+    "len",
+    "previous_data.get",
+    "self._configure_attendee_signup_required",
+    "self.event.submission_types.all",
+    "self.event.tags.all",
+    "self.event.tags.exists",
+    "self.fields.pop",
+    "str",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U003",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 18,
+    "decision_lines": "324,332,338,343,347,353,355,357,361,371,394,396,398,400,402,403,410",
+    "driver": "from pretalx.submission.interfaces.forms.submission import SubmissionOrgaForm; SubmissionOrgaForm.__init__(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): DateTimeField, TalkSlot._meta.get_field | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self._configure_attendee_signup_required, self.event.submission_types.all, self.event.tags.exists, self.fields.pop, self.event.tags.all | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.get, kwargs['initial'].update, kwargs.pop, event.get_feature_flag, event.tracks.all, event.rooms.visible"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_002_SubmissionOrgaForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_002_SubmissionOrgaForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_002_SubmissionOrgaForm___init.py"
+  }
+}

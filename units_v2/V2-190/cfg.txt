@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 7, V(G) = 3)
+
+START → 1
+1   L15: from pretalx.person.models import User # noqa: PLC0415 -- predicate
+2   L17–18: qs = User.objects.all() … if exclude_user is not None:   đúng → 3   sai → 4
+3   L19: qs = qs.exclude(pk=exclude_user.pk)   → 4
+4   L20: if qs.filter(email__iexact=email).exists():   đúng → 5   sai → EXIT
+5   L21: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L18→L19 (Đúng)
+  2. L18→L20 (Sai)
+  3. L20→L21 (Đúng)
+  4. L20→thoát hàm (Sai)

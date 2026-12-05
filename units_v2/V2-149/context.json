@@ -1,0 +1,49 @@
+{
+  "uid": "V2-149",
+  "qualified_name": "log_settings_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 178,
+  "line_end": 190,
+  "cc": 3,
+  "batch": "",
+  "signature": "def log_settings_changes(obj, action, *, person, forms=(), force=False)",
+  "decorators": [
+    "contextmanager"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from contextlib import contextmanager"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "custom_css_text",
+    "new_data.get",
+    "obj.__class__.objects.get",
+    "obj.log_action",
+    "old_data.get",
+    "settings_snapshot"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "183,189",
+    "driver": "from pretalx.common.log import log_settings_changes; log_settings_changes(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): settings_snapshot, custom_css_text | gọi trên tham số đầu vào (driver truyền đối tượng giả): obj.__class__.objects.get, obj.log_action"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_149_log_settings_changes.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_149_log_settings_changes.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_149_log_settings_changes.py"
+  }
+}

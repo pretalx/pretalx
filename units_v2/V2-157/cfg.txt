@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L167: if name := kwargs.pop("context_object_name", None):   đúng → 2   sai → 3
+2   L168: self.context_object_name = name   → 3
+3   L169: if placeholder is not None:   đúng → 4   sai → 5
+4   L170: self.placeholder = placeholder   → 5
+5   L171–172: self.template_context = template_context or … … super().__init__(*args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L167→L168 (Đúng)
+  2. L167→L169 (Sai)
+  3. L169→L170 (Đúng)
+  4. L169→L171 (Sai)

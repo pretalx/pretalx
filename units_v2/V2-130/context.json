@@ -1,0 +1,62 @@
+{
+  "uid": "V2-130",
+  "qualified_name": "UserTokenAuthentication.authenticate_credentials",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/auth.py",
+  "short_file": "api/auth.py",
+  "module_import": "pretalx.api.auth",
+  "line_start": 26,
+  "line_end": 46,
+  "cc": 3,
+  "batch": "",
+  "signature": "def authenticate_credentials(self, key)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserTokenAuthentication",
+    "bases": [
+      "TokenAuthentication"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.timezone import now",
+    "from pretalx.event.rules import is_any_organiser",
+    "from rest_framework import exceptions",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_model"
+  ],
+  "calls_made": [
+    "dt.timedelta",
+    "exceptions.AuthenticationFailed",
+    "is_any_organiser",
+    "model.objects.active",
+    "model.objects.active().select_related",
+    "model.objects.active().select_related('user').prefetch_rela…",
+    "now",
+    "self.get_model",
+    "token.save"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "37,42",
+    "driver": "from pretalx.api.auth import UserTokenAuthentication; UserTokenAuthentication.authenticate_credentials(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): is_any_organiser | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_model"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_130_UserTokenAuthentication_authenticate_credentials.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_130_UserTokenAuthentication_authenticate_credentials.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_130_UserTokenAuthentication_authenticate_credentials.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L736: if not self.can_accept_invite:   đúng → 2   sai → 3
+2   L737–738: messages.error(self.request, _("You cannot a… … return redirect(self.request.event.urls.user)   → EXIT
+3   L739–742: accept_invitation(self.invitation, user=self… … return redirect("cfp:event.user.view", event…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L736→L737 (Đúng)
+  2. L736→L739 (Sai)

@@ -1,0 +1,56 @@
+{
+  "uid": "V2-241",
+  "qualified_name": "AvailabilitiesField.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 505,
+  "line_end": 515,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, event=None, instance=None, resolution=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AvailabilitiesField",
+    "bases": [
+      "CharField"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, instance=None, resolution=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_serialize",
+    "added_help_text",
+    "default_help_text",
+    "event",
+    "instance",
+    "resolution"
+  ],
+  "calls_made": [
+    "kwargs.setdefault",
+    "self._serialize",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "512",
+    "driver": "from pretalx.common.forms.fields import AvailabilitiesField; AvailabilitiesField.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self._serialize | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.setdefault"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_241_AvailabilitiesField___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_241_AvailabilitiesField___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_241_AvailabilitiesField___init.py"
+  }
+}

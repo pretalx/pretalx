@@ -1,0 +1,52 @@
+{
+  "uid": "V2-144",
+  "qualified_name": "PretalxExceptionReporter.user",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/exceptions.py",
+  "short_file": "common/exceptions.py",
+  "module_import": "pretalx.common.exceptions",
+  "line_start": 58,
+  "line_end": 64,
+  "cc": 3,
+  "batch": "",
+  "signature": "def user(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxExceptionReporter",
+    "bases": [
+      "ExceptionReporter"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "getattr"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "60,62",
+    "driver": "from pretalx.common.exceptions import PretalxExceptionReporter; PretalxExceptionReporter.user(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_144_PretalxExceptionReporter_user.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_144_PretalxExceptionReporter_user.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_144_PretalxExceptionReporter_user.py"
+  }
+}

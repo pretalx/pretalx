@@ -1,0 +1,58 @@
+{
+  "uid": "V2-207",
+  "qualified_name": "FeedbackView.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/talk.py",
+  "short_file": "agenda/views/talk.py",
+  "module_import": "pretalx.agenda.views.talk",
+  "line_start": 296,
+  "line_end": 302,
+  "cc": 2,
+  "batch": "",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FeedbackView",
+    "bases": [
+      "TalkMixin",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from pretalx.common.text.phrases import phrases"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "can_give_feedback",
+    "request"
+  ],
+  "calls_made": [
+    "form.save",
+    "messages.success",
+    "super",
+    "super().form_invalid",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "297",
+    "driver": "from pretalx.agenda.views.talk import FeedbackView; FeedbackView.form_valid(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().form_valid, super().form_invalid | gọi trên tham số đầu vào (driver truyền đối tượng giả): form.save"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_207_FeedbackView_form_valid.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_207_FeedbackView_form_valid.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_207_FeedbackView_form_valid.py"
+  }
+}

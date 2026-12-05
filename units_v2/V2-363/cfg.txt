@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L152–156: self.speaker = speaker … if not self.fields["email"].disabled:   đúng → 2   sai → 3
+2   L157: self.fields["email"].help_text = _(   → 3
+3   L161–167: self.fields["old_password"].required = False … contact_field.help_text = format_lazy(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L156→L157 (Đúng)
+  2. L156→L161 (Sai)

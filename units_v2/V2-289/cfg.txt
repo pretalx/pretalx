@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L71–77: invite = ( … if invite is None:   đúng → 2   sai → 3
+2   L78: return   → EXIT
+3   L79–83: team = invite.team … invite.delete()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L77→L78 (Đúng)
+  2. L77→L79 (Sai)

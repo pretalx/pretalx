@@ -1,0 +1,48 @@
+{
+  "uid": "V2-255",
+  "qualified_name": "ColourColumn.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 138,
+  "line_end": 143,
+  "cc": 2,
+  "batch": "",
+  "signature": "def render(self, value, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ColourColumn",
+    "bases": [
+      "SortableColumn"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.ui import color_dot"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "color_dot",
+    "hasattr",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "139",
+    "driver": "from pretalx.common.tables.columns import ColourColumn; ColourColumn.render(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): color_dot"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_255_ColourColumn_render.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_255_ColourColumn_render.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_255_ColourColumn_render.py"
+  }
+}

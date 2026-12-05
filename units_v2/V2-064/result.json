@@ -1,0 +1,25 @@
+{
+  "v2_uid": "V2-064",
+  "legacy_uid": null,
+  "qualified_name": "SubmissionTable.__init__",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "line_start": 349,
+  "line_end": 366,
+  "vg": 6,
+  "c2_branches_total": 10,
+  "status": "pending_generation",
+  "ready_artifacts": [
+    "source.py",
+    "context.json",
+    "cfg.txt",
+    "prompt_dac_ta.md",
+    "prompt_hop_trang.md"
+  ],
+  "missing_artifacts": [
+    "dac_ta.md",
+    "prompt_hop_den.md",
+    "bo_test_phan_hoach",
+    "bo_test_bien",
+    "bo_test_c2"
+  ]
+}

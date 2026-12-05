@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L355–356: result = super().get_form_kwargs() … if self.dedraft_submission:   đúng → 2   sai → 3
+2   L357: result[self.dedraft_key] = self.dedraft_submission   → 3
+3   L358: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L356→L357 (Đúng)
+  2. L356→L358 (Sai)

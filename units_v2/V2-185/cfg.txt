@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L160–162: self.instance.name = self.cleaned_data["name… … if "avatar" in self.fields:   đúng → 2   sai → 3
+2   L163: self.fields["avatar"].save(   → 3
+3   L166: if "availabilities" in self.fields:   đúng → 4   sai → 5
+4   L167: self.fields["availabilities"].save(   → 5
+5   L170–173: apply_speaker_profile_changes( … return self.instance   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L162→L163 (Đúng)
+  2. L162→L166 (Sai)
+  3. L166→L167 (Đúng)
+  4. L166→L170 (Sai)

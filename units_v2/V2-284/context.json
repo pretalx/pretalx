@@ -1,0 +1,67 @@
+{
+  "uid": "V2-284",
+  "qualified_name": "AsyncFileDownloadMixin.start_async_download",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 568,
+  "line_end": 582,
+  "cc": 2,
+  "batch": "",
+  "signature": "def start_async_download(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AsyncFileDownloadMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.shortcuts import redirect",
+    "from django.utils.timezone import now",
+    "from pretalx.common.models.file import CachedFile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_serve_cached_file",
+    "async_download_expiry",
+    "async_download_salt",
+    "get_async_download_content_type",
+    "get_async_download_filename",
+    "start_async_task"
+  ],
+  "calls_made": [
+    "CachedFile",
+    "cached_file.bind_to_session",
+    "cached_file.refresh_from_db",
+    "cached_file.save",
+    "now",
+    "redirect",
+    "self._serve_cached_file",
+    "self.get_async_download_content_type",
+    "self.get_async_download_filename",
+    "self.start_async_task"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "578",
+    "driver": "from pretalx.common.views.mixins import AsyncFileDownloadMixin; AsyncFileDownloadMixin.start_async_download(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): CachedFile | phương thức/thuộc tính của self/cls (đối tượng giả): self.start_async_task, self._serve_cached_file, self.get_async_download_filename, self.get_async_download_content_type"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_284_AsyncFileDownloadMixin_start_async_download.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_284_AsyncFileDownloadMixin_start_async_download.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_284_AsyncFileDownloadMixin_start_async_download.py"
+  }
+}

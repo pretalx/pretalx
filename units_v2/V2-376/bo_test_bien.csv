@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U387-BB-03,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Biên,published khác = self,v1.published == v2.published,v2.previous_schedule,None (published__lt nghiêm ngặt),Đúng như kết quả mong đợi,Pass
+U387-BB-04,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Cận biên,published khác = self-1s,v1.published = v2.published - 1s,v2.previous_schedule,v1,Đúng như kết quả mong đợi,Pass
+U387-BB-05,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Cận biên,published khác = self+1s,v1.published = v2.published + 1s (không bản nào khác),v2.previous_schedule,None,Đúng như kết quả mong đợi,Pass

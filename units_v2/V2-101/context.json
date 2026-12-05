@@ -1,0 +1,63 @@
+{
+  "uid": "V2-101",
+  "qualified_name": "AnswerSerializer.validate",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/question.py",
+  "short_file": "api/serializers/question.py",
+  "module_import": "pretalx.api.serializers.question",
+  "line_start": 274,
+  "line_end": 297,
+  "cc": 4,
+  "batch": "",
+  "signature": "def validate(self, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError as DjangoValidationError",
+    "from pathlib import Path",
+    "from pretalx.common.files import resolve_file_types",
+    "from pretalx.submission.models import QuestionVariant",
+    "from pretalx.submission.validators.question import validate_option_count",
+    "from rest_framework import exceptions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_with_fallback"
+  ],
+  "calls_made": [
+    "', '.join",
+    "Path",
+    "Path(data['answer_file'].name).suffix.lower",
+    "data.get",
+    "exceptions.ValidationError",
+    "resolve_file_types",
+    "resolve_file_types(question.allowed_file_types).values",
+    "self.get_with_fallback",
+    "super",
+    "super().validate",
+    "validate_option_count"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U112",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "277,284,290",
+    "driver": "from pretalx.api.serializers.question import AnswerSerializer; AnswerSerializer.validate(self_gia, ...)",
+    "stub_count": 4,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): validate_option_count, resolve_file_types(question.allowed_file_types).values, resolve_file_types | phương thức lớp cha qua super() (thay bằng stub): super().validate | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_with_fallback | gọi trên tham số đầu vào (driver truyền đối tượng giả): data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_101_AnswerSerializer_validate.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_101_AnswerSerializer_validate.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_101_AnswerSerializer_validate.py"
+  }
+}

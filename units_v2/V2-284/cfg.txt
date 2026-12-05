@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L569–578: cached_file = CachedFile( … if settings.CELERY_TASK_ALWAYS_EAGER:   đúng → 2   sai → 3
+2   L579–580: cached_file.refresh_from_db() … return self._serve_cached_file(request, cach…   → EXIT
+3   L582: return redirect(f"{request.path}?async_id={result.id}")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L578→L579 (Đúng)
+  2. L578→L582 (Sai)

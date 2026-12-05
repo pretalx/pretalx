@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L243–244: data = {} … if not self._state.adding:   đúng → 2   sai → 3
+2   L245: data = {   → 3
+3   L255–257: result = super().get_instance_data() | data … return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L244→L245 (Đúng)
+  2. L244→L255 (Sai)

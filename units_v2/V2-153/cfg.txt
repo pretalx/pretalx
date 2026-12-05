@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L61: if not file_field:   đúng → 2   sai → 3
+2   L62: return None   → EXIT
+3   L63–67: try: … if request is None:   đúng → 5   sai → 6
+4   L65–66: except (AttributeError, ValueError): … return None   → EXIT
+5   L68: return None   → EXIT
+6   L69: return request.build_absolute_uri(url)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L61→L62 (Đúng)
+  2. L61→L63 (Sai)
+  3. L67→L68 (Đúng)
+  4. L67→L69 (Sai)

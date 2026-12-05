@@ -1,0 +1,65 @@
+{
+  "uid": "V2-086",
+  "qualified_name": "MailDetail.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/mails.py",
+  "short_file": "orga/views/mails.py",
+  "module_import": "pretalx.orga.views.mails",
+  "line_start": 350,
+  "line_end": 378,
+  "cc": 5,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailDetail",
+    "bases": [
+      "PermissionRequired",
+      "HistoryTabMixin",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from django_context_decorator import context",
+    "from pretalx.common.ui import Button",
+    "from pretalx.common.ui import delete_link",
+    "from pretalx.mail.enums import QueuedMailStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "history_log_entries",
+    "history_tablist",
+    "object",
+    "permission_action",
+    "request"
+  ],
+  "calls_made": [
+    "Button",
+    "_",
+    "delete_link",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "352,354,369,370",
+    "driver": "from pretalx.orga.views.mails import MailDetail; MailDetail.get_context_data(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Button, delete_link | phương thức lớp cha qua super() (thay bằng stub): super().get_context_data"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_086_MailDetail_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_086_MailDetail_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_086_MailDetail_get_context_data.py"
+  }
+}

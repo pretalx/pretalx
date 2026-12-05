@@ -1,0 +1,31 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 21, V(G) = 7)
+
+START → 1
+1   L531–536: columns = None … if request.headers.get("HX-Pretalx-Print"):   đúng → 2   sai → 3
+2   L537–538: available = set(self.columns.names()) … override_columns = [   → 4
+3   L542: override_columns = []   → 4
+4   L546: if request.user.is_authenticated:   sai → 10   đúng → 5
+5   L547–550: preferences = request.user.get_event_prefere… … if new_ordering := request.GET.getlist(self.…   đúng → 6   sai → 8
+6   L551–552: ordering = self._merge_ordering(new_ordering… … if ordering := self._validate_ordering(order…   đúng → 7   sai → 9
+7   L553: preferences.set(   → 9
+8   L559: ordering = self._validate_ordering(saved_ordering)   → 9
+9   L561–562: columns = preferences.get(f"tables.{self.nam… … page_size = preferences.get(f"tables.{self.n…   → 10
+10  L564: if override_columns:   đúng → 11   sai → 12
+11  L565: columns = override_columns   → 12
+12  L566–570: columns = columns or self.default_columns … if ordering:   đúng → 13   sai → 14
+13  L574–576: self.data.data = self._apply_ordering(self.d… … self._ordering_applied = True   → 14
+14  L578: return page_size   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L536→L537 (Đúng)
+  2. L536→L542 (Sai)
+  3. L546→L547 (Đúng)
+  4. L546→L564 (Sai)
+  5. L550→L551 (Đúng)
+  6. L550→L559 (Sai)
+  7. L552→L553 (Đúng)
+  8. L552→L561 (Sai)
+  9. L564→L565 (Đúng)
+  10. L564→L566 (Sai)
+  11. L570→L574 (Đúng)
+  12. L570→L578 (Sai)

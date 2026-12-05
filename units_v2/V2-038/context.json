@@ -1,0 +1,81 @@
+{
+  "uid": "V2-038",
+  "qualified_name": "SubmissionStateChange.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 254,
+  "line_end": 305,
+  "cc": 7,
+  "batch": "",
+  "signature": "def form_valid(self, form)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionStateChange",
+    "bases": [
+      "SubmissionViewMixin",
+      "ConfirmDialogMixin",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.exceptions import SubmissionError",
+    "from pretalx.mail.domain.template import mail_template_by_role",
+    "from pretalx.mail.enums import MailTemplateRoles",
+    "from pretalx.mail.enums import QueuedMailStates",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_target",
+    "do",
+    "get_success_url",
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "check_mail_template.get",
+    "form.cleaned_data.get",
+    "mail_template_by_role",
+    "messages.error",
+    "messages.info",
+    "messages.warning",
+    "pending_emails.exists",
+    "redirect",
+    "self.do",
+    "self.get_success_url",
+    "self.object.speakers.all",
+    "self.request.event.queued_mails.filter",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "256,257,265,275,292,298",
+    "driver": "from pretalx.orga.views.submission import SubmissionStateChange; SubmissionStateChange.form_valid(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): mail_template_by_role | truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.do, self.request.event.queued_mails.filter, self.get_success_url, self.object.speakers.all | gọi trên tham số đầu vào (driver truyền đối tượng giả): form.cleaned_data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_038_SubmissionStateChange_form_valid.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_038_SubmissionStateChange_form_valid.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_038_SubmissionStateChange_form_valid.py"
+  }
+}

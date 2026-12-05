@@ -1,0 +1,24 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 13, E = 16, V(G) = 5)
+
+START → 1
+1   L30–31: event = schedule.event … speaker_avails = collections.defaultdict(lis…   → 2
+2   L32: for avail in event.valid_availabilities.filter(person__isnull=False):   lặp → 3   thoát vòng lặp → 4
+3   L33: speaker_avails[avail.person_id].append(avail)   → 2
+4   L35–36: result = {} … talks = (   → 5
+5   L41: for talk in talks:   thoát vòng lặp → 11   lặp → 6
+6   L42–47: speaker_sets = [ … if len(speaker_sets) == 1:   đúng → 7   sai → 8
+7   L48: result[talk.id] = Availability.union(speaker_sets[0])   → 5
+8   L49: elif speaker_sets:   sai → 10   đúng → 9
+9   L50: result[talk.id] = Availability.intersection(*speaker_sets)   → 5
+10  L52: result[talk.id] = []   → 5
+11  L53: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L32→L33 (lặp)
+  2. L32→L35 (thoát vòng lặp)
+  3. L41→L42 (lặp)
+  4. L41→L53 (thoát vòng lặp)
+  5. L47→L48 (Đúng)
+  6. L47→L49 (Sai)
+  7. L49→L50 (Đúng)
+  8. L49→L52 (Sai)

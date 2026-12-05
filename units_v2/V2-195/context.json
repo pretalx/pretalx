@@ -1,0 +1,48 @@
+{
+  "uid": "V2-195",
+  "qualified_name": "ReviewCountFilter.filter",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/filters.py",
+  "short_file": "submission/interfaces/filters.py",
+  "module_import": "pretalx.submission.interfaces.filters",
+  "line_start": 343,
+  "line_end": 349,
+  "cc": 3,
+  "batch": "",
+  "signature": "def filter(self, qs, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewCountFilter",
+    "bases": [
+      "TableFilter"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "max_count"
+  ],
+  "calls_made": [
+    "qs.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "345,347",
+    "driver": "from pretalx.submission.interfaces.filters import ReviewCountFilter; ReviewCountFilter.filter(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): qs.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_195_ReviewCountFilter_filter.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_195_ReviewCountFilter_filter.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_195_ReviewCountFilter_filter.py"
+  }
+}

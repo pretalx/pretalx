@@ -1,0 +1,29 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 14, E = 19, V(G) = 7)
+
+START → 1
+1   L290: if self.is_administrator:   đúng → 2   sai → 3
+2   L291: return Event.objects.all()   → EXIT
+3   L293: if "teams" in getattr(self, "_prefetched_objects_cache", {}):   sai → 12   đúng → 4
+4   L294: events = {}   → 5
+5   L295: for team in self.teams.all():   thoát vòng lặp → 11   lặp → 6
+6   L296: if team.all_events:   đúng → 7   sai → 9
+7   L297: for event in team.organiser.events.all():   thoát vòng lặp → 5   lặp → 8
+8   L298: events[event.pk] = event   → 7
+9   L300: for event in team.limit_events.all():   lặp → 10   thoát vòng lặp → 5
+10  L301: events[event.pk] = event   → 9
+11  L302: return events.values()   → EXIT
+12  L304: return Event.objects.filter(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L290→L291 (Đúng)
+  2. L290→L293 (Sai)
+  3. L293→L294 (Đúng)
+  4. L293→L304 (Sai)
+  5. L295→L296 (lặp)
+  6. L295→L302 (thoát vòng lặp)
+  7. L296→L297 (Đúng)
+  8. L296→L300 (Sai)
+  9. L297→L295 (thoát vòng lặp)
+  10. L297→L298 (lặp)
+  11. L300→L295 (thoát vòng lặp)
+  12. L300→L301 (lặp)

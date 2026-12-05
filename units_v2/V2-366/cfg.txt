@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L14–17: super().__init__(*args, event=event, **kwarg… … if event.has_active_tracks:   đúng → 2   sai → 3
+2   L18: self.fields["limit_tracks"].queryset = event.tracks.all()   → EXIT
+3   L20: self.fields.pop("limit_tracks")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L17→L18 (Đúng)
+  2. L17→L20 (Sai)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L36–37: with transaction.atomic(): … question.options.all().delete()   → 2
+2   L38: for option_data in options_data:   lặp → 3   thoát vòng lặp → EXIT
+3   L39: question.options.create(**option_data)   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L38→L39 (lặp)
+  2. L38→thoát hàm (thoát vòng lặp)

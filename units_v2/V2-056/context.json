@@ -1,0 +1,63 @@
+{
+  "uid": "V2-056",
+  "qualified_name": "EventPluginSignal.send",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/signals.py",
+  "short_file": "common/signals.py",
+  "module_import": "pretalx.common.signals",
+  "line_start": 60,
+  "line_end": 89,
+  "cc": 6,
+  "batch": "",
+  "signature": "def send(self, sender, **named) -> list[tuple[Callable, Any]]",
+  "decorators": [],
+  "docstring": "Send signal from sender to all connected receivers that belong to\nplugins enabled for the given Event.\n\nsender is required to be an instance of\n``pretalx.event.models.Event``.",
+  "enclosing_class": {
+    "name": "EventPluginSignal",
+    "bases": [
+      "django.dispatch.Signal"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from collections.abc import Callable",
+    "from django.dispatch.dispatcher import NO_RECEIVERS",
+    "from typing import Any"
+  ],
+  "module_symbols_referenced": {
+    "app_cache": "app_cache = {}"
+  },
+  "self_attributes_accessed": [
+    "_is_active",
+    "get_live_receivers",
+    "receivers",
+    "sender_receivers_cache"
+  ],
+  "calls_made": [
+    "ValueError",
+    "_populate_app_cache",
+    "isinstance",
+    "receiver",
+    "responses.append",
+    "self._is_active",
+    "self.get_live_receivers",
+    "self.sender_receivers_cache.get",
+    "sorted"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U134",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "69,73,79,82,83",
+    "driver": "from pretalx.common.signals import EventPluginSignal; EventPluginSignal.send(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _populate_app_cache | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_live_receivers, self._is_active, self.sender_receivers_cache.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_056_EventPluginSignal_send.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_056_EventPluginSignal_send.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_056_EventPluginSignal_send.py"
+  }
+}

@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+
+START → 1
+1   L595–598: submissions = form.get_submissions() … data = {"url": self.request.event.urls.user_…   → 2
+2   L599: for person in people:   lặp → 3   thoát vòng lặp → 5
+3   L600–603: missing = missing_questions_for_speaker( … if missing:   → 2
+4   L609–617: mail = render_template_to_mail( … save_draft(mail, to_speakers=[person])   → 2
+5   L618: return super().form_valid(form)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L599→L600 (lặp)
+  2. L599→L618 (thoát vòng lặp)

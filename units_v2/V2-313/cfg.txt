@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L170–173: recipients = [ … if record.to:   đúng → 2   sai → 3
+2   L174: recipients.append(record.to)   → 3
+3   L175: return recipients   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L173→L174 (Đúng)
+  2. L173→L175 (Sai)

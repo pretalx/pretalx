@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L83: if getattr(super(), "save", None):   đúng → 2   sai → 3
+2   L84: instance = super().save(*args, **kwargs)   → 4
+3   L86: instance = self.instance   → 4
+4   L91–92: self._apply_json_subfields() … if kwargs.get("commit", True):   đúng → 5   sai → 6
+5   L93: instance.save()   → 6
+6   L94: return instance   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L83→L84 (Đúng)
+  2. L83→L86 (Sai)
+  3. L92→L93 (Đúng)
+  4. L92→L94 (Sai)

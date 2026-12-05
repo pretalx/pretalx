@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L60: if self.request.event.cfp.is_open_without_access_code:   đúng → 2   sai → 3
+2   L61: return True   → EXIT
+3   L62: return bool(self.access_code and self.access_code.is_valid)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L60→L61 (Đúng)
+  2. L60→L62 (Sai)

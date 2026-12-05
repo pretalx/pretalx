@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L278–281: value = normalize_custom_domain(self.cleaned… … if value == normalize_custom_domain(self.ini…   đúng → 2   sai → 3
+2   L282: return value   → EXIT
+3   L283–285: value, resolution = validate_custom_domain(v… … if value and not custom_domain_points_to_sit…   đúng → 4   sai → 5
+4   L286: self.custom_domain_warning = _(   → 5
+5   L291: return value   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L281→L282 (Đúng)
+  2. L281→L283 (Sai)
+  3. L285→L286 (Đúng)
+  4. L285→L291 (Sai)

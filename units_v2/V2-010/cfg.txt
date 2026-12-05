@@ -1,0 +1,46 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 23, E = 32, V(G) = 11)
+
+START → 1
+1   L81: if self._state.adding or not isinstance(self.pk, int):   đúng → 2   sai → 3
+2   L82: return   → EXIT
+3   L84: if action.startswith("."):   đúng → 4   sai → 7
+4   L85: if self.log_prefix:   đúng → 5   sai → 6
+5   L86: action = f"{self.log_prefix}{action}"   → 7
+6   L88: return   → EXIT
+7   L90: if old_data is not None or new_data is not None:   → 14
+8   L93–96: changes = compute_log_changes( … if not changes and not data:   sai → 10   đúng → 9
+9   L97: return   → EXIT
+10  L98: if changes:   đúng → 11   sai → 14
+11  L99: if data is None:   đúng → 12   sai → 13
+12  L100: data = {}   → 13
+13  L101: data["changes"] = changes   → 14
+14  L103: if data:   đúng → 15   sai → 21
+15  L104: if not isinstance(data, dict):   đúng → 16   sai → 17
+16  L105: raise TypeError(   → EXIT
+17  L108: for key in data:   lặp → 18   thoát vòng lặp → 20
+18  L109: if is_sensitive_key(key):   sai → 17   đúng → 19
+19  L110: data[key] = "********" if data[key] else data[key]   → 17
+20  L111: data = json_roundtrip(data)   → 21
+21  L113: return ActivityLog.objects.create(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L81→L82 (Đúng)
+  2. L81→L84 (Sai)
+  3. L84→L85 (Đúng)
+  4. L84→L90 (Sai)
+  5. L85→L86 (Đúng)
+  6. L85→L88 (Sai)
+  7. L96→L97 (Đúng)
+  8. L96→L98 (Sai)
+  9. L98→L103 (Sai)
+  10. L98→L99 (Đúng)
+  11. L99→L100 (Đúng)
+  12. L99→L101 (Sai)
+  13. L103→L104 (Đúng)
+  14. L103→L113 (Sai)
+  15. L104→L105 (Đúng)
+  16. L104→L108 (Sai)
+  17. L108→L109 (lặp)
+  18. L108→L111 (thoát vòng lặp)
+  19. L109→L108 (Sai)
+  20. L109→L110 (Đúng)

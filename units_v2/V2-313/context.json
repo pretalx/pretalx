@@ -1,0 +1,46 @@
+{
+  "uid": "V2-313",
+  "qualified_name": "OutboxMailTable.value_to_recipients",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/mail.py",
+  "short_file": "orga/tables/mail.py",
+  "module_import": "pretalx.orga.tables.mail",
+  "line_start": 169,
+  "line_end": 175,
+  "cc": 2,
+  "batch": "",
+  "signature": "def value_to_recipients(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OutboxMailTable",
+    "bases": [
+      "PretalxTable"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "recipients.append",
+    "record.to_speakers.all",
+    "speaker.get_display_name"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "173",
+    "driver": "from pretalx.orga.tables.mail import OutboxMailTable; OutboxMailTable.value_to_recipients(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): record.to_speakers.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_313_OutboxMailTable_value_to_recipients.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_313_OutboxMailTable_value_to_recipients.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_313_OutboxMailTable_value_to_recipients.py"
+  }
+}

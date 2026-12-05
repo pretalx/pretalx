@@ -1,0 +1,62 @@
+{
+  "uid": "V2-206",
+  "qualified_name": "SpeakerList.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/speaker.py",
+  "short_file": "agenda/views/speaker.py",
+  "module_import": "pretalx.agenda.views.speaker",
+  "line_start": 39,
+  "line_end": 54,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerList",
+    "bases": [
+      "EventPermissionRequired",
+      "ListView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models import Prefetch",
+    "from django.db.models.functions import Lower",
+    "from pretalx.person.domain.queries.profile import speakers_for_event",
+    "from pretalx.submission.domain.queries.submission import talks_for_event"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "Lower",
+    "Prefetch",
+    "qs.filter",
+    "self.request.GET.get",
+    "speakers_for_event",
+    "speakers_for_event(event).order_by",
+    "speakers_for_event(event).order_by(Lower('effective_name'))…",
+    "talks_for_event"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "52",
+    "driver": "from pretalx.agenda.views.speaker import SpeakerList; SpeakerList.get_queryset(self_gia, ...)",
+    "stub_count": 6,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): speakers_for_event(event).order_by(Lower('effective_name'))…, speakers_for_event(event).order_by, talks_for_event, speakers_for_event | truy cập CSDL qua ORM/transaction (thay bằng stub): Prefetch, Lower | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.GET.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_206_SpeakerList_get_queryset.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_206_SpeakerList_get_queryset.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_206_SpeakerList_get_queryset.py"
+  }
+}

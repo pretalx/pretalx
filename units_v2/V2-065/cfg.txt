@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L14: if token.user.is_administrator:   đúng → 2   sai → 3
+2   L17: return   → EXIT
+3   L18: if token.all_events:   đúng → 4   sai → 7
+4   L22: if not token.user.get_events_with_any_permission():   đúng → 5   sai → 6
+5   L23–24: token.expires = now() … token.save(update_fields=["expires"])   → 6
+6   L25: return   → EXIT
+7   L26–28: permitted = set(token.user.get_events_with_a… … if not to_remove:   đúng → 8   sai → 9
+8   L29: return   → EXIT
+9   L30–31: token.limit_events.remove(*to_remove) … if not token.limit_events.exists():   đúng → 10   sai → EXIT
+10  L32–33: token.expires = now() … token.save(update_fields=["expires"])   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L14→L17 (Đúng)
+  2. L14→L18 (Sai)
+  3. L18→L22 (Đúng)
+  4. L18→L26 (Sai)
+  5. L22→L23 (Đúng)
+  6. L22→L25 (Sai)
+  7. L28→L29 (Đúng)
+  8. L28→L30 (Sai)
+  9. L31→L32 (Đúng)
+  10. L31→thoát hàm (Sai)

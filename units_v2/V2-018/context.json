@@ -1,0 +1,70 @@
+{
+  "uid": "V2-018",
+  "qualified_name": "Answer.answer_string",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/question.py",
+  "short_file": "submission/models/question.py",
+  "module_import": "pretalx.submission.models.question",
+  "line_start": 533,
+  "line_end": 556,
+  "cc": 9,
+  "batch": "",
+  "signature": "def answer_string(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Answer",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.formats import date_format",
+    "from django.utils.timezone import is_naive",
+    "from django.utils.translation import gettext_lazy as _",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "answer",
+    "answer_file",
+    "boolean_answer",
+    "event",
+    "options",
+    "question"
+  ],
+  "calls_made": [
+    "', '.join",
+    "_",
+    "date_format",
+    "dt.datetime.fromisoformat",
+    "is_naive",
+    "self.options.all",
+    "str",
+    "value.astimezone",
+    "value.date",
+    "value.replace"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U068",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 9,
+    "decision_lines": "534,536,537,539,542,545,547,554",
+    "driver": "from pretalx.submission.models.question import Answer; Answer.answer_string(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.options.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_018_Answer_answer_string.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_018_Answer_answer_string.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_018_Answer_answer_string.py"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "V2-258",
+  "qualified_name": "ActionsColumn.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 270,
+  "line_end": 278,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, actions=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActionsColumn",
+    "bases": [
+      "tables.Column"
+    ],
+    "init_signature": "def __init__(self, *args, actions=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "actions",
+    "default_actions",
+    "orderable"
+  ],
+  "calls_made": [
+    "actions.items",
+    "kwargs.setdefault",
+    "self.actions[key].update",
+    "self.default_actions.get",
+    "self.default_actions.get(key, {}).copy",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "276",
+    "driver": "from pretalx.common.tables.columns import ActionsColumn; ActionsColumn.__init__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.default_actions.get(key, {}).copy, self.actions[key].update, self.default_actions.get | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.setdefault, actions.items"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_258_ActionsColumn___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_258_ActionsColumn___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_258_ActionsColumn___init.py"
+  }
+}

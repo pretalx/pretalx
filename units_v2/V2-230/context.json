@@ -1,0 +1,67 @@
+{
+  "uid": "V2-230",
+  "qualified_name": "SubmissionsEditView.formset",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 439,
+  "line_end": 460,
+  "cc": 2,
+  "batch": "",
+  "signature": "def formset(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionsEditView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "SubmissionViewMixin",
+      "UpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.forms.models import BaseModelFormSet",
+    "from django.forms.models import inlineformset_factory",
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.submission.interfaces.forms import ResourceForm",
+    "from pretalx.submission.models import Resource",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_resources_enabled",
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "Resource.objects.none",
+    "formset_class",
+    "inlineformset_factory",
+    "submission.resources.select_related"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "440",
+    "driver": "from pretalx.cfp.views.user import SubmissionsEditView; SubmissionsEditView.formset(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Resource.objects.none"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_230_SubmissionsEditView_formset.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_230_SubmissionsEditView_formset.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_230_SubmissionsEditView_formset.py"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "uid": "V2-319",
+  "qualified_name": "ReviewTable.submissions_reviewed",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 753,
+  "line_end": 758,
+  "cc": 2,
+  "batch": "",
+  "signature": "def submissions_reviewed(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewTable",
+    "bases": [
+      "SubmissionValuesMixin",
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, can_see_all_reviews=None, is_reviewer=None, can_view_speakers=None, can_accept_submissions=None, independent_categories=None, aggregate_method=None, request_user=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from pretalx.submission.models import Review"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "request_user"
+  ],
+  "calls_made": [
+    "Review.objects.filter",
+    "Review.objects.filter(user=self.request_user, submission__e…",
+    "Review.objects.none"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "754",
+    "driver": "from pretalx.orga.tables.submission import ReviewTable; ReviewTable.submissions_reviewed(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Review.objects.filter(user=self.request_user, submission__e…, Review.objects.none, Review.objects.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_319_ReviewTable_submissions_reviewed.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_319_ReviewTable_submissions_reviewed.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_319_ReviewTable_submissions_reviewed.py"
+  }
+}

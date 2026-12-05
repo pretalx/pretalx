@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L36–38: placeholders = self.get_valid_placeholders(i… … specificity = ["slot", "submission", "user",…   → 2
+2   L39: for placeholder in placeholders.values():   thoát vòng lặp → 10   lặp → 3
+3   L40: if not placeholder.is_visible:   đúng → 4   sai → 5
+4   L41: continue   → 2
+5   L42: placeholder.rendered_sample = escape(placeholder.render_sample(self.event))   → 6
+6   L43: for arg in specificity:   lặp → 7   thoát vòng lặp → 9
+7   L44: if arg in placeholder.required_context:   sai → 6   đúng → 8
+8   L45–46: grouped[arg].append(placeholder) … break   → 2
+9   L48: grouped["other"].append(placeholder)   → 2
+10  L49: return grouped   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L39→L40 (lặp)
+  2. L39→L49 (thoát vòng lặp)
+  3. L40→L41 (Đúng)
+  4. L40→L42 (Sai)
+  5. L43→L44 (lặp)
+  6. L43→L48 (thoát vòng lặp)
+  7. L44→L43 (Sai)
+  8. L44→L45 (Đúng)

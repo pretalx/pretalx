@@ -1,0 +1,53 @@
+{
+  "uid": "V2-222",
+  "qualified_name": "SubmissionTypeViewSet.perform_destroy",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/submission.py",
+  "short_file": "api/views/submission.py",
+  "module_import": "pretalx.api.views.submission",
+  "line_start": 569,
+  "line_end": 579,
+  "cc": 2,
+  "batch": "",
+  "signature": "def perform_destroy(self, instance)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionTypeViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models.deletion import ProtectedError",
+    "from pretalx.submission.domain.submission_type import can_delete_submission_type",
+    "from rest_framework import serializers"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "can_delete_submission_type",
+    "serializers.ValidationError",
+    "super",
+    "super().perform_destroy"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "570",
+    "driver": "from pretalx.api.views.submission import SubmissionTypeViewSet; SubmissionTypeViewSet.perform_destroy(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): can_delete_submission_type | phương thức lớp cha qua super() (thay bằng stub): super().perform_destroy"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_222_SubmissionTypeViewSet_perform_destroy.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_222_SubmissionTypeViewSet_perform_destroy.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_222_SubmissionTypeViewSet_perform_destroy.py"
+  }
+}

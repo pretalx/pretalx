@@ -1,0 +1,54 @@
+{
+  "uid": "V2-078",
+  "qualified_name": "markdown_engine",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/rich_text.py",
+  "short_file": "common/templatetags/rich_text.py",
+  "module_import": "pretalx.common.templatetags.rich_text",
+  "line_start": 278,
+  "line_end": 339,
+  "cc": 5,
+  "batch": "",
+  "signature": "def markdown_engine()",
+  "decorators": [
+    "cache"
+  ],
+  "docstring": "Return the shared ``markdown.Markdown`` instance. Inline because\nimporting Markdown is slow.\n\nThe Markdown instance is stateful, you must call .reset() before\ncalling .convert().",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from functools import cache"
+  ],
+  "module_symbols_referenced": {
+    "LIST_INTERRUPT_RE": "LIST_INTERRUPT_RE = re.compile('^ {0,3}(?:[*+-]|1\\\\.)[ ]+\\\\S')",
+    "STRIKETHROUGH_RE": "STRIKETHROUGH_RE = '(~{2})(.+?)(~{2})'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "BreaklessListExtension",
+    "BreaklessListPreprocessor",
+    "LIST_INTERRUPT_RE.match",
+    "StrikeThroughExtension",
+    "line.strip",
+    "markdown.Markdown",
+    "markdown.inlinepatterns.SimpleTagPattern",
+    "md.inlinePatterns.register",
+    "md.preprocessors.register",
+    "new_lines.append"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "306,307,310,313",
+    "driver": "from pretalx.common.templatetags.rich_text import markdown_engine; markdown_engine(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): LIST_INTERRUPT_RE.match"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_078_markdown_engine.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_078_markdown_engine.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_078_markdown_engine.py"
+  }
+}

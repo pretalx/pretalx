@@ -1,0 +1,49 @@
+{
+  "uid": "V2-349",
+  "qualified_name": "SpeakerPasswordReset.get_object",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/speaker.py",
+  "short_file": "orga/views/speaker.py",
+  "module_import": "pretalx.orga.views.speaker",
+  "line_start": 243,
+  "line_end": 247,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_object(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerPasswordReset",
+    "bases": [
+      "SpeakerViewMixin",
+      "ActionConfirmMixin",
+      "DetailView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "super",
+    "super().get_object"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "245",
+    "driver": "from pretalx.orga.views.speaker import SpeakerPasswordReset; SpeakerPasswordReset.get_object(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_object"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_349_SpeakerPasswordReset_get_object.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_349_SpeakerPasswordReset_get_object.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_349_SpeakerPasswordReset_get_object.py"
+  }
+}

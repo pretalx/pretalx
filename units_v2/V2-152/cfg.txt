@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L45: if instance is not None and self._model_is_gone(instance):   đúng → 2   sai → 3
+2   L46–47: self.field.set_cached_value(instance, None) … return None   → EXIT
+3   L48: if instance is not None and instance._state.fetch_mode is models.FETCH_RAISE:   đúng → 4   sai → 5
+4   L49–51: instance._state.fetch_mode = models.FETCH_ONE … return super().__get__(instance, cls)   → EXIT
+5   L54: return super().__get__(instance, cls)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L45→L46 (Đúng)
+  2. L45→L48 (Sai)
+  3. L48→L49 (Đúng)
+  4. L48→L54 (Sai)

@@ -1,0 +1,57 @@
+{
+  "uid": "V2-367",
+  "qualified_name": "SpeakerAvailabilityForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "short_file": "person/interfaces/forms/profile.py",
+  "module_import": "pretalx.person.interfaces.forms.profile",
+  "line_start": 187,
+  "line_end": 198,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, *args, event=None, speaker=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerAvailabilityForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, speaker=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.forms.fields import AvailabilitiesField"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields",
+    "speaker"
+  ],
+  "calls_made": [
+    "AvailabilitiesField",
+    "_",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "192",
+    "driver": "from pretalx.person.interfaces.forms.profile import SpeakerAvailabilityForm; SpeakerAvailabilityForm.__init__(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): AvailabilitiesField | phương thức lớp cha qua super() (thay bằng stub): super().__init__"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_367_SpeakerAvailabilityForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_367_SpeakerAvailabilityForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_367_SpeakerAvailabilityForm___init.py"
+  }
+}

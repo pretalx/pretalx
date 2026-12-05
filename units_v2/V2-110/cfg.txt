@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L385–386: response = super().dispatch(request, *args, … … if not self.use_confirm_dialog:   đúng → 2   sai → 3
+2   L387: return response   → EXIT
+3   L388: if 300 <= response.status_code < 400 and response.headers.get("Location"):   đúng → 4   sai → 5
+4   L389: return htmx_redirect(response.headers["Location"])   → EXIT
+5   L390: if self._apply_dialog_templates(response):   đúng → 6   sai → 7
+6   L392: response["Pretalx-Dialog"] = "1"   → 7
+7   L393: return response   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L386→L387 (Đúng)
+  2. L386→L388 (Sai)
+  3. L388→L389 (Đúng)
+  4. L388→L390 (Sai)
+  5. L390→L392 (Đúng)
+  6. L390→L393 (Sai)

@@ -1,0 +1,67 @@
+{
+  "uid": "V2-179",
+  "qualified_name": "MailDelete.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/mails.py",
+  "short_file": "orga/views/mails.py",
+  "module_import": "pretalx.orga.views.mails",
+  "line_start": 250,
+  "line_end": 276,
+  "cc": 3,
+  "batch": "",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailDelete",
+    "bases": [
+      "PermissionRequired",
+      "ActionConfirmMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django.utils.translation import ngettext_lazy"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action_back_url",
+    "queryset",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "len",
+    "mail.delete",
+    "mail.log_action",
+    "messages.error",
+    "messages.success",
+    "ngettext_lazy",
+    "redirect",
+    "str",
+    "str(ngettext_lazy('The email has been discarded.', '{count}…"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "253,261",
+    "driver": "from pretalx.orga.views.mails import MailDelete; MailDelete.post(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_179_MailDelete_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_179_MailDelete_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_179_MailDelete_post.py"
+  }
+}

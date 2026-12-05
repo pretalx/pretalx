@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L350–352: super().__init__(*args, **kwargs) … if can_view_speakers is None:   đúng → 2   sai → 3
+2   L353: can_view_speakers = self.has_event_permission(   → 3
+3   L356–359: self.can_view_speakers = can_view_speakers … if not can_view_speakers:   đúng → 4   sai → 5
+4   L360: self.exclude += ["speakers", "speaker_ids"]   → 5
+5   L361: if not self.has_update_permission:   đúng → 6   sai → 7
+6   L362: self.exclude += ["is_featured", "actions", "internal_notes"]   → 7
+7   L363: if not (self.has_update_permission and can_view_speakers):   đúng → 8   sai → 9
+8   L364: self.exclude += ["speaker_emails"]   → 9
+9   L365: if not (self.event and self.event.get_feature_flag("attendee_signup")):   đúng → 10   sai → EXIT
+10  L366: self.exclude += ["requires_signup", "attendee_signup_count"]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L352→L353 (Đúng)
+  2. L352→L356 (Sai)
+  3. L359→L360 (Đúng)
+  4. L359→L361 (Sai)
+  5. L361→L362 (Đúng)
+  6. L361→L363 (Sai)
+  7. L363→L364 (Đúng)
+  8. L363→L365 (Sai)
+  9. L365→L366 (Đúng)
+  10. L365→thoát hàm (Sai)

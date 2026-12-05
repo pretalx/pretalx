@@ -1,0 +1,43 @@
+{
+  "uid": "V2-382",
+  "qualified_name": "delete_review",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/review.py",
+  "short_file": "submission/domain/review.py",
+  "module_import": "pretalx.submission.domain.review",
+  "line_start": 24,
+  "line_end": 29,
+  "cc": 2,
+  "batch": "",
+  "signature": "def delete_review(review, *, person=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "answer.delete",
+    "review.answers.all",
+    "review.delete",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "27",
+    "driver": "from pretalx.submission.domain.review import delete_review; delete_review(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): review.answers.all, review.delete"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_382_delete_review.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_382_delete_review.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_382_delete_review.py"
+  }
+}

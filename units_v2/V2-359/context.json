@@ -1,0 +1,47 @@
+{
+  "uid": "V2-359",
+  "qualified_name": "submitters_for_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/queries/profile.py",
+  "short_file": "person/domain/queries/profile.py",
+  "module_import": "pretalx.person.domain.queries.profile",
+  "line_start": 81,
+  "line_end": 99,
+  "cc": 2,
+  "batch": "",
+  "signature": "def submitters_for_event(event, include_bare=False)",
+  "decorators": [],
+  "docstring": "Speakers who have any non-draft submission to ``event``.\n\nWith include_bare, session-less speakers of non-CfP origin are\nincluded. CfP-origin speakers without any sessions are excluded\nas they are likely noise or have only drafts.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Q",
+    "from pretalx.person.enums import SpeakerProfileOrigin",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Q",
+    "SpeakerProfile.objects.filter",
+    "SpeakerProfile.objects.filter(submitter_filter, event=event…",
+    "event.submissions.all"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "89",
+    "driver": "from pretalx.person.domain.queries.profile import submitters_for_event; submitters_for_event(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): Q, SpeakerProfile.objects.filter(submitter_filter, event=event…, SpeakerProfile.objects.filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.submissions.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_359_submitters_for_event.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_359_submitters_for_event.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_359_submitters_for_event.py"
+  }
+}

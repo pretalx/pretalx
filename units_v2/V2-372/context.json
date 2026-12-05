@@ -1,0 +1,40 @@
+{
+  "uid": "V2-372",
+  "qualified_name": "update_unreleased_schedule_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/changes.py",
+  "short_file": "schedule/domain/changes.py",
+  "module_import": "pretalx.schedule.domain.changes",
+  "line_start": 346,
+  "line_end": 351,
+  "cc": 2,
+  "batch": "",
+  "signature": "def update_unreleased_schedule_changes(event, value=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_get_boolean_changes",
+    "event.cache.set",
+    "invalidate_cached_schedule_changes"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "348",
+    "driver": "from pretalx.schedule.domain.changes import update_unreleased_schedule_changes; update_unreleased_schedule_changes(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): invalidate_cached_schedule_changes, _get_boolean_changes | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.cache.set"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_372_update_unreleased_schedule_changes.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_372_update_unreleased_schedule_changes.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_372_update_unreleased_schedule_changes.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L119: if self.event.reviews.filter(   đúng → 2   sai → 3
+2   L122: raise ValidationError("You have already reviewed this submission.")   → EXIT
+3   L123: return value   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L119→L122 (Đúng)
+  2. L119→L123 (Sai)

@@ -1,0 +1,87 @@
+{
+  "uid": "U166",
+  "qualified_name": "ReviewAssignmentForm.__init__",
+  "source_file": "src/pretalx/orga/forms/review.py",
+  "line_start": 36,
+  "line_end": 70,
+  "cc": 7,
+  "batch": "orga_b",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U166_ReviewAssignmentForm___init.py",
+    "total": 4,
+    "passed": 3,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U166-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U166-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U166-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U166-BB-04",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: event=None không được kiểm tra, ném AttributeError thay vì lỗi rõ ràng)"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U166_ReviewAssignmentForm___init.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U166-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U166-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U166-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U166_ReviewAssignmentForm___init.py",
+    "nodes": 9,
+    "edges": 11,
+    "vg": 4,
+    "c2_branches_covered": 6,
+    "c2_branches_total": 6,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "chay_test_ps1": "reports/whitebox/units/U166_ReviewAssignmentForm.__init__/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U166_ReviewAssignmentForm.__init__/README.md"
+  },
+  "v2_uid": "V2-117",
+  "legacy_uid": "U166",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_117_ReviewAssignmentForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_117_ReviewAssignmentForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_117_ReviewAssignmentForm___init.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 6,
+    "total_arcs": 6,
+    "c2_pct": 100.0
+  }
+}

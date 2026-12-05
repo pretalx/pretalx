@@ -1,0 +1,25 @@
+{
+  "v2_uid": "V2-313",
+  "legacy_uid": null,
+  "qualified_name": "OutboxMailTable.value_to_recipients",
+  "source_file": "src/pretalx/orga/tables/mail.py",
+  "line_start": 169,
+  "line_end": 175,
+  "vg": 2,
+  "c2_branches_total": 2,
+  "status": "pending_generation",
+  "ready_artifacts": [
+    "source.py",
+    "context.json",
+    "cfg.txt",
+    "prompt_dac_ta.md",
+    "prompt_hop_trang.md"
+  ],
+  "missing_artifacts": [
+    "dac_ta.md",
+    "prompt_hop_den.md",
+    "bo_test_phan_hoach",
+    "bo_test_bien",
+    "bo_test_c2"
+  ]
+}

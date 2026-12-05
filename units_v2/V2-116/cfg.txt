@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L14: result = []   → 2
+2   L15: for _, response in signal.send_robust(**kwargs):   lặp → 3   thoát vòng lặp → 7
+3   L16: if isinstance(response, list):   đúng → 4   sai → 5
+4   L17: result += [r for r in response if not isinstance(r, Exception)]   → 2
+5   L18: elif not isinstance(response, Exception):   sai → 2   đúng → 6
+6   L19: result.append(response)   → 2
+7   L20: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L15→L16 (lặp)
+  2. L15→L20 (thoát vòng lặp)
+  3. L16→L17 (Đúng)
+  4. L16→L18 (Sai)
+  5. L18→L15 (Sai)
+  6. L18→L19 (Đúng)

@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L412–413: first_slot = event.wip_schedule.talks.filter… … if not first_slot:   đúng → 2   sai → 3
+2   L414: return   → EXIT
+3   L416–420: old_start = _make_naive(first_slot.start.ast… … if delta:   đúng → 4   sai → EXIT
+4   L421: _move_slots(event, delta, past=True)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L413→L414 (Đúng)
+  2. L413→L416 (Sai)
+  3. L420→L421 (Đúng)
+  4. L420→thoát hàm (Sai)

@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L1089–1100: talk_ids = [submission.id for submission in … … if len(dates) > 1:   đúng → 2   sai → EXIT
+2   L1101–1106: date_range = rrule.rrule( … return sorted(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L1100→L1101 (Đúng)
+  2. L1100→thoát hàm (Sai)

@@ -1,0 +1,54 @@
+{
+  "uid": "V2-385",
+  "qualified_name": "SubmissionInfoForm.clean_tags",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 192,
+  "line_end": 196,
+  "cc": 2,
+  "batch": "",
+  "signature": "def clean_tags(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionInfoForm",
+    "bases": [
+      "CfPFormMixin",
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "instance"
+  ],
+  "calls_made": [
+    "self.cleaned_data.get",
+    "self.instance.tags.filter",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "194",
+    "driver": "from pretalx.submission.interfaces.forms.submission import SubmissionInfoForm; SubmissionInfoForm.clean_tags(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.cleaned_data.get, self.instance.tags.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_385_SubmissionInfoForm_clean_tags.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_385_SubmissionInfoForm_clean_tags.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_385_SubmissionInfoForm_clean_tags.py"
+  }
+}

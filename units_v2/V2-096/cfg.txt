@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L385–386: match submission.state: … case SubmissionStates.ACCEPTED:   khớp → 2   không khớp → 3
+2   L387: role = MailTemplateRoles.SUBMISSION_ACCEPT   → 6
+3   L388: case SubmissionStates.REJECTED:   khớp → 4   không khớp → 5
+4   L389: role = MailTemplateRoles.SUBMISSION_REJECT   → 6
+5   L390–391: case _: … return   → EXIT
+6   L393: template = mail_template_by_role(submission.event, role)   → 7
+7   L394: for speaker in submission.sorted_speakers:   lặp → 8   thoát vòng lặp → EXIT
+8   L397: if not speaker.user_id:   sai → 10   đúng → 9
+9   L398: continue   → 7
+10  L399–404: mail = render_template_to_mail( … save_draft(mail, to_speakers=[speaker], subm…   → 7
+
+Danh sách nhánh C2 cần phủ:
+  1. L386→L387 (khớp)
+  2. L386→L388 (không khớp)
+  3. L388→L389 (khớp)
+  4. L388→L390 (không khớp)
+  5. L394→L397 (lặp)
+  6. L394→thoát hàm (thoát vòng lặp)
+  7. L397→L398 (Đúng)
+  8. L397→L399 (Sai)

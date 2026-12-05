@@ -1,0 +1,47 @@
+{
+  "uid": "V2-317",
+  "qualified_name": "SubmissionValuesMixin.column_prefetches",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 116,
+  "line_end": 129,
+  "cc": 2,
+  "batch": "",
+  "signature": "def column_prefetches(self, columns)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionValuesMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, show_tracks=None, show_submission_types=None, show_tags=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.domain.queries.submission import current_slots_prefetch"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event"
+  ],
+  "calls_made": [
+    "current_slots_prefetch",
+    "lookups.append"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "127",
+    "driver": "from pretalx.orga.tables.submission import SubmissionValuesMixin; SubmissionValuesMixin.column_prefetches(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): current_slots_prefetch"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_317_SubmissionValuesMixin_column_prefetches.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_317_SubmissionValuesMixin_column_prefetches.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_317_SubmissionValuesMixin_column_prefetches.py"
+  }
+}

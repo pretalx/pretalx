@@ -1,0 +1,80 @@
+{
+  "uid": "V2-053",
+  "qualified_name": "Command.handle",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/management/commands/init.py",
+  "short_file": "common/management/commands/init.py",
+  "module_import": "pretalx.common.management.commands.init",
+  "line_start": 56,
+  "line_end": 128,
+  "cc": 6,
+  "batch": "",
+  "signature": "def handle(self, *args, **options)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Command",
+    "bases": [
+      "BaseCommand"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.exceptions import ValidationError",
+    "from django.core.management import call_command",
+    "from django.db import transaction",
+    "from django.urls import reverse",
+    "from os import environ",
+    "from pretalx.event.domain.organiser import create_organiser_with_team",
+    "from pretalx.person.models import User",
+    "from urllib.parse import urljoin",
+    "import sys"
+  ],
+  "module_symbols_referenced": {
+    "organiser_name_default": "organiser_name_default = 'The Conference Organiser'",
+    "organiser_name_env": "organiser_name_env = f'{env_prefix}NAME'",
+    "organiser_slug_default": "organiser_slug_default = 'conforg'",
+    "organiser_slug_env": "organiser_slug_env = f'{env_prefix}SLUG'"
+  },
+  "self_attributes_accessed": [
+    "get_nonempty",
+    "stdout",
+    "style"
+  ],
+  "calls_made": [
+    "User.objects.order_by",
+    "User.objects.order_by('-id').filter",
+    "User.objects.order_by('-id').filter(is_administrator=True).…",
+    "call_command",
+    "create_organiser_with_team",
+    "environ.get",
+    "reverse",
+    "self.get_nonempty",
+    "self.stdout.write",
+    "self.style.ERROR",
+    "self.style.SUCCESS",
+    "sys.exit",
+    "urljoin"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U104",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "63,74,75,111,113",
+    "driver": "from pretalx.common.management.commands.init import Command; Command.handle(self_gia, ...)",
+    "stub_count": 5,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): create_organiser_with_team | truy cập CSDL qua ORM/transaction (thay bằng stub): User.objects.order_by('-id').filter(is_administrator=True).…, User.objects.order_by('-id').filter, User.objects.order_by, @transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.stdout.write, self.get_nonempty, self.style.SUCCESS, self.style.ERROR"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_053_Command_handle.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_053_Command_handle.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_053_Command_handle.py"
+  }
+}

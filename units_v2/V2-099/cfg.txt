@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L157: if not user or user.is_anonymous:   đúng → 2   sai → 3
+2   L158: return False   → EXIT
+3   L159–164: obj = getattr(obj, "submission", obj) … if (   đúng → 5   sai → 6
+4   L162–163: except (AttributeError, ObjectDoesNotExist): … return False   → EXIT
+5   L169: return False   → EXIT
+6   L170: if event.active_review_phase.proposal_visibility == "all":   sai → 10   đúng → 7
+7   L171–172: reviewer_tracks = user.get_reviewer_tracks(e… … if reviewer_tracks is None:   đúng → 8   sai → 9
+8   L173: return True   → EXIT
+9   L174: return getattr(obj, "track_id", None) in reviewer_tracks   → EXIT
+10  L175: return user in obj.assigned_reviewers.all()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L157→L158 (Đúng)
+  2. L157→L159 (Sai)
+  3. L164→L169 (Đúng)
+  4. L164→L170 (Sai)
+  5. L170→L171 (Đúng)
+  6. L170→L175 (Sai)
+  7. L172→L173 (Đúng)
+  8. L172→L174 (Sai)

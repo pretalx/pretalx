@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L745–746: context = super().get_context_data(**kwargs) … if (   đúng → 2   sai → 3
+2   L751–753: context["page_obj"] = table.page … context["is_paginated"] = table.page.has_oth…   → 3
+3   L754: return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L746→L751 (Đúng)
+  2. L746→L754 (Sai)

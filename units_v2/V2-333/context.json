@@ -1,0 +1,59 @@
+{
+  "uid": "V2-333",
+  "qualified_name": "EventReviewSettings.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/event.py",
+  "short_file": "orga/views/event.py",
+  "module_import": "pretalx.orga.views.event",
+  "line_start": 337,
+  "line_end": 346,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventReviewSettings",
+    "bases": [
+      "EventSettingsPermission",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.shortcuts import render",
+    "from pretalx.common.views.helpers import get_htmx_target",
+    "from pretalx.common.views.helpers import is_htmx"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "table"
+  ],
+  "calls_made": [
+    "get_htmx_target",
+    "get_htmx_target(request).startswith",
+    "is_htmx",
+    "render",
+    "request.get_full_path",
+    "super",
+    "super().get"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "338",
+    "driver": "from pretalx.orga.views.event import EventReviewSettings; EventReviewSettings.get(self_gia, ...)",
+    "stub_count": 4,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): is_htmx, get_htmx_target(request).startswith, get_htmx_target | phương thức lớp cha qua super() (thay bằng stub): super().get | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.get_full_path"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_333_EventReviewSettings_get.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_333_EventReviewSettings_get.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_333_EventReviewSettings_get.py"
+  }
+}

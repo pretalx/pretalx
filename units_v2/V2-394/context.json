@@ -1,0 +1,54 @@
+{
+  "uid": "V2-394",
+  "qualified_name": "Submission.does_accept_feedback",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "short_file": "submission/models/submission.py",
+  "module_import": "pretalx.submission.models.submission",
+  "line_start": 598,
+  "line_end": 602,
+  "cc": 2,
+  "batch": "",
+  "signature": "def does_accept_feedback(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Submission",
+    "bases": [
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django.utils.timezone import now"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "slot"
+  ],
+  "calls_made": [
+    "now"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "600",
+    "driver": "from pretalx.submission.models.submission import Submission; Submission.does_accept_feedback(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_394_Submission_does_accept_feedback.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_394_Submission_does_accept_feedback.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_394_Submission_does_accept_feedback.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L22–27: deadlines = [ … if event.cfp.deadline:   đúng → 2   sai → 3
+2   L28: deadlines.append((event.cfp.deadline.astimezone(event.tz), None))   → 3
+3   L29: return deadlines   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L27→L28 (Đúng)
+  2. L27→L29 (Sai)

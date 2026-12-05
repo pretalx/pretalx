@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L332: if user.is_anonymous or "is_reviewer" not in user.get_permissions_for_event(event):   đúng → 2   sai → 3
+2   L333: return event.submissions.none()   → EXIT
+3   L334: if not (phase := event.active_review_phase):   đúng → 4   sai → 5
+4   L335: queryset = event.submissions.none()   → 5
+5   L336–338: queryset = queryset.exclude(speakers__user=u… … if phase and phase.proposal_visibility == "a…   đúng → 6   sai → 7
+6   L339: return queryset.filter(is_assigned__gte=1)   → EXIT
+7   L340–341: reviewer_tracks = user.get_reviewer_tracks(e… … if reviewer_tracks is not None:   đúng → 8   sai → 9
+8   L342: queryset = queryset.filter(track__in=reviewer_tracks)   → 9
+9   L343: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L332→L333 (Đúng)
+  2. L332→L334 (Sai)
+  3. L334→L335 (Đúng)
+  4. L334→L336 (Sai)
+  5. L338→L339 (Đúng)
+  6. L338→L340 (Sai)
+  7. L341→L342 (Đúng)
+  8. L341→L343 (Sai)

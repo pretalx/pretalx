@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L55–60: api_version = ( … if message := get_unsupported_version_messag…   đúng → 2   sai → 3
+2   L61: raise exceptions.APIException(message)   → EXIT
+3   L63: if request.auth and not request.auth.version:   đúng → 4   sai → 5
+4   L64–65: request.auth.version = api_version … request.auth.save(update_fields=["version"])   → 5
+5   L67: return api_version   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L60→L61 (Đúng)
+  2. L60→L63 (Sai)
+  3. L63→L64 (Đúng)
+  4. L63→L67 (Sai)

@@ -1,0 +1,56 @@
+{
+  "uid": "V2-109",
+  "qualified_name": "get_event_access_user",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 121,
+  "line_end": 150,
+  "cc": 4,
+  "batch": "",
+  "signature": "def get_event_access_user(request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.contrib.auth import get_user",
+    "from pretalx.common.security import assert_session_not_expired",
+    "from types import SimpleNamespace"
+  ],
+  "module_symbols_referenced": {
+    "EVENT_ACCESS_VIEWS": "EVENT_ACCESS_VIEWS = frozenset({'agenda:schedule', 'agenda:versioned-schedule', 'agenda:schedule-nojs', 'agen…",
+    "ReadOnlySessionData": "class ReadOnlySessionData(...)",
+    "SessionStore": "SessionStore = import_string(f'{settings.SESSION_ENGINE}.SessionStore')",
+    "UNRESOLVED_EVENT_ACCESS": "UNRESOLVED_EVENT_ACCESS = object()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ReadOnlySessionData",
+    "SessionStore",
+    "SessionStore(parent_session_key).load",
+    "SimpleNamespace",
+    "assert_session_not_expired",
+    "get_user",
+    "getattr",
+    "request.session.get"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "126,131,147",
+    "driver": "from pretalx.common.views.mixins import get_event_access_user; get_event_access_user(...)",
+    "stub_count": 4,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): assert_session_not_expired | hàm/lớp/biến cùng module (thay bằng stub): ReadOnlySessionData, SessionStore(parent_session_key).load, SessionStore | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.session.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_109_get_event_access_user.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_109_get_event_access_user.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_109_get_event_access_user.py"
+  }
+}

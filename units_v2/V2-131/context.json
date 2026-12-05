@@ -1,0 +1,61 @@
+{
+  "uid": "V2-131",
+  "qualified_name": "V1SubmitterAccessCodeSerializer.to_representation",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/access_code.py",
+  "short_file": "api/serializers/access_code.py",
+  "module_import": "pretalx.api.serializers.access_code",
+  "line_start": 97,
+  "line_end": 120,
+  "cc": 3,
+  "batch": "",
+  "signature": "def to_representation(self, instance)",
+  "decorators": [],
+  "docstring": "We cannot use flex fields here because our data structure changed,\nso we handle expansion manually for the duration of our v1 support.",
+  "enclosing_class": {
+    "name": "V1SubmitterAccessCodeSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from rest_flex_fields.utils import is_expanded"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_submission_type_serializer",
+    "_track_serializer",
+    "context"
+  ],
+  "calls_made": [
+    "instance.submission_types.order_by",
+    "instance.submission_types.order_by('default_duration', 'pk'…",
+    "instance.tracks.order_by",
+    "instance.tracks.order_by('position', 'pk').first",
+    "is_expanded",
+    "self._submission_type_serializer.to_representation",
+    "self._track_serializer.to_representation",
+    "self.context.get",
+    "super",
+    "super().to_representation"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "108,113",
+    "driver": "from pretalx.api.serializers.access_code import V1SubmitterAccessCodeSerializer; V1SubmitterAccessCodeSerializer.to_representation(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().to_representation | phương thức/thuộc tính của self/cls (đối tượng giả): self.context.get, self._track_serializer.to_representation, self._submission_type_serializer.to_representation | gọi trên tham số đầu vào (driver truyền đối tượng giả): instance.tracks.order_by('position', 'pk').first, instance.submission_types.order_by('default_duration', 'pk'…, instance.tracks.order_by, instance.submission_types.order_by"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_131_V1SubmitterAccessCodeSerializer_to_representation.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_131_V1SubmitterAccessCodeSerializer_to_representation.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_131_V1SubmitterAccessCodeSerializer_to_representation.py"
+  }
+}

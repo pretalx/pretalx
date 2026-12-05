@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L893: if self.form_type == "submission":   đúng → 2   sai → 3
+2   L894: form_class = ReviewerForProposalForm   → 4
+3   L896: form_class = ProposalForReviewerForm   → 4
+4   L897–898: kwargs = {} … if is_htmx(self.request):   đúng → 5   sai → 8
+5   L899–900: field_code = self.request.POST.get("_field",… … if self.form_type == "submission":   đúng → 6   sai → 7
+6   L901: kwargs["submissions"] = self.request.event.submissions.filter(   → 8
+7   L905: kwargs["reviewers"] = self.request.event.reviewers.filter(   → 8
+8   L908: return form_class(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L893→L894 (Đúng)
+  2. L893→L896 (Sai)
+  3. L898→L899 (Đúng)
+  4. L898→L908 (Sai)
+  5. L900→L901 (Đúng)
+  6. L900→L905 (Sai)

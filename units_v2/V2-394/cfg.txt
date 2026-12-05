@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L599–600: slot = self.slot … if slot and slot.start:   đúng → 2   sai → 3
+2   L601: return slot.start < now()   → EXIT
+3   L602: return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L600→L601 (Đúng)
+  2. L600→L602 (Sai)

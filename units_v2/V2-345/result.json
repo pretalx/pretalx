@@ -1,0 +1,82 @@
+{
+  "uid": "U290",
+  "qualified_name": "TeamMemberDelete.post",
+  "source_file": "src/pretalx/orga/views/organiser.py",
+  "line_start": 289,
+  "line_end": 304,
+  "cc": 3,
+  "batch": "orga_b",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U290_TeamMemberDelete_post.py",
+    "total": 4,
+    "passed": 3,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U290-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U290-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U290-BB-03",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: success message không rollback; thông điệp lỗi bị bọc dạng list)"
+      },
+      {
+        "ma_tc": "U290-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U290_TeamMemberDelete_post.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U290-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U290-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U290_TeamMemberDelete_post.py",
+    "nodes": 7,
+    "edges": 7,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "chay_test_ps1": "reports/whitebox/units/U290_TeamMemberDelete.post/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U290_TeamMemberDelete.post/README.md"
+  },
+  "v2_uid": "V2-345",
+  "legacy_uid": "U290",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_345_TeamMemberDelete_post.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_345_TeamMemberDelete_post.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_345_TeamMemberDelete_post.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 2,
+    "total_arcs": 2,
+    "c2_pct": 100.0
+  }
+}

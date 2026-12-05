@@ -1,0 +1,54 @@
+{
+  "uid": "V2-152",
+  "qualified_name": "StaleTolerantGenericForeignKeyDescriptor.__get__",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/fields.py",
+  "short_file": "common/models/fields.py",
+  "module_import": "pretalx.common.models.fields",
+  "line_start": 44,
+  "line_end": 54,
+  "cc": 3,
+  "batch": "",
+  "signature": "def __get__(self, instance, cls=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "StaleTolerantGenericForeignKeyDescriptor",
+    "bases": [
+      "GenericForeignKeyDescriptor"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import models"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_model_is_gone",
+    "field"
+  ],
+  "calls_made": [
+    "self._model_is_gone",
+    "self.field.set_cached_value",
+    "super",
+    "super().__get__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U206",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "45,48",
+    "driver": "from pretalx.common.models.fields import StaleTolerantGenericForeignKeyDescriptor; StaleTolerantGenericForeignKeyDescriptor.__get__(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().__get__ | phương thức/thuộc tính của self/cls (đối tượng giả): self._model_is_gone, self.field.set_cached_value"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L202: if instance.answers.exists():   đúng → 2   sai → 3
+2   L203: raise exceptions.ValidationError(   → EXIT
+3   L206–208: with transaction.atomic(): … return super().perform_destroy(instance)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L202→L203 (Đúng)
+  2. L202→L206 (Sai)

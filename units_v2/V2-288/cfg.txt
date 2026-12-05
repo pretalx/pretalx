@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L12: if user.is_administrator:   đúng → 2   sai → 3
+2   L13: return Event.objects.all()   → EXIT
+3   L15–51: teams = user.teams.all() … return Event.objects.filter(submission_q | Q…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L12→L13 (Đúng)
+  2. L12→L15 (Sai)

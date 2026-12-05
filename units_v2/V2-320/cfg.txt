@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L77: if not record.filters:   đúng → 2   sai → 3
+2   L78: return 0   → EXIT
+3   L79–80: defaults = self.get_filter_defaults(record.t… … return sum(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L77→L78 (Đúng)
+  2. L77→L79 (Sai)

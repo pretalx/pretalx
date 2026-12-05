@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L59–70: event_name = str(instance.event.name) … if tracks:   đúng → 2   sai → 3
+2   L71–72: track_names = ", ".join(str(t.name) for t in… … text_template += (   → 3
+3   L78–79: submission_types = list(instance.submission_… … if submission_types:   đúng → 4   sai → 5
+4   L80–81: type_names = ", ".join(str(t.name) for t in … … text_template += (   → 5
+5   L87: if not tracks and not submission_types:   đúng → 6   sai → 7
+6   L88: text_template += (   → 7
+7   L91: if instance.valid_until:   đúng → 8   sai → 9
+8   L92: text_template += (   → 9
+9   L100–116: text_template += _(""" … super().__init__(*args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L70→L71 (Đúng)
+  2. L70→L78 (Sai)
+  3. L79→L80 (Đúng)
+  4. L79→L87 (Sai)
+  5. L87→L88 (Đúng)
+  6. L87→L91 (Sai)
+  7. L91→L100 (Sai)
+  8. L91→L92 (Đúng)

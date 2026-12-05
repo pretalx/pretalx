@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L33–34: context = getattr(self.parent, "context", No… … if context.get("override_locale"):   đúng → 2   sai → 3
+2   L35: return str(value)   → EXIT
+3   L36: return super().to_representation(value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L34→L35 (Đúng)
+  2. L34→L36 (Sai)

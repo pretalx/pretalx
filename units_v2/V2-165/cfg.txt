@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L797–798: result = super().get_reverse_kwargs(*args, *… … if self.event:   đúng → 2   sai → 3
+2   L799: result["event"] = self.event.slug   → 5
+3   L800: elif self.organiser:   đúng → 4   sai → 5
+4   L801: result["organiser"] = self.organiser.slug   → 5
+5   L802: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L798→L799 (Đúng)
+  2. L798→L800 (Sai)
+  3. L800→L801 (Đúng)
+  4. L800→L802 (Sai)

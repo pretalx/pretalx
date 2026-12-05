@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L400–409: data = super().clean() … if not (is_login or is_register):   đúng → 2   sai → 3
+2   L410: raise ValidationError(self.FIELDS_ERROR)   → EXIT
+3   L412: if self._is_rate_limited():   đúng → 4   sai → 5
+4   L413: raise ValidationError(self.error_messages["rate_limit"], code="rate_limit")   → EXIT
+5   L415: if is_login:   đúng → 6   sai → 7
+6   L416: return self._clean_login(data)   → EXIT
+7   L418–419: self.is_registration = True … return self._clean_register(data)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L409→L410 (Đúng)
+  2. L409→L412 (Sai)
+  3. L412→L413 (Đúng)
+  4. L412→L415 (Sai)
+  5. L415→L416 (Đúng)
+  6. L415→L418 (Sai)

@@ -1,0 +1,21 @@
+### U165 `custom_domain_points_to_site`
+`event/validators/event.py:114-146` · hàm · CC 7
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `value` | tham số | str (URL `https://…`) | rỗng; có |
+| `SITE_HOST` | cấu hình | str | rỗng; có |
+| `custom_resolution` | tham số | (tên chuẩn, tập IP) hoặc `None` | `None` (tự phân giải, có thể lỗi); có |
+| phân giải DNS của `SITE_HOST` | mạng | — | thành công; lỗi |
+
+**Output**: `True` = không cần cảnh báo
+
+| Điều kiện | Kết quả |
+|---|---|
+| `value` rỗng hoặc `SITE_HOST` rỗng | `True` |
+| Không phân giải được tên miền riêng | `True` |
+| Không phân giải được `SITE_HOST` | Ghi log cảnh báo; `True` |
+| Cùng tên chuẩn (CNAME) hoặc có IP chung | `True` |
+| Còn lại | `False` |

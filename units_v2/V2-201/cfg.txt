@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L94: for speaker in event.speakers:   lặp → 2   thoát vòng lặp → EXIT
+2   L95–96: yield speaker.urls.public … yield speaker.urls.talks_ical   → 1
+
+Danh sách nhánh C2 cần phủ:
+  1. L94→L95 (lặp)
+  2. L94→thoát hàm (thoát vòng lặp)

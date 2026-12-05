@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L264–268: self.for_export = True … if ordering:   đúng → 2   sai → EXIT
+2   L269–271: self.data.data = self._apply_ordering(self.d… … self._ordering_applied = True   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L268→L269 (Đúng)
+  2. L268→thoát hàm (Sai)

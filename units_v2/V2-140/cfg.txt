@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 10, V(G) = 3)
+
+START → 1
+1   L164–165: form_valid = super().is_valid() … if not self._resources_enabled:   đúng → 2   sai → 3
+2   L166: return form_valid   → EXIT
+3   L167–175: formset = self.resource_formset … self.set_formset_files(formset)   → 5
+4   L176–177: except ValidationError: … formset_valid = False   → 5
+5   L178: if (   đúng → 6   sai → 7
+6   L183–184: formset.non_form_errors().append(_("Please a… … formset_valid = False   → 7
+7   L185: return form_valid and formset_valid   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L165→L166 (Đúng)
+  2. L165→L167 (Sai)
+  3. L178→L183 (Đúng)
+  4. L178→L185 (Sai)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L725–726: capacity = self.effective_signup_capacity … if capacity is None:   đúng → 2   sai → 3
+2   L727: return None   → EXIT
+3   L728: return max(capacity - self.confirmed_signup_count, 0)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L726→L727 (Đúng)
+  2. L726→L728 (Sai)

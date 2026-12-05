@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L97: keys = []   → 2
+2   L98: for form in forms:   lặp → 3   thoát vòng lặp → 4
+3   L99–103: keys += [ … keys += [   → 2
+4   L106: return keys   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L98→L106 (thoát vòng lặp)
+  2. L98→L99 (lặp)

@@ -1,0 +1,132 @@
+{
+  "uid": "U014",
+  "qualified_name": "ScheduleData.data",
+  "source_file": "src/pretalx/schedule/interfaces/exporters.py",
+  "line_start": 65,
+  "line_end": 147,
+  "cc": 23,
+  "batch": "api_schedule",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U014_ScheduleData_data.py",
+    "total": 6,
+    "passed": 6,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U014-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U014_ScheduleData_data.py",
+    "total": 10,
+    "passed": 8,
+    "xfail_nghi_loi": 2,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U014-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-09",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau)"
+      },
+      {
+        "ma_tc": "U014-BB-10",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-11",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-12",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-13",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-14",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau)"
+      },
+      {
+        "ma_tc": "U014-BB-15",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-16",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U014_ScheduleData_data.py",
+    "nodes": 26,
+    "edges": 36,
+    "vg": 12,
+    "c2_branches_covered": 22,
+    "c2_branches_total": 22,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "chay_test_ps1": "reports/whitebox/units/U014_ScheduleData.data/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U014_ScheduleData.data/README.md"
+  },
+  "v2_uid": "V2-008",
+  "legacy_uid": "U014",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_008_ScheduleData_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_008_ScheduleData_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_008_ScheduleData_data.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 22,
+    "total_arcs": 22,
+    "c2_pct": 100.0
+  }
+}

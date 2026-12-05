@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L74–75: locale = self.options.get("locale") … if locale in self.event.locales:   đúng → 2   sai → 3
+2   L76: return locale   → EXIT
+3   L77: if self.all_locales and locale in (None, ALL_LOCALES):   đúng → 4   sai → 5
+4   L78: return None   → EXIT
+5   L79: return self.event.locale   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L75→L76 (Đúng)
+  2. L75→L77 (Sai)
+  3. L77→L78 (Đúng)
+  4. L77→L79 (Sai)

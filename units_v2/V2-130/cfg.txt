@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L27–37: model = self.get_model() … if not is_any_organiser(token.user, None):   đúng → 3   sai → 4
+2   L35–36: except model.DoesNotExist: … raise exceptions.AuthenticationFailed("Inval…   → EXIT
+3   L38: raise exceptions.AuthenticationFailed("Invalid token.")   → EXIT
+4   L40–42: timestamp = now() … if not token.last_used or token.last_used < …   đúng → 5   sai → 6
+5   L43–44: token.last_used = timestamp … token.save(update_fields=["last_used"])   → 6
+6   L46: return token.user, token   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L37→L38 (Đúng)
+  2. L37→L40 (Sai)
+  3. L42→L43 (Đúng)
+  4. L42→L46 (Sai)

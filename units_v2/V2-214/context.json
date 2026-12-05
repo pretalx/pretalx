@@ -1,0 +1,51 @@
+{
+  "uid": "V2-214",
+  "qualified_name": "RoomOrgaSerializer.update",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/room.py",
+  "short_file": "api/serializers/room.py",
+  "module_import": "pretalx.api.serializers.room",
+  "line_start": 51,
+  "line_end": 58,
+  "cc": 2,
+  "batch": "",
+  "signature": "def update(self, instance, validated_data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RoomOrgaSerializer",
+    "bases": [
+      "RoomSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.api.serializers.availability import replace_from_serializer_data"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event"
+  ],
+  "calls_made": [
+    "replace_from_serializer_data",
+    "super",
+    "super().update",
+    "validated_data.pop"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "54",
+    "driver": "from pretalx.api.serializers.room import RoomOrgaSerializer; RoomOrgaSerializer.update(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): replace_from_serializer_data | phương thức lớp cha qua super() (thay bằng stub): super().update | gọi trên tham số đầu vào (driver truyền đối tượng giả): validated_data.pop"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_214_RoomOrgaSerializer_update.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_214_RoomOrgaSerializer_update.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_214_RoomOrgaSerializer_update.py"
+  }
+}

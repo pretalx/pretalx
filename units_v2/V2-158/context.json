@@ -1,0 +1,53 @@
+{
+  "uid": "V2-158",
+  "qualified_name": "QuestionColumn.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 514,
+  "line_end": 525,
+  "cc": 3,
+  "batch": "",
+  "signature": "def render(self, record, table, value, bound_column, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionColumn",
+    "bases": [
+      "TemplateColumn"
+    ],
+    "init_signature": "def __init__(self, *args, question=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.template import Context"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "placeholder",
+    "question"
+  ],
+  "calls_made": [
+    "Context",
+    "hasattr",
+    "super",
+    "super().render",
+    "table.get_answer_for_question"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "517,522",
+    "driver": "from pretalx.common.tables.columns import QuestionColumn; QuestionColumn.render(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().render | gọi trên tham số đầu vào (driver truyền đối tượng giả): table.get_answer_for_question"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_158_QuestionColumn_render.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_158_QuestionColumn_render.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_158_QuestionColumn_render.py"
+  }
+}

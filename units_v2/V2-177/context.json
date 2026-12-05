@@ -1,0 +1,60 @@
+{
+  "uid": "V2-177",
+  "qualified_name": "DashboardEventListView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/dashboard.py",
+  "short_file": "orga/views/dashboard.py",
+  "module_import": "pretalx.orga.views.dashboard",
+  "line_start": 78,
+  "line_end": 88,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "DashboardEventListView",
+    "bases": [
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.timezone import now",
+    "from django_context_decorator import context",
+    "from pretalx.event.domain.queries.event import speaker_events_for_user"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "queryset",
+    "request"
+  ],
+  "calls_made": [
+    "context['current_orga_events'].insert",
+    "context['past_orga_events'].append",
+    "now",
+    "now().date",
+    "speaker_events_for_user",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "82,83",
+    "driver": "from pretalx.orga.views.dashboard import DashboardEventListView; DashboardEventListView.get_context_data(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): speaker_events_for_user | phương thức lớp cha qua super() (thay bằng stub): super().get_context_data"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_177_DashboardEventListView_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_177_DashboardEventListView_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_177_DashboardEventListView_get_context_data.py"
+  }
+}

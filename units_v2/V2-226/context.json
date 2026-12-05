@@ -1,0 +1,51 @@
+{
+  "uid": "V2-226",
+  "qualified_name": "RequestRequire.get_help_text",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 161,
+  "line_end": 181,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_help_text(text, min_length, max_length, count_in='chars')",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RequestRequire",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(text + str(message)).strip",
+    "_",
+    "str",
+    "texts[length + count_in].format"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U182",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "162",
+    "driver": "from pretalx.cfp.forms import RequestRequire; RequestRequire.get_help_text(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_226_RequestRequire_get_help_text.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_226_RequestRequire_get_help_text.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_226_RequestRequire_get_help_text.py"
+  }
+}

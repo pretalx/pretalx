@@ -1,0 +1,59 @@
+{
+  "uid": "V2-060",
+  "qualified_name": "FormSignalMixin.extra_forms",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 76,
+  "line_end": 92,
+  "cc": 6,
+  "batch": "",
+  "signature": "def extra_forms(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FormSignalMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django.utils.module_loading import import_string"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "extra_forms_signal",
+    "get_form_kwargs",
+    "request"
+  ],
+  "calls_made": [
+    "forms.append",
+    "forms.extend",
+    "getattr",
+    "import_string",
+    "isinstance",
+    "self.get_form_kwargs",
+    "signal.send_robust"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "77,83,86,88,90",
+    "driver": "from pretalx.common.views.generic import FormSignalMixin; FormSignalMixin.extra_forms(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.get_form_kwargs"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_060_FormSignalMixin_extra_forms.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_060_FormSignalMixin_extra_forms.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_060_FormSignalMixin_extra_forms.py"
+  }
+}

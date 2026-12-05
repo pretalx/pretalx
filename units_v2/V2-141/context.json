@@ -1,0 +1,53 @@
+{
+  "uid": "V2-141",
+  "qualified_name": "ProfileStep.set_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/steps.py",
+  "short_file": "cfp/flow/steps.py",
+  "module_import": "pretalx.cfp.flow.steps",
+  "line_start": 427,
+  "line_end": 438,
+  "cc": 3,
+  "batch": "",
+  "signature": "def set_data(self, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfileStep",
+    "bases": [
+      "FormFlowStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cfp_session",
+    "identifier",
+    "request"
+  ],
+  "calls_made": [
+    "hasattr",
+    "self.request.POST.get",
+    "super",
+    "super().set_data"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U202",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "433,435",
+    "driver": "from pretalx.cfp.flow.steps import ProfileStep; ProfileStep.set_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().set_data | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.POST.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_141_ProfileStep_set_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_141_ProfileStep_set_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_141_ProfileStep_set_data.py"
+  }
+}

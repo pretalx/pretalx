@@ -1,0 +1,55 @@
+{
+  "uid": "V2-375",
+  "qualified_name": "Room.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/schedule/models/room.py",
+  "short_file": "schedule/models/room.py",
+  "module_import": "pretalx.schedule.models.room",
+  "line_start": 122,
+  "line_end": 125,
+  "cc": 2,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Room",
+    "bases": [
+      "OrderedModel",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError"
+  ],
+  "module_symbols_referenced": {
+    "ROOM_IN_USE_ERROR": "ROOM_IN_USE_ERROR = _('This room has sessions in the current or the planned schedule, so it can neither be de…"
+  },
+  "self_attributes_accessed": [
+    "hidden",
+    "is_in_use",
+    "pk"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "super",
+    "super().clean"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "124",
+    "driver": "from pretalx.schedule.models.room import Room; Room.clean(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().clean"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_375_Room_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_375_Room_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_375_Room_clean.py"
+  }
+}

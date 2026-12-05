@@ -1,0 +1,63 @@
+{
+  "uid": "V2-111",
+  "qualified_name": "Event.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/event/models/event.py",
+  "short_file": "event/models/event.py",
+  "module_import": "pretalx.event.models.event",
+  "line_start": 465,
+  "line_end": 481,
+  "cc": 4,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Event",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.event.validators.event import validate_event_slug_unique"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_state",
+    "date_from",
+    "date_to",
+    "locale",
+    "locales",
+    "slug"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "self.slug.lower",
+    "super",
+    "super().clean",
+    "validate_event_slug_unique"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U120",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "467,472,474",
+    "driver": "from pretalx.event.models.event import Event; Event.clean(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): validate_event_slug_unique | phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self.slug.lower"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_111_Event_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_111_Event_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_111_Event_clean.py"
+  }
+}

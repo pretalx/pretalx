@@ -1,0 +1,92 @@
+{
+  "uid": "U187",
+  "qualified_name": "validate_key",
+  "source_file": "src/pretalx/common/text/css.py",
+  "line_start": 112,
+  "line_end": 130,
+  "cc": 6,
+  "batch": "common_misc",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U187_validate_key.py",
+    "total": 6,
+    "passed": 5,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U187-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-05",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: regex mã màu chỉ nhận [0-9a-f], không nhận chữ hoa)"
+      },
+      {
+        "ma_tc": "U187-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U187_validate_key.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U187-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U187_validate_key.py",
+    "nodes": 9,
+    "edges": 12,
+    "vg": 5,
+    "c2_branches_covered": 8,
+    "c2_branches_total": 8,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "chay_test_ps1": "reports/whitebox/units/U187_validate_key/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U187_validate_key/README.md"
+  },
+  "v2_uid": "V2-079",
+  "legacy_uid": "U187",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_079_validate_key.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_079_validate_key.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_079_validate_key.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 8,
+    "total_arcs": 8,
+    "c2_pct": 100.0
+  }
+}

@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L351–352: context = super().get_context_data(**kwargs) … if self.history_log_entries:   đúng → 2   sai → 3
+2   L353: context["tablist"] = {"email": _("Email"), **self.history_tablist}   → 3
+3   L354: if self.permission_action == "edit":   đúng → 4   sai → 5
+4   L355–362: send_label = ( … context["submit_buttons_extra"] = [   → 9
+5   L369: elif self.object.state != QueuedMailStates.DRAFT:   đúng → 6   sai → 9
+6   L370: if pk := self.object.template_id:   đúng → 7   sai → 8
+7   L371–374: context["copy_to_draft_url"] = ( … context["copy_to_draft_method"] = "get"   → 9
+8   L376–377: context["copy_to_draft_url"] = self.object.u… … context["copy_to_draft_method"] = "post"   → 9
+9   L378: return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L352→L353 (Đúng)
+  2. L352→L354 (Sai)
+  3. L354→L355 (Đúng)
+  4. L354→L369 (Sai)
+  5. L369→L370 (Đúng)
+  6. L369→L378 (Sai)
+  7. L370→L371 (Đúng)
+  8. L370→L376 (Sai)

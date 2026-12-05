@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 7, E = 9, V(G) = 4)
+
+START → 1
+1   L30: for name, value, accept_none in (   lặp → 2   thoát vòng lặp → EXIT
+2   L35: if accept_none and value is None:   đúng → 3   sai → 4
+3   L36: continue   → 1
+4   L37: if not isinstance(value, (FormattedString, SafeString)):   sai → 1   đúng → 5
+5   L38–39: optional = " or None" if accept_none else "" … raise TypeError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L30→L35 (lặp)
+  2. L30→thoát hàm (thoát vòng lặp)
+  3. L35→L36 (Đúng)
+  4. L35→L37 (Sai)
+  5. L37→L30 (Sai)
+  6. L37→L38 (Đúng)

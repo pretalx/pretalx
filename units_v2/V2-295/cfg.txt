@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L194: if self.all_events:   đúng → 2   sai → 3
+2   L195: return self.organiser.events.all()   → EXIT
+3   L196: return self.limit_events.all()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L194→L195 (Đúng)
+  2. L194→L196 (Sai)

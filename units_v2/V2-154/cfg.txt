@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L87: result = {}   → 2
+2   L88: for param, values in filters.items():   lặp → 3   thoát vòng lặp → 5
+3   L89–90: new_param, new_values = _remap_filter(param,… … if new_param and new_values:   sai → 2   đúng → 4
+4   L91: result[new_param] = new_values   → 2
+5   L92: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L88→L89 (lặp)
+  2. L88→L92 (thoát vòng lặp)
+  3. L90→L88 (Sai)
+  4. L90→L91 (Đúng)

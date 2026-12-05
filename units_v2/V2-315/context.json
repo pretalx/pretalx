@@ -1,0 +1,49 @@
+{
+  "uid": "V2-315",
+  "qualified_name": "SpeakerTable.render_speaker_type",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/speaker.py",
+  "short_file": "orga/tables/speaker.py",
+  "module_import": "pretalx.orga.tables.speaker",
+  "line_start": 318,
+  "line_end": 321,
+  "cc": 2,
+  "batch": "",
+  "signature": "def render_speaker_type(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerTable",
+    "bases": [
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, has_arrived_permission=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U366",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "319",
+    "driver": "from pretalx.orga.tables.speaker import SpeakerTable; SpeakerTable.render_speaker_type(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_315_SpeakerTable_render_speaker_type.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_315_SpeakerTable_render_speaker_type.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_315_SpeakerTable_render_speaker_type.py"
+  }
+}

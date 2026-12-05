@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L271–275: kwargs.setdefault("exclude_from_export", Tru… … self.actions = {}   → 2
+2   L276: for key, value in actions.items():   lặp → 3   thoát vòng lặp → EXIT
+3   L277–278: self.actions[key] = self.default_actions.get… … self.actions[key].update(value)   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L276→L277 (lặp)
+  2. L276→thoát hàm (thoát vòng lặp)

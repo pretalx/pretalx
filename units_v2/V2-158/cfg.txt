@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L515–517: answer = table.get_answer_for_question(recor… … if not answer:   đúng → 2   sai → 3
+2   L518: return self.placeholder   → EXIT
+3   L522: if not hasattr(table, "context") or table.context is None:   đúng → 4   sai → 5
+4   L523: table.context = Context()   → 5
+5   L524–525: table.context["answer"] = answer … return super().render(record, table, value, …   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L517→L518 (Đúng)
+  2. L517→L522 (Sai)
+  3. L522→L523 (Đúng)
+  4. L522→L524 (Sai)

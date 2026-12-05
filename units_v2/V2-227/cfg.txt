@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L46–49: target = reverse( … if self.request.user == user:   đúng → 2   sai → 3
+2   L50: return self.request.session.pop("verification_next", None) or target   → EXIT
+3   L51: return build_login_redirect_url(self.request.event, target)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L49→L50 (Đúng)
+  2. L49→L51 (Sai)

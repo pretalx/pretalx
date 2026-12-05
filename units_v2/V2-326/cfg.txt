@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L139: if not change_password_after_reset(   đúng → 2   sai → 3
+2   L142: return self.token_invalid()   → EXIT
+3   L143–144: messages.success(self.request, phrases.cfp.a… … return super().form_valid(form)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L139→L142 (Đúng)
+  2. L139→L143 (Sai)

@@ -1,0 +1,63 @@
+{
+  "uid": "V2-344",
+  "qualified_name": "TeamView.perform_delete",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/organiser.py",
+  "short_file": "orga/views/organiser.py",
+  "module_import": "pretalx.orga.views.organiser",
+  "line_start": 172,
+  "line_end": 185,
+  "cc": 2,
+  "batch": "",
+  "signature": "def perform_delete(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TeamView",
+    "bases": [
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.event.validators.organiser import check_access_permissions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "check_access_permissions",
+    "messages.success",
+    "messages.warning",
+    "self.object.delete",
+    "self.object.invites.all",
+    "self.object.invites.all().delete",
+    "self.object.log_action",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "183",
+    "driver": "from pretalx.orga.views.organiser import TeamView; TeamView.perform_delete(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): check_access_permissions | truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | phương thức/thuộc tính của self/cls (đối tượng giả): self.object.log_action, self.object.invites.all().delete, self.object.delete, self.object.invites.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_344_TeamView_perform_delete.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_344_TeamView_perform_delete.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_344_TeamView_perform_delete.py"
+  }
+}

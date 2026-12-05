@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L88–89: submitter_filter = Q(submissions__in=event.s… … if include_bare:   đúng → 2   sai → 3
+2   L90: submitter_filter |= Q(   → 3
+3   L94: return (   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L89→L90 (Đúng)
+  2. L89→L94 (Sai)

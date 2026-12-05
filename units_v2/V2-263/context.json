@@ -1,0 +1,59 @@
+{
+  "uid": "V2-263",
+  "qualified_name": "ObjectTypeFilter.get_choices",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/log.py",
+  "short_file": "common/tables/log.py",
+  "module_import": "pretalx.common.tables.log",
+  "line_start": 22,
+  "line_end": 36,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_choices(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ObjectTypeFilter",
+    "bases": [
+      "ChoiceFilter"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib.contenttypes.models import ContentType",
+    "from pretalx.common.models import ActivityLog",
+    "from pretalx.common.tables.filters import FilterChoice"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event"
+  ],
+  "calls_made": [
+    "ActivityLog.objects.filter",
+    "ActivityLog.objects.filter(event=self.event).values_list",
+    "ActivityLog.objects.filter(event=self.event).values_list('c…",
+    "ContentType.objects.filter",
+    "FilterChoice",
+    "content_type_label",
+    "sorted",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "23",
+    "driver": "from pretalx.common.tables.log import ObjectTypeFilter; ObjectTypeFilter.get_choices(self_gia, ...)",
+    "stub_count": 5,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): FilterChoice | hàm/lớp/biến cùng module (thay bằng stub): content_type_label | truy cập CSDL qua ORM/transaction (thay bằng stub): ActivityLog.objects.filter(event=self.event).values_list('c…, ActivityLog.objects.filter(event=self.event).values_list, ActivityLog.objects.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_263_ObjectTypeFilter_get_choices.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_263_ObjectTypeFilter_get_choices.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_263_ObjectTypeFilter_get_choices.py"
+  }
+}

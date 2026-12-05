@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 10, V(G) = 3)
+
+START → 1
+1   L47–68: def decorator(func): … return decorator   → EXIT
+2   L48–66: def wrapper(request, *args, **kwargs): … return wrapper   → EXIT
+3   L49: if request.method != "GET":   đúng → 4   sai → 5
+4   L50: return func(request, *args, **kwargs)   → EXIT
+5   L51: if condition and not condition(request, *args, **kwargs):   đúng → 6   sai → 7
+6   L52: return func(request, *args, **kwargs)   → EXIT
+7   L54: return etag_cache_page(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L49→L50 (Đúng)
+  2. L49→L51 (Sai)
+  3. L51→L52 (Đúng)
+  4. L51→L54 (Sai)

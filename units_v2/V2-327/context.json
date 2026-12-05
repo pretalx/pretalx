@@ -1,0 +1,68 @@
+{
+  "uid": "V2-327",
+  "qualified_name": "CfPQuestionRemind.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 594,
+  "line_end": 618,
+  "cc": 2,
+  "batch": "",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPQuestionRemind",
+    "bases": [
+      "EventPermissionRequired",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.safestring import mark_safe",
+    "from pretalx.mail.domain.queue import save_draft",
+    "from pretalx.mail.domain.recipient import Recipient",
+    "from pretalx.mail.domain.render import render_template_to_mail",
+    "from pretalx.mail.domain.template import mail_template_by_role",
+    "from pretalx.mail.enums import MailTemplateRoles",
+    "from pretalx.submission.domain.queries.question import missing_questions_for_speaker"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "'\\n'.join",
+    "Recipient",
+    "form.get_question_queryset",
+    "form.get_speakers",
+    "form.get_submissions",
+    "mail_template_by_role",
+    "mark_safe",
+    "missing_questions_for_speaker",
+    "render_template_to_mail",
+    "save_draft",
+    "super",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "599",
+    "driver": "from pretalx.orga.views.cfp import CfPQuestionRemind; CfPQuestionRemind.form_valid(self_gia, ...)",
+    "stub_count": 6,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): missing_questions_for_speaker, render_template_to_mail, save_draft, mail_template_by_role, Recipient | phương thức lớp cha qua super() (thay bằng stub): super().form_valid | gọi trên tham số đầu vào (driver truyền đối tượng giả): form.get_submissions, form.get_speakers, form.get_question_queryset"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_327_CfPQuestionRemind_form_valid.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_327_CfPQuestionRemind_form_valid.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_327_CfPQuestionRemind_form_valid.py"
+  }
+}

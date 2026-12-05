@@ -1,0 +1,55 @@
+{
+  "uid": "V2-386",
+  "qualified_name": "Question.icon_url",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/question.py",
+  "short_file": "submission/models/question.py",
+  "module_import": "pretalx.submission.models.question",
+  "line_start": 337,
+  "line_end": 341,
+  "cc": 2,
+  "batch": "",
+  "signature": "def icon_url(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Question",
+    "bases": [
+      "GenerateCode",
+      "OrderedModel",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.urls import reverse",
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "pk",
+    "show_icon"
+  ],
+  "calls_made": [
+    "reverse"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "338",
+    "driver": "from pretalx.submission.models.question import Question; Question.icon_url(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_386_Question_icon_url.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_386_Question_icon_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_386_Question_icon_url.py"
+  }
+}

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L226–228: schedule = self.get_object() … if not response:   đúng → 2   sai → 3
+2   L229: raise Http404   → EXIT
+3   L230: return response   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L228→L229 (Đúng)
+  2. L228→L230 (Sai)

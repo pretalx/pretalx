@@ -1,0 +1,64 @@
+{
+  "uid": "V2-067",
+  "qualified_name": "task_export_schedule_html",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/tasks.py",
+  "short_file": "agenda/tasks.py",
+  "module_import": "pretalx.agenda.tasks",
+  "line_start": 18,
+  "line_end": 54,
+  "cc": 5,
+  "batch": "",
+  "signature": "def task_export_schedule_html(*, event_id, cached_file_id=None)",
+  "decorators": [
+    "app.task(name='pretalx.agenda.export_schedule_html')"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.files import File",
+    "from django_scopes import scope",
+    "from django_scopes import scopes_disabled",
+    "from pretalx.celery_app import app"
+  ],
+  "module_symbols_referenced": {
+    "LOGGER": "LOGGER = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "CachedFile.objects.filter",
+    "CachedFile.objects.filter(id=cached_file_id).first",
+    "Event.objects.prefetch_related",
+    "Event.objects.prefetch_related('submissions').filter",
+    "Event.objects.prefetch_related('submissions').filter(pk=eve…",
+    "File",
+    "LOGGER.error",
+    "LOGGER.exception",
+    "app.task",
+    "cached_file.file.save",
+    "export_event_html",
+    "get_export_zip_path",
+    "scope",
+    "scopes_disabled",
+    "zip_path.open",
+    "zip_path.unlink"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "27,32,39,45",
+    "driver": "from pretalx.agenda.tasks import task_export_schedule_html; task_export_schedule_html(...)",
+    "stub_count": 10,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): app.task, export_event_html, get_export_zip_path | hàm/lớp/biến cùng module (thay bằng stub): LOGGER.error, LOGGER.exception | truy cập CSDL qua ORM/transaction (thay bằng stub): CachedFile.objects.filter(id=cached_file_id).first, Event.objects.prefetch_related('submissions').filter(pk=eve…, CachedFile.objects.filter, Event.objects.prefetch_related('submissions').filter, Event.objects.prefetch_related"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_067_task_export_schedule_html.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_067_task_export_schedule_html.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_067_task_export_schedule_html.py"
+  }
+}

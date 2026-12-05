@@ -1,0 +1,56 @@
+{
+  "uid": "V2-124",
+  "qualified_name": "SpeakerProfile.compute_guid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/profile.py",
+  "short_file": "person/models/profile.py",
+  "module_import": "pretalx.person.models.profile",
+  "line_start": 191,
+  "line_end": 205,
+  "cc": 4,
+  "batch": "",
+  "signature": "def compute_guid(self) -> str | None",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerProfile",
+    "bases": [
+      "ProfilePictureMixin",
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.models.settings import GlobalSettings",
+    "import uuid"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "code",
+    "user",
+    "user_id"
+  ],
+  "calls_made": [
+    "GlobalSettings",
+    "GlobalSettings().get_instance_identifier",
+    "str",
+    "uuid.uuid5"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "194,197,200",
+    "driver": "from pretalx.person.models.profile import SpeakerProfile; SpeakerProfile.compute_guid(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): GlobalSettings().get_instance_identifier, GlobalSettings"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_124_SpeakerProfile_compute_guid.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_124_SpeakerProfile_compute_guid.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_124_SpeakerProfile_compute_guid.py"
+  }
+}

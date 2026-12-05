@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L457–460: exceptions, extra_messages = activation_bloc… … if exceptions:   đúng → 2   sai → 3
+2   L461: return exceptions, []   → EXIT
+3   L462–465: event.is_public = True … return [], extra_messages   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L460→L461 (Đúng)
+  2. L460→L462 (Sai)

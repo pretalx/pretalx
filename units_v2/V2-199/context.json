@@ -1,0 +1,40 @@
+{
+  "uid": "V2-199",
+  "qualified_name": "reviewer_can_create_tags",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/rules.py",
+  "short_file": "submission/rules.py",
+  "module_import": "pretalx.submission.rules",
+  "line_start": 14,
+  "line_end": 21,
+  "cc": 3,
+  "batch": "",
+  "signature": "def reviewer_can_create_tags(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "legacy_uid": "U398",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "17,19",
+    "driver": "from pretalx.submission.rules import reviewer_can_create_tags; reviewer_can_create_tags(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_199_reviewer_can_create_tags.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_199_reviewer_can_create_tags.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_199_reviewer_can_create_tags.py"
+  }
+}

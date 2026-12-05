@@ -1,0 +1,55 @@
+{
+  "uid": "V2-307",
+  "qualified_name": "MailTemplate.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/models/templates.py",
+  "short_file": "mail/models/templates.py",
+  "module_import": "pretalx.mail.models.templates",
+  "line_start": 102,
+  "line_end": 116,
+  "cc": 2,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailTemplate",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from pretalx.mail.validators import validate_text_no_empty_links"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "event_id",
+    "text"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "placeholders_for_template",
+    "super",
+    "super().clean",
+    "validate_text_no_empty_links"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "109",
+    "driver": "from pretalx.mail.models.templates import MailTemplate; MailTemplate.clean(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): validate_text_no_empty_links, placeholders_for_template | phương thức lớp cha qua super() (thay bằng stub): super().clean"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_307_MailTemplate_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_307_MailTemplate_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_307_MailTemplate_clean.py"
+  }
+}

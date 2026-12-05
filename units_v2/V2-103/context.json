@@ -1,0 +1,52 @@
+{
+  "uid": "V2-103",
+  "qualified_name": "InfoStep.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/steps.py",
+  "short_file": "cfp/flow/steps.py",
+  "module_import": "pretalx.cfp.flow.steps",
+  "line_start": 201,
+  "line_end": 216,
+  "cc": 4,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "InfoStep",
+    "bases": [
+      "DedraftMixin",
+      "FormFlowStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_get_stored_resource_files",
+    "_resources_enabled",
+    "resource_formset"
+  ],
+  "calls_made": [
+    "self._get_stored_resource_files",
+    "stored_files.get",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "204,206,214",
+    "driver": "from pretalx.cfp.flow.steps import InfoStep; InfoStep.get_context_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_context_data | phương thức/thuộc tính của self/cls (đối tượng giả): self._get_stored_resource_files"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_103_InfoStep_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_103_InfoStep_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_103_InfoStep_get_context_data.py"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "uid": "V2-125",
+  "qualified_name": "copy_slot",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/slot.py",
+  "short_file": "schedule/domain/slot.py",
+  "module_import": "pretalx.schedule.domain.slot",
+  "line_start": 66,
+  "line_end": 75,
+  "cc": 4,
+  "batch": "",
+  "signature": "def copy_slot(slot, *, schedule, save=True)",
+  "decorators": [],
+  "docstring": "Create a new slot in ``schedule`` cloning every field of ``slot``.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.schedule.models import TalkSlot"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "TalkSlot",
+    "getattr",
+    "new_slot.save",
+    "setattr"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "69,70,73",
+    "driver": "from pretalx.schedule.domain.slot import copy_slot; copy_slot(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): TalkSlot"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_125_copy_slot.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_125_copy_slot.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_125_copy_slot.py"
+  }
+}

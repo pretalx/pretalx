@@ -1,0 +1,54 @@
+{
+  "uid": "V2-265",
+  "qualified_name": "PretalxTable.as_values",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 249,
+  "line_end": 258,
+  "cc": 2,
+  "batch": "",
+  "signature": "def as_values(self, exclude_columns=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "export_columns",
+    "rows"
+  ],
+  "calls_made": [
+    "_",
+    "getattr",
+    "row.get_cell_value",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U138",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "253",
+    "driver": "from pretalx.common.tables.table import PretalxTable; PretalxTable.as_values(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_265_PretalxTable_as_values.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_265_PretalxTable_as_values.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_265_PretalxTable_as_values.py"
+  }
+}

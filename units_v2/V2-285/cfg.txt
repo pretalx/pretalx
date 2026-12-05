@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L29: if not len(self.object_list):   đúng → 2   sai → 3
+2   L30: return 0   → EXIT
+3   L31: return self.start_index() + len(self.object_list) - 1   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L29→L30 (Đúng)
+  2. L29→L31 (Sai)

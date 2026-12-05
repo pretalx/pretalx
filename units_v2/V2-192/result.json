@@ -1,0 +1,25 @@
+{
+  "v2_uid": "V2-192",
+  "legacy_uid": null,
+  "qualified_name": "question_answer_summary",
+  "source_file": "src/pretalx/submission/domain/queries/question.py",
+  "line_start": 211,
+  "line_end": 241,
+  "vg": 3,
+  "c2_branches_total": 4,
+  "status": "pending_generation",
+  "ready_artifacts": [
+    "source.py",
+    "context.json",
+    "cfg.txt",
+    "prompt_dac_ta.md",
+    "prompt_hop_trang.md"
+  ],
+  "missing_artifacts": [
+    "dac_ta.md",
+    "prompt_hop_den.md",
+    "bo_test_phan_hoach",
+    "bo_test_bien",
+    "bo_test_c2"
+  ]
+}

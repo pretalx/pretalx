@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L197–198: result = super().get_context_data(**kwargs) … if self.action == "detail":   đúng → 2   sai → 3
+2   L199–214: result["pending_email_expired"] = pending_em… … result["history_show_event"] = True   → 3
+3   L215: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L198→L199 (Đúng)
+  2. L198→L215 (Sai)

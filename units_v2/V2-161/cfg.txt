@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L375: if not self.configurable:   đúng → 2   sai → 3
+2   L376: return None   → EXIT
+3   L377–380: has_default_columns = self.default_columns … if not (has_default_columns or has_hidden_co…   đúng → 4   sai → 5
+4   L381: return None   → EXIT
+5   L383: return TablePreferencesForm(table=self)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L375→L376 (Đúng)
+  2. L375→L377 (Sai)
+  3. L380→L381 (Đúng)
+  4. L380→L383 (Sai)

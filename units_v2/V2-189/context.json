@@ -1,0 +1,53 @@
+{
+  "uid": "V2-189",
+  "qualified_name": "UserEventPreferences.clear",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/preferences.py",
+  "short_file": "person/models/preferences.py",
+  "module_import": "pretalx.person.models.preferences",
+  "line_start": 111,
+  "line_end": 123,
+  "cc": 3,
+  "batch": "",
+  "signature": "def clear(self, path, commit=False)",
+  "decorators": [],
+  "docstring": "Delete a preference parameter specified by its dotted path.\n\nThe key and any child keys will be deleted. Invalid keys will be ignored\nsilently.",
+  "enclosing_class": {
+    "name": "UserEventPreferences",
+    "bases": [
+      "TimestampedModel",
+      "models.Model"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_retrieve_parent",
+    "save"
+  ],
+  "calls_made": [
+    "isinstance",
+    "parent.pop",
+    "self._retrieve_parent",
+    "self.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "119,122",
+    "driver": "from pretalx.person.models.preferences import UserEventPreferences; UserEventPreferences.clear(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self._retrieve_parent, self.save"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_189_UserEventPreferences_clear.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_189_UserEventPreferences_clear.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_189_UserEventPreferences_clear.py"
+  }
+}

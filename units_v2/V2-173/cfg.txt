@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L271: if not self.has_speaker_data:   đúng → 2   sai → 3
+2   L272: return None   → EXIT
+3   L273–275: speaker = self._resolve_speaker(user) … if speaker.user_id:   đúng → 4   sai → 5
+4   L276: notify_speaker_added(   → 6
+5   L280: self._send_invite_if_requested(speaker, submission=submission, user=user)   → 6
+6   L281: return speaker   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L271→L272 (Đúng)
+  2. L271→L273 (Sai)
+  3. L275→L276 (Đúng)
+  4. L275→L280 (Sai)

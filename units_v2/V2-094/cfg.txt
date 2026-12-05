@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 10, E = 13, V(G) = 5)
+
+START → 1
+1   L42–43: super().__init__(schedule) … if with_tags is not None:   đúng → 2   sai → 3
+2   L44: self.with_tags = with_tags   → 3
+3   L45: if with_accepted is not None:   đúng → 4   sai → 5
+4   L46: self.with_accepted = with_accepted   → 5
+5   L47: if with_breaks is not None:   đúng → 6   sai → 7
+6   L48: self.with_breaks = with_breaks   → 7
+7   L49: if talks_filter is not None:   đúng → 8   sai → EXIT
+8   L50: self.talks_filter = talks_filter   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L43→L44 (Đúng)
+  2. L43→L45 (Sai)
+  3. L45→L46 (Đúng)
+  4. L45→L47 (Sai)
+  5. L47→L48 (Đúng)
+  6. L47→L49 (Sai)
+  7. L49→L50 (Đúng)
+  8. L49→thoát hàm (Sai)

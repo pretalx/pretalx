@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 9, E = 12, V(G) = 5)
+
+START → 1
+1   L113: if key in acceptable_css_properties:   đúng → 2   sai → 3
+2   L114: return   → EXIT
+3   L115: if key.split("-")[0] in ("background", "border", "margin", "padding"):   đúng → 4   sai → 7
+4   L116: for value in style[key].split(" "):   lặp → 5   thoát vòng lặp → EXIT
+5   L117: if value not in acceptable_css_keywords and not valid_css_values.match(   sai → 4   đúng → 6
+6   L120: raise ValidationError(   → EXIT
+7   L126: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L113→L114 (Đúng)
+  2. L113→L115 (Sai)
+  3. L115→L116 (Đúng)
+  4. L115→L126 (Sai)
+  5. L116→L117 (lặp)
+  6. L116→thoát hàm (thoát vòng lặp)
+  7. L117→L116 (Sai)
+  8. L117→L120 (Đúng)

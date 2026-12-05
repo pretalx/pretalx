@@ -1,0 +1,54 @@
+{
+  "uid": "V2-303",
+  "qualified_name": "queued_mail_filters",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/interfaces/filters.py",
+  "short_file": "mail/interfaces/filters.py",
+  "module_import": "pretalx.mail.interfaces.filters",
+  "line_start": 58,
+  "line_end": 79,
+  "cc": 2,
+  "batch": "",
+  "signature": "def queued_mail_filters(context)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from django.utils.translation import pgettext_lazy",
+    "from pretalx.common.tables.filters import SearchFilter",
+    "from pretalx.mail.domain.queries import search_mails"
+  ],
+  "module_symbols_referenced": {
+    "MailStatusFilter": "class MailStatusFilter(...)",
+    "MailTrackFilter": "class MailTrackFilter(...)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "MailStatusFilter",
+    "MailTrackFilter",
+    "SearchFilter",
+    "_",
+    "context.get",
+    "filters.append",
+    "pgettext_lazy"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "60",
+    "driver": "from pretalx.mail.interfaces.filters import queued_mail_filters; queued_mail_filters(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): SearchFilter | hàm/lớp/biến cùng module (thay bằng stub): MailTrackFilter, MailStatusFilter | gọi trên tham số đầu vào (driver truyền đối tượng giả): context.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_303_queued_mail_filters.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_303_queued_mail_filters.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_303_queued_mail_filters.py"
+  }
+}

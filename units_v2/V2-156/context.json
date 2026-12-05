@@ -1,0 +1,47 @@
+{
+  "uid": "V2-156",
+  "qualified_name": "FunctionOrderMixin.apply_function_ordering",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 87,
+  "line_end": 103,
+  "cc": 3,
+  "batch": "",
+  "signature": "def apply_function_ordering(self, queryset, descending)",
+  "decorators": [],
+  "docstring": "Apply function-based annotations and return (queryset, order_keys).\n\nThis method is used by both:\n- order() for django_tables2's single-column ordering\n- PretalxTable._apply_ordering() for multi-column sorting\n\nReturns a tuple of (annotated_queryset, list_of_order_keys).",
+  "enclosing_class": {
+    "name": "FunctionOrderMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, order_by=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "order_function_lookup"
+  ],
+  "calls_made": [
+    "order_keys.append",
+    "plain_field.replace",
+    "queryset.annotate",
+    "self.order_function_lookup.items"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "97,100",
+    "driver": "from pretalx.common.tables.columns import FunctionOrderMixin; FunctionOrderMixin.apply_function_ordering(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.order_function_lookup.items | gọi trên tham số đầu vào (driver truyền đối tượng giả): queryset.annotate"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_156_FunctionOrderMixin_apply_function_ordering.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_156_FunctionOrderMixin_apply_function_ordering.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_156_FunctionOrderMixin_apply_function_ordering.py"
+  }
+}

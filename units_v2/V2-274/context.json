@@ -1,0 +1,57 @@
+{
+  "uid": "V2-274",
+  "qualified_name": "CRUDView.get_form_kwargs",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 429,
+  "line_end": 435,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_form_kwargs(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CRUDView",
+    "bases": [
+      "ConfirmDialogMixin",
+      "PaginationMixin",
+      "FormLoggingMixin",
+      "Filterable",
+      "HistoryTabMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.forms.mixins import PretalxI18nModelForm"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "form_class",
+    "request"
+  ],
+  "calls_made": [
+    "getattr",
+    "issubclass"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "432",
+    "driver": "from pretalx.common.views.generic import CRUDView; CRUDView.get_form_kwargs(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_274_CRUDView_get_form_kwargs.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_274_CRUDView_get_form_kwargs.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_274_CRUDView_get_form_kwargs.py"
+  }
+}

@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L117–119: parent, key = self._retrieve_parent(path, cr… … if isinstance(parent, dict):   đúng → 2   sai → 3
+2   L120: parent.pop(key, None)   → 3
+3   L122: if commit:   đúng → 4   sai → EXIT
+4   L123: self.save()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L119→L120 (Đúng)
+  2. L119→L122 (Sai)
+  3. L122→L123 (Đúng)
+  4. L122→thoát hàm (Sai)

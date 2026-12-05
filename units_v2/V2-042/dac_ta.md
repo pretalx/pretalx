@@ -1,0 +1,21 @@
+### U102 `ScheduleView.get`
+`agenda/views/schedule.py:143-172` · phương thức · CC 10
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| header `Accept` | request | str | rỗng; `*/*`; có `text/html`; có `text/plain`; có `application/xml` hoặc `text/xml`; có `application/json`; giá trị khác |
+| `self.is_html_export` | self | bool | chỉ True khi chạy lệnh xuất HTML |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Đang xuất HTML tĩnh | Trang HTML |
+| `Accept` rỗng hoặc đúng `*/*` | Lịch dạng văn bản |
+| Chấp nhận `text/html` (kể cả qua `*/*` trong danh sách) | Trang HTML |
+| Chấp nhận `text/plain` | Lịch dạng văn bản |
+| Chấp nhận `application/xml` hoặc `text/xml` | Chuyển hướng 303 tới URL xuất Frab XML |
+| Chấp nhận `application/json` | Chuyển hướng 303 tới URL xuất Frab JSON |
+| Còn lại | Trang HTML |

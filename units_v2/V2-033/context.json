@@ -1,0 +1,61 @@
+{
+  "uid": "V2-033",
+  "qualified_name": "send_draft",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/send.py",
+  "short_file": "mail/domain/send.py",
+  "module_import": "pretalx.mail.domain.send",
+  "line_start": 53,
+  "line_end": 108,
+  "cc": 7,
+  "batch": "",
+  "signature": "def send_draft(mail, *, requestor=None, orga: bool=True) -> None",
+  "decorators": [],
+  "docstring": "Hand a saved DRAFT :class:`QueuedMail` to the worker for delivery.\n\nRequires ``mail.pk``; for unsaved mails see :func:`send_transient`.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.db import transaction",
+    "from django.utils.translation import gettext_lazy as _",
+    "from kombu.exceptions import OperationalError",
+    "from pretalx.mail.enums import QueuedMailStates",
+    "from pretalx.mail.signals import queuedmail_post_send",
+    "from pretalx.mail.signals import queuedmail_pre_send",
+    "from pretalx.mail.tasks import task_send_draft"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "RuntimeError",
+    "ValidationError",
+    "_",
+    "mail.log_action",
+    "mail.mark_failed",
+    "mail.save",
+    "mail.to_speakers.select_related",
+    "queuedmail_post_send.send_robust",
+    "queuedmail_pre_send.send_robust",
+    "task_send_draft.apply_async",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U096",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 7,
+    "decision_lines": "58,61,69,72,77,107",
+    "driver": "from pretalx.mail.domain.send import send_draft; send_draft(...)",
+    "stub_count": 4,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): task_send_draft.apply_async, queuedmail_post_send.send_robust, queuedmail_pre_send.send_robust | truy cập CSDL qua ORM/transaction (thay bằng stub): transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): mail.log_action, mail.save, mail.mark_failed, mail.to_speakers.select_related"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_033_send_draft.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_033_send_draft.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_033_send_draft.py"
+  }
+}

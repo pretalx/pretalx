@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L251–253: mails = self.queryset … if not mails:   đúng → 2   sai → 3
+2   L254–260: messages.error( … return redirect(self.action_back_url)   → EXIT
+3   L261: for mail in mails:   lặp → 4   thoát vòng lặp → 5
+4   L262–263: mail.log_action("pretalx.mail.delete", perso… … mail.delete()   → 3
+5   L265–276: messages.success( … return redirect(self.action_back_url)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L253→L254 (Đúng)
+  2. L253→L261 (Sai)
+  3. L261→L262 (lặp)
+  4. L261→L265 (thoát vòng lặp)

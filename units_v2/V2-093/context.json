@@ -1,0 +1,41 @@
+{
+  "uid": "V2-093",
+  "qualified_name": "guess_schedule_version",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/release.py",
+  "short_file": "schedule/domain/release.py",
+  "module_import": "pretalx.schedule.domain.release",
+  "line_start": 26,
+  "line_end": 40,
+  "cc": 5,
+  "batch": "",
+  "signature": "def guess_schedule_version(event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "int",
+    "str",
+    "version.isdigit",
+    "version.rsplit"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "27,33,34,37",
+    "driver": "from pretalx.schedule.domain.release import guess_schedule_version; guess_schedule_version(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_093_guess_schedule_version.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_093_guess_schedule_version.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_093_guess_schedule_version.py"
+  }
+}

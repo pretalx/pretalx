@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L515–517: locale_names = copy.copy(LANGUAGE_NAMES) … result = {}   → 2
+2   L518: for _receiver, locales in register_locales.send(sender=self):   lặp → 3   thoát vòng lặp → 7
+3   L519: for locale in locales:   thoát vòng lặp → 2   lặp → 4
+4   L520: if isinstance(locale, tuple):   đúng → 5   sai → 6
+5   L521: result[locale[0]] = locale[1]   → 3
+6   L523: result[locale] = locale_names.get(locale, locale)   → 3
+7   L524: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L518→L519 (lặp)
+  2. L518→L524 (thoát vòng lặp)
+  3. L519→L518 (thoát vòng lặp)
+  4. L519→L520 (lặp)
+  5. L520→L521 (Đúng)
+  6. L520→L523 (Sai)

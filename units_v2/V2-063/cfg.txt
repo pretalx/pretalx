@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L104–105: count_length_in = self.cleaned_data["count_l… … if count_length_in != "chars":   đúng → 2   sai → 3
+2   L106: return count_length_in   → EXIT
+3   L109: for field_key, config in self.instance.fields.items():   thoát vòng lặp → 10   lặp → 4
+4   L110: if field_key not in CONFIGURABLE_LENGTH_FIELDS:   đúng → 5   sai → 6
+5   L111: continue   → 3
+6   L112–113: model_field = get_length_field(field_key) … if not model_field.max_length:   đúng → 7   sai → 8
+7   L114: continue   → 3
+8   L115–116: length = max(config.get("min_length") or 0, … … if length > model_field.max_length:   sai → 3   đúng → 9
+9   L117: raise forms.ValidationError(   → EXIT
+10  L128: return count_length_in   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L105→L106 (Đúng)
+  2. L105→L109 (Sai)
+  3. L109→L110 (lặp)
+  4. L109→L128 (thoát vòng lặp)
+  5. L110→L111 (Đúng)
+  6. L110→L112 (Sai)
+  7. L113→L114 (Đúng)
+  8. L113→L115 (Sai)
+  9. L116→L109 (Sai)
+  10. L116→L117 (Đúng)

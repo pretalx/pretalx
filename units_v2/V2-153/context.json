@@ -1,0 +1,49 @@
+{
+  "uid": "V2-153",
+  "qualified_name": "CachedFile.build_absolute_url",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/file.py",
+  "short_file": "common/models/file.py",
+  "module_import": "pretalx.common.models.file",
+  "line_start": 59,
+  "line_end": 69,
+  "cc": 3,
+  "batch": "",
+  "signature": "def build_absolute_url(file_field, request)",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "Return an absolute URL for a FileField value, or None if unavailable.",
+  "enclosing_class": {
+    "name": "CachedFile",
+    "bases": [
+      "FileCleanupMixin",
+      "models.Model"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "request.build_absolute_uri"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "61,67",
+    "driver": "from pretalx.common.models.file import CachedFile; CachedFile.build_absolute_url(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): request.build_absolute_uri"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_153_CachedFile_build_absolute_url.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_153_CachedFile_build_absolute_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_153_CachedFile_build_absolute_url.py"
+  }
+}

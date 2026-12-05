@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L79–81: super().__init__(*args, **kwargs) … if request and hasattr(request, "organiser"):   đúng → 2   sai → 3
+2   L82–88: self.fields[ … self.fields["invites"].child_relation.querys…   → 3
+3   L91: if (   đúng → 4   sai → EXIT
+4   L96–99: self.fields[ … self.fields["members"].child_relation.querys…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L81→L82 (Đúng)
+  2. L81→L91 (Sai)
+  3. L91→L96 (Đúng)
+  4. L91→thoát hàm (Sai)

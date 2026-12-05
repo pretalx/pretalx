@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L201–202: event = mail.event … if not event or not event.mail_settings["sig…   đúng → 2   sai → 3
+2   L203: return mail.text   → EXIT
+3   L204–205: sig = event.mail_settings["signature"] … if not sig.strip().startswith("-- "):   đúng → 4   sai → 5
+4   L206: sig = f"-- \n{sig}"   → 5
+5   L207: return f"{mail.text}\n{sig}"   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L202→L203 (Đúng)
+  2. L202→L204 (Sai)
+  3. L205→L206 (Đúng)
+  4. L205→L207 (Sai)

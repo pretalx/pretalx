@@ -1,0 +1,127 @@
+{
+  "uid": "U065",
+  "qualified_name": "EventDashboardView.get_context_data",
+  "source_file": "src/pretalx/orga/views/dashboard.py",
+  "line_start": 314,
+  "line_end": 466,
+  "cc": 13,
+  "batch": "orga_b",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U065_EventDashboardView_get_context_data.py",
+    "total": 5,
+    "passed": 4,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U065-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-05",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: priority 0 bị coi là 100)"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U065_EventDashboardView_get_context_data.py",
+    "total": 10,
+    "passed": 9,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U065-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-09",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-10",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-11",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-12",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-13",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: số ít/nhiều theo talk_count chứ không theo large)"
+      },
+      {
+        "ma_tc": "U065-BB-14",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U065-BB-15",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U065_EventDashboardView_get_context_data.py",
+    "nodes": 16,
+    "edges": 21,
+    "vg": 7,
+    "c2_branches_covered": 12,
+    "c2_branches_total": 12,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "chay_test_ps1": "reports/whitebox/units/U065_EventDashboardView.get_context_data/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U065_EventDashboardView.get_context_data/README.md"
+  },
+  "v2_uid": "V2-036",
+  "legacy_uid": "U065",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_036_EventDashboardView_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_036_EventDashboardView_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_036_EventDashboardView_get_context_data.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 12,
+    "total_arcs": 12,
+    "c2_pct": 100.0
+  }
+}

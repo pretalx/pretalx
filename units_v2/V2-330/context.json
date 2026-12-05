@@ -1,0 +1,55 @@
+{
+  "uid": "V2-330",
+  "qualified_name": "AccessCodeView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 766,
+  "line_end": 774,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AccessCodeView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django_context_decorator import context",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action",
+    "object"
+  ],
+  "calls_made": [
+    "self.object.submissions.all",
+    "self.object.submissions.all().exclude",
+    "self.object.submissions.all().exclude(state=SubmissionState…",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U371",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "768",
+    "driver": "from pretalx.orga.views.cfp import AccessCodeView; AccessCodeView.get_context_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_context_data | phương thức/thuộc tính của self/cls (đối tượng giả): self.object.submissions.all().exclude(state=SubmissionState…, self.object.submissions.all().exclude, self.object.submissions.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_330_AccessCodeView_get_context_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_330_AccessCodeView_get_context_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_330_AccessCodeView_get_context_data.py"
+  }
+}

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L111–116: ctx = super().get_context_data(**kwargs) … if not self.request.user.has_perm("schedule.…   đúng → 2   sai → 3
+2   L117: return ctx   → EXIT
+3   L118–123: ctx["talk_slots"] = talk_slots = ( … if self.scheduling_information_visible:   đúng → 4   sai → 5
+4   L124: ctx.update(self.get_slot_context(list(talk_slots)))   → 5
+5   L125: return ctx   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L116→L117 (Đúng)
+  2. L116→L118 (Sai)
+  3. L123→L124 (Đúng)
+  4. L123→L125 (Sai)

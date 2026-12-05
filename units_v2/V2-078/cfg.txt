@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 19, E = 21, V(G) = 5)
+
+START → 1
+1   L284: import markdown # noqa: PLC0415 -- slow import
+2   L286–328: class StrikeThroughExtension(markdown.Extens… … return markdown.Markdown(   → EXIT
+3   L287: def extendMarkdown(self, md):   → EXIT
+4   L288: md.inlinePatterns.register(   → EXIT
+5   L295–303: """Insert a blank line before a list. … def run(self, lines):   → EXIT
+6   L304–305: new_lines = [] … previous_was_list_item = False   → 7
+7   L306: for line in lines:   thoát vòng lặp → 15   lặp → 8
+8   L307: if LIST_INTERRUPT_RE.match(line):   sai → 12   đúng → 9
+9   L310: if not previous_was_list_item:   đúng → 10   sai → 11
+10  L311: new_lines.append("")   → 11
+11  L312: previous_was_list_item = True   → 14
+12  L313: elif not line.strip():   đúng → 13   sai → 14
+13  L314: previous_was_list_item = False   → 14
+14  L315: new_lines.append(line)   → 7
+15  L316: return new_lines   → EXIT
+16  L319: def extendMarkdown(self, md):   → EXIT
+17  L320: md.preprocessors.register(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L306→L307 (lặp)
+  2. L306→L316 (thoát vòng lặp)
+  3. L307→L310 (Đúng)
+  4. L307→L313 (Sai)
+  5. L310→L311 (Đúng)
+  6. L310→L312 (Sai)
+  7. L313→L314 (Đúng)
+  8. L313→L315 (Sai)

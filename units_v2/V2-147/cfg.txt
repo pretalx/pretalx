@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L361–365: groups = [] … group_index = -1   → 2
+2   L366: for choice_value, option_label in self.choices:   lặp → 3   thoát vòng lặp → 6
+3   L367–370: option_value = "" if choice_value is None el… … if group != current_group:   đúng → 4   sai → 5
+4   L371–375: current_group = group … groups.append((group_name, subgroup, group_i…   → 5
+5   L376–380: selected = (not has_selected or self.allow_m… … subgroup.append(   → 2
+6   L391: return groups   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L366→L367 (lặp)
+  2. L366→L391 (thoát vòng lặp)
+  3. L370→L371 (Đúng)
+  4. L370→L376 (Sai)

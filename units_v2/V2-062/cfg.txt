@@ -1,0 +1,24 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 11, E = 15, V(G) = 6)
+
+START → 1
+1   L9–12: plugins_active = set(event.plugin_list) … if target == plugins_active:   đúng → 2   sai → 3
+2   L13: return   → EXIT
+3   L15: for module in target - plugins_active:   lặp → 4   thoát vòng lặp → 6
+4   L16: if hasattr(available[module].app, "installed"):   sai → 3   đúng → 5
+5   L17: available[module].app.installed(event)   → 3
+6   L18: for module in plugins_active - target:   lặp → 7   thoát vòng lặp → 9
+7   L19: if module in available and hasattr(available[module].app, "uninstalled"):   sai → 6   đúng → 8
+8   L20: available[module].app.uninstalled(event)   → 6
+9   L22–23: event.plugins = ",".join(target) … event.save(update_fields=["plugins"])   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L12→L13 (Đúng)
+  2. L12→L15 (Sai)
+  3. L15→L16 (lặp)
+  4. L15→L18 (thoát vòng lặp)
+  5. L16→L15 (Sai)
+  6. L16→L17 (Đúng)
+  7. L18→L19 (lặp)
+  8. L18→L22 (thoát vòng lặp)
+  9. L19→L18 (Sai)
+  10. L19→L20 (Đúng)

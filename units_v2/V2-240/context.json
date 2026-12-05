@@ -1,0 +1,45 @@
+{
+  "uid": "V2-240",
+  "qualified_name": "ProfilePictureField.has_changed",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 352,
+  "line_end": 355,
+  "cc": 2,
+  "batch": "",
+  "signature": "def has_changed(self, initial, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfilePictureField",
+    "bases": [
+      "FileField"
+    ],
+    "init_signature": "def __init__(self, *args, user=None, current_picture=None, upload_only=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "data.get",
+    "isinstance"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "353",
+    "driver": "from pretalx.common.forms.fields import ProfilePictureField; ProfilePictureField.has_changed(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_240_ProfilePictureField_has_changed.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_240_ProfilePictureField_has_changed.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_240_ProfilePictureField_has_changed.py"
+  }
+}

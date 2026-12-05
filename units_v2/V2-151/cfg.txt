@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L637: if not activitylog.content_object:   đúng → 2   sai → 3
+2   L638: return None   → EXIT
+3   L639–641: text, url, link_text = activitylog_object_pa… … if text or url_string.strip():   đúng → 4   sai → EXIT
+4   L642: return f"{text} {url_string}".strip()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L637→L638 (Đúng)
+  2. L637→L639 (Sai)
+  3. L641→L642 (Đúng)
+  4. L641→thoát hàm (Sai)

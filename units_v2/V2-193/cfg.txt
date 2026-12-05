@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L82–83: aliases = {"search_speaker_name": speaker_na… … if include_email:   đúng → 2   sai → 3
+2   L84: aliases["search_speaker_email"] = speaker_email_expression(prefix)   → 3
+3   L85: filters = or_q or Q()   → 4
+4   L86: for alias in aliases:   lặp → 5   thoát vòng lặp → 6
+5   L87: filters |= Q(**{f"{alias}__icontains": query})   → 4
+6   L88: return qs.alias(**aliases).filter(filters)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L83→L84 (Đúng)
+  2. L83→L85 (Sai)
+  3. L86→L87 (lặp)
+  4. L86→L88 (thoát vòng lặp)

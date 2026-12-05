@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L616: if self.has_permission() and not self.organisers.exists():   đúng → 2   sai → 3
+2   L617: raise PermissionDenied   → EXIT
+3   L618: return super().dispatch(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L616→L617 (Đúng)
+  2. L616→L618 (Sai)

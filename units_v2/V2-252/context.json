@@ -1,0 +1,47 @@
+{
+  "uid": "V2-252",
+  "qualified_name": "FetchModeMixin.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/managers.py",
+  "short_file": "common/models/managers.py",
+  "module_import": "pretalx.common.models.managers",
+  "line_start": 13,
+  "line_end": 17,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FetchModeMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.db import models"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "qs.fetch_mode",
+    "super",
+    "super().get_queryset"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "15",
+    "driver": "from pretalx.common.models.managers import FetchModeMixin; FetchModeMixin.get_queryset(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_queryset"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_252_FetchModeMixin_get_queryset.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_252_FetchModeMixin_get_queryset.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_252_FetchModeMixin_get_queryset.py"
+  }
+}

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L147–155: clonable_attributes = [ … if skip_attributes:   đúng → 2   sai → 3
+2   L156: clonable_attributes = [   → 3
+3   L159: for field in clonable_attributes:   lặp → 4   thoát vòng lặp → 5
+4   L160: setattr(self, field, getattr(other_cfp, field))   → 3
+5   L161: self.save()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L155→L156 (Đúng)
+  2. L155→L159 (Sai)
+  3. L159→L160 (lặp)
+  4. L159→L161 (thoát vòng lặp)

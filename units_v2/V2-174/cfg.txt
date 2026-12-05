@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L266–267: super().__init__(*args, **kwargs) … if has_arrived_permission is None:   đúng → 2   sai → 3
+2   L268: has_arrived_permission = self.has_event_permission("mark_arrived")   → 3
+3   L269–271: self.has_arrived_permission = has_arrived_pe… … if not self.has_update_permission:   đúng → 4   sai → EXIT
+4   L272: self.exclude += list(self.sensitive_columns)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L267→L268 (Đúng)
+  2. L267→L269 (Sai)
+  3. L271→L272 (Đúng)
+  4. L271→thoát hàm (Sai)

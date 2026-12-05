@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L107: if self.event:   đúng → 2   sai → 3
+2   L108: return reverse(   → EXIT
+3   L112: return reverse("orga:admin.log.detail", kwargs={"pk": self.pk})   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L107→L108 (Đúng)
+  2. L107→L112 (Sai)

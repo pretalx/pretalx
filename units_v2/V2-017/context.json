@@ -1,0 +1,67 @@
+{
+  "uid": "V2-017",
+  "qualified_name": "HierarkeyMixin.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/mixins.py",
+  "short_file": "common/forms/mixins.py",
+  "module_import": "pretalx.common.forms.mixins",
+  "line_start": 113,
+  "line_end": 147,
+  "cc": 9,
+  "batch": "",
+  "signature": "def save(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "Saves all changed values to the database.",
+  "enclosing_class": {
+    "name": "HierarkeyMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, obj, attribute_name='settings', **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.core.files import File",
+    "from django.core.files.storage import default_storage",
+    "from django.core.files.uploadedfile import UploadedFile"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [
+    "Meta",
+    "_s",
+    "cleaned_data",
+    "fields",
+    "get_new_filename"
+  ],
+  "calls_made": [
+    "default_storage.delete",
+    "default_storage.save",
+    "isinstance",
+    "logger.exception",
+    "self._s.get",
+    "self._s.set",
+    "self.fields.get",
+    "self.get_new_filename",
+    "super",
+    "super().save",
+    "type"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U070",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 9,
+    "decision_lines": "116,119,122,132,135,138,144,146",
+    "driver": "from pretalx.common.forms.mixins import HierarkeyMixin; HierarkeyMixin.save(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): logger.exception | phương thức lớp cha qua super() (thay bằng stub): super().save | phương thức/thuộc tính của self/cls (đối tượng giả): self.fields.get, self._s.get, self._s.set, self.get_new_filename"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_017_HierarkeyMixin_save.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_017_HierarkeyMixin_save.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_017_HierarkeyMixin_save.py"
+  }
+}

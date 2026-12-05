@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L59–60: user = getattr(self.request, "user", None) … if not user:   đúng → 2   sai → 3
+2   L61: return ""   → EXIT
+3   L62: if self.request.user.is_anonymous:   đúng → 4   sai → 5
+4   L63: return "an anonymous user"   → EXIT
+5   L64: return f"{self.request.user.name} <{self.request.user.email}>"   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L60→L61 (Đúng)
+  2. L60→L62 (Sai)
+  3. L62→L63 (Đúng)
+  4. L62→L64 (Sai)

@@ -1,0 +1,44 @@
+{
+  "uid": "V2-377",
+  "qualified_name": "cfp_deadlines",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/cfp.py",
+  "short_file": "submission/domain/cfp.py",
+  "module_import": "pretalx.submission.domain.cfp",
+  "line_start": 21,
+  "line_end": 29,
+  "cc": 2,
+  "batch": "",
+  "signature": "def cfp_deadlines(event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "deadline.astimezone",
+    "deadlines.append",
+    "event.cfp.deadline.astimezone",
+    "submission_types_by_deadline",
+    "submission_types_by_deadline(event).items"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "27",
+    "driver": "from pretalx.submission.domain.cfp import cfp_deadlines; cfp_deadlines(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): submission_types_by_deadline(event).items, submission_types_by_deadline | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.cfp.deadline.astimezone"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_377_cfp_deadlines.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_377_cfp_deadlines.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_377_cfp_deadlines.py"
+  }
+}

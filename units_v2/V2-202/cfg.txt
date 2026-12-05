@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L19: if not request.user.has_perm("schedule.list_schedule", request.event):   đúng → 2   sai → 3
+2   L20: raise Http404   → EXIT
+3   L21: return request.event   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L19→L20 (Đúng)
+  2. L19→L21 (Sai)

@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L204–205: super().save() … if "contact_email" in self.changed_data:   đúng → 2   sai → EXIT
+2   L206–209: old_email = self.speaker.email … apply_speaker_profile_changes(self.speaker, …   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L205→L206 (Đúng)
+  2. L205→thoát hàm (Sai)

@@ -1,0 +1,76 @@
+{
+  "uid": "V2-004",
+  "qualified_name": "merge_speaker_profiles",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/profile.py",
+  "short_file": "person/domain/profile.py",
+  "module_import": "pretalx.person.domain.profile",
+  "line_start": 172,
+  "line_end": 244,
+  "cc": 15,
+  "batch": "",
+  "signature": "def merge_speaker_profiles(merged, survivor, *, choices, user=None)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.submission.models import SpeakerRole"
+  ],
+  "module_symbols_referenced": {
+    "MERGE_PROFILE_FIELDS": "MERGE_PROFILE_FIELDS = ('name', 'biography', 'email', 'locale')"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "SpeakerRole.objects.filter",
+    "SpeakerRole.objects.filter(speaker=survivor).values_list",
+    "adopt_profile_picture",
+    "answer.delete",
+    "answer.save",
+    "choices.get",
+    "dict",
+    "discarded_picture.save",
+    "existing.delete",
+    "getattr",
+    "mail.to_speakers.add",
+    "mail.to_speakers.remove",
+    "merged.answers.select_related",
+    "merged.availabilities.all",
+    "merged.availabilities.all().delete",
+    "merged.availabilities.update",
+    "merged.delete",
+    "merged.feedback.update",
+    "merged.mails.all",
+    "merged.save",
+    "role.delete",
+    "role.save",
+    "set",
+    "setattr",
+    "survivor.answers.select_related",
+    "survivor.availabilities.all",
+    "survivor.availabilities.all().delete",
+    "survivor.log_action",
+    "survivor.save",
+    "survivor_answers.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U019",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 15,
+    "decision_lines": "175,176,179,181,187,192,198,202,212,215,216,228,229,237",
+    "driver": "from pretalx.person.domain.profile import merge_speaker_profiles; merge_speaker_profiles(...)",
+    "stub_count": 4,
+    "needs_db_stub": "Có",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): adopt_profile_picture | truy cập CSDL qua ORM/transaction (thay bằng stub): SpeakerRole.objects.filter, SpeakerRole.objects.filter(speaker=survivor).values_list, @transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): merged.answers.select_related, merged.feedback.update, merged.mails.all, merged.delete, survivor.save, survivor.log_action, … (+8)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_004_merge_speaker_profiles.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_004_merge_speaker_profiles.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_004_merge_speaker_profiles.py"
+  }
+}

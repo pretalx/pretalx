@@ -1,0 +1,74 @@
+{
+  "uid": "V2-080",
+  "qualified_name": "EventForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 191,
+  "line_end": 248,
+  "cc": 5,
+  "batch": "",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "JsonSubfieldMixin",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django.utils.translation import pgettext_lazy",
+    "from pretalx.common.fonts import get_fonts",
+    "from pretalx.orga.forms.widgets import FontSelect"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_init_attendee_signup_fields",
+    "fields",
+    "initial",
+    "instance",
+    "is_administrator"
+  ],
+  "calls_made": [
+    "FontSelect",
+    "_",
+    "_('Make sure to point a CNAME record from your domain to {s…",
+    "get_fonts",
+    "kwargs.pop",
+    "pgettext_lazy",
+    "self._init_attendee_signup_fields",
+    "self.instance.get_feature_flag",
+    "settings.LANGUAGES_INFORMATION[choice[0]].get",
+    "sorted",
+    "str",
+    "str(_('You can find the page <a {href}>here</a>.')).format",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U106",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "207,209,211,228",
+    "driver": "from pretalx.event.interfaces.forms.event import EventForm; EventForm.__init__(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_fonts, FontSelect | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self._init_attendee_signup_fields, self.instance.get_feature_flag | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.pop"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_080_EventForm___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_080_EventForm___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_080_EventForm___init.py"
+  }
+}

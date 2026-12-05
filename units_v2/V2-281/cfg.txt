@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L36–37: url = request.headers.get("HX-Current-URL") … if not url or not url_has_allowed_host_and_s…   đúng → 2   sai → 3
+2   L40: return None   → EXIT
+3   L41–42: parsed = urlparse(url) … return f"{parsed.path}?{parsed.query}" if pa…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L37→L40 (Đúng)
+  2. L37→L41 (Sai)

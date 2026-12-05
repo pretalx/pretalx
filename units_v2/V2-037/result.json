@@ -1,0 +1,81 @@
+{
+  "uid": "U171",
+  "qualified_name": "BulkReview.post",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "line_start": 342,
+  "line_end": 375,
+  "cc": 7,
+  "batch": "orga_a",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U171_BulkReview_post.py",
+    "total": 6,
+    "passed": 6,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U171-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U171-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U171-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U171-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U171-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U171-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U171_BulkReview_post.py",
+    "nodes": 16,
+    "edges": 21,
+    "vg": 7,
+    "c2_branches_covered": 12,
+    "c2_branches_total": 12,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 6,
+    "chay_test_ps1": "reports/whitebox/units/U171_BulkReview.post/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U171_BulkReview.post/README.md"
+  },
+  "v2_uid": "V2-037",
+  "legacy_uid": "U171",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_037_BulkReview_post.py",
+    "bien": null,
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_037_BulkReview_post.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 12,
+    "total_arcs": 12,
+    "c2_pct": 100.0
+  }
+}

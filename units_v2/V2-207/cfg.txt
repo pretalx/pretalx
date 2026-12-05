@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L297: if not self.can_give_feedback:   đúng → 2   sai → 3
+2   L298: return super().form_invalid(form)   → EXIT
+3   L299–302: result = super().form_valid(form) … return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L297→L298 (Đúng)
+  2. L297→L299 (Sai)

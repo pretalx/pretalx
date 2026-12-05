@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L281–284: public_resources = self.context.get("public_… … if public_resources:   đúng → 2   sai → 3
+2   L285: resources = [r for r in resources if r.is_public]   → 3
+3   L286–287: resources.sort(key=lambda r: r.link or "") … if serializer := self.get_extra_flex_field("…   đúng → 4   sai → 5
+4   L288: return serializer.to_representation(resources)   → EXIT
+5   L289: return [r.pk for r in resources]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L284→L285 (Đúng)
+  2. L284→L286 (Sai)
+  3. L287→L288 (Đúng)
+  4. L287→L289 (Sai)

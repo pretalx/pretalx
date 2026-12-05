@@ -1,0 +1,28 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 16, V(G) = 6)
+
+START → 1
+1   L43: if f is None:   đúng → 2   sai → 3
+2   L44: return   → EXIT
+3   L46: if hasattr(f, "temporary_file_path"):   đúng → 4   sai → 5
+4   L47: file = f.temporary_file_path()
+5   L48: elif hasattr(f, "read"):   đúng → 6   sai → 9
+6   L49: if hasattr(f, "seek") and callable(f.seek):   đúng → 7   sai → 8
+7   L50: f.seek(0)   → 8
+8   L51: file = BytesIO(f.read())
+9   L53: file = BytesIO(f["content"])
+10  L57–72: try: … if hasattr(f, "seek") and callable(f.seek):   đúng → 13   sai → EXIT
+11  L60–61: except (Image.DecompressionBombError, Image.… … raise ValidationError(   → EXIT
+12  L66–67: except Exception as exc: … raise ValidationError(   → EXIT
+13  L73: f.seek(0)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L43→L44 (Đúng)
+  2. L43→L46 (Sai)
+  3. L46→L47 (Đúng)
+  4. L46→L48 (Sai)
+  5. L48→L49 (Đúng)
+  6. L48→L53 (Sai)
+  7. L49→L50 (Đúng)
+  8. L49→L51 (Sai)
+  9. L72→L73 (Đúng)
+  10. L72→thoát hàm (Sai)

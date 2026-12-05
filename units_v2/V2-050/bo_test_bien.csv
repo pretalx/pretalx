@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U071-BB-07,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,Biên,event_count=0,user có ảnh pk=5 không gắn speaker,widget.picture_options,other_pictures[0]['label']='',Đúng như kết quả mong đợi,Pass
+U071-BB-08,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,Cận biên,event_count=1,ảnh gắn 1 speaker profile của event 'PyCon',widget.picture_options,label='PyCon',Đúng như kết quả mong đợi,Pass
+U071-BB-09,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,Cận biên,event_count=2,ảnh dùng ở 2 event,widget.picture_options,label='2 events',Đúng như kết quả mong đợi,Pass

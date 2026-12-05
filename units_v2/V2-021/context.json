@@ -1,0 +1,57 @@
+{
+  "uid": "V2-021",
+  "qualified_name": "post_create_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/event.py",
+  "short_file": "event/domain/event.py",
+  "module_import": "pretalx.event.domain.event",
+  "line_start": 54,
+  "line_end": 84,
+  "cc": 8,
+  "batch": "",
+  "signature": "def post_create_event(event, *, user, deadline=None, display_settings=None)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_",
+    "_('Team {event.name}').format",
+    "deadline.replace",
+    "display_settings.items",
+    "event.cfp.save",
+    "event.organiser.teams.create",
+    "event.process_image",
+    "event.save",
+    "team.limit_events.add",
+    "team.members.add",
+    "user.teams.filter",
+    "user.teams.filter(organiser=event.organiser, all_events=Tru…"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U140",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 8,
+    "decision_lines": "55,59,61,62,65,68,77",
+    "driver": "from pretalx.event.domain.event import post_create_event; post_create_event(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): @transaction.atomic | gọi trên tham số đầu vào (driver truyền đối tượng giả): user.teams.filter(organiser=event.organiser, all_events=Tru…, deadline.replace, event.cfp.save, display_settings.items, event.process_image, event.organiser.teams.create, … (+2)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_021_post_create_event.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_021_post_create_event.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_021_post_create_event.py"
+  }
+}

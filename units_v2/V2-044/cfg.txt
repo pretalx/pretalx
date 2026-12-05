@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L68: if isinstance(data, str) and data:   đúng → 2   sai → 3
+2   L69: data = json.loads(data)   → 3
+3   L70: if not isinstance(data, dict):   đúng → 4   sai → 5
+4   L71: return {}   → EXIT
+5   L73–75: config = {"steps": {}} … if isinstance(steps, dict):   đúng → 6   sai → 8
+6   L76: for key, value in steps.items():   lặp → 7   thoát vòng lặp → 8
+7   L77: config["steps"][key] = self._get_step_config_from_data(value)   → 6
+8   L78: if json_compat:   sai → 10   đúng → 9
+9   L79: config = json_roundtrip(config)   → 10
+10  L80: return config   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L68→L69 (Đúng)
+  2. L68→L70 (Sai)
+  3. L70→L71 (Đúng)
+  4. L70→L73 (Sai)
+  5. L75→L76 (Đúng)
+  6. L75→L78 (Sai)
+  7. L76→L77 (lặp)
+  8. L76→L78 (thoát vòng lặp)
+  9. L78→L79 (Đúng)
+  10. L78→L80 (Sai)

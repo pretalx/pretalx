@@ -1,0 +1,44 @@
+{
+  "uid": "V2-236",
+  "qualified_name": "url_info",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/context_processors.py",
+  "short_file": "common/context_processors.py",
+  "module_import": "pretalx.common.context_processors",
+  "line_start": 25,
+  "line_end": 36,
+  "cc": 2,
+  "batch": "",
+  "signature": "def url_info(request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.http import Http404",
+    "from django.urls import resolve"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "resolve",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "26",
+    "driver": "from pretalx.common.context_processors import url_info; url_info(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_236_url_info.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_236_url_info.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_236_url_info.py"
+  }
+}

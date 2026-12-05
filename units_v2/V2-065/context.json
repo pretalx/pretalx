@@ -1,0 +1,49 @@
+{
+  "uid": "V2-065",
+  "qualified_name": "update_token_events",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/auth_token.py",
+  "short_file": "person/domain/auth_token.py",
+  "module_import": "pretalx.person.domain.auth_token",
+  "line_start": 10,
+  "line_end": 33,
+  "cc": 6,
+  "batch": "",
+  "signature": "def update_token_events(token)",
+  "decorators": [],
+  "docstring": "Drop events the token's user can no longer reach; expire the token if\nnothing remains. Called when a user loses team access.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.timezone import now"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "now",
+    "set",
+    "token.limit_events.all",
+    "token.limit_events.exists",
+    "token.limit_events.remove",
+    "token.save",
+    "token.user.get_events_with_any_permission"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "14,18,22,28,31",
+    "driver": "from pretalx.person.domain.auth_token import update_token_events; update_token_events(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): token.limit_events.remove, token.user.get_events_with_any_permission, token.limit_events.exists, token.save, token.limit_events.all"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_065_update_token_events.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_065_update_token_events.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_065_update_token_events.py"
+  }
+}

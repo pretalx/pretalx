@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L51: if isinstance(data, LazyI18nString):   đúng → 2   sai → 3
+2   L52: return data   → EXIT
+3   L53–55: data = deepcopy(data) … if isinstance(data, Promise):   đúng → 4   sai → 5
+4   L56: data = str(data)   → 5
+5   L57: if isinstance(data, str):   đúng → 6   sai → 7
+6   L58: data = {"en": str(data)}   → 9
+7   L59: elif not isinstance(data, dict):   đúng → 8   sai → 9
+8   L60: data = {"en": ""}   → 9
+9   L61: english = data.get("en", "")   → 10
+10  L63: for locale in locales:   lặp → 11   thoát vòng lặp → 13
+11  L64: if locale != "en" and not data.get(locale):   sai → 10   đúng → 12
+12  L65–66: with language(locale): … data[locale] = gettext(english)   → 10
+13  L67: return LazyI18nString(data)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L51→L52 (Đúng)
+  2. L51→L53 (Sai)
+  3. L55→L56 (Đúng)
+  4. L55→L57 (Sai)
+  5. L57→L58 (Đúng)
+  6. L57→L59 (Sai)
+  7. L59→L60 (Đúng)
+  8. L59→L61 (Sai)
+  9. L63→L64 (lặp)
+  10. L63→L67 (thoát vòng lặp)
+  11. L64→L63 (Sai)
+  12. L64→L65 (Đúng)

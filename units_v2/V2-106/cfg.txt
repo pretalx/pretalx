@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L30–31: plugins = [] … highlighted_plugins = settings.HIGHLIGHTED_P…   → 2
+2   L32: for app in apps.get_app_configs():   lặp → 3   thoát vòng lặp → 7
+3   L33: if getattr(app, "PretalxPluginMeta", None):   sai → 2   đúng → 4
+4   L34–39: meta = app.PretalxPluginMeta … if event and hasattr(app, "is_available") an…   đúng → 5   sai → 6
+5   L40: continue   → 2
+6   L42: plugins.append(meta)   → 2
+7   L43: return sorted(plugins, key=plugin_sort_key)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L32→L33 (lặp)
+  2. L32→L43 (thoát vòng lặp)
+  3. L33→L32 (Sai)
+  4. L33→L34 (Đúng)
+  5. L39→L40 (Đúng)
+  6. L39→L42 (Sai)

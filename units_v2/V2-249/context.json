@@ -1,0 +1,55 @@
+{
+  "uid": "V2-249",
+  "qualified_name": "Command.handle",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/management/commands/sendtestemail.py",
+  "short_file": "common/management/commands/sendtestemail.py",
+  "module_import": "pretalx.common.management.commands.sendtestemail",
+  "line_start": 21,
+  "line_end": 36,
+  "cc": 2,
+  "batch": "",
+  "signature": "def handle(self, *args, **options)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Command",
+    "bases": [
+      "BaseCommand"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.mail.tasks import task_send_transient",
+    "import smtplib"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "stderr",
+    "stdout",
+    "style"
+  ],
+  "calls_made": [
+    "self.stderr.write",
+    "self.stdout.write",
+    "self.style.ERROR",
+    "self.style.SUCCESS",
+    "task_send_transient.apply"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "22",
+    "driver": "from pretalx.common.management.commands.sendtestemail import Command; Command.handle(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): task_send_transient.apply | phương thức/thuộc tính của self/cls (đối tượng giả): self.stdout.write, self.style.SUCCESS, self.stderr.write, self.style.ERROR"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_249_Command_handle.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_249_Command_handle.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_249_Command_handle.py"
+  }
+}

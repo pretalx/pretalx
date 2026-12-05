@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L540: if is_htmx(request) and get_htmx_target(request).startswith("table-content"):   đúng → 2   sai → 3
+2   L541–548: self.object = self.get_object() … return response   → EXIT
+3   L549: return super().get(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L540→L541 (Đúng)
+  2. L540→L549 (Sai)

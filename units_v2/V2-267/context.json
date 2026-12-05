@@ -1,0 +1,41 @@
+{
+  "uid": "V2-267",
+  "qualified_name": "resolve_choices",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/history.py",
+  "short_file": "common/templatetags/history.py",
+  "module_import": "pretalx.common.templatetags.history",
+  "line_start": 27,
+  "line_end": 30,
+  "cc": 2,
+  "batch": "",
+  "signature": "def resolve_choices(choices, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "choices.get",
+    "isinstance",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "28",
+    "driver": "from pretalx.common.templatetags.history import resolve_choices; resolve_choices(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): choices.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_267_resolve_choices.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_267_resolve_choices.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_267_resolve_choices.py"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "uid": "V2-360",
+  "qualified_name": "create_user",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/user.py",
+  "short_file": "person/domain/user.py",
+  "module_import": "pretalx.person.domain.user",
+  "line_start": 30,
+  "line_end": 46,
+  "cc": 2,
+  "batch": "",
+  "signature": "def create_user(*, email, name='', password=None, **kwargs)",
+  "decorators": [],
+  "docstring": "Single entry point for creating User objects.\n\nExtra kwargs are forwarded to the User constructor.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils import timezone",
+    "from django.utils.translation import get_language",
+    "from pretalx.person.models import User"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(name or '').strip",
+    "User",
+    "get_language",
+    "kwargs.setdefault",
+    "timezone.get_current_timezone_name",
+    "user.clean",
+    "user.save",
+    "user.set_password",
+    "user.set_unusable_password"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "40",
+    "driver": "from pretalx.person.domain.user import create_user; create_user(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): User | gọi trên tham số đầu vào (driver truyền đối tượng giả): kwargs.setdefault"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_360_create_user.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_360_create_user.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_360_create_user.py"
+  }
+}

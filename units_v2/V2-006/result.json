@@ -1,0 +1,92 @@
+{
+  "uid": "U013",
+  "qualified_name": "WriteSessionMailForm.clean",
+  "source_file": "src/pretalx/mail/interfaces/forms/compose.py",
+  "line_start": 169,
+  "line_end": 248,
+  "cc": 24,
+  "batch": "mail_event",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U013_WriteSessionMailForm_clean.py",
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U013-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U013-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U013-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U013-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U013_WriteSessionMailForm_clean.py",
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U013-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U013-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U013-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U013-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U013_WriteSessionMailForm_clean.py",
+    "nodes": 29,
+    "edges": 40,
+    "vg": 13,
+    "c2_branches_covered": 24,
+    "c2_branches_total": 24,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "chay_test_ps1": "reports/whitebox/units/U013_WriteSessionMailForm.clean/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U013_WriteSessionMailForm.clean/README.md"
+  },
+  "v2_uid": "V2-006",
+  "legacy_uid": "U013",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_006_WriteSessionMailForm_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_006_WriteSessionMailForm_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_006_WriteSessionMailForm_clean.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 24,
+    "total_arcs": 24,
+    "c2_pct": 100.0
+  }
+}

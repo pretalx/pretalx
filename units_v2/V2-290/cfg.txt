@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L99–110: team.members.remove(member) … with scopes_disabled():   → 2
+2   L111: for token in member.api_tokens.active().filter(   lặp → 3   thoát vòng lặp → EXIT
+3   L114: update_token_events(token)   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L111→L114 (lặp)
+  2. L111→thoát hàm (thoát vòng lặp)

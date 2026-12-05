@@ -1,0 +1,50 @@
+{
+  "uid": "V2-165",
+  "qualified_name": "OrgaCRUDView.get_reverse_kwargs",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 796,
+  "line_end": 802,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_reverse_kwargs(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OrgaCRUDView",
+    "bases": [
+      "OrgaTableMixin",
+      "FormSignalMixin",
+      "CRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "organiser"
+  ],
+  "calls_made": [
+    "super",
+    "super().get_reverse_kwargs"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "798,800",
+    "driver": "from pretalx.common.views.generic import OrgaCRUDView; OrgaCRUDView.get_reverse_kwargs(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_reverse_kwargs"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_165_OrgaCRUDView_get_reverse_kwargs.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_165_OrgaCRUDView_get_reverse_kwargs.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_165_OrgaCRUDView_get_reverse_kwargs.py"
+  }
+}

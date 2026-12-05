@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L46–47: super().__init__(*args, **kwargs) … if not can_delete_profile:   đúng → 2   sai → EXIT
+2   L48: self.fields.pop("delete_profile")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L47→L48 (Đúng)
+  2. L47→thoát hàm (Sai)

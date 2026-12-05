@@ -1,0 +1,53 @@
+{
+  "uid": "V2-392",
+  "qualified_name": "Submission.integer_uuid",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "short_file": "submission/models/submission.py",
+  "module_import": "pretalx.submission.models.submission",
+  "line_start": 508,
+  "line_end": 529,
+  "cc": 2,
+  "batch": "",
+  "signature": "def integer_uuid(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Submission",
+    "bases": [
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "code",
+    "code_charset"
+  ],
+  "calls_made": [
+    "enumerate",
+    "len"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U309",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "526",
+    "driver": "from pretalx.submission.models.submission import Submission; Submission.integer_uuid(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_392_Submission_integer_uuid.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_392_Submission_integer_uuid.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_392_Submission_integer_uuid.py"
+  }
+}

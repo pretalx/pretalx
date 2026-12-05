@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L223–224: to = filter_recipients(to) … if not to:   đúng → 2   sai → 3
+2   L225: return   → EXIT
+3   L226–238: sender, reply_to, backend = resolve_envelope… … backend.send_messages([email])   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L224→L225 (Đúng)
+  2. L224→L226 (Sai)

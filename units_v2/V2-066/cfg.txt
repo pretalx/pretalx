@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L336–337: cached = self.event_permission_cache.get(eve… … if cached and "permissions" in cached:   đúng → 2   sai → 3
+2   L338: return cached["permissions"]   → EXIT
+3   L339–340: permissions = set() … if self.is_administrator:   đúng → 4   sai → 5
+4   L341: permissions = {   → 5
+5   L350–356: teams = [ … reviewer_team_pks = set()   → 6
+6   L357: for team in teams:   thoát vòng lặp → 12   lặp → 7
+7   L358–359: permissions |= team.permission_set … if not team.is_reviewer or "__all__" in revi…   đúng → 8   sai → 9
+8   L360: continue   → 6
+9   L361: if not team.limit_track_pks:   đúng → 10   sai → 11
+10  L364: reviewer_team_pks = {"__all__"}   → 6
+11  L366: reviewer_team_pks.add(team.pk)   → 6
+12  L367–371: self.event_permission_cache[event.pk] = { … return permissions   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L337→L338 (Đúng)
+  2. L337→L339 (Sai)
+  3. L340→L341 (Đúng)
+  4. L340→L350 (Sai)
+  5. L357→L358 (lặp)
+  6. L357→L367 (thoát vòng lặp)
+  7. L359→L360 (Đúng)
+  8. L359→L361 (Sai)
+  9. L361→L364 (Đúng)
+  10. L361→L366 (Sai)

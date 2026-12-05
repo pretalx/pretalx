@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L430–432: kwargs = {} … if event and issubclass(self.form_class, Pre…   đúng → 2   sai → 3
+2   L433–434: kwargs["locales"] = event.locales … kwargs["event"] = event   → 3
+3   L435: return kwargs   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L432→L433 (Đúng)
+  2. L432→L435 (Sai)

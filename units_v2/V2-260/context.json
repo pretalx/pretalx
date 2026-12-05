@@ -1,0 +1,57 @@
+{
+  "uid": "V2-260",
+  "qualified_name": "MultiChoiceFilter.get_widget",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/filters.py",
+  "short_file": "common/tables/filters.py",
+  "module_import": "pretalx.common.tables.filters",
+  "line_start": 255,
+  "line_end": 266,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_widget(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MultiChoiceFilter",
+    "bases": [
+      "ChoiceFilterBase"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.forms.fields import CountableOption",
+    "from pretalx.common.forms.widgets import EnhancedSelectMultiple",
+    "from pretalx.common.forms.widgets import SelectMultipleWithCount"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_colors",
+    "choices",
+    "label",
+    "with_counts"
+  ],
+  "calls_made": [
+    "CountableOption",
+    "EnhancedSelectMultiple",
+    "SelectMultipleWithCount",
+    "self._colors",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "257",
+    "driver": "from pretalx.common.tables.filters import MultiChoiceFilter; MultiChoiceFilter.get_widget(self_gia, ...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): SelectMultipleWithCount, EnhancedSelectMultiple, CountableOption | phương thức/thuộc tính của self/cls (đối tượng giả): self._colors"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_260_MultiChoiceFilter_get_widget.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_260_MultiChoiceFilter_get_widget.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_260_MultiChoiceFilter_get_widget.py"
+  }
+}

@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L185–190: names = table.export_column_names() … empty = True   → 2
+2   L191: for row in rows:   lặp → 3   thoát vòng lặp → 4
+3   L192–201: data = dict( … empty = False   → 2
+4   L202: text.write("]" if empty else "\n]")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L191→L192 (lặp)
+  2. L191→L202 (thoát vòng lặp)

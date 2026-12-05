@@ -1,0 +1,64 @@
+{
+  "uid": "V2-088",
+  "qualified_name": "ReviewSubmission.get_success_url",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 708,
+  "line_end": 733,
+  "cc": 5,
+  "batch": "",
+  "signature": "def get_success_url(self) -> str",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewSubmission",
+    "bases": [
+      "ReviewViewMixin",
+      "PermissionRequired",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.submission.domain.queries.submission import unreviewed_submissions_for_user"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request",
+    "submission"
+  ],
+  "calls_made": [
+    "_",
+    "messages.success",
+    "self.request.POST.get",
+    "self.request.session.get",
+    "set",
+    "unreviewed.exclude",
+    "unreviewed.exclude(pk__in=ignored_submissions).first",
+    "unreviewed.exclude(pk__in=new_ignored).first",
+    "unreviewed_submissions_for_user"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "710,720,726,730",
+    "driver": "from pretalx.orga.views.review import ReviewSubmission; ReviewSubmission.get_success_url(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): unreviewed_submissions_for_user | phương thức/thuộc tính của self/cls (đối tượng giả): self.request.POST.get, self.request.session.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_088_ReviewSubmission_get_success_url.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_088_ReviewSubmission_get_success_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_088_ReviewSubmission_get_success_url.py"
+  }
+}

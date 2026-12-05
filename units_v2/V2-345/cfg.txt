@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+
+START → 1
+1   L290–297: warnings = [] … messages.success(request, _("The member was …   → 3
+2   L298–300: except (ValidationError, IntegrityError) as … … return redirect(self.action_back_url)   → EXIT
+3   L302: for __, message in warnings:   lặp → 4   thoát vòng lặp → 5
+4   L303: messages.warning(request, message)   → 3
+5   L304: return redirect(self.action_back_url)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L302→L303 (lặp)
+  2. L302→L304 (thoát vòng lặp)

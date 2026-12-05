@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L520: if update_fields is not None and "answer_file" in update_fields:   đúng → 2   sai → 3
+2   L521–522: self.answer = "file://" + self.answer_file.n… … update_fields = {*update_fields, "answer"}   → 3
+3   L523: return super().save(*args, update_fields=update_fields, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L520→L521 (Đúng)
+  2. L520→L523 (Sai)

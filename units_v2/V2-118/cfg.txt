@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L69–70: official = [] … community = []   → 2
+2   L71: for index, (option_value, option_label) in enumerate(self.choices):   lặp → 3   thoát vòng lặp → 4
+3   L72–74: language = settings.LANGUAGES_INFORMATION[op… … group.append(   → 2
+4   L84: groups = []   → 5
+5   L85: for label, options in (   lặp → 6   thoát vòng lặp → 8
+6   L89: if options:   sai → 5   đúng → 7
+7   L90: groups.append((str(label), options, len(groups)))   → 5
+8   L91: return groups   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L71→L72 (lặp)
+  2. L71→L84 (thoát vòng lặp)
+  3. L85→L89 (lặp)
+  4. L85→L91 (thoát vòng lặp)
+  5. L89→L85 (Sai)
+  6. L89→L90 (Đúng)

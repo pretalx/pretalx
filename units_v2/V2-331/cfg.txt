@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L777–778: kwargs = super().get_form_kwargs() … if (track := self.request.GET.get("track")) …   đúng → 2   sai → 3
+2   L781–782: kwargs["initial"] = kwargs.get("initial", {}) … kwargs["initial"]["tracks"] = [track]   → 3
+3   L783: return kwargs   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L778→L781 (Đúng)
+  2. L778→L783 (Sai)

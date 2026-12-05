@@ -1,0 +1,54 @@
+{
+  "uid": "V2-228",
+  "qualified_name": "EventStartpage.can_submit",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/event.py",
+  "short_file": "cfp/views/event.py",
+  "module_import": "pretalx.cfp.views.event",
+  "line_start": 59,
+  "line_end": 62,
+  "cc": 2,
+  "batch": "",
+  "signature": "def can_submit(self)",
+  "decorators": [
+    "context"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventStartpage",
+    "bases": [
+      "EventPageMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django_context_decorator import context"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "access_code",
+    "request"
+  ],
+  "calls_made": [
+    "bool"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "60",
+    "driver": "from pretalx.cfp.views.event import EventStartpage; EventStartpage.can_submit(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_228_EventStartpage_can_submit.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_228_EventStartpage_can_submit.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_228_EventStartpage_can_submit.py"
+  }
+}

@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L447–449: super().handle_task_success(request, result) … if render_failures:   đúng → 2   sai → EXIT
+2   L450: messages.warning(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L449→L450 (Đúng)
+  2. L449→thoát hàm (Sai)

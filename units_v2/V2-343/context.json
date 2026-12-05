@@ -1,0 +1,52 @@
+{
+  "uid": "V2-343",
+  "qualified_name": "TeamView.form_handler",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/organiser.py",
+  "short_file": "orga/views/organiser.py",
+  "module_import": "pretalx.orga.views.organiser",
+  "line_start": 150,
+  "line_end": 153,
+  "cc": 2,
+  "batch": "",
+  "signature": "def form_handler(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TeamView",
+    "bases": [
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action",
+    "invite_form_handler"
+  ],
+  "calls_made": [
+    "request.POST.get",
+    "self.invite_form_handler",
+    "super",
+    "super().form_handler"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "151",
+    "driver": "from pretalx.orga.views.organiser import TeamView; TeamView.form_handler(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().form_handler | phương thức/thuộc tính của self/cls (đối tượng giả): self.invite_form_handler | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.POST.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_343_TeamView_form_handler.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_343_TeamView_form_handler.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_343_TeamView_form_handler.py"
+  }
+}

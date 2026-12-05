@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L170: if (   đúng → 2   sai → EXIT
+2   L175: return self.submission.comments.count()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L170→L175 (Đúng)
+  2. L170→thoát hàm (Sai)

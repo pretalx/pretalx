@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L33–37: ip_addr = ipaddress.ip_address(sa[0]) … if ip_addr.is_multicast:   đúng → 2   sai → 3
+2   L38: return True, f"Request to multicast address {sa[0]} blocked"   → EXIT
+3   L39: if ip_addr.is_loopback or ip_addr.is_link_local:   đúng → 4   sai → 5
+4   L40: return True, f"Request to local address {sa[0]} blocked"   → EXIT
+5   L41: if ip_addr.is_private:   đúng → 6   sai → 7
+6   L42: return True, f"Request to private address {sa[0]} blocked"   → EXIT
+7   L43: if check_ip4 in CGNAT_NET:   đúng → 8   sai → 9
+8   L44: return True, f"Request to RFC 6598 address {sa[0]} blocked"   → EXIT
+9   L46: return False, None   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L37→L38 (Đúng)
+  2. L37→L39 (Sai)
+  3. L39→L40 (Đúng)
+  4. L39→L41 (Sai)
+  5. L41→L42 (Đúng)
+  6. L41→L43 (Sai)
+  7. L43→L44 (Đúng)
+  8. L43→L46 (Sai)

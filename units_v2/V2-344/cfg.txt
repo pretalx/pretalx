@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L173–181: warnings = [] … messages.success(self.request, _("The team w…   → 2
+2   L183: for __, message in warnings:   lặp → 3   thoát vòng lặp → 4
+3   L184: messages.warning(self.request, message)   → 2
+4   L185: return True   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L183→L184 (lặp)
+  2. L183→L185 (thoát vòng lặp)

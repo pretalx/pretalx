@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L465–466: order = request.POST.get("order") … if not order:   đúng → 2   sai → 3
+2   L467: return HttpResponseBadRequest("Missing order parameter")   → EXIT
+3   L468: order = order.split(",")   → 4
+4   L469: for index, pk in enumerate(order):   lặp → 5   thoát vòng lặp → 6
+5   L470–472: option = get_object_or_404(self.object.optio… … option.save(update_fields=["position"])   → 4
+6   L473: return self.get(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L466→L467 (Đúng)
+  2. L466→L468 (Sai)
+  3. L469→L470 (lặp)
+  4. L469→L473 (thoát vòng lặp)

@@ -1,0 +1,49 @@
+{
+  "uid": "V2-269",
+  "qualified_name": "EmailAlternativeString.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/text/formatting.py",
+  "short_file": "common/text/formatting.py",
+  "module_import": "pretalx.common.text.formatting",
+  "line_start": 52,
+  "line_end": 60,
+  "cc": 2,
+  "batch": "",
+  "signature": "def __init__(self, plain, html)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EmailAlternativeString",
+    "bases": [],
+    "init_signature": "def __init__(self, plain, html)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "html",
+    "plain"
+  ],
+  "calls_made": [
+    "TypeError",
+    "isinstance",
+    "type"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "53",
+    "driver": "from pretalx.common.text.formatting import EmailAlternativeString; EmailAlternativeString.__init__(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_269_EmailAlternativeString___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_269_EmailAlternativeString___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_269_EmailAlternativeString___init.py"
+  }
+}

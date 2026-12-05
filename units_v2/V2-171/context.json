@@ -1,0 +1,39 @@
+{
+  "uid": "V2-171",
+  "qualified_name": "delivery_text",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 198,
+  "line_end": 207,
+  "cc": 3,
+  "batch": "",
+  "signature": "def delivery_text(mail)",
+  "decorators": [],
+  "docstring": "Build the full plain-text payload of ``mail`` for SMTP delivery:\nthe text body with the event signature appended.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "sig.strip",
+    "sig.strip().startswith"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "202,205",
+    "driver": "from pretalx.mail.domain.render import delivery_text; delivery_text(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_171_delivery_text.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_171_delivery_text.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_171_delivery_text.py"
+  }
+}

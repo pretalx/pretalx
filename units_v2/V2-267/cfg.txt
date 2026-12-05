@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L28: if isinstance(value, (list, tuple)):   đúng → 2   sai → 3
+2   L29: return ", ".join(str(choices.get(item, item)) for item in value)   → EXIT
+3   L30: return choices.get(value, value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L28→L29 (Đúng)
+  2. L28→L30 (Sai)

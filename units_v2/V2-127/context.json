@@ -1,0 +1,45 @@
+{
+  "uid": "V2-127",
+  "qualified_name": "are_featured_submissions_visible",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/rules.py",
+  "short_file": "agenda/rules.py",
+  "module_import": "pretalx.agenda.rules",
+  "line_start": 12,
+  "line_end": 18,
+  "cc": 3,
+  "batch": "",
+  "signature": "def are_featured_submissions_visible(user, event)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "event.get_feature_flag",
+    "is_agenda_visible"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "14,16",
+    "driver": "from pretalx.agenda.rules import are_featured_submissions_visible; are_featured_submissions_visible(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): is_agenda_visible | gọi trên tham số đầu vào (driver truyền đối tượng giả): event.get_feature_flag"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_127_are_featured_submissions_visible.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_127_are_featured_submissions_visible.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_127_are_featured_submissions_visible.py"
+  }
+}

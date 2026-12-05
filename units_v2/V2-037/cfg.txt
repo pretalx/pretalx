@@ -1,0 +1,31 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 21, V(G) = 7)
+
+START → 1
+1   L343–345: submission_code = request.POST.get("_submiss… … if not submission:   đúng → 2   sai → 5
+2   L346: if is_htmx(request):   đúng → 3   sai → 4
+3   L347: return HttpResponse(status=404)   → EXIT
+4   L348–349: messages.error(request, phrases.base.error_s… … return redirect(request.path)   → EXIT
+5   L351–358: instance = ( … if form.is_valid():   sai → 11   đúng → 6
+6   L359: if form.has_changed():   đúng → 7   sai → 8
+7   L360: form.save()   → 8
+8   L361: if not is_htmx(request):   sai → 10   đúng → 9
+9   L362–363: messages.success(request, phrases.base.saved) … return redirect(request.path)   → EXIT
+10  L364: row = self._build_row(submission, form, state="saved")   → 14
+11  L366: if not is_htmx(request):   đúng → 12   sai → 13
+12  L367–368: messages.error(request, phrases.base.error_s… … return redirect(request.path)   → EXIT
+13  L369: row = self._build_row(submission, form, state="error")   → 14
+14  L371: return render(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L345→L346 (Đúng)
+  2. L345→L351 (Sai)
+  3. L346→L347 (Đúng)
+  4. L346→L348 (Sai)
+  5. L358→L359 (Đúng)
+  6. L358→L366 (Sai)
+  7. L359→L360 (Đúng)
+  8. L359→L361 (Sai)
+  9. L361→L362 (Đúng)
+  10. L361→L364 (Sai)
+  11. L366→L367 (Đúng)
+  12. L366→L369 (Sai)

@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L66–67: previous_step = getattr(self, "_previous", N… … if previous_step:   đúng → 2   sai → EXIT
+2   L68: if not previous_step.is_applicable(request):   đúng → 3   sai → 4
+3   L69: return previous_step.get_prev_applicable(request)   → EXIT
+4   L70: return previous_step   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L67→L68 (Đúng)
+  2. L67→thoát hàm (Sai)
+  3. L68→L69 (Đúng)
+  4. L68→L70 (Sai)

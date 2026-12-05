@@ -1,0 +1,46 @@
+{
+  "uid": "V2-099",
+  "qualified_name": "has_reviewer_access",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/rules.py",
+  "short_file": "submission/rules.py",
+  "module_import": "pretalx.submission.rules",
+  "line_start": 156,
+  "line_end": 175,
+  "cc": 5,
+  "batch": "",
+  "signature": "def has_reviewer_access(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ObjectDoesNotExist",
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "obj.assigned_reviewers.all",
+    "user.get_permissions_for_event",
+    "user.get_reviewer_tracks"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "157,164,170,172",
+    "driver": "from pretalx.submission.rules import has_reviewer_access; has_reviewer_access(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): user.get_reviewer_tracks, obj.assigned_reviewers.all, user.get_permissions_for_event"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_099_has_reviewer_access.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_099_has_reviewer_access.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_099_has_reviewer_access.py"
+  }
+}

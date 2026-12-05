@@ -1,0 +1,39 @@
+{
+  "uid": "V2-154",
+  "qualified_name": "remap_filters",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/receivers.py",
+  "short_file": "common/receivers.py",
+  "module_import": "pretalx.common.receivers",
+  "line_start": 86,
+  "line_end": 92,
+  "cc": 3,
+  "batch": "",
+  "signature": "def remap_filters(filters, **maps)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_remap_filter",
+    "filters.items"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "88,90",
+    "driver": "from pretalx.common.receivers import remap_filters; remap_filters(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _remap_filter | gọi trên tham số đầu vào (driver truyền đối tượng giả): filters.items"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_154_remap_filters.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_154_remap_filters.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_154_remap_filters.py"
+  }
+}

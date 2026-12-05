@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U266-BB-02,check_admin_email,src/pretalx/common/checks.py,Biên,app_configs: P1; settings.ADMINS (số phần tử): P1 / min (0),settings.ADMINS=[],app_configs=None,"Trả về list 1 CheckMessage level=INFO, id='pretalx.I002'",Đúng như kết quả mong đợi,Pass
+U266-BB-03,check_admin_email,src/pretalx/common/checks.py,Cận biên,app_configs: P1; settings.ADMINS (số phần tử): P2 / min+1 (1),"settings.ADMINS=[('Admin','admin@example.org')]",app_configs=None,Trả về [],Đúng như kết quả mong đợi,Pass
+U266-BB-04,check_admin_email,src/pretalx/common/checks.py,Cận biên,settings.ADMINS (số phần tử): P2 / min+2 (2),settings.ADMINS có 2 phần tử,app_configs=[],Trả về [] (app_configs=[] falsy vẫn kiểm tra),Đúng như kết quả mong đợi,Pass

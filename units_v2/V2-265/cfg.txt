@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L250–252: exclude_columns = set(exclude_columns or ()) … yield [_("ID"), *(column.header for column i…   → 2
+2   L253: for row in self.rows:   lặp → 3   thoát vòng lặp → EXIT
+3   L254–255: record = row.record … yield [   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L253→L254 (lặp)
+  2. L253→thoát hàm (thoát vòng lặp)

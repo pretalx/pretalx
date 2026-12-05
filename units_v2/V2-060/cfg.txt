@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L77: if not self.extra_forms_signal:   đúng → 2   sai → 3
+2   L78: return []   → EXIT
+3   L79–82: signal = import_string(self.extra_forms_sign… … forms = []   → 4
+4   L83: for _receiver, response in signal.send_robust(   thoát vòng lặp → 11   lặp → 5
+5   L86: if isinstance(response, Exception):   đúng → 6   sai → 7
+6   L87: continue   → 4
+7   L88: if isinstance(response, list):   đúng → 8   sai → 9
+8   L89: forms.extend(response)   → 4
+9   L90: elif response:   đúng → 10   sai → 4
+10  L91: forms.append(response)   → 4
+11  L92: return forms   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L77→L78 (Đúng)
+  2. L77→L79 (Sai)
+  3. L83→L86 (lặp)
+  4. L83→L92 (thoát vòng lặp)
+  5. L86→L87 (Đúng)
+  6. L86→L88 (Sai)
+  7. L88→L89 (Đúng)
+  8. L88→L90 (Sai)
+  9. L90→L83 (Sai)
+  10. L90→L91 (Đúng)

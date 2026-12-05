@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L223: if self.can_change_submissions:   đúng → 2   sai → 3
+2   L224: return SubmissionOrgaSerializer   → EXIT
+3   L225: if self.is_orga:   đúng → 4   sai → 5
+4   L226: return SubmissionReviewerSerializer   → EXIT
+5   L227: return SubmissionSerializer   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L223→L224 (Đúng)
+  2. L223→L225 (Sai)
+  3. L225→L226 (Đúng)
+  4. L225→L227 (Sai)

@@ -1,0 +1,54 @@
+{
+  "uid": "V2-204",
+  "qualified_name": "ExporterView.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/schedule.py",
+  "short_file": "agenda/views/schedule.py",
+  "module_import": "pretalx.agenda.views.schedule",
+  "line_start": 98,
+  "line_end": 104,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ExporterView",
+    "bases": [
+      "EventPermissionRequired",
+      "ScheduleMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404",
+    "from pretalx.common.exporter import get_schedule_exporter_content"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "exporter",
+    "schedule"
+  ],
+  "calls_made": [
+    "get_schedule_exporter_content"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "102",
+    "driver": "from pretalx.agenda.views.schedule import ExporterView; ExporterView.get(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_schedule_exporter_content"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_204_ExporterView_get.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_204_ExporterView_get.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_204_ExporterView_get.py"
+  }
+}

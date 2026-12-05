@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L27–28: super().__init__(*args, **kwargs) … if self.event:   đúng → 2   sai → EXIT
+2   L29–30: self.fields["submission"].queryset = self.ev… … self.fields["speaker"].queryset = self.event…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L28→L29 (Đúng)
+  2. L28→thoát hàm (Sai)

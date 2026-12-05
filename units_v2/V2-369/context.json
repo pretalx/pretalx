@@ -1,0 +1,55 @@
+{
+  "uid": "V2-369",
+  "qualified_name": "SpeakerProfile.get_instance_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/profile.py",
+  "short_file": "person/models/profile.py",
+  "module_import": "pretalx.person.models.profile",
+  "line_start": 242,
+  "line_end": 257,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_instance_data(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerProfile",
+    "bases": [
+      "ProfilePictureMixin",
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_state",
+    "email",
+    "name",
+    "profile_picture",
+    "profile_picture_id",
+    "user"
+  ],
+  "calls_made": [
+    "result.pop",
+    "super",
+    "super().get_instance_data"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "244",
+    "driver": "from pretalx.person.models.profile import SpeakerProfile; SpeakerProfile.get_instance_data(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().get_instance_data"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_369_SpeakerProfile_get_instance_data.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_369_SpeakerProfile_get_instance_data.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_369_SpeakerProfile_get_instance_data.py"
+  }
+}

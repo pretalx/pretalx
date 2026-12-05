@@ -1,0 +1,79 @@
+{
+  "uid": "V2-194",
+  "qualified_name": "SubmissionCard.draw",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/cards.py",
+  "short_file": "submission/interfaces/cards.py",
+  "module_import": "pretalx.submission.interfaces.cards",
+  "line_start": 107,
+  "line_end": 162,
+  "cc": 3,
+  "batch": "",
+  "signature": "def draw(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionCard",
+    "bases": [
+      "Flowable"
+    ],
+    "init_signature": "def __init__(self, submission, styles, width, heading_font_name)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from reportlab.graphics import renderPDF",
+    "from reportlab.graphics.barcode import qr",
+    "from reportlab.graphics.shapes import Drawing",
+    "from reportlab.lib.units import mm",
+    "from reportlab.platypus import Paragraph"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "canv",
+    "heading_font_name",
+    "height",
+    "render_paragraph",
+    "styles",
+    "submission",
+    "text_location",
+    "width"
+  ],
+  "calls_made": [
+    "', '.join",
+    "Drawing",
+    "Paragraph",
+    "_",
+    "_('{} minutes, #{}, {}, {}').format",
+    "_text",
+    "drawing.add",
+    "qr.QrCodeWidget",
+    "qr_code.getBounds",
+    "renderPDF.draw",
+    "s.get_display_name",
+    "self.canv.drawString",
+    "self.canv.rect",
+    "self.canv.rotate",
+    "self.canv.setFont",
+    "self.render_paragraph",
+    "self.submission.get_duration",
+    "self.submission.orga_urls.quick_schedule.full"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": "U255",
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "152,159",
+    "driver": "from pretalx.submission.interfaces.cards import SubmissionCard; SubmissionCard.draw(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _text | phương thức/thuộc tính của self/cls (đối tượng giả): self.canv.rect, self.canv.rotate, self.canv.setFont, self.canv.drawString, self.render_paragraph, self.submission.orga_urls.quick_schedule.full, … (+1)"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_194_SubmissionCard_draw.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_194_SubmissionCard_draw.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_194_SubmissionCard_draw.py"
+  }
+}

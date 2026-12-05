@@ -1,0 +1,49 @@
+{
+  "uid": "V2-306",
+  "qualified_name": "WriteSessionMailForm.speaker_only_recipients",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/mail/interfaces/forms/compose.py",
+  "short_file": "mail/interfaces/forms/compose.py",
+  "module_import": "pretalx.mail.interfaces.forms.compose",
+  "line_start": 142,
+  "line_end": 147,
+  "cc": 2,
+  "batch": "",
+  "signature": "def speaker_only_recipients(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "WriteSessionMailForm",
+    "bases": [
+      "WriteMailBaseForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, filtered_submissions=None, has_filters=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "has_filters"
+  ],
+  "calls_made": [
+    "cleaned_data.get",
+    "getattr"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "144",
+    "driver": "from pretalx.mail.interfaces.forms.compose import WriteSessionMailForm; WriteSessionMailForm.speaker_only_recipients(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_306_WriteSessionMailForm_speaker_only_recipients.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_306_WriteSessionMailForm_speaker_only_recipients.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_306_WriteSessionMailForm_speaker_only_recipients.py"
+  }
+}

@@ -1,0 +1,12 @@
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+deliver_payload,src/pretalx/mail/domain/smtp.py,to (sau filter_recipients),P1: rỗng → no-op; P2: ≥1 địa chỉ,-,"số địa chỉ: 0, 1"
+deliver_payload,src/pretalx/mail/domain/smtp.py,event,P1: None; P2: Event,-,không có biên số – chỉ phân hoạch
+deliver_payload,src/pretalx/mail/domain/smtp.py,backend.send_messages,P1: thành công,P2: ném SMTPException → propagate,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U354-BB-01,deliver_payload,src/pretalx/mail/domain/smtp.py,Phân hoạch,to (sau filter_recipients): P2; event: P1; backend.send_messages: P1,DEBUG=False; mock mailers.default,"to=['a@pretalx.org','b@pretalx.org'], event=None, subject='S', body='B', html=None","build_message gọi với to=['a@pretalx.org','b@pretalx.org'], sender từ resolve_envelope(None,...); mailers.default.send_messages([email]) gọi 1 lần",Đúng như kết quả mong đợi,Pass
+U354-BB-02,deliver_payload,src/pretalx/mail/domain/smtp.py,Phân hoạch,to (sau filter_recipients): P2; event: P2; backend.send_messages: P1,E smtp_use_custom=True (mock CustomSMTPBackend),"to=['a@pretalx.org'], cc=['c@x.org'], bcc=['b@x.org'], attachments=[...]","Gửi qua backend của event; build_message nhận đủ cc, bcc, attachments",Đúng như kết quả mong đợi,Pass
+U354-BB-03,deliver_payload,src/pretalx/mail/domain/smtp.py,Phân hoạch,to (sau filter_recipients): P1; event: P1,"DEBUG=False, backend smtp","to='x@example.com', event=None, subject='S', body='B', html=None",Return None; resolve_envelope/build_message/send_messages không được gọi,Đúng như kết quả mong đợi,Pass
+U354-BB-04,deliver_payload,src/pretalx/mail/domain/smtp.py,Phân hoạch,to (sau filter_recipients): P2; event: P1; backend.send_messages: P2,backend.send_messages ném SMTPException,to='a@pretalx.org',SMTPException được ném ra cho caller,Đúng như kết quả mong đợi,Pass

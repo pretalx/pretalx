@@ -1,0 +1,31 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 21, V(G) = 7)
+
+START → 1
+1   L25–27: context = {"settings": settings} … if not request.path.startswith("/orga/"):   đúng → 2   sai → 3
+2   L28: return {}   → EXIT
+3   L30: if not getattr(request, "user", None) or not request.user.is_authenticated:   đúng → 4   sai → 5
+4   L31: return context   → EXIT
+5   L33: if not getattr(request, "event", None):   đúng → 6   sai → 7
+6   L34–41: context["nav_global"] = [ … return context   → EXIT
+7   L43: _nav_event = []   → 8
+8   L44: for _, response in nav_event.send_robust(request.event, request=request):   thoát vòng lặp → 10   lặp → 9
+9   L45: _nav_event += response if (response and isinstance(response, list)) else []   → 8
+10  L47–60: context["nav_event"] = _nav_event … if request.event.custom_domain and (   đúng → 11   sai → 14
+11  L67–70: child_session_key = f"child_session_{request… … if not child_session or not store.exists(chi…   đúng → 12   sai → 13
+12  L71–76: store[f"pretalx_event_access_{request.event.… … request.session[child_session_key] = store.s…   → 14
+13  L78: context["new_session"] = child_session   → 14
+14  L80–82: context["pagination_sizes"] = [50, 100, 250] … return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L27→L28 (Đúng)
+  2. L27→L30 (Sai)
+  3. L30→L31 (Đúng)
+  4. L30→L33 (Sai)
+  5. L33→L34 (Đúng)
+  6. L33→L43 (Sai)
+  7. L44→L45 (lặp)
+  8. L44→L47 (thoát vòng lặp)
+  9. L60→L67 (Đúng)
+  10. L60→L80 (Sai)
+  11. L70→L71 (Đúng)
+  12. L70→L78 (Sai)

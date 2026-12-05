@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L506–512: self.event = event … if "initial" not in kwargs and self.instance…   đúng → 2   sai → 3
+2   L513: kwargs["initial"] = self._serialize(self.event, self.instance)   → 3
+3   L515: super().__init__(*args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L512→L513 (Đúng)
+  2. L512→L515 (Sai)

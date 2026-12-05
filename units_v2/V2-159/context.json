@@ -1,0 +1,52 @@
+{
+  "uid": "V2-159",
+  "qualified_name": "TableSerializer.locale",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 73,
+  "line_end": 79,
+  "cc": 3,
+  "batch": "",
+  "signature": "def locale(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableSerializer",
+    "bases": [],
+    "init_signature": "def __init__(self, event, options=None)"
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {
+    "ALL_LOCALES": "ALL_LOCALES = '__all__'"
+  },
+  "self_attributes_accessed": [
+    "all_locales",
+    "event",
+    "options"
+  ],
+  "calls_made": [
+    "self.options.get"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "75,77",
+    "driver": "from pretalx.common.tables.export import TableSerializer; TableSerializer.locale(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.options.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_159_TableSerializer_locale.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_159_TableSerializer_locale.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_159_TableSerializer_locale.py"
+  }
+}

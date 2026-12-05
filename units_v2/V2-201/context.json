@@ -1,0 +1,36 @@
+{
+  "uid": "V2-201",
+  "qualified_name": "event_speaker_urls",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/html_export.py",
+  "short_file": "agenda/html_export.py",
+  "module_import": "pretalx.agenda.html_export",
+  "line_start": 93,
+  "line_end": 96,
+  "cc": 2,
+  "batch": "",
+  "signature": "def event_speaker_urls(event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "94",
+    "driver": "from pretalx.agenda.html_export import event_speaker_urls; event_speaker_urls(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_201_event_speaker_urls.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_201_event_speaker_urls.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_201_event_speaker_urls.py"
+  }
+}

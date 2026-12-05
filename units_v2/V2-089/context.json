@@ -1,0 +1,78 @@
+{
+  "uid": "V2-089",
+  "qualified_name": "TalkUpdate.patch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/schedule.py",
+  "short_file": "orga/views/schedule.py",
+  "module_import": "pretalx.orga.views.schedule",
+  "line_start": 385,
+  "line_end": 415,
+  "cc": 5,
+  "batch": "",
+  "signature": "def patch(self, request, event, pk)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkUpdate",
+    "bases": [
+      "PermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import JsonResponse",
+    "from i18nfield.strings import LazyI18nString",
+    "from pretalx.schedule.domain.slot import move_slot",
+    "from pretalx.schedule.domain.slot import unschedule_slot",
+    "from pretalx.schedule.domain.warnings import get_talk_warnings",
+    "from pretalx.schedule.tasks import task_update_unreleased_schedule_changes",
+    "import datetime as dt",
+    "import json"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_object",
+    "request"
+  ],
+  "calls_made": [
+    "JsonResponse",
+    "LazyI18nString",
+    "data.get",
+    "dt.datetime.fromisoformat",
+    "get_talk_warnings",
+    "getattr",
+    "int",
+    "json.loads",
+    "move_slot",
+    "request.body.decode",
+    "request.event.rooms.visible",
+    "request.event.rooms.visible().filter",
+    "request.event.rooms.visible().filter(pk=pk).first",
+    "self.get_object",
+    "serialize_slot",
+    "str",
+    "talk.save",
+    "task_update_unreleased_schedule_changes.apply_async",
+    "unschedule_slot"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U144",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "388,391,400,402",
+    "driver": "from pretalx.orga.views.schedule import TalkUpdate; TalkUpdate.patch(self_gia, ...)",
+    "stub_count": 5,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): get_talk_warnings, task_update_unreleased_schedule_changes.apply_async, move_slot, unschedule_slot | hàm/lớp/biến cùng module (thay bằng stub): serialize_slot | phương thức/thuộc tính của self/cls (đối tượng giả): self.get_object | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.body.decode, request.event.rooms.visible().filter(pk=pk).first, request.event.rooms.visible().filter, request.event.rooms.visible"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_089_TalkUpdate_patch.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_089_TalkUpdate_patch.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_089_TalkUpdate_patch.py"
+  }
+}

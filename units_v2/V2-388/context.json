@@ -1,0 +1,51 @@
+{
+  "uid": "V2-388",
+  "qualified_name": "ReviewScoreCategory.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/models/review.py",
+  "short_file": "submission/models/review.py",
+  "module_import": "pretalx.submission.models.review",
+  "line_start": 60,
+  "line_end": 65,
+  "cc": 2,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewScoreCategory",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.submission.validators.review import validate_non_independent_category_remains"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_state",
+    "is_independent"
+  ],
+  "calls_made": [
+    "super",
+    "super().clean",
+    "validate_non_independent_category_remains"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U308",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "62",
+    "driver": "from pretalx.submission.models.review import ReviewScoreCategory; ReviewScoreCategory.clean(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): validate_non_independent_category_remains | phương thức lớp cha qua super() (thay bằng stub): super().clean"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_388_ReviewScoreCategory_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_388_ReviewScoreCategory_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_388_ReviewScoreCategory_clean.py"
+  }
+}

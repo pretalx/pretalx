@@ -1,0 +1,72 @@
+{
+  "uid": "V2-050",
+  "qualified_name": "ProfilePictureWidget.picture_options",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 700,
+  "line_end": 745,
+  "cc": 6,
+  "batch": "",
+  "signature": "def picture_options(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfilePictureWidget",
+    "bases": [
+      "forms.Widget"
+    ],
+    "init_signature": "def __init__(self, user=None, current_picture=None, upload_only=False, attrs=None)"
+  },
+  "imports_referenced": [
+    "from django.db.models import Count",
+    "from django.utils.functional import cached_property",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django_scopes import scopes_disabled",
+    "from pretalx.person.models import ProfilePicture"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "current_picture",
+    "upload_only",
+    "user"
+  ],
+  "calls_made": [
+    "Count",
+    "ProfilePicture.objects.filter",
+    "ProfilePicture.objects.filter(user=self.user).filter",
+    "ProfilePicture.objects.filter(user=self.user).filter(avatar…",
+    "_",
+    "_('{count} events').format",
+    "iter",
+    "next",
+    "other_pictures.append",
+    "pic.get_avatar_url",
+    "pic.speakers.all",
+    "scopes_disabled",
+    "self.current_picture.get_avatar_url",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U071",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 6,
+    "decision_lines": "702,713,723,728,731",
+    "driver": "from pretalx.common.forms.widgets import ProfilePictureWidget; ProfilePictureWidget.picture_options(self_gia, ...)",
+    "stub_count": 4,
+    "needs_db_stub": "Có",
+    "dependencies": "truy cập CSDL qua ORM/transaction (thay bằng stub): ProfilePicture.objects.filter(user=self.user).filter(avatar…, ProfilePicture.objects.filter(user=self.user).filter, Count, ProfilePicture.objects.filter | phương thức/thuộc tính của self/cls (đối tượng giả): self.current_picture.get_avatar_url"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_050_ProfilePictureWidget_picture_options.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_050_ProfilePictureWidget_picture_options.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_050_ProfilePictureWidget_picture_options.py"
+  }
+}

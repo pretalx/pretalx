@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L393–396: form = self.get_form( … if form.is_valid():   đúng → 2   sai → 3
+2   L397: return self.form_valid(form)   → EXIT
+3   L398: return self.form_invalid(form)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L396→L397 (Đúng)
+  2. L396→L398 (Sai)

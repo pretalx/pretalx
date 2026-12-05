@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L541–542: table_filter = self.filters.get(name) … if not table_filter:   đúng → 2   sai → 3
+2   L543: return False   → EXIT
+3   L544–545: value = self.values[name] … return table_filter.has_value(value) and not…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L542→L543 (Đúng)
+  2. L542→L544 (Sai)

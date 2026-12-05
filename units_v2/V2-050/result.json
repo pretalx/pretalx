@@ -1,0 +1,97 @@
+{
+  "uid": "U071",
+  "qualified_name": "ProfilePictureWidget.picture_options",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "line_start": 700,
+  "line_end": 745,
+  "cc": 12,
+  "batch": "common_tables_forms",
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U071_ProfilePictureWidget_picture_options.py",
+    "total": 6,
+    "passed": 5,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U071-BB-01",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U071-BB-02",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U071-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U071-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U071-BB-05",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: is_current trả None thay vì False khi current_picture=None)"
+      },
+      {
+        "ma_tc": "U071-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U071_ProfilePictureWidget_picture_options.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U071-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U071-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U071-BB-09",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U071_ProfilePictureWidget_picture_options.py",
+    "nodes": 14,
+    "edges": 18,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "chay_test_ps1": "reports/whitebox/units/U071_ProfilePictureWidget.picture_options/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U071_ProfilePictureWidget.picture_options/README.md"
+  },
+  "v2_uid": "V2-050",
+  "legacy_uid": "U071",
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_050_ProfilePictureWidget_picture_options.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_050_ProfilePictureWidget_picture_options.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_050_ProfilePictureWidget_picture_options.py"
+  },
+  "c2_measured_v2": {
+    "covered_arcs": 10,
+    "total_arcs": 10,
+    "c2_pct": 100.0
+  }
+}

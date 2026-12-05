@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
+U213-WB-01,U213,can_view_speaker_names,test_U213_can_view_speaker_names.py,test_can_view_speaker_names_branches[teams0-phase0-False],L14→L15 (Đúng),teams=[namespace(force_hide_speaker_names=True)]; phase=namespace(can_see_speaker_names=True),"expected=False | assert can_view_speaker_names(SimpleNamespace(pk=1), obj) is expected",Pass
+U213-WB-02,U213,can_view_speaker_names,test_U213_can_view_speaker_names.py,test_can_view_speaker_names_branches[teams1-phase1-True],L14→L16 (Sai),teams=[namespace(force_hide_speaker_names=False)]; phase=namespace(can_see_speaker_names=True),"expected=True | assert can_view_speaker_names(SimpleNamespace(pk=1), obj) is expected",Pass

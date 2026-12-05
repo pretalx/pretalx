@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L84–85: target = reverse("orga:event.list") … if self.request.user == user:   đúng → 2   sai → 3
+2   L86: return self.request.session.pop("verification_next", None) or target   → EXIT
+3   L87: return build_login_redirect_url(None, target)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L85→L86 (Đúng)
+  2. L85→L87 (Sai)

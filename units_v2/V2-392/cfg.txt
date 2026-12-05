@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L513–525: charset = [ … intval = 0   → 2
+2   L526: for char in self.code:   lặp → 3   thoát vòng lặp → 4
+3   L527–528: intval *= base … intval += table[char]   → 2
+4   L529: return intval   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L526→L527 (lặp)
+  2. L526→L529 (thoát vòng lặp)

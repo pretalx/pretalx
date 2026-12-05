@@ -1,0 +1,56 @@
+{
+  "uid": "V2-166",
+  "qualified_name": "redirect_view",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/redirect.py",
+  "short_file": "common/views/redirect.py",
+  "module_import": "pretalx.common.views.redirect",
+  "line_start": 31,
+  "line_end": 51,
+  "cc": 3,
+  "batch": "",
+  "signature": "def redirect_view(request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core import signing",
+    "from django.http import HttpResponseBadRequest",
+    "from django.http import HttpResponseRedirect",
+    "from django.shortcuts import render",
+    "from django.utils.html import format_html",
+    "import urllib.parse"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "HttpResponseBadRequest",
+    "HttpResponseRedirect",
+    "_is_samesite_referer",
+    "format_html",
+    "render",
+    "request.GET.get",
+    "signer.unsign",
+    "signing.Signer",
+    "urllib.parse.urlparse",
+    "urllib.parse.urlparse(url).scheme.lower"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "40,43",
+    "driver": "from pretalx.common.views.redirect import redirect_view; redirect_view(...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): _is_samesite_referer | gọi trên tham số đầu vào (driver truyền đối tượng giả): request.GET.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_166_redirect_view.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_166_redirect_view.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_166_redirect_view.py"
+  }
+}

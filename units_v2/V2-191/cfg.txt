@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L221: if not self.event.get_feature_flag("present_multiple_times"):   đúng → 2   sai → 3
+2   L222: return ""   → EXIT
+3   L223–228: all_slots = list( … if len(all_slots) == 1:   đúng → 4   sai → 5
+4   L229: return ""   → EXIT
+5   L230: return "-" + str(all_slots.index(self))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L221→L222 (Đúng)
+  2. L221→L223 (Sai)
+  3. L228→L229 (Đúng)
+  4. L228→L230 (Sai)

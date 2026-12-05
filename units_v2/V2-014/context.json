@@ -1,0 +1,69 @@
+{
+  "uid": "V2-014",
+  "qualified_name": "RequestRequire.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 103,
+  "line_end": 158,
+  "cc": 10,
+  "batch": "",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RequestRequire",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from functools import partial",
+    "from pretalx.submission.models.cfp import default_fields"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "Meta",
+    "event",
+    "fields",
+    "get_help_text",
+    "get_tag_help_text",
+    "validate_field_length",
+    "validate_tag_count"
+  ],
+  "calls_made": [
+    "(field.original_help_text + ' ' + field.added_help_text).st…",
+    "default_fields",
+    "field.validators.append",
+    "getattr",
+    "partial",
+    "self.event.cfp.fields.get",
+    "self.event.cfp.fields.get(key, {}).get",
+    "self.fields.get",
+    "self.fields.pop",
+    "self.get_help_text",
+    "self.get_tag_help_text",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "legacy_uid": "U061",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 10,
+    "decision_lines": "106,110,112,117,118,120,138,143,157",
+    "driver": "from pretalx.cfp.forms import RequestRequire; RequestRequire.__init__(self_gia, ...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): default_fields | phương thức lớp cha qua super() (thay bằng stub): super().__init__ | phương thức/thuộc tính của self/cls (đối tượng giả): self.fields.get, self.event.cfp.fields.get, self.fields.pop, self.get_tag_help_text, self.event.cfp.fields.get(key, {}).get, self.get_help_text"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_014_RequestRequire___init.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_014_RequestRequire___init.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_014_RequestRequire___init.py"
+  }
+}

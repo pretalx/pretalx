@@ -1,0 +1,51 @@
+{
+  "uid": "V2-188",
+  "qualified_name": "UserApiToken.get_endpoint_permissions_display",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/auth_token.py",
+  "short_file": "person/models/auth_token.py",
+  "module_import": "pretalx.person.models.auth_token",
+  "line_start": 170,
+  "line_end": 181,
+  "cc": 3,
+  "batch": "",
+  "signature": "def get_endpoint_permissions_display(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserApiToken",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "ENDPOINTS": "ENDPOINTS = ('teams', 'events', 'submissions', 'speakers', 'reviews', 'feedback', 'rooms', 'questions', 'ques…",
+    "PERMISSION_CHOICES": "PERMISSION_CHOICES = (('list', _p('API endpoint permissions', 'Read list')), ('retrieve', _p('API endpoint pe…"
+  },
+  "self_attributes_accessed": [
+    "endpoints"
+  ],
+  "calls_made": [
+    "result.append",
+    "self.endpoints.get",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 3,
+    "decision_lines": "172,174",
+    "driver": "from pretalx.person.models.auth_token import UserApiToken; UserApiToken.get_endpoint_permissions_display(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.endpoints.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_188_UserApiToken_get_endpoint_permissions_display.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_188_UserApiToken_get_endpoint_permissions_display.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_188_UserApiToken_get_endpoint_permissions_display.py"
+  }
+}

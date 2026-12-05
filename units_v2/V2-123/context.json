@@ -1,0 +1,60 @@
+{
+  "uid": "V2-123",
+  "qualified_name": "UserForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 399,
+  "line_end": 419,
+  "cc": 4,
+  "batch": "",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserForm",
+    "bases": [
+      "CfPFormMixin",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, request=None, hide_login=False, hide_register=False, no_buttons=False, password_reset_link=None, success_url=None, orga=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "FIELDS_ERROR",
+    "_clean_login",
+    "_clean_register",
+    "_is_rate_limited",
+    "error_messages",
+    "is_registration"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "data.get",
+    "self._clean_login",
+    "self._clean_register",
+    "self._is_rate_limited",
+    "super",
+    "super().clean"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 3-4",
+    "vg": 4,
+    "decision_lines": "409,412,415",
+    "driver": "from pretalx.person.interfaces.forms.auth import UserForm; UserForm.clean(self_gia, ...)",
+    "stub_count": 1,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức lớp cha qua super() (thay bằng stub): super().clean | phương thức/thuộc tính của self/cls (đối tượng giả): self._is_rate_limited, self._clean_register, self._clean_login"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_123_UserForm_clean.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_123_UserForm_clean.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_123_UserForm_clean.py"
+  }
+}

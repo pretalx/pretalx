@@ -1,0 +1,47 @@
+{
+  "uid": "V2-244",
+  "qualified_name": "HtmlDateInput.format_value",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 525,
+  "line_end": 528,
+  "cc": 2,
+  "batch": "",
+  "signature": "def format_value(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "HtmlDateInput",
+    "bases": [
+      "forms.DateInput"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "isinstance",
+    "value.strftime"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "526",
+    "driver": "from pretalx.common.forms.widgets import HtmlDateInput; HtmlDateInput.format_value(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): value.strftime"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_244_HtmlDateInput_format_value.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_244_HtmlDateInput_format_value.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_244_HtmlDateInput_format_value.py"
+  }
+}

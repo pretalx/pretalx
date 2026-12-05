@@ -1,0 +1,41 @@
+{
+  "uid": "V2-302",
+  "qualified_name": "deliver_payload",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/smtp.py",
+  "short_file": "mail/domain/smtp.py",
+  "module_import": "pretalx.mail.domain.smtp",
+  "line_start": 202,
+  "line_end": 238,
+  "cc": 2,
+  "batch": "",
+  "signature": "def deliver_payload(*, event, to, subject, body, html, reply_to=None, cc=None, bcc=None, attachments=None)",
+  "decorators": [],
+  "docstring": "Synchronously deliver a fully-rendered payload over SMTP.\n\n``to`` may be a string or list. After debug-domain filtering an\nempty list is a successful no-op. Routes through ``event``'s SMTP\nbackend, or the global one when ``event`` is ``None``.\n\nRaises whatever the SMTP backend raises; the caller decides whether\nto retry or mark a row failed.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "backend.send_messages",
+    "build_message",
+    "filter_recipients",
+    "resolve_envelope"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": "U354",
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "224",
+    "driver": "from pretalx.mail.domain.smtp import deliver_payload; deliver_payload(...)",
+    "stub_count": 3,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp/biến cùng module (thay bằng stub): filter_recipients, resolve_envelope, build_message"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_302_deliver_payload.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_302_deliver_payload.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_302_deliver_payload.py"
+  }
+}

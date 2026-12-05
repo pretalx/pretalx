@@ -1,0 +1,50 @@
+{
+  "uid": "V2-092",
+  "qualified_name": "merged_speaker_availabilities",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/availability.py",
+  "short_file": "schedule/domain/availability.py",
+  "module_import": "pretalx.schedule.domain.availability",
+  "line_start": 24,
+  "line_end": 53,
+  "cc": 5,
+  "batch": "",
+  "signature": "def merged_speaker_availabilities(schedule)",
+  "decorators": [],
+  "docstring": "Returns a ``{slot_pk: [Availability, ...]}`` dict.\n\nOne pass for the full schedule rather than per-session access\nto cut down on queries.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.schedule.models import Availability",
+    "import collections"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Availability.intersection",
+    "Availability.union",
+    "collections.defaultdict",
+    "event.valid_availabilities.filter",
+    "len",
+    "schedule.talks.filter",
+    "schedule.talks.filter(submission__isnull=False).select_rela…",
+    "speaker_avails[avail.person_id].append"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "legacy_uid": "U174",
+  "v2_meta": {
+    "stratum": "V(G) 5+",
+    "vg": 5,
+    "decision_lines": "32,41,47,49",
+    "driver": "from pretalx.schedule.domain.availability import merged_speaker_availabilities; merged_speaker_availabilities(...)",
+    "stub_count": 2,
+    "needs_db_stub": "Không",
+    "dependencies": "hàm/lớp khác của pretalx (thay bằng stub): Availability.union, Availability.intersection | gọi trên tham số đầu vào (driver truyền đối tượng giả): schedule.talks.filter(submission__isnull=False).select_rela…, schedule.talks.filter"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_092_merged_speaker_availabilities.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_092_merged_speaker_availabilities.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_092_merged_speaker_availabilities.py"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "V2-298",
+  "qualified_name": "validate_team_has_permission",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/validators/team.py",
+  "short_file": "event/validators/team.py",
+  "module_import": "pretalx.event.validators.team",
+  "line_start": 17,
+  "line_end": 19,
+  "cc": 2,
+  "batch": "",
+  "signature": "def validate_team_has_permission(data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {
+    "TEAM_PERMISSION_FIELDS": "TEAM_PERMISSION_FIELDS = ('can_create_events', 'can_change_teams', 'can_change_organiser_settings', 'can_chan…"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "any",
+    "data.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "18",
+    "driver": "from pretalx.event.validators.team import validate_team_has_permission; validate_team_has_permission(...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "gọi trên tham số đầu vào (driver truyền đối tượng giả): data.get"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_298_validate_team_has_permission.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_298_validate_team_has_permission.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_298_validate_team_has_permission.py"
+  }
+}

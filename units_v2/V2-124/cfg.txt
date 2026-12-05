@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L192–194: prefix = None … if self.user_id:   đúng → 2   sai → 3
+2   L195–196: prefix = "user" … code = self.user.code   → 3
+3   L197: if not code:   đúng → 4   sai → 5
+4   L198–199: prefix = "speaker" … code = self.code   → 5
+5   L200: if not code:   đúng → 6   sai → 7
+6   L202: return None   → EXIT
+7   L203: return str(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L194→L195 (Đúng)
+  2. L194→L197 (Sai)
+  3. L197→L198 (Đúng)
+  4. L197→L200 (Sai)
+  5. L200→L202 (Đúng)
+  6. L200→L203 (Sai)

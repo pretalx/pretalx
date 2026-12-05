@@ -1,0 +1,49 @@
+{
+  "uid": "V2-234",
+  "qualified_name": "NamespacedCache.get_many",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/cache.py",
+  "short_file": "common/cache.py",
+  "module_import": "pretalx.common.cache",
+  "line_start": 45,
+  "line_end": 50,
+  "cc": 2,
+  "batch": "",
+  "signature": "def get_many(self, keys: list[str]) -> dict[str, str]",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "NamespacedCache",
+    "bases": [],
+    "init_signature": "def __init__(self, prefixkey: str, cache: str='default')"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_prefix_keys",
+    "_strip_prefix",
+    "cache"
+  ],
+  "calls_made": [
+    "self._prefix_keys",
+    "self._strip_prefix",
+    "self.cache.get_many",
+    "values.items"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "48",
+    "driver": "from pretalx.common.cache import NamespacedCache; NamespacedCache.get_many(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "phương thức/thuộc tính của self/cls (đối tượng giả): self.cache.get_many, self._prefix_keys, self._strip_prefix"
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_234_NamespacedCache_get_many.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_234_NamespacedCache_get_many.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_234_NamespacedCache_get_many.py"
+  }
+}

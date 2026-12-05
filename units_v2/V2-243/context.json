@@ -1,0 +1,49 @@
+{
+  "uid": "V2-243",
+  "qualified_name": "I18nMarkdownTextarea.format_output",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 277,
+  "line_end": 281,
+  "cc": 2,
+  "batch": "",
+  "signature": "def format_output(self, rendered_widgets, id_)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "I18nMarkdownTextarea",
+    "bases": [
+      "I18nLabelMixin",
+      "I18nTextarea"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.html import escape"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "''.join",
+    "escape",
+    "len"
+  ],
+  "environment_dependencies": [],
+  "legacy_uid": null,
+  "v2_meta": {
+    "stratum": "V(G) 2",
+    "vg": 2,
+    "decision_lines": "279",
+    "driver": "from pretalx.common.forms.widgets import I18nMarkdownTextarea; I18nMarkdownTextarea.format_output(self_gia, ...)",
+    "stub_count": 0,
+    "needs_db_stub": "Không",
+    "dependencies": "Không phụ thuộc unit khác của pretalx; chỉ gọi thư viện/hàm dựng sẵn."
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_243_I18nMarkdownTextarea_format_output.py",
+    "bien": "kiemthu_tests/Unit_v2/bo_test_bien/test_V2_243_I18nMarkdownTextarea_format_output.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_243_I18nMarkdownTextarea_format_output.py"
+  }
+}

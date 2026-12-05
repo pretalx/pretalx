@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L59–60: filters = [SearchFilter(search=search_mails)] … if not context.get("sent"):   đúng → 2   sai → 3
+2   L61: filters.append(   → 3
+3   L69–79: filters.append( … return filters   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L60→L61 (Đúng)
+  2. L60→L69 (Sai)
