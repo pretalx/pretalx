@@ -1,45 +1,74 @@
 {
-  "selected": 400,
-  "eligible_module_functions": 412,
-  "eligible_module_functions_by_vg": {
-    "2": 171,
-    "3": 102,
-    "4": 70,
-    "5": 26,
-    "6": 9,
-    "7": 11,
-    "8": 8,
-    "9": 4,
-    "10": 4,
-    "11": 3,
-    "12": 1,
-    "14": 1,
-    "15": 2
+  "tool": "tools/select_units_v2.py",
+  "generated_at_utc": "2026-12-05T10:27:29+00:00",
+  "source": "src/pretalx (phạm vi theo tools/count_testable_units.py)",
+  "criteria": {
+    "1_scope": "Hàm cấp module và phương thức khai báo trực tiếp trong lớp; bỏ tên private (một dấu _) ở mọi cấp; giữ __dunder__. Giáo trình mục 1.6.",
+    "2_decision": "V(G) >= 2 trên CFG của tools/whitebox/wb_cfg.py, sau khi áp cấu hình loại trừ của coverage.py. Không dùng Radon. Giáo trình mục 6.3, trang 162.",
+    "3_independent": "Driver import và gọi trực tiếp; mọi lời gọi ra ngoài unit đều xác định được đối tượng để thay bằng stub/đối tượng giả. Giáo trình mục 1.6, 10.2.3.",
+    "4_sampling": "Lấy mẫu ngẫu nhiên phân tầng theo V(G), seed cố định.",
+    "5_provenance": "Script được commit trước dữ liệu; JSON này ghi lại từng bước lọc."
   },
-  "selected_vg_min": 2,
-  "selected_vg_max": 15,
-  "selected_by_vg": {
-    "2": 159,
-    "3": 102,
-    "4": 70,
-    "5": 26,
-    "6": 9,
-    "7": 11,
-    "8": 8,
-    "9": 4,
-    "10": 4,
-    "11": 3,
-    "12": 1,
-    "14": 1,
-    "15": 2
+  "funnel": {
+    "0. hàm/phương thức trong phạm vi": 3551,
+    "1. gọi được từ ngoài (không private)": 3255,
+    "2. có điểm quyết định trên CFG (V(G) >= 2)": 1405,
+    "3. thực thi độc lập được (mọi phụ thuộc thay được)": 1405
   },
-  "rule": "Only public module-scope functions; no class objects, methods, nested functions, or single-underscore names. Keep double-underscore special names if present. Require wb_cfg.py V(G) >= 2 and no noqa/pragma:no cover in the unit span.",
-  "cfg_source": "tools/whitebox/wb_cfg.py; Radon CC is not used for eligibility or ranking.",
-  "ranking": "Top 400 eligible module functions by CFG V(G), descending; deterministic ties by source path, line, and name.",
-  "independence_review": "Each row documents a direct-driver rationale and lists call sites for reviewer-selected stubs/mocks. This is a proposal list; no dossier or test files were regenerated.",
-  "excluded_counts": {
-    "V(G)<2": 282,
-    "noqa/pragma in unit": 109,
-    "private module function": 93
+  "rejected": {
+    "2c. không có điểm quyết định (V(G) = 1)": 1788,
+    "1. tên private": 296,
+    "2b. điểm quyết định đều bị cấu hình coverage loại trừ": 2,
+    "2a. cả hàm bị cấu hình coverage loại trừ": 60
+  },
+  "candidates": 1405,
+  "strata": [
+    {
+      "name": "V(G) 2",
+      "vg_min": 2,
+      "vg_max": 2,
+      "planned_quota": 200,
+      "pool": 706,
+      "selected": 200
+    },
+    {
+      "name": "V(G) 3-4",
+      "vg_min": 3,
+      "vg_max": 4,
+      "planned_quota": 100,
+      "pool": 478,
+      "selected": 100
+    },
+    {
+      "name": "V(G) 5+",
+      "vg_min": 5,
+      "vg_max": null,
+      "planned_quota": 100,
+      "pool": 221,
+      "selected": 100
+    }
+  ],
+  "shortfall_rule": "Tầng nào ít ứng viên hơn chỉ tiêu thì lấy hết, phần thiếu chuyển sang tầng V(G) thấp hơn kế tiếp.",
+  "seed": 20261202,
+  "sample_size": 400,
+  "sample_ratio": {
+    "of_all_functions_methods": "400/3551 = 11.3%",
+    "of_candidates": "400/1405 = 28.5%"
+  },
+  "selected_by_type": {
+    "function": 114,
+    "method": 286
+  },
+  "selected_needing_db_stub": 69,
+  "dependency_categories": {
+    "pretalx": "hàm/lớp khác của pretalx (thay bằng stub)",
+    "same_module": "hàm/lớp/biến cùng module (thay bằng stub)",
+    "self": "phương thức/thuộc tính của self/cls (đối tượng giả)",
+    "super": "phương thức lớp cha qua super() (thay bằng stub)",
+    "param": "gọi trên tham số đầu vào (driver truyền đối tượng giả)",
+    "db": "truy cập CSDL qua ORM/transaction (thay bằng stub)",
+    "library": "thư viện chuẩn/thư viện ngoài/hàm dựng sẵn",
+    "internal": "hàm/biến cục bộ định nghĩa trong unit",
+    "unknown": "không xác định được đối tượng cần thay"
   }
 }
