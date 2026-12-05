@@ -1,0 +1,22 @@
+{
+  "sample_size": 400,
+  "candidate_pool_after_static_filter": 883,
+  "branch_bearing_selected": 336,
+  "straight_line_selected": 64,
+  "seed": 20261205,
+  "selection_rule": "Keep every statically verified candidate with Radon CC > 1; fill the remaining slots by seeded random sample from CC = 1 candidates.",
+  "call_rule": "Permit Python built-ins and imported non-pretalx library calls. Reject same-module/nested function/class calls, imported pretalx calls, self/cls/super calls, calls on project-typed parameters, and unresolved calls or receiver methods.",
+  "static_limitations": "Python dynamic dispatch and runtime types cannot be proven by this syntactic filter. Review caller/callee resolution before claiming absolute independence. No dossiers or tests were regenerated; this is a separate candidate list.",
+  "rejected_by_reason": {
+    "unresolved receiver method call": 1364,
+    "project call": 337,
+    "unresolved call": 61,
+    "project method call": 75,
+    "same-module/nested call": 194,
+    "self/super method call": 624,
+    "definition not resolved": 3,
+    "same-module method call": 4,
+    "unresolved callable": 2,
+    "project-typed method call": 2
+  }
+}

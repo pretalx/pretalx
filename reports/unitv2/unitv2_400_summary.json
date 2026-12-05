@@ -1,0 +1,45 @@
+{
+  "selected": 400,
+  "eligible_module_functions": 412,
+  "eligible_module_functions_by_vg": {
+    "2": 171,
+    "3": 102,
+    "4": 70,
+    "5": 26,
+    "6": 9,
+    "7": 11,
+    "8": 8,
+    "9": 4,
+    "10": 4,
+    "11": 3,
+    "12": 1,
+    "14": 1,
+    "15": 2
+  },
+  "selected_vg_min": 2,
+  "selected_vg_max": 15,
+  "selected_by_vg": {
+    "2": 159,
+    "3": 102,
+    "4": 70,
+    "5": 26,
+    "6": 9,
+    "7": 11,
+    "8": 8,
+    "9": 4,
+    "10": 4,
+    "11": 3,
+    "12": 1,
+    "14": 1,
+    "15": 2
+  },
+  "rule": "Only public module-scope functions; no class objects, methods, nested functions, or single-underscore names. Keep double-underscore special names if present. Require wb_cfg.py V(G) >= 2 and no noqa/pragma:no cover in the unit span.",
+  "cfg_source": "tools/whitebox/wb_cfg.py; Radon CC is not used for eligibility or ranking.",
+  "ranking": "Top 400 eligible module functions by CFG V(G), descending; deterministic ties by source path, line, and name.",
+  "independence_review": "Each row documents a direct-driver rationale and lists call sites for reviewer-selected stubs/mocks. This is a proposal list; no dossier or test files were regenerated.",
+  "excluded_counts": {
+    "V(G)<2": 282,
+    "noqa/pragma in unit": 109,
+    "private module function": 93
+  }
+}
