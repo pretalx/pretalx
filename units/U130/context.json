@@ -1,0 +1,55 @@
+{
+  "uid": "U130",
+  "qualified_name": "LocaleSet.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/locale.py",
+  "short_file": "cfp/views/locale.py",
+  "module_import": "pretalx.cfp.views.locale",
+  "line_start": 17,
+  "line_end": 42,
+  "cc": 8,
+  "batch": "cfp_agenda_person",
+  "signature": "def get(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LocaleSet",
+    "bases": [
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.http import HttpResponseRedirect",
+    "from pretalx.common.views.redirect import get_next_url",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "HttpResponseRedirect",
+    "dt.datetime.now",
+    "dt.datetime.utcnow",
+    "dt.timedelta",
+    "expires.strftime",
+    "get_next_url",
+    "getattr",
+    "hasattr",
+    "profile.save",
+    "request.GET.get",
+    "request.user.get_speaker",
+    "request.user.save",
+    "resp.set_cookie"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_locale_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U130_LocaleSet.get"
+}

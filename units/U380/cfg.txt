@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L332: if self.use_confirm_dialog:   đúng → 2   sai → 3
+2   L333: return self.object.title   → EXIT
+3   L334: return ""   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L332→L333 (Đúng)
+  2. L332→L334 (Sai)

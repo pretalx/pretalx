@@ -1,0 +1,30 @@
+{
+  "uid": "U273",
+  "qualified_name": "_score_prefix",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/receivers.py",
+  "short_file": "common/receivers.py",
+  "module_import": "pretalx.common.receivers",
+  "line_start": 29,
+  "line_end": 33,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def _score_prefix(name)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "name.startswith"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_receivers.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_receivers_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U273__score_prefix"
+}

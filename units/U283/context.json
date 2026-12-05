@@ -1,0 +1,32 @@
+{
+  "uid": "U283",
+  "qualified_name": "can_change_any_organiser_settings",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/rules.py",
+  "short_file": "event/rules.py",
+  "module_import": "pretalx.event.rules",
+  "line_start": 67,
+  "line_end": 70,
+  "cc": 3,
+  "batch": "mail_event",
+  "signature": "def can_change_any_organiser_settings(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "any"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_rules_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U283_can_change_any_organiser_settings"
+}

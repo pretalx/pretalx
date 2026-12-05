@@ -1,0 +1,64 @@
+{
+  "uid": "U012",
+  "qualified_name": "bulk_create_drafts",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/queue.py",
+  "short_file": "mail/domain/queue.py",
+  "module_import": "pretalx.mail.domain.queue",
+  "line_start": 62,
+  "line_end": 151,
+  "cc": 24,
+  "batch": "mail_event",
+  "signature": "def bulk_create_drafts(template, recipients, *, progress=None)",
+  "decorators": [],
+  "docstring": "Bulk-render the template over recipient data, collapsing\nidentical (speaker, subject, text) tuples and saving unique\nemails as draft.\n\nReturns (saved_mails, render_failures).",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.common.exceptions import SendMailException",
+    "from pretalx.mail.domain.recipient import Recipient",
+    "from pretalx.mail.domain.render import render_template_to_mail",
+    "from pretalx.person.models import SpeakerProfile",
+    "from pretalx.schedule.models import TalkSlot",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Recipient",
+    "SpeakerProfile.objects.filter",
+    "SpeakerProfile.objects.filter(pk__in=speaker_ids, event=eve…",
+    "SpeakerProfile.objects.filter(user_id__in=user_ids, event=e…",
+    "Submission.objects.filter",
+    "Submission.objects.filter(pk__in=sub_ids, event=event).sele…",
+    "TalkSlot.objects.filter",
+    "TalkSlot.objects.filter(pk__in=slot_ids, schedule__event=ev…",
+    "context.get",
+    "dedup_groups.items",
+    "dedup_groups.setdefault",
+    "entry.get",
+    "enumerate",
+    "len",
+    "progress",
+    "render_template_to_mail",
+    "save_draft",
+    "saved_mails.append",
+    "slots_by_id.get",
+    "speakers_by_id.get",
+    "speakers_by_user_id.get",
+    "submission.get_email_locale",
+    "submissions.append",
+    "subs_by_id.get",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_queue.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_queue_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U012_bulk_create_drafts"
+}

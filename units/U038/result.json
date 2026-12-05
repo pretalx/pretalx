@@ -1,0 +1,143 @@
+{
+  "uid": "U038",
+  "qualified_name": "Submission.editable",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "line_start": 353,
+  "line_end": 393,
+  "cc": 17,
+  "batch": "submission",
+  "blackbox": {
+    "total": 18,
+    "passed": 17,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_models_submission.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U038-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-07",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-08",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-09",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-10",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-11",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-12",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-13",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-14",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: trả về None thay vì bool False trái chú thích -> bool)"
+      },
+      {
+        "ma_tc": "U038-BB-15",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-16",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-17",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U038-BB-18",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 14,
+    "edges": 18,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 6,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U038_Submission.editable/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U038_Submission.editable/README.md"
+  }
+}

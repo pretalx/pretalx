@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L132: if not self.can_view_speakers and record.is_anonymised:   đúng → 2   sai → 3
+2   L133: return record.get_anonymised(attribute)   → EXIT
+3   L134: return getattr(record, attribute)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L132→L133 (Đúng)
+  2. L132→L134 (Sai)

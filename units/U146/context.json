@@ -1,0 +1,42 @@
+{
+  "uid": "U146",
+  "qualified_name": "reorder_speakers",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission.py",
+  "short_file": "submission/domain/submission.py",
+  "module_import": "pretalx.submission.domain.submission",
+  "line_start": 526,
+  "line_end": 550,
+  "cc": 8,
+  "batch": "submission",
+  "signature": "def reorder_speakers(submission, *, role_ids, person=None, orga=True)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.submission.models import SpeakerRole"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "'\\n'.join",
+    "SpeakerRole.objects.bulk_update",
+    "ValueError",
+    "enumerate",
+    "list",
+    "role.speaker.get_display_name",
+    "role_map.values",
+    "role_map[pk].speaker.get_display_name",
+    "str",
+    "submission.log_action",
+    "submission.speaker_roles.select_related"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U146_reorder_speakers"
+}

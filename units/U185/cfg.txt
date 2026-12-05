@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L182–184: parent = self.log_parent … if (   đúng → 2   sai → 3
+2   L190–191: log_kwargs = log_kwargs or {} … parent.log_action(f"{self.log_prefix}.delete…   → 3
+3   L192: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L184→L190 (Đúng)
+  2. L184→L192 (Sai)

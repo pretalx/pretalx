@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U231-WB-01,U231,settings_keys,test_common_log_units.py,test_settings_keys_extracts_json_and_hierarkey_fields,L98→L106 (thoát vòng lặp); L98→L99 (lặp),Kịch bản dựng trong test: extracts json and hierarkey fields,"assert log_mod.settings_keys() == []; assert log_mod.settings_keys(FormWithFields, EmptyForm) == [ ""display_settings.theme"", ""display_settings.color"", ""settings.mail_from"", ""settings.reply_to"", ]",Pass

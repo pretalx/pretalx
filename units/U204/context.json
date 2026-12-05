@@ -1,0 +1,38 @@
+{
+  "uid": "U204",
+  "qualified_name": "I18nLabelMixin.id_for_label",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 230,
+  "line_end": 241,
+  "cc": 5,
+  "batch": "common_tables_forms",
+  "signature": "def id_for_label(self, id_)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "I18nLabelMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "enabled_locales",
+    "locales"
+  ],
+  "calls_made": [
+    "enumerate",
+    "next"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_widgets.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U204_I18nLabelMixin.id_for_label"
+}

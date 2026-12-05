@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U330-BB-01,U330,CachedFile.session_key_for_request,src/pretalx/common/models/file.py,Phân hoạch,request.session.session_key: P1,request.session.session_key='abc123',salt='export',Trả về 'abc123!export',Đúng như kết quả mong đợi,Pass
+U330-BB-02,U330,CachedFile.session_key_for_request,src/pretalx/common/models/file.py,Phân hoạch,request.session.session_key: P2,session chưa lưu (session_key=None),salt='export',Trả về None,Đúng như kết quả mong đợi,Pass
+U330-BB-03,U330,CachedFile.session_key_for_request,src/pretalx/common/models/file.py,Phân hoạch,request.session.session_key: P3,session_key='',salt='export',Trả về None,Đúng như kết quả mong đợi,Pass

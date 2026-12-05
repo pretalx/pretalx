@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 15, E = 21, V(G) = 8)
+
+START → 1
+1   L207–208: previous = submission.state … if previous == new_state:   đúng → 2   sai → 3
+2   L209–210: set_pending_state(submission, None) … return   → EXIT
+3   L212–216: is_initial_submit = new_state == SubmissionS… … if not is_initial_submit:   đúng → 4   sai → 6
+4   L217–221: responses = before_submission_state_change.s… … if exceptions:   đúng → 5   sai → 6
+5   L222: raise exceptions[0]   → EXIT
+6   L224–227: submission.state = new_state … if new_state in (   đúng → 7   sai → 8
+7   L232–233: submission.is_featured = False … update_fields.append("is_featured")   → 8
+8   L235–237: submission.save(update_fields=update_fields) … if (   sai → 10   đúng → 9
+9   L241: transaction.on_commit(   → 10
+10  L245: if not is_initial_submit:   đúng → 11   sai → 13
+11  L246–254: submission.log_action( … if new_state == SubmissionStates.REJECTED or…   đúng → 12   sai → 13
+12  L258: send_state_mail(submission)   → 13
+13  L260: submission_state_change.send_robust(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L208→L209 (Đúng)
+  2. L208→L212 (Sai)
+  3. L216→L217 (Đúng)
+  4. L216→L224 (Sai)
+  5. L221→L222 (Đúng)
+  6. L221→L224 (Sai)
+  7. L227→L232 (Đúng)
+  8. L227→L235 (Sai)
+  9. L237→L241 (Đúng)
+  10. L237→L245 (Sai)
+  11. L245→L246 (Đúng)
+  12. L245→L260 (Sai)
+  13. L254→L258 (Đúng)
+  14. L254→L260 (Sai)

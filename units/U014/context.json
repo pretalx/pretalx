@@ -1,0 +1,78 @@
+{
+  "uid": "U014",
+  "qualified_name": "ScheduleData.data",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/schedule/interfaces/exporters.py",
+  "short_file": "schedule/interfaces/exporters.py",
+  "module_import": "pretalx.schedule.interfaces.exporters",
+  "line_start": 65,
+  "line_end": 147,
+  "cc": 23,
+  "batch": "api_schedule",
+  "signature": "def data(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleData",
+    "bases": [
+      "BaseExporter"
+    ],
+    "init_signature": "def __init__(self, schedule, with_accepted=None, with_breaks=None, talks_filter=None, with_tags=None)"
+  },
+  "imports_referenced": [
+    "from django.db.models import Q",
+    "from django.utils.functional import cached_property",
+    "from pretalx.schedule.domain.queries.schedule import DAY_START_HOUR",
+    "from pretalx.submission.domain.queries.submission import annotate_slot_signup_status",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "schedule",
+    "talks_filter",
+    "with_accepted",
+    "with_breaks",
+    "with_resources",
+    "with_tags"
+  ],
+  "calls_made": [
+    "(schedule.talks.all() if self.with_accepted else schedule.t…",
+    "Q",
+    "annotate_slot_signup_status",
+    "base_qs.select_related",
+    "base_qs.select_related('submission', 'submission__event', '…",
+    "current_date.date",
+    "current_date.replace",
+    "current_date.replace(hour=DAY_START_HOUR - 1, minute=59).as…",
+    "current_date.replace(hour=DAY_START_HOUR, minute=0).astimez…",
+    "data.get",
+    "data.values",
+    "day['rooms'].values",
+    "day_data['rooms'][str(talk.room.name)]['talks'].append",
+    "dt.timedelta",
+    "enumerate",
+    "event.get_feature_flag",
+    "range",
+    "schedule.talks.all",
+    "schedule.talks.filter",
+    "sorted",
+    "str",
+    "talk.local_start.date",
+    "talks.prefetch_related"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_interfaces_exporters.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_exporters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U014_ScheduleData.data"
+}

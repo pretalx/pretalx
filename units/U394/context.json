@@ -1,0 +1,47 @@
+{
+  "uid": "U394",
+  "qualified_name": "ResourcesFilter.filter",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/filters.py",
+  "short_file": "submission/interfaces/filters.py",
+  "module_import": "pretalx.submission.interfaces.filters",
+  "line_start": 392,
+  "line_end": 396,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def filter(self, qs, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ResourcesFilter",
+    "bases": [
+      "BooleanFilter"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models import Exists",
+    "from django.db.models import OuterRef",
+    "from pretalx.submission.models import Resource",
+    "from pretalx.submission.models.resource import active_resource_filter"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Exists",
+    "OuterRef",
+    "Resource.objects.filter",
+    "active_resource_filter",
+    "qs.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_filters.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_filters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U394_ResourcesFilter.filter"
+}

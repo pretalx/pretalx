@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U359-WB-01,U359,AddSpeakerForm._render_invite,test_orga_forms_submission_units.py,test_add_speaker_form_render_invite_passes_optional_submission[False],L137→L139 (Sai),with_submission=False,"assert rendered == {""subject"": ""Hi Ada"", ""text"": ""Body Ada""}; assert (""submission"" in captured[""kwargs""]) is with_submission",Pass
+U359-WB-02,U359,AddSpeakerForm._render_invite,test_orga_forms_submission_units.py,test_add_speaker_form_render_invite_passes_optional_submission[True],L137→L138 (Đúng),with_submission=True,"assert rendered == {""subject"": ""Hi Ada"", ""text"": ""Body Ada""}; assert (""submission"" in captured[""kwargs""]) is with_submission",Pass

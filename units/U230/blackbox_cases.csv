@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U230-BB-01,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P1; inner.exclude_from_export: P1; column có thuộc tính .column: P1,export=True,"name='title', column là BoundColumn",True,Đúng như kết quả mong đợi,Pass
+U230-BB-02,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P1; inner.exclude_from_export: P2,export=True,cột exclude_from_export=True,False,Đúng như kết quả mong đợi,Pass
+U230-BB-03,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P2; self.export: P1,export=True,name='code',False,Đúng như kết quả mong đợi,Pass
+U230-BB-04,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P2; inner.export_only: P2,export=False,cột export_only=True,False,Đúng như kết quả mong đợi,Pass
+U230-BB-05,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P2; self.export: P2; inner.export_only: P1; column có thuộc tính .column: P2,export=False,"name='code', column là Column trần (không có .column), export_only=False",True,Đúng như kết quả mong đợi,Pass
+U230-BB-06,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P3,"form.table.exempt_columns=('pk','actions')",name='pk',False,Đúng như kết quả mong đợi,Pass

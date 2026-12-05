@@ -1,0 +1,45 @@
+{
+  "uid": "U326",
+  "qualified_name": "_save_image_as_webp",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/image.py",
+  "short_file": "common/image.py",
+  "module_import": "pretalx.common.image",
+  "line_start": 76,
+  "line_end": 103,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def _save_image_as_webp(img, field, filename, *, source)",
+  "decorators": [],
+  "docstring": "Save a PIL image as WebP to a model field safely.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.files.base import ContentFile",
+    "from django.db import transaction",
+    "from io import BytesIO"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "BytesIO",
+    "ContentFile",
+    "buffer.getvalue",
+    "field.save",
+    "field.storage.delete",
+    "img.save",
+    "instance.save",
+    "transaction.atomic",
+    "type",
+    "type(instance)._base_manager.select_for_update",
+    "type(instance)._base_manager.select_for_update().filter",
+    "type(instance)._base_manager.select_for_update().filter(pk=…"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_image_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U326__save_image_as_webp"
+}

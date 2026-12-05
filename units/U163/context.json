@@ -1,0 +1,60 @@
+{
+  "uid": "U163",
+  "qualified_name": "AsyncFileDownloadMixin.handle_async_download",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 548,
+  "line_end": 566,
+  "cc": 7,
+  "batch": "common_views_mw",
+  "signature": "def handle_async_download(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AsyncFileDownloadMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.core.exceptions import ValidationError",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.models.file import CachedFile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_check_task_status",
+    "_serve_cached_file",
+    "async_download_salt",
+    "get_error_redirect_url",
+    "start_async_download"
+  ],
+  "calls_made": [
+    "CachedFile.objects.filter",
+    "CachedFile.objects.filter(id=cached_file_id).first",
+    "_",
+    "cached_file.allowed_for_session",
+    "messages.error",
+    "redirect",
+    "request.GET.get",
+    "self._check_task_status",
+    "self._serve_cached_file",
+    "self.get_error_redirect_url",
+    "self.start_async_download"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U163_AsyncFileDownloadMixin.handle_async_download"
+}

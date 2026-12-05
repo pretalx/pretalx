@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L363: if not self.order_by:   đúng → 2   sai → 3
+2   L364: return []   → EXIT
+3   L365: result = []   → 4
+4   L366: for field in self.order_by:   lặp → 5   thoát vòng lặp → 8
+5   L367: if field.startswith("-"):   đúng → 6   sai → 7
+6   L368: result.append({"column": field[1:], "direction": "desc"})   → 4
+7   L370: result.append({"column": field, "direction": "asc"})   → 4
+8   L371: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L363→L364 (Đúng)
+  2. L363→L365 (Sai)
+  3. L366→L367 (lặp)
+  4. L366→L371 (thoát vòng lặp)
+  5. L367→L368 (Đúng)
+  6. L367→L370 (Sai)

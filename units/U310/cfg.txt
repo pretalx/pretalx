@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L26–27: max_speakers = event.cfp.max_speakers … if max_speakers is None:   đúng → 2   sai → 3
+2   L28: max_speakers = DEFAULT_MAX_SPEAKERS   → 3
+3   L29: if current + pending + additional > max_speakers:   đúng → 4   sai → EXIT
+4   L30: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L27→L28 (Đúng)
+  2. L27→L29 (Sai)
+  3. L29→L30 (Đúng)
+  4. L29→thoát hàm (Sai)

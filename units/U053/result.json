@@ -1,0 +1,95 @@
+{
+  "uid": "U053",
+  "qualified_name": "EventDashboardView.get_attention_items",
+  "source_file": "src/pretalx/orga/views/dashboard.py",
+  "line_start": 205,
+  "line_end": 297,
+  "cc": 14,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 10,
+    "passed": 10,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_dashboard.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U053-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-06",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-07",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-08",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-09",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U053-BB-10",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 18,
+    "edges": 25,
+    "vg": 9,
+    "c2_branches_covered": 16,
+    "c2_branches_total": 16,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_dashboard_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U053_EventDashboardView.get_attention_items/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U053_EventDashboardView.get_attention_items/README.md"
+  }
+}

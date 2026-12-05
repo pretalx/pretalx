@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L280: if instance:   đúng → 2   sai → 3
+2   L281: return (   → EXIT
+3   L285: if self.action == "create":   đúng → 4   sai → 5
+4   L286: return _("New custom field")   → EXIT
+5   L287: return _("Custom fields")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L280→L281 (Đúng)
+  2. L280→L285 (Sai)
+  3. L285→L286 (Đúng)
+  4. L285→L287 (Sai)

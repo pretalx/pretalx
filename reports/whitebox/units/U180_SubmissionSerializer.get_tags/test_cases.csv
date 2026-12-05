@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U180-WB-01,U180,SubmissionSerializer.get_tags,test_api_serializers_submission_units.py,test_submission_serializer_get_tags_returns_pks[False-expected_pks1],L273→L275 (Sai); L275→L277 (Sai),public_tags=False,"expected_pks=[1, 2] | assert serializer.get_tags(_submission_obj(tags=tags)) == expected_pks",Pass
+U180-WB-02,U180,SubmissionSerializer.get_tags,test_api_serializers_submission_units.py,test_submission_serializer_get_tags_uses_expanded_serializer,L273→L274 (Đúng); L275→L276 (Đúng),Kịch bản dựng trong test: submission serializer get tags uses expanded serializer,"assert serializer.get_tags(_submission_obj(tags=tags)) == [{""id"": 1}]",Pass

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L78–86: try: … if not record_ids:   đúng → 2   sai → 3
+2   L87–88: self._answers_cache = {} … return   → EXIT
+3   L90–102: questions = [ … cache_key = f"{self._question_model}_id"   → 4
+4   L103: for answer in answers:   lặp → 5   thoát vòng lặp → EXIT
+5   L104–105: answer_key = getattr(answer, cache_key, None) … self._answers_cache.setdefault(answer_key, {…   → 4
+
+Danh sách nhánh C2 cần phủ:
+  1. L86→L87 (Đúng)
+  2. L86→L90 (Sai)
+  3. L103→L104 (lặp)
+  4. L103→thoát hàm (thoát vòng lặp)

@@ -1,0 +1,77 @@
+{
+  "uid": "U064",
+  "qualified_name": "QuestionView.form_valid",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "line_start": 415,
+  "line_end": 462,
+  "cc": 13,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 7,
+    "passed": 7,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U064-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U064-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U064-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U064-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U064-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U064-BB-06",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U064-BB-07",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 17,
+    "edges": 23,
+    "vg": 8,
+    "c2_branches_covered": 14,
+    "c2_branches_total": 14,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 5,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U064_QuestionView.form_valid/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U064_QuestionView.form_valid/README.md"
+  }
+}

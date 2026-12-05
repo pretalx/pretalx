@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L136–137: context_kwargs = {"event": self.event} … if self.submission:   đúng → 2   sai → 3
+2   L138: context_kwargs["submission"] = self.submission   → 3
+3   L139–141: with override(locale): … return {   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L137→L138 (Đúng)
+  2. L137→L139 (Sai)

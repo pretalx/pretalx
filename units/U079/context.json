@@ -1,0 +1,54 @@
+{
+  "uid": "U079",
+  "qualified_name": "MailSettingsForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/interfaces/forms/config.py",
+  "short_file": "mail/interfaces/forms/config.py",
+  "module_import": "pretalx.mail.interfaces.forms.config",
+  "line_start": 92,
+  "line_end": 146,
+  "cc": 12,
+  "batch": "mail_event",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailSettingsForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "PretalxI18nFormMixin",
+      "JsonSubfieldMixin",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {
+    "ENCRYPTED_PASSWORD_PLACEHOLDER": "ENCRYPTED_PASSWORD_PLACEHOLDER = '*' * 24"
+  },
+  "self_attributes_accessed": [
+    "add_error",
+    "cleaned_data",
+    "fields",
+    "stored_password"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "data.get",
+    "self.add_error"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_interfaces_forms_config.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_forms_config_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U079_MailSettingsForm.clean"
+}

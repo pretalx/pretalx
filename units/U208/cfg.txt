@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L279–281: query = getattr(getattr(self.data, "data", N… … if not ordering or str(ordering[-1]).lstrip(…   đúng → 2   sai → 3
+2   L282: return   → EXIT
+3   L283–288: aliases = { … self._order_by = OrderByTuple(next(segment(o…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L281→L282 (Đúng)
+  2. L281→L283 (Sai)

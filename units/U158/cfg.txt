@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L50: if not start and not end:   đúng → 2   sai → 3
+2   L51: return ""   → EXIT
+3   L52: if not end:   đúng → 4   sai → 5
+4   L53: return render_time(start, "SHORT_DATETIME_FORMAT")   → EXIT
+5   L54–57: tz = get_current_timezone() … if start.year == end.year and start.month ==…   đúng → 6   sai → 7
+6   L58–64: start_format = format_html( … separator = "–"   → 8
+7   L66–68: start_format = render_time(start, "SHORT_DAT… … separator = " – "   → 8
+8   L69: return format_html(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L50→L51 (Đúng)
+  2. L50→L52 (Sai)
+  3. L52→L53 (Đúng)
+  4. L52→L54 (Sai)
+  5. L57→L58 (Đúng)
+  6. L57→L66 (Sai)

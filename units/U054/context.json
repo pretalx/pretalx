@@ -1,0 +1,83 @@
+{
+  "uid": "U054",
+  "qualified_name": "UserSettings.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/person.py",
+  "short_file": "orga/views/person.py",
+  "module_import": "pretalx.orga.views.person",
+  "line_start": 81,
+  "line_end": 128,
+  "cc": 14,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserSettings",
+    "bases": [
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django_scopes import scopes_disabled",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.event.rules import is_any_organiser",
+    "from pretalx.person.domain.auth_token import revoke_token",
+    "from pretalx.person.domain.auth_token import upgrade_token",
+    "from pretalx.person.domain.verification import cancel_email_change"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get",
+    "get_success_url",
+    "login_form",
+    "profile_form",
+    "request",
+    "token_form"
+  ],
+  "calls_made": [
+    "_",
+    "cancel_email_change",
+    "is_any_organiser",
+    "messages.error",
+    "messages.info",
+    "messages.success",
+    "redirect",
+    "request.POST.get",
+    "request.user.api_tokens.filter",
+    "request.user.api_tokens.filter(pk=token_id).first",
+    "request.user.log_action",
+    "revoke_token",
+    "scopes_disabled",
+    "self.get",
+    "self.get_success_url",
+    "self.login_form.is_valid",
+    "self.login_form.save",
+    "self.profile_form.is_valid",
+    "self.profile_form.save",
+    "self.token_form.is_valid",
+    "self.token_form.save",
+    "token.log_action",
+    "token.serialize",
+    "upgrade_token"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_person.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_person_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U054_UserSettings.post"
+}

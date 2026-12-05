@@ -1,0 +1,41 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 20, E = 28, V(G) = 10)
+
+START → 1
+1   L19–21: with suppress(Submission.DoesNotExist): … if request.user.has_perm("submission.orga_li…   đúng → 2   sai → 3
+2   L22: return HttpResponseRedirect(submission.orga_urls.base)   → EXIT
+3   L23: if request.user.has_perm("submission.view_public_submission", submission):   đúng → 4   sai → 5
+4   L24: return HttpResponseRedirect(submission.urls.public)   → EXIT
+5   L25: speakers = (   → 6
+6   L30: for speaker in speakers:   thoát vòng lặp → 13   lặp → 7
+7   L31: if speaker.user and request.user.has_perm(   đúng → 8   sai → 9
+8   L34: return HttpResponseRedirect(speaker.user.orga_urls.admin)   → EXIT
+9   L35: if request.user.has_perm("person.orga_list_speakerprofile", speaker):   đúng → 10   sai → 11
+10  L36: return HttpResponseRedirect(speaker.orga_urls.base)   → EXIT
+11  L37: if speaker.user == request.user:   đúng → 12   sai → 6
+12  L38: return HttpResponseRedirect(speaker.event.urls.user)   → EXIT
+13  L39: for speaker in speakers:   lặp → 14   thoát vòng lặp → 16
+14  L40: if request.user.has_perm("person.view_speakerprofile", speaker):   sai → 13   đúng → 15
+15  L41: return HttpResponseRedirect(speaker.urls.public)   → EXIT
+16  L42–44: with suppress(User.DoesNotExist): … if request.user.has_perm("person.administrat…   đúng → 17   sai → 18
+17  L45: return HttpResponseRedirect(user.orga_urls.admin)   → EXIT
+18  L46: raise Http404   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L21→L22 (Đúng)
+  2. L21→L23 (Sai)
+  3. L23→L24 (Đúng)
+  4. L23→L25 (Sai)
+  5. L30→L31 (lặp)
+  6. L30→L39 (thoát vòng lặp)
+  7. L31→L34 (Đúng)
+  8. L31→L35 (Sai)
+  9. L35→L36 (Đúng)
+  10. L35→L37 (Sai)
+  11. L37→L30 (Sai)
+  12. L37→L38 (Đúng)
+  13. L39→L40 (lặp)
+  14. L39→L42 (thoát vòng lặp)
+  15. L40→L39 (Sai)
+  16. L40→L41 (Đúng)
+  17. L44→L45 (Đúng)
+  18. L44→L46 (Sai)

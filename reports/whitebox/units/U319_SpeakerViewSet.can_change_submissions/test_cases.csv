@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U319-WB-01,U319,SpeakerViewSet.can_change_submissions,test_api_views_speaker_units.py,test_speaker_can_change_submissions[False-True-None],self.event = Sai,has_event=False; perm_result=True,expected=None | assert view.can_change_submissions == expected,Pass
+U319-WB-02,U319,SpeakerViewSet.can_change_submissions,test_api_views_speaker_units.py,test_speaker_can_change_submissions[True-False-False],self.event = Đúng,has_event=True; perm_result=False,expected=False | assert view.can_change_submissions == expected,Pass

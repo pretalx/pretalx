@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U279-WB-01,U279,ActionConfirmMixin.get_context_data,test_common_views_mixins_units.py,test_action_confirm_mixin_get_context_data_handles_callable_and_static_values,L451→L452 (lặp); L451→L454 (thoát vòng lặp),Kịch bản dựng trong test: action confirm mixin get context data handles callable and static values,"assert ctx[""extra""] == ""val""; assert ctx[""action_text""] == ""Dynamic warning""; assert ctx[""action_title""] == ""Static title""; … (+3 assert)",Pass

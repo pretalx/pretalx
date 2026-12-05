@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L101–102: event = request.event … if request.method == "OPTIONS":   đúng → 2   sai → 3
+2   L103–106: response = JsonResponse({}) … return response   → EXIT
+3   L107: if not has_event_access_perm(request, "schedule.view_widget_schedule", event):   đúng → 4   sai → 5
+4   L108: raise Http404   → EXIT
+5   L110–112: version = version or request.GET.get("v") or… … if version and version == "wip":   đúng → 6   sai → 9
+6   L113: if not has_event_access_perm(request, "schedule.orga_view_schedule", event):   đúng → 7   sai → 8
+7   L114: raise Http404   → EXIT
+8   L115: schedule = request.event.wip_schedule   → 11
+9   L116: elif version:   đúng → 10   sai → 11
+10  L117: schedule = event.schedules.filter(version__iexact=version).first()   → 11
+11  L119–120: schedule = schedule or event.current_schedule … if not schedule:   đúng → 12   sai → 13
+12  L121: raise Http404   → EXIT
+13  L123–127: result = build_widget_data(schedule, all_tal… … return response   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L102→L103 (Đúng)
+  2. L102→L107 (Sai)
+  3. L107→L108 (Đúng)
+  4. L107→L110 (Sai)
+  5. L112→L113 (Đúng)
+  6. L112→L116 (Sai)
+  7. L113→L114 (Đúng)
+  8. L113→L115 (Sai)
+  9. L116→L117 (Đúng)
+  10. L116→L119 (Sai)
+  11. L120→L121 (Đúng)
+  12. L120→L123 (Sai)

@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U361-BB-01,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.maximum_uses: P1,maximum_uses=10,render_maximum_uses(record),10,Đúng như kết quả mong đợi,Pass
+U361-BB-02,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.maximum_uses: P2,access code maximum_uses=None,render_maximum_uses(record),'∞',Đúng như kết quả mong đợi,Pass
+U361-BB-03,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Biên,maximum_uses: 1 (min),maximum_uses=1,render_maximum_uses(record),1,Đúng như kết quả mong đợi,Pass
+U361-BB-04,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Cận biên,maximum_uses: 0 (min-1),maximum_uses=0,render_maximum_uses(record),'∞',Đúng như kết quả mong đợi,Pass
+U361-BB-05,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Cận biên,maximum_uses: 2 (min+1),maximum_uses=2,render_maximum_uses(record),2,Đúng như kết quả mong đợi,Pass

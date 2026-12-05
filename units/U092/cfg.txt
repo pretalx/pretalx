@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L522–524: new_ordering = [s for s in (new_ordering or … … if not saved_ordering or not new_ordering:   đúng → 2   sai → 3
+2   L525: return new_ordering   → EXIT
+3   L526: if len(new_ordering) > 1 or len(saved_ordering) == 1:   đúng → 4   sai → 5
+4   L527: return new_ordering[:MAX_SORT_LEVELS]   → EXIT
+5   L528: return [new_ordering[0], *saved_ordering[1:]][:MAX_SORT_LEVELS]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L524→L525 (Đúng)
+  2. L524→L526 (Sai)
+  3. L526→L527 (Đúng)
+  4. L526→L528 (Sai)

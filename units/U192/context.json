@@ -1,0 +1,61 @@
+{
+  "uid": "U192",
+  "qualified_name": "shred_user",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/user.py",
+  "short_file": "person/domain/user.py",
+  "module_import": "pretalx.person.domain.user",
+  "line_start": 105,
+  "line_end": 131,
+  "cc": 6,
+  "batch": "cfp_agenda_person",
+  "signature": "def shred_user(user)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "Delete ``user`` outright. Refuses if the user still has\nsubmissions, answers or team memberships — call ``deactivate_user``\nin that case.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django_scopes import scopes_disabled",
+    "from pretalx.common.domain.queries.log import actions_by",
+    "from pretalx.common.exceptions import UserDeletionError",
+    "from pretalx.person.signals import delete_user as delete_user_signal",
+    "from pretalx.submission.models import Answer",
+    "from pretalx.submission.models import Feedback",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Answer.objects.filter",
+    "Answer.objects.filter(review__user=user).select_related",
+    "Answer.objects.filter(speaker__user=user).exists",
+    "Answer.objects.filter(submission__speakers__user=user).exis…",
+    "Feedback.objects.filter",
+    "Feedback.objects.filter(speaker__user=user).delete",
+    "Submission.all_objects.filter",
+    "Submission.all_objects.filter(speakers__user=user).exists",
+    "UserDeletionError",
+    "actions_by",
+    "actions_by(user).update",
+    "answer.delete",
+    "delete_user_signal.send",
+    "scopes_disabled",
+    "user.delete",
+    "user.delete_files",
+    "user.logged_actions",
+    "user.logged_actions().delete",
+    "user.teams.exists"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_domain_user.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_domain_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U192_shred_user"
+}

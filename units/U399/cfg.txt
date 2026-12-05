@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L86: if not obj:   đúng → 2   sai → 3
+2   L87: return obj   → EXIT
+3   L88: if obj.state != SubmissionStates.DRAFT:   đúng → 4   sai → 5
+4   L89: return True   → EXIT
+5   L90: return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L86→L87 (Đúng)
+  2. L86→L88 (Sai)
+  3. L88→L89 (Đúng)
+  4. L88→L90 (Sai)

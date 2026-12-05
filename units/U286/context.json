@@ -1,0 +1,35 @@
+{
+  "uid": "U286",
+  "qualified_name": "SubmissionValuesMixin._anonymisable",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 131,
+  "line_end": 134,
+  "cc": 3,
+  "batch": "orga_b",
+  "signature": "def _anonymisable(self, record, attribute)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionValuesMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, show_tracks=None, show_submission_types=None, show_tags=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "can_view_speakers"
+  ],
+  "calls_made": [
+    "getattr",
+    "record.get_anonymised"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U286_SubmissionValuesMixin._anonymisable"
+}

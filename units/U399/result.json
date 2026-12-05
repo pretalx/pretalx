@@ -1,0 +1,53 @@
+{
+  "uid": "U399",
+  "qualified_name": "can_be_removed",
+  "source_file": "src/pretalx/submission/rules.py",
+  "line_start": 85,
+  "line_end": 90,
+  "cc": 2,
+  "batch": "submission",
+  "blackbox": {
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_rules.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U399-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U399-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U399-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 7,
+    "edges": 8,
+    "vg": 3,
+    "c2_branches_covered": 4,
+    "c2_branches_total": 4,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_rules_unit.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U399_can_be_removed/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U399_can_be_removed/README.md"
+  }
+}

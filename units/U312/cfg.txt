@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L250: if output_format == "list":   đúng → 2   sai → 3
+2   L251: return draw_schedule_list(data)   → EXIT
+3   L252: return draw_schedule_grid(data, col_width=20)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L250→L251 (Đúng)
+  2. L250→L252 (Sai)

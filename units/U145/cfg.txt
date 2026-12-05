@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L139: if (   đúng → 2   sai → 3
+2   L144: return []   → EXIT
+3   L145–146: annotated = getattr(talk, "_annotated_requir… … if annotated is None:   đúng → 4   sai → 5
+4   L147: annotated = talk.submission.requires_signup   → 5
+5   L148: if not annotated:   đúng → 6   sai → 7
+6   L149: return []   → EXIT
+7   L150–151: capacity = talk.submission.attendee_signup_c… … if capacity is None or talk.room.capacity >=…   đúng → 8   sai → 9
+8   L152: return []   → EXIT
+9   L153: return [   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L139→L144 (Đúng)
+  2. L139→L145 (Sai)
+  3. L146→L147 (Đúng)
+  4. L146→L148 (Sai)
+  5. L148→L149 (Đúng)
+  6. L148→L150 (Sai)
+  7. L151→L152 (Đúng)
+  8. L151→L153 (Sai)

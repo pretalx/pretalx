@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L386–388: talk = self.get_object() … if data.get("start"):   đúng → 2   sai → 8
+2   L389–391: pk = data.get("room") or getattr(talk.room, … … if not room:   đúng → 3   sai → 4
+3   L392: return JsonResponse({"error": "Room unavailable."}, status=400)   → EXIT
+4   L393–400: move_slot( … if not talk.submission:   đúng → 5   sai → 7
+5   L401–402: new_description = LazyI18nString(data.get("t… … if str(new_description):   đúng → 6   sai → 7
+6   L403–404: talk.description = new_description … talk.save(update_fields=["description", "upd…   → 7
+7   L405: talk = self.get_object()   → 9
+8   L407: unschedule_slot(talk)   → 9
+9   L409–415: with_speakers = self.request.event.cfp.reque… … return JsonResponse(serialize_slot(talk, war…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L388→L389 (Đúng)
+  2. L388→L407 (Sai)
+  3. L391→L392 (Đúng)
+  4. L391→L393 (Sai)
+  5. L400→L401 (Đúng)
+  6. L400→L405 (Sai)
+  7. L402→L403 (Đúng)
+  8. L402→L405 (Sai)

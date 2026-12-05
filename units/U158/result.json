@@ -1,0 +1,77 @@
+{
+  "uid": "U158",
+  "qualified_name": "datetimerange",
+  "source_file": "src/pretalx/common/templatetags/datetimerange.py",
+  "line_start": 49,
+  "line_end": 74,
+  "cc": 7,
+  "batch": "common_misc",
+  "blackbox": {
+    "total": 7,
+    "passed": 6,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_datetimerange.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U158-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U158-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U158-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U158-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U158-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: datetimerange không xử lý start=None)"
+      },
+      {
+        "ma_tc": "U158-BB-06",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U158-BB-07",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 10,
+    "edges": 12,
+    "vg": 4,
+    "c2_branches_covered": 6,
+    "c2_branches_total": 6,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_tt_datetimerange_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U158_datetimerange/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U158_datetimerange/README.md"
+  }
+}

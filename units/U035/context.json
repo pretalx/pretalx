@@ -1,0 +1,51 @@
+{
+  "uid": "U035",
+  "qualified_name": "orga_events",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/orga/context_processors.py",
+  "short_file": "orga/context_processors.py",
+  "module_import": "pretalx.orga.context_processors",
+  "line_start": 23,
+  "line_end": 82,
+  "cc": 17,
+  "batch": "orga_b",
+  "signature": "def orga_events(request)",
+  "decorators": [],
+  "docstring": "Add data to all template contexts.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from pretalx.common.signals import join_html_responses",
+    "from pretalx.orga.signals import html_head",
+    "from pretalx.orga.signals import nav_event",
+    "from pretalx.orga.signals import nav_event_settings",
+    "from pretalx.orga.signals import nav_global"
+  ],
+  "module_symbols_referenced": {
+    "SessionStore": "SessionStore = import_string(f'{settings.SESSION_ENGINE}.SessionStore')"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "SessionStore",
+    "any",
+    "collect_signal",
+    "getattr",
+    "html_head.send_robust",
+    "isinstance",
+    "join_html_responses",
+    "nav_event.send_robust",
+    "request.path.startswith",
+    "request.session.get",
+    "request.user.has_perm",
+    "store.create",
+    "store.exists"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_context_processors_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U035_orga_events"
+}

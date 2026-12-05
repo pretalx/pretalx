@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L713: if not event or not user or not user.pk:   đúng → 2   sai → 3
+2   L714: return False   → EXIT
+3   L715: return user.has_perm("submission.list_all_review", event)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L713→L714 (Đúng)
+  2. L713→L715 (Sai)

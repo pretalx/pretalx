@@ -1,0 +1,55 @@
+{
+  "uid": "U216",
+  "qualified_name": "ReviewSubmission.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 693,
+  "line_end": 706,
+  "cc": 5,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewSubmission",
+    "bases": [
+      "ReviewViewMixin",
+      "PermissionRequired",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.shortcuts import redirect",
+    "from pretalx.submission.models import Review"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_success_url",
+    "request",
+    "submission"
+  ],
+  "calls_made": [
+    "Review.objects.get_or_create",
+    "ignored_submissions.append",
+    "redirect",
+    "self.get_success_url",
+    "self.request.POST.get",
+    "self.request.session.get",
+    "super",
+    "super().post"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U216_ReviewSubmission.post"
+}

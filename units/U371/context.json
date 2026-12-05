@@ -1,0 +1,45 @@
+{
+  "uid": "U371",
+  "qualified_name": "AccessCodeView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 766,
+  "line_end": 774,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AccessCodeView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django_context_decorator import context",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action",
+    "object"
+  ],
+  "calls_made": [
+    "self.object.submissions.all",
+    "self.object.submissions.all().exclude",
+    "self.object.submissions.all().exclude(state=SubmissionState…",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U371_AccessCodeView.get_context_data"
+}

@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 3, E = 2, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L200–201: schedule = self.schedule … return {   → EXIT
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`/`or`, `x if c else y`, comprehension); coverage.py chỉ đo bước nhảy giữa hai dòng nên không thấy.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `str(room.description)` (L219) | toán hạng or | Đúng: U043-WB-01 | Sai: U043-WB-01 |
+| 2 | `for room in self.export_rooms` (L222) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 3 | `for track in self.event.tracks.all()` (L226) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 4 | `talk.submission.image` (L242) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-01 |
+| 5 | `talk.submission.track` (L256) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-01 |
+| 6 | `person.profile_picture_id` (L273) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-01 |
+| 7 | `self.event.cfp.request_avatar` (L274) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: **chưa phủ** |
+| 8 | `for person in talk.submission.sorted_speakers` (L282) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 9 | `for resource in talk.submission.public_resources` (L290) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 10 | `resource.link` (L291) | lọc comprehension | Đúng: U043-WB-01 | Sai: U043-WB-01 |
+| 11 | `for resource in talk.submission.public_resources` (L301) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 12 | `resource.link` (L302) | lọc comprehension | Đúng: U043-WB-01 | Sai: U043-WB-01 |
+| 13 | `for talk in room["talks"]` (L305) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 14 | `for room in day["rooms"]` (L307) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 15 | `for day in self.data` (L310) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |

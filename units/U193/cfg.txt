@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 7, E = 9, V(G) = 4)
+
+START → 1
+1   L49–50: count = settings.TRUSTED_PROXY_COUNT … if count > 0:   đúng → 2   sai → 5
+2   L51–52: x_forwarded_for = request.META.get("HTTP_X_F… … if x_forwarded_for:   đúng → 3   sai → 5
+3   L53–56: entries = [ … if len(entries) >= count:   đúng → 4   sai → 5
+4   L57: return entries[-count]   → EXIT
+5   L58: return request.META.get("REMOTE_ADDR")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L50→L51 (Đúng)
+  2. L50→L58 (Sai)
+  3. L52→L53 (Đúng)
+  4. L52→L58 (Sai)
+  5. L56→L57 (Đúng)
+  6. L56→L58 (Sai)

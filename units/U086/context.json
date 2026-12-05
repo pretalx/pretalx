@@ -1,0 +1,66 @@
+{
+  "uid": "U086",
+  "qualified_name": "ReviewViewSet.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/review.py",
+  "short_file": "api/views/review.py",
+  "module_import": "pretalx.api.views.review",
+  "line_start": 109,
+  "line_end": 161,
+  "cc": 11,
+  "batch": "api_schedule",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models import Prefetch",
+    "from pretalx.submission.models import Answer",
+    "from pretalx.submission.models import Review"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "check_expanded_fields",
+    "event",
+    "request",
+    "visible_submissions"
+  ],
+  "calls_made": [
+    "Answer.objects.select_related",
+    "Answer.objects.select_related('submission', 'speaker').pref…",
+    "Prefetch",
+    "Review.objects.filter",
+    "Review.objects.filter(submission__event=self.request.event,…",
+    "Review.objects.none",
+    "any",
+    "expand.split",
+    "expanded_paths.get",
+    "field.replace",
+    "field.strip",
+    "field.strip().startswith",
+    "queryset.prefetch_related",
+    "queryset.select_related",
+    "queryset.select_related('submission__submission_type', 'sub…",
+    "self.check_expanded_fields",
+    "self.request.query_params.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U086_ReviewViewSet.get_queryset"
+}

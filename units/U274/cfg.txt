@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L28–29: all_attrs = " ".join(f'{key}="{value}"' for … … if settings.VITE_DEV_MODE:   đúng → 2   sai → 3
+2   L30: src = urljoin(settings.VITE_DEV_SERVER, path)   → 4
+3   L32: src = urljoin(settings.STATIC_URL, path)   → 4
+4   L33: return f'<script {all_attrs} src="{src}"></script>'   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L29→L30 (Đúng)
+  2. L29→L32 (Sai)

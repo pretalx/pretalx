@@ -1,0 +1,61 @@
+{
+  "uid": "U010",
+  "qualified_name": "change_row",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/history.py",
+  "short_file": "common/templatetags/history.py",
+  "module_import": "pretalx.common.templatetags.history",
+  "line_start": 64,
+  "line_end": 141,
+  "cc": 25,
+  "batch": "common_misc",
+  "signature": "def change_row(context, field, change, log)",
+  "decorators": [
+    "register.inclusion_tag('common/change_row.html', takes_context=True)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django import forms",
+    "from django.db import models",
+    "from django.utils.text import capfirst",
+    "from django.utils.translation import get_language"
+  ],
+  "module_symbols_referenced": {
+    "register": "register = template.Library()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "capfirst",
+    "change.get",
+    "context.get",
+    "form_field_choices",
+    "get_display",
+    "get_language",
+    "getattr",
+    "isinstance",
+    "iter",
+    "len",
+    "new_value.get",
+    "new_value.keys",
+    "next",
+    "old_value.get",
+    "old_value.keys",
+    "preformat_diff",
+    "register.inclusion_tag",
+    "render_boolean",
+    "render_diff",
+    "render_list",
+    "resolve_choices",
+    "rows.append",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_history_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U010_change_row"
+}

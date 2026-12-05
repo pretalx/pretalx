@@ -1,0 +1,42 @@
+{
+  "uid": "U139",
+  "qualified_name": "CRUDView.get_url_pattern",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 629,
+  "line_end": 640,
+  "cc": 8,
+  "batch": "common_views_mw",
+  "signature": "def get_url_pattern(cls, url_base, action)",
+  "decorators": [
+    "classonlymethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CRUDView",
+    "bases": [
+      "ConfirmDialogMixin",
+      "PaginationMixin",
+      "FormLoggingMixin",
+      "Filterable",
+      "HistoryTabMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.decorators import classonlymethod"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_talk_units.py",
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U139_CRUDView.get_url_pattern"
+}

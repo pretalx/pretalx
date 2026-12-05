@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L367: data = QueryDict(mutable=True)   → 2
+2   L368: for param, values in (filters or {}).items():   lặp → 3   thoát vòng lặp → 6
+3   L369: if isinstance(values, (list, tuple)):   đúng → 4   sai → 5
+4   L370: data.setlist(param, [str(value) for value in values])   → 2
+5   L372: data[param] = str(values)   → 2
+6   L373: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L368→L369 (lặp)
+  2. L368→L373 (thoát vòng lặp)
+  3. L369→L370 (Đúng)
+  4. L369→L372 (Sai)

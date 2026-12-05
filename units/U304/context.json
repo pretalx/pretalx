@@ -1,0 +1,49 @@
+{
+  "uid": "U304",
+  "qualified_name": "redeem_access_code",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/access_code.py",
+  "short_file": "submission/domain/access_code.py",
+  "module_import": "pretalx.submission.domain.access_code",
+  "line_start": 24,
+  "line_end": 36,
+  "cc": 3,
+  "batch": "submission",
+  "signature": "def redeem_access_code(access_code)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django.db.models import F",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.exceptions import SubmissionError",
+    "from pretalx.submission.models import SubmitterAccessCode"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "F",
+    "SubmissionError",
+    "SubmitterAccessCode.objects.filter",
+    "SubmitterAccessCode.objects.filter(pk=access_code.pk).update",
+    "SubmitterAccessCode.objects.select_for_update",
+    "SubmitterAccessCode.objects.select_for_update().filter",
+    "SubmitterAccessCode.objects.select_for_update().filter(pk=a…",
+    "_",
+    "access_code.refresh_from_db"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_access_code.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_access_code_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U304_redeem_access_code"
+}

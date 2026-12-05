@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L222: instance = super().save(*args, **kwargs)   → 2
+2   L223: for score in self.label_fields:   lặp → 3   thoát vòng lặp → 7
+3   L224–225: score_id = score["score"].id … if any(f"_{score_id}" in changed for changed…   sai → 2   đúng → 4
+4   L226–228: value = self.cleaned_data.get(f"value_{score… … if value is None or value == "":   đúng → 5   sai → 6
+5   L229: score["score"].delete()   → 2
+6   L231–233: score["score"].value = value … score["score"].save()   → 2
+7   L234: for score in self.new_label_ids:   thoát vòng lặp → 10   lặp → 8
+8   L235–237: value = self.cleaned_data.get(f"value_{score… … if (value is not None) and label:   sai → 7   đúng → 9
+9   L238: ReviewScore.objects.create(category=instance, value=value, label=label)   → 7
+10  L239: return instance   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L223→L224 (lặp)
+  2. L223→L234 (thoát vòng lặp)
+  3. L225→L223 (Sai)
+  4. L225→L226 (Đúng)
+  5. L228→L229 (Đúng)
+  6. L228→L231 (Sai)
+  7. L234→L235 (lặp)
+  8. L234→L239 (thoát vòng lặp)
+  9. L237→L234 (Sai)
+  10. L237→L238 (Đúng)

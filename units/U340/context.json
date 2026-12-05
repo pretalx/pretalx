@@ -1,0 +1,39 @@
+{
+  "uid": "U340",
+  "qualified_name": "title_segment",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/page_title.py",
+  "short_file": "common/templatetags/page_title.py",
+  "module_import": "pretalx.common.templatetags.page_title",
+  "line_start": 10,
+  "line_end": 13,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def title_segment(value)",
+  "decorators": [
+    "register.filter(is_safe=True)"
+  ],
+  "docstring": "Strip a page title segment and add the separator.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "register": "register = template.Library()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "register.filter",
+    "value.strip",
+    "value.strip().removesuffix",
+    "value.strip().removesuffix('::').strip"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_page_title.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_page_title_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U340_title_segment"
+}

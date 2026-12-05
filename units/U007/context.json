@@ -1,0 +1,52 @@
+{
+  "uid": "U007",
+  "qualified_name": "form_media",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/form_media.py",
+  "short_file": "common/templatetags/form_media.py",
+  "module_import": "pretalx.common.templatetags.form_media",
+  "line_start": 33,
+  "line_end": 93,
+  "cc": 26,
+  "batch": "common_misc",
+  "signature": "def form_media(context, always_base=False, extra_js=None, extra_css=None, table_media=False)",
+  "decorators": [
+    "register.simple_tag(takes_context=True)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django import forms"
+  ],
+  "module_symbols_referenced": {
+    "DEFAULT_FORMSET_MEDIA": "DEFAULT_FORMSET_MEDIA = forms.Media(js=[forms.Script('orga/js/forms/formsets.js', defer='')])",
+    "DEFAULT_FORM_MEDIA": "DEFAULT_FORM_MEDIA = forms.Media(js=[forms.Script('common/js/forms/base.js', defer='')], css={'all': ['common…",
+    "DEFAULT_TABLE_MEDIA": "DEFAULT_TABLE_MEDIA = forms.Media(js=[forms.Script('orga/js/ui/tables.js', defer='')], css={'all': ['common/c…",
+    "FILTER_MEDIA": "FILTER_MEDIA = forms.Media(js=[forms.Script('orga/js/ui/filters.js', defer='')], css={'all': ['orga/css/ui/fi…",
+    "register": "register = template.Library()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "context.flatten",
+    "context.flatten().items",
+    "context.get",
+    "extra_css.split",
+    "extra_js.split",
+    "flat_context.get",
+    "forms.Media",
+    "forms.Script",
+    "getattr",
+    "isinstance",
+    "iter",
+    "next",
+    "register.simple_tag",
+    "suppress"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_form_media_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U007_form_media"
+}

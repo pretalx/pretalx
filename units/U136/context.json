@@ -1,0 +1,49 @@
+{
+  "uid": "U136",
+  "qualified_name": "QuestionColumnMixin._load_all_answers",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 77,
+  "line_end": 105,
+  "cc": 8,
+  "batch": "common_tables_forms",
+  "signature": "def _load_all_answers(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionColumnMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, questions=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.common.tables.columns import QuestionColumn",
+    "from pretalx.submission.models import Answer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_answers_cache",
+    "_get_answer_filter_field",
+    "_question_model",
+    "columns",
+    "data",
+    "rows"
+  ],
+  "calls_made": [
+    "Answer.objects.filter",
+    "Answer.objects.filter(**{filter_field: record_ids}, questio…",
+    "getattr",
+    "isinstance",
+    "self._answers_cache.setdefault",
+    "self._get_answer_filter_field"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U136_QuestionColumnMixin._load_all_answers"
+}

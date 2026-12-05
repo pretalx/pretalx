@@ -1,0 +1,39 @@
+{
+  "uid": "U328",
+  "qualified_name": "SessionValidityMiddleware.__call__",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/middleware/security.py",
+  "short_file": "common/middleware/security.py",
+  "module_import": "pretalx.common.middleware.security",
+  "line_start": 64,
+  "line_end": 65,
+  "cc": 2,
+  "batch": "common_views_mw",
+  "signature": "def __call__(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SessionValidityMiddleware",
+    "bases": [],
+    "init_signature": "def __init__(self, get_response)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_gate",
+    "get_response"
+  ],
+  "calls_made": [
+    "self._gate",
+    "self.get_response"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_middleware_security_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U328_SessionValidityMiddleware.__call__"
+}

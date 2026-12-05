@@ -1,0 +1,45 @@
+{
+  "uid": "U244",
+  "qualified_name": "MailTemplateForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/mail/interfaces/forms/template.py",
+  "short_file": "mail/interfaces/forms/template.py",
+  "module_import": "pretalx.mail.interfaces.forms.template",
+  "line_start": 19,
+  "line_end": 29,
+  "cc": 4,
+  "batch": "mail_event",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailTemplateForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields",
+    "instance"
+  ],
+  "calls_made": [
+    "TypeError",
+    "getattr",
+    "kwargs.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_forms_template_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U244_MailTemplateForm.__init__"
+}

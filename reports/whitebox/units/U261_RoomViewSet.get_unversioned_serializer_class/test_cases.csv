@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U261-WB-01,U261,RoomViewSet.get_unversioned_serializer_class,test_api_views_room_units.py,test_room_get_unversioned_serializer_class[GET-False-RoomSerializer],L63→L65 (Sai),method='GET'; can_update=False,expected=<class 'pretalx.api.serializers.room.RoomSerializer'> | assert view.get_unversioned_serializer_class() is expected,Pass
+U261-WB-02,U261,RoomViewSet.get_unversioned_serializer_class,test_api_views_room_units.py,test_room_get_unversioned_serializer_class[GET-True-RoomOrgaSerializer],L63→L64 (Đúng),method='GET'; can_update=True,expected=<class 'pretalx.api.serializers.room.RoomOrgaSerializer'> | assert view.get_unversioned_serializer_class() is expected,Pass

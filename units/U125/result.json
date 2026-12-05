@@ -1,0 +1,71 @@
+{
+  "uid": "U125",
+  "qualified_name": "ReviewScoreCategoryForm.save",
+  "source_file": "src/pretalx/submission/interfaces/forms/review.py",
+  "line_start": 221,
+  "line_end": 239,
+  "cc": 9,
+  "batch": "submission",
+  "blackbox": {
+    "total": 6,
+    "passed": 6,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_review.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U125-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U125-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U125-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U125-BB-04",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U125-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U125-BB-06",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 12,
+    "edges": 16,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_forms_review_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U125_ReviewScoreCategoryForm.save/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U125_ReviewScoreCategoryForm.save/README.md"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "U138",
+  "qualified_name": "PretalxTable.as_values",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 249,
+  "line_end": 258,
+  "cc": 8,
+  "batch": "common_tables_forms",
+  "signature": "def as_values(self, exclude_columns=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "export_columns",
+    "rows"
+  ],
+  "calls_made": [
+    "_",
+    "getattr",
+    "row.get_cell_value",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U138_PretalxTable.as_values"
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "U237",
+  "qualified_name": "detect_markdown",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/diff.py",
+  "short_file": "common/text/diff.py",
+  "module_import": "pretalx.common.text.diff",
+  "line_start": 32,
+  "line_end": 36,
+  "cc": 4,
+  "batch": "common_misc",
+  "signature": "def detect_markdown(text)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "_MARKDOWN_INDICATORS": "_MARKDOWN_INDICATORS = tuple((re.compile(pattern, re.MULTILINE) for pattern in ('\\\\*', '_', '\\\\[.*\\\\]\\\\(.*\\\\)…"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "any",
+    "isinstance",
+    "pattern.search"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_history_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U237_detect_markdown"
+}

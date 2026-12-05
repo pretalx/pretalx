@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L179–181: context = getattr(table, "context", None) or… … if not isinstance(context, Context):   đúng → 2   sai → 3
+2   L182: context = Context(context)   → 3
+3   L183: for key, context_value in self.template_context.items():   lặp → 4   thoát vòng lặp → 7
+4   L184: if callable(context_value):   đúng → 5   sai → 6
+5   L185: context[key] = context_value(record, table)   → 3
+6   L187: context[key] = context_value   → 3
+7   L188–203: context[self.context_object_name] = record … if self.template_code:   đúng → 8   sai → 9
+8   L204: result = Template(self.template_code).render(context)   → 10
+9   L209: result = _cached_template(self.template_name).template.render(   → 10
+10  L213–214: context.autoescape = outer_autoescape … if not result.strip():   đúng → 11   sai → 12
+11  L215: return self.placeholder   → EXIT
+12  L216: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L181→L182 (Đúng)
+  2. L181→L183 (Sai)
+  3. L183→L184 (lặp)
+  4. L183→L188 (thoát vòng lặp)
+  5. L184→L185 (Đúng)
+  6. L184→L187 (Sai)
+  7. L203→L204 (Đúng)
+  8. L203→L209 (Sai)
+  9. L214→L215 (Đúng)
+  10. L214→L216 (Sai)

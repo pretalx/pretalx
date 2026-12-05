@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L140: if self.event.cfp.require_duration:   đúng → 2   sai → 3
+2   L142: self.fields["submission_type"].widget.description_field = None   → 3
+3   L143–146: types, restricted_by_access_code = available… … if self._submission_type_locked():   đúng → 4   sai → 5
+4   L147–149: self.fields["submission_type"].queryset = ty… … return   → EXIT
+5   L150–151: self._bind_choice_field("submission_type", t… … if (   đúng → 6   sai → EXIT
+6   L156: self.fields["duration"].help_text += " " + str(phrases.base.duration_help)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L140→L142 (Đúng)
+  2. L140→L143 (Sai)
+  3. L146→L147 (Đúng)
+  4. L146→L150 (Sai)
+  5. L151→L156 (Đúng)
+  6. L151→thoát hàm (Sai)

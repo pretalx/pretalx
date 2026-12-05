@@ -1,0 +1,49 @@
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 24, E = 34, V(G) = 12)
+
+START → 1
+1   L37: if not talk.start or not talk.submission or not talk.room:   đúng → 2   sai → 3
+2   L38: return []   → EXIT
+3   L39–43: warnings = [] … if schedule.use_room_availabilities:   đúng → 4   sai → 8
+4   L44: if room_avails is None:   đúng → 5   sai → 6
+5   L45: room_avails = talk.room.full_availability   → 6
+6   L46: if room_avails and not any(   đúng → 7   sai → 8
+7   L50: warnings.append(   → 8
+8   L61: if room_overlap_ids is not None:   sai → 10   đúng → 9
+9   L62: overlaps = talk.pk in room_overlap_ids   → 11
+10  L64: overlaps = (   → 11
+11  L74: if overlaps:   đúng → 12   sai → 13
+12  L75: warnings.append(   → 13
+13  L85: for speaker in talk.submission.sorted_speakers:   lặp → 14   thoát vòng lặp → 22
+14  L86: if with_speakers:   đúng → 15   sai → 17
+15  L87–88: speaker_avails = speaker.full_availability … if speaker_avails and not any(   đúng → 16   sai → 17
+16  L92: warnings.append(   → 17
+17  L105: if speaker_overlaps_by_talk is not None:   đúng → 18   sai → 19
+18  L106: overlaps = speaker.pk in speaker_overlaps_by_talk.get(talk.pk, ())   → 20
+19  L108: overlaps = (   → 20
+20  L118: if overlaps:   sai → 13   đúng → 21
+21  L119: warnings.append(   → 13
+22  L135: return warnings   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L37→L38 (Đúng)
+  2. L37→L39 (Sai)
+  3. L43→L44 (Đúng)
+  4. L43→L61 (Sai)
+  5. L44→L45 (Đúng)
+  6. L44→L46 (Sai)
+  7. L46→L50 (Đúng)
+  8. L46→L61 (Sai)
+  9. L61→L62 (Đúng)
+  10. L61→L64 (Sai)
+  11. L74→L75 (Đúng)
+  12. L74→L85 (Sai)
+  13. L85→L135 (thoát vòng lặp)
+  14. L85→L86 (lặp)
+  15. L86→L105 (Sai)
+  16. L86→L87 (Đúng)
+  17. L88→L105 (Sai)
+  18. L88→L92 (Đúng)
+  19. L105→L106 (Đúng)
+  20. L105→L108 (Sai)
+  21. L118→L119 (Đúng)
+  22. L118→L85 (Sai)

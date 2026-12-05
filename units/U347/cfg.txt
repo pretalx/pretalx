@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L705–708: kwargs = super().get_table_kwargs() … if filterset := getattr(self, "filterset", N…   đúng → 2   sai → 3
+2   L709: kwargs["filterset"] = filterset   → 3
+3   L710: return kwargs   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L708→L709 (Đúng)
+  2. L708→L710 (Sai)

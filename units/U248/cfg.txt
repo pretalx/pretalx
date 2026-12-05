@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L840: if label := cfp_field_labels().get(field_key):   đúng → 2   sai → 3
+2   L841: return label   → EXIT
+3   L842–847: try: … return field.verbose_name   → EXIT
+4   L844–845: except FieldDoesNotExist: … return field_key.replace("_", " ").title()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L840→L841 (Đúng)
+  2. L840→L842 (Sai)

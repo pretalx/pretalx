@@ -1,0 +1,49 @@
+{
+  "uid": "U381",
+  "qualified_name": "UserForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 281,
+  "line_end": 303,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def __init__(self, *args, request=None, hide_login=False, hide_register=False, no_buttons=False, password_reset_link=None, success_url=None, orga=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserForm",
+    "bases": [
+      "CfPFormMixin",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, request=None, hide_login=False, hide_register=False, no_buttons=False, password_reset_link=None, success_url=None, orga=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "fields",
+    "hide_login",
+    "hide_register",
+    "is_registration",
+    "no_buttons",
+    "password_reset_link",
+    "request",
+    "success_url"
+  ],
+  "calls_made": [
+    "kwargs.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U381_UserForm.__init__"
+}

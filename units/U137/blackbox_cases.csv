@@ -1,0 +1,10 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U137-BB-01,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,permission: P1; self.event: P1; self.user: P1; user.has_perm: P1,user orga có quyền event.update_event,'event.update_event',"True (user.has_perm('event.update_event', event))",Đúng như kết quả mong đợi,Pass
+U137-BB-02,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,permission: P1; user.has_perm: P2,user reviewer không có quyền,'event.update_event',False,Đúng như kết quả mong đợi,Pass
+U137-BB-03,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,permission: P2; Meta.model: P1; user.has_perm: P1,Meta.model=Submission; Submission.get_perm('update')='submission.update_submission'; user.has_perm được giả lập trả True (rule thật cần đối tượng Submission),'update',"True; user.has_perm được gọi với ('submission.update_submission', event)",Đúng như kết quả mong đợi,Pass
+U137-BB-04,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,permission: P3,-,permission=None,False,Đúng như kết quả mong đợi,Pass
+U137-BB-05,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,self.event: P2,"table.event=None, user orga",'update',False,Đúng như kết quả mong đợi,Pass
+U137-BB-06,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,self.user: P2,user=None,'update',False,Đúng như kết quả mong đợi,Pass
+U137-BB-07,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,self.user: P3,user=AnonymousUser(),'update',False,Đúng như kết quả mong đợi,Pass
+U137-BB-08,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,Meta.model: P2,bảng không có Meta.model,'update',False,Đúng như kết quả mong đợi,Pass
+U137-BB-09,U137,PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Phân hoạch,Meta.model: P3,Meta.model không có get_perm,'update',False,Đúng như kết quả mong đợi,Pass

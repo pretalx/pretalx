@@ -1,0 +1,52 @@
+{
+  "uid": "U316",
+  "qualified_name": "AnswerOptionViewSet.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/question.py",
+  "short_file": "api/views/question.py",
+  "module_import": "pretalx.api.views.question",
+  "line_start": 184,
+  "line_end": 194,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerOptionViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.submission.domain.queries.question import questions_for_user",
+    "from pretalx.submission.models import AnswerOption",
+    "from pretalx.submission.models import QuestionVariant"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "check_expanded_fields",
+    "event",
+    "request"
+  ],
+  "calls_made": [
+    "AnswerOption.objects.filter",
+    "AnswerOption.objects.filter(question__in=questions, questio…",
+    "field.replace",
+    "queryset.prefetch_related",
+    "questions_for_user",
+    "self.check_expanded_fields"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U316_AnswerOptionViewSet.get_queryset"
+}

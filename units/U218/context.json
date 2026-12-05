@@ -1,0 +1,57 @@
+{
+  "uid": "U218",
+  "qualified_name": "SubmissionContent._formset",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 576,
+  "line_end": 596,
+  "cc": 5,
+  "batch": "orga_a",
+  "signature": "def _formset(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionContent",
+    "bases": [
+      "ReviewerSubmissionFilter",
+      "SubmissionViewMixin",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.forms.models import BaseModelFormSet",
+    "from django.forms.models import inlineformset_factory",
+    "from django.utils.functional import cached_property",
+    "from pretalx.submission.interfaces.forms import ResourceForm",
+    "from pretalx.submission.models import Resource",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_resources_enabled",
+    "request",
+    "submission"
+  ],
+  "calls_made": [
+    "Resource.objects.none",
+    "formset_class",
+    "inlineformset_factory",
+    "self.submission.resources.all"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U218_SubmissionContent._formset"
+}

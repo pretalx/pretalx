@@ -1,0 +1,48 @@
+{
+  "uid": "U162",
+  "qualified_name": "OrgaTableMixin.get_table_pagination",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 712,
+  "line_end": 728,
+  "cc": 7,
+  "batch": "common_views_mw",
+  "signature": "def get_table_pagination(self, table)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OrgaTableMixin",
+    "bases": [
+      "SingleTableMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_requested_page_size",
+    "is_table_print",
+    "request"
+  ],
+  "calls_made": [
+    "getattr",
+    "preferences.set",
+    "self._requested_page_size",
+    "self.request.GET.get",
+    "self.request.user.get_event_preferences",
+    "super",
+    "super().get_table_pagination"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_generic.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U162_OrgaTableMixin.get_table_pagination"
+}

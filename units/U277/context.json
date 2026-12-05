@@ -1,0 +1,44 @@
+{
+  "uid": "U277",
+  "qualified_name": "OrgaTableMixin.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 662,
+  "line_end": 670,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OrgaTableMixin",
+    "bases": [
+      "SingleTableMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.tables.table import PretalxTable"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request",
+    "table_class"
+  ],
+  "calls_made": [
+    "base_queryset",
+    "getattr",
+    "super",
+    "super().get_queryset"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U277_OrgaTableMixin.get_queryset"
+}

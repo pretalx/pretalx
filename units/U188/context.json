@@ -1,0 +1,36 @@
+{
+  "uid": "U188",
+  "qualified_name": "validate_attendee_signup_settings",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/validators/event.py",
+  "short_file": "event/validators/event.py",
+  "module_import": "pretalx.event.validators.event",
+  "line_start": 26,
+  "line_end": 39,
+  "cc": 6,
+  "batch": "mail_event",
+  "signature": "def validate_attendee_signup_settings(value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.core.validators import validate_domain_name"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "isinstance",
+    "validate_domain_name",
+    "value.get"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_validators_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_validators_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U188_validate_attendee_signup_settings"
+}

@@ -1,0 +1,95 @@
+{
+  "uid": "U088",
+  "qualified_name": "Command.build_cfp_stage",
+  "source_file": "src/pretalx/common/management/commands/create_test_event.py",
+  "line_start": 168,
+  "line_end": 229,
+  "cc": 11,
+  "batch": "common_misc",
+  "blackbox": {
+    "total": 10,
+    "passed": 9,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_create_test_event.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U088-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không xử lý cfp không có deadline)"
+      },
+      {
+        "ma_tc": "U088-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-06",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-07",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-08",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-09",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U088-BB-10",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 8,
+    "edges": 8,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_cmd_create_test_event_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U088_Command.build_cfp_stage/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U088_Command.build_cfp_stage/README.md"
+  }
+}

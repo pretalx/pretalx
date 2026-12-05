@@ -1,0 +1,54 @@
+{
+  "uid": "U084",
+  "qualified_name": "ReviewScoreCategoryForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/review.py",
+  "short_file": "submission/interfaces/forms/review.py",
+  "module_import": "pretalx.submission.interfaces.forms.review",
+  "line_start": 196,
+  "line_end": 219,
+  "cc": 12,
+  "batch": "submission",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewScoreCategoryForm",
+    "bases": [
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from collections import Counter",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "add_error",
+    "new_label_ids"
+  ],
+  "calls_made": [
+    "Counter",
+    "Counter(values.values()).items",
+    "_",
+    "cleaned_data.get",
+    "cleaned_data.items",
+    "name.startswith",
+    "self.add_error",
+    "super",
+    "super().clean",
+    "values.items",
+    "values.values"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U084_ReviewScoreCategoryForm.clean"
+}

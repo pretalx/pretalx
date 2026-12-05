@@ -1,0 +1,32 @@
+{
+  "uid": "U271",
+  "qualified_name": "add_attribute",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 28,
+  "line_end": 33,
+  "cc": 3,
+  "batch": "common_tables_forms",
+  "signature": "def add_attribute(attrs, attr, css_class)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(attrs.get(attr, '') or '').strip",
+    "attrs.get",
+    "class_str.strip"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_widgets.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U271_add_attribute"
+}

@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L58: if mail._state.adding:   đúng → 2   sai → 3
+2   L59: raise RuntimeError("send_draft requires a persisted mail")   → EXIT
+3   L61: if mail.state in (QueuedMailStates.SENT, QueuedMailStates.SENDING):   đúng → 4   sai → 5
+4   L62: raise ValidationError(   → EXIT
+5   L66–69: event = mail.event … if event:   đúng → 6   sai → 7
+6   L70: queuedmail_pre_send.send_robust(sender=event, mail=mail)   → 7
+7   L72: if mail.sent is not None or mail.state in (   sai → 11   đúng → 8
+8   L77: if mail.sent and mail.state != QueuedMailStates.SENT:   sai → 10   đúng → 9
+9   L78–79: mail.state = QueuedMailStates.SENT … mail.save(update_fields=["state", "sent"])   → 10
+10  L80: return   → EXIT
+11  L82–107: mail.state = QueuedMailStates.SENDING … if event:   đúng → 13   sai → EXIT
+12  L92–94: except (OSError, OperationalError) as exc: … return   → EXIT
+13  L108: queuedmail_post_send.send_robust(sender=event, mail=mail)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L58→L59 (Đúng)
+  2. L58→L61 (Sai)
+  3. L61→L62 (Đúng)
+  4. L61→L66 (Sai)
+  5. L69→L70 (Đúng)
+  6. L69→L72 (Sai)
+  7. L72→L77 (Đúng)
+  8. L72→L82 (Sai)
+  9. L77→L78 (Đúng)
+  10. L77→L80 (Sai)
+  11. L107→L108 (Đúng)
+  12. L107→thoát hàm (Sai)

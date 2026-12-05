@@ -1,0 +1,34 @@
+{
+  "uid": "U298",
+  "qualified_name": "set_verification_state",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/verification.py",
+  "short_file": "person/domain/verification.py",
+  "module_import": "pretalx.person.domain.verification",
+  "line_start": 304,
+  "line_end": 321,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def set_verification_state(user, state, *, actor)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.person.enums import EmailVerificationState"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValueError",
+    "user.log_action",
+    "user.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_domain_verification_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U298_set_verification_state"
+}

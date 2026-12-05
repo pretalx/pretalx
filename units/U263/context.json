@@ -1,0 +1,52 @@
+{
+  "uid": "U263",
+  "qualified_name": "ProfileView.profile_form",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 103,
+  "line_end": 115,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def profile_form(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfileView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.common.views.helpers import is_form_bound",
+    "from pretalx.person.interfaces.forms import SpeakerProfileForm"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "can_edit_speaker",
+    "request"
+  ],
+  "calls_made": [
+    "SpeakerProfileForm",
+    "is_form_bound",
+    "self.request.event.cfp_flow.get_step_config",
+    "self.request.event.cfp_flow.get_step_config('profile').get",
+    "self.request.user.get_speaker"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U263_ProfileView.profile_form"
+}

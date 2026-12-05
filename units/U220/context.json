@@ -1,0 +1,32 @@
+{
+  "uid": "U220",
+  "qualified_name": "search_submissions",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "short_file": "submission/domain/queries/submission.py",
+  "module_import": "pretalx.submission.domain.queries.submission",
+  "line_start": 91,
+  "line_end": 116,
+  "cc": 5,
+  "batch": "submission",
+  "signature": "def search_submissions(qs, query, *, can_view_speakers, fulltext=False)",
+  "decorators": [],
+  "docstring": "Free-text search over submissions.\n\nWith ``can_view_speakers=False`` the search honours anonymisation: redacted\nfields are matched against the anonymised value instead of the original.\nWith ``fulltext=True`` the search expands to abstract/description/notes/\ninternal_notes in addition to the per-permission default fields.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Q"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Q",
+    "_anonymised_search",
+    "search_speakers"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_queries_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U220_search_submissions"
+}

@@ -1,0 +1,42 @@
+{
+  "uid": "U111",
+  "qualified_name": "SubmissionInfoForm._prefill_initial",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 78,
+  "line_end": 94,
+  "cc": 10,
+  "batch": "submission",
+  "signature": "def _prefill_initial(self, initial, *, instance)",
+  "decorators": [],
+  "docstring": "Fill in defaults for fields whose value is otherwise ambiguous\nfor a fresh proposal: the submission type, track, and content\nlocale. Mutates ``initial`` in place.",
+  "enclosing_class": {
+    "name": "SubmissionInfoForm",
+    "bases": [
+      "CfPFormMixin",
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "access_code",
+    "event"
+  ],
+  "calls_made": [
+    "initial.get",
+    "self.access_code.submission_types.first",
+    "self.access_code.tracks.first"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U111_SubmissionInfoForm._prefill_initial"
+}

@@ -1,0 +1,46 @@
+{
+  "uid": "U374",
+  "qualified_name": "TableExportView.table_picker_form",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/exports.py",
+  "short_file": "orga/views/exports.py",
+  "module_import": "pretalx.orga.views.exports",
+  "line_start": 91,
+  "line_end": 94,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def table_picker_form(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableExportView",
+    "bases": [
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.common.forms.exports import TablePickerForm"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "export_table_choices",
+    "export_table_class"
+  ],
+  "calls_made": [
+    "TablePickerForm"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_exports.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U374_TableExportView.table_picker_form"
+}

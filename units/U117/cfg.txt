@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L270–287: supported = ( … if request.event:   đúng → 2   sai → 3
+2   L288: tzname = request.event.timezone   → 6
+3   L289: elif request.user.is_authenticated:   đúng → 4   sai → 5
+4   L290: tzname = request.user.timezone   → 6
+5   L292: tzname = settings.TIME_ZONE   → 6
+6   L293–294: timezone.activate(zoneinfo.ZoneInfo(tzname)) … request.timezone = tzname   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L287→L288 (Đúng)
+  2. L287→L289 (Sai)
+  3. L289→L290 (Đúng)
+  4. L289→L292 (Sai)

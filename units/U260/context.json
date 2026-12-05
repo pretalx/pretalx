@@ -1,0 +1,51 @@
+{
+  "uid": "U260",
+  "qualified_name": "QuestionViewSet.icon",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/question.py",
+  "short_file": "api/views/question.py",
+  "module_import": "pretalx.api.views.question",
+  "line_start": 138,
+  "line_end": 146,
+  "cc": 3,
+  "batch": "api_schedule",
+  "signature": "def icon(self, request, *args, **kwargs)",
+  "decorators": [
+    "action(detail=True, methods=['get'], permission_classes=[AllowAny], url_path='icon')"
+  ],
+  "docstring": "Returns the icon for this question as an SVG image if the question has an icon.",
+  "enclosing_class": {
+    "name": "QuestionViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import HttpResponse",
+    "from pretalx.submission.icons import PLATFORM_ICONS",
+    "from rest_framework.decorators import action",
+    "from rest_framework.permissions import AllowAny"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_object"
+  ],
+  "calls_made": [
+    "HttpResponse",
+    "action",
+    "self.get_object"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U260_QuestionViewSet.icon"
+}

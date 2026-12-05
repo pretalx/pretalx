@@ -1,0 +1,44 @@
+{
+  "uid": "U025",
+  "qualified_name": "missing_questions_for_speaker",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/question.py",
+  "short_file": "submission/domain/queries/question.py",
+  "module_import": "pretalx.submission.domain.queries.question",
+  "line_start": 137,
+  "line_end": 182,
+  "cc": 19,
+  "batch": "submission",
+  "signature": "def missing_questions_for_speaker(*, speaker, submissions, questions)",
+  "decorators": [],
+  "docstring": "Questions a speaker hasn't fully answered for submissions.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.submission.enums import QuestionTarget",
+    "from pretalx.submission.models import Answer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Answer.objects.filter",
+    "Answer.objects.filter(question__in=speaker_questions, speak…",
+    "Answer.objects.filter(question__in=submission_questions, su…",
+    "answers_by_pair.get",
+    "answers_by_question.get",
+    "list",
+    "missing.append",
+    "question_applies_to_any_submission",
+    "question_applies_to_submission",
+    "submissions.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_queries_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_queries_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U025_missing_questions_for_speaker"
+}

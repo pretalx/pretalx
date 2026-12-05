@@ -1,0 +1,57 @@
+{
+  "uid": "U062",
+  "qualified_name": "FormLoggingMixin.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 134,
+  "line_end": 168,
+  "cc": 13,
+  "batch": "common_views_mw",
+  "signature": "def form_valid(self, form, skip_logging=False)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FormLoggingMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_save_form",
+    "get_log_action",
+    "get_log_kwargs",
+    "messages",
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "form.has_changed",
+    "getattr",
+    "hasattr",
+    "messages.success",
+    "old_object.get_instance_data",
+    "self._save_form",
+    "self.get_log_action",
+    "self.get_log_kwargs",
+    "self.messages.get",
+    "self.object.__class__.objects.get",
+    "self.object.get_instance_data",
+    "self.object.log_action",
+    "super",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U062_FormLoggingMixin.form_valid"
+}

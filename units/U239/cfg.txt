@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L132–133: target_email = None … if user and not error:   đúng → 2   sai → 3
+2   L134: target_email = user.pending_email if kind == KIND_CHANGE else user.email   → 3
+3   L135–138: context = self.get_context_data( … return self.render_to_response(context)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L133→L134 (Đúng)
+  2. L133→L135 (Sai)

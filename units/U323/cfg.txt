@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L636: if request.POST.get("really"):   đúng → 2   sai → 3
+2   L637–640: deactivate_user(request.user) … return redirect(request.event.urls.base)   → EXIT
+3   L641–642: messages.error(request, _("Are you really su… … return redirect(request.event.urls.user + "?…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L636→L637 (Đúng)
+  2. L636→L641 (Sai)

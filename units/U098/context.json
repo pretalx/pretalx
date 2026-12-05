@@ -1,0 +1,46 @@
+{
+  "uid": "U098",
+  "qualified_name": "QuestionView.base_search_url",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 362,
+  "line_end": 381,
+  "cc": 11,
+  "batch": "orga_b",
+  "signature": "def base_search_url(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "self.request.GET.get"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U098_QuestionView.base_search_url"
+}

@@ -1,0 +1,79 @@
+{
+  "uid": "U046",
+  "qualified_name": "Command.handle",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/management/commands/shell.py",
+  "short_file": "common/management/commands/shell.py",
+  "module_import": "pretalx.common.management.commands.shell",
+  "line_start": 59,
+  "line_end": 141,
+  "cc": 15,
+  "batch": "common_misc",
+  "signature": "def handle(self, *args, **options)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Command",
+    "bases": [
+      "shell.Command"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django.db import connection",
+    "from django_scopes import scope",
+    "from django_scopes import scopes_disabled",
+    "from pathlib import Path",
+    "from pretalx.event.models import Event",
+    "import logging",
+    "import os",
+    "import sys",
+    "import tempfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "is_non_interactive",
+    "scoped_event",
+    "stdout",
+    "style"
+  ],
+  "calls_made": [
+    "Event.objects.filter",
+    "Event.objects.filter(slug__iexact=event_slug_str.strip()).f…",
+    "Path",
+    "event_slug_str.strip",
+    "f.write",
+    "logger.addHandler",
+    "logger.setLevel",
+    "logging.StreamHandler",
+    "logging.getLogger",
+    "options.get",
+    "options.pop",
+    "os.environ.get",
+    "repr",
+    "scope",
+    "scopes_disabled",
+    "self.is_non_interactive",
+    "self.stdout.write",
+    "self.style.ERROR",
+    "self.style.SUCCESS",
+    "startup_file.exists",
+    "startup_file.unlink",
+    "super",
+    "super().handle",
+    "suppress",
+    "sys.exit",
+    "tempfile.NamedTemporaryFile"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_shell.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_cmd_shell_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U046_Command.handle"
+}

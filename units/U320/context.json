@@ -1,0 +1,51 @@
+{
+  "uid": "U320",
+  "qualified_name": "SpeakerViewSet.get_serializer_context",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/speaker.py",
+  "short_file": "api/views/speaker.py",
+  "module_import": "pretalx.api.views.speaker",
+  "line_start": 117,
+  "line_end": 130,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def get_serializer_context(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "mixins.CreateModelMixin",
+      "mixins.RetrieveModelMixin",
+      "mixins.UpdateModelMixin",
+      "mixins.ListModelMixin",
+      "viewsets.GenericViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.submission.domain.queries.question import questions_for_user"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "request",
+    "submissions_for_user"
+  ],
+  "calls_made": [
+    "questions_for_user",
+    "self.request.user.has_perm",
+    "super",
+    "super().get_serializer_context"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U320_SpeakerViewSet.get_serializer_context"
+}

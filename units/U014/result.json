@@ -1,0 +1,131 @@
+{
+  "uid": "U014",
+  "qualified_name": "ScheduleData.data",
+  "source_file": "src/pretalx/schedule/interfaces/exporters.py",
+  "line_start": 65,
+  "line_end": 147,
+  "cc": 23,
+  "batch": "api_schedule",
+  "blackbox": {
+    "total": 16,
+    "passed": 14,
+    "xfail_nghi_loi": 2,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_interfaces_exporters.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U014-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-07",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-08",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-09",
+        "ky_thuat": "Biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau)"
+      },
+      {
+        "ma_tc": "U014-BB-10",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-11",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-12",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-13",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-14",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau)"
+      },
+      {
+        "ma_tc": "U014-BB-15",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U014-BB-16",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 26,
+    "edges": 36,
+    "vg": 12,
+    "c2_branches_covered": 22,
+    "c2_branches_total": 22,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_schedule_exporters_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U014_ScheduleData.data/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U014_ScheduleData.data/README.md"
+  }
+}

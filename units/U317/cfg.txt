@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L197: if self.action == "create":   đúng → 2   sai → 3
+2   L198: return AnswerOptionCreateSerializer   → EXIT
+3   L199: return self.serializer_class   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L197→L198 (Đúng)
+  2. L197→L199 (Sai)

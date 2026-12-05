@@ -1,0 +1,82 @@
+{
+  "uid": "U006",
+  "qualified_name": "ReviewTable.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 606,
+  "line_end": 709,
+  "cc": 27,
+  "batch": "orga_b",
+  "signature": "def __init__(self, *args, can_see_all_reviews=None, is_reviewer=None, can_view_speakers=None, can_accept_submissions=None, independent_categories=None, aggregate_method=None, request_user=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewTable",
+    "bases": [
+      "SubmissionValuesMixin",
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, can_see_all_reviews=None, is_reviewer=None, can_view_speakers=None, can_accept_submissions=None, independent_categories=None, aggregate_method=None, request_user=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.template.loader import render_to_string",
+    "from django.utils.safestring import mark_safe",
+    "from pretalx.common.tables import IndependentScoreColumn",
+    "from pretalx.common.tables import TemplateColumn",
+    "from pretalx.submission.enums import SubmissionStates",
+    "from pretalx.submission.models import Review"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "aggregate_method",
+    "can_accept_submissions",
+    "can_see_all_reviews",
+    "can_view_speakers",
+    "exclude",
+    "filterset",
+    "for_export",
+    "get_can_see_all_reviews",
+    "independent_categories",
+    "is_reviewer",
+    "request_user"
+  ],
+  "calls_made": [
+    "IndependentScoreColumn",
+    "Review.objects.filter",
+    "Review.objects.filter(user=user, submission__event=event).e…",
+    "TemplateColumn",
+    "bool",
+    "event.score_categories.filter",
+    "event.submissions.filter",
+    "event.submissions.filter(state=SubmissionStates.SUBMITTED).…",
+    "extra_columns.append",
+    "kwargs.get",
+    "kwargs.setdefault",
+    "kwargs.setdefault('extra_columns', []).extend",
+    "list",
+    "mark_safe",
+    "render_to_string",
+    "self.exclude.append",
+    "self.exclude.extend",
+    "self.filterset.is_set",
+    "self.get_can_see_all_reviews",
+    "super",
+    "super().__init__",
+    "user.has_perm"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U006_ReviewTable.__init__"
+}

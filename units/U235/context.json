@@ -1,0 +1,39 @@
+{
+  "uid": "U235",
+  "qualified_name": "task_generate_thumbnails",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/tasks.py",
+  "short_file": "common/tasks.py",
+  "module_import": "pretalx.common.tasks",
+  "line_start": 34,
+  "line_end": 51,
+  "cc": 4,
+  "batch": "common_misc",
+  "signature": "def task_generate_thumbnails(*, model: str, pk: int, field: str)",
+  "decorators": [
+    "app.task(name='pretalx.generate_thumbnails')"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django_scopes import scopes_disabled",
+    "from pretalx.celery_app import app"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "app.task",
+    "create_thumbnail",
+    "get_image_for_model",
+    "logger.exception",
+    "scopes_disabled"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tasks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U235_task_generate_thumbnails"
+}

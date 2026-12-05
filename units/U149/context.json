@@ -1,0 +1,42 @@
+{
+  "uid": "U149",
+  "qualified_name": "CfPFormMixin._update_cfp_texts",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 77,
+  "line_end": 90,
+  "cc": 7,
+  "batch": "cfp_agenda_person",
+  "signature": "def _update_cfp_texts(self, field_name)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPFormMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, field_configuration=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.common.templatetags.rich_text import rich_text"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "field_configuration",
+    "fields"
+  ],
+  "calls_made": [
+    "field_data.get",
+    "getattr",
+    "rich_text",
+    "self.field_configuration.get",
+    "self.fields.get",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U149_CfPFormMixin._update_cfp_texts"
+}

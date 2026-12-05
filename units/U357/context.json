@@ -1,0 +1,43 @@
+{
+  "uid": "U357",
+  "qualified_name": "ReviewAssignImportForm.clean_import_file",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/forms/review.py",
+  "short_file": "orga/forms/review.py",
+  "module_import": "pretalx.orga.forms.review",
+  "line_start": 243,
+  "line_end": 249,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def clean_import_file(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewAssignImportForm",
+    "bases": [
+      "DirectionForm"
+    ],
+    "init_signature": "def __init__(self, event, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "import json"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "JSON_ERROR_MESSAGE",
+    "cleaned_data"
+  ],
+  "calls_made": [
+    "forms.ValidationError",
+    "json.load"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_forms_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_forms_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U357_ReviewAssignImportForm.clean_import_file"
+}

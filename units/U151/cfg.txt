@@ -1,0 +1,24 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 11, E = 15, V(G) = 6)
+
+START → 1
+1   L43–45: obj = kwargs.pop("obj", None) … if not getattr(self, "instance", None):   đúng → 2   sai → 6
+2   L46: if obj:   đúng → 3   sai → 4
+3   L47: self.instance = obj   → 6
+4   L48: elif getattr(self, "obj", None):   đúng → 5   sai → 6
+5   L49: self.instance = self.obj   → 6
+6   L50: for field, path in self.Meta.json_fields.items():   lặp → 7   thoát vòng lặp → EXIT
+7   L51–52: data_dict = getattr(self.instance, path) or … … if field in data_dict:   đúng → 8   sai → 9
+8   L53: self.fields[field].initial = data_dict.get(field)   → 6
+9   L55–56: defaults = self.instance._meta.get_field(pat… … self.fields[field].initial = defaults.get(fi…   → 6
+
+Danh sách nhánh C2 cần phủ:
+  1. L45→L46 (Đúng)
+  2. L45→L50 (Sai)
+  3. L46→L47 (Đúng)
+  4. L46→L48 (Sai)
+  5. L48→L49 (Đúng)
+  6. L48→L50 (Sai)
+  7. L50→L51 (lặp)
+  8. L50→thoát hàm (thoát vòng lặp)
+  9. L52→L53 (Đúng)
+  10. L52→L55 (Sai)

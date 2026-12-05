@@ -1,0 +1,65 @@
+{
+  "uid": "U127",
+  "qualified_name": "SubmissionViewSet.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/submission.py",
+  "short_file": "api/views/submission.py",
+  "module_import": "pretalx.api.views.submission",
+  "line_start": 258,
+  "line_end": 295,
+  "cc": 8,
+  "batch": "api_schedule",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models import Prefetch",
+    "from pretalx.submission.domain.queries.submission import annotate_submission_signup_status",
+    "from pretalx.submission.domain.queries.submission import current_slots_prefetch",
+    "from pretalx.submission.domain.queries.submission import sorted_speakers_prefetch",
+    "from pretalx.submission.domain.queries.submission import submissions_for_user",
+    "from pretalx.submission.models import Answer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "answer_prefetches",
+    "can_change_submissions",
+    "event",
+    "expands_path",
+    "queryset",
+    "request"
+  ],
+  "calls_made": [
+    "Answer.objects.select_related",
+    "Prefetch",
+    "annotate_submission_signup_status",
+    "current_slots_prefetch",
+    "prefetches.append",
+    "queryset.prefetch_related",
+    "self.answer_prefetches",
+    "self.event.get_feature_flag",
+    "self.expands_path",
+    "sorted_speakers_prefetch",
+    "submissions_for_user",
+    "submissions_for_user(self.event, self.request.user).prefetc…"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U127_SubmissionViewSet.get_queryset"
+}

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L270–273: public_tags = self.context.get("public_tags"… … if public_tags:   đúng → 2   sai → 3
+2   L274: tags = [tag for tag in tags if tag.is_public]   → 3
+3   L275: if serializer := self.get_extra_flex_field("tags"):   đúng → 4   sai → 5
+4   L276: return serializer.to_representation(tags)   → EXIT
+5   L277: return [tag.pk for tag in tags]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L273→L274 (Đúng)
+  2. L273→L275 (Sai)
+  3. L275→L276 (Đúng)
+  4. L275→L277 (Sai)

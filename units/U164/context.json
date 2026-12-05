@@ -1,0 +1,65 @@
+{
+  "uid": "U164",
+  "qualified_name": "AsyncTaskProgressMixin._check_task_progress",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 719,
+  "line_end": 748,
+  "cc": 7,
+  "batch": "common_views_mw",
+  "signature": "def _check_task_progress(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AsyncTaskProgressMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.shortcuts import redirect",
+    "from django.shortcuts import render",
+    "from django_context_decorator import context",
+    "from pretalx.common.views.helpers import htmx_redirect"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_get_async_result",
+    "get_task_error_message",
+    "get_task_error_url",
+    "get_task_progress_template",
+    "get_task_progress_title",
+    "get_task_success_url",
+    "handle_task_success"
+  ],
+  "calls_made": [
+    "context.update",
+    "htmx_redirect",
+    "isinstance",
+    "messages.error",
+    "redirect",
+    "render",
+    "request.headers.get",
+    "result.ready",
+    "result.successful",
+    "self._get_async_result",
+    "self.get_task_error_message",
+    "self.get_task_error_url",
+    "self.get_task_progress_template",
+    "self.get_task_progress_title",
+    "self.get_task_success_url",
+    "self.handle_task_success"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U164_AsyncTaskProgressMixin._check_task_progress"
+}

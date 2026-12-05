@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L286–295: data = serializer.validated_data … case QuestionVariant.CHOICES:   khớp → 2   không khớp → 3
+2   L296: value = options[0] if options else None   → 8
+3   L297: case QuestionVariant.MULTIPLE:   khớp → 4   không khớp → 5
+4   L298: value = options   → 8
+5   L299: case QuestionVariant.FILE:   khớp → 6   không khớp → 7
+6   L300: value = data.get("answer_file") or data.get("answer")   → 8
+7   L301–302: case _: … value = data.get("answer")   → 8
+8   L304–315: existing = question.answers.filter( … if existing is None or old_value != new_valu…   đúng → 9   sai → EXIT
+9   L316–317: key = f"question-{question.pk}" … answer.log_parent.log_action(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L295→L296 (khớp)
+  2. L295→L297 (không khớp)
+  3. L297→L298 (khớp)
+  4. L297→L299 (không khớp)
+  5. L299→L300 (khớp)
+  6. L299→L301 (không khớp)
+  7. L315→L316 (Đúng)
+  8. L315→thoát hàm (Sai)

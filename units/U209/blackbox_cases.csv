@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U209-BB-01,U209,PretalxTable._is_model_field,src/pretalx/common/tables/table.py,Phân hoạch,Meta / Meta.model: P1; field_name: P1,Meta.model=Submission,'title',True,Đúng như kết quả mong đợi,Pass
+U209-BB-02,U209,PretalxTable._is_model_field,src/pretalx/common/tables/table.py,Phân hoạch,field_name: P2,Meta.model=Submission,'not_a_field',False,Đúng như kết quả mong đợi,Pass
+U209-BB-03,U209,PretalxTable._is_model_field,src/pretalx/common/tables/table.py,Phân hoạch,Meta / Meta.model: P2,lớp bảng không có Meta,'title',False,Đúng như kết quả mong đợi,Pass
+U209-BB-04,U209,PretalxTable._is_model_field,src/pretalx/common/tables/table.py,Phân hoạch,Meta / Meta.model: P3,Meta không có model,'title',False,Đúng như kết quả mong đợi,Pass

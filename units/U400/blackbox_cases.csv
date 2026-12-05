@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U400-BB-01,U400,can_view_reviewer_names,src/pretalx/submission/rules.py,Phân hoạch,active_review_phase: P1,không phase active,"(user, submission)",False,Đúng như kết quả mong đợi,Pass
+U400-BB-02,U400,can_view_reviewer_names,src/pretalx/submission/rules.py,Phân hoạch,active_review_phase: P2; can_see_reviewer_names: P1,phase can_see_reviewer_names=True,"(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U400-BB-03,U400,can_view_reviewer_names,src/pretalx/submission/rules.py,Phân hoạch,active_review_phase: P2; can_see_reviewer_names: P2,can_see_reviewer_names=False,"(user, submission)",False,Đúng như kết quả mong đợi,Pass

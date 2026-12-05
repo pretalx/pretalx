@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 8, V(G) = 3)
+
+START → 1
+1   L156: from pretalx.mail.domain.queue import bulk_create_drafts # noqa: PLC0415 -- leaf
+2   L160–166: template = MailTemplate.objects.with_scopes_… … if skip_queue:   đúng → 3   sai → 6
+3   L167: for mail in saved_mails:   lặp → 4   thoát vòng lặp → 6
+4   L168–169: try: … send_draft(mail)   → 3
+5   L170–171: except Exception: … logger.exception("Failed to send mail %d", m…   → 3
+6   L173: return {   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L166→L167 (Đúng)
+  2. L166→L173 (Sai)
+  3. L167→L168 (lặp)
+  4. L167→L173 (thoát vòng lặp)

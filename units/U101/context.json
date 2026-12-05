@@ -1,0 +1,34 @@
+{
+  "uid": "U101",
+  "qualified_name": "get_line_parts",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 111,
+  "line_end": 124,
+  "cc": 10,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_line_parts(start1, start2, end1, end2, run1, run2, fill_char)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.text.console import UD",
+    "from pretalx.common.text.console import get_separator"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "any",
+    "get_separator",
+    "map",
+    "result.append"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_ascii_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U101_get_line_parts"
+}

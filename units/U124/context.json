@@ -1,0 +1,46 @@
+{
+  "uid": "U124",
+  "qualified_name": "QuestionOrgaForm._get_pending_option_count",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/question.py",
+  "short_file": "submission/interfaces/forms/question.py",
+  "module_import": "pretalx.submission.interfaces.forms.question",
+  "line_start": 484,
+  "line_end": 496,
+  "cc": 9,
+  "batch": "submission",
+  "signature": "def _get_pending_option_count(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, option_formset=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "instance",
+    "option_formset"
+  ],
+  "calls_made": [
+    "len",
+    "option_data.get",
+    "self.cleaned_data.get",
+    "self.instance.options.count",
+    "self.option_formset.is_valid",
+    "sum"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U124_QuestionOrgaForm._get_pending_option_count"
+}

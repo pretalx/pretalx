@@ -1,0 +1,26 @@
+{
+  "uid": "U342",
+  "qualified_name": "_channel_luminance",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/ui.py",
+  "short_file": "common/ui.py",
+  "module_import": "pretalx.common.ui",
+  "line_start": 112,
+  "line_end": 113,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def _channel_luminance(c)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_ui_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U342__channel_luminance"
+}

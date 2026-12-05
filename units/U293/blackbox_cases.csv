@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U293-BB-01,U293,ReviewAssignment.form_type,src/pretalx/orga/views/review.py,Phân hoạch,GET['direction']: D1,"user orga có quyền event.update_event, GET /orga/event/<e>/reviews/assign/",?direction=reviewer,'reviewer',Đúng như kết quả mong đợi,Pass
+U293-BB-02,U293,ReviewAssignment.form_type,src/pretalx/orga/views/review.py,Phân hoạch,GET['direction']: D2,"user orga có quyền event.update_event, GET /orga/event/<e>/reviews/assign/",?direction=submission,'submission',Đúng như kết quả mong đợi,Pass
+U293-BB-03,U293,ReviewAssignment.form_type,src/pretalx/orga/views/review.py,Phân hoạch,GET['direction']: D3,"user orga có quyền event.update_event, GET /orga/event/<e>/reviews/assign/",không có tham số direction,'reviewer',Đúng như kết quả mong đợi,Pass
+U293-BB-04,U293,ReviewAssignment.form_type,src/pretalx/orga/views/review.py,Phân hoạch,GET['direction']: D4,"user orga có quyền event.update_event, GET /orga/event/<e>/reviews/assign/",?direction=,'reviewer',Đúng như kết quả mong đợi,Pass
+U293-BB-05,U293,ReviewAssignment.form_type,src/pretalx/orga/views/review.py,Phân hoạch,GET['direction']: D5,"user orga có quyền event.update_event, GET /orga/event/<e>/reviews/assign/",?direction=foo,'reviewer',Đúng như kết quả mong đợi,Pass

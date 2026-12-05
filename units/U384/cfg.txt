@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 4, V(G) = 2)
+
+START → 1
+1   L64: from pretalx.common.templatetags.rich_text import render_markdown # noqa: PLC0415 -- th…
+2   L66–68: result = render_markdown(value)[3:-4] # stri… … if result != value:   đúng → 3   sai → EXIT
+3   L69: raise ValidationError(_("Your username must not contain HTML or other markup."))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L68→L69 (Đúng)
+  2. L68→thoát hàm (Sai)

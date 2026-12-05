@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L293–302: kwargs.pop("event", None) … if not orga:   đúng → 2   sai → EXIT
+2   L303: del self.fields["keep_logged_in"]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L302→L303 (Đúng)
+  2. L302→thoát hàm (Sai)

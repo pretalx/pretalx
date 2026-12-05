@@ -1,0 +1,50 @@
+{
+  "uid": "U034",
+  "qualified_name": "etag_cache_page",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/cache.py",
+  "short_file": "common/views/cache.py",
+  "module_import": "pretalx.common.views.cache",
+  "line_start": 87,
+  "line_end": 137,
+  "cc": 17,
+  "batch": "common_views_mw",
+  "signature": "def etag_cache_page(timeout, *, cache_alias=None, key_prefix=None, server_timeout=None, request=None, request_args=None, request_kwargs=None, handler=None, headers=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.cache import caches",
+    "from django.http import HttpResponseNotModified",
+    "from django.utils.cache import get_cache_key",
+    "from django.utils.cache import learn_cache_key",
+    "from django.views.decorators.cache import cache_page"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "HttpResponseNotModified",
+    "cache.get",
+    "cache.set",
+    "cache_page",
+    "cache_page(timeout=server_timeout, cache=cache_alias, key_p…",
+    "callable",
+    "get_cache_key",
+    "get_etag",
+    "get_requested_etag",
+    "key_prefix",
+    "learn_cache_key",
+    "patched_response",
+    "should_cache"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_cache.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_cache_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U034_etag_cache_page"
+}

@@ -1,0 +1,41 @@
+{
+  "uid": "U073",
+  "qualified_name": "LogMixin.get_instance_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 128,
+  "line_end": 169,
+  "cc": 12,
+  "batch": "common_misc",
+  "signature": "def get_instance_data(self)",
+  "decorators": [],
+  "docstring": "Get a dictionary of field values for this instance.\n\nUsed for change tracking in log_action. Excludes auto-updated\nfields like timestamps and sensitive data.\nDoes not handle many-to-many fields.",
+  "enclosing_class": {
+    "name": "LogMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import models"
+  ],
+  "module_symbols_referenced": {
+    "SENSITIVE_KEYS": "SENSITIVE_KEYS = ['password', 'secret', 'api_key']"
+  },
+  "self_attributes_accessed": [
+    "_meta"
+  ],
+  "calls_made": [
+    "getattr",
+    "isinstance",
+    "serialize_log_value",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U073_LogMixin.get_instance_data"
+}

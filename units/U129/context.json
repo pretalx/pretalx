@@ -1,0 +1,41 @@
+{
+  "uid": "U129",
+  "qualified_name": "CfPFlow.update_field_config",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/flow.py",
+  "short_file": "cfp/flow/flow.py",
+  "module_import": "pretalx.cfp.flow.flow",
+  "line_start": 149,
+  "line_end": 168,
+  "cc": 8,
+  "batch": "cfp_agenda_person",
+  "signature": "def update_field_config(self, step_id, field_key, label=None, help_text=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPFlow",
+    "bases": [],
+    "init_signature": "def __init__(self, event)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_ensure_step_config",
+    "config",
+    "save_config"
+  ],
+  "calls_made": [
+    "f.get",
+    "fields.append",
+    "next",
+    "self._ensure_step_config",
+    "self.config.copy",
+    "self.save_config"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_flow_flow_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U129_CfPFlow.update_field_config"
+}

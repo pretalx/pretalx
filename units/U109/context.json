@@ -1,0 +1,34 @@
+{
+  "uid": "U109",
+  "qualified_name": "_resolve_fonts",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/interfaces/cards.py",
+  "short_file": "submission/interfaces/cards.py",
+  "module_import": "pretalx.submission.interfaces.cards",
+  "line_start": 165,
+  "line_end": 201,
+  "cc": 10,
+  "batch": "submission",
+  "signature": "def _resolve_fonts(event=None)",
+  "decorators": [],
+  "docstring": "Determine the reportlab font names to use for this event.\n\nReturns (heading_font_name, text_font_name, text_italic_font_name)\nfor use with reportlab ParagraphStyle fontName. Falls back to\nbuilt-in defaults when no event is given or no custom fonts are set.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.fonts import get_fonts"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_register_plugin_font",
+    "event.display_settings.get",
+    "get_fonts"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_cards.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_cards_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U109__resolve_fonts"
+}

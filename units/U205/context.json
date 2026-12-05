@@ -1,0 +1,44 @@
+{
+  "uid": "U205",
+  "qualified_name": "TableExport.config",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/models/exports.py",
+  "short_file": "common/models/exports.py",
+  "module_import": "pretalx.common.models.exports",
+  "line_start": 65,
+  "line_end": 73,
+  "cc": 5,
+  "batch": "common_misc",
+  "signature": "def config(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableExport",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "columns",
+    "filters",
+    "ordering",
+    "serializer",
+    "serializer_options",
+    "table"
+  ],
+  "calls_made": [
+    "dict",
+    "list"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U205_TableExport.config"
+}

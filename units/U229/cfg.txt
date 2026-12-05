@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L59: touched_paths = set()   → 2
+2   L60: for field, path in self.Meta.json_fields.items():   lặp → 3   thoát vòng lặp → 6
+3   L61: if field not in self.cleaned_data:   đúng → 4   sai → 5
+4   L62: continue   → 2
+5   L63–66: data_dict = getattr(self.instance, path, Non… … touched_paths.add(path)   → 2
+6   L67: return touched_paths   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L60→L61 (lặp)
+  2. L60→L67 (thoát vòng lặp)
+  3. L61→L62 (Đúng)
+  4. L61→L63 (Sai)

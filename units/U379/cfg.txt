@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L277–278: speaker = super().get_object() … if speaker.user_id:   đúng → 2   sai → 3
+2   L279: raise Http404   → EXIT
+3   L280: return speaker   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L278→L279 (Đúng)
+  2. L278→L280 (Sai)

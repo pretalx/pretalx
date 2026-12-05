@@ -1,0 +1,38 @@
+{
+  "uid": "U121",
+  "qualified_name": "filter_recipients",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/smtp.py",
+  "short_file": "mail/domain/smtp.py",
+  "module_import": "pretalx.mail.domain.smtp",
+  "line_start": 79,
+  "line_end": 99,
+  "cc": 9,
+  "batch": "mail_event",
+  "signature": "def filter_recipients(to)",
+  "decorators": [],
+  "docstring": "Normalize ``to`` into a list and drop empty / debug-domain addresses.\n\nDebug domains (localhost, example.org, example.com) are kept in DEBUG mode\nor when the locmem test backend is active, so dev / CI flows still observe\nthe messages.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {
+    "DEBUG_DOMAINS": "DEBUG_DOMAINS = ['localhost', 'example.org', 'example.com']"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "addr.endswith",
+    "any",
+    "isinstance",
+    "settings.MAILERS.get",
+    "settings.MAILERS.get('default', {}).get"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_smtp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_smtp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U121_filter_recipients"
+}

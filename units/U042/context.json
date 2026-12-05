@@ -1,0 +1,58 @@
+{
+  "uid": "U042",
+  "qualified_name": "CfPEditorMixin._build_field_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 975,
+  "line_end": 1026,
+  "cc": 16,
+  "batch": "orga_b",
+  "signature": "def _build_field_data(self, key, fields_config, step, form, auto_required)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPEditorMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from i18nfield.strings import LazyI18nString",
+    "from pretalx.common.templatetags.rich_text import rich_text",
+    "from pretalx.submission.models.cfp import default_fields"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "auto_hidden",
+    "request"
+  ],
+  "calls_made": [
+    "LazyI18nString",
+    "cfp.fields.get",
+    "custom_config.get",
+    "default_fields",
+    "default_fields().get",
+    "f.get",
+    "field_settings.get",
+    "get_field_label",
+    "getattr",
+    "getattr(form, 'default_values', {}).get",
+    "has_i18n_content",
+    "isinstance",
+    "next",
+    "rich_text",
+    "self.auto_hidden.get",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U042_CfPEditorMixin._build_field_data"
+}

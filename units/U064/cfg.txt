@@ -1,0 +1,34 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+
+START → 1
+1   L416–419: form.instance.event = self.request.event … if form.cleaned_data.get("variant") in ("cho…   đúng → 2   sai → 8
+2   L420–426: changed_options = [ … if form.cleaned_data.get("options") and chan…   đúng → 3   sai → 4
+3   L427–433: messages.error( … return self.form_invalid(form)   → EXIT
+4   L434: if not form.cleaned_data.get("options"):   đúng → 5   sai → 8
+5   L435: if not self.formset.is_valid():   đúng → 6   sai → 7
+6   L436: return self.form_invalid(form)   → EXIT
+7   L437: save_options = True   → 8
+8   L439–440: old_data = {} … if not created:   sai → 10   đúng → 9
+9   L441–444: old_obj = self.request.event.questions(manag… … old_data = old_obj.get_instance_data()   → 10
+10  L446–448: result = super().form_valid(form, skip_loggi… … if save_options:   đúng → 11   sai → 12
+11  L449: save_related_formset(self.formset, parent=self.object, fk_field="question")   → 12
+12  L451: if created:   đúng → 13   sai → 14
+13  L452: form.instance.log_action(".create", person=self.request.user, orga=True)   → 15
+14  L454: form.instance.log_action(   → 15
+15  L462: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L419→L420 (Đúng)
+  2. L419→L439 (Sai)
+  3. L426→L427 (Đúng)
+  4. L426→L434 (Sai)
+  5. L434→L435 (Đúng)
+  6. L434→L439 (Sai)
+  7. L435→L436 (Đúng)
+  8. L435→L437 (Sai)
+  9. L440→L441 (Đúng)
+  10. L440→L446 (Sai)
+  11. L448→L449 (Đúng)
+  12. L448→L451 (Sai)
+  13. L451→L452 (Đúng)
+  14. L451→L454 (Sai)

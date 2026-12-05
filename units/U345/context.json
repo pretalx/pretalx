@@ -1,0 +1,45 @@
+{
+  "uid": "U345",
+  "qualified_name": "CRUDView.get_back_button",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 540,
+  "line_end": 541,
+  "cc": 2,
+  "batch": "common_views_mw",
+  "signature": "def get_back_button(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CRUDView",
+    "bases": [
+      "ConfirmDialogMixin",
+      "PaginationMixin",
+      "FormLoggingMixin",
+      "Filterable",
+      "HistoryTabMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.ui import back_button"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "next_url",
+    "reverse"
+  ],
+  "calls_made": [
+    "back_button",
+    "self.reverse"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U345_CRUDView.get_back_button"
+}

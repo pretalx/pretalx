@@ -1,0 +1,30 @@
+{
+  "uid": "U390",
+  "qualified_name": "talks_for_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "short_file": "submission/domain/queries/submission.py",
+  "module_import": "pretalx.submission.domain.queries.submission",
+  "line_start": 178,
+  "line_end": 185,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def talks_for_event(event)",
+  "decorators": [],
+  "docstring": "Submissions that have a slot in ``event``'s current released schedule.\n\nReturns an empty queryset before the first schedule release.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "event.submissions.none",
+    "talks_for_schedule",
+    "talks_for_schedule(event.current_schedule).with_sorted_spea…"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_queries_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U390_talks_for_event"
+}

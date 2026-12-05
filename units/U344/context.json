@@ -1,0 +1,48 @@
+{
+  "uid": "U344",
+  "qualified_name": "CRUDView.permission_object",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 520,
+  "line_end": 523,
+  "cc": 2,
+  "batch": "common_views_mw",
+  "signature": "def permission_object(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CRUDView",
+    "bases": [
+      "ConfirmDialogMixin",
+      "PaginationMixin",
+      "FormLoggingMixin",
+      "Filterable",
+      "HistoryTabMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_generic_permission_object",
+    "get_permission_object",
+    "is_generic"
+  ],
+  "calls_made": [
+    "self.get_generic_permission_object",
+    "self.get_permission_object"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U344_CRUDView.permission_object"
+}

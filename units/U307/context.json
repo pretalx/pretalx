@@ -1,0 +1,34 @@
+{
+  "uid": "U307",
+  "qualified_name": "_build_boolean",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/interfaces/forms/question.py",
+  "short_file": "submission/interfaces/forms/question.py",
+  "module_import": "pretalx.submission.interfaces.forms.question",
+  "line_start": 70,
+  "line_end": 78,
+  "cc": 3,
+  "batch": "submission",
+  "signature": "def _build_boolean(*, question, initial, help_text, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django import forms"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "bool",
+    "forms.BooleanField",
+    "forms.CheckboxInput"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U307__build_boolean"
+}

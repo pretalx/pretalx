@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L66–68: gs = GlobalSettings() … if not gs.settings.update_check_enabled:   đúng → 2   sai → 3
+2   L69: return   → EXIT
+3   L71: if not gs.settings.update_check_id:   đúng → 4   sai → 5
+4   L72: gs.settings.set("update_check_id", uuid.uuid4().hex)   → 5
+5   L74: if "runserver" in sys.argv or "devserver" in sys.argv:   đúng → 6   sai → 7
+6   L75–77: gs.settings.set("update_check_last", now()) … return   → EXIT
+7   L79–107: check_payload = { … if response.status != 200:   sai → 10   đúng → 9
+8   L101–104: except urllib3.exceptions.HTTPError: … return   → EXIT
+9   L108–109: gs.settings.set("update_check_result", {"err… … return   → EXIT
+10  L111–116: rdata = response.json() … if update_available and rdata != gs.settings…   đúng → 11   sai → 12
+11  L117: send_update_notification_email()   → 12
+12  L118: gs.settings.set("update_check_result", rdata)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L68→L69 (Đúng)
+  2. L68→L71 (Sai)
+  3. L71→L72 (Đúng)
+  4. L71→L74 (Sai)
+  5. L74→L75 (Đúng)
+  6. L74→L79 (Sai)
+  7. L107→L108 (Đúng)
+  8. L107→L111 (Sai)
+  9. L116→L117 (Đúng)
+  10. L116→L118 (Sai)

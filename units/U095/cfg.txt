@@ -1,0 +1,35 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 16, E = 23, V(G) = 9)
+
+START → 1
+1   L28: for index, char in enumerate(text):   thoát vòng lặp → 14   lặp → 2
+2   L29: if char == "\n":   đúng → 3   sai → 4
+3   L30: state = _STATE_TEXT   → 1
+4   L31: elif state == _STATE_CODE:   đúng → 5   sai → 7
+5   L32: if char == "`":   sai → 1   đúng → 6
+6   L33: state = _STATE_TEXT   → 1
+7   L34: elif state == _STATE_LINK_TARGET:   sai → 10   đúng → 8
+8   L35: if char == ")":   sai → 1   đúng → 9
+9   L36: state = _STATE_TEXT   → 1
+10  L37: elif char == "`":   đúng → 11   sai → 12
+11  L38: state = _STATE_CODE   → 1
+12  L39: elif char == "(" and index and text[index - 1] == "]":   sai → 1   đúng → 13
+13  L40: state = _STATE_LINK_TARGET   → 1
+14  L41: return state   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L28→L29 (lặp)
+  2. L28→L41 (thoát vòng lặp)
+  3. L29→L30 (Đúng)
+  4. L29→L31 (Sai)
+  5. L31→L32 (Đúng)
+  6. L31→L34 (Sai)
+  7. L32→L28 (Sai)
+  8. L32→L33 (Đúng)
+  9. L34→L35 (Đúng)
+  10. L34→L37 (Sai)
+  11. L35→L28 (Sai)
+  12. L35→L36 (Đúng)
+  13. L37→L38 (Đúng)
+  14. L37→L39 (Sai)
+  15. L39→L28 (Sai)
+  16. L39→L40 (Đúng)

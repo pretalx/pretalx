@@ -1,0 +1,168 @@
+# 1. NHIỆM VỤ
+
+Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **một hàm hoặc phương thức Python** (gọi là **unit**) ở mục 3 và viết **bảng đặc tả hành vi** cho unit đó.
+
+- Dự án: **pretalx** (hệ thống quản lý hội nghị viết bằng Python và Django).
+- Dự án không có sẵn tài liệu mô tả chi tiết cho từng hàm. Bạn cần đọc mã nguồn để rút ra **unit làm gì** (với đầu vào nào thì cho ra kết quả nào), **không** kể lại từng câu lệnh bên trong.
+
+---
+
+# 2. KHÁI NIỆM VÀ QUY ƯỚC
+
+- **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
+- **Đầu vào (Input)**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Đầu vào không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
+  - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
+  - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
+  - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
+  - `cấu hình`: thiết lập hoặc cờ bật/tắt tính năng của sự kiện.
+  - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
+  - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
+- **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
+- **Đầu ra (Output)**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Đầu vào, gồm:
+  - Giá trị hàm trả về.
+  - Lỗi (ngoại lệ) được ném ra (ghi rõ tên lỗi, ví dụ `ValidationError`, `Http404`, `KeyError`).
+  - Thay đổi dữ liệu bên ngoài (ghi vào cơ sở dữ liệu, sửa thuộc tính, gửi email).
+- **Thứ tự ưu tiên**: các dòng trong bảng Đầu ra phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
+- **Ký hiệu thống nhất**:
+  - `"rỗng"`: các giá trị mang nghĩa trống hoặc sai giống nhau khi unit kiểm tra (`None`, `""`, `[]`, `0`).
+  - `"—"`: không áp dụng hoặc không cần tách thêm.
+  - Rút gọn thông báo dài bằng `"…"` khi phần sau không làm đổi kết quả phân biệt.
+
+---
+
+# 3. ĐẦU VÀO
+
+## 3.1. Thông tin unit
+- Mã unit: `U016`
+- Tên unit: `TablePreferencesForm.__init__`
+- Loại: `hàm khởi tạo (__init__)`
+- Vị trí: `src/pretalx/common/forms/tables.py`, dòng `25`–`90` · Độ phức tạp (CC): `21`
+
+## 3.2. Mã nguồn unit (giữ nguyên số dòng)
+```python
+  25 |     def __init__(
+  26 |         self, *args, table=None, export=False, selected=None, ordering=None, **kwargs
+  27 |     ):
+  28 |         if not table:
+  29 |             raise ValueError("No table provided to TablePreferencesForm")
+  30 | 
+  31 |         super().__init__(*args, **kwargs)
+  32 | 
+  33 |         self.table = table
+  34 |         self.export = export
+  35 |         self.shown_columns = []
+  36 |         self.hidden_columns = []
+  37 |         self.sort_choices = []
+  38 |         numeric = {}
+  39 | 
+  40 |         canonical = {
+  41 |             name: order for order, name in enumerate(table.canonical_column_names)
+  42 |         }
+  43 | 
+  44 |         for name, column in table.columns.items():
+  45 |             if not self._is_configurable(name, column):
+  46 |                 continue
+  47 |             entry = {
+  48 |                 "name": name,
+  49 |                 "label": str(column.verbose_name),
+  50 |                 "order": canonical[name],
+  51 |             }
+  52 |             shown = name in selected if selected is not None else column.visible
+  53 |             if shown:
+  54 |                 self.shown_columns.append(entry)
+  55 |             else:
+  56 |                 self.hidden_columns.append(entry)
+  57 |             if column.orderable:
+  58 |                 numeric[name] = is_numeric_column(column)
+  59 |                 self.sort_choices.append({**entry, "numeric": numeric[name]})
+  60 | 
+  61 |         if selected is not None:
+  62 |             position = {name: index for index, name in enumerate(selected)}
+  63 |             self.shown_columns.sort(key=lambda column: position[column["name"]])
+  64 |         self.hidden_columns.sort(key=lambda column: column["order"])
+  65 |         self.sort_choices.sort(key=lambda choice: choice["label"])
+  66 |         if ordering is None:
+  67 |             levels = table.current_ordering
+  68 |         else:
+  69 |             levels = [
+  70 |                 {
+  71 |                     "column": field.removeprefix("-"),
+  72 |                     "direction": "desc" if field.startswith("-") else "asc",
+  73 |                 }
+  74 |                 for field in ordering
+  75 |             ]
+  76 |         self.sort_levels = [
+  77 |             {**level, "numeric": numeric[level["column"]]}
+  78 |             for level in levels
+  79 |             if level["column"] in numeric
+  80 |         ][:MAX_SORT_LEVELS]
+  81 | 
+  82 |         known = {
+  83 |             column["name"] for column in (*self.shown_columns, *self.hidden_columns)
+  84 |         }
+  85 |         defaults = (
+  86 |             getattr(table, "default_columns", None)
+  87 |             or getattr(getattr(table, "Meta", None), "fields", None)
+  88 |             or [column["name"] for column in self.shown_columns]
+  89 |         )
+  90 |         self.default_columns = [name for name in defaults if name in known]
+```
+
+## 3.3. Ngữ cảnh liên quan đã trích lọc tự động
+- Chữ ký: `def __init__(self, *args, table=None, export=False, selected=None, ordering=None, **kwargs)`
+- Đường dẫn import: `pretalx.common.forms.tables`
+- Thuộc lớp: `TablePreferencesForm(forms.Form)`
+- Hàm khởi tạo của lớp: `def __init__(self, *args, table=None, export=False, selected=None, ordering=None, **kwargs)`
+- Thuộc tính `self` được đọc/gán: `self._is_configurable`, `self.default_columns`, `self.export`, `self.hidden_columns`, `self.shown_columns`, `self.sort_choices`, `self.sort_levels`, `self.table`
+- Hàm/phương thức được gọi: `ValueError`, `enumerate`, `field.removeprefix`, `field.startswith`, `getattr`, `is_numeric_column`, `self._is_configurable`, `self.hidden_columns.append`, `self.hidden_columns.sort`, `self.shown_columns.append`, `self.shown_columns.sort`, `self.sort_choices.append`, `self.sort_choices.sort`, `str`, `super`, `super().__init__`, `table.columns.items`
+- Phụ thuộc môi trường: Ngôn ngữ / chuỗi dịch (translation)
+
+---
+
+# 4. YÊU CẦU ĐỐI VỚI ĐẶC TẢ
+
+1. Mô tả **unit làm gì**, tuyệt đối **không** nhắc tới số dòng lệnh, tên biến tạm bên trong hàm, hay câu lệnh `if`/`else`.
+2. Liệt kê **đầy đủ** mọi dữ liệu unit đọc vào trong bảng **Input**, không bỏ sót dữ liệu lấy từ `self`, `DB`, `cấu hình` hay `môi trường`.
+3. Mỗi dòng ở bảng **Output** phải rõ điều kiện và rõ kết quả; không viết chung chung như *"xử lý bình thường"* hay *"tùy trường hợp"*.
+4. Nếu khi đọc mã phát hiện **điểm bất thường nghi ngờ có lỗi** (ví dụ: không kiểm tra giá trị `None`, có thể văng lỗi `KeyError`/`TypeError`, hoặc xử lý trái với thông báo mô tả), ghi rõ vào mục **Ghi chú**.
+5. Viết tiếng Việt rõ ràng, mạch lạc; giữ nguyên tên biến/trường/lỗi của Python trong cặp dấu `` `...` ``.
+
+---
+
+# 5. CÁC BƯỚC THỰC HIỆN
+
+1. Đọc chữ ký hàm, toàn bộ mã nguồn ở mục 3.2 và ngữ cảnh ở mục 3.3.
+2. Ghi lại mọi nguồn dữ liệu unit đọc vào để lập bảng **Input** và chia rõ miền giá trị của từng nguồn.
+3. Lần theo logic từ trên xuống dưới để lập bảng **Output** gồm từng điều kiện và kết quả tương ứng theo đúng thứ tự ưu tiên.
+4. Kiểm tra lại xem còn tổ hợp đầu vào nào bị sót hoặc trùng lặp không; ghi các lưu ý hoặc lỗi nghi ngờ vào mục **Ghi chú**.
+
+---
+
+# 6. KẾT QUẢ CẦN TRẢ VỀ
+
+Trình bày đúng mẫu sau:
+
+### U016 `TablePreferencesForm.__init__`
+`common/forms/tables.py:25-90` · hàm khởi tạo (__init__) · CC 21
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+**Output**: <kiểu trả về hoặc mô tả ngắn>
+
+| Điều kiện | Kết quả |
+|---|---|
+| ... | ... |
+
+**Ghi chú** (chỉ ghi nếu có điểm bất thường / điều kiện đầu vào bắt buộc / tác dụng phụ):
+- ...
+
+---
+
+# 7. LƯU Ý
+
+- Chỉ suy luận từ mã nguồn và ngữ cảnh được cấp ở mục 3; không tự đoán thêm chức năng không có trong mã.
+- Không tham khảo hoặc nhắc tới bộ test có sẵn của dự án (`src/tests/`).

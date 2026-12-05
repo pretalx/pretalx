@@ -1,0 +1,40 @@
+{
+  "uid": "U331",
+  "qualified_name": "ActivityLog.json_data",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/models/log.py",
+  "short_file": "common/models/log.py",
+  "module_import": "pretalx.common.models.log",
+  "line_start": 62,
+  "line_end": 64,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def json_data(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActivityLog",
+    "bases": [
+      "models.Model"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "data"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_models_log.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_log_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U331_ActivityLog.json_data"
+}

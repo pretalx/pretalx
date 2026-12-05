@@ -1,0 +1,49 @@
+{
+  "uid": "U387",
+  "qualified_name": "Schedule.previous_schedule",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/schedule/models/schedule.py",
+  "short_file": "schedule/models/schedule.py",
+  "module_import": "pretalx.schedule.models.schedule",
+  "line_start": 114,
+  "line_end": 118,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def previous_schedule(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Schedule",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "pk",
+    "published"
+  ],
+  "calls_made": [
+    "queryset.filter",
+    "queryset.order_by",
+    "queryset.order_by('-published').first",
+    "self.event.schedules.exclude"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_models_schedule.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_models_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U387_Schedule.previous_schedule"
+}

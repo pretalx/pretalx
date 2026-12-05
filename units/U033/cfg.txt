@@ -1,0 +1,49 @@
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 24, E = 34, V(G) = 12)
+
+START → 1
+1   L453: if not ordering:   đúng → 2   sai → 3
+2   L454: return queryset   → EXIT
+3   L456: order_by_fields = []   → 4
+4   L457: for field in ordering:   thoát vòng lặp → 20   lặp → 5
+5   L458–460: descending = field.startswith("-") … if column_name not in self.columns:   đúng → 6   sai → 7
+6   L461: continue   → 4
+7   L463–467: bound_column = self.columns[column_name] … if (   đúng → 8   sai → 9
+8   L471–474: queryset, order_keys = column.apply_function… … order_by_fields.extend(order_keys)   → 4
+9   L476: elif hasattr(column, "apply_custom_ordering"):   đúng → 10   sai → 11
+10  L477–480: queryset, order_keys = column.apply_custom_o… … order_by_fields.extend(order_keys)   → 4
+11  L481: elif bound_column.order_by:   đúng → 12   sai → 18
+12  L482: for accessor in bound_column.order_by:   lặp → 13   thoát vòng lặp → 4
+13  L483–484: accessor_str = str(accessor) … if descending and not accessor_str.startswit…   đúng → 14   sai → 15
+14  L485: order_by_fields.append(f"-{accessor_str}")   → 12
+15  L486: elif not descending and accessor_str.startswith("-"):   đúng → 16   sai → 17
+16  L487: order_by_fields.append(accessor_str[1:])   → 12
+17  L489: order_by_fields.append(accessor_str)   → 12
+18  L490: elif self._is_model_field(column_name):   đúng → 19   sai → 4
+19  L491–492: order_key = f"-{column_name}" if descending … … order_by_fields.append(order_key)   → 4
+20  L495: if order_by_fields:   đúng → 21   sai → 22
+21  L498–499: order_by_fields.append("pk") … queryset = queryset.order_by(*order_by_field…   → 22
+22  L501: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L453→L454 (Đúng)
+  2. L453→L456 (Sai)
+  3. L457→L458 (lặp)
+  4. L457→L495 (thoát vòng lặp)
+  5. L460→L461 (Đúng)
+  6. L460→L463 (Sai)
+  7. L467→L471 (Đúng)
+  8. L467→L476 (Sai)
+  9. L476→L477 (Đúng)
+  10. L476→L481 (Sai)
+  11. L481→L482 (Đúng)
+  12. L481→L490 (Sai)
+  13. L482→L457 (thoát vòng lặp)
+  14. L482→L483 (lặp)
+  15. L484→L485 (Đúng)
+  16. L484→L486 (Sai)
+  17. L486→L487 (Đúng)
+  18. L486→L489 (Sai)
+  19. L490→L457 (Sai)
+  20. L490→L491 (Đúng)
+  21. L495→L498 (Đúng)
+  22. L495→L501 (Sai)

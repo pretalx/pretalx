@@ -1,0 +1,128 @@
+# 1. NHIỆM VỤ
+
+Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **một hàm hoặc phương thức Python** (gọi là **unit**) ở mục 3 và viết **bảng đặc tả hành vi** cho unit đó.
+
+- Dự án: **pretalx** (hệ thống quản lý hội nghị viết bằng Python và Django).
+- Dự án không có sẵn tài liệu mô tả chi tiết cho từng hàm. Bạn cần đọc mã nguồn để rút ra **unit làm gì** (với đầu vào nào thì cho ra kết quả nào), **không** kể lại từng câu lệnh bên trong.
+
+---
+
+# 2. KHÁI NIỆM VÀ QUY ƯỚC
+
+- **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
+- **Đầu vào (Input)**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Đầu vào không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
+  - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
+  - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
+  - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
+  - `cấu hình`: thiết lập hoặc cờ bật/tắt tính năng của sự kiện.
+  - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
+  - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
+- **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
+- **Đầu ra (Output)**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Đầu vào, gồm:
+  - Giá trị hàm trả về.
+  - Lỗi (ngoại lệ) được ném ra (ghi rõ tên lỗi, ví dụ `ValidationError`, `Http404`, `KeyError`).
+  - Thay đổi dữ liệu bên ngoài (ghi vào cơ sở dữ liệu, sửa thuộc tính, gửi email).
+- **Thứ tự ưu tiên**: các dòng trong bảng Đầu ra phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
+- **Ký hiệu thống nhất**:
+  - `"rỗng"`: các giá trị mang nghĩa trống hoặc sai giống nhau khi unit kiểm tra (`None`, `""`, `[]`, `0`).
+  - `"—"`: không áp dụng hoặc không cần tách thêm.
+  - Rút gọn thông báo dài bằng `"…"` khi phần sau không làm đổi kết quả phân biệt.
+
+---
+
+# 3. ĐẦU VÀO
+
+## 3.1. Thông tin unit
+- Mã unit: `U353`
+- Tên unit: `render_template_to_mail`
+- Loại: `hàm`
+- Vị trí: `src/pretalx/mail/domain/render.py`, dòng `119`–`148` · Độ phức tạp (CC): `2`
+
+## 3.2. Mã nguồn unit (giữ nguyên số dòng)
+```python
+ 119 | def render_template_to_mail(
+ 120 |     template, *, locale=None, safe_extra_context=None, context_kwargs=None
+ 121 | ):
+ 122 |     """The canonical, safe way to construct QueuedMail objects from a
+ 123 |     persisted :class:`MailTemplate`. Returns an unsaved
+ 124 |     :class:`QueuedMail` with ``to`` / ``to_speakers`` unset; the caller picks
+ 125 |     :func:`~pretalx.mail.domain.queue.save_draft`,
+ 126 |     :func:`~pretalx.mail.domain.send.send_draft`, or
+ 127 |     :func:`~pretalx.mail.domain.send.send_transient` next.
+ 128 | 
+ 129 |     For ad-hoc content not backed by a saved template (system mails,
+ 130 |     on-the-fly invitations), use :func:`render_to_mail` directly.
+ 131 |     """
+ 132 |     if template._state.adding:
+ 133 |         raise ValueError(
+ 134 |             "render_template_to_mail requires a saved MailTemplate; "
+ 135 |             "use render_to_mail for ad-hoc subject/text strings."
+ 136 |         )
+ 137 |     mail = render_to_mail(
+ 138 |         subject_template=template.subject,
+ 139 |         text_template=template.text,
+ 140 |         event=template.event,
+ 141 |         locale=locale,
+ 142 |         safe_extra_context=safe_extra_context,
+ 143 |         context_kwargs=context_kwargs,
+ 144 |     )
+ 145 |     mail.template = template
+ 146 |     mail.reply_to = template.reply_to
+ 147 |     mail.bcc = template.bcc
+ 148 |     return mail
+```
+
+## 3.3. Ngữ cảnh liên quan đã trích lọc tự động
+- Chữ ký: `def render_template_to_mail(template, *, locale=None, safe_extra_context=None, context_kwargs=None)`
+- Đường dẫn import: `pretalx.mail.domain.render`
+- Hàm/phương thức được gọi: `ValueError`, `render_to_mail`
+
+---
+
+# 4. YÊU CẦU ĐỐI VỚI ĐẶC TẢ
+
+1. Mô tả **unit làm gì**, tuyệt đối **không** nhắc tới số dòng lệnh, tên biến tạm bên trong hàm, hay câu lệnh `if`/`else`.
+2. Liệt kê **đầy đủ** mọi dữ liệu unit đọc vào trong bảng **Input**, không bỏ sót dữ liệu lấy từ `self`, `DB`, `cấu hình` hay `môi trường`.
+3. Mỗi dòng ở bảng **Output** phải rõ điều kiện và rõ kết quả; không viết chung chung như *"xử lý bình thường"* hay *"tùy trường hợp"*.
+4. Nếu khi đọc mã phát hiện **điểm bất thường nghi ngờ có lỗi** (ví dụ: không kiểm tra giá trị `None`, có thể văng lỗi `KeyError`/`TypeError`, hoặc xử lý trái với thông báo mô tả), ghi rõ vào mục **Ghi chú**.
+5. Viết tiếng Việt rõ ràng, mạch lạc; giữ nguyên tên biến/trường/lỗi của Python trong cặp dấu `` `...` ``.
+
+---
+
+# 5. CÁC BƯỚC THỰC HIỆN
+
+1. Đọc chữ ký hàm, toàn bộ mã nguồn ở mục 3.2 và ngữ cảnh ở mục 3.3.
+2. Ghi lại mọi nguồn dữ liệu unit đọc vào để lập bảng **Input** và chia rõ miền giá trị của từng nguồn.
+3. Lần theo logic từ trên xuống dưới để lập bảng **Output** gồm từng điều kiện và kết quả tương ứng theo đúng thứ tự ưu tiên.
+4. Kiểm tra lại xem còn tổ hợp đầu vào nào bị sót hoặc trùng lặp không; ghi các lưu ý hoặc lỗi nghi ngờ vào mục **Ghi chú**.
+
+---
+
+# 6. KẾT QUẢ CẦN TRẢ VỀ
+
+Trình bày đúng mẫu sau:
+
+### U353 `render_template_to_mail`
+`mail/domain/render.py:119-148` · hàm · CC 2
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+**Output**: <kiểu trả về hoặc mô tả ngắn>
+
+| Điều kiện | Kết quả |
+|---|---|
+| ... | ... |
+
+**Ghi chú** (chỉ ghi nếu có điểm bất thường / điều kiện đầu vào bắt buộc / tác dụng phụ):
+- ...
+
+---
+
+# 7. LƯU Ý
+
+- Chỉ suy luận từ mã nguồn và ngữ cảnh được cấp ở mục 3; không tự đoán thêm chức năng không có trong mã.
+- Không tham khảo hoặc nhắc tới bộ test có sẵn của dự án (`src/tests/`).

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L456: if self.next_url:   đúng → 2   sai → 3
+2   L457: return self.next_url   → EXIT
+3   L458: if self.action == "delete" or self.detail_is_update:   đúng → 4   sai → 5
+4   L459: return self.reverse("list")   → EXIT
+5   L460: return self.reverse("detail", instance=self.object)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L456→L457 (Đúng)
+  2. L456→L458 (Sai)
+  3. L458→L459 (Đúng)
+  4. L458→L460 (Sai)

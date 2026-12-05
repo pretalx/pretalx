@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L575–583: try: … if not isinstance(rawdata, dict):   đúng → 3   sai → 4
+2   L577–578: except ValueError as e: … raise ValidationError(   → EXIT
+3   L584: raise ValidationError(   → EXIT
+4   L589–590: availabilities = rawdata.get("availabilities… … if not isinstance(availabilities, list):   đúng → 5   sai → 6
+5   L591: raise ValidationError(   → EXIT
+6   L598: return availabilities   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L583→L584 (Đúng)
+  2. L583→L589 (Sai)
+  3. L590→L591 (Đúng)
+  4. L590→L598 (Sai)

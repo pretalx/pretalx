@@ -1,0 +1,59 @@
+{
+  "uid": "U153",
+  "qualified_name": "TemplateColumn.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 174,
+  "line_end": 216,
+  "cc": 7,
+  "batch": "common_tables_forms",
+  "signature": "def render(self, record, table, value, bound_column, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TemplateColumn",
+    "bases": [
+      "ExportFlagMixin",
+      "tables.TemplateColumn"
+    ],
+    "init_signature": "def __init__(self, *args, template_context=None, placeholder=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.template import Context",
+    "from django.template import Template"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "context_object_name",
+    "extra_context",
+    "placeholder",
+    "template_code",
+    "template_context",
+    "template_name"
+  ],
+  "calls_made": [
+    "Context",
+    "Template",
+    "Template(self.template_code).render",
+    "_cached_template",
+    "_cached_template(self.template_name).template.render",
+    "additional_context.update",
+    "callable",
+    "context.update",
+    "context_value",
+    "getattr",
+    "isinstance",
+    "result.strip",
+    "self.template_context.items"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U153_TemplateColumn.render"
+}

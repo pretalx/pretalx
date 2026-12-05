@@ -1,0 +1,43 @@
+{
+  "uid": "U241",
+  "qualified_name": "MailContext.render_placeholder",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/domain/context.py",
+  "short_file": "mail/domain/context.py",
+  "module_import": "pretalx.mail.domain.context",
+  "line_start": 54,
+  "line_end": 67,
+  "cc": 4,
+  "batch": "mail_event",
+  "signature": "def render_placeholder(self, placeholder)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailContext",
+    "bases": [
+      "SafeFormatter"
+    ],
+    "init_signature": "def __init__(self, *, context_args, placeholders, values)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import FieldFetchBlocked",
+    "from django.db import DatabaseError",
+    "from pretalx.common.exceptions import MailPlaceholderError"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cache",
+    "context_args"
+  ],
+  "calls_made": [
+    "MailPlaceholderError",
+    "placeholder.render",
+    "type"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_context_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U241_MailContext.render_placeholder"
+}

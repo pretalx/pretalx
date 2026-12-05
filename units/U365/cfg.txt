@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L286: if not record.accepted_submission_count:   đúng → 2   sai → 3
+2   L287: return None   → EXIT
+3   L288: return record.has_arrived   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L286→L287 (Đúng)
+  2. L286→L288 (Sai)

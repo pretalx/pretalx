@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U388-WB-01,U388,TalkSlot.event,test_schedule_models_slot_units.py,test_talk_slot_event_prefers_submission_over_schedule,self.submission = Sai; self.submission = Đúng,Kịch bản dựng trong test: talk slot event prefers submission over schedule,assert TalkSlot.event.func(with_sub) is sub_event; assert TalkSlot.event.func(without_sub) is sched_event,Pass

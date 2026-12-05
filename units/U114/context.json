@@ -1,0 +1,46 @@
+{
+  "uid": "U114",
+  "qualified_name": "generic_event_prefetch",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/domain/queries/log.py",
+  "short_file": "common/domain/queries/log.py",
+  "module_import": "pretalx.common.domain.queries.log",
+  "line_start": 14,
+  "line_end": 45,
+  "cc": 9,
+  "batch": "common_misc",
+  "signature": "def generic_event_prefetch()",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.apps import apps",
+    "from django.contrib.contenttypes.models import ContentType",
+    "from django.contrib.contenttypes.prefetch import GenericPrefetch",
+    "from pretalx.event.models import Event",
+    "from pretalx.person.models import User",
+    "from pretalx.submission.models import Question",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ContentType.objects.get_for_models",
+    "GenericPrefetch",
+    "apps.get_models",
+    "model._base_manager.select_related",
+    "models.append",
+    "qualifying_paths.items",
+    "querysets.append",
+    "supplementary_paths.items",
+    "targets.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_domain_log_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U114_generic_event_prefetch"
+}

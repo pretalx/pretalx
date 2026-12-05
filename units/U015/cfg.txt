@@ -1,0 +1,49 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 26, E = 35, V(G) = 11)
+
+START → 1
+1   L85–104: organiser = request.GET.get("organiser") … if not query:   đúng → 2   sai → 6
+2   L105: events = []   → 3
+3   L106: for event in qs_events[:6]:   lặp → 4   thoát vòng lặp → 5
+4   L107–109: serialized = serialize_event(event) … events.append(serialized)   → 3
+5   L110: return JsonResponse(   → EXIT
+6   L118–129: show_user = ( … if organiser and show_user:   đúng → 7   sai → 8
+7   L130: qs_orga = qs_orga.filter(   → 9
+8   L134: qs_orga = qs_orga.filter(Q(name__icontains=query) | Q(slug__icontains=query))   → 9
+9   L136: if organiser:   đúng → 10   sai → 11
+10  L137: organiser = qs_orga.filter(pk=organiser).first()   → 11
+11  L139–141: qs_submissions = Submission.objects.none() … if len(query) >= 3:   đúng → 12   sai → 15
+12  L146–149: submission_events = request.user.get_events_… … if submission_events:   đúng → 13   sai → 14
+13  L150: qs_submissions = (   → 14
+14  L164: qs_speakers = (   → 15
+15  L184–185: qs_users = User.objects.none() … if request.user.is_administrator:   đúng → 16   sai → 17
+16  L186: qs_users = User.objects.filter(   → 17
+17  L192–206: pagesize = 20 … if show_user and organiser:   đúng → 18   sai → 21
+18  L207–208: current_organiser = serialize_orga(organiser… … if current_organiser in results:   đúng → 19   sai → 20
+19  L209: results.remove(current_organiser)   → 20
+20  L210: results.insert(1, current_organiser)   → 21
+21  L212: results.sort(key=lambda result: not result.get("exact"))   → 22
+22  L213: for result in results:   lặp → 23   thoát vòng lặp → 24
+23  L214: result.pop("exact", None)   → 22
+24  L216–224: total = ( … return JsonResponse(doc)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L104→L105 (Đúng)
+  2. L104→L118 (Sai)
+  3. L106→L107 (lặp)
+  4. L106→L110 (thoát vòng lặp)
+  5. L129→L130 (Đúng)
+  6. L129→L134 (Sai)
+  7. L136→L137 (Đúng)
+  8. L136→L139 (Sai)
+  9. L141→L146 (Đúng)
+  10. L141→L184 (Sai)
+  11. L149→L150 (Đúng)
+  12. L149→L164 (Sai)
+  13. L185→L186 (Đúng)
+  14. L185→L192 (Sai)
+  15. L206→L207 (Đúng)
+  16. L206→L212 (Sai)
+  17. L208→L209 (Đúng)
+  18. L208→L210 (Sai)
+  19. L213→L214 (lặp)
+  20. L213→L216 (thoát vòng lặp)

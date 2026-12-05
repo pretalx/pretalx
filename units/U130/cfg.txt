@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L18–21: url = get_next_url(request, omit_params=["lo… … if locale in (lc for lc, __ in settings.LANG…   đúng → 2   sai → 6
+2   L22: if request.user.is_authenticated:   đúng → 3   sai → 5
+3   L23–26: request.user.locale = locale … if event and (profile := request.user.get_sp…   đúng → 4   sai → 5
+4   L27–28: profile.locale = locale … profile.save(update_fields=["locale"])   → 5
+5   L30–35: max_age = dt.timedelta(seconds=10 * 365 * 24… … resp.set_cookie(   → 6
+6   L42: return resp   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L21→L22 (Đúng)
+  2. L21→L42 (Sai)
+  3. L22→L23 (Đúng)
+  4. L22→L30 (Sai)
+  5. L26→L27 (Đúng)
+  6. L26→L30 (Sai)

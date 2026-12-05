@@ -1,0 +1,63 @@
+Số điểm rẽ nhánh: 14 (Tổng nhánh C2: 28; N = 32, E = 45, V(G) = 15)
+
+START → 1
+1   L194: if not activitylog.data:   đúng → 2   sai → 3
+2   L195: return None   → EXIT
+3   L196–197: raw_changes = activitylog.data.get("changes") … if not raw_changes:   đúng → 4   sai → 5
+4   L198: return None   → EXIT
+5   L199–200: obj = activitylog.content_object … if not obj:   đúng → 6   sai → 7
+6   L201: return None   → EXIT
+7   L202: result = {}   → 8
+8   L203: for key, value in raw_changes.items():   thoát vòng lặp → 30   lặp → 9
+9   L204–205: display = value.copy() … if not value.get("old") and not value.get("n…   đúng → 10   sai → 11
+10  L206: continue   → 8
+11  L207: if key.startswith("question-"):   đúng → 12   sai → 16
+12  L208–209: question = None … if activitylog.event:   đúng → 13   sai → 14
+13  L210–211: question_pk = key.split("-", 1)[-1] … question = activitylog.event.questions.filte…   → 14
+14  L212: if question:   đúng → 15   sai → 29
+15  L213–214: display["question"] = question … display["label"] = question.question   → 29
+16  L215: elif form_field := settings_form_fields().get(type(obj), {}).get(key):   đúng → 17   sai → 19
+17  L216–218: display["form_field"] = form_field … if key in ("locales", "content_locales"):   đúng → 18   sai → 29
+18  L219–220: locale_names = dict(obj.available_content_lo… … display["choices"] = {   → 29
+19  L223: elif "." in key:   đúng → 20   sai → 21
+20  L224: display["label"] = key.split(".")[-1].replace("_", " ").capitalize()   → 29
+21  L226–229: try: … if isinstance(field, (ManyToOneRel, ManyToMa…   đúng → 22   sai → 23
+22  L230: display["label"] = field.related_model._meta.verbose_name_plural   → 24
+23  L232: display["label"] = field.verbose_name   → 24
+24  L233–234: match field: … case ForeignKey():   khớp → 25   không khớp → 26
+25  L235–238: display["old_display"] = resolve_foreign_key( … display["new_display"] = resolve_foreign_key(   → 29
+26  L241: case ManyToManyField():   khớp → 27   không khớp → 29
+27  L242–245: display["old_display"] = resolve_many_to_man… … display["new_display"] = resolve_many_to_man…   → 29
+28  L248–249: except FieldDoesNotExist: … display["label"] = EXTRA_CHANGE_LABELS.get(k…   → 29
+29  L250: result[key] = display   → 8
+30  L251: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L194→L195 (Đúng)
+  2. L194→L196 (Sai)
+  3. L197→L198 (Đúng)
+  4. L197→L199 (Sai)
+  5. L200→L201 (Đúng)
+  6. L200→L202 (Sai)
+  7. L203→L204 (lặp)
+  8. L203→L251 (thoát vòng lặp)
+  9. L205→L206 (Đúng)
+  10. L205→L207 (Sai)
+  11. L207→L208 (Đúng)
+  12. L207→L215 (Sai)
+  13. L209→L210 (Đúng)
+  14. L209→L212 (Sai)
+  15. L212→L213 (Đúng)
+  16. L212→L250 (Sai)
+  17. L215→L216 (Đúng)
+  18. L215→L223 (Sai)
+  19. L218→L219 (Đúng)
+  20. L218→L250 (Sai)
+  21. L223→L224 (Đúng)
+  22. L223→L226 (Sai)
+  23. L229→L230 (Đúng)
+  24. L229→L232 (Sai)
+  25. L234→L235 (khớp)
+  26. L234→L241 (không khớp)
+  27. L241→L242 (khớp)
+  28. L241→L250 (không khớp)

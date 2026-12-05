@@ -1,0 +1,81 @@
+{
+  "uid": "U070",
+  "qualified_name": "HierarkeyMixin.save",
+  "source_file": "src/pretalx/common/forms/mixins.py",
+  "line_start": 113,
+  "line_end": 147,
+  "cc": 12,
+  "batch": "common_tables_forms",
+  "blackbox": {
+    "total": 8,
+    "passed": 8,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U070-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-07",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U070-BB-08",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 21,
+    "edges": 27,
+    "vg": 9,
+    "c2_branches_covered": 16,
+    "c2_branches_total": 16,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U070_HierarkeyMixin.save/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U070_HierarkeyMixin.save/README.md"
+  }
+}

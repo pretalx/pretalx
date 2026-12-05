@@ -1,0 +1,37 @@
+{
+  "uid": "U051",
+  "qualified_name": "get_font_css",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/fonts.py",
+  "short_file": "common/fonts.py",
+  "module_import": "pretalx.common.fonts",
+  "line_start": 63,
+  "line_end": 101,
+  "cc": 14,
+  "batch": "common_misc",
+  "signature": "def get_font_css(event)",
+  "decorators": [],
+  "docstring": "Generate CSS for event-selected custom fonts.\n\nReturns @font-face rules and CSS variable overrides, or empty string\nif no custom fonts are selected.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "'\\n'.join",
+    "event.display_settings.get",
+    "get_font_definitions",
+    "get_fonts",
+    "parts.append",
+    "selected.add",
+    "set",
+    "variables.append"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_fonts.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_fonts_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U051_get_font_css"
+}

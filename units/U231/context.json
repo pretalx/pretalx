@@ -1,0 +1,31 @@
+{
+  "uid": "U231",
+  "qualified_name": "settings_keys",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 96,
+  "line_end": 106,
+  "cc": 4,
+  "batch": "common_misc",
+  "signature": "def settings_keys(*forms)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "getattr(form.Meta, 'json_fields', {}).items"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_log.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_log_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U231_settings_keys"
+}

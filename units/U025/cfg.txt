@@ -1,0 +1,35 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 16, E = 23, V(G) = 9)
+
+START → 1
+1   L139–151: speaker_submissions = list(submissions.filte… … if submission_questions and speaker_submissi…   đúng → 2   sai → 9
+2   L152: answers_by_pair = {   → 3
+3   L160: for question in submission_questions:   lặp → 4   thoát vòng lặp → 9
+4   L161: for submission in speaker_submissions:   thoát vòng lặp → 3   lặp → 5
+5   L162: if not question_applies_to_submission(question, submission):   đúng → 6   sai → 7
+6   L163: continue   → 4
+7   L164–165: answer = answers_by_pair.get((question.pk, s… … if not answer or not answer.is_answered:   sai → 4   đúng → 8
+8   L166–167: missing.append(question) … break   → 3
+9   L169: if speaker_questions:   đúng → 10   sai → 14
+10  L170: answers_by_question = {   → 11
+11  L178: for question in speaker_questions:   lặp → 12   thoát vòng lặp → 14
+12  L179–180: answer = answers_by_question.get(question.pk) … if not answer or not answer.is_answered:   sai → 11   đúng → 13
+13  L181: missing.append(question)   → 11
+14  L182: return missing   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L151→L152 (Đúng)
+  2. L151→L169 (Sai)
+  3. L160→L161 (lặp)
+  4. L160→L169 (thoát vòng lặp)
+  5. L161→L160 (thoát vòng lặp)
+  6. L161→L162 (lặp)
+  7. L162→L163 (Đúng)
+  8. L162→L164 (Sai)
+  9. L165→L161 (Sai)
+  10. L165→L166 (Đúng)
+  11. L169→L170 (Đúng)
+  12. L169→L182 (Sai)
+  13. L178→L179 (lặp)
+  14. L178→L182 (thoát vòng lặp)
+  15. L180→L178 (Sai)
+  16. L180→L181 (Đúng)

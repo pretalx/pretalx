@@ -1,0 +1,40 @@
+{
+  "uid": "U358",
+  "qualified_name": "RemoveSpeakerForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 45,
+  "line_end": 48,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def __init__(self, *args, can_delete_profile=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RemoveSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, can_delete_profile=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "fields"
+  ],
+  "calls_made": [
+    "self.fields.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U358_RemoveSpeakerForm.__init__"
+}

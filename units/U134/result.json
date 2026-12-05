@@ -1,0 +1,69 @@
+{
+  "uid": "U134",
+  "qualified_name": "EventPluginSignal.send",
+  "source_file": "src/pretalx/common/signals.py",
+  "line_start": 60,
+  "line_end": 89,
+  "cc": 8,
+  "batch": "common_misc",
+  "blackbox": {
+    "total": 6,
+    "passed": 6,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U134-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U134-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U134-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U134-BB-04",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U134-BB-05",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U134-BB-06",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 13,
+    "edges": 16,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_signals_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U134_EventPluginSignal.send/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U134_EventPluginSignal.send/README.md"
+  }
+}

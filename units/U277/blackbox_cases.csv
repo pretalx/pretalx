@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U277-BB-01,U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P1,table_class=None; model=Submission,get_queryset(),Trả super().get_queryset(),Đúng như kết quả mong đợi,Pass
+U277-BB-02,U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P2,table_class=PretalxTable con không override base_queryset,get_queryset(),Trả super().get_queryset(); base_queryset không được gọi,Đúng như kết quả mong đợi,Pass
+U277-BB-03,U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P3,"table_class override classmethod base_queryset(event, user)","request.event=democon, request.user=orga; get_queryset()","Gọi table_class.base_queryset(democon, orga) và trả kết quả đó",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,45 @@
+{
+  "uid": "U187",
+  "qualified_name": "validate_key",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/css.py",
+  "short_file": "common/text/css.py",
+  "module_import": "pretalx.common.text.css",
+  "line_start": 112,
+  "line_end": 130,
+  "cc": 6,
+  "batch": "common_misc",
+  "signature": "def validate_key(*, key, style)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {
+    "acceptable_css_keywords": "acceptable_css_keywords = {'auto', 'aqua', 'black', 'block', 'blue', 'bold', 'both', 'bottom', 'brown', 'cent…",
+    "acceptable_css_properties": "acceptable_css_properties = {'azimuth', 'background-color', 'border-bottom-color', 'border-collapse', 'border…",
+    "valid_css_values": "valid_css_values = re.compile('^(#[0-9a-f]+|rgb\\\\(\\\\d+%?,\\\\d*%?,?\\\\d*%?\\\\)?|\\\\d{0,2}\\\\.?\\\\d{0,2}(cm|em|ex|in|…"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "_('You are not allowed to include “{key}” keys in your CSS.…",
+    "_('“{value}” is not allowed as attribute of “{key}”').format",
+    "key.split",
+    "style[key].split",
+    "valid_css_values.match"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_text_css.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_text_css_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U187_validate_key"
+}

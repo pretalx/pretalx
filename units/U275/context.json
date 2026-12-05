@@ -1,0 +1,37 @@
+{
+  "uid": "U275",
+  "qualified_name": "get_database_info",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/update_check.py",
+  "short_file": "common/update_check.py",
+  "module_import": "pretalx.common.update_check",
+  "line_start": 35,
+  "line_end": 46,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def get_database_info()",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import connection"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "'.'.join",
+    "connection.get_database_version",
+    "logger.debug",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_update_check.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_update_check_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U275_get_database_info"
+}

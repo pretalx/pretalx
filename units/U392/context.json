@@ -1,0 +1,36 @@
+{
+  "uid": "U392",
+  "qualified_name": "propagate_default_duration",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission_type.py",
+  "short_file": "submission/domain/submission_type.py",
+  "module_import": "pretalx.submission.domain.submission_type",
+  "line_start": 9,
+  "line_end": 13,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def propagate_default_duration(submission_type)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.submission.domain.submission import update_duration"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "submission_type.submissions.select_related",
+    "submission_type.submissions.select_related('event', 'submis…",
+    "update_duration"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_submission_type.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_type_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U392_propagate_default_duration"
+}

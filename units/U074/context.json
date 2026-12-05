@@ -1,0 +1,55 @@
+{
+  "uid": "U074",
+  "qualified_name": "XLSXSerializer.format_value",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 226,
+  "line_end": 247,
+  "cc": 12,
+  "batch": "common_tables_forms",
+  "signature": "def format_value(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "XLSXSerializer",
+    "bases": [
+      "TableSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from decimal import Decimal",
+    "from django.utils.translation import gettext_lazy as _",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {
+    "LIST_DELIMITERS": "LIST_DELIMITERS = {'newline': '\\n', 'comma': ', '}"
+  },
+  "self_attributes_accessed": [
+    "format_value",
+    "options"
+  ],
+  "calls_made": [
+    "LIST_DELIMITERS.get",
+    "_",
+    "_localize_datetime",
+    "delimiter.join",
+    "isinstance",
+    "self.format_value",
+    "self.options.get",
+    "str",
+    "value.isoformat"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U074_XLSXSerializer.format_value"
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "U081",
+  "qualified_name": "_serialize_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/changes.py",
+  "short_file": "schedule/domain/changes.py",
+  "module_import": "pretalx.schedule.domain.changes",
+  "line_start": 16,
+  "line_end": 60,
+  "cc": 12,
+  "batch": "api_schedule",
+  "signature": "def _serialize_changes(changes: dict) -> dict",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "moved['new_start'].isoformat",
+    "moved['old_start'].isoformat",
+    "serialized['canceled_talks'].append",
+    "serialized['moved_talks'].append",
+    "serialized['new_talks'].append"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U081__serialize_changes"
+}

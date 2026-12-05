@@ -1,0 +1,40 @@
+{
+  "uid": "U119",
+  "qualified_name": "form_errors",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/form_errors.py",
+  "short_file": "common/templatetags/form_errors.py",
+  "module_import": "pretalx.common.templatetags.form_errors",
+  "line_start": 28,
+  "line_end": 52,
+  "cc": 9,
+  "batch": "common_misc",
+  "signature": "def form_errors(*forms, fields=True)",
+  "decorators": [
+    "register.inclusion_tag('common/forms/errors.html')"
+  ],
+  "docstring": "Render one error summary covering all given forms.\n\nMakes sure form errors do not double-render.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "register": "register = template.Library()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_flatten",
+    "fields_with_errors",
+    "form.hidden_fields",
+    "form.non_field_errors",
+    "form.non_form_errors",
+    "getattr",
+    "hasattr",
+    "list",
+    "register.inclusion_tag"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_form_errors_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U119_form_errors"
+}

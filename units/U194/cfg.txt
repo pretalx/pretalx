@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L100–102: _now = now() … if phase:   đúng → 2   sai → 5
+2   L103: if _is_within_window(phase, _now):   đúng → 3   sai → 4
+3   L104: return phase   → EXIT
+4   L105–106: phase.is_active = False … phase.save()   → 5
+5   L107–110: next_phase = next( … if next_phase:   đúng → 6   sai → EXIT
+6   L111–112: activate_review_phase(next_phase) … return next_phase   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L102→L103 (Đúng)
+  2. L102→L107 (Sai)
+  3. L103→L104 (Đúng)
+  4. L103→L105 (Sai)
+  5. L110→L111 (Đúng)
+  6. L110→thoát hàm (Sai)

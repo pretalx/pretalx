@@ -1,0 +1,50 @@
+{
+  "uid": "U024",
+  "qualified_name": "check_access_permissions",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/validators/organiser.py",
+  "short_file": "event/validators/organiser.py",
+  "module_import": "pretalx.event.validators.organiser",
+  "line_start": 9,
+  "line_end": 74,
+  "cc": 19,
+  "batch": "mail_event",
+  "signature": "def check_access_permissions(organiser, exclude_team=None)",
+  "decorators": [],
+  "docstring": "Validate that an organiser still has the required team coverage.\n\nRun inside a transaction after any team or permission change. Raises if\ncoverage is broken, returns a list of ``(code, message)`` warnings for\nsofter issues that should be surfaced but not block the change.\n\nPass ``exclude_team`` to dry-run the deletion of that team.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.db.models import Count",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Count",
+    "ValidationError",
+    "_",
+    "list",
+    "organiser.events.all",
+    "organiser.teams.all",
+    "organiser.teams.all().annotate",
+    "organiser.teams.all().annotate(member_count=Count('members'…",
+    "qs.exclude",
+    "str",
+    "str(_('Nobody on your teams has the permissions to change s…",
+    "str(_('There must be at least one team with access to every…",
+    "t.limit_events.all",
+    "warnings.append"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_validators_organiser.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_validators_organiser_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U024_check_access_permissions"
+}

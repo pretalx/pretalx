@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L135–144: excluded_fields = { … data = {}   → 2
+2   L146: for field in self._meta.fields:   thoát vòng lặp → 12   lặp → 3
+3   L147: if (   đúng → 4   sai → 5
+4   L154: continue   → 2
+5   L156: if isinstance(field, models.ForeignKey):   đúng → 6   sai → 7
+6   L157–158: data[field.name] = getattr(self, field.attna… … continue   → 2
+7   L160–163: value = getattr(self, field.name, None) … case models.FileField():   khớp → 8   không khớp → 9
+8   L164: data[field.name] = value.name if value else None   → 2
+9   L165: case models.UUIDField():   khớp → 10   không khớp → 11
+10  L166: data[field.name] = str(value) if value else None   → 2
+11  L167–168: case _: … data[field.name] = serialize_log_value(value)   → 2
+12  L169: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L146→L147 (lặp)
+  2. L146→L169 (thoát vòng lặp)
+  3. L147→L154 (Đúng)
+  4. L147→L156 (Sai)
+  5. L156→L157 (Đúng)
+  6. L156→L160 (Sai)
+  7. L163→L164 (khớp)
+  8. L163→L165 (không khớp)
+  9. L165→L166 (khớp)
+  10. L165→L167 (không khớp)

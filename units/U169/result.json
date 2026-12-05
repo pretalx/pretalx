@@ -1,0 +1,69 @@
+{
+  "uid": "U169",
+  "qualified_name": "QuestionView.get_context_data",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "line_start": 383,
+  "line_end": 413,
+  "cc": 7,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 6,
+    "passed": 6,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U169-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U169-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U169-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U169-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U169-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U169-BB-06",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 12,
+    "edges": 16,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U169_QuestionView.get_context_data/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U169_QuestionView.get_context_data/README.md"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "uid": "U288",
+  "qualified_name": "VerifyView.get_success_url",
+  "source_file": "src/pretalx/orga/views/auth.py",
+  "line_start": 83,
+  "line_end": 87,
+  "cc": 3,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_auth.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U288-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U288-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U288-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 5,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_auth_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U288_VerifyView.get_success_url/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U288_VerifyView.get_success_url/README.md"
+  }
+}

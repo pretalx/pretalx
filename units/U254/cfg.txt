@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L408: if new_state == submission.state:   đúng → 2   sai → 3
+2   L409: raise SubmissionError(   → EXIT
+3   L412–415: previous = submission.pending_state … if (   đúng → 4   sai → EXIT
+4   L419: update_talk_slots(submission)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L408→L409 (Đúng)
+  2. L408→L412 (Sai)
+  3. L415→L419 (Đúng)
+  4. L415→thoát hàm (Sai)

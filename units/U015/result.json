@@ -1,0 +1,155 @@
+{
+  "uid": "U015",
+  "qualified_name": "nav_typeahead",
+  "source_file": "src/pretalx/orga/views/typeahead.py",
+  "line_start": 84,
+  "line_end": 224,
+  "cc": 22,
+  "batch": "orga_a",
+  "blackbox": {
+    "total": 20,
+    "passed": 16,
+    "xfail_nghi_loi": 4,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_typeahead.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U015-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-07",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-08",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: query non-ASCII bị json.dumps escape trước khi tìm)"
+      },
+      {
+        "ma_tc": "U015-BB-09",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: organiser không được ép kiểu/validate -> ValueError)"
+      },
+      {
+        "ma_tc": "U015-BB-10",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-11",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-12",
+        "ky_thuat": "Biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: page<1 không được kiểm tra -> slicing âm)"
+      },
+      {
+        "ma_tc": "U015-BB-13",
+        "ky_thuat": "Biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: off-by-one total >= 20)"
+      },
+      {
+        "ma_tc": "U015-BB-14",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-15",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-16",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-17",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-18",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-19",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U015-BB-20",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 26,
+    "edges": 35,
+    "vg": 11,
+    "c2_branches_covered": 20,
+    "c2_branches_total": 20,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_typeahead_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U015_nav_typeahead/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U015_nav_typeahead/README.md"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "U173",
+  "qualified_name": "UserEventPreferences._retrieve_parent",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/preferences.py",
+  "short_file": "person/models/preferences.py",
+  "module_import": "pretalx.person.models.preferences",
+  "line_start": 46,
+  "line_end": 71,
+  "cc": 7,
+  "batch": "cfp_agenda_person",
+  "signature": "def _retrieve_parent(self, path, create=False)",
+  "decorators": [],
+  "docstring": "Retrieve the parent dictionary for a given dotted path.\n\nReturns (parent_dict, final_key) tuple.\nIf create=True, intermediate dicts will be created.\nRaises TypeError if encountering non-dict intermediate values when create=True.",
+  "enclosing_class": {
+    "name": "UserEventPreferences",
+    "bases": [
+      "TimestampedModel",
+      "models.Model"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "preferences"
+  ],
+  "calls_made": [
+    "'.'.join",
+    "TypeError",
+    "enumerate",
+    "path.split",
+    "type",
+    "value.setdefault"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_models_preferences.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_models_preferences_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U173_UserEventPreferences._retrieve_parent"
+}

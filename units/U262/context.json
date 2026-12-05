@@ -1,0 +1,45 @@
+{
+  "uid": "U262",
+  "qualified_name": "TemplateFlowStep.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/base.py",
+  "short_file": "cfp/flow/base.py",
+  "module_import": "pretalx.cfp.flow.base",
+  "line_start": 113,
+  "line_end": 126,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TemplateFlowStep",
+    "bases": [
+      "TemplateResponseMixin",
+      "BaseCfPStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "get_next_url",
+    "get_prev_url",
+    "request"
+  ],
+  "calls_made": [
+    "kwargs.setdefault",
+    "self.get_next_url",
+    "self.get_prev_url",
+    "step.is_applicable"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_flow_base_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U262_TemplateFlowStep.get_context_data"
+}

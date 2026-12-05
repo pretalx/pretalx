@@ -1,0 +1,42 @@
+{
+  "uid": "U118",
+  "qualified_name": "RejectInvalidInputMiddleware.process_request",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/middleware/security.py",
+  "short_file": "common/middleware/security.py",
+  "module_import": "pretalx.common.middleware.security",
+  "line_start": 31,
+  "line_end": 52,
+  "cc": 9,
+  "batch": "common_views_mw",
+  "signature": "def process_request(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RejectInvalidInputMiddleware",
+    "bases": [
+      "MiddlewareMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import BadRequest"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "BadRequest",
+    "any",
+    "request.POST.lists"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_middleware_security.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_middleware_security_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U118_RejectInvalidInputMiddleware.process_request"
+}

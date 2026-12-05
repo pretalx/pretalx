@@ -1,0 +1,49 @@
+{
+  "uid": "U221",
+  "qualified_name": "ReviewForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/review.py",
+  "short_file": "submission/interfaces/forms/review.py",
+  "module_import": "pretalx.submission.interfaces.forms.review",
+  "line_start": 328,
+  "line_end": 345,
+  "cc": 5,
+  "batch": "submission",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, user, *args, instance=None, categories=None, submission=None, default_renderer=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from pretalx.submission.validators.review import validate_review_scores_present"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "add_error",
+    "categories",
+    "event"
+  ],
+  "calls_made": [
+    "cleaned_data.get",
+    "selected_scores.append",
+    "self.add_error",
+    "super",
+    "super().clean",
+    "validate_review_scores_present"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U221_ReviewForm.clean"
+}

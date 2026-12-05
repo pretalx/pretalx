@@ -1,0 +1,29 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 14, E = 19, V(G) = 7)
+
+START → 1
+1   L259: if not self.event:   đúng → 2   sai → 3
+2   L261: return self.queryset   → EXIT
+3   L263–271: speakers_expanded = self.expands_path("speak… … if speakers_expanded:   đúng → 4   sai → 6
+4   L272–278: prefetches.append( … if self.can_change_submissions and self.even…   đúng → 5   sai → 6
+5   L279: prefetches.append("speakers__availabilities")   → 6
+6   L280: if self.can_change_submissions:   đúng → 7   sai → 8
+7   L281: prefetches += ["reviews", "assigned_reviewers", "invitations"]   → 8
+8   L282–289: queryset = ( … if expand_prefetches:   sai → 10   đúng → 9
+9   L290: queryset = queryset.prefetch_related(*expand_prefetches)   → 10
+10  L291: if self.event.get_feature_flag("attendee_signup"):   đúng → 11   sai → 12
+11  L292: queryset = annotate_submission_signup_status(   → 12
+12  L295: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L259→L261 (Đúng)
+  2. L259→L263 (Sai)
+  3. L271→L272 (Đúng)
+  4. L271→L280 (Sai)
+  5. L278→L279 (Đúng)
+  6. L278→L280 (Sai)
+  7. L280→L281 (Đúng)
+  8. L280→L282 (Sai)
+  9. L289→L290 (Đúng)
+  10. L289→L291 (Sai)
+  11. L291→L292 (Đúng)
+  12. L291→L295 (Sai)

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L242–244: data = self.cleaned_data … if isinstance(speaker, SpeakerProfile):   đúng → 2   sai → 3
+2   L245: return speaker   → EXIT
+3   L246: if (email := data.get("email")) and (   đúng → 4   sai → 5
+4   L249: return existing   → EXIT
+5   L250–251: self.created_profile = True … return create_speaker_profile(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L244→L245 (Đúng)
+  2. L244→L246 (Sai)
+  3. L246→L249 (Đúng)
+  4. L246→L250 (Sai)

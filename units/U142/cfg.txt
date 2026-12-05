@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L373: if not text:   đúng → 2   sai → 3
+2   L374: return set()   → EXIT
+3   L375: if isinstance(text, str):   đúng → 4   sai → 5
+4   L376: return {element[1] for element in string.Formatter().parse(text) if element[1]}   → EXIT
+5   L377: if getattr(text, "data", None):   đúng → 6   sai → 7
+6   L378: return get_used_placeholders(text.data)   → EXIT
+7   L379: if isinstance(text, dict):   sai → 12   đúng → 8
+8   L380: placeholders = set()   → 9
+9   L381: for lang in text.values():   lặp → 10   thoát vòng lặp → 11
+10  L382: placeholders |= get_used_placeholders(lang)   → 9
+11  L383: return placeholders   → EXIT
+12  L384: return set()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L373→L374 (Đúng)
+  2. L373→L375 (Sai)
+  3. L375→L376 (Đúng)
+  4. L375→L377 (Sai)
+  5. L377→L378 (Đúng)
+  6. L377→L379 (Sai)
+  7. L379→L380 (Đúng)
+  8. L379→L384 (Sai)
+  9. L381→L382 (lặp)
+  10. L381→L383 (thoát vòng lặp)

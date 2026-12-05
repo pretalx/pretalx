@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U236-BB-01,U236,times,src/pretalx/common/templatetags/times.py,Phân hoạch,text: P3,-,text='many',Trả về 'many times',Đúng như kết quả mong đợi,Pass
+U236-BB-02,U236,times,src/pretalx/common/templatetags/times.py,Phân hoạch,text: P4,-,text=None,Trả về '',Đúng như kết quả mong đợi,Pass
+U236-BB-03,U236,times,src/pretalx/common/templatetags/times.py,Biên,text: P1 / 1,-,text=1; text='1',Trả về 'once' cho cả hai,Đúng như kết quả mong đợi,Pass
+U236-BB-04,U236,times,src/pretalx/common/templatetags/times.py,Biên,text: P2 / 2,-,text=2,Trả về 'twice',Đúng như kết quả mong đợi,Pass
+U236-BB-05,U236,times,src/pretalx/common/templatetags/times.py,Cận biên,text: P3 / 0,-,text=0,Trả về '0 times',Đúng như kết quả mong đợi,Pass
+U236-BB-06,U236,times,src/pretalx/common/templatetags/times.py,Cận biên,text: P3 / 3,-,text=3,Trả về '3 times',Đúng như kết quả mong đợi,Pass

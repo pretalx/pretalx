@@ -1,0 +1,84 @@
+Số điểm rẽ nhánh: 20 (Tổng nhánh C2: 40; N = 41, E = 60, V(G) = 21)
+
+START → 1
+1   L64–66: submission_codes = set() … room_ids = set()   → 2
+2   L68: for item in serialized["new_talks"] + serialized["canceled_talks"]:   lặp → 3   thoát vòng lặp → 6
+3   L69: if item["submission_code"]:   đúng → 4   sai → 5
+4   L70: submission_codes.add(item["submission_code"])   → 5
+5   L71: slot_ids.add(item["id"])   → 2
+6   L73: for item in serialized["moved_talks"]:   thoát vòng lặp → 15   lặp → 7
+7   L74: if item["submission_code"]:   đúng → 8   sai → 9
+8   L75: submission_codes.add(item["submission_code"])   → 9
+9   L76: if item["new_slot_id"]:   đúng → 10   sai → 11
+10  L77: slot_ids.add(item["new_slot_id"])   → 11
+11  L78: if item.get("new_room"):   đúng → 12   sai → 13
+12  L79: room_ids.add(item["new_room"])   → 13
+13  L80: if item.get("old_room"):   đúng → 14   sai → 6
+14  L81: room_ids.add(item["old_room"])   → 6
+15  L83–84: submissions_by_code = {} … if submission_codes:   đúng → 16   sai → 17
+16  L85: submissions_by_code = {   → 17
+17  L92–93: slots_by_id = {} … if slot_ids:   đúng → 18   sai → 19
+18  L94: slots_by_id = {   → 19
+19  L101–102: rooms_by_id = {} … if room_ids:   đúng → 20   sai → 21
+20  L103: rooms_by_id = {   → 21
+21  L107: changes = {   → 22
+22  L115: for item in serialized["new_talks"]:   lặp → 23   thoát vòng lặp → 27
+23  L116–117: slot = slots_by_id.get(item["id"]) … if slot:   sai → 22   đúng → 24
+24  L118–119: submission = submissions_by_code.get(item["s… … if submission:   đúng → 25   sai → 26
+25  L120: slot.submission = submission   → 26
+26  L121: changes["new_talks"].append(slot)   → 22
+27  L123: for item in serialized["canceled_talks"]:   lặp → 28   thoát vòng lặp → 32
+28  L124–125: slot = slots_by_id.get(item["id"]) … if slot:   sai → 27   đúng → 29
+29  L126–127: submission = submissions_by_code.get(item["s… … if submission:   đúng → 30   sai → 31
+30  L128: slot.submission = submission   → 31
+31  L129: changes["canceled_talks"].append(slot)   → 27
+32  L131: for item in serialized["moved_talks"]:   lặp → 33   thoát vòng lặp → 39
+33  L132–139: submission = ( … if submission:   sai → 32   đúng → 34
+34  L140–142: old_room = None … if item.get("new_room"):   đúng → 35   sai → 36
+35  L143: new_room = rooms_by_id.get(item["new_room"])   → 36
+36  L144: if item.get("old_room"):   đúng → 37   sai → 38
+37  L145: old_room = rooms_by_id.get(item["old_room"])   → 38
+38  L147: changes["moved_talks"].append(   → 32
+39  L163: return changes   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L68→L69 (lặp)
+  2. L68→L73 (thoát vòng lặp)
+  3. L69→L70 (Đúng)
+  4. L69→L71 (Sai)
+  5. L73→L74 (lặp)
+  6. L73→L83 (thoát vòng lặp)
+  7. L74→L75 (Đúng)
+  8. L74→L76 (Sai)
+  9. L76→L77 (Đúng)
+  10. L76→L78 (Sai)
+  11. L78→L79 (Đúng)
+  12. L78→L80 (Sai)
+  13. L80→L73 (Sai)
+  14. L80→L81 (Đúng)
+  15. L84→L85 (Đúng)
+  16. L84→L92 (Sai)
+  17. L93→L101 (Sai)
+  18. L93→L94 (Đúng)
+  19. L102→L103 (Đúng)
+  20. L102→L107 (Sai)
+  21. L115→L116 (lặp)
+  22. L115→L123 (thoát vòng lặp)
+  23. L117→L115 (Sai)
+  24. L117→L118 (Đúng)
+  25. L119→L120 (Đúng)
+  26. L119→L121 (Sai)
+  27. L123→L124 (lặp)
+  28. L123→L131 (thoát vòng lặp)
+  29. L125→L123 (Sai)
+  30. L125→L126 (Đúng)
+  31. L127→L128 (Đúng)
+  32. L127→L129 (Sai)
+  33. L131→L132 (lặp)
+  34. L131→L163 (thoát vòng lặp)
+  35. L139→L131 (Sai)
+  36. L139→L140 (Đúng)
+  37. L142→L143 (Đúng)
+  38. L142→L144 (Sai)
+  39. L144→L145 (Đúng)
+  40. L144→L147 (Sai)

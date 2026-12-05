@@ -1,0 +1,45 @@
+{
+  "uid": "U184",
+  "qualified_name": "TableExportForm._get_ordering",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/exports.py",
+  "short_file": "common/forms/exports.py",
+  "module_import": "pretalx.common.forms.exports",
+  "line_start": 163,
+  "line_end": 170,
+  "cc": 6,
+  "batch": "common_tables_forms",
+  "signature": "def _get_ordering(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableExportForm",
+    "bases": [
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, user, table_class, table=None, require_name=False, can_save=False, form_id='', **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "data",
+    "initial",
+    "instance",
+    "is_bound",
+    "table"
+  ],
+  "calls_made": [
+    "list",
+    "self.data.getlist",
+    "self.initial.get",
+    "self.table.resolve_ordering"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_exports.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U184_TableExportForm._get_ordering"
+}

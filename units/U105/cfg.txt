@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L42–45: searchpath = receiver.__module__ … if core_module:   đúng → 2   sai → 3
+2   L46: return True   → EXIT
+3   L48: if sender and not sender.plugin_list:   đúng → 4   sai → 5
+4   L49: return False   → EXIT
+5   L50: if sender:   sai → 10   đúng → 6
+6   L51: app = None   → 7
+7   L52–54: while True: … if "." not in searchpath or app:   đúng → 8   sai → 9
+8   L55–57: break … return app and app.name in sender.plugin_list   → EXIT
+9   L56: searchpath, _ = searchpath.rsplit(".", 1)   → 7
+10  L58: return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L45→L46 (Đúng)
+  2. L45→L48 (Sai)
+  3. L48→L49 (Đúng)
+  4. L48→L50 (Sai)
+  5. L50→L51 (Đúng)
+  6. L50→L58 (Sai)
+  7. L54→L55 (Đúng)
+  8. L54→L56 (Sai)

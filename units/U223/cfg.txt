@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L14: if not (track.event_id and track.name):   đúng → 2   sai → 3
+2   L15: return   → EXIT
+3   L16–18: name = str(track.name) … if any(str(other.name) == name for other in …   đúng → 4   sai → EXIT
+4   L19: raise ValidationError({"name": _("You already have a track by this name!")})   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L14→L15 (Đúng)
+  2. L14→L16 (Sai)
+  3. L18→L19 (Đúng)
+  4. L18→thoát hàm (Sai)

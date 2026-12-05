@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U364-WB-01,U364,SpeakerInformationTable.__init__,test_orga_tables_speaker_units.py,test_speaker_information_table_init_limit_tracks_exclude[False-expected_excluded1],L66→L67 (Đúng),has_active_tracks=False,expected_excluded=['limit_tracks'] | assert table.exclude == expected_excluded,Pass
+U364-WB-02,U364,SpeakerInformationTable.__init__,test_orga_tables_speaker_units.py,test_speaker_information_table_init_limit_tracks_exclude[True-expected_excluded0],L66→thoát hàm (Sai),has_active_tracks=True,expected_excluded=[] | assert table.exclude == expected_excluded,Pass

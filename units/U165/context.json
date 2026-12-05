@@ -1,0 +1,38 @@
+{
+  "uid": "U165",
+  "qualified_name": "custom_domain_points_to_site",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/validators/event.py",
+  "short_file": "event/validators/event.py",
+  "module_import": "pretalx.event.validators.event",
+  "line_start": 114,
+  "line_end": 146,
+  "cc": 7,
+  "batch": "mail_event",
+  "signature": "def custom_domain_points_to_site(value, custom_resolution=None)",
+  "decorators": [],
+  "docstring": "The custom domain SHOULD resolve to the main site.\n\nDNS is complex, so we can’t block on this, but we can show a\nwarning when an organiser changes their domain and the value\ndoes not look right. Supports CNAME.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_resolve_host",
+    "bool",
+    "len",
+    "logger.warning",
+    "value[len('https://'):].split"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_validators_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_validators_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U165_custom_domain_points_to_site"
+}

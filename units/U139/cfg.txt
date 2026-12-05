@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 3, E = 1, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L630: if action == "list":
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: cấu hình coverage của dự án loại trừ các dòng quyết định (`# noqa`, `# pragma: no cover` trong `pyproject.toml`), nên coverage.py không đo.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `action == "list"` (L630) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 2 | `action == "create"` (L632) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 3 | `action == "detail"` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 4 | `action == "update"` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 5 | `cls.detail_is_update` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-01 |
+| 6 | `action == "update"` (L637) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 7 | `action == "delete"` (L639) | if | Đúng: U139-WB-01 | Sai: U139-WB-02 |

@@ -1,0 +1,48 @@
+{
+  "uid": "U033",
+  "qualified_name": "PretalxTable._apply_ordering",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 435,
+  "line_end": 501,
+  "cc": 17,
+  "batch": "common_tables_forms",
+  "signature": "def _apply_ordering(self, queryset, ordering)",
+  "decorators": [],
+  "docstring": "Apply multi-column ordering to the queryset, handling function-based columns.\n\ndjango_tables2's default ordering mechanism (TableQuerysetData.order_by) has a\nlimitation: when a column's order() method returns modified=True, it stops\nprocessing subsequent columns. This means multi-column sorting doesn't work\nwhen function-based columns are involved.\n\nThis method applies all ordering ourselves by:\n1. Iterating through all columns in the ordering\n2. For function-based columns (FunctionOrderMixin), applying their annotation\n3. For columns with apply_custom_ordering (like QuestionColumn), using that\n4. For traditional columns, using their accessor\n5. Applying all orderings at once with a single order_by() call\n\nThis ensures multi-column sorting works correctly even when mixing function-based\nand traditional columns.",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_is_model_field",
+    "columns"
+  ],
+  "calls_made": [
+    "accessor_str.startswith",
+    "column.apply_custom_ordering",
+    "column.apply_function_ordering",
+    "field.startswith",
+    "hasattr",
+    "order_by_fields.append",
+    "order_by_fields.extend",
+    "queryset.order_by",
+    "self._is_model_field",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U033_PretalxTable._apply_ordering"
+}

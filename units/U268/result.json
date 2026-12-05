@@ -1,0 +1,65 @@
+{
+  "uid": "U268",
+  "qualified_name": "PretalxAdminEmailHandler.emit",
+  "source_file": "src/pretalx/common/exceptions.py",
+  "line_start": 110,
+  "line_end": 114,
+  "cc": 3,
+  "batch": "common_misc",
+  "blackbox": {
+    "total": 5,
+    "passed": 5,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_misc/test_common_exceptions.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U268-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U268-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U268-BB-03",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U268-BB-04",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U268-BB-05",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 5,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_exceptions_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U268_PretalxAdminEmailHandler.emit/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U268_PretalxAdminEmailHandler.emit/README.md"
+  }
+}

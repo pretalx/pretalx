@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L712–715: super().__init__(*args, **kwargs) … choices = []   → 2
+2   L716: for (_category_key, category_label), plugins in self.grouped_plugins.items():   lặp → 3   thoát vòng lặp → 4
+3   L717–718: all_plugins.extend(plugins) … choices.append(   → 2
+4   L721: if not all_plugins:   đúng → 5   sai → 6
+5   L722: return   → EXIT
+6   L723–724: initial_plugins = [] … if copy_from_event:   đúng → 7   sai → 8
+7   L725–726: available_modules = {p.module for p in all_p… … initial_plugins = [   → 8
+8   L729: self.fields["plugins"] = forms.MultipleChoiceField(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L716→L717 (lặp)
+  2. L716→L721 (thoát vòng lặp)
+  3. L721→L722 (Đúng)
+  4. L721→L723 (Sai)
+  5. L724→L725 (Đúng)
+  6. L724→L729 (Sai)

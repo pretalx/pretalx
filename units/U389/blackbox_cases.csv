@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U389-BB-01,U389,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Phân hoạch,title: P1; id_suffix: P1,"Event slug 'conf', submission pk 42",title 'Hello World!'; slot.frab_slug,'conf-42-hello-world',Đúng như kết quả mong đợi,Pass
+U389-BB-02,U389,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Phân hoạch,title: P2; id_suffix: P2,"Flag present_multiple_times; submission pk 42 có 2 slot, slot sau",title 'Ünïcödé Talk'; slot.frab_slug,'conf-42-1-unicode-talk',Đúng như kết quả mong đợi,Pass
+U389-BB-03,U389,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Biên,title: P3 / độ dài 0,"Event slug 'conf', submission pk 42",title '日本語','conf-42' (không có phần title),Đúng như kết quả mong đợi,Pass
+U389-BB-04,U389,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Cận biên,độ dài 1,"Event slug 'conf', submission pk 42",title 'A','conf-42-a',Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 10, E = 13, V(G) = 5)
+
+START → 1
+1   L90–91: intro = "" … if self.celery_args and len(self.celery_args…   đúng → 2   sai → 8
+2   L92–93: cargs, ckwargs = self.celery_args … if cargs and hasattr(cargs, "__iter__"):   đúng → 3   sai → 4
+3   L94: cargs = ", ".join(cargs)   → 4
+4   L95: if cargs:   đúng → 5   sai → 6
+5   L96: intro += f"\nTask args: {cargs}"   → 6
+6   L97: if ckwargs:   đúng → 7   sai → 8
+7   L98: intro += f"\nTask kwargs: {ckwargs}"   → 8
+8   L99: return intro   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L91→L92 (Đúng)
+  2. L91→L99 (Sai)
+  3. L93→L94 (Đúng)
+  4. L93→L95 (Sai)
+  5. L95→L96 (Đúng)
+  6. L95→L97 (Sai)
+  7. L97→L98 (Đúng)
+  8. L97→L99 (Sai)

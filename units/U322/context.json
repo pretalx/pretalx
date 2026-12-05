@@ -1,0 +1,50 @@
+{
+  "uid": "U322",
+  "qualified_name": "EventStartpage.access_code",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/cfp/views/event.py",
+  "short_file": "cfp/views/event.py",
+  "module_import": "pretalx.cfp.views.event",
+  "line_start": 51,
+  "line_end": 56,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def access_code(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventStartpage",
+    "bases": [
+      "EventPageMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "self.request.GET.get",
+    "self.request.event.submitter_access_codes.filter",
+    "self.request.event.submitter_access_codes.filter(code__iexa…"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_views_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U322_EventStartpage.access_code"
+}

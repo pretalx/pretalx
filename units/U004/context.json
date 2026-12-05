@@ -1,0 +1,64 @@
+{
+  "uid": "U004",
+  "qualified_name": "build_widget_data",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/interfaces/widget.py",
+  "short_file": "schedule/interfaces/widget.py",
+  "module_import": "pretalx.schedule.interfaces.widget",
+  "line_start": 9,
+  "line_end": 145,
+  "cc": 29,
+  "batch": "api_schedule",
+  "signature": "def build_widget_data(schedule, all_talks=False, filter_updated=None, all_rooms=False, include_blockers=False)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.schedule.domain.room import rooms_for_schedule",
+    "from pretalx.schedule.enums import SlotType",
+    "from pretalx.submission.domain.queries.submission import annotate_slot_signup_status"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "annotate_slot_signup_status",
+    "list",
+    "result['talks'].append",
+    "rooms.add",
+    "rooms_for_schedule",
+    "schedule.event.date_from.isoformat",
+    "schedule.event.date_to.isoformat",
+    "schedule.event.get_feature_flag",
+    "schedule.talks.all",
+    "schedule.talks.filter",
+    "set",
+    "sorted",
+    "speaker.get_avatar_url",
+    "speaker.get_display_name",
+    "speaker.profile_picture.get_avatar_url",
+    "tag.tag.lower",
+    "tags.update",
+    "talk.submission.get_duration",
+    "talk.updated.isoformat",
+    "talks.exclude",
+    "talks.filter",
+    "talks.order_by",
+    "talks.select_related",
+    "talks.select_related('submission', 'room', 'submission__tra…",
+    "tracks.add",
+    "tracks.discard"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_interfaces_widget.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_widget_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U004_build_widget_data"
+}

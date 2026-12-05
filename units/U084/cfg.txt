@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L197–213: cleaned_data = super().clean() … if duplicates:   đúng → 2   sai → 7
+2   L214: error = _("A score cannot be used twice in the same review category.")   → 3
+3   L215: for field_name, value in values.items():   lặp → 4   thoát vòng lặp → 6
+4   L216: if value in duplicates:   sai → 3   đúng → 5
+5   L217: self.add_error(field_name, error)   → 3
+6   L218: self.add_error(None, error)   → 7
+7   L219: return cleaned_data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L213→L214 (Đúng)
+  2. L213→L219 (Sai)
+  3. L215→L216 (lặp)
+  4. L215→L218 (thoát vòng lặp)
+  5. L216→L215 (Sai)
+  6. L216→L217 (Đúng)

@@ -1,0 +1,50 @@
+{
+  "uid": "U333",
+  "qualified_name": "QuestionColumn.apply_custom_ordering",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 497,
+  "line_end": 507,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def apply_custom_ordering(self, queryset, is_descending)",
+  "decorators": [],
+  "docstring": "Apply annotation for ordering and return (queryset, order_keys).",
+  "enclosing_class": {
+    "name": "QuestionColumn",
+    "bases": [
+      "TemplateColumn"
+    ],
+    "init_signature": "def __init__(self, *args, question=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.db.models import OuterRef",
+    "from django.db.models import Subquery",
+    "from pretalx.submission.enums import QuestionTarget",
+    "from pretalx.submission.models import Answer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "question"
+  ],
+  "calls_made": [
+    "Answer.objects.filter",
+    "Answer.objects.filter(**{answer_field: OuterRef('pk')}, que…",
+    "OuterRef",
+    "QuestionTarget",
+    "Subquery",
+    "queryset.annotate"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U333_QuestionColumn.apply_custom_ordering"
+}

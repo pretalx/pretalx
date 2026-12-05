@@ -1,0 +1,51 @@
+{
+  "uid": "U208",
+  "qualified_name": "PretalxTable._reflect_data_ordering",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 277,
+  "line_end": 288,
+  "cc": 5,
+  "batch": "common_tables_forms",
+  "signature": "def _reflect_data_ordering(self)",
+  "decorators": [],
+  "docstring": "Make sure sort order is shown in table headers.",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django_tables2.utils import OrderByTuple",
+    "from django_tables2.utils import segment"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_order_by",
+    "columns",
+    "data"
+  ],
+  "calls_made": [
+    "OrderByTuple",
+    "getattr",
+    "list",
+    "next",
+    "segment",
+    "str",
+    "str(ordering[-1]).lstrip",
+    "suppress"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U208_PretalxTable._reflect_data_ordering"
+}

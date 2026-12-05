@@ -1,0 +1,50 @@
+{
+  "uid": "U091",
+  "qualified_name": "PretalxTable._set_columns",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 385,
+  "line_end": 413,
+  "cc": 11,
+  "batch": "common_tables_forms",
+  "signature": "def _set_columns(self, selected_columns)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "__dict__",
+    "_is_export_only",
+    "columns",
+    "exempt_columns",
+    "for_export",
+    "sequence"
+  ],
+  "calls_made": [
+    "self.__dict__.pop",
+    "self._is_export_only",
+    "self.columns.hide",
+    "self.columns.names",
+    "self.columns.show",
+    "self.sequence.append",
+    "self.sequence.insert",
+    "self.sequence.remove"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U091_PretalxTable._set_columns"
+}

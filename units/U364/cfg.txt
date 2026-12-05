@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L64–66: super().__init__(*args, **kwargs) … if not self.event.has_active_tracks:   đúng → 2   sai → EXIT
+2   L67: self.exclude.append("limit_tracks")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L66→L67 (Đúng)
+  2. L66→thoát hàm (Sai)

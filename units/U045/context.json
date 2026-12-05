@@ -1,0 +1,51 @@
+{
+  "uid": "U045",
+  "qualified_name": "activitylog_object_parts",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 504,
+  "line_end": 560,
+  "cc": 15,
+  "batch": "common_misc",
+  "signature": "def activitylog_object_parts(activitylog: ActivityLog)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.html import escape",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.models.log import ActivityLog",
+    "from pretalx.event.models.event import Event",
+    "from pretalx.mail.models import MailTemplate",
+    "from pretalx.mail.models import QueuedMail",
+    "from pretalx.person.models import SpeakerProfile",
+    "from pretalx.submission.models import Answer",
+    "from pretalx.submission.models import AnswerOption",
+    "from pretalx.submission.models import CfP",
+    "from pretalx.submission.models import Question",
+    "from pretalx.submission.models import Review",
+    "from pretalx.submission.models import Submission",
+    "from pretalx.submission.models import SubmissionComment"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_",
+    "_submission_label_text",
+    "activitylog.content_object.get_display_name",
+    "escape",
+    "generic_object_url",
+    "isinstance",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_log_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U045_activitylog_object_parts"
+}

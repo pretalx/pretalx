@@ -1,0 +1,41 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 20, E = 28, V(G) = 10)
+
+START → 1
+1   L67–71: is_speaker_state = submission.state in ( … if not is_speaker_state:   đúng → 2   sai → 4
+2   L72–79: responses = before_submission_state_change.s… … if exceptions:   đúng → 3   sai → 4
+3   L80: raise exceptions[0]   → EXIT
+4   L81: if submission._state.adding:   đúng → 5   sai → 6
+5   L82: submission.save()   → 6
+6   L83: if submission.state != SubmissionStates.DRAFT:   đúng → 7   sai → 8
+7   L84: submission_state_change.send_robust(   → 8
+8   L87–88: update_talk_slots(submission) … if tags:   sai → 10   đúng → 9
+9   L89: submission.tags.set(tags)   → 10
+10  L93: for speaker_user in speakers:   lặp → 11   thoát vòng lặp → 12
+11  L94: add_speaker(submission, speaker_user.get_speaker(submission.event))   → 10
+12  L95–96: submission.log_action(".create", person=user… … if submission.image:   đúng → 13   sai → 14
+13  L97: submission.process_image("image")   → 14
+14  L98: if submission.access_code and submission.state != SubmissionStates.DRAFT:   đúng → 15   sai → 16
+15  L99: redeem_access_code(submission.access_code)   → 16
+16  L100–101: apply_invite_addresses(submission, invite_ad… … if send_initial_mails:   đúng → 17   sai → 18
+17  L102: queue_initial_mails(submission, person=user)   → 18
+18  L103: return submission   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L71→L72 (Đúng)
+  2. L71→L81 (Sai)
+  3. L79→L80 (Đúng)
+  4. L79→L81 (Sai)
+  5. L81→L82 (Đúng)
+  6. L81→L83 (Sai)
+  7. L83→L84 (Đúng)
+  8. L83→L87 (Sai)
+  9. L88→L89 (Đúng)
+  10. L88→L93 (Sai)
+  11. L93→L94 (lặp)
+  12. L93→L95 (thoát vòng lặp)
+  13. L96→L97 (Đúng)
+  14. L96→L98 (Sai)
+  15. L98→L100 (Sai)
+  16. L98→L99 (Đúng)
+  17. L101→L102 (Đúng)
+  18. L101→L103 (Sai)

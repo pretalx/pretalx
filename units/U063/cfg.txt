@@ -1,0 +1,35 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 18, E = 24, V(G) = 8)
+
+START → 1
+1   L588–593: result = self._get_async_result(async_id) … if is_ready and is_successful:   đúng → 2   sai → 6
+2   L594: if result.result:   đúng → 3   sai → 5
+3   L595–596: try: … cached_file = CachedFile.objects.filter(id=r…   → 5
+4   L597–598: except (ValueError, ValidationError): … cached_file = None   → 5
+5   L599: is_successful = (   → 6
+6   L605–607: context = {"async_id": async_id, **self.get_… … if request.headers.get("HX-Request"):   sai → 12   đúng → 7
+7   L608: if is_ready:   sai → 11   đúng → 8
+8   L609: if is_successful:   sai → 10   đúng → 9
+9   L610–613: context["download_url"] = ( … return render(   → EXIT
+10  L616–617: context["back_url"] = self.get_error_redirec… … return render(   → EXIT
+11  L620: return render(   → EXIT
+12  L624: if is_ready:   đúng → 13   sai → 16
+13  L625: if is_successful:   đúng → 14   sai → 15
+14  L626: return self._serve_cached_file(request, cached_file)   → EXIT
+15  L627–628: messages.error(request, _("Export failed. Pl… … return redirect(self.get_error_redirect_url(…   → EXIT
+16  L630: return render(request, self.get_async_waiting_template(), context)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L593→L594 (Đúng)
+  2. L593→L605 (Sai)
+  3. L594→L595 (Đúng)
+  4. L594→L599 (Sai)
+  5. L607→L608 (Đúng)
+  6. L607→L624 (Sai)
+  7. L608→L609 (Đúng)
+  8. L608→L620 (Sai)
+  9. L609→L610 (Đúng)
+  10. L609→L616 (Sai)
+  11. L624→L625 (Đúng)
+  12. L624→L630 (Sai)
+  13. L625→L626 (Đúng)
+  14. L625→L627 (Sai)

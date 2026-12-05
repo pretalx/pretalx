@@ -1,0 +1,45 @@
+{
+  "uid": "U152",
+  "qualified_name": "FunctionOrderMixin.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 62,
+  "line_end": 85,
+  "cc": 7,
+  "batch": "common_tables_forms",
+  "signature": "def __init__(self, *args, order_by=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FunctionOrderMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, order_by=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.db.models.lookups import Transform"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "order_function_lookup"
+  ],
+  "calls_made": [
+    "dict",
+    "isinstance",
+    "list",
+    "plain_order_by.append",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U152_FunctionOrderMixin.__init__"
+}

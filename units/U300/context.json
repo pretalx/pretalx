@@ -1,0 +1,52 @@
+{
+  "uid": "U300",
+  "qualified_name": "UserForm._clean_register",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 377,
+  "line_end": 397,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def _clean_register(self, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserForm",
+    "bases": [
+      "CfPFormMixin",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, request=None, hide_login=False, hide_register=False, no_buttons=False, password_reset_link=None, success_url=None, orga=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.person.validators import validate_email_unique"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_increment_rate_limit",
+    "add_error"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "data.get",
+    "self._increment_rate_limit",
+    "self.add_error",
+    "validate_email_unique"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_auth.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U300_UserForm._clean_register"
+}

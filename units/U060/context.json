@@ -1,0 +1,54 @@
+{
+  "uid": "U060",
+  "qualified_name": "AnswerViewSet.perform_create",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/question.py",
+  "short_file": "api/views/question.py",
+  "module_import": "pretalx.api.views.question",
+  "line_start": 285,
+  "line_end": 323,
+  "cc": 13,
+  "batch": "api_schedule",
+  "signature": "def perform_create(self, serializer)",
+  "decorators": [
+    "transaction.atomic()"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.submission.domain.question import save_answer",
+    "from pretalx.submission.models import QuestionVariant"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "answer.log_parent.log_action",
+    "data.get",
+    "question.answers.filter",
+    "question.answers.filter(submission=submission, speaker=spea…",
+    "save_answer",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U060_AnswerViewSet.perform_create"
+}

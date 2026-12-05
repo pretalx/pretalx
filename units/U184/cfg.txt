@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L164: if self.is_bound and "ordering" in self.data:   đúng → 2   sai → 3
+2   L165: ordering = self.data.getlist("ordering")   → 6
+3   L166: elif self.instance.pk:   đúng → 4   sai → 5
+4   L167: ordering = list(self.instance.ordering or [])   → 6
+5   L169: ordering = list(self.initial.get("ordering") or [])   → 6
+6   L170: return self.table.resolve_ordering(ordering)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L164→L165 (Đúng)
+  2. L164→L166 (Sai)
+  3. L166→L167 (Đúng)
+  4. L166→L169 (Sai)

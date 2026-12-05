@@ -1,0 +1,30 @@
+{
+  "uid": "U302",
+  "qualified_name": "get_full_notifications",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/notifications.py",
+  "short_file": "schedule/domain/notifications.py",
+  "module_import": "pretalx.schedule.domain.notifications",
+  "line_start": 37,
+  "line_end": 48,
+  "cc": 3,
+  "batch": "api_schedule",
+  "signature": "def get_full_notifications(speaker, event)",
+  "decorators": [],
+  "docstring": "Builds a notification dict for a speaker, pretending that the current\nschedule version is the first one. That is, all talks will be included\nin the create section.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "event.current_schedule.scheduled_talks.filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_notifications_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U302_get_full_notifications"
+}

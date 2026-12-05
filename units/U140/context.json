@@ -1,0 +1,47 @@
+{
+  "uid": "U140",
+  "qualified_name": "post_create_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/event.py",
+  "short_file": "event/domain/event.py",
+  "module_import": "pretalx.event.domain.event",
+  "line_start": 54,
+  "line_end": 84,
+  "cc": 8,
+  "batch": "mail_event",
+  "signature": "def post_create_event(event, *, user, deadline=None, display_settings=None)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_",
+    "_('Team {event.name}').format",
+    "deadline.replace",
+    "display_settings.items",
+    "event.cfp.save",
+    "event.organiser.teams.create",
+    "event.process_image",
+    "event.save",
+    "team.limit_events.add",
+    "team.members.add",
+    "user.teams.filter",
+    "user.teams.filter(organiser=event.organiser, all_events=Tru…"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_domain_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U140_post_create_event"
+}

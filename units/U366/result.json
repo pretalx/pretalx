@@ -1,0 +1,47 @@
+{
+  "uid": "U366",
+  "qualified_name": "SpeakerTable.render_speaker_type",
+  "source_file": "src/pretalx/orga/tables/speaker.py",
+  "line_start": 318,
+  "line_end": 321,
+  "cc": 2,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_speaker.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U366-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U366-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 5,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_tables_speaker_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U366_SpeakerTable.render_speaker_type/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U366_SpeakerTable.render_speaker_type/README.md"
+  }
+}

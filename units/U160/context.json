@@ -1,0 +1,44 @@
+{
+  "uid": "U160",
+  "qualified_name": "Button.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/ui.py",
+  "short_file": "common/ui.py",
+  "module_import": "pretalx.common.ui",
+  "line_start": 23,
+  "line_end": 55,
+  "cc": 7,
+  "batch": "common_misc",
+  "signature": "def __init__(self, *, label='', color='', size='', icon='', extra_classes='', name='', value='', _type='', _id=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Button",
+    "bases": [],
+    "init_signature": "def __init__(self, *, label='', color='', size='', icon='', extra_classes='', name='', value='', _type='', _id=None)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_type",
+    "color",
+    "extra_classes",
+    "icon",
+    "id",
+    "label",
+    "name",
+    "size",
+    "template_context",
+    "type",
+    "value"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_ui_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U160_Button.__init__"
+}

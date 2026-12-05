@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L251–260: self.fields[ … if not self.instance.get_feature_flag("use_t…   đúng → 2   sai → 3
+2   L261: del self.fields["attendee_signup_tracks"]   → EXIT
+3   L263–264: self.fields["attendee_signup_tracks"].querys… … self.initial["attendee_signup_tracks"] = lis…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L260→L261 (Đúng)
+  2. L260→L263 (Sai)

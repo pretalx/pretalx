@@ -1,0 +1,70 @@
+{
+  "uid": "U144",
+  "qualified_name": "TalkUpdate.patch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/schedule.py",
+  "short_file": "orga/views/schedule.py",
+  "module_import": "pretalx.orga.views.schedule",
+  "line_start": 385,
+  "line_end": 415,
+  "cc": 8,
+  "batch": "orga_a",
+  "signature": "def patch(self, request, event, pk)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkUpdate",
+    "bases": [
+      "PermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import JsonResponse",
+    "from i18nfield.strings import LazyI18nString",
+    "from pretalx.schedule.domain.slot import move_slot",
+    "from pretalx.schedule.domain.slot import unschedule_slot",
+    "from pretalx.schedule.domain.warnings import get_talk_warnings",
+    "from pretalx.schedule.tasks import task_update_unreleased_schedule_changes",
+    "import datetime as dt",
+    "import json"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_object",
+    "request"
+  ],
+  "calls_made": [
+    "JsonResponse",
+    "LazyI18nString",
+    "data.get",
+    "dt.datetime.fromisoformat",
+    "get_talk_warnings",
+    "getattr",
+    "int",
+    "json.loads",
+    "move_slot",
+    "request.body.decode",
+    "request.event.rooms.visible",
+    "request.event.rooms.visible().filter",
+    "request.event.rooms.visible().filter(pk=pk).first",
+    "self.get_object",
+    "serialize_slot",
+    "str",
+    "talk.save",
+    "task_update_unreleased_schedule_changes.apply_async",
+    "unschedule_slot"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_schedule.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U144_TalkUpdate.patch"
+}

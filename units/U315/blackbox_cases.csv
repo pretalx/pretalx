@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U315-BB-01,U315,MailTemplateSerializer.validate_subject,src/pretalx/api/serializers/mail.py,Phân hoạch,instance: P2; value: P1,"Serializer tạo mới (instance=None), event có sẵn",value='Hello',Trả về 'Hello',Đúng như kết quả mong đợi,Pass
+U315-BB-02,U315,MailTemplateSerializer.validate_subject,src/pretalx/api/serializers/mail.py,Phân hoạch,instance: P1; value: P2,Template role=accepted đã tồn tại (serializer có instance),value='Welcome to {event_name}',Trả về nguyên value,Đúng như kết quả mong đợi,Pass
+U315-BB-03,U315,MailTemplateSerializer.validate_subject,src/pretalx/api/serializers/mail.py,Phân hoạch,instance: P2; value: P3,Serializer tạo mới,value='Hi {foo_bar}',ValidationError 'Unknown placeholder! {foo_bar}',Đúng như kết quả mong đợi,Pass
+U315-BB-04,U315,MailTemplateSerializer.validate_subject,src/pretalx/api/serializers/mail.py,Phân hoạch,instance: P2; value: P4,Serializer tạo mới,value='Hi {event name',ValidationError 'Invalid email template! Please check that you don’t have stray { or } ...',Đúng như kết quả mong đợi,Pass

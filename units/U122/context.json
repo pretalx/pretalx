@@ -1,0 +1,34 @@
+{
+  "uid": "U122",
+  "qualified_name": "serialize_slot",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/orga/views/schedule.py",
+  "short_file": "orga/views/schedule.py",
+  "module_import": "pretalx.orga.views.schedule",
+  "line_start": 243,
+  "line_end": 277,
+  "cc": 9,
+  "batch": "orga_a",
+  "signature": "def serialize_slot(slot, warnings=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "serialize_break",
+    "slot.local_end.isoformat",
+    "slot.local_start.isoformat",
+    "speaker.get_display_name",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_schedule.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U122_serialize_slot"
+}

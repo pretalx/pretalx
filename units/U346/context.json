@@ -1,0 +1,37 @@
+{
+  "uid": "U346",
+  "qualified_name": "OrgaTableMixin._clamp_page_size",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 688,
+  "line_end": 693,
+  "cc": 2,
+  "batch": "common_views_mw",
+  "signature": "def _clamp_page_size(self, size)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OrgaTableMixin",
+    "bases": [
+      "SingleTableMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "min"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U346_OrgaTableMixin._clamp_page_size"
+}

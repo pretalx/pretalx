@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L720–723: async_id = request.GET["async_id"] … if result.ready():   đúng → 2   sai → 8
+2   L724: if result.successful():   đúng → 3   sai → 4
+3   L725–726: self.handle_task_success(request, result.res… … redirect_url = self.get_task_success_url(res…   → 5
+4   L728–729: messages.error(request, self.get_task_error_… … redirect_url = self.get_task_error_url()   → 5
+5   L731: if request.headers.get("HX-Request"):   đúng → 6   sai → 7
+6   L732: return htmx_redirect(redirect_url)   → EXIT
+7   L733: return redirect(redirect_url)   → EXIT
+8   L736–741: context = { … if result.state == "PROGRESS" and isinstance…   sai → 10   đúng → 9
+9   L742: context.update(result.info)   → 10
+10  L744: if request.headers.get("HX-Request"):   đúng → 11   sai → 12
+11  L745: return render(   → EXIT
+12  L748: return render(request, self.get_task_progress_template(), context)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L723→L724 (Đúng)
+  2. L723→L736 (Sai)
+  3. L724→L725 (Đúng)
+  4. L724→L728 (Sai)
+  5. L731→L732 (Đúng)
+  6. L731→L733 (Sai)
+  7. L741→L742 (Đúng)
+  8. L741→L744 (Sai)
+  9. L744→L745 (Đúng)
+  10. L744→L748 (Sai)

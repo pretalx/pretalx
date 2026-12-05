@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L521: if self.is_generic:   đúng → 2   sai → 3
+2   L522: return self.get_generic_permission_object()   → EXIT
+3   L523: return self.get_permission_object()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L521→L522 (Đúng)
+  2. L521→L523 (Sai)

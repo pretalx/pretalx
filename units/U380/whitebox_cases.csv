@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U380-WB-01,U380,SubmissionDelete.action_object_name,test_orga_views_submission_units.py,test_submission_delete_action_object_name,L332→L333 (Đúng); L332→L334 (Sai),Kịch bản dựng trong test: submission delete action object name,"assert view.action_object_name == ""My Talk""; assert view.action_object_name == """"",Pass

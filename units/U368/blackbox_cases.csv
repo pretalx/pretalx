@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U368-BB-01,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Phân hoạch,token: P1; pw_reset_time: P1,"user u token 'abc', pw_reset_time=now-1h",GET /orga/reset/abc,self.user==u; tiếp tục super().dispatch (200 form đặt mật khẩu),Đúng như kết quả mong đợi,Pass
+U368-BB-02,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Phân hoạch,token: P2,không user nào có token 'zzz',GET /orga/reset/zzz,messages.error phrases.cfp.auth_reset_fail; redirect 302 orga:auth.reset,Đúng như kết quả mong đợi,Pass
+U368-BB-03,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Phân hoạch,pw_reset_time: P2,"user u token 'abc', pw_reset_time=now-2 ngày",GET /orga/reset/abc,messages.error auth_reset_fail; redirect tới orga:auth.reset,Đúng như kết quả mong đợi,Pass
+U368-BB-04,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Biên,time: now-1d,mock now cố định; pw_reset_time = now-1 ngày đúng,GET /orga/reset/abc,"Hợp lệ (gte): 200, self.user==u",Đúng như kết quả mong đợi,Pass
+U368-BB-05,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Cận biên,time: now-1d+1s,pw_reset_time = now-1d+1s,GET /orga/reset/abc,Hợp lệ: 200,Đúng như kết quả mong đợi,Pass
+U368-BB-06,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Cận biên,time: now-1d-1s,pw_reset_time = now-1d-1s,GET /orga/reset/abc,messages.error phrases.cfp.auth_reset_fail; redirect tới orga:auth.reset,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,42 @@
+{
+  "uid": "U303",
+  "qualified_name": "TalkSlot.signup_status",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/schedule/models/slot.py",
+  "short_file": "schedule/models/slot.py",
+  "module_import": "pretalx.schedule.models.slot",
+  "line_start": 201,
+  "line_end": 206,
+  "cc": 3,
+  "batch": "api_schedule",
+  "signature": "def signup_status(self) -> str | None",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlot",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_annotated_signup_status",
+    "submission",
+    "submission_id"
+  ],
+  "calls_made": [
+    "hasattr"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U303_TalkSlot.signup_status"
+}

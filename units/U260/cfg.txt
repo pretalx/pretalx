@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L142–143: question = self.get_object() … if not question.show_icon or question.icon n…   đúng → 2   sai → 3
+2   L144: return HttpResponse(status=404)   → EXIT
+3   L146: return HttpResponse(PLATFORM_ICONS[question.icon], content_type="image/svg+xml")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L143→L144 (Đúng)
+  2. L143→L146 (Sai)

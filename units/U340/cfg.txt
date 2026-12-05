@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 3, E = 2, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L12–13: value = value.strip().removesuffix("::").str… … return f"{value} :: " if value else ""   → EXIT
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`/`or`, `x if c else y`, comprehension); coverage.py chỉ đo bước nhảy giữa hai dòng nên không thấy.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `value` (L13) | biểu thức ba ngôi | Đúng: U340-WB-02 | Sai: U340-WB-01 |

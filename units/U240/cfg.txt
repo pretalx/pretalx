@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L38: recipients = []   → 2
+2   L39: for ctx in recipient_contexts:   lặp → 3   thoát vòng lặp → 8
+3   L40–41: entry = {"speaker_id": ctx["speaker"].pk} … if submission := ctx.get("submission"):   đúng → 4   sai → 5
+4   L42: entry["submission_id"] = submission.pk   → 5
+5   L43: if slot := ctx.get("slot"):   đúng → 6   sai → 7
+6   L44: entry["slot_id"] = slot.pk   → 7
+7   L45: recipients.append(entry)   → 2
+8   L47: return {   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L39→L40 (lặp)
+  2. L39→L47 (thoát vòng lặp)
+  3. L41→L42 (Đúng)
+  4. L41→L43 (Sai)
+  5. L43→L44 (Đúng)
+  6. L43→L45 (Sai)

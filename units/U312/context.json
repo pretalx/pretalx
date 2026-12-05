@@ -1,0 +1,29 @@
+{
+  "uid": "U312",
+  "qualified_name": "draw_ascii_schedule",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 249,
+  "line_end": 252,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def draw_ascii_schedule(data, output_format='table')",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "draw_schedule_grid",
+    "draw_schedule_list"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_ascii_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U312_draw_ascii_schedule"
+}

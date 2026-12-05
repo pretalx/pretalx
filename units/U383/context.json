@@ -1,0 +1,37 @@
+{
+  "uid": "U383",
+  "qualified_name": "ProfilePictureMixin.avatar_url",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/person/models/picture.py",
+  "short_file": "person/models/picture.py",
+  "module_import": "pretalx.person.models.picture",
+  "line_start": 42,
+  "line_end": 50,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def avatar_url(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "Relative avatar URL, safe for use in HTML templates served from any\nhost (main site or an event's custom domain).\n\nFor absolute URLs (API responses, exports, widget data, emails), use\n:meth:`get_avatar_url` instead.",
+  "enclosing_class": {
+    "name": "ProfilePictureMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "profile_picture",
+    "profile_picture_id"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_models_picture_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U383_ProfilePictureMixin.avatar_url"
+}

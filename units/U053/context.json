@@ -1,0 +1,56 @@
+{
+  "uid": "U053",
+  "qualified_name": "EventDashboardView.get_attention_items",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/dashboard.py",
+  "short_file": "orga/views/dashboard.py",
+  "module_import": "pretalx.orga.views.dashboard",
+  "line_start": 205,
+  "line_end": 297,
+  "cc": 14,
+  "batch": "orga_b",
+  "signature": "def get_attention_items(self, can_change_settings, counts)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventDashboardView",
+    "bases": [
+      "EventPermissionRequired",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from django.utils.translation import ngettext_lazy",
+    "from pretalx.mail.domain.queries import outbox_mails",
+    "from pretalx.submission.domain.cfp import access_code_blocker",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request",
+    "reviews_missing"
+  ],
+  "calls_made": [
+    "'&'.join",
+    "_",
+    "access_code_blocker",
+    "items.append",
+    "ngettext_lazy",
+    "outbox_mails",
+    "outbox_mails(event).count",
+    "self.request.user.has_perm"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_dashboard.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_dashboard_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U053_EventDashboardView.get_attention_items"
+}

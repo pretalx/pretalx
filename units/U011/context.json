@@ -1,0 +1,90 @@
+{
+  "uid": "U011",
+  "qualified_name": "TableExportForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/forms/exports.py",
+  "short_file": "common/forms/exports.py",
+  "module_import": "pretalx.common.forms.exports",
+  "line_start": 27,
+  "line_end": 105,
+  "cc": 24,
+  "batch": "common_tables_forms",
+  "signature": "def __init__(self, *args, event, user, table_class, table=None, require_name=False, can_save=False, form_id='', **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableExportForm",
+    "bases": [
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, user, table_class, table=None, require_name=False, can_save=False, form_id='', **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.forms.tables import TablePreferencesForm",
+    "from pretalx.common.forms.widgets import SegmentedRadioSelect",
+    "from pretalx.common.tables.export import build_filterset",
+    "from pretalx.common.tables.export import get_table_serializers"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_build_table",
+    "_get_columns",
+    "_get_filter_data",
+    "_get_ordering",
+    "add_prefix",
+    "columns",
+    "columns_form",
+    "data",
+    "event",
+    "fields",
+    "files",
+    "filter_data",
+    "filterset",
+    "fresh_config",
+    "from_list_url",
+    "instance",
+    "is_bound",
+    "live_table",
+    "option_field_names",
+    "ordering",
+    "serializers",
+    "table",
+    "table_class",
+    "user"
+  ],
+  "calls_made": [
+    "TablePreferencesForm",
+    "_",
+    "build_filterset",
+    "field.valid_value",
+    "forms.BooleanField",
+    "forms.ChoiceField",
+    "get_table_serializers",
+    "isinstance",
+    "options.get",
+    "self._build_table",
+    "self._get_columns",
+    "self._get_filter_data",
+    "self._get_ordering",
+    "self.add_prefix",
+    "self.fields['save'].widget.value_from_datadict",
+    "self.fields['serializer'].widget.value_from_datadict",
+    "self.option_field_names.append",
+    "self.serializers.items",
+    "self.serializers.values",
+    "serializer.option_fields",
+    "serializer.option_fields(event).items",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U011_TableExportForm.__init__"
+}

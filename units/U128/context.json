@@ -1,0 +1,55 @@
+{
+  "uid": "U128",
+  "qualified_name": "CfPFlow.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/cfp/flow/flow.py",
+  "short_file": "cfp/flow/flow.py",
+  "module_import": "pretalx.cfp.flow.flow",
+  "line_start": 45,
+  "line_end": 65,
+  "cc": 8,
+  "batch": "cfp_agenda_person",
+  "signature": "def __init__(self, event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPFlow",
+    "bases": [],
+    "init_signature": "def __init__(self, event)"
+  },
+  "imports_referenced": [
+    "from collections import OrderedDict",
+    "from pretalx.cfp.flow.steps import DEFAULT_STEPS",
+    "from pretalx.cfp.signals import cfp_steps"
+  ],
+  "module_symbols_referenced": {
+    "LOGGER": "LOGGER = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [
+    "config",
+    "event",
+    "get_config",
+    "steps_dict"
+  ],
+  "calls_made": [
+    "LOGGER.warning",
+    "OrderedDict",
+    "cfp_steps.send_robust",
+    "isinstance",
+    "self.get_config",
+    "sorted",
+    "step",
+    "step_class",
+    "steps.extend",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_flow_flow_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U128_CfPFlow.__init__"
+}

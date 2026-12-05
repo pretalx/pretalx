@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 4, E = 3, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L82–100: context_kwargs = {**(context_kwargs or {}), … … return QueuedMail(   → EXIT
+2   L93–94: except KeyError as e: … raise SendMailException(   → EXIT
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`/`or`, `x if c else y`, comprehension); coverage.py chỉ đo bước nhảy giữa hai dòng nên không thấy.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `context_kwargs` (L82) | toán hạng or | Đúng: U284-WB-02 | Sai: U284-WB-01 |
+| 2 | `except KeyError` (L93) | except | khớp: U284-WB-01 | không khớp: **chưa phủ** |

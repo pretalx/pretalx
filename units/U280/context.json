@@ -1,0 +1,48 @@
+{
+  "uid": "U280",
+  "qualified_name": "LargeResultSetPaginator.page",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/pagination.py",
+  "short_file": "common/views/pagination.py",
+  "module_import": "pretalx.common.views.pagination",
+  "line_start": 56,
+  "line_end": 63,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "signature": "def page(self, number)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LargeResultSetPaginator",
+    "bases": [
+      "BasePaginator"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.paginator import EmptyPage"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_get_page",
+    "error_messages",
+    "object_list",
+    "per_page",
+    "validate_number"
+  ],
+  "calls_made": [
+    "EmptyPage",
+    "len",
+    "list",
+    "self._get_page",
+    "self.validate_number"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_pagination.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_pagination_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U280_LargeResultSetPaginator.page"
+}

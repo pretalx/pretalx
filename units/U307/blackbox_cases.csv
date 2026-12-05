@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U307-BB-01,U307,_build_boolean,src/pretalx/submission/interfaces/forms/question.py,Phân hoạch,question.required: P1; initial: P1,question required=True,"initial='True', help_text='h'",BooleanField; widget.attrs={'required':'required'}; help_text='h'; field.initial=True,Đúng như kết quả mong đợi,Pass
+U307-BB-02,U307,_build_boolean,src/pretalx/submission/interfaces/forms/question.py,Phân hoạch,question.required: P2; initial: P2,question required=False,initial='true',widget.attrs={}; field.initial=False (so sánh phân biệt hoa thường),Đúng như kết quả mong đợi,Pass
+U307-BB-03,U307,_build_boolean,src/pretalx/submission/interfaces/forms/question.py,Phân hoạch,initial: P3; default_answer: P1,required=False; default_answer='True',initial='',field.initial=True,Đúng như kết quả mong đợi,Pass
+U307-BB-04,U307,_build_boolean,src/pretalx/submission/interfaces/forms/question.py,Phân hoạch,initial: P3; default_answer: P2,required=False; default_answer=None,initial=None,field.initial=False,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,68 @@
+{
+  "uid": "U063",
+  "qualified_name": "AsyncFileDownloadMixin._check_task_status",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 587,
+  "line_end": 630,
+  "cc": 13,
+  "batch": "common_views_mw",
+  "signature": "def _check_task_status(self, request, async_id)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AsyncFileDownloadMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.core.exceptions import ValidationError",
+    "from django.shortcuts import redirect",
+    "from django.shortcuts import render",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django_context_decorator import context",
+    "from pretalx.common.models.file import CachedFile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_get_async_result",
+    "_serve_cached_file",
+    "async_download_salt",
+    "get_async_download_context",
+    "get_async_waiting_template",
+    "get_error_redirect_url"
+  ],
+  "calls_made": [
+    "CachedFile.objects.filter",
+    "CachedFile.objects.filter(id=result.result).first",
+    "_",
+    "bool",
+    "cached_file.allowed_for_session",
+    "messages.error",
+    "redirect",
+    "render",
+    "request.headers.get",
+    "result.ready",
+    "result.successful",
+    "self._get_async_result",
+    "self._serve_cached_file",
+    "self.get_async_download_context",
+    "self.get_async_waiting_template",
+    "self.get_error_redirect_url"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U063_AsyncFileDownloadMixin._check_task_status"
+}

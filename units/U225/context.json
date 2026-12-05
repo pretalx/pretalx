@@ -1,0 +1,42 @@
+{
+  "uid": "U225",
+  "qualified_name": "ScheduleMixin.get_object",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/schedule.py",
+  "short_file": "agenda/views/schedule.py",
+  "module_import": "pretalx.agenda.views.schedule",
+  "line_start": 59,
+  "line_end": 72,
+  "cc": 4,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_object(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from contextlib import suppress"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request",
+    "version"
+  ],
+  "calls_made": [
+    "self.request.event.schedules.filter",
+    "self.request.event.schedules.filter(version__iexact=self.ve…",
+    "suppress"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U225_ScheduleMixin.get_object"
+}

@@ -1,0 +1,69 @@
+{
+  "uid": "U050",
+  "qualified_name": "TalkSlotViewSet.get_queryset",
+  "source_file": "src/pretalx/api/views/schedule.py",
+  "line_start": 312,
+  "line_end": 379,
+  "cc": 14,
+  "batch": "api_schedule",
+  "blackbox": {
+    "total": 6,
+    "passed": 6,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U050-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U050-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U050-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U050-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U050-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U050-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 24,
+    "edges": 32,
+    "vg": 10,
+    "c2_branches_covered": 18,
+    "c2_branches_total": 18,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_api_views_schedule_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U050_TalkSlotViewSet.get_queryset/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U050_TalkSlotViewSet.get_queryset/README.md"
+  }
+}

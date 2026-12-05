@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L163: if not self.can_view_history:   đúng → 2   sai → 3
+2   L164: return self.request.event.queued_mails.none()   → EXIT
+3   L165: return (   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L163→L164 (Đúng)
+  2. L163→L165 (Sai)

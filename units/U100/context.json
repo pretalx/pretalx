@@ -1,0 +1,52 @@
+{
+  "uid": "U100",
+  "qualified_name": "get_all_talk_warnings",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/warnings.py",
+  "short_file": "schedule/domain/warnings.py",
+  "module_import": "pretalx.schedule.domain.warnings",
+  "line_start": 171,
+  "line_end": 236,
+  "cc": 11,
+  "batch": "api_schedule",
+  "signature": "def get_all_talk_warnings(schedule, ids=None, filter_updated=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from collections import defaultdict",
+    "from pretalx.submission.domain.queries.submission import annotate_slot_requires_signup"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_compute_overlap_maps",
+    "annotate_slot_requires_signup",
+    "defaultdict",
+    "extra_slots_qs.exclude",
+    "extra_slots_qs.filter",
+    "get_talk_warnings",
+    "list",
+    "room_avails.get",
+    "schedule.event.get_feature_flag",
+    "schedule.event.rooms.visible",
+    "schedule.event.rooms.visible().prefetch_related",
+    "schedule.talks.filter",
+    "schedule.talks.filter(start__isnull=False, room__isnull=Fal…",
+    "schedule.talks.filter(submission__isnull=False, start__isnu…",
+    "set",
+    "talks.filter"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_domain_warnings.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U100_get_all_talk_warnings"
+}

@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L202: if hasattr(self, "_annotated_signup_status"):   đúng → 2   sai → 3
+2   L203: return self._annotated_signup_status   → EXIT
+3   L204: if not self.submission_id:   đúng → 4   sai → 5
+4   L205: return None   → EXIT
+5   L206: return self.submission.signup_status   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L202→L203 (Đúng)
+  2. L202→L204 (Sai)
+  3. L204→L205 (Đúng)
+  4. L204→L206 (Sai)

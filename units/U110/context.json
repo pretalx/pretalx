@@ -1,0 +1,57 @@
+{
+  "uid": "U110",
+  "qualified_name": "QuestionOrgaForm.clean_options",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/question.py",
+  "short_file": "submission/interfaces/forms/question.py",
+  "module_import": "pretalx.submission.interfaces.forms.question",
+  "line_start": 463,
+  "line_end": 482,
+  "cc": 10,
+  "batch": "submission",
+  "signature": "def clean_options(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, option_formset=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _",
+    "from i18nfield.strings import LazyI18nString",
+    "import json"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data"
+  ],
+  "calls_made": [
+    "LazyI18nString",
+    "TypeError",
+    "_",
+    "all",
+    "content.split",
+    "forms.ValidationError",
+    "isinstance",
+    "json.loads",
+    "opt.strip",
+    "options.read",
+    "options.read().decode",
+    "self.cleaned_data.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U110_QuestionOrgaForm.clean_options"
+}

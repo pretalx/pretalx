@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L824–825: direction = self.request.GET.get("direction") … if not direction or direction not in ("revie…   đúng → 2   sai → 3
+2   L826: return "reviewer"   → EXIT
+3   L827: return direction   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L825→L826 (Đúng)
+  2. L825→L827 (Sai)

@@ -1,0 +1,40 @@
+{
+  "uid": "U367",
+  "qualified_name": "ReviewTable._raw_score",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 506,
+  "line_end": 507,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def _raw_score(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewTable",
+    "bases": [
+      "SubmissionValuesMixin",
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, can_see_all_reviews=None, is_reviewer=None, can_view_speakers=None, can_accept_submissions=None, independent_categories=None, aggregate_method=None, request_user=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from decimal import Decimal"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Decimal"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U367_ReviewTable._raw_score"
+}

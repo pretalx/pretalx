@@ -1,0 +1,38 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 19, E = 26, V(G) = 9)
+
+START → 1
+1   L31: if to_speakers is not None:   đúng → 2   sai → 7
+2   L32: to_speakers = list(to_speakers)   → 3
+3   L33: for speaker in to_speakers:   lặp → 4   thoát vòng lặp → 6
+4   L34: if not speaker.effective_email:   sai → 3   đúng → 5
+5   L35–40: speaker.log_action( … logger.warning(   → 3
+6   L43: to_speakers = [s for s in to_speakers if s.effective_email]   → 7
+7   L44: if to is not None:   đúng → 8   sai → 9
+8   L45: mail.to = to   → 9
+9   L46: if not mail.to and not to_speakers:   đúng → 10   sai → 11
+10  L47: return None   → EXIT
+11  L48: if attachments is not None:   đúng → 12   sai → 13
+12  L49: mail.attachments = attachments   → 13
+13  L54–55: mail.save(force_insert=True) … if to_speakers:   đúng → 14   sai → 15
+14  L56: mail.to_speakers.add(*to_speakers)   → 15
+15  L57: if submissions:   đúng → 16   sai → 17
+16  L58: mail.submissions.add(*submissions)   → 17
+17  L59: return mail   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L31→L32 (Đúng)
+  2. L31→L44 (Sai)
+  3. L33→L34 (lặp)
+  4. L33→L43 (thoát vòng lặp)
+  5. L34→L33 (Sai)
+  6. L34→L35 (Đúng)
+  7. L44→L45 (Đúng)
+  8. L44→L46 (Sai)
+  9. L46→L47 (Đúng)
+  10. L46→L48 (Sai)
+  11. L48→L49 (Đúng)
+  12. L48→L54 (Sai)
+  13. L55→L56 (Đúng)
+  14. L55→L57 (Sai)
+  15. L57→L58 (Đúng)
+  16. L57→L59 (Sai)

@@ -1,0 +1,52 @@
+{
+  "uid": "U028",
+  "qualified_name": "get_talk_warnings",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/warnings.py",
+  "short_file": "schedule/domain/warnings.py",
+  "module_import": "pretalx.schedule.domain.warnings",
+  "line_start": 20,
+  "line_end": 135,
+  "cc": 18,
+  "batch": "api_schedule",
+  "signature": "def get_talk_warnings(schedule, talk, with_speakers=True, room_avails=None, room_overlap_ids=None, speaker_overlaps_by_talk=None) -> list",
+  "decorators": [],
+  "docstring": "A list of warnings that apply to this slot.\n\nWarnings are dictionaries with a ``type`` (``room`` or\n``speaker``, for now) and a ``message`` fit for public display.\nThis only considers availability based warnings.\n\n``room_overlap_ids`` and ``speaker_overlaps_by_talk`` short-circuit\nthe per-talk overlap queries when warnings are fetched in bulk.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.schedule.models import TalkSlot"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "TalkSlot.objects.filter",
+    "TalkSlot.objects.filter(schedule=schedule, room=talk.room, …",
+    "TalkSlot.objects.filter(schedule=schedule, submission__spea…",
+    "_",
+    "_signup_capacity_warnings",
+    "any",
+    "room_availability.contains",
+    "speaker.get_display_name",
+    "speaker_availability.contains",
+    "speaker_overlaps_by_talk.get",
+    "str",
+    "str(_('Room {room_name} is not available at the scheduled t…",
+    "str(_('{speaker} is not available at the scheduled time.'))…",
+    "str(_('{speaker} is scheduled for another session at the sa…",
+    "warnings.append",
+    "warnings.extend"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_domain_warnings.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U028_get_talk_warnings"
+}

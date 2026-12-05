@@ -1,0 +1,47 @@
+{
+  "uid": "U337",
+  "qualified_name": "TableFilter.template_name",
+  "source_file": "src/pretalx/common/tables/filters.py",
+  "line_start": 133,
+  "line_end": 135,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "blackbox": {
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_filters.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U337-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U337-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 3,
+    "edges": 2,
+    "vg": 1,
+    "c2_branches_covered": 0,
+    "c2_branches_total": 0,
+    "c2_percent": "N/A",
+    "na_conditions": "2/2",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U337_TableFilter.template_name/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U337_TableFilter.template_name/README.md"
+  }
+}

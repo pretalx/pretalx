@@ -1,0 +1,48 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 25, E = 34, V(G) = 11)
+
+START → 1
+1   L69–111: event = template.event … dedup_groups = {}   → 2
+2   L113: for i, entry in enumerate(recipients):   thoát vòng lặp → 19   lặp → 3
+3   L114: if progress:   đúng → 4   sai → 5
+4   L115: progress(i + 1, total)   → 5
+5   L116: if speaker_id := entry.get("speaker_id"):   đúng → 6   sai → 7
+6   L117: speaker = speakers_by_id.get(speaker_id)   → 8
+7   L119: speaker = speakers_by_user_id.get(entry["user_id"])   → 8
+8   L120: if speaker is None:   sai → 10   đúng → 9
+9   L121: continue   → 2
+10  L123–124: context = {"user": Recipient(speaker)} … if submission_id := entry.get("submission_id…   đúng → 11   sai → 12
+11  L125: context["submission"] = subs_by_id.get(submission_id)   → 12
+12  L126: if slot_id := entry.get("slot_id"):   đúng → 13   sai → 14
+13  L127: context["slot"] = slots_by_id.get(slot_id)   → 14
+14  L129–130: locale = speaker.effective_locale … if submission := context.get("submission"):   đúng → 15   sai → 16
+15  L131: locale = submission.get_email_locale(locale)   → 16
+16  L133–143: try: … if submission := context.get("submission"):   đúng → 18   sai → 2
+17  L137–139: except SendMailException: … continue   → 2
+18  L144: submissions.append(submission)   → 2
+19  L146–147: saved_mails = [] … with transaction.atomic():   → 20
+20  L148: for (speaker, _, _), (mail, submissions) in dedup_groups.items():   lặp → 21   thoát vòng lặp → 23
+21  L149: if save_draft(mail, to_speakers=[speaker], submissions=submissions):   sai → 20   đúng → 22
+22  L150: saved_mails.append(mail)   → 20
+23  L151: return saved_mails, render_failures   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L113→L114 (lặp)
+  2. L113→L146 (thoát vòng lặp)
+  3. L114→L115 (Đúng)
+  4. L114→L116 (Sai)
+  5. L116→L117 (Đúng)
+  6. L116→L119 (Sai)
+  7. L120→L121 (Đúng)
+  8. L120→L123 (Sai)
+  9. L124→L125 (Đúng)
+  10. L124→L126 (Sai)
+  11. L126→L127 (Đúng)
+  12. L126→L129 (Sai)
+  13. L130→L131 (Đúng)
+  14. L130→L133 (Sai)
+  15. L143→L113 (Sai)
+  16. L143→L144 (Đúng)
+  17. L148→L149 (lặp)
+  18. L148→L151 (thoát vòng lặp)
+  19. L149→L148 (Sai)
+  20. L149→L150 (Đúng)

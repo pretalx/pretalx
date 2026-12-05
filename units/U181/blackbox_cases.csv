@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U181-BB-01,U181,FeedbackViewSet.get_queryset,src/pretalx/api/views/feedback.py,Phân hoạch,user: P1; expand: P1,Event E có 2 feedback; event khác có 1 feedback,"user orga, không expand","Queryset gồm đúng 2 feedback của E; select_related talk, talk__event, speaker",Đúng như kết quả mong đợi,Pass
+U181-BB-02,U181,FeedbackViewSet.get_queryset,src/pretalx/api/views/feedback.py,Phân hoạch,user: P1; expand: P2,như trên,?expand=submission,"select_related có talk__submission_type, talk__track",Đúng như kết quả mong đợi,Pass
+U181-BB-03,U181,FeedbackViewSet.get_queryset,src/pretalx/api/views/feedback.py,Phân hoạch,user: P1; expand: P3,như trên,?expand=speaker,"select_related có speaker__user, speaker__profile_picture",Đúng như kết quả mong đợi,Pass
+U181-BB-04,U181,FeedbackViewSet.get_queryset,src/pretalx/api/views/feedback.py,Phân hoạch,user: P1; expand: P4,như trên,"?expand=submission.track,submission.submission_type","select_related có talk__track, talk__submission_type",Đúng như kết quả mong đợi,Pass
+U181-BB-05,U181,FeedbackViewSet.get_queryset,src/pretalx/api/views/feedback.py,Phân hoạch,user: P1; expand: P5,như trên,?expand=foo,Chỉ select_related cơ bản; kết quả 2 feedback,Đúng như kết quả mong đợi,Pass
+U181-BB-06,U181,FeedbackViewSet.get_queryset,src/pretalx/api/views/feedback.py,Phân hoạch,user: P2,Event có feedback,request anonymous,Trả về Feedback.objects.none() (rỗng),Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,47 @@
+{
+  "uid": "U151",
+  "qualified_name": "JsonSubfieldMixin.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/forms/mixins.py",
+  "short_file": "common/forms/mixins.py",
+  "module_import": "pretalx.common.forms.mixins",
+  "line_start": 42,
+  "line_end": 56,
+  "cc": 7,
+  "batch": "common_tables_forms",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "JsonSubfieldMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "Meta",
+    "fields",
+    "instance",
+    "obj"
+  ],
+  "calls_made": [
+    "data_dict.get",
+    "defaults.get",
+    "getattr",
+    "kwargs.pop",
+    "self.Meta.json_fields.items",
+    "self.instance._meta.get_field",
+    "self.instance._meta.get_field(path).default",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U151_JsonSubfieldMixin.__init__"
+}

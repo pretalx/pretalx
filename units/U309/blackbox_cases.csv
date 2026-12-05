@@ -1,0 +1,12 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U309-BB-01,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Phân hoạch,ký tự: P1; độ dài: P1; giá trị ký tự: P1,-,code='ABCDEF',1*34^4+2*34^3+3*34^2+4*34+5 = 1336336+78608+3468+136+5 = 1418553,Đúng như kết quả mong đợi,Pass
+U309-BB-02,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Phân hoạch,ký tự: P1; độ dài: P2,-,code='BA',34 (1*34 + 0),Đúng như kết quả mong đợi,Pass
+U309-BB-03,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Phân hoạch,ký tự: P2,-,code='abcdef',Raise KeyError('a') [NGHI LỖI: không xử lý ký tự ngoài charset],XFAIL (NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)),XFAIL
+U309-BB-04,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Phân hoạch,độ dài: P3,-,code='BAAAAAAA' (8 ký tự),34**7 = 52523350144 > 2**31-1 [NGHI LỖI: vượt giới hạn int32 Engelsystem],XFAIL (NGHI LỖI: vượt giới hạn int32 Engelsystem),XFAIL
+U309-BB-05,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,giá trị ký tự: min 'A'=0,-,code='AAAAAA',0,Đúng như kết quả mong đợi,Pass
+U309-BB-06,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,giá trị ký tự: max '0'=33,-,code='000000',34**6-1 = 1544804415 (< 2**31-1),Đúng như kết quả mong đợi,Pass
+U309-BB-07,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,độ dài: len=0 (P2),-,code='',0 (trùng với 'AAAAAA') [NGHI LỖI: không duy nhất với code rỗng/khác độ dài],XFAIL (NGHI LỖI: không duy nhất với code rỗng/khác độ dài),XFAIL
+U309-BB-08,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,giá trị ký tự: min+1,-,code='AAAAAB',1,Đúng như kết quả mong đợi,Pass
+U309-BB-09,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,giá trị ký tự: max-1,-,code='000006',1544804414,Đúng như kết quả mong đợi,Pass
+U309-BB-10,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,độ dài: len=7 (P3),-,code='0000000',34**7-1 = 52523350143 > 2**31-1 [NGHI LỖI: vượt giới hạn int32 Engelsystem],XFAIL (NGHI LỖI: vượt giới hạn int32 Engelsystem),XFAIL
+U309-BB-11,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Cận biên,độ dài: len=5 (P2),-,code='BAAAA',34**4 = 1336336,Đúng như kết quả mong đợi,Pass

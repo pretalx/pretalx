@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L120: if app_configs:   đúng → 2   sai → 3
+2   L121: return []   → EXIT
+3   L122–125: errors = [] … if mail_options is not None:   đúng → 4   sai → 5
+4   L126–127: fields["mail.host"] = mail_options.get("host… … fields["mail.port"] = mail_options.get("port…   → 5
+5   L128–130: fields["mail.from"] = settings.MAIL_FROM … if missing_fields:   đúng → 6   sai → 7
+6   L131–132: fields = ", ".join(missing_fields) … errors.append(   → 7
+7   L140: if mail_options and mail_options.get("use_tls") and mail_options.get("use_ssl"):   đúng → 8   sai → 9
+8   L141: errors.append(   → 9
+9   L149: if settings.MAIL_FROM and "@" not in parseaddr(settings.MAIL_FROM)[1]:   đúng → 10   sai → 11
+10  L150: errors.append(   → 11
+11  L158: return errors   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L120→L121 (Đúng)
+  2. L120→L122 (Sai)
+  3. L125→L126 (Đúng)
+  4. L125→L128 (Sai)
+  5. L130→L131 (Đúng)
+  6. L130→L140 (Sai)
+  7. L140→L141 (Đúng)
+  8. L140→L149 (Sai)
+  9. L149→L150 (Đúng)
+  10. L149→L158 (Sai)

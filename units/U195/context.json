@@ -1,0 +1,47 @@
+{
+  "uid": "U195",
+  "qualified_name": "QuestionsForm.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/question.py",
+  "short_file": "submission/interfaces/forms/question.py",
+  "module_import": "pretalx.submission.interfaces.forms.question",
+  "line_start": 361,
+  "line_end": 389,
+  "cc": 6,
+  "batch": "submission",
+  "signature": "def save(self, *, submission=None, speaker=None, review=None)",
+  "decorators": [],
+  "docstring": "Persist all cleaned answers.\n\n``submission`` / ``speaker`` / ``review`` provide parent objects\nonly known after validation (e.g. creating a new submission). When\ngiven, they override the values passed to ``__init__`` for this\ncall only; ``self`` is not mutated.",
+  "enclosing_class": {
+    "name": "QuestionsForm",
+    "bases": [
+      "CfPFormMixin",
+      "ReadOnlyFlag",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event, submission=None, speaker=None, review=None, track=None, submission_type=None, target=QuestionTarget.SUBMISSION, for_reviewers=False, skip_limited_questions=False, speaker_submissions=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.domain.question import save_answer",
+    "from pretalx.submission.models import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "fields",
+    "review",
+    "speaker",
+    "submission"
+  ],
+  "calls_made": [
+    "ValueError",
+    "save_answer",
+    "self.cleaned_data.items"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U195_QuestionsForm.save"
+}

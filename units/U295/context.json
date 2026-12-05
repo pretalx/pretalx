@@ -1,0 +1,54 @@
+{
+  "uid": "U295",
+  "qualified_name": "SpeakerCreate.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/speaker.py",
+  "short_file": "orga/views/speaker.py",
+  "module_import": "pretalx.orga.views.speaker",
+  "line_start": 81,
+  "line_end": 91,
+  "cc": 3,
+  "batch": "orga_a",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerCreate",
+    "bases": [
+      "EventPermissionRequired",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.exceptions import SendMailException"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "form_invalid",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "form.add_error",
+    "form.create_speaker",
+    "messages.success",
+    "redirect",
+    "self.form_invalid",
+    "str",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U295_SpeakerCreate.form_valid"
+}

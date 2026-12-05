@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L78–79: field = self.fields.get(field_name) … if not field or not self.field_configuration:   đúng → 2   sai → 3
+2   L80: return   → EXIT
+3   L81–83: field_data = self.field_configuration.get(fi… … if field.original_help_text:   đúng → 4   sai → 5
+4   L84: field.help_text = rich_text(   → 5
+5   L89: if field_data.get("label"):   đúng → 6   sai → EXIT
+6   L90: field.label = field_data["label"]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L79→L80 (Đúng)
+  2. L79→L81 (Sai)
+  3. L83→L84 (Đúng)
+  4. L83→L89 (Sai)
+  5. L89→L90 (Đúng)
+  6. L89→thoát hàm (Sai)

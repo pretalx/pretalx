@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U341-BB-01,U341,render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,Phân hoạch,text: P1,-,text='**bold** text',Trả về 'bold text',Đúng như kết quả mong đợi,Pass
+U341-BB-02,U341,render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,Phân hoạch,text: P1 (HTML nguy hiểm),-,text='<script>alert(1)</script>hi',Kết quả không chứa '<script>'/thẻ HTML nào; chứa 'hi',Đúng như kết quả mong đợi,Pass
+U341-BB-03,U341,render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,Phân hoạch,text: P1 (tiêu đề + khoảng trắng),-,text='  # Title\n\npara  ',"Kết quả '# Title\n\npara': không có khoảng trắng đầu/cuối, chứa 'Title' và 'para'; '#' vẫn còn vì có 2 khoảng trắng trước '#' nên Markdown không coi là tiêu đề",Đúng như kết quả mong đợi,Pass
+U341-BB-04,U341,render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,Phân hoạch,text: P2,-,text=42,Trả về '42',Đúng như kết quả mong đợi,Pass
+U341-BB-05,U341,render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,Phân hoạch,text: P3,-,text=None; text='',Trả về '' cho cả hai,Đúng như kết quả mong đợi,Pass

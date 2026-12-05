@@ -1,0 +1,56 @@
+{
+  "uid": "U047",
+  "qualified_name": "ActionsColumn.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 376,
+  "line_end": 418,
+  "cc": 15,
+  "batch": "common_tables_forms",
+  "signature": "def render(self, record, table, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActionsColumn",
+    "bases": [
+      "tables.Column"
+    ],
+    "init_signature": "def __init__(self, *args, actions=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.safestring import mark_safe"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_get_url",
+    "_render_button",
+    "_render_menu_item",
+    "_visible_actions",
+    "actions",
+    "menu_label",
+    "render_component"
+  ],
+  "calls_made": [
+    "action.get",
+    "getattr",
+    "getattr(table, 'context', {}).get",
+    "mark_safe",
+    "self._get_url",
+    "self._render_button",
+    "self._render_menu_item",
+    "self._visible_actions",
+    "self.render_component"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U047_ActionsColumn.render"
+}

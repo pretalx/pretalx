@@ -1,0 +1,45 @@
+{
+  "uid": "U359",
+  "qualified_name": "AddSpeakerForm._render_invite",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 135,
+  "line_end": 154,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def _render_invite(self, locale)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AddSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, submission=None, form_renderer=None, standalone=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import override",
+    "from pretalx.common.text.formatting import format_map",
+    "from pretalx.mail.domain.context import get_mail_context"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "invite_template",
+    "submission"
+  ],
+  "calls_made": [
+    "format_map",
+    "get_mail_context",
+    "override",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U359_AddSpeakerForm._render_invite"
+}

@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L422–423: order = request.POST.get("order", "") … if not order:   đúng → 2   sai → 3
+2   L424: return HttpResponse(status=400)   → EXIT
+3   L425–431: try: … return HttpResponse(status=204)   → EXIT
+4   L429–430: except ValueError: … return HttpResponse(status=400)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L423→L424 (Đúng)
+  2. L423→L425 (Sai)

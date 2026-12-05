@@ -1,0 +1,36 @@
+{
+  "uid": "U305",
+  "qualified_name": "submission_state_facets",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "short_file": "submission/domain/queries/submission.py",
+  "module_import": "pretalx.submission.domain.queries.submission",
+  "line_start": 196,
+  "line_end": 215,
+  "cc": 3,
+  "batch": "submission",
+  "signature": "def submission_state_facets(event, *, usable_states=None)",
+  "decorators": [],
+  "docstring": "Counts of submissions per state plus per pending state.\n\nReturns ``{state_value: count, \"pending_state__<value>\": count}``.\nBoth buckets honour ``usable_states`` so a \"Pending accepted\" total\nthat included submissions in unrelated states would not mislead.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "counts.update",
+    "event.submissions.all",
+    "qs.filter",
+    "submission_field_counts",
+    "submission_field_counts(qs.filter(pending_state__isnull=Fal…"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_queries_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_queries_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U305_submission_state_facets"
+}

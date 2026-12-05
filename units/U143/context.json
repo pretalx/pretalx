@@ -1,0 +1,38 @@
+{
+  "uid": "U143",
+  "qualified_name": "CfPEditorMixin._get_ordered_field_keys",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 961,
+  "line_end": 973,
+  "cc": 8,
+  "batch": "orga_b",
+  "signature": "def _get_ordered_field_keys(self, fields_config, step_fields, always_required=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPEditorMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "f.get",
+    "list",
+    "ordered_keys.append",
+    "ordered_keys.insert",
+    "set"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U143_CfPEditorMixin._get_ordered_field_keys"
+}

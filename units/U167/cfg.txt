@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L105–111: self.created_profile = False … if standalone:   đúng → 2   sai → 3
+2   L112–116: self.fields["speaker"].widget.attrs["data-ex… … self.fields["send_invite"].initial = True   → 3
+3   L117: if not event.named_locales or len(event.named_locales) < 2:   đúng → 4   sai → 5
+4   L118: self.fields.pop("locale")   → 6
+5   L120–121: self.fields["locale"].choices = event.named_… … self.fields["locale"].initial = event.locale   → 6
+6   L122–128: self.invite_role = ( … if not self.is_bound:   đúng → 7   sai → EXIT
+7   L129–133: initial = self.invite_template_variants.get( … self.fields["invite_text"].initial = initial…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L111→L112 (Đúng)
+  2. L111→L117 (Sai)
+  3. L117→L118 (Đúng)
+  4. L117→L120 (Sai)
+  5. L128→L129 (Đúng)
+  6. L128→thoát hàm (Sai)

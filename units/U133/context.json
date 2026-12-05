@@ -1,0 +1,39 @@
+{
+  "uid": "U133",
+  "qualified_name": "_remap_filter",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/receivers.py",
+  "short_file": "common/receivers.py",
+  "module_import": "pretalx.common.receivers",
+  "line_start": 65,
+  "line_end": 83,
+  "cc": 8,
+  "batch": "common_misc",
+  "signature": "def _remap_filter(param, values, *, track_map, submission_type_map, tag_map, question_map, option_map)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "QUESTION_PREFIX": "QUESTION_PREFIX = 'question_'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_remap_option_values",
+    "_remap_prefixed",
+    "_remap_values",
+    "int",
+    "option_map.get",
+    "param.removeprefix",
+    "param.startswith",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_receivers.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_receivers_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U133__remap_filter"
+}

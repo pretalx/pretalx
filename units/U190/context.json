@@ -1,0 +1,49 @@
+{
+  "uid": "U190",
+  "qualified_name": "HtmlExportDownloadView.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/exports.py",
+  "short_file": "orga/views/exports.py",
+  "module_import": "pretalx.orga.views.exports",
+  "line_start": 368,
+  "line_end": 376,
+  "cc": 6,
+  "batch": "orga_b",
+  "signature": "def get(self, request, event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "HtmlExportDownloadView",
+    "bases": [
+      "AsyncFileDownloadMixin",
+      "EventPermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.models.file import CachedFile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_serve_cached_file",
+    "handle_async_download"
+  ],
+  "calls_made": [
+    "CachedFile.objects.filter",
+    "CachedFile.objects.filter(id=cached_file_id).first",
+    "request.event.cache.delete",
+    "request.event.cache.get",
+    "self._serve_cached_file",
+    "self.handle_async_download"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U190_HtmlExportDownloadView.get"
+}

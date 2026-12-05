@@ -1,0 +1,65 @@
+{
+  "uid": "U115",
+  "qualified_name": "EnhancedSelectMixin.create_option",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "line_start": 311,
+  "line_end": 328,
+  "cc": 9,
+  "batch": "common_tables_forms",
+  "blackbox": {
+    "total": 5,
+    "passed": 4,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_widgets.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U115-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U115-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U115-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U115-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U115-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: color_field là callable gây TypeError khi value có instance)"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 10,
+    "edges": 13,
+    "vg": 5,
+    "c2_branches_covered": 8,
+    "c2_branches_total": 8,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U115_EnhancedSelectMixin.create_option/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U115_EnhancedSelectMixin.create_option/README.md"
+  }
+}

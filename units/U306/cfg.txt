@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L18–20: self.event = event … if not kwargs.get("instance"):   đúng → 2   sai → 3
+2   L21: initial["code"] = SubmitterAccessCode.generate_code()   → 3
+3   L22–27: kwargs["initial"] = initial … if event.has_active_tracks:   đúng → 4   sai → 5
+4   L28: self.fields["tracks"].queryset = Track.objects.filter(event=self.event)   → EXIT
+5   L30: self.fields.pop("tracks")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L20→L21 (Đúng)
+  2. L20→L22 (Sai)
+  3. L27→L28 (Đúng)
+  4. L27→L30 (Sai)

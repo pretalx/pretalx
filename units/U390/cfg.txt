@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L183: if event.current_schedule:   đúng → 2   sai → 3
+2   L184: return talks_for_schedule(event.current_schedule).with_sorted_speakers()   → EXIT
+3   L185: return event.submissions.none()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L183→L184 (Đúng)
+  2. L183→L185 (Sai)

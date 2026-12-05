@@ -1,0 +1,36 @@
+{
+  "uid": "U207",
+  "qualified_name": "filters_to_querydict",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 366,
+  "line_end": 373,
+  "cc": 5,
+  "batch": "common_tables_forms",
+  "signature": "def filters_to_querydict(filters)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.http import QueryDict"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(filters or {}).items",
+    "QueryDict",
+    "data.setlist",
+    "isinstance",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U207_filters_to_querydict"
+}

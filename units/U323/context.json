@@ -1,0 +1,52 @@
+{
+  "uid": "U323",
+  "qualified_name": "DeleteAccountView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 635,
+  "line_end": 642,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def post(request, event)",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "DeleteAccountView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.contrib.auth import logout",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.person.domain.user import deactivate_user"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_",
+    "deactivate_user",
+    "logout",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "request.POST.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U323_DeleteAccountView.post"
+}

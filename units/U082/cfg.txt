@@ -1,0 +1,37 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 16, E = 24, V(G) = 10)
+
+START → 1
+1   L246: if subset_pks is None:   đúng → 2   sai → 7
+2   L247: for i, (pk_a, start_a, end_a) in enumerate(entries):   lặp → 3   thoát vòng lặp → 6
+3   L248: for pk_b, start_b, end_b in entries[i + 1 :]:   thoát vòng lặp → 2   lặp → 4
+4   L249: if start_a < end_b and start_b < end_a:   sai → 3   đúng → 5
+5   L250–251: yield pk_a … yield pk_b   → 3
+6   L252: return   → EXIT
+7   L253: for pk_a, start_a, end_a in entries:   lặp → 8   thoát vòng lặp → EXIT
+8   L254: if pk_a not in subset_pks:   sai → 10   đúng → 9
+9   L255: continue   → 7
+10  L256: for pk_b, start_b, end_b in entries:   lặp → 11   thoát vòng lặp → 7
+11  L257: if pk_b == pk_a:   đúng → 12   sai → 13
+12  L258: continue   → 10
+13  L259: if start_a < end_b and start_b < end_a:   sai → 10   đúng → 14
+14  L260–261: yield pk_a … break   → 7
+
+Danh sách nhánh C2 cần phủ:
+  1. L246→L247 (Đúng)
+  2. L246→L253 (Sai)
+  3. L247→L248 (lặp)
+  4. L247→L252 (thoát vòng lặp)
+  5. L248→L247 (thoát vòng lặp)
+  6. L248→L249 (lặp)
+  7. L249→L248 (Sai)
+  8. L249→L250 (Đúng)
+  9. L253→L254 (lặp)
+  10. L253→thoát hàm (thoát vòng lặp)
+  11. L254→L255 (Đúng)
+  12. L254→L256 (Sai)
+  13. L256→L253 (thoát vòng lặp)
+  14. L256→L257 (lặp)
+  15. L257→L258 (Đúng)
+  16. L257→L259 (Sai)
+  17. L259→L256 (Sai)
+  18. L259→L260 (Đúng)

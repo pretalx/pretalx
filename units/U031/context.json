@@ -1,0 +1,65 @@
+{
+  "uid": "U031",
+  "qualified_name": "EventMiddleware.__call__",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/middleware/event.py",
+  "short_file": "common/middleware/event.py",
+  "module_import": "pretalx.common.middleware.event",
+  "line_start": 59,
+  "line_end": 112,
+  "cc": 17,
+  "batch": "common_views_mw",
+  "signature": "def __call__(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventMiddleware",
+    "bases": [],
+    "init_signature": "def __init__(self, get_response)"
+  },
+  "imports_referenced": [
+    "from django.apps import apps",
+    "from django.http import Http404",
+    "from django.http.request import split_domain_port",
+    "from django.urls import Resolver404",
+    "from django.urls import resolve",
+    "from django_scopes import scope"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_attach_event",
+    "_attach_event_from_path",
+    "_handle_domain",
+    "_handle_orga_url",
+    "_select_locale",
+    "_update_csp",
+    "get_host",
+    "get_response"
+  ],
+  "calls_made": [
+    "apps.get_app_config",
+    "getattr",
+    "len",
+    "request.path.startswith",
+    "resolve",
+    "scope",
+    "self._attach_event",
+    "self._attach_event_from_path",
+    "self._handle_domain",
+    "self._handle_orga_url",
+    "self._select_locale",
+    "self._update_csp",
+    "self.get_host",
+    "self.get_response",
+    "split_domain_port"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_middleware_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U031_EventMiddleware.__call__"
+}

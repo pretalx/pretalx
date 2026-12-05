@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L330–333: form.instance.event = self.request.event … if action == "send":   đúng → 2   sai → 7
+2   L334–335: errors = get_send_mail_exceptions(self.reque… … if errors:   đúng → 3   sai → 6
+3   L336: for error in errors:   lặp → 4   thoát vòng lặp → 5
+4   L337: messages.error(self.request, error)   → 3
+5   L338: return redirect(self.get_success_url())   → EXIT
+6   L339–340: send_draft(form.instance) … messages.success(self.request, _("The email …   → 8
+7   L342: messages.success(   → 8
+8   L348: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L333→L334 (Đúng)
+  2. L333→L342 (Sai)
+  3. L335→L336 (Đúng)
+  4. L335→L339 (Sai)
+  5. L336→L337 (lặp)
+  6. L336→L338 (thoát vòng lặp)

@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U248-BB-01,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P1,-,"get_field_label('title', Submission)","'Title' (nhãn từ cfp_field_labels, không phải verbose_name)",Đúng như kết quả mong đợi,Pass
+U248-BB-02,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P2,-,"get_field_label('abstract', Submission)",Submission._meta.get_field('abstract').verbose_name,Đúng như kết quả mong đợi,Pass
+U248-BB-03,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P3,-,"get_field_label('foo_bar_baz', Submission)",'Foo Bar Baz',Đúng như kết quả mong đợi,Pass
+U248-BB-04,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P4,-,"get_field_label('', Submission)",'' (FieldDoesNotExist bị bắt),Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,15 @@
+﻿# Chạy lại các test case hộp trắng của U117 (EventMiddleware._select_locale) và đo C2 cho riêng unit này.
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
+$py = Join-Path $root ".venv\Scripts\python.exe"
+$data = Join-Path $env:TEMP "wb_U117.coverage"
+$env:COVERAGE_FILE = $data
+Push-Location (Join-Path $root "kiemthu_tests")
+try {
+    & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
+    'Unit/whitebox/test_common_middleware_event_units.py::test_select_locale_event_user_default_and_invalid_timezone'
+    & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U117 $data
+} finally {
+    Pop-Location
+    Remove-Item Env:COVERAGE_FILE
+}

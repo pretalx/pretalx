@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 7, E = 9, V(G) = 4)
+
+START → 1
+1   L125: if not safe_extra_context:   đúng → 2   sai → 3
+2   L126: return   → EXIT
+3   L127: for key, value in safe_extra_context.items():   lặp → 4   thoát vòng lặp → EXIT
+4   L128: if not isinstance(   sai → 3   đúng → 5
+5   L131: raise TypeError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L125→L126 (Đúng)
+  2. L125→L127 (Sai)
+  3. L127→L128 (lặp)
+  4. L127→thoát hàm (thoát vòng lặp)
+  5. L128→L127 (Sai)
+  6. L128→L131 (Đúng)

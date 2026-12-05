@@ -1,0 +1,47 @@
+{
+  "uid": "U385",
+  "qualified_name": "User.get_initials",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/user.py",
+  "short_file": "person/models/user.py",
+  "module_import": "pretalx.person.models.user",
+  "line_start": 204,
+  "line_end": 205,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_initials(self) -> str",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "User",
+    "bases": [
+      "ProfilePictureMixin",
+      "PermissionsMixin",
+      "RulesModelMixin",
+      "GenerateCode",
+      "LogMixin",
+      "FileCleanupMixin",
+      "AbstractBaseUser"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_display_name"
+  ],
+  "calls_made": [
+    "''.join",
+    "''.join((part[0] for part in self.get_display_name().split(…",
+    "self.get_display_name",
+    "self.get_display_name().split"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_models_user.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_models_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U385_User.get_initials"
+}

@@ -1,0 +1,40 @@
+{
+  "uid": "U236",
+  "qualified_name": "times",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/times.py",
+  "short_file": "common/templatetags/times.py",
+  "module_import": "pretalx.common.templatetags.times",
+  "line_start": 11,
+  "line_end": 20,
+  "cc": 4,
+  "batch": "common_misc",
+  "signature": "def times(text: str)",
+  "decorators": [
+    "register.filter"
+  ],
+  "docstring": "Add a tag that really really really could be a standard tag.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {
+    "register": "register = template.Library()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_",
+    "_('{number} times').format",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_times.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_times_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U236_times"
+}

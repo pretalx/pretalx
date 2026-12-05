@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L192–207: self.is_administrator = kwargs.pop("is_admin… … if self.instance.get_feature_flag("show_feat…   đúng → 2   sai → 3
+2   L208: del self.fields["featured_sessions_text"]   → 3
+3   L209: if self.instance.custom_domain:   đúng → 4   sai → 5
+4   L210: self.fields["slug"].widget.addon_before = f"{self.instance.custom_domain}/"   → 5
+5   L211: if not self.is_administrator:   đúng → 6   sai → 7
+6   L212–213: self.fields["slug"].disabled = True … self.fields["slug"].help_text = _(   → 7
+7   L216–228: self.fields["date_to"].help_text = _( … if fonts:   đúng → 8   sai → 9
+8   L229–241: default = pgettext_lazy("default choice in a… … self.fields["text_font"].widget = FontSelect(   → 10
+9   L245–246: del self.fields["heading_font"] … del self.fields["text_font"]   → 10
+10  L248: self._init_attendee_signup_fields()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L207→L208 (Đúng)
+  2. L207→L209 (Sai)
+  3. L209→L210 (Đúng)
+  4. L209→L211 (Sai)
+  5. L211→L212 (Đúng)
+  6. L211→L216 (Sai)
+  7. L228→L229 (Đúng)
+  8. L228→L245 (Sai)

@@ -1,0 +1,38 @@
+{
+  "uid": "U267",
+  "qualified_name": "check_pillow_webp",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/checks.py",
+  "short_file": "common/checks.py",
+  "module_import": "pretalx.common.checks",
+  "line_start": 247,
+  "line_end": 266,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def check_pillow_webp(app_configs, **kwargs)",
+  "decorators": [
+    "register()"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.checks import CheckMessage",
+    "from django.core.checks import WARNING",
+    "from django.core.checks import register"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "CheckMessage",
+    "features.check",
+    "register"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_checks.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_checks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U267_check_pillow_webp"
+}

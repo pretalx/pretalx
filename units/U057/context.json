@@ -1,0 +1,33 @@
+{
+  "uid": "U057",
+  "qualified_name": "_handle_submission_move",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/changes.py",
+  "short_file": "schedule/domain/changes.py",
+  "module_import": "pretalx.schedule.domain.changes",
+  "line_start": 246,
+  "line_end": 286,
+  "cc": 14,
+  "batch": "api_schedule",
+  "signature": "def _handle_submission_move(submission, old_slots, new_slots)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "len",
+    "moved.append",
+    "new_slots.values",
+    "old_slots.values",
+    "str",
+    "zip"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U057__handle_submission_move"
+}

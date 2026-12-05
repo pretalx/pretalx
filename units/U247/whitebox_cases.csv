@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U247-WB-01,U247,ReviewTable.get_can_see_all_reviews,test_orga_tables_submission_units.py,test_review_table_get_can_see_all_reviews[None-user0-False],L713→L714 (Đúng),event=None; user=namespace(pk=1),"expected=False | assert ReviewTable.get_can_see_all_reviews(event, user) is expected",Pass
+U247-WB-02,U247,ReviewTable.get_can_see_all_reviews,test_orga_tables_submission_units.py,test_review_table_get_can_see_all_reviews[event3-user3-True],L713→L715 (Sai),"event=namespace(pk=1); user=namespace(pk=2, has_perm=<function <lambda> at 0x000001898A7BECA0>)","expected=True | assert ReviewTable.get_can_see_all_reviews(event, user) is expected",Pass

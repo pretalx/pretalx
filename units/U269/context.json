@@ -1,0 +1,39 @@
+{
+  "uid": "U269",
+  "qualified_name": "CssField.has_changed",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 238,
+  "line_end": 242,
+  "cc": 3,
+  "batch": "common_tables_forms",
+  "signature": "def has_changed(self, initial, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CssField",
+    "bases": [
+      "MultiValueField"
+    ],
+    "init_signature": "def __init__(self, *args, max_length=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_unpack",
+    "disabled",
+    "widget"
+  ],
+  "calls_made": [
+    "self._unpack",
+    "self.widget.decompress"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U269_CssField.has_changed"
+}

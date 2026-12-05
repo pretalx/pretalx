@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L32–33: count = len(set(value)) if value else 0 … if (min_number and min_number > count) or (m…   đúng → 2   sai → EXIT
+2   L34–38: error_message = get_option_count_help_text("… … raise ValidationError(error_message)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L33→L34 (Đúng)
+  2. L33→thoát hàm (Sai)

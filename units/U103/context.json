@@ -1,0 +1,37 @@
+{
+  "uid": "U103",
+  "qualified_name": "get_font_definitions",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/fonts.py",
+  "short_file": "common/fonts.py",
+  "module_import": "pretalx.common.fonts",
+  "line_start": 23,
+  "line_end": 60,
+  "cc": 10,
+  "batch": "common_misc",
+  "signature": "def get_font_definitions(fonts, selected_fonts)",
+  "decorators": [],
+  "docstring": "Generate @font-face CSS rules for the given font families.\n\nArgs:\n    fonts: dict from get_fonts() — all available fonts\n    selected_fonts: iterable of font family names to generate rules for\nReturns:\n    str of @font-face CSS rules",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.templatetags.static import static"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "'\\n'.join",
+    "font.items",
+    "isinstance",
+    "rules.append",
+    "static"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_fonts.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_fonts_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U103_get_font_definitions"
+}

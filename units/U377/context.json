@@ -1,0 +1,40 @@
+{
+  "uid": "U377",
+  "qualified_name": "BulkReview._build_row",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 300,
+  "line_end": 308,
+  "cc": 2,
+  "batch": "orga_a",
+  "signature": "def _build_row(self, submission, form, state='initial')",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BulkReview",
+    "bases": [
+      "EventPermissionRequired",
+      "Filterable",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "categories"
+  ],
+  "calls_made": [
+    "form.get_score_field"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U377_BulkReview._build_row"
+}

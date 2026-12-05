@@ -1,0 +1,39 @@
+{
+  "uid": "U310",
+  "qualified_name": "validate_speakers_within_limit",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/speaker.py",
+  "short_file": "submission/validators/speaker.py",
+  "module_import": "pretalx.submission.validators.speaker",
+  "line_start": 11,
+  "line_end": 35,
+  "cc": 3,
+  "batch": "submission",
+  "signature": "def validate_speakers_within_limit(event, *, current, pending, additional)",
+  "decorators": [],
+  "docstring": "Raise if adding more speakers would exceed the per-proposal limit.\n\n``current`` is the number of speakers already on the proposal (count\n1 for an unsaved proposal where the submitter is the first speaker),\n``pending`` the number of unaccepted invitations, and ``additional``\nthe number of new speakers about to be added or invited.\n\nDeliberately not wired into ``Submission.clean()``: the limit gates\nthe *act of adding* a speaker, not the proposal's persistent state.\nOnce speakers are on a proposal, blocking unrelated edits because\n``current > max_speakers`` (e.g. an organiser lowered the limit, or\na reviewer is updating a different field) would be hostile, and a\nvalidation error cannot force a speaker removal.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {
+    "DEFAULT_MAX_SPEAKERS": "DEFAULT_MAX_SPEAKERS = 50"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "_('This would exceed the maximum of {max} speakers per prop…"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_validators_speaker.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_validators_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U310_validate_speakers_within_limit"
+}

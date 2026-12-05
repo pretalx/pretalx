@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U218-WB-01,U218,SubmissionContent._formset,test_orga_views_submission_units.py,test_submission_content_formset_disabled,L577→L578 (Đúng),Kịch bản dựng trong test: submission content formset disabled,assert view._formset is None,Pass
+U218-WB-02,U218,SubmissionContent._formset,test_orga_views_submission_units.py,test_submission_content_formset_enabled[GET-False],L577→L579 (Sai),method='GET'; has_submission=False,"assert isinstance(formset, _DummyFormsetClass); assert captured[""prefix""] == ""resource""; assert captured[""queryset""] == (""existing-qs"" if has_submission else ""none-qs""); … (+4 assert)",Pass

@@ -1,0 +1,36 @@
+{
+  "uid": "U177",
+  "qualified_name": "validate_slot_within_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/validators/slot.py",
+  "short_file": "schedule/validators/slot.py",
+  "module_import": "pretalx.schedule.validators.slot",
+  "line_start": 8,
+  "line_end": 14,
+  "cc": 7,
+  "batch": "api_schedule",
+  "signature": "def validate_slot_within_event(value, *, event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_validators_slot.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_validators_slot_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U177_validate_slot_within_event"
+}

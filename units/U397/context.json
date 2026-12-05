@@ -1,0 +1,46 @@
+{
+  "uid": "U397",
+  "qualified_name": "SubmissionType.default_duration_display",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/type.py",
+  "short_file": "submission/models/type.py",
+  "module_import": "pretalx.submission.models.type",
+  "line_start": 87,
+  "line_end": 91,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def default_duration_display(self) -> str",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionType",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.text import capfirst",
+    "from pretalx.common.text.serialize import humanize_duration"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_meta",
+    "default_duration"
+  ],
+  "calls_made": [
+    "capfirst",
+    "humanize_duration",
+    "self._meta.get_field"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_models_type.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_models_type_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U397_SubmissionType.default_duration_display"
+}

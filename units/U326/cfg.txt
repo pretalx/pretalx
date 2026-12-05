@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L78–99: buffer = BytesIO() … if current_name == source_name:   đúng → 2   sai → 3
+2   L100–101: instance.save(update_fields=[field.field.nam… … return True   → EXIT
+3   L102–103: field.storage.delete(field.name) … return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L99→L100 (Đúng)
+  2. L99→L102 (Sai)

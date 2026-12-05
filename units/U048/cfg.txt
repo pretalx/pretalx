@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 17, E = 22, V(G) = 7)
+
+START → 1
+1   L15–16: schedules = list(published_schedules(event)) … if not schedules:   đúng → 2   sai → 3
+2   L17: return schedules   → EXIT
+3   L18: if limit:   đúng → 4   sai → 5
+4   L19: schedules = schedules[: limit + 1]   → 5
+5   L21: for i, schedule in enumerate(schedules):   lặp → 6   thoát vòng lặp → 7
+6   L22: schedule.__dict__["previous_schedule"] = (   → 5
+7   L26–43: slots = list( … submissions = {   → 8
+8   L49: for submission in submissions.values():   thoát vòng lặp → 10   lặp → 9
+9   L50: submission.event = event   → 8
+10  L51–53: schedules_by_id = {schedule.pk: schedule for… … slots_by_schedule = defaultdict(list)   → 11
+11  L54: for slot in slots:   lặp → 12   thoát vòng lặp → 13
+12  L55–58: slot.room = rooms[slot.room_id] … slots_by_schedule[slot.schedule_id].append(s…   → 11
+13  L59: for schedule in schedules:   lặp → 14   thoát vòng lặp → 15
+14  L60: schedule.__dict__["scheduled_talks"] = slots_by_schedule.get(schedule.pk, [])   → 13
+15  L62: return schedules[:limit] if limit else schedules   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L16→L17 (Đúng)
+  2. L16→L18 (Sai)
+  3. L18→L19 (Đúng)
+  4. L18→L21 (Sai)
+  5. L21→L22 (lặp)
+  6. L21→L26 (thoát vòng lặp)
+  7. L49→L50 (lặp)
+  8. L49→L51 (thoát vòng lặp)
+  9. L54→L55 (lặp)
+  10. L54→L59 (thoát vòng lặp)
+  11. L59→L60 (lặp)
+  12. L59→L62 (thoát vòng lặp)

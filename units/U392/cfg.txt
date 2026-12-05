@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L10: for submission in submission_type.submissions.select_related(   lặp → 2   thoát vòng lặp → EXIT
+2   L13: update_duration(submission)   → 1
+
+Danh sách nhánh C2 cần phủ:
+  1. L10→L13 (lặp)
+  2. L10→thoát hàm (thoát vòng lặp)

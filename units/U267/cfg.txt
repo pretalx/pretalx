@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L248–249: if app_configs: … return []   → EXIT
+2   L252: if not features.check("webp"):   đúng → 3   sai → 4
+3   L253: return [   → EXIT
+4   L266: return []   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L252→L253 (Đúng)
+  2. L252→L266 (Sai)

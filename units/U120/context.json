@@ -1,0 +1,55 @@
+{
+  "uid": "U120",
+  "qualified_name": "Event.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/event/models/event.py",
+  "short_file": "event/models/event.py",
+  "module_import": "pretalx.event.models.event",
+  "line_start": 465,
+  "line_end": 481,
+  "cc": 9,
+  "batch": "mail_event",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Event",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.event.validators.event import validate_event_slug_unique"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_state",
+    "date_from",
+    "date_to",
+    "locale",
+    "locales",
+    "slug"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "self.slug.lower",
+    "super",
+    "super().clean",
+    "validate_event_slug_unique"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_models_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_models_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U120_Event.clean"
+}

@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U229-WB-01,U229,JsonSubfieldMixin._apply_json_subfields,test_common_forms_mixins_units.py,test_json_subfield_mixin_apply_json_subfields,L60→L61 (lặp); L60→L67 (thoát vòng lặp); L61→L62 (Đúng); L61→L63 (Sai),Kịch bản dựng trong test: json subfield mixin apply json subfields,"assert touched == {""payload""}; assert instance.payload == {""a"": ""new-a""}",Pass

@@ -1,0 +1,57 @@
+{
+  "uid": "U127",
+  "qualified_name": "SubmissionViewSet.get_queryset",
+  "source_file": "src/pretalx/api/views/submission.py",
+  "line_start": 258,
+  "line_end": 295,
+  "cc": 8,
+  "batch": "api_schedule",
+  "blackbox": {
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U127-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U127-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U127-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U127-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 14,
+    "edges": 19,
+    "vg": 7,
+    "c2_branches_covered": 12,
+    "c2_branches_total": 12,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_api_views_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U127_SubmissionViewSet.get_queryset/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U127_SubmissionViewSet.get_queryset/README.md"
+  }
+}

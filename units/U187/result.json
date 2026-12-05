@@ -1,0 +1,83 @@
+{
+  "uid": "U187",
+  "qualified_name": "validate_key",
+  "source_file": "src/pretalx/common/text/css.py",
+  "line_start": 112,
+  "line_end": 130,
+  "cc": 6,
+  "batch": "common_misc",
+  "blackbox": {
+    "total": 8,
+    "passed": 7,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_misc/test_common_text_css.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U187-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: regex mã màu chỉ nhận [0-9a-f], không nhận chữ hoa)"
+      },
+      {
+        "ma_tc": "U187-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-07",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U187-BB-08",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 9,
+    "edges": 12,
+    "vg": 5,
+    "c2_branches_covered": 8,
+    "c2_branches_total": 8,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_text_css_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U187_validate_key/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U187_validate_key/README.md"
+  }
+}

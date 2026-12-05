@@ -1,0 +1,41 @@
+{
+  "uid": "U382",
+  "qualified_name": "SpeakerProfileForm.clean_locale",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "short_file": "person/interfaces/forms/profile.py",
+  "module_import": "pretalx.person.interfaces.forms.profile",
+  "line_start": 155,
+  "line_end": 156,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def clean_locale(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerProfileForm",
+    "bases": [
+      "CfPFormMixin",
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, name=None, with_email=True, essential_only=False, is_orga=False, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data"
+  ],
+  "calls_made": [
+    "self.cleaned_data.get"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_profile.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U382_SpeakerProfileForm.clean_locale"
+}

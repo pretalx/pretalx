@@ -1,0 +1,34 @@
+{
+  "uid": "U251",
+  "qualified_name": "is_only_reviewer",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/rules.py",
+  "short_file": "person/rules.py",
+  "module_import": "pretalx.person.rules",
+  "line_start": 29,
+  "line_end": 35,
+  "cc": 4,
+  "batch": "cfp_agenda_person",
+  "signature": "def is_only_reviewer(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "Check if the reviewer has submission permissions beyond their\nreviewer permissions. Ignores event settings permissions.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "user.get_permissions_for_event"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_rules.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_rules_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U251_is_only_reviewer"
+}

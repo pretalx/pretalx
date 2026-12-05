@@ -1,0 +1,68 @@
+Số điểm rẽ nhánh: 16 (Tổng nhánh C2: 32; N = 33, E = 48, V(G) = 17)
+
+START → 1
+1   L39–41: singleton_key = "__form_media_only_once" … if flat_context.get(singleton_key):   đúng → 2   sai → 3
+2   L42: return ""   → EXIT
+3   L43–45: context[singleton_key] = True … media = forms.Media()   → 4
+4   L46–47: for name, item in context.flatten().items(): … if isinstance(item, forms.BaseFormSet):   đúng → 5   sai → 8
+5   L49–51: try: … media += first_form.media   → 7
+6   L52–54: except StopIteration: … media += item.empty_form.media   → 7
+7   L55: media = DEFAULT_FORM_MEDIA + DEFAULT_FORMSET_MEDIA + media   → 4
+8   L56: elif isinstance(item, forms.BaseForm):   sai → 10   đúng → 9
+9   L57: media += item.media   → 4
+10  L58: elif isinstance(item, forms.Media):   đúng → 11   sai → 12
+11  L59: media += item   → 4
+12  L60: elif isinstance(item, (list, set)) and item:   đúng → 13   sai → 4
+13  L61–62: first_item = next(iter(item)) … if first_item and isinstance(first_item, for…   đúng → 14   sai → 4
+14  L63: if name == "extra_forms":   đúng → 15   sai → 18
+15  L66: for subitem in item:   lặp → 16   thoát vòng lặp → 4
+16  L67: if isinstance(subitem, forms.BaseForm):   sai → 15   đúng → 17
+17  L68: media += subitem.media   → 15
+18  L72: media += first_item.media   → 4
+19  L75: if table_media:   đúng → 20   sai → 27
+20  L76–79: table = context.get("table") … if context.get("filterset") or getattr(table…   đúng → 21   sai → 22
+21  L80: media += FILTER_MEDIA   → 22
+22  L81: if table:   đúng → 23   sai → 27
+23  L82–83: media += DEFAULT_TABLE_MEDIA … if getattr(table, "configuration_form", None…   đúng → 24   sai → 25
+24  L84: media += table.configuration_form.media   → 25
+25  L85: if getattr(table, "exportable", False):   đúng → 26   sai → 27
+26  L86: media += table.export_form.media + table.export_form.columns_form.media   → 27
+27  L87: if extra_js:   đúng → 28   sai → 29
+28  L88: media += forms.Media(   → 29
+29  L91: if extra_css:   đúng → 30   sai → 31
+30  L92: media += forms.Media(css={"all": extra_css.split(",")})   → 31
+31  L93: return media   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L41→L42 (Đúng)
+  2. L41→L43 (Sai)
+  3. L47→L49 (Đúng)
+  4. L47→L56 (Sai)
+  5. L56→L57 (Đúng)
+  6. L56→L58 (Sai)
+  7. L58→L59 (Đúng)
+  8. L58→L60 (Sai)
+  9. L60→L46 (Sai)
+  10. L60→L61 (Đúng)
+  11. L62→L46 (Sai)
+  12. L62→L63 (Đúng)
+  13. L63→L66 (Đúng)
+  14. L63→L72 (Sai)
+  15. L66→L46 (thoát vòng lặp)
+  16. L66→L67 (lặp)
+  17. L67→L66 (Sai)
+  18. L67→L68 (Đúng)
+  19. L75→L76 (Đúng)
+  20. L75→L87 (Sai)
+  21. L79→L80 (Đúng)
+  22. L79→L81 (Sai)
+  23. L81→L82 (Đúng)
+  24. L81→L87 (Sai)
+  25. L83→L84 (Đúng)
+  26. L83→L85 (Sai)
+  27. L85→L86 (Đúng)
+  28. L85→L87 (Sai)
+  29. L87→L88 (Đúng)
+  30. L87→L91 (Sai)
+  31. L91→L92 (Đúng)
+  32. L91→L93 (Sai)

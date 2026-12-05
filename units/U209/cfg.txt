@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L505: if not hasattr(self, "Meta") or not hasattr(self.Meta, "model"):   đúng → 2   sai → 3
+2   L506: return False   → EXIT
+3   L507–512: try: … return True   → EXIT
+4   L509–510: except FieldDoesNotExist: … return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L505→L506 (Đúng)
+  2. L505→L507 (Sai)

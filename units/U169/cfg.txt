@@ -1,0 +1,25 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+
+START → 1
+1   L384–386: result = super().get_context_data(**kwargs) … if "form" in result:   đúng → 2   sai → 3
+2   L387: result["formset"] = self.formset   → 3
+3   L389: if self.action == "list":   đúng → 4   sai → 6
+4   L390–394: result["tablist"] = { … if self.has_create_permission:   đúng → 5   sai → 6
+5   L395: result["create_url"] = self.get_create_url()   → 6
+6   L397: if not self.object:   đúng → 7   sai → 8
+7   L398: return result   → EXIT
+8   L400–409: talks, speakers = self.question_scope … if self.action == "detail":   sai → 10   đúng → 9
+9   L410–412: result["base_search_url"] = self.base_search… … result["filter_table_name"] = self.filter_ta…   → 10
+10  L413: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L386→L387 (Đúng)
+  2. L386→L389 (Sai)
+  3. L389→L390 (Đúng)
+  4. L389→L397 (Sai)
+  5. L394→L395 (Đúng)
+  6. L394→L397 (Sai)
+  7. L397→L398 (Đúng)
+  8. L397→L400 (Sai)
+  9. L409→L410 (Đúng)
+  10. L409→L413 (Sai)

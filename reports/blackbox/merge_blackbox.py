@@ -77,7 +77,8 @@ def main():
         for r in ph: w.writerow([r[c] for c in PH_COLS])
     with (HERE / "BANG_TEST_CASE_HOP_DEN_400.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f); w.writerow(TC_HEAD)
-        for r in tc: w.writerow([r[c] for c in TC_COLS] + ["", ""])
+        for r in tc:
+            w.writerow([r[c] for c in TC_COLS] + [r.get("ket_qua_thuc_te", ""), r.get("pass_fail", "")])
 
     try:
         from openpyxl import Workbook
@@ -123,7 +124,7 @@ def main():
     sheet(wb.create_sheet("Phan hoach - Bien"), PH_HEAD,
           [[r[c] for c in PH_COLS] for r in ph], [35, 40, 30, 45, 45, 45])
     sheet(wb.create_sheet("Test case"), TC_HEAD,
-          [[r[c] for c in TC_COLS] + ["", ""] for r in tc],
+          [[r[c] for c in TC_COLS] + [r.get("ket_qua_thuc_te", ""), r.get("pass_fail", "")] for r in tc],
           [13, 30, 35, 11, 28, 40, 45, 55, 15, 9])
     out = HERE / "BANG_TEST_HOP_DEN_400_UNIT.xlsx"
     wb.save(out)

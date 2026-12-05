@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U331-BB-01,U331,ActivityLog.json_data,src/pretalx/common/models/log.py,Phân hoạch,self.data: P1,ActivityLog(data={'a':1}),log.json_data,Trả về {'a':1} (cùng đối tượng data),Đúng như kết quả mong đợi,Pass
+U331-BB-02,U331,ActivityLog.json_data,src/pretalx/common/models/log.py,Phân hoạch,self.data: P2 (None),ActivityLog(data=None),log.json_data,Trả về {},Đúng như kết quả mong đợi,Pass
+U331-BB-03,U331,ActivityLog.json_data,src/pretalx/common/models/log.py,Phân hoạch,self.data: P2 (rỗng),ActivityLog(data={}),log.json_data,Trả về {},Đúng như kết quả mong đợi,Pass

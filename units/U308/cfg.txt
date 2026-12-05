@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L61–62: super().clean() … if self.is_independent and not self._state.a…   đúng → 2   sai → EXIT
+2   L65: validate_non_independent_category_remains(self)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L62→L65 (Đúng)
+  2. L62→thoát hàm (Sai)

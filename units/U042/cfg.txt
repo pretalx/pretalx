@@ -1,0 +1,33 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 16, E = 22, V(G) = 8)
+
+START → 1
+1   L976–983: auto_hidden_reason = self.auto_hidden.get(ke… … if is_auto_required:   đúng → 2   sai → 3
+2   L984: visibility = "required"   → 5
+3   L985: elif visibility == "do_not_ask" and not auto_hidden_reason:   đúng → 4   sai → 5
+4   L986: return None   → EXIT
+5   L988–992: custom_config = next((f for f in fields_conf… … if isinstance(custom_label, dict):   đúng → 6   sai → 7
+6   L993: custom_label = LazyI18nString(custom_label)   → 7
+7   L994: if isinstance(custom_help_text, dict):   đúng → 8   sai → 9
+8   L995: custom_help_text = LazyI18nString(custom_help_text)   → 9
+9   L997–1004: label = ( … if form and key in form.fields:   đúng → 10   sai → 14
+10  L1005–1006: form_field = form[key] … if has_i18n_content(custom_label):   đúng → 11   sai → 12
+11  L1007: form_field.label = custom_label   → 12
+12  L1008: if has_i18n_content(custom_help_text):   đúng → 13   sai → 14
+13  L1009: form_field.help_text = rich_text(str(custom_help_text))   → 14
+14  L1011: return {   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L983→L984 (Đúng)
+  2. L983→L985 (Sai)
+  3. L985→L986 (Đúng)
+  4. L985→L988 (Sai)
+  5. L992→L993 (Đúng)
+  6. L992→L994 (Sai)
+  7. L994→L995 (Đúng)
+  8. L994→L997 (Sai)
+  9. L1004→L1005 (Đúng)
+  10. L1004→L1011 (Sai)
+  11. L1006→L1007 (Đúng)
+  12. L1006→L1008 (Sai)
+  13. L1008→L1009 (Đúng)
+  14. L1008→L1011 (Sai)

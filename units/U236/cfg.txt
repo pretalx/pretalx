@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L13: if text is None:   đúng → 2   sai → 3
+2   L14: return ""   → EXIT
+3   L15–16: str_text = str(text) … if str_text == "1":   đúng → 4   sai → 5
+4   L17: return _("once")   → EXIT
+5   L18: if str_text == "2":   đúng → 6   sai → 7
+6   L19: return _("twice")   → EXIT
+7   L20: return _("{number} times").format(number=str_text)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L13→L14 (Đúng)
+  2. L13→L15 (Sai)
+  3. L16→L17 (Đúng)
+  4. L16→L18 (Sai)
+  5. L18→L19 (Đúng)
+  6. L18→L20 (Sai)

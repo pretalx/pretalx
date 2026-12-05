@@ -1,0 +1,53 @@
+{
+  "uid": "U058",
+  "qualified_name": "apply_uploaded_options",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/question.py",
+  "short_file": "submission/domain/question.py",
+  "module_import": "pretalx.submission.domain.question",
+  "line_start": 42,
+  "line_end": 90,
+  "cc": 14,
+  "batch": "submission",
+  "signature": "def apply_uploaded_options(*, question, options, replace)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.submission.models import AnswerOption"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "AnswerOption",
+    "AnswerOption.generate_unique_codes",
+    "AnswerOption.objects.bulk_create",
+    "AnswerOption.objects.bulk_update",
+    "changed_options.append",
+    "enumerate",
+    "isinstance",
+    "len",
+    "new_option_data.append",
+    "new_options.append",
+    "override",
+    "question.answers.all",
+    "question.answers.all().delete",
+    "question.options.all",
+    "question.options.all().delete",
+    "question.options.create",
+    "str",
+    "transaction.atomic",
+    "zip"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U058_apply_uploaded_options"
+}

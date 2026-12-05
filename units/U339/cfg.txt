@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L603: if self._filtered_qs is None:   đúng → 2   sai → 3
+2   L604: return 0   → EXIT
+3   L605: return self._filtered_qs.count()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L603→L604 (Đúng)
+  2. L603→L605 (Sai)

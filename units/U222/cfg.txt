@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L9: if link and resource:   đúng → 2   sai → 3
+2   L10: raise ValidationError(   → EXIT
+3   L13: if not link and not resource:   đúng → 4   sai → EXIT
+4   L14: raise ValidationError(_("Please provide a link or upload a file!"))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L9→L10 (Đúng)
+  2. L9→L13 (Sai)
+  3. L13→L14 (Đúng)
+  4. L13→thoát hàm (Sai)

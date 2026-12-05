@@ -1,0 +1,42 @@
+{
+  "uid": "U364",
+  "qualified_name": "SpeakerInformationTable.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/tables/speaker.py",
+  "short_file": "orga/tables/speaker.py",
+  "module_import": "pretalx.orga.tables.speaker",
+  "line_start": 63,
+  "line_end": 67,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerInformationTable",
+    "bases": [
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "exclude"
+  ],
+  "calls_made": [
+    "list",
+    "self.exclude.append",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U364_SpeakerInformationTable.__init__"
+}

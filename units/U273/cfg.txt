@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L30: for prefix in ("score_", "independent_score_"):   lặp → 2   thoát vòng lặp → 4
+2   L31: if name.startswith(prefix):   sai → 1   đúng → 3
+3   L32: return prefix   → EXIT
+4   L33: return None   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L30→L31 (lặp)
+  2. L30→L33 (thoát vòng lặp)
+  3. L31→L30 (Sai)
+  4. L31→L32 (Đúng)

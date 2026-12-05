@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L15–17: event = obj.event … if not phase:   đúng → 2   sai → 3
+2   L18: return False   → EXIT
+3   L19: if phase.can_tag_submissions == "create_tags":   đúng → 4   sai → 5
+4   L20: return True   → EXIT
+5   L21: return False   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L17→L18 (Đúng)
+  2. L17→L19 (Sai)
+  3. L19→L20 (Đúng)
+  4. L19→L21 (Sai)

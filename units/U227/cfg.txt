@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L66: result = super().get_form_initial()   → 2
+2   L67: for field, model in (("submission_type", SubmissionType), ("track", Track)):   lặp → 3   thoát vòng lặp → 6
+3   L68–69: request_value = self.request.GET.get(field) … if request_value:   sai → 2   đúng → 4
+4   L70–73: with suppress(AttributeError, ValueError, Ty… … if obj:   sai → 2   đúng → 5
+5   L74: result[field] = obj   → 2
+6   L75: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L67→L68 (lặp)
+  2. L67→L75 (thoát vòng lặp)
+  3. L69→L67 (Sai)
+  4. L69→L70 (Đúng)
+  5. L73→L67 (Sai)
+  6. L73→L74 (Đúng)

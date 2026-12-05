@@ -1,0 +1,70 @@
+{
+  "uid": "U099",
+  "qualified_name": "BulkTagging.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 409,
+  "line_end": 450,
+  "cc": 11,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BulkTagging",
+    "bases": [
+      "EventPermissionRequired",
+      "SubmissionListMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.common.views.redirect import get_next_url"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get",
+    "submissions",
+    "tag_form"
+  ],
+  "calls_made": [
+    "_",
+    "_('Added tags to {count} proposals.').format",
+    "_('Removed tags from {count} proposals.').format",
+    "get_next_url",
+    "key.removeprefix",
+    "key.startswith",
+    "messages.error",
+    "messages.success",
+    "messages.warning",
+    "redirect",
+    "request.POST.items",
+    "self.get",
+    "self.submissions.filter",
+    "self.tag_form.is_valid",
+    "submission.tags.add",
+    "submission.tags.remove"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U099_BulkTagging.post"
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "U141",
+  "qualified_name": "EventWizardPluginForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 701,
+  "line_end": 735,
+  "cc": 8,
+  "batch": "mail_event",
+  "signature": "def __init__(self, *args, user=None, locales=None, locale=None, timezone=None, organiser=None, copy_from_event=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventWizardPluginForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, user=None, locales=None, locale=None, timezone=None, organiser=None, copy_from_event=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.plugins import get_all_plugins_grouped",
+    "from pretalx.orga.forms.widgets import PluginSelectWidget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "fields",
+    "grouped_plugins"
+  ],
+  "calls_made": [
+    "PluginSelectWidget",
+    "_",
+    "all_plugins.extend",
+    "choices.append",
+    "forms.MultipleChoiceField",
+    "get_all_plugins_grouped",
+    "self.grouped_plugins.items",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_interfaces_forms_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U141_EventWizardPluginForm.__init__"
+}

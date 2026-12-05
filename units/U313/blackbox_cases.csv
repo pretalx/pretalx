@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U313-BB-01,U313,SignupMixin.dispatch,src/pretalx/agenda/views/talk.py,Phân hoạch,request.user.is_authenticated: P1,user đã đăng nhập; submission công khai code 'ABC',request.user=user,"Gọi super().dispatch, trả về response của view (không redirect login)",Đúng như kết quả mong đợi,Pass
+U313-BB-02,U313,SignupMixin.dispatch,src/pretalx/agenda/views/talk.py,Phân hoạch,request.user.is_authenticated: P2,submission code 'ABC' công khai,request.user=AnonymousUser,"Redirect 302 tới URL login của event với next = submission.urls.public kèm '#signup' (trong tham số next, '#' được mã hoá thành %23)",Đúng như kết quả mong đợi,Pass

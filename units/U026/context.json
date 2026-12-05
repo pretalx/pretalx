@@ -1,0 +1,71 @@
+{
+  "uid": "U026",
+  "qualified_name": "InfoStep.done",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/steps.py",
+  "short_file": "cfp/flow/steps.py",
+  "module_import": "pretalx.cfp.flow.steps",
+  "line_start": 218,
+  "line_end": 287,
+  "cc": 18,
+  "batch": "cfp_agenda_person",
+  "signature": "def done(self, request, draft=False)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "InfoStep",
+    "bases": [
+      "DedraftMixin",
+      "FormFlowStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.person.enums import EmailVerificationState",
+    "from pretalx.submission.domain.submission import apply_invite_addresses",
+    "from pretalx.submission.domain.submission import create_submission",
+    "from pretalx.submission.domain.submission import submit_draft",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_resources_enabled",
+    "event",
+    "get_form",
+    "get_resource_formset",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "apply_invite_addresses",
+    "create_submission",
+    "form.cleaned_data.get",
+    "form.is_valid",
+    "form.save",
+    "formset.is_valid",
+    "getattr",
+    "messages.success",
+    "resource.save",
+    "resource_form.cleaned_data.get",
+    "resource_form.has_changed",
+    "resource_form.instance.delete",
+    "resource_form.save",
+    "self.get_form",
+    "self.get_resource_formset",
+    "submit_draft"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_flow_steps.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U026_InfoStep.done"
+}

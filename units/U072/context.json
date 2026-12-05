@@ -1,0 +1,55 @@
+{
+  "uid": "U072",
+  "qualified_name": "SessionMiddleware.process_response",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/middleware/domains.py",
+  "short_file": "common/middleware/domains.py",
+  "module_import": "pretalx.common.middleware.domains",
+  "line_start": 29,
+  "line_end": 69,
+  "cc": 12,
+  "batch": "common_views_mw",
+  "signature": "def process_response(self, request, response)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SessionMiddleware",
+    "bases": [
+      "BaseSessionMiddleware"
+    ],
+    "init_signature": "def __init__(self, get_response, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.contrib.sessions.backends.base import UpdateError",
+    "from django.utils.cache import patch_vary_headers",
+    "from django.utils.http import http_date",
+    "import time"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "get_cookie_domain",
+    "http_date",
+    "patch_vary_headers",
+    "request.session.create",
+    "request.session.get_expire_at_browser_close",
+    "request.session.get_expiry_age",
+    "request.session.is_empty",
+    "request.session.save",
+    "response.delete_cookie",
+    "response.set_cookie",
+    "time.time"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_middleware_domains.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_middleware_domains_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U072_SessionMiddleware.process_response"
+}

@@ -1,0 +1,42 @@
+{
+  "uid": "U373",
+  "qualified_name": "TableExportView.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/exports.py",
+  "short_file": "orga/views/exports.py",
+  "module_import": "pretalx.orga.views.exports",
+  "line_start": 58,
+  "line_end": 64,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableExportView",
+    "bases": [
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "event.table_exports.filter",
+    "usable_export_tables"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_exports.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U373_TableExportView.get_queryset"
+}

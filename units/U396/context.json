@@ -1,0 +1,42 @@
+{
+  "uid": "U396",
+  "qualified_name": "CfP.tag_limits",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/cfp.py",
+  "short_file": "submission/models/cfp.py",
+  "module_import": "pretalx.submission.models.cfp",
+  "line_start": 208,
+  "line_end": 210,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def tag_limits(self) -> tuple[int | None, int | None]",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfP",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "fields"
+  ],
+  "calls_made": [
+    "default_fields",
+    "field.get",
+    "self.fields.get"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_models_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_models_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U396_CfP.tag_limits"
+}

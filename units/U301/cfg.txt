@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L201: if (   đúng → 2   sai → 3
+2   L205: return None   → EXIT
+3   L206–209: self.fields["availabilities"].save( … return self.speaker   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L201→L205 (Đúng)
+  2. L201→L206 (Sai)

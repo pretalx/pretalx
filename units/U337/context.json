@@ -1,0 +1,38 @@
+{
+  "uid": "U337",
+  "qualified_name": "TableFilter.template_name",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/tables/filters.py",
+  "short_file": "common/tables/filters.py",
+  "module_import": "pretalx.common.tables.filters",
+  "line_start": 133,
+  "line_end": 135,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def template_name(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableFilter",
+    "bases": [],
+    "init_signature": "def __init__(self, *, name=None, param=None, label=None, field=None, section=None, with_counts=False, distinct=False)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "RANGE": "RANGE = 'range'"
+  },
+  "self_attributes_accessed": [
+    "control"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_filters.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U337_TableFilter.template_name"
+}

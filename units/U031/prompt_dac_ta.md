@@ -1,0 +1,163 @@
+# 1. NHIỆM VỤ
+
+Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **một hàm hoặc phương thức Python** (gọi là **unit**) ở mục 3 và viết **bảng đặc tả hành vi** cho unit đó.
+
+- Dự án: **pretalx** (hệ thống quản lý hội nghị viết bằng Python và Django).
+- Dự án không có sẵn tài liệu mô tả chi tiết cho từng hàm. Bạn cần đọc mã nguồn để rút ra **unit làm gì** (với đầu vào nào thì cho ra kết quả nào), **không** kể lại từng câu lệnh bên trong.
+
+---
+
+# 2. KHÁI NIỆM VÀ QUY ƯỚC
+
+- **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
+- **Đầu vào (Input)**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Đầu vào không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
+  - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
+  - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
+  - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
+  - `cấu hình`: thiết lập hoặc cờ bật/tắt tính năng của sự kiện.
+  - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
+  - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
+- **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
+- **Đầu ra (Output)**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Đầu vào, gồm:
+  - Giá trị hàm trả về.
+  - Lỗi (ngoại lệ) được ném ra (ghi rõ tên lỗi, ví dụ `ValidationError`, `Http404`, `KeyError`).
+  - Thay đổi dữ liệu bên ngoài (ghi vào cơ sở dữ liệu, sửa thuộc tính, gửi email).
+- **Thứ tự ưu tiên**: các dòng trong bảng Đầu ra phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
+- **Ký hiệu thống nhất**:
+  - `"rỗng"`: các giá trị mang nghĩa trống hoặc sai giống nhau khi unit kiểm tra (`None`, `""`, `[]`, `0`).
+  - `"—"`: không áp dụng hoặc không cần tách thêm.
+  - Rút gọn thông báo dài bằng `"…"` khi phần sau không làm đổi kết quả phân biệt.
+
+---
+
+# 3. ĐẦU VÀO
+
+## 3.1. Thông tin unit
+- Mã unit: `U031`
+- Tên unit: `EventMiddleware.__call__`
+- Loại: `phương thức`
+- Vị trí: `src/pretalx/common/middleware/event.py`, dòng `59`–`112` · Độ phức tạp (CC): `17`
+
+## 3.2. Mã nguồn unit (giữ nguyên số dòng)
+```python
+  59 |     def __call__(self, request):
+  60 |         host = self.get_host(request)
+  61 |         request.host, request.port = split_domain_port(host)
+  62 |         request.uses_custom_domain = False
+  63 |         request.event = None
+  64 | 
+  65 |         try:
+  66 |             url = resolve(request.path_info)
+  67 |         except Resolver404:
+  68 |             # Try to attach the domain to use it for themeing the error page.
+  69 |             self._attach_event_from_path(request)
+  70 |             raise
+  71 | 
+  72 |         request.is_orga_url = "orga" in url.namespaces or (
+  73 |             "plugins" in url.namespaces and request.path.startswith("/orga/")
+  74 |         )
+  75 | 
+  76 |         self._attach_event(request, url)
+  77 |         if response := self._handle_domain(request, url, host):
+  78 |             return response
+  79 | 
+  80 |         self._select_locale(request)
+  81 | 
+  82 |         if (
+  83 |             request.event
+  84 |             and url.namespaces
+  85 |             and url.namespaces[0] == "plugins"
+  86 |             and len(url.namespaces) > 1
+  87 |         ):
+  88 |             plugin = url.namespaces[1]
+  89 |             app = apps.get_app_config(plugin)
+  90 |             visible = getattr(app.PretalxPluginMeta, "visible", True)
+  91 |             if visible and plugin not in request.event.plugin_list:
+  92 |                 raise Http404
+  93 | 
+  94 |         is_exempt = (
+  95 |             url.url_name in ("export", "event.css", "widget.messages")
+  96 |             if "agenda" in url.namespaces
+  97 |             else request.path.startswith("/api/")
+  98 |         )
+  99 | 
+ 100 |         if request.is_orga_url:
+ 101 |             response = self._handle_orga_url(request, url)
+ 102 |             if response:
+ 103 |                 return self._update_csp(request, response)
+ 104 |         if request.event:
+ 105 |             with scope(event=request.event):
+ 106 |                 response = self.get_response(request)
+ 107 |         else:
+ 108 |             response = self.get_response(request)
+ 109 | 
+ 110 |         if is_exempt and "Access-Control-Allow-Origin" not in response:
+ 111 |             response["Access-Control-Allow-Origin"] = "*"
+ 112 |         return self._update_csp(request, response)
+```
+
+## 3.3. Ngữ cảnh liên quan đã trích lọc tự động
+- Chữ ký: `def __call__(self, request)`
+- Đường dẫn import: `pretalx.common.middleware.event`
+- Thuộc lớp: `EventMiddleware(object)`
+- Hàm khởi tạo của lớp: `def __init__(self, get_response)`
+- Thuộc tính `self` được đọc/gán: `self._attach_event`, `self._attach_event_from_path`, `self._handle_domain`, `self._handle_orga_url`, `self._select_locale`, `self._update_csp`, `self.get_host`, `self.get_response`
+- Hàm/phương thức được gọi: `apps.get_app_config`, `getattr`, `len`, `request.path.startswith`, `resolve`, `scope`, `self._attach_event`, `self._attach_event_from_path`, `self._handle_domain`, `self._handle_orga_url`, `self._select_locale`, `self._update_csp`, `self.get_host`, `self.get_response`, `split_domain_port`
+- Import liên quan trực tiếp trong tệp nguồn:
+  - `from django.apps import apps`
+  - `from django.http import Http404`
+  - `from django.http.request import split_domain_port`
+  - `from django.urls import Resolver404`
+  - `from django.urls import resolve`
+  - `from django_scopes import scope`
+- Phụ thuộc môi trường: Ngôn ngữ / chuỗi dịch (translation); Đối tượng HTTP request (có thể tạo bằng make_request)
+
+---
+
+# 4. YÊU CẦU ĐỐI VỚI ĐẶC TẢ
+
+1. Mô tả **unit làm gì**, tuyệt đối **không** nhắc tới số dòng lệnh, tên biến tạm bên trong hàm, hay câu lệnh `if`/`else`.
+2. Liệt kê **đầy đủ** mọi dữ liệu unit đọc vào trong bảng **Input**, không bỏ sót dữ liệu lấy từ `self`, `DB`, `cấu hình` hay `môi trường`.
+3. Mỗi dòng ở bảng **Output** phải rõ điều kiện và rõ kết quả; không viết chung chung như *"xử lý bình thường"* hay *"tùy trường hợp"*.
+4. Nếu khi đọc mã phát hiện **điểm bất thường nghi ngờ có lỗi** (ví dụ: không kiểm tra giá trị `None`, có thể văng lỗi `KeyError`/`TypeError`, hoặc xử lý trái với thông báo mô tả), ghi rõ vào mục **Ghi chú**.
+5. Viết tiếng Việt rõ ràng, mạch lạc; giữ nguyên tên biến/trường/lỗi của Python trong cặp dấu `` `...` ``.
+
+---
+
+# 5. CÁC BƯỚC THỰC HIỆN
+
+1. Đọc chữ ký hàm, toàn bộ mã nguồn ở mục 3.2 và ngữ cảnh ở mục 3.3.
+2. Ghi lại mọi nguồn dữ liệu unit đọc vào để lập bảng **Input** và chia rõ miền giá trị của từng nguồn.
+3. Lần theo logic từ trên xuống dưới để lập bảng **Output** gồm từng điều kiện và kết quả tương ứng theo đúng thứ tự ưu tiên.
+4. Kiểm tra lại xem còn tổ hợp đầu vào nào bị sót hoặc trùng lặp không; ghi các lưu ý hoặc lỗi nghi ngờ vào mục **Ghi chú**.
+
+---
+
+# 6. KẾT QUẢ CẦN TRẢ VỀ
+
+Trình bày đúng mẫu sau:
+
+### U031 `EventMiddleware.__call__`
+`common/middleware/event.py:59-112` · phương thức · CC 17
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+**Output**: <kiểu trả về hoặc mô tả ngắn>
+
+| Điều kiện | Kết quả |
+|---|---|
+| ... | ... |
+
+**Ghi chú** (chỉ ghi nếu có điểm bất thường / điều kiện đầu vào bắt buộc / tác dụng phụ):
+- ...
+
+---
+
+# 7. LƯU Ý
+
+- Chỉ suy luận từ mã nguồn và ngữ cảnh được cấp ở mục 3; không tự đoán thêm chức năng không có trong mã.
+- Không tham khảo hoặc nhắc tới bộ test có sẵn của dự án (`src/tests/`).

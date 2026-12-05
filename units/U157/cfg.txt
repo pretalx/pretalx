@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 13, V(G) = 5)
+
+START → 1
+1   L56: from pretalx.common.models.file import CachedFile # noqa: PLC0415 -- leaf
+2   L61–71: models = { … if model not in models:   đúng → 3   sai → 4
+3   L72: return   → EXIT
+4   L74–78: with scopes_disabled(): … if instance:   đúng → 5   sai → 7
+5   L79–80: file = getattr(instance, field, None) … if file and file.path == path:   đúng → 6   sai → 7
+6   L81: return   → EXIT
+7   L83–84: real_path = Path(path) … if real_path.exists():   đúng → 8   sai → EXIT
+8   L85–86: try: … default_storage.delete(path)   → EXIT
+9   L87–88: except OSError: … logger.exception("Deleting file %s failed.",…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L71→L72 (Đúng)
+  2. L71→L74 (Sai)
+  3. L78→L79 (Đúng)
+  4. L78→L83 (Sai)
+  5. L80→L81 (Đúng)
+  6. L80→L83 (Sai)
+  7. L84→L85 (Đúng)
+  8. L84→thoát hàm (Sai)

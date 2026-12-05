@@ -1,0 +1,57 @@
+{
+  "uid": "U117",
+  "qualified_name": "EventMiddleware._select_locale",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/middleware/event.py",
+  "short_file": "common/middleware/event.py",
+  "module_import": "pretalx.common.middleware.event",
+  "line_start": 269,
+  "line_end": 294,
+  "cc": 9,
+  "batch": "common_views_mw",
+  "signature": "def _select_locale(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventMiddleware",
+    "bases": [],
+    "init_signature": "def __init__(self, get_response)"
+  },
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django.conf import settings",
+    "from django.utils import timezone",
+    "from django.utils import translation",
+    "from pretalx.common.middleware.locale import get_language_from_browser",
+    "from pretalx.common.middleware.locale import get_language_from_cookie",
+    "from pretalx.common.middleware.locale import get_language_from_event",
+    "from pretalx.common.middleware.locale import get_language_from_query",
+    "from pretalx.common.middleware.locale import get_language_from_user",
+    "import zoneinfo"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "get_language_from_browser",
+    "get_language_from_cookie",
+    "get_language_from_event",
+    "get_language_from_query",
+    "get_language_from_user",
+    "list",
+    "suppress",
+    "timezone.activate",
+    "translation.activate",
+    "translation.get_language",
+    "zoneinfo.ZoneInfo"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_middleware_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U117_EventMiddleware._select_locale"
+}

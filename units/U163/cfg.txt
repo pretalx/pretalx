@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 13, V(G) = 4)
+
+START → 1
+1   L549–550: cached_file_id = request.GET.get("cached_fil… … if cached_file_id:   đúng → 2   sai → 7
+2   L551–552: try: … cached_file = CachedFile.objects.filter(id=c…   → 4
+3   L553–554: except (ValueError, ValidationError): … cached_file = None   → 4
+4   L555: if (   đúng → 5   sai → 6
+5   L560: return self._serve_cached_file(request, cached_file)   → EXIT
+6   L561–562: messages.error(request, _("Export file not f… … return redirect(self.get_error_redirect_url(…   → EXIT
+7   L563–564: async_id = request.GET.get("async_id") … if async_id:   đúng → 8   sai → 9
+8   L565: return self._check_task_status(request, async_id)   → EXIT
+9   L566: return self.start_async_download(request)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L550→L551 (Đúng)
+  2. L550→L563 (Sai)
+  3. L555→L560 (Đúng)
+  4. L555→L561 (Sai)
+  5. L564→L565 (Đúng)
+  6. L564→L566 (Sai)

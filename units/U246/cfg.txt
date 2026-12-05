@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L179–181: options = super().get_filter_options(event, … … if user and user.pk and is_only_reviewer(use…   đúng → 2   sai → 3
+2   L182: options["limit_tracks"] = user.get_reviewer_tracks(event)   → 3
+3   L183: return options   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L181→L182 (Đúng)
+  2. L181→L183 (Sai)

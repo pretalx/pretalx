@@ -1,0 +1,35 @@
+{
+  "uid": "U224",
+  "qualified_name": "is_agenda_visible",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/rules.py",
+  "short_file": "agenda/rules.py",
+  "module_import": "pretalx.agenda.rules",
+  "line_start": 39,
+  "line_end": 46,
+  "cc": 4,
+  "batch": "cfp_agenda_person",
+  "signature": "def is_agenda_visible(user, event)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "bool",
+    "event.get_feature_flag"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_rules_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U224_is_agenda_visible"
+}

@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L45–61: self.event = event … self.reviewers_by_track = defaultdict(set)   → 2
+2   L62: for team in event_reviewer_teams(self.event).prefetch_related(   lặp → 3   thoát vòng lặp → 7
+3   L65: if team.limit_tracks.exists():   đúng → 4   sai → 6
+4   L66: for track in team.limit_tracks.all():   thoát vòng lặp → 2   lặp → 5
+5   L67: self.reviewers_by_track[track].update(team.members.all())   → 4
+6   L69: self.reviewers_by_track[None].update(team.members.all())   → 2
+7   L70: super().__init__(*args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L62→L65 (lặp)
+  2. L62→L70 (thoát vòng lặp)
+  3. L65→L66 (Đúng)
+  4. L65→L69 (Sai)
+  5. L66→L62 (thoát vòng lặp)
+  6. L66→L67 (lặp)

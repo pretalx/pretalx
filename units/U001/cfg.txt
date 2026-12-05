@@ -1,0 +1,64 @@
+Số điểm rẽ nhánh: 15 (Tổng nhánh C2: 30; N = 31, E = 45, V(G) = 16)
+
+START → 1
+1   L41–56: self.event = event … if self.event and "availabilities" in self.f…   đúng → 2   sai → 3
+2   L57–60: self.fields["availabilities"].event = self.e… … self.initial["availabilities"] = self.fields…   → 3
+3   L62: if self.instance and self.instance.name:   đúng → 4   sai → 5
+4   L63: name_initial = self.instance.name   → 6
+5   L65: name_initial = name or (self.user.name if self.user else None)   → 6
+6   L66–74: name_field = User._meta.get_field("name") … if self._show_email:   sai → 10   đúng → 7
+7   L75–77: email_field = self.fields["email"] … if account_email:   sai → 11   đúng → 8
+8   L78–79: email_field.widget.attrs.setdefault("placeho… … if not email_field.help_text:   sai → 11   đúng → 9
+9   L80: email_field.help_text = _(   → 11
+10  L84: self.fields.pop("email", None)   → 11
+11  L86: if self._show_locale:   đúng → 12   sai → 15
+12  L87–90: locale_field = self.fields["locale"] … if fallback not in self.event.locales:   đúng → 13   sai → 14
+13  L91: fallback = self.event.locale   → 14
+14  L92: locale_field.choices = [   → 16
+15  L102: self.fields.pop("locale", None)   → 16
+16  L104: if "avatar" in self.fields:   đúng → 17   sai → 18
+17  L105–113: current_picture = ( … self.fields["avatar"].set_widget_data()   → 18
+18  L115: if self.field_configuration:   đúng → 19   sai → 20
+19  L116–119: field_order = [ … self._reorder_fields(field_order)   → 23
+20  L121: for field_name, field in self.fields.items():   lặp → 21   thoát vòng lặp → 23
+21  L122: if label := cfp_field_label(self.event, field_name):   sai → 20   đúng → 22
+22  L123: field.label = label   → 20
+23  L125: if (   đúng → 24   sai → 26
+24  L132–137: suggestions = list( … if suggestions:   đúng → 25   sai → 26
+25  L138: self.fields["biography"].widget = BiographyWidget(   → 26
+26  L145: if not self.is_orga:   đúng → 27   sai → 28
+27  L146: self.fields.pop("internal_notes", None)   → 28
+28  L148: if self.is_bound and not self.is_valid() and "availabilities" in self.errors:   đúng → 29   sai → EXIT
+29  L149–150: self.data = self.data.copy() … self.data["availabilities"] = self.initial["…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L56→L57 (Đúng)
+  2. L56→L62 (Sai)
+  3. L62→L63 (Đúng)
+  4. L62→L65 (Sai)
+  5. L74→L75 (Đúng)
+  6. L74→L84 (Sai)
+  7. L77→L78 (Đúng)
+  8. L77→L86 (Sai)
+  9. L79→L80 (Đúng)
+  10. L79→L86 (Sai)
+  11. L86→L102 (Sai)
+  12. L86→L87 (Đúng)
+  13. L90→L91 (Đúng)
+  14. L90→L92 (Sai)
+  15. L104→L105 (Đúng)
+  16. L104→L115 (Sai)
+  17. L115→L116 (Đúng)
+  18. L115→L121 (Sai)
+  19. L121→L122 (lặp)
+  20. L121→L125 (thoát vòng lặp)
+  21. L122→L121 (Sai)
+  22. L122→L123 (Đúng)
+  23. L125→L132 (Đúng)
+  24. L125→L145 (Sai)
+  25. L137→L138 (Đúng)
+  26. L137→L145 (Sai)
+  27. L145→L146 (Đúng)
+  28. L145→L148 (Sai)
+  29. L148→L149 (Đúng)
+  30. L148→thoát hàm (Sai)

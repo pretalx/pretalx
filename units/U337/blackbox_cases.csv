@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U337-BB-01,U337,TableFilter.template_name,src/pretalx/common/tables/filters.py,Phân hoạch,control: P1,lớp filter có control='range',table_filter.template_name,'common/tables/controls/range.html',Đúng như kết quả mong đợi,Pass
+U337-BB-02,U337,TableFilter.template_name,src/pretalx/common/tables/filters.py,Phân hoạch,control: P2,TableFilter mặc định (control='multi'),table_filter.template_name,'common/tables/controls/widget.html',Đúng như kết quả mong đợi,Pass

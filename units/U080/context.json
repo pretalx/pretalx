@@ -1,0 +1,46 @@
+{
+  "uid": "U080",
+  "qualified_name": "User.get_permissions_for_event",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/models/user.py",
+  "short_file": "person/models/user.py",
+  "module_import": "pretalx.person.models.user",
+  "line_start": 334,
+  "line_end": 371,
+  "cc": 12,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_permissions_for_event(self, event) -> set",
+  "decorators": [],
+  "docstring": "Returns a set of all permission a user has for the given event.",
+  "enclosing_class": {
+    "name": "User",
+    "bases": [
+      "ProfilePictureMixin",
+      "PermissionsMixin",
+      "RulesModelMixin",
+      "GenerateCode",
+      "LogMixin",
+      "FileCleanupMixin",
+      "AbstractBaseUser"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cached_teams",
+    "event_permission_cache",
+    "is_administrator"
+  ],
+  "calls_made": [
+    "reviewer_team_pks.add",
+    "self.event_permission_cache.get",
+    "set"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_models_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U080_User.get_permissions_for_event"
+}

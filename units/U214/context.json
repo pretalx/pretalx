@@ -1,0 +1,56 @@
+{
+  "uid": "U214",
+  "qualified_name": "QuestionView.order_handler",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 261,
+  "line_end": 277,
+  "cc": 5,
+  "batch": "orga_b",
+  "signature": "def order_handler(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404",
+    "from django.http import HttpResponseBadRequest",
+    "from pretalx.submission.domain.question import reorder_questions",
+    "from pretalx.submission.models import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "has_update_permission",
+    "list",
+    "list_target_slugs",
+    "permission_denied"
+  ],
+  "calls_made": [
+    "HttpResponseBadRequest",
+    "QuestionTarget.from_slug",
+    "parse_dragsort_order",
+    "reorder_questions",
+    "request.GET.get",
+    "request.POST.get",
+    "self.list",
+    "self.permission_denied"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U214_QuestionView.order_handler"
+}

@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L386–393: available_column_names = self.columns.names() … visible_columns = [*valid_selected_columns, …   → 2
+2   L395: for column_name in available_column_names:   lặp → 3   thoát vòng lặp → 6
+3   L396: if column_name in visible_columns:   đúng → 4   sai → 5
+4   L397: self.columns.show(column_name)   → 2
+5   L399: self.columns.hide(column_name)   → 2
+6   L402–407: self.sequence = [ … if "pk" in self.sequence:   đúng → 7   sai → 8
+7   L408–409: self.sequence.remove("pk") … self.sequence.insert(0, "pk")   → 8
+8   L410: if "actions" in self.sequence:   sai → 10   đúng → 9
+9   L411–412: self.sequence.remove("actions") … self.sequence.append("actions")   → 10
+10  L413: self.__dict__.pop("export_columns", None)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L395→L396 (lặp)
+  2. L395→L402 (thoát vòng lặp)
+  3. L396→L397 (Đúng)
+  4. L396→L399 (Sai)
+  5. L407→L408 (Đúng)
+  6. L407→L410 (Sai)
+  7. L410→L411 (Đúng)
+  8. L410→L413 (Sai)

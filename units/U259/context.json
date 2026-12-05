@@ -1,0 +1,38 @@
+{
+  "uid": "U259",
+  "qualified_name": "TalkSlotOrgaSerializer.validate_description",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/schedule.py",
+  "short_file": "api/serializers/schedule.py",
+  "module_import": "pretalx.api.serializers.schedule",
+  "line_start": 136,
+  "line_end": 141,
+  "cc": 3,
+  "batch": "api_schedule",
+  "signature": "def validate_description(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlotOrgaSerializer",
+    "bases": [
+      "TalkSlotSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from rest_framework.exceptions import ValidationError"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "instance"
+  ],
+  "calls_made": [
+    "ValidationError"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U259_TalkSlotOrgaSerializer.validate_description"
+}

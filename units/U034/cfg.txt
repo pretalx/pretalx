@@ -1,0 +1,34 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+
+START → 1
+1   L99–101: server_timeout = server_timeout or timeout … if callable(key_prefix):   đúng → 2   sai → 3
+2   L102: key_prefix = key_prefix(request, *request_args, **request_kwargs)   → 3
+3   L104–109: cache = caches[cache_alias or "default"] … if current_etag and requested_etag and curre…   đúng → 4   sai → 5
+4   L110: current_etag = None   → 7
+5   L111: elif requested_etag and current_etag == requested_etag:   đúng → 6   sai → 7
+6   L112: return patched_response(HttpResponseNotModified(), timeout, headers=headers)   → EXIT
+7   L114: if cache_key and (cached_response := cache.get(cache_key)):   đúng → 8   sai → 9
+8   L115: return patched_response(cached_response, timeout, headers=headers)   → EXIT
+9   L117–120: response = cache_page( … if not should_cache(request, response):   đúng → 10   sai → 11
+10  L121: return patched_response(response, timeout, headers=headers)   → EXIT
+11  L123–127: cache_key = cache_key or learn_cache_key( … if not current_etag:   đúng → 12   sai → 13
+12  L128–129: current_etag = get_etag(response) … cache.set(f"{cache_key}{etag_suffix}", curre…   → 13
+13  L133: if requested_etag and current_etag == requested_etag:   đúng → 14   sai → 15
+14  L134: return patched_response(HttpResponseNotModified(), timeout, headers=headers)   → EXIT
+15  L136–137: response["ETag"] = f'"{current_etag}"' … return patched_response(response, timeout, h…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L101→L102 (Đúng)
+  2. L101→L104 (Sai)
+  3. L109→L110 (Đúng)
+  4. L109→L111 (Sai)
+  5. L111→L112 (Đúng)
+  6. L111→L114 (Sai)
+  7. L114→L115 (Đúng)
+  8. L114→L117 (Sai)
+  9. L120→L121 (Đúng)
+  10. L120→L123 (Sai)
+  11. L127→L128 (Đúng)
+  12. L127→L133 (Sai)
+  13. L133→L134 (Đúng)
+  14. L133→L136 (Sai)

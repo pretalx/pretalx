@@ -1,0 +1,77 @@
+{
+  "uid": "U221",
+  "qualified_name": "ReviewForm.clean",
+  "source_file": "src/pretalx/submission/interfaces/forms/review.py",
+  "line_start": 328,
+  "line_end": 345,
+  "cc": 5,
+  "batch": "submission",
+  "blackbox": {
+    "total": 7,
+    "passed": 7,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_review.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U221-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U221-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U221-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U221-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U221-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U221-BB-06",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U221-BB-07",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 11,
+    "edges": 13,
+    "vg": 4,
+    "c2_branches_covered": 6,
+    "c2_branches_total": 6,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_forms_review_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U221_ReviewForm.clean/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U221_ReviewForm.clean/README.md"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "uid": "U375",
+  "qualified_name": "ExportDownloadMixin.get_async_download_filename",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/exports.py",
+  "short_file": "orga/views/exports.py",
+  "module_import": "pretalx.orga.views.exports",
+  "line_start": 205,
+  "line_end": 210,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def get_async_download_filename(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ExportDownloadMixin",
+    "bases": [
+      "AsyncFileDownloadMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.text import slugify",
+    "from django.utils.timezone import localtime"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_export_name",
+    "request",
+    "serializer"
+  ],
+  "calls_made": [
+    "localtime",
+    "localtime(timezone=self.request.event.tz).strftime",
+    "self.get_export_name",
+    "slugify"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_exports.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_exports_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U375_ExportDownloadMixin.get_async_download_filename"
+}

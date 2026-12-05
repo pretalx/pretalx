@@ -1,0 +1,4 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U289-WB-01,U289,QuestionView.get_generic_title,test_orga_views_cfp_units.py,test_question_view_get_generic_title[None-create-New custom field],L280→L285 (Sai); L285→L286 (Đúng),instance=None; action='create',expected_substr='New custom field' | assert expected_substr in title,Pass
+U289-WB-02,U289,QuestionView.get_generic_title,test_orga_views_cfp_units.py,test_question_view_get_generic_title[None-list-Custom fields],L280→L285 (Sai); L285→L287 (Sai),instance=None; action='list',expected_substr='Custom fields' | assert expected_substr in title,Pass
+U289-WB-03,U289,QuestionView.get_generic_title,test_orga_views_cfp_units.py,test_question_view_get_generic_title[instance0-detail-T-Shirt],L280→L281 (Đúng),instance=namespace(question='T-Shirt'); action='detail',expected_substr='T-Shirt' | assert expected_substr in title,Pass

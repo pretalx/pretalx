@@ -1,0 +1,50 @@
+{
+  "uid": "U219",
+  "qualified_name": "SpeakerLoginInfoForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 185,
+  "line_end": 200,
+  "cc": 5,
+  "batch": "cfp_agenda_person",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerLoginInfoForm",
+    "bases": [
+      "LoginInfoForm"
+    ],
+    "init_signature": "def __init__(self, *args, speaker, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "add_error",
+    "changed_data",
+    "errors"
+  ],
+  "calls_made": [
+    "_",
+    "data.get",
+    "forms.ValidationError",
+    "self.add_error",
+    "super",
+    "super().clean"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_auth.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U219_SpeakerLoginInfoForm.clean"
+}

@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U395-WB-01,U395,_locale_choices,test_submission_filters_units.py,test_locale_choices_maps_counts[named_locales0-counts0-expected0],"for code, name in bound.event.named_content_local… = lặp; for code, name in bound.event.named_content_local… = thoát","named_locales=[('en', 'English'), ('de', 'German')]; counts={'en': 3}","expected=[('en', 3), ('de', 0)] | assert [(c.value, c.count) for c in choices] == expected",Pass

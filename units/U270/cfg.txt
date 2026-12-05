@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L378–379: result = super().to_python(value) … if result is not None:   đúng → 2   sai → 4
+2   L380–381: try: … result.astimezone(dt.UTC)   → 4
+3   L382–383: except OverflowError: … raise ValidationError(   → EXIT
+4   L386: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L379→L380 (Đúng)
+  2. L379→L386 (Sai)

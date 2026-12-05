@@ -1,0 +1,41 @@
+{
+  "uid": "U308",
+  "qualified_name": "ReviewScoreCategory.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/models/review.py",
+  "short_file": "submission/models/review.py",
+  "module_import": "pretalx.submission.models.review",
+  "line_start": 60,
+  "line_end": 65,
+  "cc": 3,
+  "batch": "submission",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewScoreCategory",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.submission.validators.review import validate_non_independent_category_remains"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_state",
+    "is_independent"
+  ],
+  "calls_made": [
+    "super",
+    "super().clean",
+    "validate_non_independent_category_remains"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_models_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U308_ReviewScoreCategory.clean"
+}

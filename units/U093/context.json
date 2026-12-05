@@ -1,0 +1,66 @@
+{
+  "uid": "U093",
+  "qualified_name": "PretalxTable.configure",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 530,
+  "line_end": 578,
+  "cc": 11,
+  "batch": "common_tables_forms",
+  "signature": "def configure(self, request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django_tables2.utils import OrderByTuple"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_apply_ordering",
+    "_merge_ordering",
+    "_order_by",
+    "_ordering_applied",
+    "_prefetch_column_data",
+    "_set_columns",
+    "_validate_ordering",
+    "columns",
+    "data",
+    "default_columns",
+    "event",
+    "name",
+    "prefixed_order_by_field"
+  ],
+  "calls_made": [
+    "OrderByTuple",
+    "preferences.get",
+    "preferences.set",
+    "request.GET.getlist",
+    "request.headers.get",
+    "request.user.get_event_preferences",
+    "self._apply_ordering",
+    "self._merge_ordering",
+    "self._prefetch_column_data",
+    "self._set_columns",
+    "self._validate_ordering",
+    "self.columns.names",
+    "set"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U093_PretalxTable.configure"
+}

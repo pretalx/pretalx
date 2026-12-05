@@ -1,0 +1,51 @@
+{
+  "uid": "U376",
+  "qualified_name": "ReviewDashboard.can_accept_submissions",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 102,
+  "line_end": 107,
+  "cc": 2,
+  "batch": "orga_a",
+  "signature": "def can_accept_submissions(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewDashboard",
+    "bases": [
+      "EventPermissionRequired",
+      "SubmissionListMixin",
+      "OrgaTableMixin",
+      "ListView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "self.request.event.submissions.filter",
+    "self.request.event.submissions.filter(state=SubmissionState…",
+    "self.request.user.has_perm"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U376_ReviewDashboard.can_accept_submissions"
+}

@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U231-BB-01,U231,settings_keys,src/pretalx/common/log.py,Phân hoạch,số form: P2; form.Meta.json_fields: P2; form.Meta.hierarkey_fields: P2; form.Meta: P1,"FormA.Meta.json_fields={'a':'p'}, FormA.Meta.hierarkey_fields=('b',)",settings_keys(FormA),"Trả về ['p.a','settings.b'] (json trước hierarkey)",Đúng như kết quả mong đợi,Pass
+U231-BB-02,U231,settings_keys,src/pretalx/common/log.py,Phân hoạch,số form: P2; form.Meta.json_fields: P1; form.Meta.hierarkey_fields: P1; form.Meta: P1,FormA.Meta không khai báo json_fields/hierarkey_fields,settings_keys(FormA),Trả về [],Đúng như kết quả mong đợi,Pass
+U231-BB-03,U231,settings_keys,src/pretalx/common/log.py,Phân hoạch,form.Meta: P2,class không có Meta,settings_keys(object),Ném AttributeError,Đúng như kết quả mong đợi,Pass
+U231-BB-04,U231,settings_keys,src/pretalx/common/log.py,Biên,số form: P1 / số form 0,-,settings_keys(),Trả về [],Đúng như kết quả mong đợi,Pass
+U231-BB-05,U231,settings_keys,src/pretalx/common/log.py,Cận biên,số form: P2 / số form 1,FormA.Meta.json_fields={'heading_font':'display_settings'},settings_keys(FormA),Trả về ['display_settings.heading_font'],Đúng như kết quả mong đợi,Pass
+U231-BB-06,U231,settings_keys,src/pretalx/common/log.py,Cận biên,số form: P2 / số form 2,"FormA json {'a':'p'} + hierarkey ('b',); FormB hierarkey ('c',)","settings_keys(FormA, FormB)","Trả về ['p.a','settings.b','settings.c'] (json trước hierarkey, theo thứ tự form)",Đúng như kết quả mong đợi,Pass

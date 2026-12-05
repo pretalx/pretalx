@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L369: targets = {   → 2
+2   L376: for key, value in self.cleaned_data.items():   lặp → 3   thoát vòng lặp → EXIT
+3   L377–379: field = self.fields[key] … if target_object is None:   đúng → 4   sai → 5
+4   L380: raise ValueError(   → EXIT
+5   L384: field.answer = save_answer(   → 2
+
+Danh sách nhánh C2 cần phủ:
+  1. L376→L377 (lặp)
+  2. L376→thoát hàm (thoát vòng lặp)
+  3. L379→L380 (Đúng)
+  4. L379→L384 (Sai)

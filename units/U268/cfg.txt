@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L111–112: request = getattr(record, "request", None) … if request and request.path == "/500":   đúng → 2   sai → 3
+2   L113: return None   → EXIT
+3   L114: return super().emit(record)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L112→L113 (Đúng)
+  2. L112→L114 (Sai)

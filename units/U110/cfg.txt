@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+
+START → 1
+1   L465–466: options = self.cleaned_data.get("options") … if not options:   đúng → 2   sai → 3
+2   L467: return   → EXIT
+3   L468–479: try: … return [LazyI18nString(data=opt) for opt in …   → EXIT
+4   L470–471: except (OSError, UnicodeDecodeError): … raise forms.ValidationError(_("Could not rea…   → EXIT
+5   L480–482: except (ValueError, TypeError): … return [opt.strip() for opt in options if op…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L466→L467 (Đúng)
+  2. L466→L468 (Sai)

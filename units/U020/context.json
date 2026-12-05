@@ -1,0 +1,46 @@
+{
+  "uid": "U020",
+  "qualified_name": "draw_grid_for_day",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 185,
+  "line_end": 234,
+  "cc": 19,
+  "batch": "cfp_agenda_person",
+  "signature": "def draw_grid_for_day(day, col_width=20)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from dateutil import rrule",
+    "from pretalx.common.text.xml import strip_control_characters"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "' | '.join",
+    "'\\n'.join",
+    "day.get",
+    "draw_dt_line",
+    "lines.append",
+    "list",
+    "max",
+    "min",
+    "next",
+    "range",
+    "room.get",
+    "rrule.rrule",
+    "sorted",
+    "strip_control_characters",
+    "talk_card",
+    "talks_by_room.keys"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_ascii_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U020_draw_grid_for_day"
+}

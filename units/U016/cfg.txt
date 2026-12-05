@@ -1,0 +1,36 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 19, E = 25, V(G) = 8)
+
+START → 1
+1   L28: if not table:   đúng → 2   sai → 3
+2   L29: raise ValueError("No table provided to TablePreferencesForm")   → EXIT
+3   L31–40: super().__init__(*args, **kwargs) … canonical = {   → 4
+4   L44: for name, column in table.columns.items():   thoát vòng lặp → 12   lặp → 5
+5   L45: if not self._is_configurable(name, column):   đúng → 6   sai → 7
+6   L46: continue   → 4
+7   L47–53: entry = { … if shown:   đúng → 8   sai → 9
+8   L54: self.shown_columns.append(entry)   → 10
+9   L56: self.hidden_columns.append(entry)   → 10
+10  L57: if column.orderable:   đúng → 11   sai → 4
+11  L58–59: numeric[name] = is_numeric_column(column) … self.sort_choices.append({**entry, "numeric"…   → 4
+12  L61: if selected is not None:   đúng → 13   sai → 14
+13  L62–63: position = {name: index for index, name in e… … self.shown_columns.sort(key=lambda column: p…   → 14
+14  L64–66: self.hidden_columns.sort(key=lambda column: … … if ordering is None:   đúng → 15   sai → 16
+15  L67: levels = table.current_ordering   → 17
+16  L69: levels = [   → 17
+17  L76–90: self.sort_levels = [ … self.default_columns = [name for name in def…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L28→L29 (Đúng)
+  2. L28→L31 (Sai)
+  3. L44→L45 (lặp)
+  4. L44→L61 (thoát vòng lặp)
+  5. L45→L46 (Đúng)
+  6. L45→L47 (Sai)
+  7. L53→L54 (Đúng)
+  8. L53→L56 (Sai)
+  9. L57→L44 (Sai)
+  10. L57→L58 (Đúng)
+  11. L61→L62 (Đúng)
+  12. L61→L64 (Sai)
+  13. L66→L67 (Đúng)
+  14. L66→L69 (Sai)

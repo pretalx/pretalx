@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L247–266: new = [] … if diff > 0:   đúng → 2   sai → 3
+2   L267–268: canceled = old_slots_filtered[:diff] … old_slots_filtered = old_slots_filtered[diff…   → 5
+3   L269: elif diff < 0:   đúng → 4   sai → 5
+4   L270–272: diff = -diff … new_slots_filtered = new_slots_filtered[diff…   → 5
+5   L274: for old_slot, new_slot in zip(old_slots_filtered, new_slots_filtered, strict=True):   lặp → 6   thoát vòng lặp → 7
+6   L275: moved.append(   → 5
+7   L286: return new, canceled, moved   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L266→L267 (Đúng)
+  2. L266→L269 (Sai)
+  3. L269→L270 (Đúng)
+  4. L269→L274 (Sai)
+  5. L274→L275 (lặp)
+  6. L274→L286 (thoát vòng lặp)

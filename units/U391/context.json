@@ -1,0 +1,29 @@
+{
+  "uid": "U391",
+  "qualified_name": "recalculate_event_scores",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/review.py",
+  "short_file": "submission/domain/review.py",
+  "module_import": "pretalx.submission.domain.review",
+  "line_start": 47,
+  "line_end": 51,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def recalculate_event_scores(event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "event.reviews.select_related",
+    "update_review_score"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U391_recalculate_event_scores"
+}

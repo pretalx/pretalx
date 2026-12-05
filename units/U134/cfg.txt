@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 16, V(G) = 6)
+
+START → 1
+1   L67: from pretalx.event.models import Event # noqa: PLC0415 -- leaf
+2   L69: if sender and not isinstance(sender, Event):   đúng → 3   sai → 4
+3   L70: raise ValueError("Sender needs to be an event.")   → EXIT
+4   L72–73: responses = [] … if (   đúng → 5   sai → 6
+5   L77: return responses   → EXIT
+6   L79: if not app_cache:   đúng → 7   sai → 8
+7   L80: _populate_app_cache()   → 8
+8   L82: for receiver in self.get_live_receivers(sender):   thoát vòng lặp → 11   lặp → 9
+9   L83: if self._is_active(sender, receiver):   đúng → 10   sai → 8
+10  L84–85: response = receiver(signal=self, sender=send… … responses.append((receiver, response))   → 8
+11  L86: return sorted(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L69→L70 (Đúng)
+  2. L69→L72 (Sai)
+  3. L73→L77 (Đúng)
+  4. L73→L79 (Sai)
+  5. L79→L80 (Đúng)
+  6. L79→L82 (Sai)
+  7. L82→L83 (lặp)
+  8. L82→L86 (thoát vòng lặp)
+  9. L83→L82 (Sai)
+  10. L83→L84 (Đúng)

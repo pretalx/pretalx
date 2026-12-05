@@ -1,0 +1,57 @@
+{
+  "uid": "U075",
+  "qualified_name": "log_initial",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/console.py",
+  "short_file": "common/text/console.py",
+  "module_import": "pretalx.common.text.console",
+  "line_start": 91,
+  "line_end": 136,
+  "cc": 12,
+  "batch": "common_misc",
+  "signature": "def log_initial()",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django.conf import settings",
+    "from itertools import repeat",
+    "from pathlib import Path",
+    "from pretalx import __version__",
+    "from sys import executable",
+    "import os",
+    "import textwrap"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "'\\n┏━━━━━━━━━━┓\\n┃ ┌─·──╮ ┃\\n┃ │ O │ ┃\\n┃ │ ┌──╯ ┃\\n┃ └─┘ ┃…",
+    "Path",
+    "db_settings.get",
+    "db_settings.get('ENGINE', '').rsplit",
+    "end_box",
+    "enumerate",
+    "getattr",
+    "len",
+    "lines.append",
+    "max",
+    "os.geteuid",
+    "print_line",
+    "repeat",
+    "settings.DATABASES.get",
+    "start_box",
+    "str",
+    "suppress",
+    "textwrap.wrap"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_text_console.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_text_console_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U075_log_initial"
+}

@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L889: if self.object.is_anonymised:   đúng → 2   sai → 3
+2   L890: message = _("The anonymisation has been updated.")   → 4
+3   L892: message = _("This proposal is now marked as anonymised.")   → 4
+4   L893–895: form.save() … if self.request.POST.get("action", "save") =…   đúng → 5   sai → 6
+5   L896: return redirect(self.next_unanonymised.orga_urls.anonymise)   → EXIT
+6   L897: return redirect(self.object.orga_urls.anonymise)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L889→L890 (Đúng)
+  2. L889→L892 (Sai)
+  3. L895→L896 (Đúng)
+  4. L895→L897 (Sai)

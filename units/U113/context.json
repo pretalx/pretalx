@@ -1,0 +1,46 @@
+{
+  "uid": "U113",
+  "qualified_name": "SubmissionSerializer.get_resources",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/submission.py",
+  "short_file": "api/serializers/submission.py",
+  "module_import": "pretalx.api.serializers.submission",
+  "line_start": 280,
+  "line_end": 289,
+  "cc": 9,
+  "batch": "api_schedule",
+  "signature": "def get_resources(self, obj)",
+  "decorators": [
+    "extend_schema_field(list[int])"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.api.documentation import extend_schema_field"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "context",
+    "get_extra_flex_field"
+  ],
+  "calls_made": [
+    "extend_schema_field",
+    "obj.resources.all",
+    "resources.sort",
+    "self.context.get",
+    "self.get_extra_flex_field",
+    "serializer.to_representation"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U113_SubmissionSerializer.get_resources"
+}

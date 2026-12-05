@@ -1,0 +1,33 @@
+{
+  "uid": "U159",
+  "qualified_name": "daterange_es",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/daterange.py",
+  "short_file": "common/text/daterange.py",
+  "module_import": "pretalx.common.text.daterange",
+  "line_start": 37,
+  "line_end": 59,
+  "cc": 7,
+  "batch": "common_misc",
+  "signature": "def daterange_es(date_from, date_to)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.template.defaultfilters import date as _date"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "'{} - {} de {} de {}'.format",
+    "'{} de {} - {} de {} de {}'.format",
+    "'{}'.format",
+    "_date"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_text_daterange_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U159_daterange_es"
+}

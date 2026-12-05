@@ -1,0 +1,59 @@
+{
+  "uid": "U249",
+  "qualified_name": "MailDetail.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/mails.py",
+  "short_file": "orga/views/mails.py",
+  "module_import": "pretalx.orga.views.mails",
+  "line_start": 329,
+  "line_end": 348,
+  "cc": 4,
+  "batch": "orga_b",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailDetail",
+    "bases": [
+      "PermissionRequired",
+      "HistoryTabMixin",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.mail.domain.send import get_send_mail_exceptions",
+    "from pretalx.mail.domain.send import send_draft"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_success_url",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "form.data.get",
+    "get_send_mail_exceptions",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "self.get_success_url",
+    "send_draft",
+    "super",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_mails.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_mails_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U249_MailDetail.form_valid"
+}

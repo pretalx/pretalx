@@ -1,0 +1,51 @@
+{
+  "uid": "U227",
+  "qualified_name": "InfoStep.get_form_initial",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/steps.py",
+  "short_file": "cfp/flow/steps.py",
+  "module_import": "pretalx.cfp.flow.steps",
+  "line_start": 65,
+  "line_end": 75,
+  "cc": 4,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_form_initial(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "InfoStep",
+    "bases": [
+      "DedraftMixin",
+      "FormFlowStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from pretalx.submission.models import SubmissionType",
+    "from pretalx.submission.models import Track"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "int",
+    "model.objects.filter",
+    "model.objects.filter(event=self.request.event, pk=pk).first",
+    "request_value.split",
+    "self.request.GET.get",
+    "super",
+    "super().get_form_initial",
+    "suppress"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U227_InfoStep.get_form_initial"
+}

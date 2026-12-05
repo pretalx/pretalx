@@ -1,0 +1,50 @@
+{
+  "uid": "U156",
+  "qualified_name": "TableFilterSet.values",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/tables/filters.py",
+  "short_file": "common/tables/filters.py",
+  "module_import": "pretalx.common.tables.filters",
+  "line_start": 507,
+  "line_end": 522,
+  "cc": 7,
+  "batch": "common_tables_forms",
+  "signature": "def values(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableFilterSet",
+    "bases": [],
+    "init_signature": "def __init__(self, filters, data=None, context=None, form_id='', apply_initials=True)"
+  },
+  "imports_referenced": [
+    "from django.http import QueryDict",
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_apply_initials",
+    "_has_any_param",
+    "apply_initials",
+    "data",
+    "filters"
+  ],
+  "calls_made": [
+    "QueryDict",
+    "any",
+    "self._apply_initials",
+    "self._has_any_param",
+    "self.filters.items",
+    "table_filter.get_params",
+    "table_filter.is_available",
+    "table_filter.parse"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U156_TableFilterSet.values"
+}

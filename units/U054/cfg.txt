@@ -1,0 +1,40 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 19, E = 27, V(G) = 10)
+
+START → 1
+1   L82: if request.POST.get("form") == "cancel_email_change":   đúng → 2   sai → 3
+2   L83–84: cancel_email_change(request.user) … messages.success(request, phrases.base.email…   → 17
+3   L85: elif self.login_form.is_bound and self.login_form.is_valid():   đúng → 4   sai → 6
+4   L86–88: self.login_form.save() … if self.login_form.email_change_requested:   sai → 17   đúng → 5
+5   L89: messages.info(   → 17
+6   L94: elif self.profile_form.is_bound and self.profile_form.is_valid():   đúng → 7   sai → 8
+7   L95–97: self.profile_form.save() … request.user.log_action("pretalx.user.profil…   → 17
+8   L98: elif (   sai → 10   đúng → 9
+9   L103–111: token = self.token_form.save() … token.log_action(   → 17
+10  L114: elif token_id := request.POST.get("tokenupgrade"):   đúng → 11   sai → 13
+11  L115–116: token = request.user.api_tokens.filter(pk=to… … if token:   đúng → 12   sai → 17
+12  L117–118: upgrade_token(token) … messages.success(request, _("The API token h…   → 17
+13  L119: elif token_id := request.POST.get("revoke"):   đúng → 14   sai → 16
+14  L120–122: with scopes_disabled(): … if token:   đúng → 15   sai → 17
+15  L123–124: revoke_token(token) … messages.success(request, _("The API token w…   → 17
+16  L126–127: messages.error(self.request, phrases.base.er… … return self.get(request, *args, **kwargs)   → EXIT
+17  L128: return redirect(self.get_success_url())   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L82→L83 (Đúng)
+  2. L82→L85 (Sai)
+  3. L85→L86 (Đúng)
+  4. L85→L94 (Sai)
+  5. L88→L128 (Sai)
+  6. L88→L89 (Đúng)
+  7. L94→L95 (Đúng)
+  8. L94→L98 (Sai)
+  9. L98→L103 (Đúng)
+  10. L98→L114 (Sai)
+  11. L114→L115 (Đúng)
+  12. L114→L119 (Sai)
+  13. L116→L117 (Đúng)
+  14. L116→L128 (Sai)
+  15. L119→L120 (Đúng)
+  16. L119→L126 (Sai)
+  17. L122→L123 (Đúng)
+  18. L122→L128 (Sai)

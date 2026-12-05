@@ -1,0 +1,45 @@
+{
+  "uid": "U356",
+  "qualified_name": "task_send_outbox_mails",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/tasks.py",
+  "short_file": "mail/tasks.py",
+  "module_import": "pretalx.mail.tasks",
+  "line_start": 181,
+  "line_end": 199,
+  "cc": 2,
+  "batch": "mail_event",
+  "signature": "def task_send_outbox_mails(self, *, event_id, mail_pks, requestor_id=None)",
+  "decorators": [
+    "app.task(bind=True, name='pretalx.mail.send_outbox_mails')"
+  ],
+  "docstring": "Send a batch of queued mails from the outbox.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django_scopes import scope",
+    "from django_scopes import scopes_disabled",
+    "from functools import partial",
+    "from pretalx.celery_app import app"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Event.objects.get",
+    "User.objects.filter",
+    "User.objects.filter(pk=requestor_id).first",
+    "app.task",
+    "partial",
+    "scope",
+    "scopes_disabled",
+    "send_outbox_mails"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_tasks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U356_task_send_outbox_mails"
+}

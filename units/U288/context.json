@@ -1,0 +1,45 @@
+{
+  "uid": "U288",
+  "qualified_name": "VerifyView.get_success_url",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/auth.py",
+  "short_file": "orga/views/auth.py",
+  "module_import": "pretalx.orga.views.auth",
+  "line_start": 83,
+  "line_end": 87,
+  "cc": 3,
+  "batch": "orga_b",
+  "signature": "def get_success_url(self, user)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "VerifyView",
+    "bases": [
+      "GenericVerifyView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.urls import reverse",
+    "from pretalx.common.views.redirect import build_login_redirect_url"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "build_login_redirect_url",
+    "reverse",
+    "self.request.session.pop"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_auth.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U288_VerifyView.get_success_url"
+}

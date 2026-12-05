@@ -1,0 +1,35 @@
+{
+  "uid": "U254",
+  "qualified_name": "set_pending_state",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission.py",
+  "short_file": "submission/domain/submission.py",
+  "module_import": "pretalx.submission.domain.submission",
+  "line_start": 407,
+  "line_end": 419,
+  "cc": 4,
+  "batch": "submission",
+  "signature": "def set_pending_state(submission, new_state)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.exceptions import SubmissionError",
+    "from pretalx.submission.enums import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "SubmissionError",
+    "submission.save",
+    "update_talk_slots"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U254_set_pending_state"
+}

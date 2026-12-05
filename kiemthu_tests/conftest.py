@@ -15,11 +15,6 @@ from hierarkey.proxy import dirty_cache_keys
 from pretalx.agenda.views import widget as widget_module
 
 
-@pytest.fixture
-def sample_text():
-    return "abc"
-
-
 @pytest.hookimpl(hookwrapper=True)
 def pytest_fixture_setup(fixturedef, request):
     with scopes_disabled():

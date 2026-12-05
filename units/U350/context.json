@@ -1,0 +1,43 @@
+{
+  "uid": "U350",
+  "qualified_name": "BaseEventExtraLinkFormSet.save_new",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 429,
+  "line_end": 434,
+  "cc": 2,
+  "batch": "mail_event",
+  "signature": "def save_new(self, form, commit=True)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BaseEventExtraLinkFormSet",
+    "bases": [
+      "I18nFormSetMixin",
+      "forms.BaseInlineFormSet"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "role"
+  ],
+  "calls_made": [
+    "instance.save",
+    "super",
+    "super().save_new"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_interfaces_forms_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U350_BaseEventExtraLinkFormSet.save_new"
+}

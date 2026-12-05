@@ -1,0 +1,69 @@
+{
+  "uid": "U171",
+  "qualified_name": "BulkReview.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 342,
+  "line_end": 375,
+  "cc": 7,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BulkReview",
+    "bases": [
+      "EventPermissionRequired",
+      "Filterable",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.http import HttpResponse",
+    "from django.shortcuts import redirect",
+    "from django.shortcuts import render",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.common.views.helpers import is_htmx"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_build_form",
+    "_build_row",
+    "can_view_speakers",
+    "submissions"
+  ],
+  "calls_made": [
+    "HttpResponse",
+    "form.has_changed",
+    "form.is_valid",
+    "form.save",
+    "is_htmx",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "render",
+    "request.POST.get",
+    "request.event.reviews.filter",
+    "request.event.reviews.filter(user=request.user, submission=…",
+    "self._build_form",
+    "self._build_row",
+    "self.submissions.filter",
+    "self.submissions.filter(code=submission_code).first"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U171_BulkReview.post"
+}

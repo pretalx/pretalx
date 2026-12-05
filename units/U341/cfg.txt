@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L379: if not text:   đúng → 2   sai → 3
+2   L380: return ""   → EXIT
+3   L381–382: result = plaintext_cleaner().clean(markdown_… … return result.strip()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L379→L380 (Đúng)
+  2. L379→L381 (Sai)

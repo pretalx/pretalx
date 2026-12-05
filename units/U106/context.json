@@ -1,0 +1,64 @@
+{
+  "uid": "U106",
+  "qualified_name": "EventForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 191,
+  "line_end": 248,
+  "cc": 10,
+  "batch": "mail_event",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "JsonSubfieldMixin",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.utils.translation import gettext_lazy as _",
+    "from django.utils.translation import pgettext_lazy",
+    "from pretalx.common.fonts import get_fonts",
+    "from pretalx.orga.forms.widgets import FontSelect"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_init_attendee_signup_fields",
+    "fields",
+    "initial",
+    "instance",
+    "is_administrator"
+  ],
+  "calls_made": [
+    "FontSelect",
+    "_",
+    "_('Make sure to point a CNAME record from your domain to {s…",
+    "get_fonts",
+    "kwargs.pop",
+    "pgettext_lazy",
+    "self._init_attendee_signup_fields",
+    "self.instance.get_feature_flag",
+    "settings.LANGUAGES_INFORMATION[choice[0]].get",
+    "sorted",
+    "str",
+    "str(_('You can find the page <a {href}>here</a>.')).format",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U106_EventForm.__init__"
+}

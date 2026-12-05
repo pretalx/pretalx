@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U271-BB-01,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P1; css_class: P1,-,"attrs=None, attr='class', css_class='b'",{'class':'b'},Đúng như kết quả mong đợi,Pass
+U271-BB-02,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P2,-,"attrs={}, 'class', 'b'","{'class':'b'} (dict mới, dict truyền vào không đổi)",Đúng như kết quả mong đợi,Pass
+U271-BB-03,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P1; css_class: P1,-,"attrs={'class':'a'}, 'class', 'b'",{'class':'a b'}; dict truyền vào bị sửa trực tiếp (cùng object),Đúng như kết quả mong đợi,Pass
+U271-BB-04,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P2,-,"attrs={'class':None}, 'class','b'",{'class':'b'},Đúng như kết quả mong đợi,Pass
+U271-BB-05,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P3; css_class: P2,-,"attrs={'class':'  a  '}, attr='class', css_class=''",{'class':'a'},Đúng như kết quả mong đợi,Pass

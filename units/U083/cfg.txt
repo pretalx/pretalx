@@ -1,0 +1,28 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 19, V(G) = 6)
+
+START → 1
+1   L695–696: submission_types = event.submission_types … if (   đúng → 2   sai → 3
+2   L701: return submission_types.filter(pk=instance.submission_type_id), False   → EXIT
+3   L703–704: restricted_by_access_code = False … if access_code and access_code.submission_ty…   đúng → 4   sai → 5
+4   L705–706: restricted_by_access_code = True … pks = set(access_code.submission_types.value…   → 11
+5   L707: elif access_code:   đúng → 6   sai → 7
+6   L708: pks = set(   → 11
+7   L714–716: queryset = submission_types.filter(requires_… … if not event.cfp.deadline or event.cfp.deadl…   đúng → 8   sai → 9
+8   L717: queryset = queryset.exclude(deadline__lt=_now)   → 10
+9   L719: queryset = queryset.filter(deadline__gte=_now)   → 10
+10  L720: pks = set(queryset.values_list("pk", flat=True))   → 11
+11  L722: if instance and not instance._state.adding:   đúng → 12   sai → 13
+12  L723: pks |= {instance.submission_type_id}   → 13
+13  L724: return submission_types.filter(pk__in=pks), restricted_by_access_code   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L696→L701 (Đúng)
+  2. L696→L703 (Sai)
+  3. L704→L705 (Đúng)
+  4. L704→L707 (Sai)
+  5. L707→L708 (Đúng)
+  6. L707→L714 (Sai)
+  7. L716→L717 (Đúng)
+  8. L716→L719 (Sai)
+  9. L722→L723 (Đúng)
+  10. L722→L724 (Sai)

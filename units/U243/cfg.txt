@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L46: if event.mail_settings["smtp_use_custom"] or force_custom:   đúng → 2   sai → 3
+2   L47: return CustomSMTPBackend(   → EXIT
+3   L57: return mailers.default   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L46→L47 (Đúng)
+  2. L46→L57 (Sai)

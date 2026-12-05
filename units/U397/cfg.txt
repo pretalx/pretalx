@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L88: if not self.default_duration:   đúng → 2   sai → 3
+2   L89: return ""   → EXIT
+3   L90–91: label = capfirst(self._meta.get_field("defau… … return f"{label}: {humanize_duration(self.de…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L88→L89 (Đúng)
+  2. L88→L90 (Sai)

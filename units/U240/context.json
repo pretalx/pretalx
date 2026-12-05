@@ -1,0 +1,31 @@
+{
+  "uid": "U240",
+  "qualified_name": "build_session_mail_task_data",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/compose.py",
+  "short_file": "mail/domain/compose.py",
+  "module_import": "pretalx.mail.domain.compose",
+  "line_start": 37,
+  "line_end": 51,
+  "cc": 4,
+  "batch": "mail_event",
+  "signature": "def build_session_mail_task_data(*, template, recipient_contexts, skip_queue=False)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ctx.get",
+    "recipients.append"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_compose.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_compose_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U240_build_session_mail_task_data"
+}

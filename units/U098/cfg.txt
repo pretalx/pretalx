@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L363: if not self.object or self.object.target == "reviewer":   đúng → 2   sai → 3
+2   L364: return   → EXIT
+3   L365–368: role = self.request.GET.get("role") or "" … if self.object.target == "submission":   sai → 12   đúng → 4
+4   L369–371: url = self.request.event.orga_urls.submissio… … case "accepted":   khớp → 5   không khớp → 6
+5   L372: url = f"{url}state=accepted&state=confirmed&"   → 8
+6   L373: case "confirmed":   khớp → 7   không khớp → 8
+7   L374: url = f"{url}state=confirmed&"   → 8
+8   L375: if track:   sai → 10   đúng → 9
+9   L376: url = f"{url}track={track}&"   → 10
+10  L377: if submission_type:   đúng → 11   sai → 13
+11  L378: url = f"{url}submission_type={submission_type}&"   → 13
+12  L380: url = self.request.event.orga_urls.speakers + "?"   → 13
+13  L381: return f"{url}question_{self.object.id}="   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L363→L364 (Đúng)
+  2. L363→L365 (Sai)
+  3. L368→L369 (Đúng)
+  4. L368→L380 (Sai)
+  5. L371→L372 (khớp)
+  6. L371→L373 (không khớp)
+  7. L373→L374 (khớp)
+  8. L373→L375 (không khớp)
+  9. L375→L376 (Đúng)
+  10. L375→L377 (Sai)
+  11. L377→L378 (Đúng)
+  12. L377→L381 (Sai)

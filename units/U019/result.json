@@ -1,0 +1,57 @@
+{
+  "uid": "U019",
+  "qualified_name": "merge_speaker_profiles",
+  "source_file": "src/pretalx/person/domain/profile.py",
+  "line_start": 172,
+  "line_end": 244,
+  "cc": 20,
+  "batch": "cfp_agenda_person",
+  "blackbox": {
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U019-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U019-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U019-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U019-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 35,
+    "edges": 48,
+    "vg": 15,
+    "c2_branches_covered": 28,
+    "c2_branches_total": 28,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_person_domain_profile_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U019_merge_speaker_profiles/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U019_merge_speaker_profiles/README.md"
+  }
+}

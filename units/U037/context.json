@@ -1,0 +1,68 @@
+{
+  "uid": "U037",
+  "qualified_name": "SpeakerMergeForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "short_file": "person/interfaces/forms/profile.py",
+  "module_import": "pretalx.person.interfaces.forms.profile",
+  "line_start": 250,
+  "line_end": 316,
+  "cc": 17,
+  "batch": "cfp_agenda_person",
+  "signature": "def __init__(self, *args, merged, survivor, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerMergeForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, merged, survivor, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.cfp.forms import cfp_field_label",
+    "from pretalx.person.domain.profile import MERGE_PROFILE_FIELDS",
+    "from pretalx.person.models import SpeakerProfile",
+    "from pretalx.submission.domain.queries.question import active_questions",
+    "from pretalx.submission.models import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_add_item",
+    "event",
+    "items",
+    "merged",
+    "survivor"
+  ],
+  "calls_made": [
+    "SpeakerProfile._meta.get_field",
+    "_",
+    "active_questions",
+    "cfp_field_label",
+    "dict",
+    "getattr",
+    "list",
+    "locale_names.get",
+    "merged.answers.filter",
+    "merged.answers.filter(question__in=questions).select_related",
+    "merged.availabilities.all",
+    "merged_answers.get",
+    "self._add_item",
+    "super",
+    "super().__init__",
+    "survivor.answers.filter",
+    "survivor.answers.filter(question__in=questions).select_rela…",
+    "survivor.availabilities.all",
+    "survivor_answers.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U037_SpeakerMergeForm.__init__"
+}

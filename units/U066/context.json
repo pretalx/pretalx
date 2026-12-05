@@ -1,0 +1,50 @@
+{
+  "uid": "U066",
+  "qualified_name": "create_submission",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission.py",
+  "short_file": "submission/domain/submission.py",
+  "module_import": "pretalx.submission.domain.submission",
+  "line_start": 36,
+  "line_end": 103,
+  "cc": 13,
+  "batch": "submission",
+  "signature": "def create_submission(*, submission, user, orga=False, speakers=(), tags=(), invite_addresses=(), send_initial_mails=False)",
+  "decorators": [],
+  "docstring": "Persist a new Submission and apply create-time side effects.\n\n``user`` is the creator (for log attribution); ``orga=True`` marks the\ncreation as an organiser action in the log.\n``invite_addresses`` is routed through ``apply_invite_addresses`` (parked\nfor drafts, dispatched as invitations otherwise).\n\nAccess-code redemption is skipped for DRAFT proposals (they may be\nabandoned, so the code must remain available); ``submit_draft`` consumes\nit once the draft becomes real. Likewise the create log is silently\ndropped by ``Submission.log_action`` while the state is DRAFT, and\nre-fired by ``submit_draft``.\n\nWith ``send_initial_mails=True``, schedules the speaker acknowledgment\n(and optional organiser notification).\n\nCreates with a non-DRAFT, non-SUBMITTED initial state (the orga\ncreating an already-accepted talk, say) fire ``before_submission_state_change``\nfirst so plugins can veto. Initial DRAFT/SUBMITTED transitions skip the\nsignal, mirroring ``set_submission_state``.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.exceptions import SubmissionError",
+    "from pretalx.submission.domain.access_code import redeem_access_code",
+    "from pretalx.submission.enums import SubmissionStates",
+    "from pretalx.submission.signals import before_submission_state_change",
+    "from pretalx.submission.signals import submission_state_change"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "add_speaker",
+    "apply_invite_addresses",
+    "before_submission_state_change.send_robust",
+    "isinstance",
+    "queue_initial_mails",
+    "redeem_access_code",
+    "speaker_user.get_speaker",
+    "submission.log_action",
+    "submission.process_image",
+    "submission.save",
+    "submission.tags.set",
+    "submission_state_change.send_robust",
+    "update_talk_slots"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U066_create_submission"
+}

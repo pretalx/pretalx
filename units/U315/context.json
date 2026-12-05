@@ -1,0 +1,45 @@
+{
+  "uid": "U315",
+  "qualified_name": "MailTemplateSerializer.validate_subject",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/mail.py",
+  "short_file": "api/serializers/mail.py",
+  "module_import": "pretalx.api.serializers.mail",
+  "line_start": 22,
+  "line_end": 25,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def validate_subject(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailTemplateSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.mail.domain.placeholders import placeholders_for_template",
+    "from pretalx.mail.models import MailTemplate",
+    "from pretalx.mail.validators import validate_text_placeholders"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "instance"
+  ],
+  "calls_made": [
+    "MailTemplate",
+    "placeholders_for_template",
+    "validate_text_placeholders"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_serializers_mail.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_mail_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U315_MailTemplateSerializer.validate_subject"
+}

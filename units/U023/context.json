@@ -1,0 +1,76 @@
+{
+  "uid": "U023",
+  "qualified_name": "XLSXSerializer.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 249,
+  "line_end": 331,
+  "cc": 19,
+  "batch": "common_tables_forms",
+  "signature": "def render(self, table, file)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "XLSXSerializer",
+    "bases": [
+      "TableSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "import datetime as dt",
+    "import re",
+    "import xlsxwriter"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "format_value",
+    "sheet_name",
+    "text_width"
+  ],
+  "calls_made": [
+    "enumerate",
+    "isinstance",
+    "len",
+    "max",
+    "min",
+    "next",
+    "re.fullmatch",
+    "self.format_value",
+    "self.sheet_name",
+    "self.text_width",
+    "str",
+    "table.as_values",
+    "value.strftime",
+    "widths.items",
+    "workbook.add_format",
+    "workbook.add_worksheet",
+    "workbook.close",
+    "workbook.set_properties",
+    "worksheet.autofilter",
+    "worksheet.fit_to_pages",
+    "worksheet.freeze_panes",
+    "worksheet.ignore_errors",
+    "worksheet.repeat_rows",
+    "worksheet.set_column_pixels",
+    "worksheet.set_landscape",
+    "worksheet.write_boolean",
+    "worksheet.write_datetime",
+    "worksheet.write_number",
+    "worksheet.write_string",
+    "worksheet.write_url",
+    "xlsxwriter.Workbook"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U023_XLSXSerializer.render"
+}

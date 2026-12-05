@@ -1,0 +1,40 @@
+{
+  "uid": "U360",
+  "qualified_name": "add_html_below_session_pages",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/orga/receivers.py",
+  "short_file": "orga/receivers.py",
+  "module_import": "pretalx.orga.receivers",
+  "line_start": 37,
+  "line_end": 45,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def add_html_below_session_pages(sender, request, submission, **kwargs)",
+  "decorators": [
+    "receiver(html_below_session_pages, dispatch_uid='html_above_sessions_settings')"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.dispatch import receiver",
+    "from pretalx.agenda.signals import html_below_session_pages"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "receiver",
+    "request.event.display_settings.get",
+    "request.event.display_settings.get('texts', {}).get",
+    "rich_text"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_receivers.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_receivers_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U360_add_html_below_session_pages"
+}

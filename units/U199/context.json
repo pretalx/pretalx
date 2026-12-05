@@ -1,0 +1,48 @@
+{
+  "uid": "U199",
+  "qualified_name": "Submission.requires_signup",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "short_file": "submission/models/submission.py",
+  "module_import": "pretalx.submission.models.submission",
+  "line_start": 684,
+  "line_end": 694,
+  "cc": 6,
+  "batch": "submission",
+  "signature": "def requires_signup(self) -> bool",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Submission",
+    "bases": [
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "attendee_signup_required",
+    "submission_type",
+    "submission_type_id",
+    "track",
+    "track_id"
+  ],
+  "calls_made": [
+    "bool",
+    "getattr"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_models_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U199_Submission.requires_signup"
+}

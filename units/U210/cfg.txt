@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 6, V(G) = 2)
+
+START → 1
+1   L21: from pretalx.common.image import get_image_for_model, process_image # noqa: PLC0415 -- …
+2   L23–24: image = get_image_for_model(model=model, pk=… … if not image or (name is not None and image.…   đúng → 3   sai → 4
+3   L25: return   → EXIT
+4   L26–28: try: … process_image(image=image, generate_thumbnai…   → EXIT
+5   L29–30: except (OSError, SyntaxError, ValueError): … logger.exception("Could not process image %s…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L24→L25 (Đúng)
+  2. L24→L26 (Sai)

@@ -1,0 +1,57 @@
+{
+  "uid": "U021",
+  "qualified_name": "ApiPermission._has_permission",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/permissions.py",
+  "short_file": "api/permissions.py",
+  "module_import": "pretalx.api.permissions",
+  "line_start": 29,
+  "line_end": 85,
+  "cc": 19,
+  "batch": "api_schedule",
+  "signature": "def _has_permission(self, view, obj, request)",
+  "decorators": [],
+  "docstring": "We check multiple levels of permissions:\n- Is the auth token active in the first place (not expired)\n- Does the auth token have access to the event\n- Does the auth token have access to the endpoint (with the method used)\n- Does the user have the required additional object-level permissions",
+  "enclosing_class": {
+    "name": "ApiPermission",
+    "bases": [
+      "BasePermission"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models import Count",
+    "from django.db.models import Q",
+    "from pretalx.orga.rules import can_view_speaker_names",
+    "from pretalx.person.rules import is_only_reviewer"
+  ],
+  "module_symbols_referenced": {
+    "MODEL_PERMISSION_MAP": "MODEL_PERMISSION_MAP = {'list': 'list', 'retrieve': 'view', 'update': 'update', 'partial_update': 'update', '…"
+  },
+  "self_attributes_accessed": [
+    "get_permission_object"
+  ],
+  "calls_made": [
+    "Count",
+    "MODEL_PERMISSION_MAP.get",
+    "Q",
+    "can_view_speaker_names",
+    "getattr",
+    "is_only_reviewer",
+    "organiser.events.aggregate",
+    "permission_map.get",
+    "request.user.has_perm",
+    "self.get_permission_object",
+    "token.has_endpoint_permission",
+    "token.limit_events.all",
+    "view.queryset.model.get_perm"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_permissions_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U021_ApiPermission._has_permission"
+}

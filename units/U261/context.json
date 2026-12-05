@@ -1,0 +1,45 @@
+{
+  "uid": "U261",
+  "qualified_name": "RoomViewSet.get_unversioned_serializer_class",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/room.py",
+  "short_file": "api/views/room.py",
+  "module_import": "pretalx.api.views.room",
+  "line_start": 62,
+  "line_end": 65,
+  "cc": 3,
+  "batch": "api_schedule",
+  "signature": "def get_unversioned_serializer_class(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RoomViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.api.serializers.room import RoomOrgaSerializer",
+    "from pretalx.api.serializers.room import RoomSerializer",
+    "from rest_framework.permissions import SAFE_METHODS"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "has_perm",
+    "request"
+  ],
+  "calls_made": [
+    "self.has_perm"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_room_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U261_RoomViewSet.get_unversioned_serializer_class"
+}

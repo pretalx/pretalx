@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 10, V(G) = 3)
+
+START → 1
+1   L475–480: data = super().clean() … validate_slot_time_range(start=start, end=en…   → 3
+2   L481–482: except forms.ValidationError as exc: … self.add_error("end", exc)   → 3
+3   L483: if room and not start:   đúng → 4   sai → 5
+4   L484: self.add_error(   → 5
+5   L492: if start and not room:   đúng → 6   sai → 7
+6   L493: self.add_error(   → 7
+7   L499: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L483→L484 (Đúng)
+  2. L483→L492 (Sai)
+  3. L492→L493 (Đúng)
+  4. L492→L499 (Sai)

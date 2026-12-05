@@ -1,0 +1,38 @@
+{
+  "uid": "U242",
+  "qualified_name": "_validate_safe_extra_context",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/context.py",
+  "short_file": "mail/domain/context.py",
+  "module_import": "pretalx.mail.domain.context",
+  "line_start": 124,
+  "line_end": 139,
+  "cc": 4,
+  "batch": "mail_event",
+  "signature": "def _validate_safe_extra_context(safe_extra_context)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from decimal import Decimal",
+    "from django.utils.safestring import SafeString",
+    "from pretalx.common.text.formatting import EmailAlternativeString",
+    "from urlman import UrlString"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "TypeError",
+    "isinstance",
+    "safe_extra_context.items",
+    "type"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_context.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_context_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U242__validate_safe_extra_context"
+}

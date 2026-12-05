@@ -1,0 +1,53 @@
+{
+  "uid": "U005",
+  "qualified_name": "_deserialize_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/changes.py",
+  "short_file": "schedule/domain/changes.py",
+  "module_import": "pretalx.schedule.domain.changes",
+  "line_start": 63,
+  "line_end": 163,
+  "cc": 28,
+  "batch": "api_schedule",
+  "signature": "def _deserialize_changes(serialized: dict, event) -> dict",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.dateparse import parse_datetime",
+    "from pretalx.schedule.models import Room",
+    "from pretalx.schedule.models import TalkSlot",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Room.objects.filter",
+    "Submission.objects.filter",
+    "Submission.objects.filter(code__in=submission_codes, event=…",
+    "TalkSlot.objects.filter",
+    "TalkSlot.objects.filter(id__in=slot_ids).select_related",
+    "changes['canceled_talks'].append",
+    "changes['moved_talks'].append",
+    "changes['new_talks'].append",
+    "item.get",
+    "parse_datetime",
+    "room_ids.add",
+    "rooms_by_id.get",
+    "set",
+    "slot_ids.add",
+    "slots_by_id.get",
+    "submission_codes.add",
+    "submissions_by_code.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_domain_changes.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U005__deserialize_changes"
+}

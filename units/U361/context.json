@@ -1,0 +1,32 @@
+{
+  "uid": "U361",
+  "qualified_name": "SubmitterAccessCodeTable.render_maximum_uses",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/cfp.py",
+  "short_file": "orga/tables/cfp.py",
+  "module_import": "pretalx.orga.tables.cfp",
+  "line_start": 77,
+  "line_end": 78,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def render_maximum_uses(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmitterAccessCodeTable",
+    "bases": [
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U361_SubmitterAccessCodeTable.render_maximum_uses"
+}

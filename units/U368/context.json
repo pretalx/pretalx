@@ -1,0 +1,47 @@
+{
+  "uid": "U368",
+  "qualified_name": "RecoverView.dispatch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/auth.py",
+  "short_file": "orga/views/auth.py",
+  "module_import": "pretalx.orga.views.auth",
+  "line_start": 126,
+  "line_end": 131,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def dispatch(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RecoverView",
+    "bases": [
+      "FormView"
+    ],
+    "init_signature": "def __init__(self, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.person.models import User"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_user",
+    "token_invalid",
+    "user"
+  ],
+  "calls_made": [
+    "self.get_user",
+    "self.token_invalid",
+    "super",
+    "super().dispatch"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_auth.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U368_RecoverView.dispatch"
+}

@@ -1,0 +1,45 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 24, E = 32, V(G) = 10)
+
+START → 1
+1   L130–138: try: … if not isinstance(image.field, models.ImageF…   đúng → 2   sai → 3
+2   L139: return   → EXIT
+3   L142–144: instance = image.instance … update_fields = [image.field.name]   → 4
+4   L145: for size in THUMBNAIL_SIZES:   lặp → 5   thoát vòng lặp → 8
+5   L146–152: thumbnail_field_name = get_thumbnail_field_n… … if thumbnail:   sai → 4   đúng → 7
+6   L149–150: except FieldDoesNotExist: … continue   → 4
+7   L153–154: fields.append(thumbnail) … update_fields.append(thumbnail_field_name)   → 4
+8   L155: try:   → 9
+9   L156: for field in fields:   lặp → 10   thoát vòng lặp → 11
+10  L157: field.delete(save=False)   → 9
+11  L158: instance.save(update_fields=update_fields)   → 13
+12  L159–160: except Exception: … logger.exception("Failed to delete undecodab…   → 13
+13  L161: return   → EXIT
+14  L165–166: max_size = (settings.IMAGE_DEFAULT_MAX_WIDTH… … if img.getexif().get(ExifTags.Base.Orientati…   đúng → 15   sai → 16
+15  L167: max_size = max_size[::-1]   → 16
+16  L168–176: img.thumbnail(max_size, resample=Image.Resam… … if not _save_image_as_webp(img, image_field,…   đúng → 17   sai → 18
+17  L177: return   → EXIT
+18  L178: if save_path != path:   đúng → 19   sai → 20
+19  L179–180: with suppress(Exception): … path.unlink()   → 20
+20  L182: if generate_thumbnail:   đúng → 21   sai → EXIT
+21  L183: for size in THUMBNAIL_SIZES:   lặp → 22   thoát vòng lặp → EXIT
+22  L184: create_thumbnail(image, size, processed_img=img)   → 21
+
+Danh sách nhánh C2 cần phủ:
+  1. L138→L139 (Đúng)
+  2. L138→L142 (Sai)
+  3. L145→L146 (lặp)
+  4. L145→L155 (thoát vòng lặp)
+  5. L152→L145 (Sai)
+  6. L152→L153 (Đúng)
+  7. L156→L157 (lặp)
+  8. L156→L158 (thoát vòng lặp)
+  9. L166→L167 (Đúng)
+  10. L166→L168 (Sai)
+  11. L176→L177 (Đúng)
+  12. L176→L178 (Sai)
+  13. L178→L179 (Đúng)
+  14. L178→L182 (Sai)
+  15. L182→L183 (Đúng)
+  16. L182→thoát hàm (Sai)
+  17. L183→L184 (lặp)
+  18. L183→thoát hàm (thoát vòng lặp)

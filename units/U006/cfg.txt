@@ -1,0 +1,59 @@
+Số điểm rẽ nhánh: 13 (Tổng nhánh C2: 26; N = 30, E = 41, V(G) = 14)
+
+START → 1
+1   L618–622: event = kwargs.get("event") … if aggregate_method is None:   đúng → 2   sai → 3
+2   L623: aggregate_method = (   → 3
+3   L626: if can_see_all_reviews is None:   đúng → 4   sai → 5
+4   L627: can_see_all_reviews = self.get_can_see_all_reviews(event, user)   → 5
+5   L628: if is_reviewer is None:   đúng → 6   sai → 7
+6   L629: is_reviewer = has_user and (   → 7
+7   L633: if can_view_speakers is None:   đúng → 8   sai → 9
+8   L634: can_view_speakers = has_user and user.has_perm(   → 9
+9   L637: if can_accept_submissions is None:   đúng → 10   sai → 11
+10  L638: can_accept_submissions = (   → 11
+11  L643: if independent_categories is None:   đúng → 12   sai → 13
+12  L644: independent_categories = (   → 13
+13  L649–656: self.aggregate_method = aggregate_method … extra_columns = []   → 14
+14  L657: for category in self.independent_categories:   lặp → 15   thoát vòng lặp → 16
+15  L658–659: column_name = f"independent_score_{category.… … extra_columns.append(   → 14
+16  L670: if self.can_accept_submissions:   đúng → 17   sai → 18
+17  L671: header_html = render_to_string(
+18  L687–690: kwargs.setdefault("extra_columns", []).exten… … if self.can_see_all_reviews:   đúng → 19   sai → 22
+19  L691: if aggregate_method == "median":   đúng → 20   sai → 21
+20  L692: self.exclude.append("mean_score")   → 23
+21  L694: self.exclude.append("median_score")   → 23
+22  L696: self.exclude.extend(["median_score", "mean_score"])   → 23
+23  L698: if not self.is_reviewer:   đúng → 24   sai → 25
+24  L699: self.exclude.append("user_score")   → 25
+25  L701: if not self.can_view_speakers:   đúng → 26   sai → 27
+26  L702: self.exclude.append("speakers")   → 27
+27  L704: if (   đúng → 28   sai → EXIT
+28  L709: self.exclude.append("tags")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L622→L623 (Đúng)
+  2. L622→L626 (Sai)
+  3. L626→L627 (Đúng)
+  4. L626→L628 (Sai)
+  5. L628→L629 (Đúng)
+  6. L628→L633 (Sai)
+  7. L633→L634 (Đúng)
+  8. L633→L637 (Sai)
+  9. L637→L638 (Đúng)
+  10. L637→L643 (Sai)
+  11. L643→L644 (Đúng)
+  12. L643→L649 (Sai)
+  13. L657→L658 (lặp)
+  14. L657→L670 (thoát vòng lặp)
+  15. L670→L671 (Đúng)
+  16. L670→L687 (Sai)
+  17. L690→L691 (Đúng)
+  18. L690→L696 (Sai)
+  19. L691→L692 (Đúng)
+  20. L691→L694 (Sai)
+  21. L698→L699 (Đúng)
+  22. L698→L701 (Sai)
+  23. L701→L702 (Đúng)
+  24. L701→L704 (Sai)
+  25. L704→L709 (Đúng)
+  26. L704→thoát hàm (Sai)

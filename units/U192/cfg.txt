@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L109–110: with scopes_disabled(): … if (   đúng → 2   sai → 3
+2   L119: raise UserDeletionError(   → EXIT
+3   L122–124: user.logged_actions().delete() … user.delete_files()   → 4
+4   L125: for answer in Answer.objects.filter(review__user=user).select_related(   lặp → 5   thoát vòng lặp → 6
+5   L128: answer.delete(skip_log=True) # one by one so we delete answer files too   → 4
+6   L129–131: Feedback.objects.filter(speaker__user=user).… … user.delete()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L110→L119 (Đúng)
+  2. L110→L122 (Sai)
+  3. L125→L128 (lặp)
+  4. L125→L129 (thoát vòng lặp)

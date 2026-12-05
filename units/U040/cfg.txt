@@ -1,0 +1,38 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 19, E = 26, V(G) = 9)
+
+START → 1
+1   L115–116: code = cfp_session(request).get("code") … if (   đúng → 2   sai → 3
+2   L126: return redirect(request.event.urls.user_submissions)   → EXIT
+3   L129–130: valid_steps = [] … steps = steps or request.event.cfp_flow.steps   → 4
+4   L131: for step in steps:   lặp → 5   thoát vòng lặp → 9
+5   L132: if step.is_applicable(request):   sai → 4   đúng → 6
+6   L133: if not step.is_completed(request):   đúng → 7   sai → 8
+7   L134–135: query = {"draft": 1} if draft else None … return redirect(step.get_step_url(request, q…   → EXIT
+8   L136: valid_steps.append(step)   → 4
+9   L139–141: tmpid = request.resolver_match.kwargs["tmpid… … if not draft and not cache.add(lock_key, Tru…   đúng → 10   sai → 11
+10  L142: return redirect(request.event.urls.user_submissions)   → EXIT
+11  L145–147: try: … if not draft and (   đúng → 12   sai → 13
+12  L150–152: cache.delete(lock_key) … draft = True   → 13
+13  L153: for step in valid_steps:   lặp → 14   thoát vòng lặp → 17
+14  L154: if step.identifier != "user":   sai → 13   đúng → 15
+15  L155: step.done(request, draft=draft)   → 13
+16  L156–158: except Exception: … raise   → EXIT
+17  L159–161: cfp_session(request)["code"] = request.submi… … return redirect(request.event.urls.user_subm…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L116→L126 (Đúng)
+  2. L116→L129 (Sai)
+  3. L131→L132 (lặp)
+  4. L131→L139 (thoát vòng lặp)
+  5. L132→L131 (Sai)
+  6. L132→L133 (Đúng)
+  7. L133→L134 (Đúng)
+  8. L133→L136 (Sai)
+  9. L141→L142 (Đúng)
+  10. L141→L145 (Sai)
+  11. L147→L150 (Đúng)
+  12. L147→L153 (Sai)
+  13. L153→L154 (lặp)
+  14. L153→L159 (thoát vòng lặp)
+  15. L154→L153 (Sai)
+  16. L154→L155 (Đúng)

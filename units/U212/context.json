@@ -1,0 +1,32 @@
+{
+  "uid": "U212",
+  "qualified_name": "user_teams_in_organiser",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/queries/team.py",
+  "short_file": "event/domain/queries/team.py",
+  "module_import": "pretalx.event.domain.queries.team",
+  "line_start": 54,
+  "line_end": 67,
+  "cc": 5,
+  "batch": "mail_event",
+  "signature": "def user_teams_in_organiser(user, organiser, **filters)",
+  "decorators": [],
+  "docstring": "The user's teams within ``organiser``, optionally narrowed by extra\nfield filters (e.g. ``can_change_teams=True``).\n\nUsed by predicates that need to look up team-granted permissions on an\norganiser without an event in scope, where the cached\n``get_permissions_for_event`` does not apply.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "all",
+    "filters.items",
+    "getattr"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_domain_queries_team.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_domain_team_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U212_user_teams_in_organiser"
+}

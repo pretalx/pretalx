@@ -1,0 +1,39 @@
+{
+  "uid": "U384",
+  "qualified_name": "validate_username",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/models/user.py",
+  "short_file": "person/models/user.py",
+  "module_import": "pretalx.person.models.user",
+  "line_start": 63,
+  "line_end": 69,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def validate_username(value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "import html"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "html.unescape",
+    "render_markdown"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_models_user.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_models_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U384_validate_username"
+}

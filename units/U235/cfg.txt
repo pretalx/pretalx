@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 8, V(G) = 3)
+
+START → 1
+1   L35: from pretalx.common.image import ( # noqa: PLC0415 -- leaf
+2   L41–42: image = get_image_for_model(model=model, pk=… … if not image:   đúng → 3   sai → 4
+3   L43: return   → EXIT
+4   L44: for size in THUMBNAIL_SIZES:   lặp → 5   thoát vòng lặp → EXIT
+5   L45–47: try: … create_thumbnail(image, size)   → 4
+6   L48–49: except (OSError, SyntaxError, ValueError): … logger.exception(   → 4
+
+Danh sách nhánh C2 cần phủ:
+  1. L42→L43 (Đúng)
+  2. L42→L44 (Sai)
+  3. L44→L45 (lặp)
+  4. L44→thoát hàm (thoát vòng lặp)

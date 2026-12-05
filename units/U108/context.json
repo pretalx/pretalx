@@ -1,0 +1,47 @@
+{
+  "uid": "U108",
+  "qualified_name": "questions_for_user",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/question.py",
+  "short_file": "submission/domain/queries/question.py",
+  "module_import": "pretalx.submission.domain.queries.question",
+  "line_start": 53,
+  "line_end": 90,
+  "cc": 10,
+  "batch": "submission",
+  "signature": "def questions_for_user(event, user)",
+  "decorators": [],
+  "docstring": "Questions the user can see, with team-access filtering.\n\nA reviewer without submission edit perms is treated as a reviewer here\nregardless of any other perms (e.g. event settings) they may also hold,\nso they never see questions hidden from reviewers in review/listing views.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Q",
+    "from pretalx.orga.rules import can_view_speaker_names",
+    "from pretalx.person.rules import is_reviewer",
+    "from pretalx.submission.enums import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Q",
+    "can_view_speaker_names",
+    "event.questions",
+    "event.questions(manager='all_objects').all",
+    "event.questions(manager='all_objects').filter",
+    "event.questions.filter",
+    "event.questions.none",
+    "is_reviewer",
+    "queryset.filter",
+    "queryset.filter(team_filter).select_related",
+    "queryset.filter(team_filter).select_related('event', 'event…",
+    "user.has_perm",
+    "user.teams.all"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_queries_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U108_questions_for_user"
+}

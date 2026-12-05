@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L17: serialized = {   → 2
+2   L25: for talk in changes["new_talks"]:   lặp → 3   thoát vòng lặp → 4
+3   L26: serialized["new_talks"].append(   → 2
+4   L33: for talk in changes["canceled_talks"]:   lặp → 5   thoát vòng lặp → 6
+5   L34: serialized["canceled_talks"].append(   → 4
+6   L41: for moved in changes["moved_talks"]:   lặp → 7   thoát vòng lặp → 8
+7   L42: serialized["moved_talks"].append(   → 6
+8   L60: return serialized   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L25→L26 (lặp)
+  2. L25→L33 (thoát vòng lặp)
+  3. L33→L34 (lặp)
+  4. L33→L41 (thoát vòng lặp)
+  5. L41→L42 (lặp)
+  6. L41→L60 (thoát vòng lặp)

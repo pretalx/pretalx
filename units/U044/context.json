@@ -1,0 +1,49 @@
+{
+  "uid": "U044",
+  "qualified_name": "ProfilePictureWidget.get_context",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/widgets.py",
+  "short_file": "common/forms/widgets.py",
+  "module_import": "pretalx.common.forms.widgets",
+  "line_start": 747,
+  "line_end": 786,
+  "cc": 15,
+  "batch": "common_tables_forms",
+  "signature": "def get_context(self, name, value, attrs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfilePictureWidget",
+    "bases": [
+      "forms.Widget"
+    ],
+    "init_signature": "def __init__(self, user=None, current_picture=None, upload_only=False, attrs=None)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "is_required",
+    "picture_options",
+    "stored_filename"
+  ],
+  "calls_made": [
+    "action.startswith",
+    "attrs.get",
+    "bool",
+    "context['widget'].update",
+    "dict",
+    "isinstance",
+    "len",
+    "next",
+    "str",
+    "super",
+    "super().get_context",
+    "value.get"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U044_ProfilePictureWidget.get_context"
+}

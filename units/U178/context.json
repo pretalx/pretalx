@@ -1,0 +1,49 @@
+{
+  "uid": "U178",
+  "qualified_name": "InfoForm.clean_additional_speaker",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 284,
+  "line_end": 308,
+  "cc": 7,
+  "batch": "submission",
+  "signature": "def clean_additional_speaker(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "InfoForm",
+    "bases": [
+      "SubmissionInfoForm"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.submission.validators.speaker import validate_speakers_within_limit"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "event",
+    "instance"
+  ],
+  "calls_made": [
+    "e.lower",
+    "len",
+    "self.cleaned_data.get",
+    "self.instance.invitations.count",
+    "self.instance.invitations.values_list",
+    "self.instance.speakers.count",
+    "sum",
+    "validate_speakers_within_limit"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U178_InfoForm.clean_additional_speaker"
+}

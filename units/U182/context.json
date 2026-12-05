@@ -1,0 +1,43 @@
+{
+  "uid": "U182",
+  "qualified_name": "RequestRequire.get_help_text",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 161,
+  "line_end": 181,
+  "cc": 6,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_help_text(text, min_length, max_length, count_in='chars')",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RequestRequire",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(text + str(message)).strip",
+    "_",
+    "str",
+    "texts[length + count_in].format"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_forms.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U182_RequestRequire.get_help_text"
+}

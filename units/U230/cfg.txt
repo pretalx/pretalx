@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L93: if name in self.table.exempt_columns:   đúng → 2   sai → 3
+2   L94: return False   → EXIT
+3   L95–96: inner = getattr(column, "column", column) … if self.export:   đúng → 4   sai → 5
+4   L97–98: exclude = getattr(inner, "exclude_from_expor… … return not exclude and name != "code"   → EXIT
+5   L99: return not getattr(inner, "export_only", False)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L93→L94 (Đúng)
+  2. L93→L95 (Sai)
+  3. L96→L97 (Đúng)
+  4. L96→L99 (Sai)

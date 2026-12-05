@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L320: if not request.user.is_authenticated:   đúng → 2   sai → 3
+2   L321: return redirect(   → EXIT
+3   L326: return super().dispatch(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L320→L321 (Đúng)
+  2. L320→L326 (Sai)

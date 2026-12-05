@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L694–695: action = self.request.POST.get("review_submi… … if action == "abstain":   đúng → 2   sai → 3
+2   L696–699: Review.objects.get_or_create( … return redirect(self.get_success_url())   → EXIT
+3   L700: if action == "skip_for_now":   đúng → 4   sai → 5
+4   L701–705: key = f"{self.request.event.slug}_ignored_re… … return redirect(self.get_success_url())   → EXIT
+5   L706: return super().post(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L695→L696 (Đúng)
+  2. L695→L700 (Sai)
+  3. L700→L701 (Đúng)
+  4. L700→L706 (Sai)

@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 7, E = 9, V(G) = 4)
+
+START → 1
+1   L84: for talk in event.talks:   lặp → 2   thoát vòng lặp → EXIT
+2   L85–86: yield talk.urls.public … yield talk.urls.ical   → 3
+3   L88: for resource in talk.public_resources:   thoát vòng lặp → 1   lặp → 4
+4   L89: if resource.resource and resource.resource.url:   sai → 3   đúng → 5
+5   L90: yield resource.resource.url   → 3
+
+Danh sách nhánh C2 cần phủ:
+  1. L84→L85 (lặp)
+  2. L84→thoát hàm (thoát vòng lặp)
+  3. L88→L84 (thoát vòng lặp)
+  4. L88→L89 (lặp)
+  5. L89→L88 (Sai)
+  6. L89→L90 (Đúng)

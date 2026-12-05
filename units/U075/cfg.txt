@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 12, V(G) = 4)
+
+START → 1
+1   L92–93: with suppress(Exception): # geteuid is not a… … if os.geteuid() == 0:   đúng → 2   sai → 3
+2   L94: print_line("You are running pretalx as root, why?", bold=True)   → 3
+3   L96: if not getattr(settings, "CONFIG_FILES", None):   đúng → 4   sai → 5
+4   L98: return   → EXIT
+5   L100–114: db_settings = settings.DATABASES.get("defaul… … lines += [(" " * 11 + line, False) for line …
+6   L117–133: image = """ … start_box(size)   → 7
+7   L134: for line in lines:   lặp → 8   thoát vòng lặp → 9
+8   L135: print_line(line[0], box=True, bold=line[1], size=size)   → 7
+9   L136: end_box(size)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L93→L94 (Đúng)
+  2. L93→L96 (Sai)
+  3. L96→L100 (Sai)
+  4. L96→L98 (Đúng)
+  5. L134→L135 (lặp)
+  6. L134→L136 (thoát vòng lặp)

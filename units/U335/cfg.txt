@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L415–416: serializer_class = get_table_serializer(even… … if serializer_class is None:   đúng → 2   sai → 3
+2   L417: raise ExportError("unknown format")   → EXIT
+3   L418–421: serializer = serializer_class(event, options… … serializer.export(table, file)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L416→L417 (Đúng)
+  2. L416→L418 (Sai)

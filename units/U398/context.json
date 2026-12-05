@@ -1,0 +1,32 @@
+{
+  "uid": "U398",
+  "qualified_name": "reviewer_can_create_tags",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/rules.py",
+  "short_file": "submission/rules.py",
+  "module_import": "pretalx.submission.rules",
+  "line_start": 14,
+  "line_end": 21,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def reviewer_can_create_tags(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_rules.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_rules_unit.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U398_reviewer_can_create_tags"
+}

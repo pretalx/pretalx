@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L314: if self._ordering_applied:   sai → 13   đúng → 2
+2   L316–318: order_by = value or () … valid = []   → 3
+3   L319: for alias in order_by:   lặp → 4   thoát vòng lặp → 6
+4   L320–321: name = OrderBy(alias).bare … if name in self.columns and self.columns[nam…   sai → 3   đúng → 5
+5   L322: valid.append(alias)   → 3
+6   L324: if len(valid) == 1 and len(self._order_by) >= 2:   sai → 12   đúng → 7
+7   L325: seen = {OrderBy(valid[0]).bare}   → 8
+8   L326: for level in self._order_by[1:]:   thoát vòng lặp → 11   lặp → 9
+9   L327–328: name = OrderBy(level).bare … if name not in seen:   đúng → 10   sai → 8
+10  L329–330: valid.append(str(level)) … seen.add(name)   → 8
+11  L331: valid = valid[:MAX_SORT_LEVELS]   → 12
+12  L332: self._order_by = OrderByTuple(valid)   → EXIT
+13  L335: tables.Table.order_by.fset(self, value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L314→L316 (Đúng)
+  2. L314→L335 (Sai)
+  3. L319→L320 (lặp)
+  4. L319→L324 (thoát vòng lặp)
+  5. L321→L319 (Sai)
+  6. L321→L322 (Đúng)
+  7. L324→L325 (Đúng)
+  8. L324→L332 (Sai)
+  9. L326→L327 (lặp)
+  10. L326→L331 (thoát vòng lặp)
+  11. L328→L326 (Sai)
+  12. L328→L329 (Đúng)

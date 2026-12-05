@@ -1,0 +1,44 @@
+{
+  "uid": "U299",
+  "qualified_name": "UserForm._increment_rate_limit",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 348,
+  "line_end": 353,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def _increment_rate_limit(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "UserForm",
+    "bases": [
+      "CfPFormMixin",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, request=None, hide_login=False, hide_register=False, no_buttons=False, password_reset_link=None, success_url=None, orga=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.cache import cache"
+  ],
+  "module_symbols_referenced": {
+    "LOGIN_RATE_LIMIT_WINDOW": "LOGIN_RATE_LIMIT_WINDOW = 300"
+  },
+  "self_attributes_accessed": [
+    "ratelimit_key"
+  ],
+  "calls_made": [
+    "cache.incr",
+    "cache.set"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_auth.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U299_UserForm._increment_rate_limit"
+}

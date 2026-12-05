@@ -1,0 +1,39 @@
+{
+  "uid": "U059",
+  "qualified_name": "draw_dt_line",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 127,
+  "line_end": 182,
+  "cc": 13,
+  "batch": "cfp_agenda_person",
+  "signature": "def draw_dt_line(dt, is_tick, starting_events, running_events, ending_events, rooms, col_width, cards_by_id)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from itertools import pairwise",
+    "from pretalx.common.text.console import LR",
+    "from pretalx.common.text.console import UD",
+    "from pretalx.common.text.console import get_separator"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "''.join",
+    "bool",
+    "get_line_parts",
+    "get_separator",
+    "line_parts.append",
+    "next",
+    "pairwise"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_ascii_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U059_draw_dt_line"
+}

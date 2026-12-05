@@ -1,0 +1,53 @@
+{
+  "uid": "U090",
+  "qualified_name": "PretalxTable.order_by",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 306,
+  "line_end": 335,
+  "cc": 11,
+  "batch": "common_tables_forms",
+  "signature": "def order_by(self, value)",
+  "decorators": [
+    "tables.Table.order_by.setter"
+  ],
+  "docstring": "Override order_by setter to prevent django_tables2 from re-ordering.\n\nAfter our configure() method applies custom multi-column ordering, we set\n_ordering_applied=True. This prevents RequestConfig from triggering the\ndefault ordering mechanism which doesn't handle function-based columns\ncorrectly in multi-column scenarios.",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django_tables2.utils import OrderBy",
+    "from django_tables2.utils import OrderByTuple",
+    "from pretalx.common.forms.tables import MAX_SORT_LEVELS",
+    "import django_tables2 as tables"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_order_by",
+    "_ordering_applied",
+    "columns"
+  ],
+  "calls_made": [
+    "OrderBy",
+    "OrderByTuple",
+    "isinstance",
+    "len",
+    "order_by.split",
+    "seen.add",
+    "str",
+    "tables.Table.order_by.fset",
+    "valid.append"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U090_PretalxTable.order_by"
+}

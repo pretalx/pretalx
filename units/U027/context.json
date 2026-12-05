@@ -1,0 +1,57 @@
+{
+  "uid": "U027",
+  "qualified_name": "QuestionColumn.value",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/columns.py",
+  "short_file": "common/tables/columns.py",
+  "module_import": "pretalx.common.tables.columns",
+  "line_start": 527,
+  "line_end": 557,
+  "cc": 18,
+  "batch": "common_tables_forms",
+  "signature": "def value(self, record, table, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionColumn",
+    "bases": [
+      "TemplateColumn"
+    ],
+    "init_signature": "def __init__(self, *args, question=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from decimal import Decimal",
+    "from decimal import InvalidOperation",
+    "from django.utils import timezone as dj_timezone",
+    "from pretalx.common.urls import get_base_url",
+    "import datetime as dt",
+    "import math"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "question"
+  ],
+  "calls_made": [
+    "Decimal",
+    "answer.options.all",
+    "dj_timezone.is_naive",
+    "dt.datetime.fromisoformat",
+    "get_base_url",
+    "math.isfinite",
+    "number.is_finite",
+    "str",
+    "table.get_answer_for_question",
+    "value.date",
+    "value.replace"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U027_QuestionColumn.value"
+}

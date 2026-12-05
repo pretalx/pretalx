@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L137: if value is None:   đúng → 2   sai → 3
+2   L138: return ""   → EXIT
+3   L139: if isinstance(value, bool):   đúng → 4   sai → 5
+4   L140: return str(_("Yes") if value else _("No"))   → EXIT
+5   L141: if isinstance(value, (list, tuple, set)):   đúng → 6   sai → 7
+6   L142–143: delimiter = LIST_DELIMITERS.get(self.options… … return delimiter.join(self.format_value(entr…   → EXIT
+7   L144: if isinstance(value, dt.datetime):   đúng → 8   sai → 9
+8   L145: return _localize_datetime(value).isoformat()   → EXIT
+9   L146: if isinstance(value, (dt.date, dt.time)):   đúng → 10   sai → 11
+10  L147: return value.isoformat()   → EXIT
+11  L148: return str(value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L137→L138 (Đúng)
+  2. L137→L139 (Sai)
+  3. L139→L140 (Đúng)
+  4. L139→L141 (Sai)
+  5. L141→L142 (Đúng)
+  6. L141→L144 (Sai)
+  7. L144→L145 (Đúng)
+  8. L144→L146 (Sai)
+  9. L146→L147 (Đúng)
+  10. L146→L148 (Sai)

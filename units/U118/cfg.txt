@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L32: if (   đúng → 2   sai → 3
+2   L37: raise BadRequest("Invalid characters in input.")   → EXIT
+3   L43: if (   đúng → 4   sai → EXIT
+4   L52: raise BadRequest("Invalid characters in input.")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L32→L37 (Đúng)
+  2. L32→L43 (Sai)
+  3. L43→L52 (Đúng)
+  4. L43→thoát hàm (Sai)

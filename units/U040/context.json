@@ -1,0 +1,62 @@
+{
+  "uid": "U040",
+  "qualified_name": "SubmitWizard.done",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/wizard.py",
+  "short_file": "cfp/views/wizard.py",
+  "module_import": "pretalx.cfp.views.wizard",
+  "line_start": 114,
+  "line_end": 161,
+  "cc": 16,
+  "batch": "cfp_agenda_person",
+  "signature": "def done(self, request, draft=False, steps=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmitWizard",
+    "bases": [
+      "EventPageMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.core.cache import cache",
+    "from django.shortcuts import redirect",
+    "from pretalx.cfp.flow import cfp_session",
+    "from pretalx.submission.domain.cfp import submission_limit_message",
+    "from pretalx.submission.models import Submission",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Submission.all_objects.filter",
+    "Submission.all_objects.filter(event=request.event, code=cod…",
+    "cache.add",
+    "cache.delete",
+    "cfp_session",
+    "cfp_session(request).get",
+    "messages.error",
+    "redirect",
+    "request.event.cfp_flow.steps_dict['user'].done",
+    "step.done",
+    "step.get_step_url",
+    "step.is_applicable",
+    "step.is_completed",
+    "submission_limit_message",
+    "valid_steps.append"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_views_wizard.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_wizard_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U040_SubmitWizard.done"
+}

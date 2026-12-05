@@ -1,0 +1,35 @@
+{
+  "uid": "U274",
+  "qualified_name": "generate_script_tag",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/vite.py",
+  "short_file": "common/templatetags/vite.py",
+  "module_import": "pretalx.common.templatetags.vite",
+  "line_start": 27,
+  "line_end": 33,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def generate_script_tag(path, attrs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from urllib.parse import urljoin"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "' '.join",
+    "attrs.items",
+    "urljoin"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_vite.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_vite_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U274_generate_script_tag"
+}

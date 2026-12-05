@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 13, E = 15, V(G) = 4)
+
+START → 1
+1   L46–50: self.event = event … steps = [step(event=event) for step in DEFAU…   → 2
+2   L51: for __, response in cfp_steps.send_robust(self.event):   lặp → 3   thoát vòng lặp → 6
+3   L52: if isinstance(response, Exception):   đúng → 4   sai → 5
+4   L53–54: LOGGER.warning(str(response)) … continue   → 2
+5   L55: steps.extend(step_class(event=event) for step_class in response)   → 2
+6   L56–57: steps = sorted(steps, key=lambda step: step.… … self.steps_dict = OrderedDict()   → 7
+7   L58: for step in steps:   lặp → 8   thoát vòng lặp → 9
+8   L59: self.steps_dict[step.identifier] = step   → 7
+9   L60: previous_step = None   → 10
+10  L61: for step in steps:   → EXIT
+11  L63–65: if previous_step: … previous_step = step   → 10
+
+Danh sách nhánh C2 cần phủ:
+  1. L51→L52 (lặp)
+  2. L51→L56 (thoát vòng lặp)
+  3. L52→L53 (Đúng)
+  4. L52→L55 (Sai)
+  5. L58→L59 (lặp)
+  6. L58→L60 (thoát vòng lặp)

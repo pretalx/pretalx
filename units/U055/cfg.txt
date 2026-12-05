@@ -1,0 +1,45 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 24, E = 32, V(G) = 10)
+
+START → 1
+1   L144–147: total = {"accept": 0, "reject": 0, "error": … … target_states = {   → 2
+2   L151: for key, value in request.POST.items():   thoát vòng lặp → 15   lặp → 3
+3   L152: if not key.startswith("s-") or value not in target_states:   đúng → 4   sai → 5
+4   L153: continue   → 2
+5   L154–165: code = key.removeprefix("s-") … if not request.user.has_perm(   đúng → 7   sai → 8
+6   L162–164: except (Submission.DoesNotExist, ValueError): … continue   → 2
+7   L168–169: total["error"] += 1 … continue   → 2
+8   L170: if pending:   sai → 10   đúng → 9
+9   L171: set_pending_state(submission, target_states[value])   → 14
+10  L173: set_submission_state(   → 11
+11  L176: for speaker in submission.speakers.all():   lặp → 12   thoát vòng lặp → 14
+12  L177: if not speaker.user_id:   sai → 11   đúng → 13
+13  L178: unmailed_speakers.setdefault(speaker.pk, speaker)   → 11
+14  L179: total[value] += 1   → 2
+15  L180: if unmailed_speakers:   đúng → 16   sai → 17
+16  L181: messages.warning(   → 17
+17  L194: if total["accept"] or total["reject"]:   đúng → 18   sai → 21
+18  L195–200: msg = str( … if total["error"]:   đúng → 19   sai → 20
+19  L201: msg += " " + str(   → 20
+20  L204: messages.success(request, msg)   → 22
+21  L206: messages.error(   → 22
+22  L212: return super().get(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L151→L152 (lặp)
+  2. L151→L180 (thoát vòng lặp)
+  3. L152→L153 (Đúng)
+  4. L152→L154 (Sai)
+  5. L165→L168 (Đúng)
+  6. L165→L170 (Sai)
+  7. L170→L171 (Đúng)
+  8. L170→L173 (Sai)
+  9. L176→L177 (lặp)
+  10. L176→L179 (thoát vòng lặp)
+  11. L177→L176 (Sai)
+  12. L177→L178 (Đúng)
+  13. L180→L181 (Đúng)
+  14. L180→L194 (Sai)
+  15. L194→L195 (Đúng)
+  16. L194→L206 (Sai)
+  17. L200→L201 (Đúng)
+  18. L200→L204 (Sai)

@@ -1,0 +1,41 @@
+{
+  "uid": "U317",
+  "qualified_name": "AnswerOptionViewSet.get_unversioned_serializer_class",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/question.py",
+  "short_file": "api/views/question.py",
+  "module_import": "pretalx.api.views.question",
+  "line_start": 196,
+  "line_end": 199,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def get_unversioned_serializer_class(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerOptionViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.api.serializers.question import AnswerOptionCreateSerializer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action",
+    "serializer_class"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U317_AnswerOptionViewSet.get_unversioned_serializer_class"
+}

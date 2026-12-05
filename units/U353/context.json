@@ -1,0 +1,31 @@
+{
+  "uid": "U353",
+  "qualified_name": "render_template_to_mail",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 119,
+  "line_end": 148,
+  "cc": 2,
+  "batch": "mail_event",
+  "signature": "def render_template_to_mail(template, *, locale=None, safe_extra_context=None, context_kwargs=None)",
+  "decorators": [],
+  "docstring": "The canonical, safe way to construct QueuedMail objects from a\npersisted :class:`MailTemplate`. Returns an unsaved\n:class:`QueuedMail` with ``to`` / ``to_speakers`` unset; the caller picks\n:func:`~pretalx.mail.domain.queue.save_draft`,\n:func:`~pretalx.mail.domain.send.send_draft`, or\n:func:`~pretalx.mail.domain.send.send_transient` next.\n\nFor ad-hoc content not backed by a saved template (system mails,\non-the-fly invitations), use :func:`render_to_mail` directly.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValueError",
+    "render_to_mail"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_render.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_render_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U353_render_template_to_mail"
+}

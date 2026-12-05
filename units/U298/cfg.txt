@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L305: if state not in (   đúng → 2   sai → 3
+2   L309: raise ValueError(   → EXIT
+3   L312: if user.email_verification_state == state:   đúng → 4   sai → 5
+4   L313: return   → EXIT
+5   L314–316: user.email_verification_state = state … user.log_action(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L305→L309 (Đúng)
+  2. L305→L312 (Sai)
+  3. L312→L313 (Đúng)
+  4. L312→L314 (Sai)

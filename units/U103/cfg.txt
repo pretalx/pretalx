@@ -1,0 +1,37 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 20, E = 26, V(G) = 8)
+
+START → 1
+1   L32: rules = []   → 2
+2   L33: for font_name in selected_fonts:   thoát vòng lặp → 18   lặp → 3
+3   L34: if font_name not in fonts:   đúng → 4   sai → 5
+4   L35: continue   → 2
+5   L36: font = fonts[font_name]   → 6
+6   L37: for variant, formats in font.items():   thoát vòng lặp → 2   lặp → 7
+7   L38: if not isinstance(formats, dict):   đúng → 8   sai → 9
+8   L39: continue   → 6
+9   L40–45: srcs = [ … if not srcs:   đúng → 10   sai → 11
+10  L46: continue   → 6
+11  L47–49: rules.append("@font-face {") … if variant in ("italic", "bolditalic"):   đúng → 12   sai → 13
+12  L50: rules.append(" font-style: italic;")   → 14
+13  L52: rules.append(" font-style: normal;")   → 14
+14  L53: if variant in ("bold", "bolditalic"):   đúng → 15   sai → 16
+15  L54: rules.append(" font-weight: bold;")   → 17
+16  L56: rules.append(" font-weight: normal;")   → 17
+17  L57–59: rules.append(f" src: {', '.join(srcs)};") … rules.append("}")   → 6
+18  L60: return "\n".join(rules)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L33→L34 (lặp)
+  2. L33→L60 (thoát vòng lặp)
+  3. L34→L35 (Đúng)
+  4. L34→L36 (Sai)
+  5. L37→L33 (thoát vòng lặp)
+  6. L37→L38 (lặp)
+  7. L38→L39 (Đúng)
+  8. L38→L40 (Sai)
+  9. L45→L46 (Đúng)
+  10. L45→L47 (Sai)
+  11. L49→L50 (Đúng)
+  12. L49→L52 (Sai)
+  13. L53→L54 (Đúng)
+  14. L53→L56 (Sai)

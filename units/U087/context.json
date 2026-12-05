@@ -1,0 +1,49 @@
+{
+  "uid": "U087",
+  "qualified_name": "check_system_email",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/checks.py",
+  "short_file": "common/checks.py",
+  "module_import": "pretalx.common.checks",
+  "line_start": 119,
+  "line_end": 158,
+  "cc": 11,
+  "batch": "common_misc",
+  "signature": "def check_system_email(app_configs, **kwargs)",
+  "decorators": [
+    "register(deploy=True)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.checks import CheckMessage",
+    "from django.core.checks import ERROR",
+    "from django.core.checks import WARNING",
+    "from django.core.checks import register",
+    "from email.utils import parseaddr"
+  ],
+  "module_symbols_referenced": {
+    "CONFIG_HINT": "CONFIG_HINT = 'https://docs.pretalx.org/administrator/configure/'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "CheckMessage",
+    "errors.append",
+    "fields.items",
+    "mail_options.get",
+    "parseaddr",
+    "register",
+    "settings.MAILERS.get",
+    "settings.MAILERS.get('default', {}).get"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_checks.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_checks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U087_check_system_email"
+}

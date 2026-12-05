@@ -1,0 +1,28 @@
+{
+  "uid": "U386",
+  "qualified_name": "active_schedule_pks",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/room.py",
+  "short_file": "schedule/domain/room.py",
+  "module_import": "pretalx.schedule.domain.room",
+  "line_start": 35,
+  "line_end": 39,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def active_schedule_pks(event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "pks.append"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_room_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U386_active_schedule_pks"
+}

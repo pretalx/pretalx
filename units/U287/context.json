@@ -1,0 +1,58 @@
+{
+  "uid": "U287",
+  "qualified_name": "TestMailView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/admin.py",
+  "short_file": "orga/views/admin.py",
+  "module_import": "pretalx.orga.views.admin",
+  "line_start": 69,
+  "line_end": 106,
+  "cc": 3,
+  "batch": "orga_b",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TestMailView",
+    "bases": [
+      "PermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.contrib import messages",
+    "from django.shortcuts import redirect",
+    "from django.urls import reverse",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.mail.tasks import task_send_transient",
+    "import smtplib"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "_",
+    "_('Failed to send test email: {error}').format",
+    "_('Test email sent successfully to: {emails}').format",
+    "list",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "reverse",
+    "str",
+    "task_send_transient.apply"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_admin.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_admin_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U287_TestMailView.post"
+}

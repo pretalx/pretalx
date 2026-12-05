@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L85–87: context = self.get_filter_context() … if not filters:   đúng → 2   sai → 3
+2   L88: return None   → EXIT
+3   L89: return TableFilterSet(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L87→L88 (Đúng)
+  2. L87→L89 (Sai)

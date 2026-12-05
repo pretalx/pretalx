@@ -1,0 +1,37 @@
+{
+  "uid": "U248",
+  "qualified_name": "get_field_label",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 839,
+  "line_end": 847,
+  "cc": 4,
+  "batch": "orga_b",
+  "signature": "def get_field_label(field_key, model)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import FieldDoesNotExist",
+    "from pretalx.cfp.flow import cfp_field_labels"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "cfp_field_labels",
+    "cfp_field_labels().get",
+    "field_key.replace",
+    "field_key.replace('_', ' ').title",
+    "model._meta.get_field"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U248_get_field_label"
+}

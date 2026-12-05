@@ -1,0 +1,40 @@
+{
+  "uid": "U314",
+  "qualified_name": "FeedbackWriteSerializer.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/api/serializers/feedback.py",
+  "short_file": "api/serializers/feedback.py",
+  "module_import": "pretalx.api.serializers.feedback",
+  "line_start": 26,
+  "line_end": 30,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "FeedbackWriteSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields"
+  ],
+  "calls_made": [
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_feedback_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U314_FeedbackWriteSerializer.__init__"
+}

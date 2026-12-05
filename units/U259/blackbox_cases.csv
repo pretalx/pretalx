@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U259-BB-01,U259,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P1; value: P1,Serializer không instance (tạo mới),value='Coffee break',Trả về 'Coffee break',Đúng như kết quả mong đợi,Pass
+U259-BB-02,U259,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P2; value: P1,Slot break submission=None,value='' (rỗng),Trả về '',Đúng như kết quả mong đợi,Pass
+U259-BB-03,U259,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P3,Slot gắn submission S,value='New text',"ValidationError 'Description can only be edited if there is no submission associated with the slot. Otherwise, update the submission abstract.'",Đúng như kết quả mong đợi,Pass

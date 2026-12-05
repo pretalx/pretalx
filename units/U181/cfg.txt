@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L73: if self.request.user.is_anonymous:   đúng → 2   sai → 3
+2   L74: return Feedback.objects.none()   → EXIT
+3   L76–79: queryset = Feedback.objects.filter(talk__eve… … if self.check_expanded_fields("submission"):   đúng → 4   sai → 5
+4   L80: queryset = queryset.select_related("talk__submission_type", "talk__track")   → 5
+5   L81: if self.check_expanded_fields("speaker"):   đúng → 6   sai → 7
+6   L82: queryset = queryset.select_related(   → 7
+7   L85: if fields := self.check_expanded_fields(   đúng → 8   sai → 9
+8   L88: queryset = queryset.select_related(   → 9
+9   L91: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L73→L74 (Đúng)
+  2. L73→L76 (Sai)
+  3. L79→L80 (Đúng)
+  4. L79→L81 (Sai)
+  5. L81→L82 (Đúng)
+  6. L81→L85 (Sai)
+  7. L85→L88 (Đúng)
+  8. L85→L91 (Sai)

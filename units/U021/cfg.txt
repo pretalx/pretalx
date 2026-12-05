@@ -1,0 +1,42 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 19, E = 28, V(G) = 11)
+
+START → 1
+1   L37–38: event = getattr(request, "event", None) … if token := request.auth:   sai → 13   đúng → 2
+2   L39: if event:   đúng → 3   sai → 7
+3   L40: if not token.all_events and event not in token.limit_events.all():   đúng → 4   sai → 5
+4   L41: return False   → EXIT
+5   L46: if is_only_reviewer(request.user, event) and not can_view_speaker_names(   sai → 10   đúng → 6
+6   L49: return False   → EXIT
+7   L50: elif (   sai → 10   đúng → 8
+8   L58–62: coverage = organiser.events.aggregate( … if not coverage["total"] or coverage["uncove…   sai → 10   đúng → 9
+9   L63: return False   → EXIT
+10  L64–65: endpoint = getattr(view, "endpoint", None) … if endpoint:   đúng → 11   sai → 13
+11  L66–67: permission_action = "retrieve" if view.actio… … if not token.has_endpoint_permission(endpoin…   đúng → 12   sai → 13
+12  L68: return False   → EXIT
+13  L70: if view.detail and not obj:   đúng → 14   sai → 15
+14  L73: return True   → EXIT
+15  L75–82: permission_object = self.get_permission_obje… … if not permission_required:   đúng → 16   sai → 17
+16  L83–84: model_action = MODEL_PERMISSION_MAP.get(perm… … permission_required = view.queryset.model.ge…   → 17
+17  L85: return request.user.has_perm(permission_required, permission_object)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L38→L39 (Đúng)
+  2. L38→L70 (Sai)
+  3. L39→L40 (Đúng)
+  4. L39→L50 (Sai)
+  5. L40→L41 (Đúng)
+  6. L40→L46 (Sai)
+  7. L46→L49 (Đúng)
+  8. L46→L64 (Sai)
+  9. L50→L58 (Đúng)
+  10. L50→L64 (Sai)
+  11. L62→L63 (Đúng)
+  12. L62→L64 (Sai)
+  13. L65→L66 (Đúng)
+  14. L65→L70 (Sai)
+  15. L67→L68 (Đúng)
+  16. L67→L70 (Sai)
+  17. L70→L73 (Đúng)
+  18. L70→L75 (Sai)
+  19. L82→L83 (Đúng)
+  20. L82→L85 (Sai)

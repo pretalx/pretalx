@@ -1,0 +1,37 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 18, E = 25, V(G) = 9)
+
+START → 1
+1   L206–208: event = self.request.event … if can_change_settings and not event.is_publ…   đúng → 2   sai → 3
+2   L209: items.append({"type": "live"})   → 3
+3   L210–215: blocker = ( … if blocker == "track":   đúng → 4   sai → 5
+4   L216: items.append(   → 7
+5   L226: elif blocker:   đúng → 6   sai → 7
+6   L227: items.append(   → 7
+7   L237: if self.reviews_missing:   đúng → 8   sai → 9
+8   L238: items.append(   → 9
+9   L250: if counts["pending"]:   đúng → 10   sai → 11
+10  L251–256: states = "&".join( … items.append(   → 11
+11  L268: if counts["accepted"]:   đúng → 12   sai → 13
+12  L269: items.append(   → 13
+13  L282: if self.request.user.has_perm("mail.list_queuedmail", event):   đúng → 14   sai → 16
+14  L283–284: outbox_count = outbox_mails(event).count() … if outbox_count:   đúng → 15   sai → 16
+15  L285: items.append(   → 16
+16  L297: return items   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L208→L209 (Đúng)
+  2. L208→L210 (Sai)
+  3. L215→L216 (Đúng)
+  4. L215→L226 (Sai)
+  5. L226→L227 (Đúng)
+  6. L226→L237 (Sai)
+  7. L237→L238 (Đúng)
+  8. L237→L250 (Sai)
+  9. L250→L251 (Đúng)
+  10. L250→L268 (Sai)
+  11. L268→L269 (Đúng)
+  12. L268→L282 (Sai)
+  13. L282→L283 (Đúng)
+  14. L282→L297 (Sai)
+  15. L284→L285 (Đúng)
+  16. L284→L297 (Sai)

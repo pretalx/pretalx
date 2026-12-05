@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 10, E = 13, V(G) = 5)
+
+START → 1
+1   L748–751: context = super().get_context(name, value, a… … if action in (None, "", "keep", "upload"):   đúng → 2   sai → 3
+2   L752: action = "upload" if self.stored_filename else "keep"   → 3
+3   L753–754: picture_options = dict(self.picture_options) … if action == "remove":   đúng → 4   sai → 5
+4   L755: picture_options["current_picture"] = None   → 8
+5   L756: elif action.startswith("select_"):   đúng → 6   sai → 8
+6   L757–765: selected = next( … if selected:   đúng → 7   sai → 8
+7   L766–769: picture_options["current_picture"] = { … picture_options["other_pictures"] = [   → 8
+8   L773–786: stored_filename = self.stored_filename if ac… … return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L751→L752 (Đúng)
+  2. L751→L753 (Sai)
+  3. L754→L755 (Đúng)
+  4. L754→L756 (Sai)
+  5. L756→L757 (Đúng)
+  6. L756→L773 (Sai)
+  7. L765→L766 (Đúng)
+  8. L765→L773 (Sai)

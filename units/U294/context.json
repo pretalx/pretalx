@@ -1,0 +1,51 @@
+{
+  "uid": "U294",
+  "qualified_name": "RoomHide.perform_action",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/schedule.py",
+  "short_file": "orga/views/schedule.py",
+  "module_import": "pretalx.orga.views.schedule",
+  "line_start": 550,
+  "line_end": 558,
+  "cc": 3,
+  "batch": "orga_a",
+  "signature": "def perform_action(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RoomHide",
+    "bases": [
+      "RoomVisibilityView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.schedule.domain.room import ROOM_IN_USE_ERROR",
+    "from pretalx.schedule.domain.room import hide_room"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "hide_room",
+    "messages.error",
+    "messages.success"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_schedule.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U294_RoomHide.perform_action"
+}

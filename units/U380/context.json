@@ -1,0 +1,41 @@
+{
+  "uid": "U380",
+  "qualified_name": "SubmissionDelete.action_object_name",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 331,
+  "line_end": 334,
+  "cc": 2,
+  "batch": "orga_a",
+  "signature": "def action_object_name(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionDelete",
+    "bases": [
+      "SubmissionViewMixin",
+      "ActionConfirmMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object",
+    "use_confirm_dialog"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U380_SubmissionDelete.action_object_name"
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "U313",
+  "qualified_name": "SignupMixin.dispatch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/talk.py",
+  "short_file": "agenda/views/talk.py",
+  "module_import": "pretalx.agenda.views.talk",
+  "line_start": 319,
+  "line_end": 326,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def dispatch(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SignupMixin",
+    "bases": [
+      "TalkMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.shortcuts import redirect",
+    "from pretalx.common.views.redirect import build_login_redirect_url"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "submission"
+  ],
+  "calls_made": [
+    "build_login_redirect_url",
+    "redirect",
+    "super",
+    "super().dispatch"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_talk_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U313_SignupMixin.dispatch"
+}

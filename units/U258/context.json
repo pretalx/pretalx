@@ -1,0 +1,53 @@
+{
+  "uid": "U258",
+  "qualified_name": "AnswerCreateSerializer.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/api/serializers/question.py",
+  "short_file": "api/serializers/question.py",
+  "module_import": "pretalx.api.serializers.question",
+  "line_start": 338,
+  "line_end": 353,
+  "cc": 3,
+  "batch": "api_schedule",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerCreateSerializer",
+    "bases": [
+      "AnswerSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.person.domain.queries.profile import submitters_for_event",
+    "from pretalx.submission.domain.queries.question import questions_for_user",
+    "from pretalx.submission.models import AnswerOption"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "context",
+    "fields"
+  ],
+  "calls_made": [
+    "AnswerOption.objects.filter",
+    "getattr",
+    "questions_for_user",
+    "request.event.reviews.all",
+    "request.event.submissions.all",
+    "self.context.get",
+    "submitters_for_event",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U258_AnswerCreateSerializer.__init__"
+}

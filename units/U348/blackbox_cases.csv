@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U348-BB-01,U348,Filterable.filterset,src/pretalx/common/views/mixins.py,Phân hoạch,get_view_filters(context): P1,get_view_filters trả [StateFilter]; filter_table_name='submission',GET ?state=accepted; truy cập view.filterset,"Trả TableFilterSet với data=request.GET, form_id='filter-form-submission', context.event=request.event",Đúng như kết quả mong đợi,Pass
+U348-BB-02,U348,Filterable.filterset,src/pretalx/common/views/mixins.py,Phân hoạch,get_view_filters(context): P2,get_view_filters trả [],truy cập view.filterset,Trả None,Đúng như kết quả mong đợi,Pass

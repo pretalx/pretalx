@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L68–69: questions = self.context.get("questions", []) … if not questions:   đúng → 2   sai → 3
+2   L70: return []   → EXIT
+3   L71–77: question_pks = {q.pk for q in questions if q… … if serializer := self.get_extra_flex_field("…   đúng → 4   sai → 5
+4   L78: return serializer.to_representation(answers)   → EXIT
+5   L79: return [a.pk for a in answers]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L69→L70 (Đúng)
+  2. L69→L71 (Sai)
+  3. L77→L78 (Đúng)
+  4. L77→L79 (Sai)

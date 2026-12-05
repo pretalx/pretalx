@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L15–23: qualifying_paths = { … querysets = []   → 2
+2   L24: for model in apps.get_models():   lặp → 3   thoát vòng lặp → 6
+3   L25–35: targets = { … if not paths:   đúng → 4   sai → 5
+4   L36: continue   → 2
+5   L37–43: paths += [ … querysets.append(model._base_manager.select_…   → 2
+6   L44–45: ContentType.objects.get_for_models(*models) … return GenericPrefetch("content_object", que…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L24→L25 (lặp)
+  2. L24→L44 (thoát vòng lặp)
+  3. L35→L36 (Đúng)
+  4. L35→L37 (Sai)

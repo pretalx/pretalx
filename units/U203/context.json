@@ -1,0 +1,46 @@
+{
+  "uid": "U203",
+  "qualified_name": "RequestRequire.validate_field_length",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 184,
+  "line_end": 195,
+  "cc": 5,
+  "batch": "cfp_agenda_person",
+  "signature": "def validate_field_length(value, min_length, max_length, count_in)",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RequestRequire",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "RequestRequire.get_help_text",
+    "_",
+    "count_length",
+    "forms.ValidationError",
+    "str",
+    "str(errors[count_in]).format"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_forms.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U203_RequestRequire.validate_field_length"
+}

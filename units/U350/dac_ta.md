@@ -1,0 +1,18 @@
+### U350 `BaseEventExtraLinkFormSet.save_new`
+`event/interfaces/forms/event.py:429-434` · phương thức · CC 2
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `form` | tham số | form liên kết | — |
+| `commit` | tham số | bool | True; False |
+| `self.role` | self | str | vai trò của formset |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Luôn luôn | Trả đối tượng liên kết mới có `role` = vai trò của formset |
+| `commit` = True | Đối tượng được lưu |
+| False | Chưa lưu |

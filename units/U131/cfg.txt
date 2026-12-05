@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L92–94: bits = token.split_contents() … attributes = {}   → 2
+2   L95: for bit in bits[1:]:   thoát vòng lặp → 10   lặp → 3
+3   L96–97: name, separator, value = bit.partition("=") … if not separator or not value:   đúng → 4   sai → 5
+4   L98: raise TemplateSyntaxError(   → EXIT
+5   L101: if name not in props:   đúng → 6   sai → 7
+6   L102–104: accepted = ", ".join(sorted(props)) or "none" … raise TemplateSyntaxError(   → EXIT
+7   L108: if name in attributes:   đúng → 8   sai → 9
+8   L109: raise TemplateSyntaxError(   → EXIT
+9   L112: attributes[name] = parser.compile_filter(value)   → 2
+10  L113: return attributes   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L95→L113 (thoát vòng lặp)
+  2. L95→L96 (lặp)
+  3. L97→L101 (Sai)
+  4. L97→L98 (Đúng)
+  5. L101→L102 (Đúng)
+  6. L101→L108 (Sai)
+  7. L108→L109 (Đúng)
+  8. L108→L112 (Sai)

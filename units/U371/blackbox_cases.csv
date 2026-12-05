@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U371-BB-01,U371,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Phân hoạch,self.action: P1; state của submission dùng access code: P1,"access code AC dùng bởi S1, S3 (submitted)","GET chi tiết AC (action update, vì detail_is_update=True)",context['submissions'] chứa S1 và S3,Đúng như kết quả mong đợi,Pass
+U371-BB-02,U371,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Phân hoạch,state của submission dùng access code: P2,AC chỉ dùng bởi S2 (draft); action update,GET trang sửa AC,context['submissions'] có mặt nhưng không chứa S2 (rỗng),Đúng như kết quả mong đợi,Pass
+U371-BB-03,U371,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Phân hoạch,self.action: P2,action list,GET danh sách access code,'submissions' không có trong context,Đúng như kết quả mong đợi,Pass
+U371-BB-04,U371,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Biên,số submission: 0,AC chưa được dùng,GET chi tiết AC (action update),context['submissions'] rỗng,Đúng như kết quả mong đợi,Pass
+U371-BB-05,U371,AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,Cận biên,số submission: 1,AC dùng bởi đúng S1 (submitted),GET chi tiết AC (action update),context['submissions'] chỉ chứa S1,Đúng như kết quả mong đợi,Pass

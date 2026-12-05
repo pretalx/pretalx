@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L962–963: always_required = always_required or set() … if fields_config:   đúng → 2   sai → 8
+2   L964: ordered_keys = [f.get("key") for f in fields_config if f.get("key")]   → 3
+3   L965: for key in step_fields:   lặp → 4   thoát vòng lặp → 9
+4   L966: if key not in ordered_keys:   sai → 3   đúng → 5
+5   L967: if key in always_required:   đúng → 6   sai → 7
+6   L968: ordered_keys.insert(0, key)   → 3
+7   L970: ordered_keys.append(key)   → 3
+8   L972: ordered_keys = list(step_fields)   → 9
+9   L973: return ordered_keys   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L963→L964 (Đúng)
+  2. L963→L972 (Sai)
+  3. L965→L966 (lặp)
+  4. L965→L973 (thoát vòng lặp)
+  5. L966→L965 (Sai)
+  6. L966→L967 (Đúng)
+  7. L967→L968 (Đúng)
+  8. L967→L970 (Sai)

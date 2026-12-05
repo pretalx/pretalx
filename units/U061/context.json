@@ -1,0 +1,59 @@
+{
+  "uid": "U061",
+  "qualified_name": "RequestRequire.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 103,
+  "line_end": 158,
+  "cc": 13,
+  "batch": "cfp_agenda_person",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RequestRequire",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from functools import partial",
+    "from pretalx.submission.models.cfp import default_fields"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "Meta",
+    "event",
+    "fields",
+    "get_help_text",
+    "get_tag_help_text",
+    "validate_field_length",
+    "validate_tag_count"
+  ],
+  "calls_made": [
+    "(field.original_help_text + ' ' + field.added_help_text).st…",
+    "default_fields",
+    "field.validators.append",
+    "getattr",
+    "partial",
+    "self.event.cfp.fields.get",
+    "self.event.cfp.fields.get(key, {}).get",
+    "self.fields.get",
+    "self.fields.pop",
+    "self.get_help_text",
+    "self.get_tag_help_text",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U061_RequestRequire.__init__"
+}

@@ -1,0 +1,40 @@
+{
+  "uid": "U246",
+  "qualified_name": "SubmissionValuesMixin.get_filter_options",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 178,
+  "line_end": 183,
+  "cc": 4,
+  "batch": "orga_b",
+  "signature": "def get_filter_options(cls, event, user)",
+  "decorators": [
+    "classmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionValuesMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, show_tracks=None, show_submission_types=None, show_tags=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.person.rules import is_only_reviewer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "cls.get_can_view_speakers",
+    "is_only_reviewer",
+    "super",
+    "super().get_filter_options",
+    "user.get_reviewer_tracks"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U246_SubmissionValuesMixin.get_filter_options"
+}

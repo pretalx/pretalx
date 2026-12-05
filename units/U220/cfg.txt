@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L99: if not query:   đúng → 2   sai → 3
+2   L100: return qs   → EXIT
+3   L101–102: fields = ["code__icontains", "title__icontai… … if fulltext:   đúng → 4   sai → 5
+4   L103: fields += [   → 5
+5   L109: if not can_view_speakers:   đúng → 6   sai → 7
+6   L110: return _anonymised_search(qs, query, fields)   → EXIT
+7   L111: filters = Q()   → 8
+8   L112: for field in fields:   thoát vòng lặp → 10   lặp → 9
+9   L113: filters |= Q(**{field: query})   → 8
+10  L114: return search_speakers(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L99→L100 (Đúng)
+  2. L99→L101 (Sai)
+  3. L102→L103 (Đúng)
+  4. L102→L109 (Sai)
+  5. L109→L110 (Đúng)
+  6. L109→L111 (Sai)
+  7. L112→L113 (lặp)
+  8. L112→L114 (thoát vòng lặp)

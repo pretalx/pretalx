@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L420: if not self.event.get_feature_flag("attendee_signup"):   đúng → 2   sai → 3
+2   L421–422: self.fields.pop("attendee_signup_required", … … return   → EXIT
+3   L423–424: field = self.fields.get("attendee_signup_req… … if not field:   đúng → 4   sai → 5
+4   L425: return   → EXIT
+5   L426–443: required_label = _("Requires signup") … if (   đúng → 6   sai → 7
+6   L447: self.initial["attendee_signup_required"] = "true"   → EXIT
+7   L448: elif (   đúng → 8   sai → 9
+8   L452: self.initial["attendee_signup_required"] = "false"   → EXIT
+9   L454: self.initial["attendee_signup_required"] = "unknown"   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L420→L421 (Đúng)
+  2. L420→L423 (Sai)
+  3. L424→L425 (Đúng)
+  4. L424→L426 (Sai)
+  5. L443→L447 (Đúng)
+  6. L443→L448 (Sai)
+  7. L448→L452 (Đúng)
+  8. L448→L454 (Sai)

@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L118–119: context = super().get_serializer_context() … if not self.event:   đúng → 2   sai → 3
+2   L120: return context   → EXIT
+3   L121–130: context["questions"] = questions_for_user(se… … return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L119→L120 (Đúng)
+  2. L119→L121 (Sai)

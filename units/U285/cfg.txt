@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L87–89: super().__init__(*args, **kwargs) … if self.stored_password:   đúng → 2   sai → EXIT
+2   L90: self.fields["smtp_password"].initial = ENCRYPTED_PASSWORD_PLACEHOLDER   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L89→L90 (Đúng)
+  2. L89→thoát hàm (Sai)

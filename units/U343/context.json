@@ -1,0 +1,40 @@
+{
+  "uid": "U343",
+  "qualified_name": "CreateOrUpdateView.get_log_action",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/generic.py",
+  "short_file": "common/views/generic.py",
+  "module_import": "pretalx.common.views.generic",
+  "line_start": 190,
+  "line_end": 191,
+  "cc": 2,
+  "batch": "common_views_mw",
+  "signature": "def get_log_action(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CreateOrUpdateView",
+    "bases": [
+      "SingleObjectTemplateResponseMixin",
+      "FormLoggingMixin",
+      "FormSignalMixin",
+      "ModelFormMixin",
+      "ProcessFormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "permission_action"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_generic.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U343_CreateOrUpdateView.get_log_action"
+}

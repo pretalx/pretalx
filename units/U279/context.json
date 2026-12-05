@@ -1,0 +1,46 @@
+{
+  "uid": "U279",
+  "qualified_name": "ActionConfirmMixin.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 449,
+  "line_end": 458,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActionConfirmMixin",
+    "bases": [
+      "ConfirmDialogMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.ui import Button"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action_confirm_color",
+    "action_confirm_label",
+    "get_back_button"
+  ],
+  "calls_made": [
+    "Button",
+    "callable",
+    "getattr",
+    "self.get_back_button",
+    "super",
+    "super().get_context_data",
+    "value"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U279_ActionConfirmMixin.get_context_data"
+}

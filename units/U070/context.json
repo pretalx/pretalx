@@ -1,0 +1,57 @@
+{
+  "uid": "U070",
+  "qualified_name": "HierarkeyMixin.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/mixins.py",
+  "short_file": "common/forms/mixins.py",
+  "module_import": "pretalx.common.forms.mixins",
+  "line_start": 113,
+  "line_end": 147,
+  "cc": 12,
+  "batch": "common_tables_forms",
+  "signature": "def save(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "Saves all changed values to the database.",
+  "enclosing_class": {
+    "name": "HierarkeyMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, obj, attribute_name='settings', **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.core.files import File",
+    "from django.core.files.storage import default_storage",
+    "from django.core.files.uploadedfile import UploadedFile"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [
+    "Meta",
+    "_s",
+    "cleaned_data",
+    "fields",
+    "get_new_filename"
+  ],
+  "calls_made": [
+    "default_storage.delete",
+    "default_storage.save",
+    "isinstance",
+    "logger.exception",
+    "self._s.get",
+    "self._s.set",
+    "self.fields.get",
+    "self.get_new_filename",
+    "super",
+    "super().save",
+    "type"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U070_HierarkeyMixin.save"
+}

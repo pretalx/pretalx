@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L203–204: qs = event.submissions.all() … if usable_states:   đúng → 2   sai → 3
+2   L205: qs = qs.filter(state__in=usable_states)   → 3
+3   L206–215: counts = submission_field_counts(qs, "state") … return counts   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L204→L205 (Đúng)
+  2. L204→L206 (Sai)

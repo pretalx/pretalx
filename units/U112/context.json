@@ -1,0 +1,55 @@
+{
+  "uid": "U112",
+  "qualified_name": "AnswerSerializer.validate",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/question.py",
+  "short_file": "api/serializers/question.py",
+  "module_import": "pretalx.api.serializers.question",
+  "line_start": 274,
+  "line_end": 297,
+  "cc": 9,
+  "batch": "api_schedule",
+  "signature": "def validate(self, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AnswerSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError as DjangoValidationError",
+    "from pathlib import Path",
+    "from pretalx.common.files import resolve_file_types",
+    "from pretalx.submission.models import QuestionVariant",
+    "from pretalx.submission.validators.question import validate_option_count",
+    "from rest_framework import exceptions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_with_fallback"
+  ],
+  "calls_made": [
+    "', '.join",
+    "Path",
+    "Path(data['answer_file'].name).suffix.lower",
+    "data.get",
+    "exceptions.ValidationError",
+    "resolve_file_types",
+    "resolve_file_types(question.allowed_file_types).values",
+    "self.get_with_fallback",
+    "super",
+    "super().validate",
+    "validate_option_count"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_serializers_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U112_AnswerSerializer.validate"
+}

@@ -1,0 +1,47 @@
+{
+  "uid": "U285",
+  "qualified_name": "MailSettingsForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/mail/interfaces/forms/config.py",
+  "short_file": "mail/interfaces/forms/config.py",
+  "module_import": "pretalx.mail.interfaces.forms.config",
+  "line_start": 86,
+  "line_end": 90,
+  "cc": 3,
+  "batch": "mail_event",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailSettingsForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "PretalxI18nFormMixin",
+      "JsonSubfieldMixin",
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "ENCRYPTED_PASSWORD_PLACEHOLDER": "ENCRYPTED_PASSWORD_PLACEHOLDER = '*' * 24"
+  },
+  "self_attributes_accessed": [
+    "fields",
+    "stored_password"
+  ],
+  "calls_made": [
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_interfaces_forms_config.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_forms_config_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U285_MailSettingsForm.__init__"
+}

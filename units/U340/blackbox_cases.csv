@@ -1,0 +1,8 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U340-BB-01,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Phân hoạch,"value (sau strip, bỏ hậu tố '::'): P1",-,value='Talks',Trả về 'Talks :: ',Đúng như kết quả mong đợi,Pass
+U340-BB-02,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Phân hoạch,"value (sau strip, bỏ hậu tố '::'): P1 (có hậu tố)",-,value='  Talks ::  ',Trả về 'Talks :: ',Đúng như kết quả mong đợi,Pass
+U340-BB-03,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Phân hoạch,"value (sau strip, bỏ hậu tố '::'): P1 ('::' ở giữa)",-,value='a::b',Trả về 'a::b :: ' (chỉ bỏ hậu tố),Đúng như kết quả mong đợi,Pass
+U340-BB-04,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Phân hoạch,"value (sau strip, bỏ hậu tố '::'): P2",-,value='  ::  ',Trả về '',Đúng như kết quả mong đợi,Pass
+U340-BB-05,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Phân hoạch,"value (sau strip, bỏ hậu tố '::'): P3",-,value=None,AttributeError,Đúng như kết quả mong đợi,Pass
+U340-BB-06,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Biên,"value (sau strip, bỏ hậu tố '::'): độ dài sau xử lý 0",-,value='' ; value='   ' ; value='::',Trả về '' cho cả ba,Đúng như kết quả mong đợi,Pass
+U340-BB-07,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Cận biên,"value (sau strip, bỏ hậu tố '::'): độ dài sau xử lý 1",-,value='a',Trả về 'a :: ',Đúng như kết quả mong đợi,Pass

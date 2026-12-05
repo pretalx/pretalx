@@ -1,0 +1,51 @@
+{
+  "uid": "U096",
+  "qualified_name": "send_draft",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/send.py",
+  "short_file": "mail/domain/send.py",
+  "module_import": "pretalx.mail.domain.send",
+  "line_start": 53,
+  "line_end": 108,
+  "cc": 11,
+  "batch": "mail_event",
+  "signature": "def send_draft(mail, *, requestor=None, orga: bool=True) -> None",
+  "decorators": [],
+  "docstring": "Hand a saved DRAFT :class:`QueuedMail` to the worker for delivery.\n\nRequires ``mail.pk``; for unsaved mails see :func:`send_transient`.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.db import transaction",
+    "from django.utils.translation import gettext_lazy as _",
+    "from kombu.exceptions import OperationalError",
+    "from pretalx.mail.enums import QueuedMailStates",
+    "from pretalx.mail.signals import queuedmail_post_send",
+    "from pretalx.mail.signals import queuedmail_pre_send",
+    "from pretalx.mail.tasks import task_send_draft"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "RuntimeError",
+    "ValidationError",
+    "_",
+    "mail.log_action",
+    "mail.mark_failed",
+    "mail.save",
+    "mail.to_speakers.select_related",
+    "queuedmail_post_send.send_robust",
+    "queuedmail_pre_send.send_robust",
+    "task_send_draft.apply_async",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_send_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U096_send_draft"
+}

@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L38: if (   đúng → 2   sai → 3
+2   L43: return "{}".format(_date(date_from, "DATE_FORMAT"))   → EXIT
+3   L44: if date_from.year == date_to.year and date_from.month == date_to.month:   đúng → 4   sai → 5
+4   L45: return "{} - {} de {} de {}".format(   → EXIT
+5   L51: if date_from.year == date_to.year:   đúng → 6   sai → 7
+6   L52: return "{} de {} - {} de {} de {}".format(   → EXIT
+7   L59: return ""   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L38→L43 (Đúng)
+  2. L38→L44 (Sai)
+  3. L44→L45 (Đúng)
+  4. L44→L51 (Sai)
+  5. L51→L52 (Đúng)
+  6. L51→L59 (Sai)

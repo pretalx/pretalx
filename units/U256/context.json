@@ -1,0 +1,42 @@
+{
+  "uid": "U256",
+  "qualified_name": "_build_datetime",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/interfaces/forms/question.py",
+  "short_file": "submission/interfaces/forms/question.py",
+  "module_import": "pretalx.submission.interfaces.forms.question",
+  "line_start": 193,
+  "line_end": 210,
+  "cc": 4,
+  "batch": "submission",
+  "signature": "def _build_datetime(*, question, initial, help_text, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.forms.fields import DateTimeField",
+    "from pretalx.common.forms.validators import MaxDateTimeValidator",
+    "from pretalx.common.forms.validators import MinDateTimeValidator",
+    "from pretalx.common.forms.widgets import HtmlDateTimeInput",
+    "import datetime as dt"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "DateTimeField",
+    "HtmlDateTimeInput",
+    "_attach_validator",
+    "dt.datetime.fromisoformat",
+    "dt.datetime.fromisoformat(initial).astimezone",
+    "question.max_datetime.isoformat",
+    "question.min_datetime.isoformat"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U256__build_datetime"
+}

@@ -1,0 +1,56 @@
+Số điểm rẽ nhánh: 12 (Tổng nhánh C2: 24; N = 29, E = 40, V(G) = 13)
+
+START → 1
+1   L170–174: cleaned_data = super().clean() … if not self.has_filters and not added_submis…   đúng → 2   sai → 3
+2   L175: raise forms.ValidationError(   → EXIT
+3   L181: if self.has_filters:   đúng → 4   sai → 5
+4   L182: submissions = self.filtered_submissions.select_related(   → 6
+5   L186: submissions = self.event.submissions.none()   → 6
+6   L188: if added_submissions:   đúng → 7   sai → 8
+7   L189–194: specific_submissions = ( … submissions = submissions | specific_submiss…   → 8
+8   L196–197: current_schedule = self.event.current_schedu… … if current_schedule:   sai → 10   đúng → 9
+9   L198: submissions = submissions.prefetch_related(   → 10
+10  L208: result = []   → 11
+11  L209: for submission in submissions:   lặp → 12   thoát vòng lặp → 16
+12  L210–212: submission.event = self.event … if slots:   đúng → 13   sai → 15
+13  L213: for slot in slots:   thoát vòng lặp → 11   lặp → 14
+14  L214: result.extend(   → 13
+15  L219: result.extend(   → 11
+16  L223: if added_speakers:   đúng → 17   sai → 18
+17  L224: result.extend({"speaker": speaker} for speaker in added_speakers)   → 18
+18  L226–228: narrowing = cleaned_data.get("managed_recipi… … case "exclude":   khớp → 19   không khớp → 20
+19  L229: result = [entry for entry in result if entry["speaker"].user_id]   → 22
+20  L230: case "only":   khớp → 21   không khớp → 22
+21  L231: result = [entry for entry in result if not entry["speaker"].user_id]   → 22
+22  L232–235: self._recipients = result … self.unreachable_recipients = []   → 23
+23  L236: for entry in result:   lặp → 24   thoát vòng lặp → 27
+24  L237–238: speaker = entry["speaker"] … if speaker.pk not in seen and not speaker.ef…   đúng → 25   sai → 26
+25  L239: self.unreachable_recipients.append(speaker)   → 26
+26  L240: seen.add(speaker.pk)   → 23
+27  L242–248: self.submissionless_placeholder_recipients =… … return cleaned_data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L174→L175 (Đúng)
+  2. L174→L181 (Sai)
+  3. L181→L182 (Đúng)
+  4. L181→L186 (Sai)
+  5. L188→L189 (Đúng)
+  6. L188→L196 (Sai)
+  7. L197→L198 (Đúng)
+  8. L197→L208 (Sai)
+  9. L209→L210 (lặp)
+  10. L209→L223 (thoát vòng lặp)
+  11. L212→L213 (Đúng)
+  12. L212→L219 (Sai)
+  13. L213→L209 (thoát vòng lặp)
+  14. L213→L214 (lặp)
+  15. L223→L224 (Đúng)
+  16. L223→L226 (Sai)
+  17. L228→L229 (khớp)
+  18. L228→L230 (không khớp)
+  19. L230→L231 (khớp)
+  20. L230→L232 (không khớp)
+  21. L236→L237 (lặp)
+  22. L236→L242 (thoát vòng lặp)
+  23. L238→L239 (Đúng)
+  24. L238→L240 (Sai)

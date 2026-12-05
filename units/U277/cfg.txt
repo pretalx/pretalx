@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L664–665: base_queryset = getattr(self.table_class, "b… … if (   đúng → 2   sai → 3
+2   L669: return base_queryset(self.request.event, self.request.user)   → EXIT
+3   L670: return super().get_queryset()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L665→L669 (Đúng)
+  2. L665→L670 (Sai)

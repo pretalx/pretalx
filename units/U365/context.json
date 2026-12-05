@@ -1,0 +1,33 @@
+{
+  "uid": "U365",
+  "qualified_name": "SpeakerTable.value_has_arrived",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/speaker.py",
+  "short_file": "orga/tables/speaker.py",
+  "module_import": "pretalx.orga.tables.speaker",
+  "line_start": 285,
+  "line_end": 288,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def value_has_arrived(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerTable",
+    "bases": [
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, has_arrived_permission=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U365_SpeakerTable.value_has_arrived"
+}

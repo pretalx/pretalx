@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L685–686: annotated = getattr(self, "_annotated_requir… … if annotated is not None:   đúng → 2   sai → 3
+2   L687: return annotated   → EXIT
+3   L688: if self.attendee_signup_required is not None:   đúng → 4   sai → 5
+4   L689: return self.attendee_signup_required   → EXIT
+5   L690–691: track_requires = bool(self.track_id and self… … if not self.submission_type_id:   đúng → 6   sai → 7
+6   L693: return track_requires   → EXIT
+7   L694: return track_requires or self.submission_type.attendee_signup_required   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L686→L687 (Đúng)
+  2. L686→L688 (Sai)
+  3. L688→L689 (Đúng)
+  4. L688→L690 (Sai)
+  5. L691→L693 (Đúng)
+  6. L691→L694 (Sai)

@@ -1,0 +1,53 @@
+{
+  "uid": "U294",
+  "qualified_name": "RoomHide.perform_action",
+  "source_file": "src/pretalx/orga/views/schedule.py",
+  "line_start": 550,
+  "line_end": 558,
+  "cc": 3,
+  "batch": "orga_a",
+  "blackbox": {
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_schedule.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U294-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U294-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U294-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 4,
+    "edges": 3,
+    "vg": 1,
+    "c2_branches_covered": 0,
+    "c2_branches_total": 0,
+    "c2_percent": "N/A",
+    "na_conditions": "1/2",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U294_RoomHide.perform_action/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U294_RoomHide.perform_action/README.md"
+  }
+}

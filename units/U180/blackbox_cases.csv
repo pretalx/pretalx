@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U180-BB-01,U180,SubmissionSerializer.get_tags,src/pretalx/api/serializers/submission.py,Phân hoạch,public_tags: P1; tags: P1; expand: P1,Submission có t1 (is_public=True),context={},Trả về [t1.pk],Đúng như kết quả mong đợi,Pass
+U180-BB-02,U180,SubmissionSerializer.get_tags,src/pretalx/api/serializers/submission.py,Phân hoạch,public_tags: P2; tags: P2; expand: P1,Submission chỉ có t2 private,context={'public_tags': True},Trả về [],Đúng như kết quả mong đợi,Pass
+U180-BB-03,U180,SubmissionSerializer.get_tags,src/pretalx/api/serializers/submission.py,Phân hoạch,public_tags: P3; tags: P2; expand: P2,Submission chỉ có t2 private; ?expand=tags,context={'public_tags': False},"Trả về [{'id': t2.pk, 'tag': ..., 'color': ...}]",Đúng như kết quả mong đợi,Pass
+U180-BB-04,U180,SubmissionSerializer.get_tags,src/pretalx/api/serializers/submission.py,Biên,tags: P3 / 0,Submission không có tag,context={},Trả về [],Đúng như kết quả mong đợi,Pass
+U180-BB-05,U180,SubmissionSerializer.get_tags,src/pretalx/api/serializers/submission.py,Cận biên,tags: 1,Submission có đúng 1 tag t1 public,context={},Trả về [t1.pk],Đúng như kết quả mong đợi,Pass

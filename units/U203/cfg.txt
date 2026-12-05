@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L185–186: length = count_length(value, count_in) … if (min_length and min_length > length) or (…   đúng → 2   sai → EXIT
+2   L187–195: error_message = RequestRequire.get_help_text( … raise forms.ValidationError(error_message)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L186→L187 (Đúng)
+  2. L186→thoát hàm (Sai)

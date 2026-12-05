@@ -1,0 +1,51 @@
+{
+  "uid": "U107",
+  "qualified_name": "PreferencesView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/person.py",
+  "short_file": "orga/views/person.py",
+  "module_import": "pretalx.orga.views.person",
+  "line_start": 185,
+  "line_end": 235,
+  "cc": 10,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PreferencesView",
+    "bases": [
+      "EventPermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import JsonResponse",
+    "import json"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "JsonResponse",
+    "data.get",
+    "isinstance",
+    "json.loads",
+    "preferences.clear",
+    "preferences.save",
+    "preferences.set",
+    "request.user.get_event_preferences",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_person.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_person_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U107_PreferencesView.post"
+}

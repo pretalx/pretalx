@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L182–184: super().validate(value) … if isinstance(value, UploadedFile):   đúng → 2   sai → EXIT
+2   L185: validate_image(value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L184→L185 (Đúng)
+  2. L184→thoát hàm (Sai)

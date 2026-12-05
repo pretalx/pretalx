@@ -1,0 +1,8 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U207-BB-01,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Phân hoạch,filters: P1,-,None,"QueryDict rỗng, mutable (_mutable=True)",Đúng như kết quả mong đợi,Pass
+U207-BB-02,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Phân hoạch,filters: P2,-,{},QueryDict rỗng,Đúng như kết quả mong đợi,Pass
+U207-BB-03,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Phân hoạch,filters: P3,-,"{'q':'x','n':5}","q='x', n='5'",Đúng như kết quả mong đợi,Pass
+U207-BB-04,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Phân hoạch,filters: P4,-,"{'state':['a','b']}","getlist('state')=['a','b']",Đúng như kết quả mong đợi,Pass
+U207-BB-05,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Biên,list: 0,-,{'state':[]},'state' trong QueryDict với getlist=[],Đúng như kết quả mong đợi,Pass
+U207-BB-06,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Cận biên,list: 1,-,{'state':['a']},getlist('state')=['a'],Đúng như kết quả mong đợi,Pass
+U207-BB-07,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Cận biên,list: 2 (tuple),-,"{'state':(1,2)}","getlist('state')=['1','2']",Đúng như kết quả mong đợi,Pass

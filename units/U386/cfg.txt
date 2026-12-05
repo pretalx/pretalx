@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L36–37: pks = [event.wip_schedule.pk] … if current_schedule := event.current_schedul…   đúng → 2   sai → 3
+2   L38: pks.append(current_schedule.pk)   → 3
+3   L39: return pks   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L37→L38 (Đúng)
+  2. L37→L39 (Sai)

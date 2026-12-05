@@ -1,0 +1,40 @@
+{
+  "uid": "U056",
+  "qualified_name": "calculate_schedule_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/changes.py",
+  "short_file": "schedule/domain/changes.py",
+  "module_import": "pretalx.schedule.domain.changes",
+  "line_start": 166,
+  "line_end": 243,
+  "cc": 14,
+  "batch": "api_schedule",
+  "signature": "def calculate_schedule_changes(schedule) -> dict",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from collections import defaultdict",
+    "from typing import NamedTuple"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Slot",
+    "_handle_submission_move",
+    "defaultdict",
+    "handled_submissions.add",
+    "len",
+    "new_by_submission[slot.submission].append",
+    "new_slots.keys",
+    "old_by_submission[slot.submission].append",
+    "old_slots.keys",
+    "set"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U056_calculate_schedule_changes"
+}

@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U317-BB-01,U317,AnswerOptionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/question.py,Phân hoạch,action: P1,ViewSet action='create',gọi get_unversioned_serializer_class(),Trả về AnswerOptionCreateSerializer,Đúng như kết quả mong đợi,Pass
+U317-BB-02,U317,AnswerOptionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/question.py,Phân hoạch,action: P2,action='list',gọi get_unversioned_serializer_class(),Trả về self.serializer_class,Đúng như kết quả mong đợi,Pass

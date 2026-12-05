@@ -1,0 +1,82 @@
+{
+  "uid": "U029",
+  "qualified_name": "SubmissionsEditView.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 582,
+  "line_end": 630,
+  "cc": 17,
+  "batch": "cfp_agenda_person",
+  "signature": "def form_valid(self, form)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionsEditView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "SubmissionViewMixin",
+      "UpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.shortcuts import reverse",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.common.text.serialize import json_roundtrip",
+    "from pretalx.submission.domain.submission import apply_field_changes",
+    "from pretalx.submission.models import Submission",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "args",
+    "formset",
+    "get",
+    "kwargs",
+    "object",
+    "qform",
+    "request",
+    "save_formset",
+    "submission_limit_message"
+  ],
+  "calls_made": [
+    "Submission.all_objects.get",
+    "apply_field_changes",
+    "form.has_changed",
+    "form.instance.get_instance_data",
+    "form.instance.log_action",
+    "form.save",
+    "json_roundtrip",
+    "messages.error",
+    "messages.success",
+    "old_submission.get_instance_data",
+    "redirect",
+    "reverse",
+    "self.formset.has_changed",
+    "self.formset.is_valid",
+    "self.get",
+    "self.qform.has_changed",
+    "self.qform.save",
+    "self.qform.serialize_answers",
+    "self.request.POST.get",
+    "self.save_formset"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_views_user.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U029_SubmissionsEditView.form_valid"
+}

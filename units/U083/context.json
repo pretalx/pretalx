@@ -1,0 +1,44 @@
+{
+  "uid": "U083",
+  "qualified_name": "available_submission_types_for_submitter",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission.py",
+  "short_file": "submission/domain/submission.py",
+  "module_import": "pretalx.submission.domain.submission",
+  "line_start": 685,
+  "line_end": 724,
+  "cc": 12,
+  "batch": "submission",
+  "signature": "def available_submission_types_for_submitter(event, *, access_code=None, instance=None)",
+  "decorators": [],
+  "docstring": "Submission types a submitter may pick when creating or editing.\n\nLocks to the instance's current type once the proposal has moved past\nSUBMITTED or the CfP is closed; otherwise filters by access code, by\nper-type and global deadlines, and always includes the instance's\ncurrent type so an existing selection survives a deadline.\n\nReturns the types and whether the access code determined them.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.timezone import now",
+    "from pretalx.submission.enums import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "access_code.submission_types.exists",
+    "access_code.submission_types.values_list",
+    "now",
+    "queryset.exclude",
+    "queryset.filter",
+    "queryset.values_list",
+    "set",
+    "submission_types.filter",
+    "submission_types.filter(requires_access_code=False).values_…"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U083_available_submission_types_for_submitter"
+}

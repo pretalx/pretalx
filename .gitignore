@@ -118,3 +118,6 @@ src/legacy-tests
 
 # Screenshots
 screens/
+
+# Office lock files
+~$*

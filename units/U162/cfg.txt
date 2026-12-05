@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L714: if getattr(table, "is_dragsort", False):   đúng → 2   sai → 3
+2   L715: return False   → EXIT
+3   L716: if self.request.GET.get("paginate") == "0" and self.is_table_print:   đúng → 4   sai → 5
+4   L717: return False   → EXIT
+5   L718–719: paginate = super().get_table_pagination(tabl… … if (   đúng → 6   sai → 7
+6   L724–727: preferences = self.request.user.get_event_pr… … preferences.set(f"tables.{table.name}.page_s…   → 7
+7   L728: return paginate   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L714→L715 (Đúng)
+  2. L714→L716 (Sai)
+  3. L716→L717 (Đúng)
+  4. L716→L718 (Sai)
+  5. L719→L724 (Đúng)
+  6. L719→L728 (Sai)

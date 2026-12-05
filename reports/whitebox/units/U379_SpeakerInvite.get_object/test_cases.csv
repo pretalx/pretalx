@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U379-WB-01,U379,SpeakerInvite.get_object,test_orga_views_speaker_units.py,test_speaker_invite_get_object_raises_404_when_user_exists,L278→L279 (Đúng),Kịch bản dựng trong test: speaker invite get object raises 404 when user exists,ném Http404,Pass
+U379-WB-02,U379,SpeakerInvite.get_object,test_orga_views_speaker_units.py,test_speaker_invite_get_object_returns_speaker_without_user,L278→L280 (Sai),Kịch bản dựng trong test: speaker invite get object returns speaker without user,assert view.get_object() is speaker_obj,Pass

@@ -1,0 +1,51 @@
+{
+  "uid": "U125",
+  "qualified_name": "ReviewScoreCategoryForm.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/review.py",
+  "short_file": "submission/interfaces/forms/review.py",
+  "module_import": "pretalx.submission.interfaces.forms.review",
+  "line_start": 221,
+  "line_end": 239,
+  "cc": 9,
+  "batch": "submission",
+  "signature": "def save(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewScoreCategoryForm",
+    "bases": [
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.models import ReviewScore"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "changed_data",
+    "cleaned_data",
+    "label_fields",
+    "new_label_ids"
+  ],
+  "calls_made": [
+    "ReviewScore.objects.create",
+    "any",
+    "score['score'].delete",
+    "score['score'].save",
+    "self.cleaned_data.get",
+    "super",
+    "super().save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U125_ReviewScoreCategoryForm.save"
+}

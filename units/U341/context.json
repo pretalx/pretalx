@@ -1,0 +1,34 @@
+{
+  "uid": "U341",
+  "qualified_name": "render_markdown_plaintext",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/rich_text.py",
+  "short_file": "common/templatetags/rich_text.py",
+  "module_import": "pretalx.common.templatetags.rich_text",
+  "line_start": 377,
+  "line_end": 382,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def render_markdown_plaintext(text: str) -> str",
+  "decorators": [],
+  "docstring": "Render markdown to HTML, then strip all tags to produce plain text.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "markdown_engine",
+    "markdown_engine().reset",
+    "markdown_engine().reset().convert",
+    "plaintext_cleaner",
+    "plaintext_cleaner().clean",
+    "result.strip",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_rich_text_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U341_render_markdown_plaintext"
+}

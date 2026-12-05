@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L231–239: first = next( … if not id_ or first is None:   đúng → 2   sai → 3
+2   L240: return ""   → EXIT
+3   L241: return f"{id_}_{first}"   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L239→L240 (Đúng)
+  2. L239→L241 (Sai)

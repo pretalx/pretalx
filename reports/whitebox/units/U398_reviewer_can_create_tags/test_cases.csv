@@ -1,0 +1,4 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U398-WB-01,U398,reviewer_can_create_tags,test_submission_rules_unit.py,test_reviewer_can_create_tags_branches[phase1-True],L17→L19 (Sai); L19→L20 (Đúng),phase=namespace(can_tag_submissions='create_tags'),"expected=True | assert reviewer_can_create_tags(None, obj) is expected",Pass
+U398-WB-02,U398,reviewer_can_create_tags,test_submission_rules_unit.py,test_reviewer_can_create_tags_branches[None-False],L17→L18 (Đúng),phase=None,"expected=False | assert reviewer_can_create_tags(None, obj) is expected",Pass
+U398-WB-03,U398,reviewer_can_create_tags,test_submission_rules_unit.py,test_reviewer_can_create_tags_branches[phase2-False],L17→L19 (Sai); L19→L21 (Sai),phase=namespace(can_tag_submissions='use_tags'),"expected=False | assert reviewer_can_create_tags(None, obj) is expected",Pass

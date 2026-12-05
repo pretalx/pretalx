@@ -1,0 +1,44 @@
+{
+  "uid": "U363",
+  "qualified_name": "TrackTable.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/tables/cfp.py",
+  "short_file": "orga/tables/cfp.py",
+  "module_import": "pretalx.orga.tables.cfp",
+  "line_start": 181,
+  "line_end": 185,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TrackTable",
+    "bases": [
+      "DragsortTable"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "exclude"
+  ],
+  "calls_made": [
+    "list",
+    "self.event.get_feature_flag",
+    "self.exclude.append",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U363_TrackTable.__init__"
+}

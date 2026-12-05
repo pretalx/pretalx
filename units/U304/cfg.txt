@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L26–31: locked = ( … if locked is None or not locked.redemptions_…   đúng → 2   sai → 3
+2   L32: raise SubmissionError(_("This access code can no longer be used."))   → EXIT
+3   L33–36: SubmitterAccessCode.objects.filter(pk=access… … access_code.refresh_from_db(fields=["redeeme…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L31→L32 (Đúng)
+  2. L31→L33 (Sai)

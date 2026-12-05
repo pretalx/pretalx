@@ -1,0 +1,43 @@
+{
+  "uid": "U179",
+  "qualified_name": "SpeakerOrgaSerializer.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/api/serializers/speaker.py",
+  "short_file": "api/serializers/speaker.py",
+  "module_import": "pretalx.api.serializers.speaker",
+  "line_start": 115,
+  "line_end": 124,
+  "cc": 6,
+  "batch": "api_schedule",
+  "signature": "def __init__(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerOrgaSerializer",
+    "bases": [
+      "SpeakerSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields"
+  ],
+  "calls_made": [
+    "getattr",
+    "self.fields.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U179_SpeakerOrgaSerializer.__init__"
+}

@@ -1,0 +1,38 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 19, E = 26, V(G) = 9)
+
+START → 1
+1   L69–72: heading_font = event.display_settings.get("h… … if not heading_font and not text_font:   đúng → 2   sai → 3
+2   L73: return ""   → EXIT
+3   L75–76: fonts = get_fonts(event) … if not fonts:   đúng → 4   sai → 5
+4   L77: return ""   → EXIT
+5   L79–80: selected = set() … if heading_font and heading_font in fonts:   đúng → 6   sai → 7
+6   L81: selected.add(heading_font)   → 7
+7   L82: if text_font and text_font in fonts:   đúng → 8   sai → 9
+8   L83: selected.add(text_font)   → 9
+9   L85: if not selected:   đúng → 10   sai → 11
+10  L86: return ""   → EXIT
+11  L88–90: parts = [] … if font_face_css:   đúng → 12   sai → 13
+12  L91: parts.append(font_face_css)   → 13
+13  L93–95: fallback = "var(--font-fallback)" … if heading_font and heading_font in fonts:   đúng → 14   sai → 15
+14  L96: variables.append(f' --font-family-title: "{heading_font}", {fallback};')   → 15
+15  L97: if text_font and text_font in fonts:   đúng → 16   sai → 17
+16  L98: variables.append(f' --font-family: "{text_font}", {fallback};')   → 17
+17  L99–101: parts.append(":root {\n" + "\n".join(variabl… … return "\n".join(parts)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L72→L73 (Đúng)
+  2. L72→L75 (Sai)
+  3. L76→L77 (Đúng)
+  4. L76→L79 (Sai)
+  5. L80→L81 (Đúng)
+  6. L80→L82 (Sai)
+  7. L82→L83 (Đúng)
+  8. L82→L85 (Sai)
+  9. L85→L86 (Đúng)
+  10. L85→L88 (Sai)
+  11. L90→L91 (Đúng)
+  12. L90→L93 (Sai)
+  13. L95→L96 (Đúng)
+  14. L95→L97 (Sai)
+  15. L97→L98 (Đúng)
+  16. L97→L99 (Sai)

@@ -1,0 +1,83 @@
+{
+  "uid": "U036",
+  "qualified_name": "ReviewTable._load_all_scores",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "line_start": 770,
+  "line_end": 817,
+  "cc": 17,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 8,
+    "passed": 8,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_submission.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U036-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-06",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-07",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U036-BB-08",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 16,
+    "edges": 23,
+    "vg": 9,
+    "c2_branches_covered": 16,
+    "c2_branches_total": 16,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U036_ReviewTable._load_all_scores/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U036_ReviewTable._load_all_scores/README.md"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "uid": "U243",
+  "qualified_name": "mail_backend_for_event",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/smtp.py",
+  "short_file": "mail/domain/smtp.py",
+  "module_import": "pretalx.mail.domain.smtp",
+  "line_start": 39,
+  "line_end": 57,
+  "cc": 4,
+  "batch": "mail_event",
+  "signature": "def mail_backend_for_event(event, force_custom: bool=False) -> BaseEmailBackend",
+  "decorators": [],
+  "docstring": "Resolve the SMTP backend ``event`` should send through.\n\nReturns the event's :class:`CustomSMTPBackend` when its mail settings\nopt in (or ``force_custom`` is set, used by the SMTP-test view), and\nthe global Django backend otherwise.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.mail import mailers",
+    "from django.core.mail.backends.base import BaseEmailBackend",
+    "from pretalx.mail.smtp import CustomSMTPBackend"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "CustomSMTPBackend"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_smtp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_smtp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U243_mail_backend_for_event"
+}

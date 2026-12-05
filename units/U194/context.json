@@ -1,0 +1,40 @@
+{
+  "uid": "U194",
+  "qualified_name": "update_review_phase",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/review.py",
+  "short_file": "submission/domain/review.py",
+  "module_import": "pretalx.submission.domain.review",
+  "line_start": 94,
+  "line_end": 112,
+  "cc": 6,
+  "batch": "submission",
+  "signature": "def update_review_phase(event)",
+  "decorators": [],
+  "docstring": "Advance ``event`` to the next review phase if the current one has\nended (or has not started yet).\n\nReturns the now-active phase, or ``None`` when no phase is active.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.timezone import now"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_is_within_window",
+    "activate_review_phase",
+    "event.review_phases.all",
+    "next",
+    "now",
+    "phase.save"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U194_update_review_phase"
+}

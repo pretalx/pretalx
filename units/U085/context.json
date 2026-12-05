@@ -1,0 +1,49 @@
+{
+  "uid": "U085",
+  "qualified_name": "widget_data",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/widget.py",
+  "short_file": "agenda/views/widget.py",
+  "module_import": "pretalx.agenda.views.widget",
+  "line_start": 85,
+  "line_end": 127,
+  "cc": 11,
+  "batch": "cfp_agenda_person",
+  "signature": "def widget_data(request, event, version=None)",
+  "decorators": [
+    "conditional_cache_page(60, key_prefix=version_prefix, condition=is_public_and_versioned, server_timeout=5 * 60, headers={'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Origin': '*'})",
+    "csp_exempt()"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from csp.decorators import csp_exempt",
+    "from django.http import Http404",
+    "from django.http import JsonResponse",
+    "from i18nfield.utils import I18nJSONEncoder",
+    "from pretalx.common.views.cache import conditional_cache_page",
+    "from pretalx.common.views.mixins import has_event_access_perm",
+    "from pretalx.schedule.interfaces.widget import build_widget_data"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "JsonResponse",
+    "build_widget_data",
+    "conditional_cache_page",
+    "csp_exempt",
+    "event.schedules.filter",
+    "event.schedules.filter(version__iexact=version).first",
+    "has_event_access_perm",
+    "request.GET.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_widget_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U085_widget_data"
+}

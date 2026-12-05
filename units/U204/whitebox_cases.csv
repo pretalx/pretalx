@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U204-WB-01,U204,I18nLabelMixin.id_for_label,test_common_forms_widgets_units.py,test_i18n_label_mixin_id_for_label[locales0-enabled_locales0-id_title-],L239→L240 (Đúng),locales=[]; enabled_locales={'en'}; id_='id_title',expected='' | assert mixin.id_for_label(id_) == expected,Pass
+U204-WB-02,U204,I18nLabelMixin.id_for_label,test_common_forms_widgets_units.py,test_i18n_label_mixin_id_for_label[locales3-enabled_locales3-id_title-id_title_1],L239→L241 (Sai),"locales=['de', 'en']; enabled_locales={'en'}; id_='id_title'",expected='id_title_1' | assert mixin.id_for_label(id_) == expected,Pass

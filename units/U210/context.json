@@ -1,0 +1,39 @@
+{
+  "uid": "U210",
+  "qualified_name": "task_process_image",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/tasks.py",
+  "short_file": "common/tasks.py",
+  "module_import": "pretalx.common.tasks",
+  "line_start": 18,
+  "line_end": 30,
+  "cc": 5,
+  "batch": "common_misc",
+  "signature": "def task_process_image(*, model: str, pk: int, field: str, generate_thumbnail: bool, name=None)",
+  "decorators": [
+    "app.task(name='pretalx.process_image')"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django_scopes import scopes_disabled",
+    "from pretalx.celery_app import app"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "app.task",
+    "get_image_for_model",
+    "logger.exception",
+    "process_image",
+    "scopes_disabled"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tasks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U210_task_process_image"
+}

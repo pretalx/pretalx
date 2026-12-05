@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U251-BB-01,U251,is_only_reviewer,src/pretalx/person/rules.py,Phân hoạch,user: P1; permissions: P1,"user thuộc team chỉ review (có is_reviewer, không can_change_submissions)","is_only_reviewer(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U251-BB-02,U251,is_only_reviewer,src/pretalx/person/rules.py,Phân hoạch,user: P1; permissions: P2,user có team review + team orga can_change_submissions,"is_only_reviewer(user, submission)",False,Đúng như kết quả mong đợi,Pass
+U251-BB-03,U251,is_only_reviewer,src/pretalx/person/rules.py,Phân hoạch,user: P1; permissions: P3,user đăng nhập không có quyền reviewer,"is_only_reviewer(user, submission)",False,Đúng như kết quả mong đợi,Pass
+U251-BB-04,U251,is_only_reviewer,src/pretalx/person/rules.py,Phân hoạch,user: P2,-,"is_only_reviewer(None, submission)",False,Đúng như kết quả mong đợi,Pass
+U251-BB-05,U251,is_only_reviewer,src/pretalx/person/rules.py,Phân hoạch,user: P3,-,"is_only_reviewer(AnonymousUser, submission)",False,Đúng như kết quả mong đợi,Pass

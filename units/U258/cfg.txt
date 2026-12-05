@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L339–341: super().__init__(*args, **kwargs) … if not request or not getattr(request, "even…   đúng → 2   sai → 3
+2   L342: return   → EXIT
+3   L343–351: self.fields["question"].queryset = questions… … self.fields["options"].child_relation.querys…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L341→L342 (Đúng)
+  2. L341→L343 (Sai)

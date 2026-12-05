@@ -1,0 +1,34 @@
+{
+  "uid": "U362",
+  "qualified_name": "SubmitterAccessCodeTable.value_submission_types",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/cfp.py",
+  "short_file": "orga/tables/cfp.py",
+  "module_import": "pretalx.orga.tables.cfp",
+  "line_start": 83,
+  "line_end": 86,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def value_submission_types(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmitterAccessCodeTable",
+    "bases": [
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "record.submission_types.all"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U362_SubmitterAccessCodeTable.value_submission_types"
+}

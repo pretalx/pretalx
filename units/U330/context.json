@@ -1,0 +1,39 @@
+{
+  "uid": "U330",
+  "qualified_name": "CachedFile.session_key_for_request",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/file.py",
+  "short_file": "common/models/file.py",
+  "module_import": "pretalx.common.models.file",
+  "line_start": 44,
+  "line_end": 46,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def session_key_for_request(request, salt)",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CachedFile",
+    "bases": [
+      "FileCleanupMixin",
+      "models.Model"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_models_file.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_file_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U330_CachedFile.session_key_for_request"
+}

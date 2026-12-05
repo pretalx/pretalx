@@ -1,0 +1,101 @@
+{
+  "uid": "U309",
+  "qualified_name": "Submission.integer_uuid",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "line_start": 508,
+  "line_end": 529,
+  "cc": 3,
+  "batch": "submission",
+  "blackbox": {
+    "total": 11,
+    "passed": 7,
+    "xfail_nghi_loi": 4,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_models_submission.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U309-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U309-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U309-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không xử lý ký tự ngoài charset (KeyError))"
+      },
+      {
+        "ma_tc": "U309-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: vượt giới hạn int32 Engelsystem)"
+      },
+      {
+        "ma_tc": "U309-BB-05",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U309-BB-06",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U309-BB-07",
+        "ky_thuat": "Biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không duy nhất với code rỗng/khác độ dài)"
+      },
+      {
+        "ma_tc": "U309-BB-08",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U309-BB-09",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U309-BB-10",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: vượt giới hạn int32 Engelsystem)"
+      },
+      {
+        "ma_tc": "U309-BB-11",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 6,
+    "edges": 6,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U309_Submission.integer_uuid/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U309_Submission.integer_uuid/README.md"
+  }
+}

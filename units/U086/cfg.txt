@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L110: if not self.event or self.request.user.is_anonymous:   đúng → 2   sai → 3
+2   L112: return Review.objects.none()   → EXIT
+3   L114–132: queryset = ( … if any(field.strip().startswith("submission"…   đúng → 4   sai → 5
+4   L133: queryset = queryset.select_related(   → 5
+5   L136: if self.check_expanded_fields("scores.category"):   đúng → 6   sai → 7
+6   L137: queryset = queryset.prefetch_related("scores__category__limit_tracks")   → 7
+7   L138: if self.check_expanded_fields("submission.speakers"):   đúng → 8   sai → 9
+8   L139: queryset = queryset.prefetch_related(   → 9
+9   L145: if fields := self.check_expanded_fields(   đúng → 10   sai → 11
+10  L148: queryset = queryset.select_related(   → 11
+11  L151: if fields := self.check_expanded_fields(   đúng → 12   sai → 13
+12  L154–155: expanded_paths = {"submission.speakers": "su… … queryset = queryset.prefetch_related(   → 13
+13  L161: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L110→L112 (Đúng)
+  2. L110→L114 (Sai)
+  3. L132→L133 (Đúng)
+  4. L132→L136 (Sai)
+  5. L136→L137 (Đúng)
+  6. L136→L138 (Sai)
+  7. L138→L139 (Đúng)
+  8. L138→L145 (Sai)
+  9. L145→L148 (Đúng)
+  10. L145→L151 (Sai)
+  11. L151→L154 (Đúng)
+  12. L151→L161 (Sai)

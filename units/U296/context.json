@@ -1,0 +1,48 @@
+{
+  "uid": "U296",
+  "qualified_name": "SubmissionDelete.action_text",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 337,
+  "line_end": 346,
+  "cc": 3,
+  "batch": "orga_a",
+  "signature": "def action_text(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionDelete",
+    "bases": [
+      "SubmissionViewMixin",
+      "ActionConfirmMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object"
+  ],
+  "calls_made": [
+    "_",
+    "current_slots.exists"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U296_SubmissionDelete.action_text"
+}

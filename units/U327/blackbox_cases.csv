@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U327-BB-01,U327,get_thumbnail_field_name,src/pretalx/common/image.py,Phân hoạch,size: P1,image.field.name='avatar',size='default',Trả về 'avatar_thumbnail',Đúng như kết quả mong đợi,Pass
+U327-BB-02,U327,get_thumbnail_field_name,src/pretalx/common/image.py,Phân hoạch,size: P2,image.field.name='avatar',size='tiny',Trả về 'avatar_thumbnail_tiny',Đúng như kết quả mong đợi,Pass
+U327-BB-03,U327,get_thumbnail_field_name,src/pretalx/common/image.py,Phân hoạch,size: P3 (chữ hoa),image.field.name='logo',size='Default',Trả về 'logo_thumbnail_Default' (phân biệt hoa thường),Đúng như kết quả mong đợi,Pass
+U327-BB-04,U327,get_thumbnail_field_name,src/pretalx/common/image.py,Phân hoạch,size: P3 (rỗng),image.field.name='logo',size='',Trả về 'logo_thumbnail_',Đúng như kết quả mong đợi,Pass

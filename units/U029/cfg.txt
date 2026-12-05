@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L583: if self.formset and not self.formset.is_valid():   đúng → 2   sai → 3
+2   L584: return self.get(self.request, *self.args, **self.kwargs)   → EXIT
+3   L586–596: old_submission_data = {} … if (   đúng → 4   sai → 5
+4   L605–608: apply_field_changes(form.instance, form.chan… … form.instance.log_action(   → 11
+5   L614: elif (   sai → 11   đúng → 6
+6   L618: if self.submission_limit_message:   đúng → 7   sai → 8
+7   L619–621: messages.success(self.request, phrases.base.… … return redirect(self.object.urls.user_base)   → EXIT
+8   L622–626: url = reverse( … if form.instance.access_code:   sai → 10   đúng → 9
+9   L627: url += f"?access_code={form.instance.access_code.code}"   → 10
+10  L628: return redirect(url)   → EXIT
+11  L629–630: messages.success(self.request, phrases.base.… … return redirect(self.object.urls.user_base)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L583→L584 (Đúng)
+  2. L583→L586 (Sai)
+  3. L596→L605 (Đúng)
+  4. L596→L614 (Sai)
+  5. L614→L618 (Đúng)
+  6. L614→L629 (Sai)
+  7. L618→L619 (Đúng)
+  8. L618→L622 (Sai)
+  9. L626→L627 (Đúng)
+  10. L626→L628 (Sai)

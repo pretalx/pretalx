@@ -1,0 +1,47 @@
+{
+  "uid": "U282",
+  "qualified_name": "EventWizardOrganiserForm.submitted_organiser",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 504,
+  "line_end": 512,
+  "cc": 3,
+  "batch": "mail_event",
+  "signature": "def submitted_organiser(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventWizardOrganiserForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, user=None, organisers=None, organiser=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "add_prefix",
+    "data",
+    "fields",
+    "is_bound"
+  ],
+  "calls_made": [
+    "self.add_prefix",
+    "self.data.get",
+    "self.fields['organiser'].clean"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_interfaces_forms_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U282_EventWizardOrganiserForm.submitted_organiser"
+}

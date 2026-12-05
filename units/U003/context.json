@@ -1,0 +1,78 @@
+{
+  "uid": "U003",
+  "qualified_name": "SubmissionOrgaForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 320,
+  "line_end": 417,
+  "cc": 30,
+  "batch": "submission",
+  "signature": "def __init__(self, event, anonymise=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, anonymise=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from pretalx.common.forms.fields import DateTimeField",
+    "from pretalx.common.forms.widgets import EnhancedSelect",
+    "from pretalx.common.forms.widgets import HtmlDateTimeInput",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.schedule.models import TalkSlot",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_configure_attendee_signup_required",
+    "_meta",
+    "event",
+    "fields",
+    "instance"
+  ],
+  "calls_made": [
+    "DateTimeField",
+    "TalkSlot._meta.get_field",
+    "event.get_feature_flag",
+    "event.rooms.visible",
+    "event.tracks.all",
+    "forms.ModelChoiceField",
+    "getattr",
+    "hasattr",
+    "initial[key].all",
+    "initial_slot.get",
+    "instance.slots.filter",
+    "instance.slots.filter(schedule__version__isnull=True).selec…",
+    "kwargs.get",
+    "kwargs.pop",
+    "kwargs['initial'].update",
+    "len",
+    "previous_data.get",
+    "self._configure_attendee_signup_required",
+    "self.event.submission_types.all",
+    "self.event.tags.all",
+    "self.event.tags.exists",
+    "self.fields.pop",
+    "str",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U003_SubmissionOrgaForm.__init__"
+}

@@ -1,0 +1,53 @@
+{
+  "uid": "U176",
+  "qualified_name": "TalkSlot.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/schedule/models/slot.py",
+  "short_file": "schedule/models/slot.py",
+  "module_import": "pretalx.schedule.models.slot",
+  "line_start": 138,
+  "line_end": 154,
+  "cc": 7,
+  "batch": "api_schedule",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlot",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from pretalx.schedule.validators.slot import validate_slot_time_range",
+    "from pretalx.schedule.validators.slot import validate_slot_within_event"
+  ],
+  "module_symbols_referenced": {
+    "ROOM_HIDDEN_ERROR": "ROOM_HIDDEN_ERROR = _('This room is hidden, so no sessions can be scheduled in it. Make it visible first.')"
+  },
+  "self_attributes_accessed": [
+    "end",
+    "event",
+    "room",
+    "room_id",
+    "start"
+  ],
+  "calls_made": [
+    "ValidationError",
+    "errors.setdefault",
+    "errors.setdefault('end', []).extend",
+    "getattr",
+    "super",
+    "super().clean",
+    "validate_slot_time_range",
+    "validate_slot_within_event"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U176_TalkSlot.clean"
+}

@@ -1,0 +1,51 @@
+{
+  "uid": "U391",
+  "qualified_name": "recalculate_event_scores",
+  "source_file": "src/pretalx/submission/domain/review.py",
+  "line_start": 47,
+  "line_end": 51,
+  "cc": 2,
+  "batch": "submission",
+  "blackbox": {
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U391-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U391-BB-02",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U391-BB-03",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 4,
+    "edges": 4,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_domain_review_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U391_recalculate_event_scores/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U391_recalculate_event_scores/README.md"
+  }
+}

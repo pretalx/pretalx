@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 17, E = 22, V(G) = 7)
+
+START → 1
+1   L172–188: show_signup_warnings = schedule.event.get_fe… … if show_signup_warnings:   đúng → 2   sai → 3
+2   L189: talks = annotate_slot_requires_signup(talks)   → 3
+3   L190: if filter_updated:   đúng → 4   sai → 5
+4   L191: talks = talks.filter(updated__gte=filter_updated)   → 5
+5   L192–203: with_speakers = schedule.event.cfp.request_a… … if talk_list:   sai → 10   đúng → 6
+6   L204–214: is_full_scan = not filter_updated … if is_full_scan:   đúng → 7   sai → 8
+7   L215: extra_slots_qs = extra_slots_qs.filter(submission__isnull=True)   → 9
+8   L217: extra_slots_qs = extra_slots_qs.exclude(pk__in=subset_pks)   → 9
+9   L218–219: scan_set = talk_list + list(extra_slots_qs) … room_overlap_ids, speaker_overlaps_by_talk =…   → 11
+10  L223: room_overlap_ids, speaker_overlaps_by_talk = set(), {}   → 11
+11  L224: result = {}   → 12
+12  L225: for talk in talk_list:   lặp → 13   thoát vòng lặp → 15
+13  L226–234: talk_warnings = get_talk_warnings( … if talk_warnings:   sai → 12   đúng → 14
+14  L235: result[talk] = talk_warnings   → 12
+15  L236: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L188→L189 (Đúng)
+  2. L188→L190 (Sai)
+  3. L190→L191 (Đúng)
+  4. L190→L192 (Sai)
+  5. L203→L204 (Đúng)
+  6. L203→L223 (Sai)
+  7. L214→L215 (Đúng)
+  8. L214→L217 (Sai)
+  9. L225→L226 (lặp)
+  10. L225→L236 (thoát vòng lặp)
+  11. L234→L225 (Sai)
+  12. L234→L235 (Đúng)

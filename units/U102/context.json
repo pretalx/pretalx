@@ -1,0 +1,55 @@
+{
+  "uid": "U102",
+  "qualified_name": "ScheduleView.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/schedule.py",
+  "short_file": "agenda/views/schedule.py",
+  "module_import": "pretalx.agenda.views.schedule",
+  "line_start": 143,
+  "line_end": 172,
+  "cc": 10,
+  "batch": "cfp_agenda_person",
+  "signature": "def get(self, request, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleView",
+    "bases": [
+      "PermissionRequired",
+      "ScheduleMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import HttpResponseRedirect"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_text",
+    "request"
+  ],
+  "calls_made": [
+    "HttpResponseRedirect",
+    "accept_header.strip",
+    "any",
+    "export_headers.items",
+    "getattr",
+    "getattr(self.request.event.urls, url_name).full",
+    "request.accepts",
+    "request.headers.get",
+    "self.get_text",
+    "super",
+    "super().get"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_agenda_views_schedule.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U102_ScheduleView.get"
+}

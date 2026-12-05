@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L185–186: questions = questions_for_user(self.event, s… … queryset = AnswerOption.objects.filter(   → 2
+2   L190: for field in self.check_expanded_fields(   lặp → 3   thoát vòng lặp → 4
+3   L193: queryset = queryset.prefetch_related(field.replace(".", "__"))   → 2
+4   L194: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L190→L193 (lặp)
+  2. L190→L194 (thoát vòng lặp)

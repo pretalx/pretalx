@@ -1,0 +1,16 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 7, E = 9, V(G) = 4)
+
+START → 1
+1   L23–24: lang = request.GET.get("lang") … if lang:   đúng → 2   sai → EXIT
+2   L25–26: lang = lang.lower() … if lang not in supported:   đúng → 3   sai → 4
+3   L27–28: prefix = lang.split("-")[0] … lang = validate_language(lang, supported) or…   → 4
+4   L36: if lang:   đúng → 5   sai → EXIT
+5   L37–38: request.COOKIES[settings.LANGUAGE_COOKIE_NAM… … return lang   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L24→L25 (Đúng)
+  2. L24→thoát hàm (Sai)
+  3. L26→L27 (Đúng)
+  4. L26→L36 (Sai)
+  5. L36→L37 (Đúng)
+  6. L36→thoát hàm (Sai)

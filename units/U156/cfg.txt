@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L508: if self.apply_initials and not self._has_any_param():   đúng → 2   sai → 3
+2   L509: self._apply_initials()   → 3
+3   L510: values = {}   → 4
+4   L511: for name, table_filter in self.filters.items():   lặp → 5   thoát vòng lặp → 8
+5   L512–516: data = self.data … if (   đúng → 6   sai → 7
+6   L520: data = QueryDict()   → 7
+7   L521: values[name] = table_filter.value = table_filter.parse(data)   → 4
+8   L522: return values   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L508→L509 (Đúng)
+  2. L508→L510 (Sai)
+  3. L511→L512 (lặp)
+  4. L511→L522 (thoát vòng lặp)
+  5. L516→L520 (Đúng)
+  6. L516→L521 (Sai)

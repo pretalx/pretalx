@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 4, E = 2, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L159: if not self.sform.is_valid(): # pragma: no cover -- sform has only optional boolean fie…
+2   L162–179: messages.success(self.request, phrases.base.… … return result   → EXIT
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: cấu hình coverage của dự án loại trừ các dòng quyết định (`# noqa`, `# pragma: no cover` trong `pyproject.toml`), nên coverage.py không đo.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `self.sform.is_valid()` (L159) | if | Đúng: U369-WB-01 | Sai: **chưa phủ** |

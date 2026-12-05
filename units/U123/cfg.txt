@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L121–125: sentinels = {entry for entry in value if ent… … if concrete:   đúng → 2   sai → 6
+2   L126: if self.options:   đúng → 3   sai → 4
+3   L127: matching = base.filter(options__pk__in=concrete)   → 5
+4   L129: matching = base.filter(answer__in=concrete)   → 5
+5   L130: query |= Q(pk__in=self._keys(matching))   → 6
+6   L131: if ANSWERED in sentinels:   đúng → 7   sai → 8
+7   L132–133: answered = base.filter(Q(options__isnull=Fal… … query |= Q(pk__in=self._keys(answered))   → 8
+8   L134: if UNANSWERED in sentinels:   sai → 10   đúng → 9
+9   L135: query |= ~Q(pk__in=self._keys(base))   → 10
+10  L136: return qs.filter(query)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L125→L126 (Đúng)
+  2. L125→L131 (Sai)
+  3. L126→L127 (Đúng)
+  4. L126→L129 (Sai)
+  5. L131→L132 (Đúng)
+  6. L131→L134 (Sai)
+  7. L134→L135 (Đúng)
+  8. L134→L136 (Sai)

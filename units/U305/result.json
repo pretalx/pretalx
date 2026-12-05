@@ -1,0 +1,59 @@
+{
+  "uid": "U305",
+  "qualified_name": "submission_state_facets",
+  "source_file": "src/pretalx/submission/domain/queries/submission.py",
+  "line_start": 196,
+  "line_end": 215,
+  "cc": 3,
+  "batch": "submission",
+  "blackbox": {
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_queries_submission.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U305-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U305-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U305-BB-03",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U305-BB-04",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 5,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_domain_queries_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U305_submission_state_facets/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U305_submission_state_facets/README.md"
+  }
+}

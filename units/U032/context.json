@@ -1,0 +1,51 @@
+{
+  "uid": "U032",
+  "qualified_name": "LogMixin.log_action",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 71,
+  "line_end": 120,
+  "cc": 17,
+  "batch": "common_misc",
+  "signature": "def log_action(self, action, data=None, person=None, orga=False, content_object=None, old_data=None, new_data=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LogMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.models.log import ActivityLog",
+    "from pretalx.common.text.serialize import json_roundtrip"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_log_event_kwargs",
+    "_state",
+    "log_prefix",
+    "pk"
+  ],
+  "calls_made": [
+    "ActivityLog.objects.create",
+    "TypeError",
+    "action.startswith",
+    "compute_log_changes",
+    "drop_sensitive_keys",
+    "is_sensitive_key",
+    "isinstance",
+    "json_roundtrip",
+    "self._log_event_kwargs",
+    "type"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U032_LogMixin.log_action"
+}

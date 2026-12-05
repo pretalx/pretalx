@@ -1,0 +1,47 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 24, E = 33, V(G) = 11)
+
+START → 1
+1   L16–19: talks = ( … if not include_blockers:   đúng → 2   sai → 3
+2   L20: talks = talks.exclude(slot_type=SlotType.BLOCKER)   → 3
+3   L21: if filter_updated:   đúng → 4   sai → 5
+4   L22: talks = talks.filter(updated__gte=filter_updated)   → 5
+5   L23–35: talks = ( … if show_signup:   đúng → 6   sai → 7
+6   L36: talks = annotate_slot_signup_status(talks)   → 7
+7   L37–51: talks = talks.order_by("start") … show_do_not_record = schedule.event.cfp.requ…   → 8
+8   L52: for talk in talks:   thoát vòng lặp → 22   lặp → 9
+9   L53: if talk.room:   đúng → 10   sai → 11
+10  L54: rooms.add(talk.room)   → 11
+11  L55: if talk.submission:   đúng → 12   sai → 21
+12  L56: if not talk.submission.get_duration() and not (talk.start and talk.end):   đúng → 13   sai → 14
+13  L57: continue   → 8
+14  L58–80: tracks.add(talk.submission.track) … if all_talks:   đúng → 15   sai → 16
+15  L81: talk_data["state"] = talk.submission.state   → 16
+16  L82: if show_do_not_record:   đúng → 17   sai → 18
+17  L83: talk_data["do_not_record"] = talk.submission.do_not_record   → 18
+18  L84: if show_signup:   đúng → 19   sai → 20
+19  L85: talk_data["signup_status"] = talk.signup_status   → 20
+20  L86: result["talks"].append(talk_data)   → 8
+21  L88: result["talks"].append(   → 8
+22  L98–145: tracks.discard(None) … return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L19→L20 (Đúng)
+  2. L19→L21 (Sai)
+  3. L21→L22 (Đúng)
+  4. L21→L23 (Sai)
+  5. L35→L36 (Đúng)
+  6. L35→L37 (Sai)
+  7. L52→L53 (lặp)
+  8. L52→L98 (thoát vòng lặp)
+  9. L53→L54 (Đúng)
+  10. L53→L55 (Sai)
+  11. L55→L56 (Đúng)
+  12. L55→L88 (Sai)
+  13. L56→L57 (Đúng)
+  14. L56→L58 (Sai)
+  15. L80→L81 (Đúng)
+  16. L80→L82 (Sai)
+  17. L82→L83 (Đúng)
+  18. L82→L84 (Sai)
+  19. L84→L85 (Đúng)
+  20. L84→L86 (Sai)

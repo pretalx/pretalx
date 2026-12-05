@@ -1,0 +1,52 @@
+{
+  "uid": "U197",
+  "qualified_name": "SubmissionOrgaForm.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 474,
+  "line_end": 499,
+  "cc": 6,
+  "batch": "submission",
+  "signature": "def clean(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, anonymise=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.schedule.validators.slot import validate_slot_time_range"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "add_error"
+  ],
+  "calls_made": [
+    "_",
+    "data.get",
+    "forms.ValidationError",
+    "self.add_error",
+    "super",
+    "super().clean",
+    "validate_slot_time_range"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U197_SubmissionOrgaForm.clean"
+}

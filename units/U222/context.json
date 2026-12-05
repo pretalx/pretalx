@@ -1,0 +1,36 @@
+{
+  "uid": "U222",
+  "qualified_name": "validate_resource_link_xor_file",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/resource.py",
+  "short_file": "submission/validators/resource.py",
+  "module_import": "pretalx.submission.validators.resource",
+  "line_start": 8,
+  "line_end": 14,
+  "cc": 5,
+  "batch": "submission",
+  "signature": "def validate_resource_link_xor_file(*, link, resource)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_validators_resource.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_validators_resource_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U222_validate_resource_link_xor_file"
+}

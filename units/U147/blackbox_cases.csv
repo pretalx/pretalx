@@ -1,0 +1,8 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U147-BB-01,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P1; max_number: P1; text: P2,-,"text='Pick', min=None, max=None",'Pick' (giữ nguyên),Đúng như kết quả mong đợi,Pass
+U147-BB-02,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P2; max_number: P2; text: P2,-,"text='Pick', min=2, max=4",'Pick Please select between 2 and 4 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-03,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P2; max_number: P1; text: P1,-,"text=None, min=1, max=None",'Please select at least 1 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-04,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P1; max_number: P2; text: P1,-,"text='', min=0, max=4",'Please select at most 4 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-05,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Biên,max_number: =min (P2),-,"text='', min=2, max=2",'Please select exactly 2 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-06,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Cận biên,max_number: min+1 (P2),-,"text='Pick', min=2, max=3",'Pick Please select between 2 and 3 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-07,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Cận biên,max_number: min-1 (P2),-,"text='', min=3, max=2",'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max],XFAIL (NGHI LỖI: không kiểm tra min>max),XFAIL

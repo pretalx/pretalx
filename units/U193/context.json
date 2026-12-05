@@ -1,0 +1,35 @@
+{
+  "uid": "U193",
+  "qualified_name": "get_client_ip",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "short_file": "person/interfaces/forms/auth.py",
+  "module_import": "pretalx.person.interfaces.forms.auth",
+  "line_start": 41,
+  "line_end": 58,
+  "cc": 6,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_client_ip(request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "entry.strip",
+    "len",
+    "request.META.get",
+    "x_forwarded_for.split"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U193_get_client_ip"
+}

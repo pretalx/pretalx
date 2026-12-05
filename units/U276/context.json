@@ -1,0 +1,39 @@
+{
+  "uid": "U276",
+  "qualified_name": "error_view",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/errors.py",
+  "short_file": "common/views/errors.py",
+  "module_import": "pretalx.common.views.errors",
+  "line_start": 106,
+  "line_end": 123,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "signature": "def error_view(status_code)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import PermissionDenied",
+    "from django.core.exceptions import SuspiciousOperation",
+    "from django.http import Http404"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Http404",
+    "PermissionDenied",
+    "SuspiciousOperation",
+    "handler"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_errors.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_talk_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U276_error_view"
+}

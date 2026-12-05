@@ -1,0 +1,42 @@
+{
+  "uid": "U324",
+  "qualified_name": "ImageField.validate",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 181,
+  "line_end": 185,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def validate(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ImageField",
+    "bases": [
+      "ExtensionFileField"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.files.uploadedfile import UploadedFile",
+    "from pretalx.common.image import validate_image"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "isinstance",
+    "super",
+    "super().validate",
+    "validate_image"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_fields.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U324_ImageField.validate"
+}

@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L48: for review in event.reviews.select_related(   lặp → 2   thoát vòng lặp → EXIT
+2   L51: update_review_score(review)   → 1
+
+Danh sách nhánh C2 cần phủ:
+  1. L48→L51 (lặp)
+  2. L48→thoát hàm (thoát vòng lặp)

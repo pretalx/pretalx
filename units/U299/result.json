@@ -1,0 +1,59 @@
+{
+  "uid": "U299",
+  "qualified_name": "UserForm._increment_rate_limit",
+  "source_file": "src/pretalx/person/interfaces/forms/auth.py",
+  "line_start": 348,
+  "line_end": 353,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "blackbox": {
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_auth.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U299-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U299-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U299-BB-03",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U299-BB-04",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 5,
+    "edges": 5,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U299_UserForm._increment_rate_limit/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U299_UserForm._increment_rate_limit/README.md"
+  }
+}

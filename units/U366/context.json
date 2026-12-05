@@ -1,0 +1,41 @@
+{
+  "uid": "U366",
+  "qualified_name": "SpeakerTable.render_speaker_type",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/speaker.py",
+  "short_file": "orga/tables/speaker.py",
+  "module_import": "pretalx.orga.tables.speaker",
+  "line_start": 318,
+  "line_end": 321,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def render_speaker_type(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerTable",
+    "bases": [
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, has_arrived_permission=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "_"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_speaker.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U366_SpeakerTable.render_speaker_type"
+}

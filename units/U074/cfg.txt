@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L227: if isinstance(value, (list, tuple, set)):   đúng → 2   sai → 3
+2   L228–235: delimiter = LIST_DELIMITERS.get(self.options… … return delimiter.join(   → EXIT
+3   L238: if isinstance(value, dt.datetime):   đúng → 4   sai → 5
+4   L239: value = _localize_datetime(value)   → 5
+5   L240: if isinstance(value, dt.date) and value.year < 1900:   đúng → 6   sai → 7
+6   L242: return value.isoformat()   → EXIT
+7   L243: if value is None or isinstance(   đúng → 8   sai → 9
+8   L246: return value   → EXIT
+9   L247: return str(value)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L227→L228 (Đúng)
+  2. L227→L238 (Sai)
+  3. L238→L239 (Đúng)
+  4. L238→L240 (Sai)
+  5. L240→L242 (Đúng)
+  6. L240→L243 (Sai)
+  7. L243→L246 (Đúng)
+  8. L243→L247 (Sai)

@@ -1,0 +1,9 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U346-BB-01,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Phân hoạch,size: P1; max_page_size: P1,"MAX_PAGINATION_LIMIT=250, view không có max_page_size",size=30,Trả 30,Đúng như kết quả mong đợi,Pass
+U346-BB-02,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Phân hoạch,size: P2; max_page_size: P1,view.max_page_size=100,size=101,Trả 100,Đúng như kết quả mong đợi,Pass
+U346-BB-03,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Phân hoạch,size: P2; max_page_size: P2,view.max_page_size=None,size=5000,Trả 5000 (không kẹp),Đúng như kết quả mong đợi,Pass
+U346-BB-04,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Biên,size: 250,"MAX_PAGINATION_LIMIT=250, view không có max_page_size",size=250,Trả 250,Đúng như kết quả mong đợi,Pass
+U346-BB-05,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Biên,max_page_size: 0,view.max_page_size=0,size=10,Trả 10 (0 coi như không giới hạn),Đúng như kết quả mong đợi,Pass
+U346-BB-06,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Cận biên,size: 249,"MAX_PAGINATION_LIMIT=250, view không có max_page_size",size=249,Trả 249,Đúng như kết quả mong đợi,Pass
+U346-BB-07,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Cận biên,size: 251,"MAX_PAGINATION_LIMIT=250, view không có max_page_size",size=251,Trả 250,Đúng như kết quả mong đợi,Pass
+U346-BB-08,U346,OrgaTableMixin._clamp_page_size,src/pretalx/common/views/generic.py,Cận biên,max_page_size: 1,view.max_page_size=1,size=10,Trả 1,Đúng như kết quả mong đợi,Pass

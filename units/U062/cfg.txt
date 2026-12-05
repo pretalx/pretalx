@@ -1,0 +1,34 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+
+START → 1
+1   L135–137: _has_super = hasattr(super(), "form_valid") … if skip_logging:   đúng → 2   sai → 5
+2   L138: if _has_super:   đúng → 3   sai → 4
+3   L139: return super().form_valid(form)   → EXIT
+4   L140: return self._save_form(form)   → EXIT
+5   L142–143: old_data = None … if (   đúng → 6   sai → 7
+6   L148–149: old_object = self.object.__class__.objects.g… … old_data = old_object.get_instance_data()   → 7
+7   L151–154: result = super().form_valid(form) if _has_su… … if message := self.messages.get(action):   đúng → 8   sai → 9
+8   L155: messages.success(self.request, message)   → 9
+9   L157: if form.has_changed() and hasattr(self.object, "log_action"):   đúng → 10   sai → 15
+10  L158–159: new_data = None … if hasattr(self.object, "get_instance_data"):   đúng → 11   sai → 12
+11  L160: new_data = self.object.get_instance_data()   → 12
+12  L162–163: log_kwargs = self.get_log_kwargs() … if old_data is not None and new_data is not …   đúng → 13   sai → 14
+13  L164–165: log_kwargs["old_data"] = old_data … log_kwargs["new_data"] = new_data   → 14
+14  L167: self.object.log_action(self.get_log_action(), **log_kwargs)   → 15
+15  L168: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L137→L138 (Đúng)
+  2. L137→L142 (Sai)
+  3. L138→L139 (Đúng)
+  4. L138→L140 (Sai)
+  5. L143→L148 (Đúng)
+  6. L143→L151 (Sai)
+  7. L154→L155 (Đúng)
+  8. L154→L157 (Sai)
+  9. L157→L158 (Đúng)
+  10. L157→L168 (Sai)
+  11. L159→L160 (Đúng)
+  12. L159→L162 (Sai)
+  13. L163→L164 (Đúng)
+  14. L163→L167 (Sai)

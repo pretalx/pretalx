@@ -1,0 +1,26 @@
+{
+  "uid": "U201",
+  "qualified_name": "event_talk_urls",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/html_export.py",
+  "short_file": "agenda/html_export.py",
+  "module_import": "pretalx.agenda.html_export",
+  "line_start": 83,
+  "line_end": 90,
+  "cc": 5,
+  "batch": "cfp_agenda_person",
+  "signature": "def event_talk_urls(event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_angela_html_export_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U201_event_talk_urls"
+}

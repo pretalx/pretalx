@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L244–245: base_data = serialize_break(slot) … if slot.submission:   đúng → 2   sai → 3
+2   L246–276: submission_data = { … return {**base_data, **submission_data}   → EXIT
+3   L277: return base_data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L245→L246 (Đúng)
+  2. L245→L277 (Sai)

@@ -1,0 +1,74 @@
+{
+  "uid": "U069",
+  "qualified_name": "ProfileView.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 141,
+  "line_end": 199,
+  "cc": 12,
+  "batch": "cfp_agenda_person",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfileView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.person.domain.verification import cancel_email_change",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "login_form",
+    "profile_form",
+    "questions_form",
+    "request"
+  ],
+  "calls_made": [
+    "SpeakerProfile.objects.with_user_data",
+    "SpeakerProfile.objects.with_user_data().get",
+    "SpeakerProfile.objects.with_user_data().get(pk=speaker.pk).…",
+    "cancel_email_change",
+    "messages.info",
+    "messages.success",
+    "redirect",
+    "request.POST.get",
+    "self.login_form.is_valid",
+    "self.login_form.save",
+    "self.profile_form.has_changed",
+    "self.profile_form.instance.get_instance_data",
+    "self.profile_form.is_valid",
+    "self.profile_form.save",
+    "self.questions_form.has_changed",
+    "self.questions_form.is_valid",
+    "self.questions_form.save",
+    "self.questions_form.serialize_answers",
+    "self.request.user.get_speaker",
+    "speaker.get_instance_data",
+    "speaker.log_action",
+    "super",
+    "super().get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U069_ProfileView.post"
+}

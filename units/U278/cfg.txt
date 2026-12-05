@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L436: if url := get_next_url(self.request):   đúng → 2   sai → 3
+2   L437: return url   → EXIT
+3   L438: if back := self.request.GET.get("back"):   đúng → 4   sai → 5
+4   L439: return back   → EXIT
+5   L441: return self.request.path.rsplit("/", 2)[0]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L436→L437 (Đúng)
+  2. L436→L438 (Sai)
+  3. L438→L439 (Đúng)
+  4. L438→L441 (Sai)

@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 5, E = 6, V(G) = 3)
+
+START → 1
+1   L428–433: super().set_data(data) … if hasattr(self, "request") and self.request…   đúng → 2   sai → EXIT
+2   L434–435: avatar_action = self.request.POST.get("avata… … if avatar_action and avatar_action != "keep":   đúng → 3   sai → EXIT
+3   L436: self.cfp_session["data"][self.identifier]["avatar_action"] = (   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L433→L434 (Đúng)
+  2. L433→thoát hàm (Sai)
+  3. L435→L436 (Đúng)
+  4. L435→thoát hàm (Sai)

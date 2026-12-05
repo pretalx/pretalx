@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L137: if self.instance and self.instance.submission:   đúng → 2   sai → 3
+2   L138: raise ValidationError(   → EXIT
+3   L141: return value   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L137→L138 (Đúng)
+  2. L137→L141 (Sai)

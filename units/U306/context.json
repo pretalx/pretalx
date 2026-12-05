@@ -1,0 +1,50 @@
+{
+  "uid": "U306",
+  "qualified_name": "SubmitterAccessCodeForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/submission/interfaces/forms/access_code.py",
+  "short_file": "submission/interfaces/forms/access_code.py",
+  "module_import": "pretalx.submission.interfaces.forms.access_code",
+  "line_start": 17,
+  "line_end": 30,
+  "cc": 3,
+  "batch": "submission",
+  "signature": "def __init__(self, *args, event, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmitterAccessCodeForm",
+    "bases": [
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, event, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.submission.models import SubmissionType",
+    "from pretalx.submission.models import SubmitterAccessCode",
+    "from pretalx.submission.models import Track"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields"
+  ],
+  "calls_made": [
+    "SubmissionType.objects.filter",
+    "SubmitterAccessCode.generate_code",
+    "Track.objects.filter",
+    "kwargs.get",
+    "self.fields.pop",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_access_code_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U306_SubmitterAccessCodeForm.__init__"
+}

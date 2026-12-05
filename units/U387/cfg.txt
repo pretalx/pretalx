@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L115–116: queryset = self.event.schedules.exclude(pk=s… … if self.published:   đúng → 2   sai → 3
+2   L117: queryset = queryset.filter(published__lt=self.published)   → 3
+3   L118: return queryset.order_by("-published").first()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L116→L117 (Đúng)
+  2. L116→L118 (Sai)

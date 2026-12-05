@@ -1,0 +1,37 @@
+{
+  "uid": "U223",
+  "qualified_name": "validate_unique_track_name",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/track.py",
+  "short_file": "submission/validators/track.py",
+  "module_import": "pretalx.submission.validators.track",
+  "line_start": 8,
+  "line_end": 19,
+  "cc": 5,
+  "batch": "submission",
+  "signature": "def validate_unique_track_name(track)",
+  "decorators": [],
+  "docstring": "Reject duplicate ``Track.name`` within an event.\n\nCompares display strings rather than filtering on raw I18n JSON; see\n``validate_unique_submission_type_name`` for the rationale.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "any",
+    "str",
+    "track.event.tracks.exclude"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_validators_track_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U223_validate_unique_track_name"
+}

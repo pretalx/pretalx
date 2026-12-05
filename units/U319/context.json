@@ -1,0 +1,49 @@
+{
+  "uid": "U319",
+  "qualified_name": "SpeakerViewSet.can_change_submissions",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/api/views/speaker.py",
+  "short_file": "api/views/speaker.py",
+  "module_import": "pretalx.api.views.speaker",
+  "line_start": 95,
+  "line_end": 98,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def can_change_submissions(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerViewSet",
+    "bases": [
+      "ActivityLogMixin",
+      "PretalxViewSetMixin",
+      "mixins.CreateModelMixin",
+      "mixins.RetrieveModelMixin",
+      "mixins.UpdateModelMixin",
+      "mixins.ListModelMixin",
+      "viewsets.GenericViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "request"
+  ],
+  "calls_made": [
+    "self.request.user.has_perm"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U319_SpeakerViewSet.can_change_submissions"
+}

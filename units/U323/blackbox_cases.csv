@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U323-BB-01,U323,DeleteAccountView.post,src/pretalx/cfp/views/user.py,Phân hoạch,POST really: P1,user đăng nhập,POST really=on,deactivate_user(user) gọi; logout; message 'Your account has now been deleted.'; redirect event.urls.base,Đúng như kết quả mong đợi,Pass
+U323-BB-02,U323,DeleteAccountView.post,src/pretalx/cfp/views/user.py,Phân hoạch,POST really: P2,user đăng nhập,POST không có really,message error 'Are you really sure? Please tick the box'; redirect event.urls.user + '?really'; user vẫn active,Đúng như kết quả mong đợi,Pass

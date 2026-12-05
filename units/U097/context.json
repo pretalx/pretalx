@@ -1,0 +1,55 @@
+{
+  "uid": "U097",
+  "qualified_name": "MailDetailForm.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/interfaces/forms/queued_mail.py",
+  "short_file": "mail/interfaces/forms/queued_mail.py",
+  "module_import": "pretalx.mail.interfaces.forms.queued_mail",
+  "line_start": 48,
+  "line_end": 76,
+  "cc": 11,
+  "batch": "mail_event",
+  "signature": "def save(self, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "MailDetailForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.person.domain.queries.profile import speaker_by_email"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "changed_data",
+    "has_changed",
+    "instance"
+  ],
+  "calls_made": [
+    "','.join",
+    "(obj.to or '').split",
+    "address.strip",
+    "address.strip().lower",
+    "found_addresses.append",
+    "list",
+    "obj.save",
+    "obj.to_speakers.add",
+    "self.has_changed",
+    "set",
+    "speaker_by_email",
+    "super",
+    "super().save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_forms_queued_mail_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U097_MailDetailForm.save"
+}

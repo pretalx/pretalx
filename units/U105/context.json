@@ -1,0 +1,43 @@
+{
+  "uid": "U105",
+  "qualified_name": "EventPluginSignal._is_active",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/signals.py",
+  "short_file": "common/signals.py",
+  "module_import": "pretalx.common.signals",
+  "line_start": 40,
+  "line_end": 58,
+  "cc": 10,
+  "batch": "common_misc",
+  "signature": "def _is_active(sender, receiver)",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventPluginSignal",
+    "bases": [
+      "django.dispatch.Signal"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings"
+  ],
+  "module_symbols_referenced": {
+    "app_cache": "app_cache = {}"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "any",
+    "app_cache.get",
+    "searchpath.rsplit",
+    "searchpath.startswith"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_signals_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U105_EventPluginSignal._is_active"
+}

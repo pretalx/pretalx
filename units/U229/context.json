@@ -1,0 +1,43 @@
+{
+  "uid": "U229",
+  "qualified_name": "JsonSubfieldMixin._apply_json_subfields",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/mixins.py",
+  "short_file": "common/forms/mixins.py",
+  "module_import": "pretalx.common.forms.mixins",
+  "line_start": 58,
+  "line_end": 67,
+  "cc": 4,
+  "batch": "common_tables_forms",
+  "signature": "def _apply_json_subfields(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "JsonSubfieldMixin",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "Meta",
+    "cleaned_data",
+    "instance"
+  ],
+  "calls_made": [
+    "getattr",
+    "self.Meta.json_fields.items",
+    "self.cleaned_data.get",
+    "set",
+    "setattr",
+    "touched_paths.add"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_mixins.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U229_JsonSubfieldMixin._apply_json_subfields"
+}

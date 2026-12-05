@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L63: if self.request.method not in SAFE_METHODS or self.has_perm("update"):   đúng → 2   sai → 3
+2   L64: return RoomOrgaSerializer   → EXIT
+3   L65: return RoomSerializer   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L63→L64 (Đúng)
+  2. L63→L65 (Sai)

@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U332-BB-01,U332,ColourColumn.value,src/pretalx/common/tables/columns.py,Phân hoạch,value: P1,"Track(name='Web', color='#f00')",value=track,'Web' (str(track)),Đúng như kết quả mong đợi,Pass
+U332-BB-02,U332,ColourColumn.value,src/pretalx/common/tables/columns.py,Phân hoạch,value: P2,-,value='#00ff00','#00ff00',Đúng như kết quả mong đợi,Pass
+U332-BB-03,U332,ColourColumn.value,src/pretalx/common/tables/columns.py,Phân hoạch,value: P3,-,value=None,None,Đúng như kết quả mong đợi,Pass

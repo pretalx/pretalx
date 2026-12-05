@@ -1,0 +1,59 @@
+{
+  "uid": "U089",
+  "qualified_name": "EventMiddleware._handle_domain",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/middleware/event.py",
+  "short_file": "common/middleware/event.py",
+  "module_import": "pretalx.common.middleware.event",
+  "line_start": 186,
+  "line_end": 228,
+  "cc": 11,
+  "batch": "common_views_mw",
+  "signature": "def _handle_domain(self, request, url, host)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventMiddleware",
+    "bases": [],
+    "init_signature": "def __init__(self, get_response)"
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.exceptions import DisallowedHost",
+    "from django.http.request import split_domain_port",
+    "from django.shortcuts import redirect",
+    "from pretalx.event.domain.queries.event import events_for_custom_domain",
+    "from urllib.parse import urljoin"
+  ],
+  "module_symbols_referenced": {
+    "ANY_DOMAIN_ALLOWED": "ANY_DOMAIN_ALLOWED = ('robots.txt', 'redirect', 'event.css', 'widget.script', 'widget.script.legacy')",
+    "LOCAL_HOST_NAMES": "LOCAL_HOST_NAMES = ('testserver', 'localhost', '127.0.0.1')"
+  },
+  "self_attributes_accessed": [
+    "_handle_event_domain"
+  ],
+  "calls_made": [
+    "DisallowedHost",
+    "events.filter",
+    "events.filter(is_public=True).first",
+    "events_for_custom_domain",
+    "public_event.urls.base.full",
+    "redirect",
+    "request.get_full_path",
+    "request.path.startswith",
+    "self._handle_event_domain",
+    "split_domain_port",
+    "urljoin"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_middleware_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_middleware_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U089_EventMiddleware._handle_domain"
+}

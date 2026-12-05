@@ -1,0 +1,41 @@
+{
+  "uid": "U211",
+  "qualified_name": "apply_date_edit",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/event/domain/event.py",
+  "short_file": "event/domain/event.py",
+  "module_import": "pretalx.event.domain.event",
+  "line_start": 361,
+  "line_end": 391,
+  "cc": 5,
+  "batch": "mail_event",
+  "signature": "def apply_date_edit(event, old_event)",
+  "decorators": [],
+  "docstring": "React to an organiser editing the event's start/end date.\n\nOnly affects the WIP schedule. Drops slots at the tail end if the event\ngets shorter.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Q",
+    "from pretalx.schedule.models import Availability"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Availability.objects.filter",
+    "Availability.objects.filter(Q(end__date__gt=event.date_to) …",
+    "Q",
+    "_move_slots",
+    "event.wip_schedule.talks.filter",
+    "event.wip_schedule.talks.filter(Q(start__date__gt=event.dat…",
+    "event.wip_schedule.talks.filter(start__isnull=False).exists"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_event_domain_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_domain_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U211_apply_date_edit"
+}

@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L147–148: availabilities = list(availabilities) … if not availabilities:   đúng → 2   sai → 3
+2   L149: return []   → EXIT
+3   L151–153: availabilities = sorted(availabilities, key=… … availabilities = availabilities[1:]   → 4
+4   L155: for avail in availabilities:   lặp → 5   thoát vòng lặp → 8
+5   L156: if avail.overlaps(result[-1], False):   đúng → 6   sai → 7
+6   L157: result[-1] = result[-1].merge_with(avail)   → 4
+7   L159: result.append(avail)   → 4
+8   L161: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L148→L149 (Đúng)
+  2. L148→L151 (Sai)
+  3. L155→L156 (lặp)
+  4. L155→L161 (thoát vòng lặp)
+  5. L156→L157 (Đúng)
+  6. L156→L159 (Sai)

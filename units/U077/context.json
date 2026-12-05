@@ -1,0 +1,38 @@
+{
+  "uid": "U077",
+  "qualified_name": "save_draft",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/queue.py",
+  "short_file": "mail/domain/queue.py",
+  "module_import": "pretalx.mail.domain.queue",
+  "line_start": 25,
+  "line_end": 59,
+  "cc": 12,
+  "batch": "mail_event",
+  "signature": "def save_draft(mail, *, to=None, to_speakers=None, submissions=None, attachments=None)",
+  "decorators": [],
+  "docstring": "Persist a rendered QueuedMail as a DRAFT row in the outbox.\n\nSpeakers without an effective email are excluded here. If the email\nis meant to be sent immediately, use pretalx.mail.domain.send.send_draft.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "list",
+    "logger.warning",
+    "mail.save",
+    "mail.submissions.add",
+    "mail.to_speakers.add",
+    "speaker.log_action",
+    "str"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_queue_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U077_save_draft"
+}

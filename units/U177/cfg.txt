@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L9: if not value or not event:   đúng → 2   sai → 3
+2   L10: return   → EXIT
+3   L11: if event.datetime_from and value < event.datetime_from:   đúng → 4   sai → 5
+4   L12: raise ValidationError(_("Scheduled times cannot be before the event starts."))   → EXIT
+5   L13: if event.datetime_to and value > event.datetime_to:   đúng → 6   sai → EXIT
+6   L14: raise ValidationError(_("Scheduled times cannot be after the event ends."))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L9→L10 (Đúng)
+  2. L9→L11 (Sai)
+  3. L11→L12 (Đúng)
+  4. L11→L13 (Sai)
+  5. L13→L14 (Đúng)
+  6. L13→thoát hàm (Sai)

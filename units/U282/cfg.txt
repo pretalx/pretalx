@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L505: if not self.is_bound:   đúng → 2   sai → 3
+2   L506: return None   → EXIT
+3   L507–508: try: … return self.fields["organiser"].clean(   → EXIT
+4   L511–512: except forms.ValidationError: … return None   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L505→L506 (Đúng)
+  2. L505→L507 (Sai)

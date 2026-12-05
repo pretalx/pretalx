@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 4, E = 3, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L108–121: team = self.get_object() … return Response(output_serializer.data, stat…   → EXIT
+2   L115–116: except DjangoValidationError as exc: … raise exceptions.ValidationError(exc.message…   → EXIT
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: quyết định duy nhất là khớp `except`; coverage.py không coi `try/except` là nhánh.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `except DjangoValidationError` (L115) | except | khớp: U321-WB-01 | không khớp: **chưa phủ** |

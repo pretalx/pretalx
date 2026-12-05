@@ -1,0 +1,39 @@
+{
+  "uid": "U388",
+  "qualified_name": "TalkSlot.event",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/schedule/models/slot.py",
+  "short_file": "schedule/models/slot.py",
+  "module_import": "pretalx.schedule.models.slot",
+  "line_start": 157,
+  "line_end": 158,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def event(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlot",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "schedule",
+    "submission"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U388_TalkSlot.event"
+}

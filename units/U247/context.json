@@ -1,0 +1,38 @@
+{
+  "uid": "U247",
+  "qualified_name": "ReviewTable.get_can_see_all_reviews",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/tables/submission.py",
+  "short_file": "orga/tables/submission.py",
+  "module_import": "pretalx.orga.tables.submission",
+  "line_start": 712,
+  "line_end": 715,
+  "cc": 4,
+  "batch": "orga_b",
+  "signature": "def get_can_see_all_reviews(cls, event, user)",
+  "decorators": [
+    "classmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewTable",
+    "bases": [
+      "SubmissionValuesMixin",
+      "QuestionColumnMixin",
+      "PretalxTable"
+    ],
+    "init_signature": "def __init__(self, *args, can_see_all_reviews=None, is_reviewer=None, can_view_speakers=None, can_accept_submissions=None, independent_categories=None, aggregate_method=None, request_user=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "user.has_perm"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U247_ReviewTable.get_can_see_all_reviews"
+}

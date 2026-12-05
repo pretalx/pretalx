@@ -1,0 +1,53 @@
+{
+  "uid": "U067",
+  "qualified_name": "SubmissionOrgaForm._configure_attendee_signup_required",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 419,
+  "line_end": 454,
+  "cc": 13,
+  "batch": "submission",
+  "signature": "def _configure_attendee_signup_required(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionOrgaForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, anonymise=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fields",
+    "initial",
+    "instance"
+  ],
+  "calls_made": [
+    "_",
+    "_('Default (currently: {value})').format",
+    "bool",
+    "self.event.get_feature_flag",
+    "self.fields.get",
+    "self.fields.pop"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U067_SubmissionOrgaForm._configure_attendee_signup_required"
+}

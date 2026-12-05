@@ -1,0 +1,47 @@
+{
+  "uid": "U284",
+  "qualified_name": "render_to_mail",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 61,
+  "line_end": 102,
+  "cc": 3,
+  "batch": "mail_event",
+  "signature": "def render_to_mail(*, subject_template, text_template, event=None, locale=None, safe_extra_context=None, context_kwargs=None)",
+  "decorators": [],
+  "docstring": "Render raw subject/text strings against the placeholder context\nand return an unsaved :class:`QueuedMail`. Use this for ad-hoc\ncontent (system mails, on-the-fly invitations); for organiser-managed\n:class:`MailTemplate`s, prefer :func:`render_template_to_mail`.\n\n``event`` may be ``None`` for global system mails (password resets,\norganiser team invites). If set, it is injected into the context.\n\nRecipient and envelope fields (``to``, ``reply_to``, ``bcc``,\n``template``) are not rendering inputs and are left for the caller\nto set on the returned mail before persisting or dispatching.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import override",
+    "from pretalx.common.exceptions import SendMailException",
+    "from pretalx.common.templatetags.rich_text import render_mail_body",
+    "from pretalx.common.text.formatting import FormattedString",
+    "from pretalx.common.text.formatting import MODE_HTML",
+    "from pretalx.common.text.formatting import MODE_PLAIN",
+    "from pretalx.common.text.formatting import format_map",
+    "from pretalx.mail.domain.context import get_mail_context",
+    "from pretalx.mail.models import QueuedMail"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "FormattedString",
+    "QueuedMail",
+    "SendMailException",
+    "format_map",
+    "get_mail_context",
+    "override",
+    "render_mail_body",
+    "truncate_subject"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_render.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_render_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U284_render_to_mail"
+}

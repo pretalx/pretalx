@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L423: if not ordering:   đúng → 2   sai → 3
+2   L424: return ordering   → EXIT
+3   L425–427: sortable = self._get_sortable_column_names() … seen_columns = set()   → 4
+4   L428: for field in ordering:   lặp → 5   thoát vòng lặp → 7
+5   L429–430: column_name = field.removeprefix("-") … if column_name in sortable and column_name n…   sai → 4   đúng → 6
+6   L431–432: valid_ordering.append(field) … seen_columns.add(column_name)   → 4
+7   L433: return valid_ordering or None   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L423→L424 (Đúng)
+  2. L423→L425 (Sai)
+  3. L428→L429 (lặp)
+  4. L428→L433 (thoát vòng lặp)
+  5. L430→L428 (Sai)
+  6. L430→L431 (Đúng)

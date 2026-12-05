@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L194–195: attrs = {} … if question.min_datetime:   đúng → 2   sai → 3
+2   L196: attrs["min"] = question.min_datetime.isoformat()   → 3
+3   L197: if question.max_datetime:   đúng → 4   sai → 5
+4   L198: attrs["max"] = question.max_datetime.isoformat()   → 5
+5   L199–210: field = DateTimeField( … return field   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L195→L196 (Đúng)
+  2. L195→L197 (Sai)
+  3. L197→L198 (Đúng)
+  4. L197→L199 (Sai)

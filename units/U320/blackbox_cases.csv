@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U320-BB-01,U320,SpeakerViewSet.get_serializer_context,src/pretalx/api/views/speaker.py,Phân hoạch,event: P1; perm: P1,User orga,event=E,"context['questions']=questions_for_user(E,user); context['submissions']=self.submissions_for_user; public_tags=False; public_resources=False",Đúng như kết quả mong đợi,Pass
+U320-BB-02,U320,SpeakerViewSet.get_serializer_context,src/pretalx/api/views/speaker.py,Phân hoạch,event: P1; perm: P2,"Anonymous, lịch public",event=E,public_tags=True; public_resources=True,Đúng như kết quả mong đợi,Pass
+U320-BB-03,U320,SpeakerViewSet.get_serializer_context,src/pretalx/api/views/speaker.py,Phân hoạch,event: P2,Sinh tài liệu API,event=None,"Trả về context cơ sở; không có khóa 'questions','submissions','public_tags','public_resources'",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+
+START → 1
+1   L55–56: identifier = placeholder.identifier … if identifier in self.cache:   đúng → 2   sai → 3
+2   L57: return self.cache[identifier]   → EXIT
+3   L58–67: try: … return value   → EXIT
+4   L60–61: except (FieldFetchBlocked, DatabaseError): … raise   → EXIT
+5   L62–63: except Exception as e: … raise MailPlaceholderError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L56→L57 (Đúng)
+  2. L56→L58 (Sai)

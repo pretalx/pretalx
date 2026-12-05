@@ -1,0 +1,40 @@
+{
+  "uid": "U116",
+  "qualified_name": "settings_snapshot",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 152,
+  "line_end": 174,
+  "cc": 9,
+  "batch": "common_misc",
+  "signature": "def settings_snapshot(obj, *forms)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "(data[column] or {}).items",
+    "columns.items",
+    "columns.setdefault",
+    "columns.setdefault(path, set()).add",
+    "getattr",
+    "key.split",
+    "obj._meta.get_field",
+    "obj._meta.get_field(path).default",
+    "obj._meta.get_field(path).default().get",
+    "obj.get_instance_data",
+    "serialize_setting_value",
+    "set",
+    "settings_keys"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_log_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U116_settings_snapshot"
+}

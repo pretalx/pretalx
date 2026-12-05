@@ -1,0 +1,79 @@
+{
+  "uid": "U055",
+  "qualified_name": "ReviewDashboard.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 143,
+  "line_end": 212,
+  "cc": 14,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewDashboard",
+    "bases": [
+      "EventPermissionRequired",
+      "SubmissionListMixin",
+      "OrgaTableMixin",
+      "ListView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.submission.domain.submission import set_pending_state",
+    "from pretalx.submission.domain.submission import set_submission_state",
+    "from pretalx.submission.models import Submission",
+    "from pretalx.submission.models import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_pending"
+  ],
+  "calls_made": [
+    "', '.join",
+    "_",
+    "key.removeprefix",
+    "key.startswith",
+    "messages.error",
+    "messages.success",
+    "messages.warning",
+    "request.POST.items",
+    "request.event.submissions.filter",
+    "request.event.submissions.filter(state=SubmissionStates.SUB…",
+    "request.user.has_perm",
+    "self.get_pending",
+    "set_pending_state",
+    "set_submission_state",
+    "speaker.get_display_name",
+    "str",
+    "str(_('Success! {accepted} proposals were accepted, {reject…",
+    "str(_('The following speakers have no account and were not …",
+    "str(_('We were unable to change the state of all {count} pr…",
+    "str(_('We were unable to change the state of {count} propos…",
+    "submission.speakers.all",
+    "super",
+    "super().get",
+    "unmailed_speakers.setdefault",
+    "unmailed_speakers.values"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_review.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U055_ReviewDashboard.post"
+}

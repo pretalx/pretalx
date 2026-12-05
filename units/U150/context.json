@@ -1,0 +1,40 @@
+{
+  "uid": "U150",
+  "qualified_name": "PretalxCeleryExceptionReporter.get_extra_intro",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/exceptions.py",
+  "short_file": "common/exceptions.py",
+  "module_import": "pretalx.common.exceptions",
+  "line_start": 89,
+  "line_end": 99,
+  "cc": 7,
+  "batch": "common_misc",
+  "signature": "def get_extra_intro(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxCeleryExceptionReporter",
+    "bases": [
+      "PretalxExceptionReporter"
+    ],
+    "init_signature": "def __init__(self, *args, task_id=False, celery_args=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "celery_args"
+  ],
+  "calls_made": [
+    "', '.join",
+    "hasattr",
+    "len"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_exceptions.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_exceptions_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U150_PretalxCeleryExceptionReporter.get_extra_intro"
+}

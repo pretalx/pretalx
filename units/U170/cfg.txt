@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L230–232: event = request.event … if action == "activate":   đúng → 2   sai → 7
+2   L233: if event.is_public:   đúng → 3   sai → 4
+3   L234: messages.success(request, _("This event was already live."))   → 10
+4   L236–245: exceptions, extra_messages = activate_event( … messages.success(request, _("This event is n…   → 5
+5   L246: for message in extra_messages:   thoát vòng lặp → 10   lặp → 6
+6   L247: messages.success(request, message)   → 5
+7   L248: elif not event.is_public:   đúng → 8   sai → 9
+8   L249: messages.success(request, _("This event was already hidden."))   → 10
+9   L251–252: deactivate_event(event, user=request.user) … messages.success(request, _("This event is n…   → 10
+10  L253: return redirect(event.orga_urls.base)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L232→L233 (Đúng)
+  2. L232→L248 (Sai)
+  3. L233→L234 (Đúng)
+  4. L233→L236 (Sai)
+  5. L246→L247 (lặp)
+  6. L246→L253 (thoát vòng lặp)
+  7. L248→L249 (Đúng)
+  8. L248→L251 (Sai)

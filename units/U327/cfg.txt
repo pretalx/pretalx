@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L188–189: thumbnail_field_name = f"{image.field.name}_… … if size != "default":   đúng → 2   sai → 3
+2   L190: thumbnail_field_name += f"_{size}"   → 3
+3   L191: return thumbnail_field_name   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L189→L190 (Đúng)
+  2. L189→L191 (Sai)

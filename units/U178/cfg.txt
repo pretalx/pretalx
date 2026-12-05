@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L285–286: emails = self.cleaned_data.get("additional_s… … if not emails:   đúng → 2   sai → 3
+2   L287: return emails   → EXIT
+3   L288: if not self.instance._state.adding:   đúng → 4   sai → 5
+4   L292–298: already_invited = { … pending = self.instance.invitations.count()   → 6
+5   L301–303: new_count = len(emails) … pending = 0   → 6
+6   L304: if new_count:   đúng → 7   sai → 8
+7   L305: validate_speakers_within_limit(   → 8
+8   L308: return emails   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L286→L287 (Đúng)
+  2. L286→L288 (Sai)
+  3. L288→L292 (Đúng)
+  4. L288→L301 (Sai)
+  5. L304→L305 (Đúng)
+  6. L304→L308 (Sai)

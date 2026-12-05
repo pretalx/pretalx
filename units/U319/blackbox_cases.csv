@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U319-BB-01,U319,SpeakerViewSet.can_change_submissions,src/pretalx/api/views/speaker.py,Phân hoạch,event: P1; perm: P1,User orga có quyền sửa submission,event=E,Trả về True,Đúng như kết quả mong đợi,Pass
+U319-BB-02,U319,SpeakerViewSet.can_change_submissions,src/pretalx/api/views/speaker.py,Phân hoạch,event: P1; perm: P2,User reviewer/anonymous,event=E,Trả về False,Đúng như kết quả mong đợi,Pass
+U319-BB-03,U319,SpeakerViewSet.can_change_submissions,src/pretalx/api/views/speaker.py,Phân hoạch,event: P2,Sinh tài liệu API,event=None,Trả về None (falsy),Đúng như kết quả mong đợi,Pass

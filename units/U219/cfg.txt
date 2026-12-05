@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L186–188: data = super().clean() … if (   đúng → 2   sai → 3
+2   L193: self.add_error(   → 3
+3   L200: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L188→L193 (Đúng)
+  2. L188→L200 (Sai)

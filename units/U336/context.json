@@ -1,0 +1,37 @@
+{
+  "uid": "U336",
+  "qualified_name": "TableFilter.field",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/tables/filters.py",
+  "short_file": "common/tables/filters.py",
+  "module_import": "pretalx.common.tables.filters",
+  "line_start": 125,
+  "line_end": 126,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def field(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableFilter",
+    "bases": [],
+    "init_signature": "def __init__(self, *, name=None, param=None, label=None, field=None, section=None, with_counts=False, distinct=False)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_field",
+    "name"
+  ],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_filters.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U336_TableFilter.field"
+}

@@ -1,0 +1,37 @@
+{
+  "uid": "U039",
+  "qualified_name": "talk_card",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/ascii.py",
+  "short_file": "agenda/views/ascii.py",
+  "module_import": "pretalx.agenda.views.ascii",
+  "line_start": 41,
+  "line_end": 108,
+  "cc": 16,
+  "batch": "cfp_agenda_person",
+  "signature": "def talk_card(talk, col_width)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from itertools import repeat",
+    "from pretalx.common.text.xml import strip_control_characters",
+    "import textwrap"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "' '.join",
+    "len",
+    "repeat",
+    "str",
+    "strip_control_characters",
+    "textwrap.wrap"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_ascii_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U039_talk_card"
+}

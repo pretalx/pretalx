@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L55: if self.has_changed() and "text" in self.changed_data:   đúng → 2   sai → 3
+2   L56: self.instance.text_html = None   → 3
+3   L57–58: obj = super().save(*args, **kwargs) … if self.has_changed() and "to" in self.chang…   đúng → 4   sai → 9
+4   L59–66: addresses = list( … found_addresses = []   → 5
+5   L67: for address in addresses:   lặp → 6   thoát vòng lặp → 8
+6   L68–69: speaker = speaker_by_email(obj.event, addres… … if speaker:   sai → 5   đúng → 7
+7   L70–71: obj.to_speakers.add(speaker) … found_addresses.append(address)   → 5
+8   L72–75: addresses = set(addresses) - set(found_addre… … obj.save()   → 9
+9   L76: return obj   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L55→L56 (Đúng)
+  2. L55→L57 (Sai)
+  3. L58→L59 (Đúng)
+  4. L58→L76 (Sai)
+  5. L67→L68 (lặp)
+  6. L67→L72 (thoát vòng lặp)
+  7. L69→L67 (Sai)
+  8. L69→L70 (Đúng)

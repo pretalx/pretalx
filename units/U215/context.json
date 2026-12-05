@@ -1,0 +1,53 @@
+{
+  "uid": "U215",
+  "qualified_name": "ReviewSubmission.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "short_file": "orga/views/review.py",
+  "module_import": "pretalx.orga.views.review",
+  "line_start": 679,
+  "line_end": 691,
+  "cc": 5,
+  "batch": "orga_a",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewSubmission",
+    "bases": [
+      "ReviewViewMixin",
+      "PermissionRequired",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from pretalx.common.text.phrases import phrases"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "qform",
+    "request",
+    "tags_form"
+  ],
+  "calls_made": [
+    "messages.error",
+    "self.qform.is_valid",
+    "self.qform.save",
+    "self.tags_form.is_valid",
+    "self.tags_form.save",
+    "super",
+    "super().form_invalid",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U215_ReviewSubmission.form_valid"
+}

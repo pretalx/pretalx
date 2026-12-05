@@ -1,0 +1,47 @@
+{
+  "uid": "U264",
+  "qualified_name": "SubmissionConfirmView.dispatch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/user.py",
+  "short_file": "cfp/views/user.py",
+  "module_import": "pretalx.cfp.views.user",
+  "line_start": 336,
+  "line_end": 343,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def dispatch(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionConfirmView",
+    "bases": [
+      "LoggedInEventPageMixin",
+      "SubmissionViewMixin",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.shortcuts import render",
+    "from pretalx.common.views.redirect import get_login_redirect"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "submission"
+  ],
+  "calls_made": [
+    "get_login_redirect",
+    "render",
+    "request.user.has_perm",
+    "super",
+    "super().dispatch"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U264_SubmissionConfirmView.dispatch"
+}

@@ -1,0 +1,33 @@
+{
+  "uid": "U232",
+  "qualified_name": "drop_sensitive_keys",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 29,
+  "line_end": 36,
+  "cc": 4,
+  "batch": "common_misc",
+  "signature": "def drop_sensitive_keys(data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "data.items",
+    "drop_sensitive_keys",
+    "is_sensitive_key",
+    "isinstance"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_models_mixins.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U232_drop_sensitive_keys"
+}

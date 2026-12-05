@@ -1,0 +1,60 @@
+{
+  "uid": "U167",
+  "qualified_name": "AddSpeakerForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 96,
+  "line_end": 133,
+  "cc": 7,
+  "batch": "orga_b",
+  "signature": "def __init__(self, *args, event=None, submission=None, form_renderer=None, standalone=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AddSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, submission=None, form_renderer=None, standalone=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.mail.domain.template import mail_template_by_role",
+    "from pretalx.mail.enums import MailTemplateRoles"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_render_invite",
+    "created_profile",
+    "event",
+    "fields",
+    "invite_role",
+    "invite_template",
+    "invite_template_variants",
+    "is_bound",
+    "standalone",
+    "submission"
+  ],
+  "calls_made": [
+    "_",
+    "len",
+    "mail_template_by_role",
+    "self._render_invite",
+    "self.fields.pop",
+    "self.invite_template_variants.get",
+    "super",
+    "super().__init__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_forms_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U167_AddSpeakerForm.__init__"
+}

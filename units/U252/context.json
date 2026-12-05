@@ -1,0 +1,36 @@
+{
+  "uid": "U252",
+  "qualified_name": "is_deletable_speaker_profile",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/rules.py",
+  "short_file": "person/rules.py",
+  "module_import": "pretalx.person.rules",
+  "line_start": 45,
+  "line_end": 55,
+  "cc": 4,
+  "batch": "cfp_agenda_person",
+  "signature": "def is_deletable_speaker_profile(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "isinstance",
+    "obj.submissions.exists"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_rules.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_rules_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U252_is_deletable_speaker_profile"
+}

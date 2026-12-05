@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 17, E = 22, V(G) = 7)
+
+START → 1
+1   L63–64: self.order_function_lookup = {} … if isinstance(order_by, dict):   đúng → 2   sai → 3
+2   L65–66: self.order_function_lookup = dict(order_by) … order_by = list(order_by)   → 15
+3   L67: elif order_by:   sai → 15   đúng → 4
+4   L68: if not isinstance(order_by, (list, tuple)):   đúng → 5   sai → 6
+5   L69: order_by = (order_by,)   → 6
+6   L70: plain_order_by = []   → 7
+7   L71: for key in order_by:   thoát vòng lặp → 14   lặp → 8
+8   L72: if isinstance(key, str):   sai → 10   đúng → 9
+9   L73–74: plain_order_by.append(key) … continue   → 7
+10  L76: lookup = key   → 11
+11  L77: while isinstance(lookup.source_expressions[0], Transform):   đúng → 12   sai → 13
+12  L78: lookup = lookup.source_expressions[0]   → 11
+13  L80–82: plain_field = lookup.source_expressions[0].n… … plain_order_by.append(plain_field)   → 7
+14  L83: order_by = plain_order_by   → 15
+15  L85: super().__init__(*args, order_by=order_by, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L64→L65 (Đúng)
+  2. L64→L67 (Sai)
+  3. L67→L68 (Đúng)
+  4. L67→L85 (Sai)
+  5. L68→L69 (Đúng)
+  6. L68→L70 (Sai)
+  7. L71→L72 (lặp)
+  8. L71→L83 (thoát vòng lặp)
+  9. L72→L73 (Đúng)
+  10. L72→L76 (Sai)
+  11. L77→L78 (Đúng)
+  12. L77→L80 (Sai)

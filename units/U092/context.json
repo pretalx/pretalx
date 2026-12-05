@@ -1,0 +1,36 @@
+{
+  "uid": "U092",
+  "qualified_name": "PretalxTable._merge_ordering",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 518,
+  "line_end": 528,
+  "cc": 11,
+  "batch": "common_tables_forms",
+  "signature": "def _merge_ordering(self, new_ordering, saved_ordering)",
+  "decorators": [],
+  "docstring": "Merge new column click ordering with saved multi-column ordering.\n\nWhen user clicks a column header, we receive the new primary sort.",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.common.forms.tables import MAX_SORT_LEVELS"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "len"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U092_PretalxTable._merge_ordering"
+}

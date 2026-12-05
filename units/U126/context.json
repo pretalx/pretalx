@@ -1,0 +1,47 @@
+{
+  "uid": "U126",
+  "qualified_name": "SpeakerSerializer.get_answers",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/serializers/speaker.py",
+  "short_file": "api/serializers/speaker.py",
+  "module_import": "pretalx.api.serializers.speaker",
+  "line_start": 67,
+  "line_end": 79,
+  "cc": 8,
+  "batch": "api_schedule",
+  "signature": "def get_answers(self, obj)",
+  "decorators": [
+    "extend_schema_field(list[int])"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerSerializer",
+    "bases": [
+      "PretalxSerializer"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.api.documentation import extend_schema_field",
+    "from pretalx.submission.models import QuestionTarget"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "context",
+    "get_extra_flex_field"
+  ],
+  "calls_made": [
+    "extend_schema_field",
+    "obj.answers.all",
+    "self.context.get",
+    "self.get_extra_flex_field",
+    "serializer.to_representation",
+    "sorted"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_serializers_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U126_SpeakerSerializer.get_answers"
+}

@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L12: if not min_number and not max_number:   đúng → 2   sai → 3
+2   L13: return text   → EXIT
+3   L14–15: text = str(text) + " " if text else "" … if min_number and max_number:   đúng → 4   sai → 7
+4   L16: if min_number == max_number:   đúng → 5   sai → 6
+5   L17: message = _("Please select exactly {count} options.").format(   → 10
+6   L21: message = _("Please select between {min} and {max} options.").format(   → 10
+7   L24: elif min_number:   đúng → 8   sai → 9
+8   L25: message = _("Please select at least {min} options.").format(min=min_number)   → 10
+9   L27: message = _("Please select at most {max} options.").format(max=max_number)   → 10
+10  L28: return (text + str(message)).strip()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L12→L13 (Đúng)
+  2. L12→L14 (Sai)
+  3. L15→L16 (Đúng)
+  4. L15→L24 (Sai)
+  5. L16→L17 (Đúng)
+  6. L16→L21 (Sai)
+  7. L24→L25 (Đúng)
+  8. L24→L27 (Sai)

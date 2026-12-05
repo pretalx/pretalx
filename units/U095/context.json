@@ -1,0 +1,32 @@
+{
+  "uid": "U095",
+  "qualified_name": "_scan_markdown_state",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/preview.py",
+  "short_file": "mail/domain/preview.py",
+  "module_import": "pretalx.mail.domain.preview",
+  "line_start": 27,
+  "line_end": 41,
+  "cc": 11,
+  "batch": "mail_event",
+  "signature": "def _scan_markdown_state(text, state)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {
+    "_STATE_CODE": "_STATE_CODE = 2",
+    "_STATE_LINK_TARGET": "_STATE_LINK_TARGET = 1",
+    "_STATE_TEXT": "_STATE_TEXT = 0"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "enumerate"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_preview_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U095__scan_markdown_state"
+}

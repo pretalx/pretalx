@@ -1,0 +1,44 @@
+{
+  "uid": "U206",
+  "qualified_name": "StaleTolerantGenericForeignKeyDescriptor.__get__",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/fields.py",
+  "short_file": "common/models/fields.py",
+  "module_import": "pretalx.common.models.fields",
+  "line_start": 44,
+  "line_end": 54,
+  "cc": 5,
+  "batch": "common_misc",
+  "signature": "def __get__(self, instance, cls=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "StaleTolerantGenericForeignKeyDescriptor",
+    "bases": [
+      "GenericForeignKeyDescriptor"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import models"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_model_is_gone",
+    "field"
+  ],
+  "calls_made": [
+    "self._model_is_gone",
+    "self.field.set_cached_value",
+    "super",
+    "super().__get__"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_fields_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U206_StaleTolerantGenericForeignKeyDescriptor.__get__"
+}

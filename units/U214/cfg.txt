@@ -1,0 +1,22 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 11, E = 14, V(G) = 5)
+
+START → 1
+1   L262: if not self.has_update_permission:   đúng → 2   sai → 3
+2   L263: return self.permission_denied()   → EXIT
+3   L264–265: slug = request.GET.get("target") … if slug not in self.list_target_slugs:   đúng → 4   sai → 5
+4   L266: raise Http404   → EXIT
+5   L267: if order := request.POST.get("order"):   đúng → 6   sai → 9
+6   L268–269: ordered_positions = parse_dragsort_order(ord… … if ordered_positions is None:   đúng → 7   sai → 8
+7   L270: return HttpResponseBadRequest("Invalid order parameter")   → EXIT
+8   L271: reorder_questions(   → 9
+9   L277: return self.list(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L262→L263 (Đúng)
+  2. L262→L264 (Sai)
+  3. L265→L266 (Đúng)
+  4. L265→L267 (Sai)
+  5. L267→L268 (Đúng)
+  6. L267→L277 (Sai)
+  7. L269→L270 (Đúng)
+  8. L269→L271 (Sai)

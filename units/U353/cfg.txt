@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L132: if template._state.adding:   đúng → 2   sai → 3
+2   L133: raise ValueError(   → EXIT
+3   L137–148: mail = render_to_mail( … return mail   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L132→L133 (Đúng)
+  2. L132→L137 (Sai)

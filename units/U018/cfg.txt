@@ -1,0 +1,33 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 16, E = 22, V(G) = 8)
+
+START → 1
+1   L90–102: _validate_safe_extra_context(safe_extra_cont… … if "submission" in kwargs and "slot" not in …   đúng → 2   sai → 4
+2   L103–104: slot = kwargs["submission"].slot … if slot and slot.start and slot.room:   đúng → 3   sai → 4
+3   L105: kwargs["slot"] = kwargs["submission"].slot   → 4
+4   L106–108: degrade_account_links = "user" in kwargs and… … values = {}   → 5
+5   L109: for _recv, placeholders in register_mail_placeholders.send(sender=event):   thoát vòng lặp → 12   lặp → 6
+6   L110: placeholder_list = (   → 7
+7   L113: for placeholder in placeholder_list:   thoát vòng lặp → 5   lặp → 8
+8   L114: if all(required in kwargs for required in placeholder.required_context):   sai → 7   đúng → 9
+9   L115: if placeholder.account_required and degrade_account_links:   đúng → 10   sai → 11
+10  L116: values[placeholder.identifier] = ""   → 7
+11  L118: registered[placeholder.identifier] = placeholder   → 7
+12  L119: if safe_extra_context:   đúng → 13   sai → 14
+13  L120: values.update(safe_extra_context)   → 14
+14  L121: return MailContext(context_args=kwargs, placeholders=registered, values=values)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L102→L103 (Đúng)
+  2. L102→L106 (Sai)
+  3. L104→L105 (Đúng)
+  4. L104→L106 (Sai)
+  5. L109→L110 (lặp)
+  6. L109→L119 (thoát vòng lặp)
+  7. L113→L109 (thoát vòng lặp)
+  8. L113→L114 (lặp)
+  9. L114→L113 (Sai)
+  10. L114→L115 (Đúng)
+  11. L115→L116 (Đúng)
+  12. L115→L118 (Sai)
+  13. L119→L120 (Đúng)
+  14. L119→L121 (Sai)

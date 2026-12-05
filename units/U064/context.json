@@ -1,0 +1,63 @@
+{
+  "uid": "U064",
+  "qualified_name": "QuestionView.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 415,
+  "line_end": 462,
+  "cc": 13,
+  "batch": "orga_b",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.forms import save_related_formset"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "form_invalid",
+    "formset",
+    "object",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "form.cleaned_data.get",
+    "form.instance.get_instance_data",
+    "form.instance.log_action",
+    "messages.error",
+    "old_obj.get_instance_data",
+    "option_form.has_changed",
+    "option_form['DELETE'].value",
+    "save_related_formset",
+    "self.form_invalid",
+    "self.formset.is_valid",
+    "self.request.event.questions",
+    "self.request.event.questions(manager='all_objects').get",
+    "super",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U064_QuestionView.form_valid"
+}

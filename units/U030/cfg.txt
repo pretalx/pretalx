@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L140: if self.is_bound and "columns" in self.data:   đúng → 2   sai → 3
+2   L141: columns = self.data.getlist("columns")   → 10
+3   L142: elif self.instance.pk:   đúng → 4   sai → 5
+4   L143: columns = list(self.instance.columns or [])   → 10
+5   L144: elif self.live_table:   đúng → 6   sai → 7
+6   L145: columns = [   → 10
+7   L148: elif self.preferences:   đúng → 8   sai → 9
+8   L149: columns = self.preferences.get(f"tables.{self.table.name}.columns") or []   → 10
+9   L151: columns = []   → 10
+10  L152: if not columns:   đúng → 11   sai → 12
+11  L153: columns = self.table.default_export_columns   → 12
+12  L154–161: offered = { … return [name for name in columns if name in …   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L140→L141 (Đúng)
+  2. L140→L142 (Sai)
+  3. L142→L143 (Đúng)
+  4. L142→L144 (Sai)
+  5. L144→L145 (Đúng)
+  6. L144→L148 (Sai)
+  7. L148→L149 (Đúng)
+  8. L148→L151 (Sai)
+  9. L152→L153 (Đúng)
+  10. L152→L154 (Sai)

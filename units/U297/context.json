@@ -1,0 +1,50 @@
+{
+  "uid": "U297",
+  "qualified_name": "SubmissionSpeakersReorder.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 421,
+  "line_end": 431,
+  "cc": 3,
+  "batch": "orga_a",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionSpeakersReorder",
+    "bases": [
+      "SubmissionViewMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django.http import HttpResponse",
+    "from pretalx.submission.domain.submission import reorder_speakers"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "object"
+  ],
+  "calls_made": [
+    "HttpResponse",
+    "order.split",
+    "reorder_speakers",
+    "request.POST.get"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U297_SubmissionSpeakersReorder.post"
+}

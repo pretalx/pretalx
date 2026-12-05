@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L20–21: event = kwargs.pop("event", None) or getattr… … if event is None:   đúng → 2   sai → 3
+2   L22: raise TypeError("MailTemplateForm requires `event`")   → EXIT
+3   L23–26: self.event = event … if not self.instance.event_id:   đúng → 4   sai → 5
+4   L27: self.instance.event = event   → 5
+5   L28–29: self.fields["subject"].required = True … self.fields["text"].required = True   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L21→L22 (Đúng)
+  2. L21→L23 (Sai)
+  3. L26→L27 (Đúng)
+  4. L26→L28 (Sai)

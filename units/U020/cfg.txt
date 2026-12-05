@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L186–190: talk_list = sorted( … if not talk_list:   đúng → 2   sai → 3
+2   L191: return None   → EXIT
+3   L193–201: global_start = day.get("first_start", min(ta… … tick_times = rrule.rrule(   → 4
+4   L205: for hour in rrule.rrule(   lặp → 5   thoát vòng lặp → 6
+5   L208–222: starting_events = { … lines.append(   → 4
+6   L234: return "\n".join(lines)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L190→L191 (Đúng)
+  2. L190→L193 (Sai)
+  3. L205→L208 (lặp)
+  4. L205→L234 (thoát vòng lặp)

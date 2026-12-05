@@ -1,0 +1,49 @@
+{
+  "uid": "U157",
+  "qualified_name": "task_cleanup_file",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/tasks.py",
+  "short_file": "common/tasks.py",
+  "module_import": "pretalx.common.tasks",
+  "line_start": 55,
+  "line_end": 88,
+  "cc": 7,
+  "batch": "common_misc",
+  "signature": "def task_cleanup_file(*, model: str, pk, field: str, path: str)",
+  "decorators": [
+    "app.task(name='pretalx.cleanup_file')"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.files.storage import default_storage",
+    "from django_scopes import scopes_disabled",
+    "from pathlib import Path",
+    "from pretalx.celery_app import app"
+  ],
+  "module_symbols_referenced": {
+    "logger": "logger = logging.getLogger(__name__)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Path",
+    "app.task",
+    "default_storage.delete",
+    "getattr",
+    "logger.exception",
+    "models[model].objects.filter",
+    "models[model].objects.filter(pk=pk).first",
+    "real_path.exists",
+    "scopes_disabled"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_tasks.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tasks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U157_task_cleanup_file"
+}

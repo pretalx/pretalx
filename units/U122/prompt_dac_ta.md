@@ -1,0 +1,133 @@
+# 1. NHIỆM VỤ
+
+Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **một hàm hoặc phương thức Python** (gọi là **unit**) ở mục 3 và viết **bảng đặc tả hành vi** cho unit đó.
+
+- Dự án: **pretalx** (hệ thống quản lý hội nghị viết bằng Python và Django).
+- Dự án không có sẵn tài liệu mô tả chi tiết cho từng hàm. Bạn cần đọc mã nguồn để rút ra **unit làm gì** (với đầu vào nào thì cho ra kết quả nào), **không** kể lại từng câu lệnh bên trong.
+
+---
+
+# 2. KHÁI NIỆM VÀ QUY ƯỚC
+
+- **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
+- **Đầu vào (Input)**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Đầu vào không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
+  - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
+  - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
+  - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
+  - `cấu hình`: thiết lập hoặc cờ bật/tắt tính năng của sự kiện.
+  - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
+  - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
+- **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
+- **Đầu ra (Output)**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Đầu vào, gồm:
+  - Giá trị hàm trả về.
+  - Lỗi (ngoại lệ) được ném ra (ghi rõ tên lỗi, ví dụ `ValidationError`, `Http404`, `KeyError`).
+  - Thay đổi dữ liệu bên ngoài (ghi vào cơ sở dữ liệu, sửa thuộc tính, gửi email).
+- **Thứ tự ưu tiên**: các dòng trong bảng Đầu ra phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
+- **Ký hiệu thống nhất**:
+  - `"rỗng"`: các giá trị mang nghĩa trống hoặc sai giống nhau khi unit kiểm tra (`None`, `""`, `[]`, `0`).
+  - `"—"`: không áp dụng hoặc không cần tách thêm.
+  - Rút gọn thông báo dài bằng `"…"` khi phần sau không làm đổi kết quả phân biệt.
+
+---
+
+# 3. ĐẦU VÀO
+
+## 3.1. Thông tin unit
+- Mã unit: `U122`
+- Tên unit: `serialize_slot`
+- Loại: `hàm`
+- Vị trí: `src/pretalx/orga/views/schedule.py`, dòng `243`–`277` · Độ phức tạp (CC): `9`
+
+## 3.2. Mã nguồn unit (giữ nguyên số dòng)
+```python
+ 243 | def serialize_slot(slot, warnings=None):
+ 244 |     base_data = serialize_break(slot)
+ 245 |     if slot.submission:
+ 246 |         submission_data = {
+ 247 |             "id": slot.pk,
+ 248 |             "title": str(slot.submission.title),
+ 249 |             "speakers": [
+ 250 |                 {"name": speaker.get_display_name()}
+ 251 |                 for speaker in slot.submission.sorted_speakers
+ 252 |             ],
+ 253 |             "submission_type": str(slot.submission.submission_type.name),
+ 254 |             "track": (
+ 255 |                 {
+ 256 |                     "name": str(slot.submission.track.name),
+ 257 |                     "color": slot.submission.track.color,
+ 258 |                 }
+ 259 |                 if slot.submission.track
+ 260 |                 else None
+ 261 |             ),
+ 262 |             "state": slot.submission.state,
+ 263 |             "description": str(slot.submission.description),
+ 264 |             "abstract": str(slot.submission.abstract),
+ 265 |             "notes": slot.submission.notes,
+ 266 |             "duration": slot.submission.duration
+ 267 |             or slot.submission.submission_type.default_duration,
+ 268 |             "content_locale": slot.submission.content_locale,
+ 269 |             "do_not_record": slot.submission.do_not_record,
+ 270 |             "room": slot.room.pk if slot.room else None,
+ 271 |             "start": slot.local_start.isoformat() if slot.start else None,
+ 272 |             "end": slot.local_end.isoformat() if slot.end else None,
+ 273 |             "url": slot.submission.orga_urls.base,
+ 274 |             "warnings": warnings or [],
+ 275 |         }
+ 276 |         return {**base_data, **submission_data}
+ 277 |     return base_data
+```
+
+## 3.3. Ngữ cảnh liên quan đã trích lọc tự động
+- Chữ ký: `def serialize_slot(slot, warnings=None)`
+- Đường dẫn import: `pretalx.orga.views.schedule`
+- Hàm/phương thức được gọi: `serialize_break`, `slot.local_end.isoformat`, `slot.local_start.isoformat`, `speaker.get_display_name`, `str`
+
+---
+
+# 4. YÊU CẦU ĐỐI VỚI ĐẶC TẢ
+
+1. Mô tả **unit làm gì**, tuyệt đối **không** nhắc tới số dòng lệnh, tên biến tạm bên trong hàm, hay câu lệnh `if`/`else`.
+2. Liệt kê **đầy đủ** mọi dữ liệu unit đọc vào trong bảng **Input**, không bỏ sót dữ liệu lấy từ `self`, `DB`, `cấu hình` hay `môi trường`.
+3. Mỗi dòng ở bảng **Output** phải rõ điều kiện và rõ kết quả; không viết chung chung như *"xử lý bình thường"* hay *"tùy trường hợp"*.
+4. Nếu khi đọc mã phát hiện **điểm bất thường nghi ngờ có lỗi** (ví dụ: không kiểm tra giá trị `None`, có thể văng lỗi `KeyError`/`TypeError`, hoặc xử lý trái với thông báo mô tả), ghi rõ vào mục **Ghi chú**.
+5. Viết tiếng Việt rõ ràng, mạch lạc; giữ nguyên tên biến/trường/lỗi của Python trong cặp dấu `` `...` ``.
+
+---
+
+# 5. CÁC BƯỚC THỰC HIỆN
+
+1. Đọc chữ ký hàm, toàn bộ mã nguồn ở mục 3.2 và ngữ cảnh ở mục 3.3.
+2. Ghi lại mọi nguồn dữ liệu unit đọc vào để lập bảng **Input** và chia rõ miền giá trị của từng nguồn.
+3. Lần theo logic từ trên xuống dưới để lập bảng **Output** gồm từng điều kiện và kết quả tương ứng theo đúng thứ tự ưu tiên.
+4. Kiểm tra lại xem còn tổ hợp đầu vào nào bị sót hoặc trùng lặp không; ghi các lưu ý hoặc lỗi nghi ngờ vào mục **Ghi chú**.
+
+---
+
+# 6. KẾT QUẢ CẦN TRẢ VỀ
+
+Trình bày đúng mẫu sau:
+
+### U122 `serialize_slot`
+`orga/views/schedule.py:243-277` · hàm · CC 9
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+**Output**: <kiểu trả về hoặc mô tả ngắn>
+
+| Điều kiện | Kết quả |
+|---|---|
+| ... | ... |
+
+**Ghi chú** (chỉ ghi nếu có điểm bất thường / điều kiện đầu vào bắt buộc / tác dụng phụ):
+- ...
+
+---
+
+# 7. LƯU Ý
+
+- Chỉ suy luận từ mã nguồn và ngữ cảnh được cấp ở mục 3; không tự đoán thêm chức năng không có trong mã.
+- Không tham khảo hoặc nhắc tới bộ test có sẵn của dự án (`src/tests/`).

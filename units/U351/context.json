@@ -1,0 +1,39 @@
+{
+  "uid": "U351",
+  "qualified_name": "TrustedPlainMailTextPlaceholder.render",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/mail/domain/placeholders.py",
+  "short_file": "mail/domain/placeholders.py",
+  "module_import": "pretalx.mail.domain.placeholders",
+  "line_start": 165,
+  "line_end": 166,
+  "cc": 2,
+  "batch": "mail_event",
+  "signature": "def render(self, context)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TrustedPlainMailTextPlaceholder",
+    "bases": [
+      "BaseMailTextPlaceholder"
+    ],
+    "init_signature": "def __init__(self, identifier, args, func, sample, explanation=None, is_visible=True)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_args",
+    "_func"
+  ],
+  "calls_made": [
+    "self._func"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_placeholders.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_mail_domain_placeholders_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U351_TrustedPlainMailTextPlaceholder.render"
+}

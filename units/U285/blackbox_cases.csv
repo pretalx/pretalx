@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U285-BB-01,U285,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,Phân hoạch,fields['smtp_password'].initial: P1,mail_settings smtp_password='',"MailSettingsForm(obj=E,...)",form.stored_password==''; fields['smtp_password'].initial vẫn ''/None,Đúng như kết quả mong đợi,Pass
+U285-BB-02,U285,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,Phân hoạch,fields['smtp_password'].initial: P2,mail_settings smtp_password='secret',MailSettingsForm(...),form.stored_password=='secret'; fields['smtp_password'].initial=='*'*24,Đúng như kết quả mong đợi,Pass

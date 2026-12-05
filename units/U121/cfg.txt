@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L86: if isinstance(to, str):   đúng → 2   sai → 3
+2   L87: to = [to]   → 3
+3   L88–89: to = [addr for addr in to if addr] … if (   đúng → 4   sai → 5
+4   L94: to = [   → 5
+5   L99: return to   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L86→L87 (Đúng)
+  2. L86→L88 (Sai)
+  3. L89→L94 (Đúng)
+  4. L89→L99 (Sai)

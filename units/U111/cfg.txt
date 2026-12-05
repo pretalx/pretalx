@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L82: if not instance or not instance.submission_type:   đúng → 2   sai → 3
+2   L83–86: access_code_type = ( … initial["submission_type"] = (   → 3
+3   L91: if not instance and self.access_code:   đúng → 4   sai → 5
+4   L92: initial["track"] = self.access_code.tracks.first()   → 5
+5   L93: if not instance or not instance.content_locale:   đúng → 6   sai → EXIT
+6   L94: initial["content_locale"] = self.event.locale   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L82→L83 (Đúng)
+  2. L82→L91 (Sai)
+  3. L91→L92 (Đúng)
+  4. L91→L93 (Sai)
+  5. L93→L94 (Đúng)
+  6. L93→thoát hàm (Sai)

@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L73–77: context = super().get_context_data(**kwargs) … icon_answers = []   → 2
+2   L78: for answer in answers:   lặp → 3   thoát vòng lặp → 8
+3   L79: if answer.question.variant in QuestionVariant.short_answers:   đúng → 4   sai → 7
+4   L80: if answer.question.show_icon:   đúng → 5   sai → 6
+5   L81: icon_answers.append(answer)   → 2
+6   L83: short_answers.append(answer)   → 2
+7   L85: long_answers.append(answer)   → 2
+8   L86–98: context["short_answers"] = short_answers … return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L78→L79 (lặp)
+  2. L78→L86 (thoát vòng lặp)
+  3. L79→L80 (Đúng)
+  4. L79→L85 (Sai)
+  5. L80→L81 (Đúng)
+  6. L80→L83 (Sai)

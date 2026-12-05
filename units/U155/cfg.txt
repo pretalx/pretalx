@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L312: grouped = []   → 2
+2   L313: for choice in self.choices:   lặp → 3   thoát vòng lặp → 8
+3   L314–315: group = str(choice.group or "") … if group and grouped and grouped[-1][0] == g…   đúng → 4   sai → 5
+4   L316: grouped[-1][1].append((choice.value, choice.label))   → 2
+5   L317: elif group:   đúng → 6   sai → 7
+6   L318: grouped.append((group, [(choice.value, choice.label)]))   → 2
+7   L320: grouped.append((choice.value, choice.label))   → 2
+8   L321: return grouped   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L313→L314 (lặp)
+  2. L313→L321 (thoát vòng lặp)
+  3. L315→L316 (Đúng)
+  4. L315→L317 (Sai)
+  5. L317→L318 (Đúng)
+  6. L317→L320 (Sai)

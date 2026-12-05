@@ -1,0 +1,5 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U157-WB-01,U157,task_cleanup_file,test_common_tasks_units.py,test_task_cleanup_file_deletes_existing_unreferenced_file[True],L71→L74 (Sai); L78→L79 (Đúng); L80→L83 (Sai); L84→L85 (Đúng),has_instance=True,assert deleted == [str(target)],Pass
+U157-WB-02,U157,task_cleanup_file,test_common_tasks_units.py,test_task_cleanup_file_skips_missing_and_logs_delete_error,L71→L74 (Sai); L78→L83 (Sai); L84→L85 (Đúng); L84→thoát hàm (Sai),Kịch bản dựng trong test: skips missing and logs delete error,"assert deleted == []; assert f""Deleting file {existing} failed."" in caplog.text",Pass
+U157-WB-03,U157,task_cleanup_file,test_common_tasks_units.py,test_task_cleanup_file_keeps_file_still_referenced,L71→L74 (Sai); L78→L79 (Đúng); L80→L81 (Đúng),Kịch bản dựng trong test: keeps file still referenced,assert deleted == []; assert target.exists(),Pass
+U157-WB-04,U157,task_cleanup_file,test_common_tasks_units.py,test_task_cleanup_file_returns_for_unknown_model,L71→L72 (Đúng),Kịch bản dựng trong test: returns for unknown model,Không ném ngoại lệ (test không có assert: chạy hết là đạt),Pass

@@ -1,0 +1,51 @@
+Số điểm rẽ nhánh: 12 (Tổng nhánh C2: 24; N = 24, E = 35, V(G) = 13)
+
+START → 1
+1   L219–223: self.request = request … if access_code := getattr(request, "access_c…   đúng → 2   sai → 3
+2   L226: form.instance.access_code = access_code   → 3
+3   L228: if form.instance._state.adding:   đúng → 4   sai → 5
+4   L230–235: form.instance.event = self.event … submission = create_submission(   → 8
+5   L244–246: submission = form.save() … if not draft and submission.state == Submiss…   đúng → 6   sai → 7
+6   L247: submit_draft(submission, user=request.user, invite_addresses=emails)   → 8
+7   L249: apply_invite_addresses(submission, emails, sender=request.user)   → 8
+8   L251: if self._resources_enabled:   sai → 16   đúng → 9
+9   L252–255: formset = self.get_resource_formset( … if formset and formset.is_valid():   đúng → 10   sai → 16
+10  L256: for resource_form in formset.forms:   lặp → 11   thoát vòng lặp → 16
+11  L257: if resource_form.cleaned_data.get("DELETE"):   đúng → 12   sai → 14
+12  L258: if resource_form.instance.pk:   sai → 10   đúng → 13
+13  L259: resource_form.instance.delete()   → 10
+14  L260: elif resource_form.has_changed():   sai → 10   đúng → 15
+15  L264–266: resource = resource_form.save(commit=False) … resource.save()   → 10
+16  L268–272: message = _( … if request.user.email_verification_state == …   đúng → 17   sai → 20
+17  L273: if draft:   đúng → 18   sai → 19
+18  L274: message = _(   → 22
+19  L278: message = _(   → 22
+20  L281: elif draft:   đúng → 21   sai → 22
+21  L282: message = _(   → 22
+22  L285–287: messages.success(self.request, message) … request.submission = submission   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L223→L226 (Đúng)
+  2. L223→L228 (Sai)
+  3. L228→L230 (Đúng)
+  4. L228→L244 (Sai)
+  5. L246→L247 (Đúng)
+  6. L246→L249 (Sai)
+  7. L251→L252 (Đúng)
+  8. L251→L268 (Sai)
+  9. L255→L256 (Đúng)
+  10. L255→L268 (Sai)
+  11. L256→L257 (lặp)
+  12. L256→L268 (thoát vòng lặp)
+  13. L257→L258 (Đúng)
+  14. L257→L260 (Sai)
+  15. L258→L256 (Sai)
+  16. L258→L259 (Đúng)
+  17. L260→L256 (Sai)
+  18. L260→L264 (Đúng)
+  19. L272→L273 (Đúng)
+  20. L272→L281 (Sai)
+  21. L273→L274 (Đúng)
+  22. L273→L278 (Sai)
+  23. L281→L282 (Đúng)
+  24. L281→L285 (Sai)

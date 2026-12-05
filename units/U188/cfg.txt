@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 10, E = 13, V(G) = 5)
+
+START → 1
+1   L27: if value is None:   đúng → 2   sai → 3
+2   L28: return   → EXIT
+3   L29: if not isinstance(value, dict):   đúng → 4   sai → 5
+4   L30: raise ValidationError(   → EXIT
+5   L33–34: domains = value.get("signup_domains") or [] … if not isinstance(domains, list):   đúng → 6   sai → 7
+6   L35: raise ValidationError(   → EXIT
+7   L38: for domain in domains:   lặp → 8   thoát vòng lặp → EXIT
+8   L39: validate_domain_name(domain)   → 7
+
+Danh sách nhánh C2 cần phủ:
+  1. L27→L28 (Đúng)
+  2. L27→L29 (Sai)
+  3. L29→L30 (Đúng)
+  4. L29→L33 (Sai)
+  5. L34→L35 (Đúng)
+  6. L34→L38 (Sai)
+  7. L38→L39 (lặp)
+  8. L38→thoát hàm (thoát vòng lặp)

@@ -1,0 +1,58 @@
+{
+  "uid": "U166",
+  "qualified_name": "ReviewAssignmentForm.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/orga/forms/review.py",
+  "short_file": "orga/forms/review.py",
+  "module_import": "pretalx.orga.forms.review",
+  "line_start": 36,
+  "line_end": 70,
+  "cc": 7,
+  "batch": "orga_b",
+  "signature": "def __init__(self, *args, event=None, review_mapping=None, submissions=None, reviewers=None, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ReviewAssignmentForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, review_mapping=None, submissions=None, reviewers=None, **kwargs)"
+  },
+  "imports_referenced": [
+    "from collections import defaultdict",
+    "from pretalx.event.domain.queries.team import event_reviewer_teams"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "review_mapping",
+    "reviewers",
+    "reviewers_by_track",
+    "submissions"
+  ],
+  "calls_made": [
+    "(reviewers if reviewers is not None else self.event.reviewe…",
+    "(submissions if submissions is not None else self.event.sub…",
+    "defaultdict",
+    "event_reviewer_teams",
+    "event_reviewer_teams(self.event).prefetch_related",
+    "self.event.reviewers.order_by",
+    "self.event.submissions.order_by",
+    "self.reviewers_by_track[None].update",
+    "self.reviewers_by_track[track].update",
+    "super",
+    "super().__init__",
+    "team.limit_tracks.all",
+    "team.limit_tracks.exists",
+    "team.members.all"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_forms_review_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U166_ReviewAssignmentForm.__init__"
+}

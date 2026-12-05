@@ -1,0 +1,60 @@
+{
+  "uid": "U170",
+  "qualified_name": "EventLive.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/event.py",
+  "short_file": "orga/views/event.py",
+  "module_import": "pretalx.orga.views.event",
+  "line_start": 229,
+  "line_end": 253,
+  "cc": 7,
+  "batch": "orga_b",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventLive",
+    "bases": [
+      "EventSettingsPermission",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.safestring import mark_safe",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.templatetags.rich_text import render_markdown",
+    "from pretalx.event.domain.event import activate_event",
+    "from pretalx.event.domain.event import deactivate_event"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "'\\n'.join",
+    "_",
+    "activate_event",
+    "deactivate_event",
+    "mark_safe",
+    "messages.error",
+    "messages.success",
+    "redirect",
+    "render_markdown",
+    "request.POST.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U170_EventLive.post"
+}

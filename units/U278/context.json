@@ -1,0 +1,46 @@
+{
+  "uid": "U278",
+  "qualified_name": "ActionConfirmMixin.action_back_url",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 435,
+  "line_end": 441,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "signature": "def action_back_url(self)",
+  "decorators": [
+    "property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ActionConfirmMixin",
+    "bases": [
+      "ConfirmDialogMixin"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.views.redirect import get_next_url"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "get_next_url",
+    "self.request.GET.get",
+    "self.request.path.rsplit"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U278_ActionConfirmMixin.action_back_url"
+}

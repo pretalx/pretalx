@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L337–338: context = super().get_context_data(**kwargs) … if self.request.user.is_administrator and (   đúng → 2   sai → 3
+2   L341: context["submit_buttons_extra"] = [delete_link(organiser.orga_urls.delete)]   → 3
+3   L342–343: context["submit_buttons"] = [Button()] … return context   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L338→L341 (Đúng)
+  2. L338→L342 (Sai)

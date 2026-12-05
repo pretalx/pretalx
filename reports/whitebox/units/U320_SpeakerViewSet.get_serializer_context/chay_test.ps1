@@ -1,0 +1,16 @@
+﻿# Chạy lại các test case hộp trắng của U320 (SpeakerViewSet.get_serializer_context) và đo C2 cho riêng unit này.
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
+$py = Join-Path $root ".venv\Scripts\python.exe"
+$data = Join-Path $env:TEMP "wb_U320.coverage"
+$env:COVERAGE_FILE = $data
+Push-Location (Join-Path $root "kiemthu_tests")
+try {
+    & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
+    'Unit/whitebox/test_api_views_speaker_units.py::test_speaker_get_serializer_context_with_event[False]' `
+    'Unit/whitebox/test_api_views_speaker_units.py::test_speaker_get_serializer_context_without_event'
+    & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U320 $data
+} finally {
+    Pop-Location
+    Remove-Item Env:COVERAGE_FILE
+}

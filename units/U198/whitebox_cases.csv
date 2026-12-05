@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U198-WB-01,U198,Submission.active_resources,test_submission_models_submission_units.py,test_submission_active_resources_filters_and_sorts,for resource in self.resources.all() = lặp; for resource in self.resources.all() = thoát; resource.link = Sai; resource.link = Đúng; resource.resource = Sai; resource.resource = Đúng; resource.link = Sai; resource.link = Đúng,Kịch bản dựng trong test: filters and sorts,"assert result == [r_file, r_link_a, r_link_b]",Pass

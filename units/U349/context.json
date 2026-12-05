@@ -1,0 +1,50 @@
+{
+  "uid": "U349",
+  "qualified_name": "EventForm._init_attendee_signup_fields",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/event/interfaces/forms/event.py",
+  "short_file": "event/interfaces/forms/event.py",
+  "module_import": "pretalx.event.interfaces.forms.event",
+  "line_start": 250,
+  "line_end": 268,
+  "cc": 2,
+  "batch": "mail_event",
+  "signature": "def _init_attendee_signup_fields(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventForm",
+    "bases": [
+      "ReadOnlyFlag",
+      "JsonSubfieldMixin",
+      "PretalxI18nModelForm"
+    ],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "fields",
+    "initial",
+    "instance"
+  ],
+  "calls_made": [
+    "list",
+    "self.instance.get_feature_flag",
+    "self.instance.submission_types.all",
+    "self.instance.submission_types.filter",
+    "self.instance.submission_types.filter(attendee_signup_requi…",
+    "self.instance.tracks.all",
+    "self.instance.tracks.filter",
+    "self.instance.tracks.filter(attendee_signup_required=True).…"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U349_EventForm._init_attendee_signup_fields"
+}

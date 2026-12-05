@@ -1,0 +1,40 @@
+{
+  "uid": "U334",
+  "qualified_name": "TableSerializer.__init__",
+  "unit_type": "hàm khởi tạo (__init__)",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 47,
+  "line_end": 49,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def __init__(self, event, options=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TableSerializer",
+    "bases": [],
+    "init_signature": "def __init__(self, event, options=None)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "default_options",
+    "event",
+    "options"
+  ],
+  "calls_made": [
+    "self.default_options"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U334_TableSerializer.__init__"
+}

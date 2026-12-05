@@ -1,0 +1,39 @@
+{
+  "uid": "U191",
+  "qualified_name": "create_speaker_profile",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/profile.py",
+  "short_file": "person/domain/profile.py",
+  "module_import": "pretalx.person.domain.profile",
+  "line_start": 21,
+  "line_end": 41,
+  "cc": 6,
+  "batch": "cfp_agenda_person",
+  "signature": "def create_speaker_profile(event, *, name=None, email=None, locale=None, log_user=None)",
+  "decorators": [],
+  "docstring": "Create a managed, organiser-created speaker profile.\n\nInvitation sending must be handled separately.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.person.enums import SpeakerProfileOrigin",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "SpeakerProfile",
+    "ValueError",
+    "profile.get_display_name",
+    "profile.log_action",
+    "profile.save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_domain_profile.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_domain_profile_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U191_create_speaker_profile"
+}

@@ -1,0 +1,59 @@
+{
+  "uid": "U169",
+  "qualified_name": "QuestionView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 383,
+  "line_end": 413,
+  "cc": 7,
+  "batch": "orga_b",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.common.text.serialize import I18nStrJSONEncoder",
+    "from pretalx.submission.domain.queries.question import question_answer_summary",
+    "import json"
+  ],
+  "module_symbols_referenced": {
+    "QUESTION_TARGET_LABELS": "QUESTION_TARGET_LABELS = {QuestionTarget.SUBMISSION.slug: _('Sessions'), QuestionTarget.SPEAKER.slug: _('Spea…"
+  },
+  "self_attributes_accessed": [
+    "action",
+    "base_search_url",
+    "filter_table_name",
+    "filterset",
+    "formset",
+    "get_create_url",
+    "has_create_permission",
+    "list_target_slugs",
+    "object",
+    "question_scope",
+    "target_tables"
+  ],
+  "calls_made": [
+    "json.dumps",
+    "list",
+    "question_answer_summary",
+    "result.update",
+    "self.get_create_url",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U169_QuestionView.get_context_data"
+}

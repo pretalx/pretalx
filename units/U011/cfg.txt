@@ -1,0 +1,34 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+
+START → 1
+1   L39–43: self.event = event … if not require_name and can_save:   đúng → 2   sai → 3
+2   L44: self.fields["save"] = forms.BooleanField(   → 3
+3   L51–72: saving = "save" in self.fields and ( … options = self.instance.serializer_options o…   → 4
+4   L73: for serializer in self.serializers.values():   thoát vòng lặp → 11   lặp → 5
+5   L74: for name, field in serializer.option_fields(event).items():   thoát vòng lặp → 4   lặp → 6
+6   L75–76: saved = options.get(name) … if saved is not None and (   đúng → 7   sai → 8
+7   L79: field.initial = saved   → 8
+8   L80: if self.is_bound and serializer.identifier != posted_serializer:   sai → 10   đúng → 9
+9   L81: field.required = False   → 10
+10  L82–84: field_name = f"{serializer.identifier}_{name… … self.option_field_names.append((serializer.i…   → 5
+11  L86–94: self.live_table = table is not None … if table is None or self.is_bound:   đúng → 12   sai → 13
+12  L95: self.filterset = build_filterset(   → 13
+13  L98: if self.filterset:   đúng → 14   sai → 15
+14  L99–100: self.filterset.data = self.filter_data … self.filterset.apply_initials = self.from_li…   → 15
+15  L101–103: self.columns = self._get_columns() … self.columns_form = TablePreferencesForm(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L43→L44 (Đúng)
+  2. L43→L51 (Sai)
+  3. L73→L74 (lặp)
+  4. L73→L86 (thoát vòng lặp)
+  5. L74→L73 (thoát vòng lặp)
+  6. L74→L75 (lặp)
+  7. L76→L79 (Đúng)
+  8. L76→L80 (Sai)
+  9. L80→L81 (Đúng)
+  10. L80→L82 (Sai)
+  11. L94→L95 (Đúng)
+  12. L94→L98 (Sai)
+  13. L98→L101 (Sai)
+  14. L98→L99 (Đúng)

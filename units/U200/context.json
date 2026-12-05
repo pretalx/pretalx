@@ -1,0 +1,41 @@
+{
+  "uid": "U200",
+  "qualified_name": "validate_option_count",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/validators/question.py",
+  "short_file": "submission/validators/question.py",
+  "module_import": "pretalx.submission.validators.question",
+  "line_start": 31,
+  "line_end": 38,
+  "cc": 6,
+  "batch": "submission",
+  "signature": "def validate_option_count(value, min_number, max_number)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ValidationError",
+    "_",
+    "get_option_count_help_text",
+    "len",
+    "set",
+    "str",
+    "str(_('You selected {count} options.')).format"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_validators_question.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_validators_question_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U200_validate_option_count"
+}

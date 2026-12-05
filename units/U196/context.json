@@ -1,0 +1,50 @@
+{
+  "uid": "U196",
+  "qualified_name": "SubmissionInfoForm._configure_submission_types",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/forms/submission.py",
+  "short_file": "submission/interfaces/forms/submission.py",
+  "module_import": "pretalx.submission.interfaces.forms.submission",
+  "line_start": 139,
+  "line_end": 156,
+  "cc": 6,
+  "batch": "submission",
+  "signature": "def _configure_submission_types(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionInfoForm",
+    "bases": [
+      "CfPFormMixin",
+      "ReadOnlyFlag",
+      "RequestRequire",
+      "forms.ModelForm"
+    ],
+    "init_signature": "def __init__(self, event, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.submission.domain.submission import available_submission_types_for_submitter"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_bind_choice_field",
+    "_resolved_access_code",
+    "_submission_type_locked",
+    "event",
+    "fields",
+    "instance"
+  ],
+  "calls_made": [
+    "available_submission_types_for_submitter",
+    "self._bind_choice_field",
+    "self._submission_type_locked",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U196_SubmissionInfoForm._configure_submission_types"
+}

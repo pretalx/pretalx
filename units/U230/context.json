@@ -1,0 +1,37 @@
+{
+  "uid": "U230",
+  "qualified_name": "TablePreferencesForm._is_configurable",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/tables.py",
+  "short_file": "common/forms/tables.py",
+  "module_import": "pretalx.common.forms.tables",
+  "line_start": 92,
+  "line_end": 99,
+  "cc": 4,
+  "batch": "common_tables_forms",
+  "signature": "def _is_configurable(self, name, column)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TablePreferencesForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, table=None, export=False, selected=None, ordering=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "export",
+    "table"
+  ],
+  "calls_made": [
+    "getattr"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_tables_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U230_TablePreferencesForm._is_configurable"
+}

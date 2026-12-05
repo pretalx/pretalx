@@ -1,0 +1,50 @@
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 25, E = 35, V(G) = 12)
+
+START → 1
+1   L52–54: self.event = self.request.event … if access_code := request.GET.get("access_co…   đúng → 2   sai → 4
+2   L55–58: access_code = request.event.submitter_access… … if access_code and access_code.is_valid:   đúng → 3   sai → 4
+3   L59: request.access_code = access_code   → 4
+4   L60: if (   đúng → 5   sai → 6
+5   L64–65: messages.error(request, _("Proposals are clo… … return redirect(   → EXIT
+6   L68: if limit_message := submission_limit_message(request.event, request.user):   đúng → 7   sai → 8
+7   L69–70: messages.error(request, limit_message) … return redirect(request.event.urls.user_subm…   → EXIT
+8   L71: step = None   → 9
+9   L72: for step in request.event.cfp_flow.steps:   lặp → 10   thoát vòng lặp → 15
+10  L73: if not step.is_applicable(request):   đúng → 11   sai → 12
+11  L74: continue   → 9
+12  L75: if step.identifier == kwargs["step"]:   đúng → 13   sai → 14
+13  L76: break   → 15
+14  L77–78: step.is_before = True … step.resolved_url = step.get_step_url(reques…   → 9
+15  L79: if getattr(step, "is_before", False): # The current step URL is incorrect   đúng → 16   sai → 17
+16  L80: raise Http404   → EXIT
+17  L81–84: handler = getattr(step, request.method.lower… … if request.method == "POST" and (   đúng → 18   sai → 21
+18  L91–92: step.request = request … if not step.is_completed(request):   đúng → 19   sai → 20
+19  L94: return result   → EXIT
+20  L95: return self.done(   → EXIT
+21  L106: if request.method == "GET" or (   đúng → 22   sai → 23
+22  L109–111: if result and (csp_change := step.get_csp_up… … return result   → EXIT
+23  L112: return self.done(request)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L54→L55 (Đúng)
+  2. L54→L60 (Sai)
+  3. L58→L59 (Đúng)
+  4. L58→L60 (Sai)
+  5. L60→L64 (Đúng)
+  6. L60→L68 (Sai)
+  7. L68→L69 (Đúng)
+  8. L68→L71 (Sai)
+  9. L72→L73 (lặp)
+  10. L72→L79 (thoát vòng lặp)
+  11. L73→L74 (Đúng)
+  12. L73→L75 (Sai)
+  13. L75→L76 (Đúng)
+  14. L75→L77 (Sai)
+  15. L79→L80 (Đúng)
+  16. L79→L81 (Sai)
+  17. L84→L106 (Sai)
+  18. L84→L91 (Đúng)
+  19. L92→L94 (Đúng)
+  20. L92→L95 (Sai)
+  21. L106→L109 (Đúng)
+  22. L106→L112 (Sai)

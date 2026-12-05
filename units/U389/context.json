@@ -1,0 +1,54 @@
+{
+  "uid": "U389",
+  "qualified_name": "TalkSlot.frab_slug",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/schedule/models/slot.py",
+  "short_file": "schedule/models/slot.py",
+  "module_import": "pretalx.schedule.models.slot",
+  "line_start": 233,
+  "line_end": 241,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def frab_slug(self)",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlot",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "import re",
+    "import unicodedata"
+  ],
+  "module_symbols_referenced": {
+    "FRAB_SLUG_REGEX": "FRAB_SLUG_REGEX = re.compile(f\"[^{string.ascii_letters + string.digits + '-'}]\")",
+    "WHITESPACE_REGEX": "WHITESPACE_REGEX = re.compile('\\\\W+')"
+  },
+  "self_attributes_accessed": [
+    "event",
+    "id_suffix",
+    "submission"
+  ],
+  "calls_made": [
+    "re.sub",
+    "title.lower",
+    "title.strip",
+    "unicodedata.normalize",
+    "unicodedata.normalize('NFD', title).encode",
+    "unicodedata.normalize('NFD', title).encode('ASCII', 'ignore…"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_models_slot.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U389_TalkSlot.frab_slug"
+}

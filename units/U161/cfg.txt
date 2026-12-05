@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L677: if self.table_class and not hasattr(self, "_table_page_size"):   đúng → 2   sai → 3
+2   L678: return None   → EXIT
+3   L679: if saved_size := getattr(self, "_table_page_size", None):   đúng → 4   sai → 5
+4   L680: saved_size = self._clamp_page_size(saved_size)   → 5
+5   L681: return (   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L677→L678 (Đúng)
+  2. L677→L679 (Sai)
+  3. L679→L680 (Đúng)
+  4. L679→L681 (Sai)

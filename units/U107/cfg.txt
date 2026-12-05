@@ -1,0 +1,36 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 19, E = 25, V(G) = 8)
+
+START → 1
+1   L186–191: try: … if not table_name:   đúng → 2   sai → 3
+2   L192: return JsonResponse({"error": "table_name is required"}, status=400)   → EXIT
+3   L194–196: preferences = request.user.get_event_prefere… … if reset:   đúng → 4   sai → 5
+4   L197–198: preferences.clear(f"tables.{table_name}.colu… … preferences.clear(f"tables.{table_name}.orde…   → 16
+5   L200–203: columns = data.get("columns") … if columns is not None:   đúng → 6   sai → 9
+6   L204: if not isinstance(columns, list):   đúng → 7   sai → 8
+7   L205: return JsonResponse(   → EXIT
+8   L208: preferences.set(   → 9
+9   L212: if ordering is not None:   đúng → 10   sai → 15
+10  L213: if not isinstance(ordering, list):   đúng → 11   sai → 12
+11  L214: return JsonResponse(   → EXIT
+12  L217: if ordering:   đúng → 13   sai → 14
+13  L218: preferences.set(   → 15
+14  L222: preferences.clear(f"tables.{table_name}.ordering", commit=False)   → 15
+15  L224: preferences.save()   → 16
+16  L226: return JsonResponse({"success": True})   → EXIT
+17  L228–229: except json.JSONDecodeError: … return JsonResponse({"error": "Invalid JSON"…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L191→L192 (Đúng)
+  2. L191→L194 (Sai)
+  3. L196→L197 (Đúng)
+  4. L196→L200 (Sai)
+  5. L203→L204 (Đúng)
+  6. L203→L212 (Sai)
+  7. L204→L205 (Đúng)
+  8. L204→L208 (Sai)
+  9. L212→L213 (Đúng)
+  10. L212→L224 (Sai)
+  11. L213→L214 (Đúng)
+  12. L213→L217 (Sai)
+  13. L217→L218 (Đúng)
+  14. L217→L222 (Sai)

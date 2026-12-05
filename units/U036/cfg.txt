@@ -1,0 +1,35 @@
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 16, E = 23, V(G) = 9)
+
+START → 1
+1   L771–779: try: … if not submission_ids:   đúng → 2   sai → 3
+2   L780–781: self._scores_cache = {} … return   → EXIT
+3   L783–791: independent_ids = [cat.pk for cat in self.in… … if self.can_see_all_reviews:   sai → 12   đúng → 4
+4   L792: mapping = defaultdict(lambda: defaultdict(list))   → 5
+5   L793: for review in reviews:   lặp → 6   thoát vòng lặp → 9
+6   L794: for score in review.scores.all():   thoát vòng lặp → 5   lặp → 7
+7   L795: if score.category_id in independent_ids:   sai → 6   đúng → 8
+8   L796: mapping[review.submission_id][score.category_id].append(   → 6
+9   L800: aggregate = (   → 10
+10  L805: for submission_id, categories in mapping.items():   lặp → 11   thoát vòng lặp → EXIT
+11  L806: self._scores_cache[submission_id] = {   → 10
+12  L811: for review in reviews:   lặp → 13   thoát vòng lặp → EXIT
+13  L812: if review.user_id == self.request_user.pk:   sai → 12   đúng → 14
+14  L813: self._scores_cache[review.submission_id] = {   → 12
+
+Danh sách nhánh C2 cần phủ:
+  1. L779→L780 (Đúng)
+  2. L779→L783 (Sai)
+  3. L791→L792 (Đúng)
+  4. L791→L811 (Sai)
+  5. L793→L794 (lặp)
+  6. L793→L800 (thoát vòng lặp)
+  7. L794→L793 (thoát vòng lặp)
+  8. L794→L795 (lặp)
+  9. L795→L794 (Sai)
+  10. L795→L796 (Đúng)
+  11. L805→L806 (lặp)
+  12. L805→thoát hàm (thoát vòng lặp)
+  13. L811→L812 (lặp)
+  14. L811→thoát hàm (thoát vòng lặp)
+  15. L812→L811 (Sai)
+  16. L812→L813 (Đúng)

@@ -1,0 +1,77 @@
+{
+  "uid": "U091",
+  "qualified_name": "PretalxTable._set_columns",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "line_start": 385,
+  "line_end": 413,
+  "cc": 11,
+  "batch": "common_tables_forms",
+  "blackbox": {
+    "total": 7,
+    "passed": 7,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U091-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U091-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U091-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U091-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U091-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U091-BB-06",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U091-BB-07",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 12,
+    "edges": 15,
+    "vg": 5,
+    "c2_branches_covered": 8,
+    "c2_branches_total": 8,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U091_PretalxTable._set_columns/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U091_PretalxTable._set_columns/README.md"
+  }
+}

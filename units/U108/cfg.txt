@@ -1,0 +1,32 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 17, E = 22, V(G) = 7)
+
+START → 1
+1   L60–65: restricted_reviewer = ( … if restricted_reviewer and can_view_speaker_…   đúng → 2   sai → 3
+2   L66: queryset = event.questions(manager="all_objects").filter(   → 12
+3   L70: elif restricted_reviewer:   đúng → 4   sai → 5
+4   L72: queryset = event.questions.filter(is_public=True)   → 12
+5   L73: elif user.has_perm("submission.update_question", event):   đúng → 6   sai → 7
+6   L75: queryset = event.questions(manager="all_objects").all()   → 12
+7   L76: elif user.has_perm("submission.orga_list_question", event):   đúng → 8   sai → 9
+8   L79: queryset = event.questions(manager="all_objects").all()   → 12
+9   L80: elif user.has_perm("submission.list_question", event):   đúng → 10   sai → 11
+10  L82: queryset = event.questions.filter(is_public=True)   → 12
+11  L84: return event.questions.none()   → EXIT
+12  L86: if user.is_anonymous:   đúng → 13   sai → 14
+13  L87: team_filter = Q(limit_teams__isnull=True)   → 15
+14  L89: team_filter = Q(limit_teams__isnull=True) | Q(limit_teams__in=user.teams.all())   → 15
+15  L90: return queryset.filter(team_filter).select_related("event", "event__cfp").distinct()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L65→L66 (Đúng)
+  2. L65→L70 (Sai)
+  3. L70→L72 (Đúng)
+  4. L70→L73 (Sai)
+  5. L73→L75 (Đúng)
+  6. L73→L76 (Sai)
+  7. L76→L79 (Đúng)
+  8. L76→L80 (Sai)
+  9. L80→L82 (Đúng)
+  10. L80→L84 (Sai)
+  11. L86→L87 (Đúng)
+  12. L86→L89 (Sai)

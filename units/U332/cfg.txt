@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L146: if hasattr(value, "color"):   đúng → 2   sai → 3
+2   L147: return str(value)   → EXIT
+3   L148: return value   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L146→L147 (Đúng)
+  2. L146→L148 (Sai)

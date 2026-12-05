@@ -1,0 +1,69 @@
+{
+  "uid": "U318",
+  "qualified_name": "ScheduleViewSet.release",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/schedule.py",
+  "short_file": "api/views/schedule.py",
+  "module_import": "pretalx.api.views.schedule",
+  "line_start": 174,
+  "line_end": 198,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def release(self, request, event)",
+  "decorators": [
+    "extend_schema(summary='Release a new schedule version', description='Freezes the current Work-in-Progress (WIP) schedule, creating a new named version. This makes the WIP schedule available under the given version name and creates a new empty WIP schedule.', request=ScheduleReleaseSerializer, responses={201: OpenApiResponse(description='Schedule released successfully.', response=ScheduleSerializer), 400: OpenApiResponse(description='Invalid data provided (e.g., version name already exists).'), 403: OpenApiResponse(description='Permission denied.')})",
+    "action(detail=False, methods=['POST'])"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleViewSet",
+    "bases": [
+      "PretalxViewSetMixin",
+      "viewsets.ReadOnlyModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.api.documentation import OpenApiResponse",
+    "from pretalx.api.documentation import extend_schema",
+    "from pretalx.api.serializers.schedule import ScheduleReleaseSerializer",
+    "from pretalx.api.serializers.schedule import ScheduleSerializer",
+    "from pretalx.schedule.domain.release import ScheduleReleaseError",
+    "from pretalx.schedule.domain.release import freeze_schedule",
+    "from rest_framework import status",
+    "from rest_framework.decorators import action",
+    "from rest_framework.exceptions import ValidationError",
+    "from rest_framework.response import Response"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_serializer",
+    "get_serializer_context"
+  ],
+  "calls_made": [
+    "OpenApiResponse",
+    "Response",
+    "ScheduleSerializer",
+    "ValidationError",
+    "_",
+    "action",
+    "extend_schema",
+    "freeze_schedule",
+    "self.get_serializer",
+    "self.get_serializer_context",
+    "serializer.is_valid",
+    "serializer.validated_data.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_schedule.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U318_ScheduleViewSet.release"
+}

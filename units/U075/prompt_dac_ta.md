@@ -1,0 +1,153 @@
+# 1. NHIỆM VỤ
+
+Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **một hàm hoặc phương thức Python** (gọi là **unit**) ở mục 3 và viết **bảng đặc tả hành vi** cho unit đó.
+
+- Dự án: **pretalx** (hệ thống quản lý hội nghị viết bằng Python và Django).
+- Dự án không có sẵn tài liệu mô tả chi tiết cho từng hàm. Bạn cần đọc mã nguồn để rút ra **unit làm gì** (với đầu vào nào thì cho ra kết quả nào), **không** kể lại từng câu lệnh bên trong.
+
+---
+
+# 2. KHÁI NIỆM VÀ QUY ƯỚC
+
+- **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
+- **Đầu vào (Input)**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Đầu vào không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
+  - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
+  - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
+  - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
+  - `cấu hình`: thiết lập hoặc cờ bật/tắt tính năng của sự kiện.
+  - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
+  - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
+- **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
+- **Đầu ra (Output)**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Đầu vào, gồm:
+  - Giá trị hàm trả về.
+  - Lỗi (ngoại lệ) được ném ra (ghi rõ tên lỗi, ví dụ `ValidationError`, `Http404`, `KeyError`).
+  - Thay đổi dữ liệu bên ngoài (ghi vào cơ sở dữ liệu, sửa thuộc tính, gửi email).
+- **Thứ tự ưu tiên**: các dòng trong bảng Đầu ra phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
+- **Ký hiệu thống nhất**:
+  - `"rỗng"`: các giá trị mang nghĩa trống hoặc sai giống nhau khi unit kiểm tra (`None`, `""`, `[]`, `0`).
+  - `"—"`: không áp dụng hoặc không cần tách thêm.
+  - Rút gọn thông báo dài bằng `"…"` khi phần sau không làm đổi kết quả phân biệt.
+
+---
+
+# 3. ĐẦU VÀO
+
+## 3.1. Thông tin unit
+- Mã unit: `U075`
+- Tên unit: `log_initial`
+- Loại: `hàm`
+- Vị trí: `src/pretalx/common/text/console.py`, dòng `91`–`136` · Độ phức tạp (CC): `12`
+
+## 3.2. Mã nguồn unit (giữ nguyên số dòng)
+```python
+  91 | def log_initial():
+  92 |     with suppress(Exception):  # geteuid is not available on all OS
+  93 |         if os.geteuid() == 0:
+  94 |             print_line("You are running pretalx as root, why?", bold=True)
+  95 | 
+  96 |     if not getattr(settings, "CONFIG_FILES", None):
+  97 |         # We are running with weird/test settings, skip output
+  98 |         return
+  99 | 
+ 100 |     db_settings = settings.DATABASES.get("default") or {}
+ 101 |     db_backend = db_settings.get("ENGINE", "").rsplit(".")[-1]
+ 102 |     # Lines is a list of (text, bold)
+ 103 |     lines = [
+ 104 |         (f"pretalx v{__version__}", True),
+ 105 |         (f"Settings:  {', '.join(str(path) for path in settings.CONFIG_FILES)}", False),
+ 106 |         (f"Database:  {db_settings.get('NAME')} ({db_backend})", False),
+ 107 |         (f"Logging:   {settings.LOG_DIR}", False),
+ 108 |         (f"Python:    {executable}", False),
+ 109 |         (f"Source:    {Path(__file__).parent.parent.parent}", False),
+ 110 |     ]
+ 111 |     if settings.PLUGINS:
+ 112 |         plugin_lines = textwrap.wrap(", ".join(settings.PLUGINS), width=92)
+ 113 |         lines.append((f"Plugins:   {plugin_lines[0]}", False))
+ 114 |         lines += [(" " * 11 + line, False) for line in plugin_lines[1:]]
+ 115 |     if settings.DEBUG:
+ 116 |         lines += [("DEVELOPMENT MODE, DO NOT USE IN PRODUCTION!", True)]
+ 117 |     image = """
+ 118 | ┏━━━━━━━━━━┓
+ 119 | ┃  ┌─·──╮  ┃
+ 120 | ┃  │  O │  ┃
+ 121 | ┃  │ ┌──╯  ┃
+ 122 | ┃  └─┘     ┃
+ 123 | ┗━━━┯━┯━━━━┛
+ 124 |     ╰─╯
+ 125 |     """.strip().split("\n")
+ 126 |     img_width = len(image[0])
+ 127 |     image[-1] += " " * (img_width - len(image[-1]))
+ 128 |     image += [" " * img_width for _ in repeat(None, (len(lines) - len(image)))]
+ 129 | 
+ 130 |     lines = [(f"{image[no]}  {line[0]}", line[1]) for no, line in enumerate(lines)]
+ 131 | 
+ 132 |     size = max(len(line[0]) for line in lines) + 4
+ 133 |     start_box(size)
+ 134 |     for line in lines:
+ 135 |         print_line(line[0], box=True, bold=line[1], size=size)
+ 136 |     end_box(size)
+```
+
+## 3.3. Ngữ cảnh liên quan đã trích lọc tự động
+- Chữ ký: `def log_initial()`
+- Đường dẫn import: `pretalx.common.text.console`
+- Hàm/phương thức được gọi: `', '.join`, `'\n┏━━━━━━━━━━┓\n┃ ┌─·──╮ ┃\n┃ │ O │ ┃\n┃ │ ┌──╯ ┃\n┃ └─┘ ┃…`, `Path`, `db_settings.get`, `db_settings.get('ENGINE', '').rsplit`, `end_box`, `enumerate`, `getattr`, `len`, `lines.append`, `max`, `os.geteuid`, `print_line`, `repeat`, `settings.DATABASES.get`, `start_box`, `str`, `suppress`, `textwrap.wrap`
+- Import liên quan trực tiếp trong tệp nguồn:
+  - `from contextlib import suppress`
+  - `from django.conf import settings`
+  - `from itertools import repeat`
+  - `from pathlib import Path`
+  - `from pretalx import __version__`
+  - `from sys import executable`
+  - `import os`
+  - `import textwrap`
+
+---
+
+# 4. YÊU CẦU ĐỐI VỚI ĐẶC TẢ
+
+1. Mô tả **unit làm gì**, tuyệt đối **không** nhắc tới số dòng lệnh, tên biến tạm bên trong hàm, hay câu lệnh `if`/`else`.
+2. Liệt kê **đầy đủ** mọi dữ liệu unit đọc vào trong bảng **Input**, không bỏ sót dữ liệu lấy từ `self`, `DB`, `cấu hình` hay `môi trường`.
+3. Mỗi dòng ở bảng **Output** phải rõ điều kiện và rõ kết quả; không viết chung chung như *"xử lý bình thường"* hay *"tùy trường hợp"*.
+4. Nếu khi đọc mã phát hiện **điểm bất thường nghi ngờ có lỗi** (ví dụ: không kiểm tra giá trị `None`, có thể văng lỗi `KeyError`/`TypeError`, hoặc xử lý trái với thông báo mô tả), ghi rõ vào mục **Ghi chú**.
+5. Viết tiếng Việt rõ ràng, mạch lạc; giữ nguyên tên biến/trường/lỗi của Python trong cặp dấu `` `...` ``.
+
+---
+
+# 5. CÁC BƯỚC THỰC HIỆN
+
+1. Đọc chữ ký hàm, toàn bộ mã nguồn ở mục 3.2 và ngữ cảnh ở mục 3.3.
+2. Ghi lại mọi nguồn dữ liệu unit đọc vào để lập bảng **Input** và chia rõ miền giá trị của từng nguồn.
+3. Lần theo logic từ trên xuống dưới để lập bảng **Output** gồm từng điều kiện và kết quả tương ứng theo đúng thứ tự ưu tiên.
+4. Kiểm tra lại xem còn tổ hợp đầu vào nào bị sót hoặc trùng lặp không; ghi các lưu ý hoặc lỗi nghi ngờ vào mục **Ghi chú**.
+
+---
+
+# 6. KẾT QUẢ CẦN TRẢ VỀ
+
+Trình bày đúng mẫu sau:
+
+### U075 `log_initial`
+`common/text/console.py:91-136` · hàm · CC 12
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+**Output**: <kiểu trả về hoặc mô tả ngắn>
+
+| Điều kiện | Kết quả |
+|---|---|
+| ... | ... |
+
+**Ghi chú** (chỉ ghi nếu có điểm bất thường / điều kiện đầu vào bắt buộc / tác dụng phụ):
+- ...
+
+---
+
+# 7. LƯU Ý
+
+- Chỉ suy luận từ mã nguồn và ngữ cảnh được cấp ở mục 3; không tự đoán thêm chức năng không có trong mã.
+- Không tham khảo hoặc nhắc tới bộ test có sẵn của dự án (`src/tests/`).

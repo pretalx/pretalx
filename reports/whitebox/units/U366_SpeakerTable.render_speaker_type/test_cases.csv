@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U366-WB-01,U366,SpeakerTable.render_speaker_type,test_orga_tables_speaker_units.py,test_speaker_table_render_speaker_type[False-Self-managed],L319→L321 (Sai),is_managed=False,expected='Self-managed' | assert str(table.render_speaker_type(record)) == expected,Pass
+U366-WB-02,U366,SpeakerTable.render_speaker_type,test_orga_tables_speaker_units.py,test_speaker_table_render_speaker_type[True-Managed],L319→L320 (Đúng),is_managed=True,expected='Managed' | assert str(table.render_speaker_type(record)) == expected,Pass

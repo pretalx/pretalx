@@ -1,0 +1,45 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 24, E = 32, V(G) = 10)
+
+START → 1
+1   L313: if not self.event:   đúng → 2   sai → 3
+2   L314: return self.queryset   → EXIT
+3   L316: if self.is_orga:   đúng → 4   sai → 5
+4   L317: queryset = TalkSlot.objects.filter(schedule__event=self.event)   → 6
+5   L319: queryset = public_talk_slots(self.event)   → 6
+6   L320–326: queryset = queryset.select_related("room", "… … if self.action == "list":   sai → 11   đúng → 7
+7   L327–328: submission_qs = Submission.objects.all() … if not submission_expanded:   đúng → 8   sai → 9
+8   L329: submission_qs = submission_qs.only(   → 10
+9   L333: submission_qs = submission_qs.select_related(   → 10
+10  L336: queryset = queryset.prefetch_related(   → 12
+11  L342: queryset = queryset.select_related(   → 12
+12  L350: if submission_expanded:   đúng → 13   sai → 14
+13  L351: queryset = queryset.prefetch_related(   → 14
+14  L356: if fields := self.check_expanded_fields(   đúng → 15   sai → 18
+15  L359–360: fields = [f.replace(".", "__") for f in fiel… … if self.action == "list":   đúng → 16   sai → 17
+16  L361: queryset = queryset.prefetch_related(*fields)   → 18
+17  L363: queryset = queryset.select_related(*fields)   → 18
+18  L365: if self.action != "list":   đúng → 19   sai → 20
+19  L366: return queryset   → EXIT
+20  L371–376: filter_params = self.filterset_class.get_fie… … if not is_any_filter_active:   đúng → 21   sai → 22
+21  L377: queryset = queryset.filter(schedule=self.event.current_schedule)   → 22
+22  L379: return queryset   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L313→L314 (Đúng)
+  2. L313→L316 (Sai)
+  3. L316→L317 (Đúng)
+  4. L316→L319 (Sai)
+  5. L326→L327 (Đúng)
+  6. L326→L342 (Sai)
+  7. L328→L329 (Đúng)
+  8. L328→L333 (Sai)
+  9. L350→L351 (Đúng)
+  10. L350→L356 (Sai)
+  11. L356→L359 (Đúng)
+  12. L356→L365 (Sai)
+  13. L360→L361 (Đúng)
+  14. L360→L363 (Sai)
+  15. L365→L366 (Đúng)
+  16. L365→L371 (Sai)
+  17. L376→L377 (Đúng)
+  18. L376→L379 (Sai)

@@ -1,0 +1,95 @@
+{
+  "uid": "U008",
+  "qualified_name": "SubmissionContent.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "short_file": "orga/views/submission.py",
+  "module_import": "pretalx.orga.views.submission",
+  "line_start": 675,
+  "line_end": 746,
+  "cc": 26,
+  "batch": "orga_a",
+  "signature": "def form_valid(self, form)",
+  "decorators": [
+    "transaction.atomic()"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmissionContent",
+    "bases": [
+      "ReviewerSubmissionFilter",
+      "SubmissionViewMixin",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from pretalx.common.exceptions import SendMailException",
+    "from pretalx.common.exceptions import SubmissionError",
+    "from pretalx.common.forms import save_related_formset",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.common.text.serialize import json_roundtrip",
+    "from pretalx.submission.domain.submission import create_submission",
+    "from pretalx.submission.domain.submission import set_wip_slot",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "_formset",
+    "_questions_form",
+    "args",
+    "form_invalid",
+    "get",
+    "get_success_url",
+    "kwargs",
+    "messages",
+    "new_speaker_form",
+    "object",
+    "permission_action",
+    "request"
+  ],
+  "calls_made": [
+    "Submission.objects.get",
+    "create_submission",
+    "form.cleaned_data.get",
+    "form.has_changed",
+    "form.instance.get_instance_data",
+    "form.instance.log_action",
+    "form.scheduling_kwargs",
+    "json_roundtrip",
+    "messages.error",
+    "messages.success",
+    "old_submission.get_instance_data",
+    "redirect",
+    "save_related_formset",
+    "self._formset.has_changed",
+    "self._formset.is_valid",
+    "self._questions_form.has_changed",
+    "self._questions_form.is_valid",
+    "self._questions_form.save",
+    "self._questions_form.serialize_answers",
+    "self.form_invalid",
+    "self.get",
+    "self.get_success_url",
+    "self.messages.get",
+    "set_wip_slot",
+    "speaker_form.add_speaker_to",
+    "speaker_form.is_valid",
+    "str",
+    "super",
+    "super().form_valid",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U008_SubmissionContent.form_valid"
+}

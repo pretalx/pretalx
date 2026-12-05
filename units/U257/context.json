@@ -1,0 +1,28 @@
+{
+  "uid": "U257",
+  "qualified_name": "version_prefix",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/views/widget.py",
+  "short_file": "agenda/views/widget.py",
+  "module_import": "pretalx.agenda.views.widget",
+  "line_start": 65,
+  "line_end": 71,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def version_prefix(request, event, version=None)",
+  "decorators": [],
+  "docstring": "On non-versioned pages, we want cache-invalidation on schedule\nrelease.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_widget_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U257_version_prefix"
+}

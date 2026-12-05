@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L331–332: extra_class, extra_attrs = self._get_attrs(a… … if label:   đúng → 2   sai → 3
+2   L333: css_class = f"btn btn-sm btn-{action['color']}{extra_class}"   → 4
+3   L335: css_class = f"table-action{extra_class}"   → 4
+4   L336–338: title = action.get("title") … if title:   đúng → 5   sai → 8
+5   L339–340: title = escape(title) … if label:   đúng → 6   sai → 7
+6   L341: title_attrs = f' title="{title}"'   → 8
+7   L343: title_attrs = (   → 8
+8   L347–348: inner = get_icon(action["icon"]) if action.g… … if label:   sai → 10   đúng → 9
+9   L349: inner += escape(label)   → 10
+10  L351–352: attrs = f'class="{escape(css_class)}"{title_… … if url is None:   đúng → 11   sai → 12
+11  L353: return f'<button type="button" {attrs}>{inner}</button>'   → EXIT
+12  L354: return f'<a href="{escape(url)}" {attrs}>{inner}</a>'   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L332→L333 (Đúng)
+  2. L332→L335 (Sai)
+  3. L338→L339 (Đúng)
+  4. L338→L347 (Sai)
+  5. L340→L341 (Đúng)
+  6. L340→L343 (Sai)
+  7. L348→L349 (Đúng)
+  8. L348→L351 (Sai)
+  9. L352→L353 (Đúng)
+  10. L352→L354 (Sai)

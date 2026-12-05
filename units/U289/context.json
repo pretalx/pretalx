@@ -1,0 +1,44 @@
+{
+  "uid": "U289",
+  "qualified_name": "QuestionView.get_generic_title",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 279,
+  "line_end": 287,
+  "cc": 3,
+  "batch": "orga_b",
+  "signature": "def get_generic_title(self, instance=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionView",
+    "bases": [
+      "OrderActionMixin",
+      "OrgaCRUDView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.common.text.phrases import phrases"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action"
+  ],
+  "calls_made": [
+    "_"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U289_QuestionView.get_generic_title"
+}

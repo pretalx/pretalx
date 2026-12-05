@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U383-WB-01,U383,ProfilePictureMixin.avatar_url,test_person_models_picture_units.py,test_avatar_url_returns_none_without_profile_picture,L49→thoát hàm (Sai),Kịch bản dựng trong test: returns none without profile picture,assert subject.avatar_url is None,Pass
+U383-WB-02,U383,ProfilePictureMixin.avatar_url,test_person_models_picture_units.py,test_avatar_url_returns_picture_url_when_present,L49→L50 (Đúng),Kịch bản dựng trong test: returns picture url when present,"assert subject.avatar_url == ""/media/avatars/7.png""",Pass

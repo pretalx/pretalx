@@ -1,0 +1,48 @@
+{
+  "uid": "U158",
+  "qualified_name": "datetimerange",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/templatetags/datetimerange.py",
+  "short_file": "common/templatetags/datetimerange.py",
+  "module_import": "pretalx.common.templatetags.datetimerange",
+  "line_start": 49,
+  "line_end": 74,
+  "cc": 7,
+  "batch": "common_misc",
+  "signature": "def datetimerange(start: datetime, end: datetime)",
+  "decorators": [
+    "register.filter()"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from datetime import datetime",
+    "from django.template.defaultfilters import date as date_filter",
+    "from django.utils.html import format_html",
+    "from django.utils.timezone import get_current_timezone"
+  ],
+  "module_symbols_referenced": {
+    "register": "register = template.Library()"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "date_filter",
+    "end.astimezone",
+    "format_html",
+    "get_current_timezone",
+    "register.filter",
+    "render_time",
+    "start.astimezone"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_datetimerange.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tt_datetimerange_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U158_datetimerange"
+}

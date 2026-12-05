@@ -1,0 +1,36 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 19, E = 25, V(G) = 8)
+
+START → 1
+1   L410: if not self.tag_form.is_valid():   đúng → 2   sai → 3
+2   L411–412: messages.error(request, phrases.base.error_s… … return self.get(request, *args, **kwargs)   → EXIT
+3   L414–422: tags = self.tag_form.cleaned_data["tags"] … if not submission_codes:   đúng → 4   sai → 5
+4   L423–424: messages.warning(request, _("No proposals we… … return self.get(request, *args, **kwargs)   → EXIT
+5   L426–427: submissions = self.submissions.filter(code__… … count = 0   → 6
+6   L428: for submission in submissions:   thoát vòng lặp → 11   lặp → 7
+7   L429: if action == "add":   đúng → 8   sai → 9
+8   L430: submission.tags.add(*tags)   → 10
+9   L432: submission.tags.remove(*tags)   → 10
+10  L433: count += 1   → 6
+11  L435: if count:   đúng → 12   sai → 15
+12  L436: if action == "add":   đúng → 13   sai → 14
+13  L437: messages.success(   → 15
+14  L441: messages.success(   → 15
+15  L447–448: next_url = get_next_url(request) … if next_url:   đúng → 16   sai → 17
+16  L449: return redirect(next_url)   → EXIT
+17  L450: return self.get(request, *args, **kwargs)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L410→L411 (Đúng)
+  2. L410→L414 (Sai)
+  3. L422→L423 (Đúng)
+  4. L422→L426 (Sai)
+  5. L428→L429 (lặp)
+  6. L428→L435 (thoát vòng lặp)
+  7. L429→L430 (Đúng)
+  8. L429→L432 (Sai)
+  9. L435→L436 (Đúng)
+  10. L435→L447 (Sai)
+  11. L436→L437 (Đúng)
+  12. L436→L441 (Sai)
+  13. L448→L449 (Đúng)
+  14. L448→L450 (Sai)

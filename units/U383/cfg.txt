@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L49: if self.profile_picture_id:   đúng → 2   sai → EXIT
+2   L50: return self.profile_picture.avatar_url   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L49→L50 (Đúng)
+  2. L49→thoát hàm (Sai)

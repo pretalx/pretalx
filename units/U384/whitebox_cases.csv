@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U384-WB-01,U384,validate_username,test_person_models_user_units.py,test_validate_username_accepts_plain_text_and_single_angle_brackets[Alice <Bob>],L68→thoát hàm (Sai),username='Alice <Bob>',Không ném ngoại lệ (test không có assert: chạy hết là đạt),Pass
+U384-WB-02,U384,validate_username,test_person_models_user_units.py,test_validate_username_rejects_html_or_markdown,L68→L69 (Đúng),Kịch bản dựng trong test: rejects html or markdown,ném ValidationError,Pass

@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L450: ctx = super().get_context_data(**kwargs)   → 2
+2   L451: for name in ("action_text", "action_title", "action_object_name"):   lặp → 3   thoát vòng lặp → 4
+3   L452–453: value = getattr(self, name) … ctx[name] = value() if callable(value) else …   → 2
+4   L454–458: ctx["submit_buttons_extra"] = [self.get_back… … return ctx   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L451→L452 (lặp)
+  2. L451→L454 (thoát vòng lặp)

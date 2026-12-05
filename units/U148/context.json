@@ -1,0 +1,52 @@
+{
+  "uid": "U148",
+  "qualified_name": "SpeakerView.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/agenda/views/speaker.py",
+  "short_file": "agenda/views/speaker.py",
+  "module_import": "pretalx.agenda.views.speaker",
+  "line_start": 72,
+  "line_end": 98,
+  "cc": 7,
+  "batch": "cfp_agenda_person",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerView",
+    "bases": [
+      "PermissionRequired",
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django_context_decorator import context",
+    "from pretalx.submission.domain.queries.question import public_answers_for_speaker",
+    "from pretalx.submission.domain.queries.submission import signed_up_submission_codes",
+    "from pretalx.submission.models import QuestionVariant"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request",
+    "speaker"
+  ],
+  "calls_made": [
+    "icon_answers.append",
+    "len",
+    "long_answers.append",
+    "public_answers_for_speaker",
+    "short_answers.append",
+    "signed_up_submission_codes",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U148_SpeakerView.get_context_data"
+}

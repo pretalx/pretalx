@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L57–60: number = self.validate_number(number) … if not objects and number > 1:   đúng → 2   sai → 3
+2   L61: raise EmptyPage(self.error_messages["no_results"])   → EXIT
+3   L62–63: has_next = len(objects) > self.per_page … return self._get_page(objects[: self.per_pag…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L60→L61 (Đúng)
+  2. L60→L62 (Sai)

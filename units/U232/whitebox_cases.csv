@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U232-WB-01,U232,drop_sensitive_keys,test_common_models_mixins_units.py,test_drop_sensitive_keys_recursively_strips_sensitive_dict_keys,L30→L31 (Đúng); L30→L36 (Sai),Kịch bản dựng trong test: recursively strips sensitive dict keys,"assert drop_sensitive_keys(payload) == { ""name"": ""Alice"", ""nested"": {""role"": ""speaker""}, ""tags"": [""a"", ""b""], }",Pass

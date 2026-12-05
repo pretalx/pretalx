@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U311-WB-01,U311,event_uses_feedback,test_agenda_rules_units.py,test_event_uses_feedback_flag_branches[feedback-disabled],event = Đúng,flag_value=False,"expected=False | assert event_uses_feedback(None, event) is expected",Pass
+U311-WB-02,U311,event_uses_feedback,test_agenda_rules_units.py,test_event_uses_feedback_returns_false_without_event,event = Sai,Kịch bản dựng trong test: returns false without event,"assert not event_uses_feedback(None, None)",Pass

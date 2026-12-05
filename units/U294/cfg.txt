@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 4, E = 3, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L551–558: try: … messages.success(self.request, _("The room h…   → EXIT
+2   L555–556: except ValidationError: … messages.error(self.request, ROOM_IN_USE_ERR…   → EXIT
+
+## 3. Bảng điều kiện (thay cho C2)
+
+Lý do không có nhánh: quyết định duy nhất là khớp `except`; coverage.py không coi `try/except` là nhánh.
+
+| # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
+|---:|---|---|---|---|
+| 1 | `except ValidationError` (L555) | except | khớp: U294-WB-01 | không khớp: **chưa phủ** |

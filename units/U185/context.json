@@ -1,0 +1,38 @@
+{
+  "uid": "U185",
+  "qualified_name": "LogMixin.delete",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/models/mixins.py",
+  "short_file": "common/models/mixins.py",
+  "module_import": "pretalx.common.models.mixins",
+  "line_start": 181,
+  "line_end": 192,
+  "cc": 6,
+  "batch": "common_misc",
+  "signature": "def delete(self, *args, log_kwargs=None, skip_log=False, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "LogMixin",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "log_parent",
+    "log_prefix"
+  ],
+  "calls_made": [
+    "getattr",
+    "parent.log_action",
+    "super",
+    "super().delete"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U185_LogMixin.delete"
+}

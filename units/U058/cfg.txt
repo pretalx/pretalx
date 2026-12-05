@@ -1,0 +1,45 @@
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 24, E = 31, V(G) = 10)
+
+START → 1
+1   L43: from i18nfield.strings import LazyI18nString, override # noqa: PLC0415 -- slow import
+2   L45: if not options:   đúng → 3   sai → 4
+3   L46: return   → EXIT
+4   L48: if replace:   đúng → 5   sai → 9
+5   L49–51: with transaction.atomic(): … question.options.all().delete()   → 6
+6   L52: for index, option in enumerate(options):   lặp → 7   thoát vòng lặp → 8
+7   L53: question.options.create(answer=option, position=index + 1)   → 6
+8   L54: return   → EXIT
+9   L56–58: existing_options = question.options.all() … if use_i18n:   đúng → 10   sai → 11
+10  L59: existing_by_key = {str(opt.answer): opt for opt in existing_options}   → 12
+11  L62–64: with override(question.event.locale): … options = [str(opt) for opt in options]   → 12
+12  L66–67: new_option_data = [] … changed_options = []   → 13
+13  L68: for index, option in enumerate(options):   lặp → 14   thoát vòng lặp → 18
+14  L69–70: key = str(option) … if key not in existing_by_key:   đúng → 15   sai → 16
+15  L71: new_option_data.append((option, index + 1))   → 13
+16  L73–74: existing_option = existing_by_key[key] … if existing_option.position != index + 1:   sai → 13   đúng → 17
+17  L75–76: existing_option.position = index + 1 … changed_options.append(existing_option)   → 13
+18  L78–79: new_options = [] … if new_option_data:   đúng → 19   sai → 22
+19  L80: codes = AnswerOption.generate_unique_codes(   → 20
+20  L83: for (option, position), code in zip(new_option_data, codes, strict=False):   lặp → 21   thoát vòng lặp → 22
+21  L84: new_options.append(   → 20
+22  L89–90: AnswerOption.objects.bulk_create(new_options) … AnswerOption.objects.bulk_update(changed_opt…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L45→L46 (Đúng)
+  2. L45→L48 (Sai)
+  3. L48→L49 (Đúng)
+  4. L48→L56 (Sai)
+  5. L52→L53 (lặp)
+  6. L52→L54 (thoát vòng lặp)
+  7. L58→L59 (Đúng)
+  8. L58→L62 (Sai)
+  9. L68→L69 (lặp)
+  10. L68→L78 (thoát vòng lặp)
+  11. L70→L71 (Đúng)
+  12. L70→L73 (Sai)
+  13. L74→L68 (Sai)
+  14. L74→L75 (Đúng)
+  15. L79→L80 (Đúng)
+  16. L79→L89 (Sai)
+  17. L83→L84 (lặp)
+  18. L83→L89 (thoát vòng lặp)

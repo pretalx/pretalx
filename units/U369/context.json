@@ -1,0 +1,57 @@
+{
+  "uid": "U369",
+  "qualified_name": "CfPTextDetail.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/cfp.py",
+  "short_file": "orga/views/cfp.py",
+  "module_import": "pretalx.orga.views.cfp",
+  "line_start": 158,
+  "line_end": 179,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def form_valid(self, form)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "CfPTextDetail",
+    "bases": [
+      "PermissionRequired",
+      "UpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from pretalx.common.log import log_settings_changes",
+    "from pretalx.common.text.phrases import phrases"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "form_invalid",
+    "object",
+    "request",
+    "sform"
+  ],
+  "calls_made": [
+    "log_settings_changes",
+    "messages.error",
+    "messages.success",
+    "self.form_invalid",
+    "self.sform.is_valid",
+    "self.sform.save",
+    "super",
+    "super().form_valid"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U369_CfPTextDetail.form_valid"
+}

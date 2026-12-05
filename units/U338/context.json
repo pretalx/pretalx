@@ -1,0 +1,35 @@
+{
+  "uid": "U338",
+  "qualified_name": "BooleanFilter.get_pills",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/filters.py",
+  "short_file": "common/tables/filters.py",
+  "module_import": "pretalx.common.tables.filters",
+  "line_start": 403,
+  "line_end": 404,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def get_pills(self, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "BooleanFilter",
+    "bases": [
+      "SegmentedChoiceFilter"
+    ],
+    "init_signature": "def __init__(self, *, yes_label=None, no_label=None, any_label=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "super",
+    "super().get_pills"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U338_BooleanFilter.get_pills"
+}

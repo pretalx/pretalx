@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L25: if not email and not name:   đúng → 2   sai → 3
+2   L26: raise ValueError("create_speaker_profile() requires an email or a name")   → EXIT
+3   L27–41: profile = SpeakerProfile( … return profile   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L25→L26 (Đúng)
+  2. L25→L27 (Sai)

@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 13, V(G) = 4)
+
+START → 1
+1   L329–331: cleaned_data = super().clean() … selected_scores = []   → 2
+2   L332: for category in self.categories:   lặp → 3   thoát vòng lặp → 7
+3   L333–335: key = f"score_{category.id}" … if score not in ("", "-", None):   đúng → 4   sai → 5
+4   L336: selected_scores.append(score)   → 5
+5   L337: if score == "-":   sai → 2   đúng → 6
+6   L338: cleaned_data[key] = ""   → 2
+7   L340–341: try: … validate_review_scores_present(self.event, s…   → 9
+8   L342–343: except ValidationError as exc: … self.add_error(None, exc)   → 9
+9   L345: return cleaned_data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L332→L333 (lặp)
+  2. L332→L340 (thoát vòng lặp)
+  3. L335→L336 (Đúng)
+  4. L335→L337 (Sai)
+  5. L337→L332 (Sai)
+  6. L337→L338 (Đúng)

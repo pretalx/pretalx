@@ -1,0 +1,33 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 16, E = 22, V(G) = 8)
+
+START → 1
+1   L18–25: warnings = [] … if exclude_team is not None:   đúng → 2   sai → 3
+2   L26: qs = qs.exclude(pk=exclude_team.pk)   → 3
+3   L27–28: teams = list(qs) # Prevent knock-on queries … if not [t for t in teams if t.can_change_tea…   đúng → 4   sai → 5
+4   L29: raise ValidationError(   → EXIT
+5   L34: if not [t for t in teams if t.can_create_events]:   đúng → 6   sai → 7
+6   L35: warnings.append(   → 7
+7   L41: if not [t for t in teams if t.can_change_organiser_settings]:   đúng → 8   sai → 9
+8   L42: warnings.append(   → 9
+9   L51: for event in organiser.events.all():   lặp → 10   thoát vòng lặp → 14
+10  L52–55: event_teams = [ … if not event_teams:   đúng → 11   sai → 12
+11  L56: raise ValidationError(   → EXIT
+12  L63: if not [t for t in event_teams if t.can_change_event_settings]:   đúng → 13   sai → 9
+13  L64: warnings.append(   → 9
+14  L74: return warnings   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L25→L26 (Đúng)
+  2. L25→L27 (Sai)
+  3. L28→L29 (Đúng)
+  4. L28→L34 (Sai)
+  5. L34→L35 (Đúng)
+  6. L34→L41 (Sai)
+  7. L41→L42 (Đúng)
+  8. L41→L51 (Sai)
+  9. L51→L52 (lặp)
+  10. L51→L74 (thoát vòng lặp)
+  11. L55→L56 (Đúng)
+  12. L55→L63 (Sai)
+  13. L63→L51 (Sai)
+  14. L63→L64 (Đúng)

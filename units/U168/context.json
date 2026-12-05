@@ -1,0 +1,45 @@
+{
+  "uid": "U168",
+  "qualified_name": "AddSpeakerForm._resolve_speaker",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "short_file": "orga/forms/submission.py",
+  "module_import": "pretalx.orga.forms.submission",
+  "line_start": 241,
+  "line_end": 257,
+  "cc": 7,
+  "batch": "orga_b",
+  "signature": "def _resolve_speaker(self, user)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "AddSpeakerForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, submission=None, form_renderer=None, standalone=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from pretalx.person.domain.profile import create_speaker_profile",
+    "from pretalx.person.domain.queries.profile import speaker_by_email",
+    "from pretalx.person.models import SpeakerProfile"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "created_profile",
+    "event"
+  ],
+  "calls_made": [
+    "create_speaker_profile",
+    "data.get",
+    "isinstance",
+    "speaker_by_email"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U168_AddSpeakerForm._resolve_speaker"
+}

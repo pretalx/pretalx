@@ -1,0 +1,59 @@
+{
+  "uid": "U123",
+  "qualified_name": "QuestionAnswerFilter.filter",
+  "source_file": "src/pretalx/submission/interfaces/filters.py",
+  "line_start": 120,
+  "line_end": 136,
+  "cc": 9,
+  "batch": "submission",
+  "blackbox": {
+    "total": 4,
+    "passed": 4,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_filters.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U123-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U123-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U123-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U123-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 12,
+    "edges": 15,
+    "vg": 5,
+    "c2_branches_covered": 8,
+    "c2_branches_total": 8,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 3,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_submission_filters_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U123_QuestionAnswerFilter.filter/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U123_QuestionAnswerFilter.filter/README.md"
+  }
+}

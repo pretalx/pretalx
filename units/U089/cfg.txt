@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L187: if url.url_name in ANY_DOMAIN_ALLOWED or request.path.startswith("/api/"):   đúng → 2   sai → 3
+2   L188: return None   → EXIT
+3   L190–201: default_domain, default_port = split_domain_… … if request.event:   đúng → 4   sai → 5
+4   L202: return self._handle_event_domain(request)   → EXIT
+5   L204: if not request.uses_custom_domain:   đúng → 6   sai → 7
+6   L206: return None   → EXIT
+7   L208: if request.path.startswith("/orga"):   đúng → 8   sai → 9
+8   L210: return redirect(urljoin(settings.SITE_URL, request.get_full_path()))   → EXIT
+9   L212: if events := events_for_custom_domain(   đúng → 10   sai → 13
+10  L216–218: request.custom_domain_events = events … if public_event:   đúng → 11   sai → 12
+11  L219: return redirect(public_event.urls.base.full())   → EXIT
+12  L223: return None   → EXIT
+13  L228: raise DisallowedHost(f"Unknown host: {host}")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L187→L188 (Đúng)
+  2. L187→L190 (Sai)
+  3. L201→L202 (Đúng)
+  4. L201→L204 (Sai)
+  5. L204→L206 (Đúng)
+  6. L204→L208 (Sai)
+  7. L208→L210 (Đúng)
+  8. L208→L212 (Sai)
+  9. L212→L216 (Đúng)
+  10. L212→L228 (Sai)
+  11. L218→L219 (Đúng)
+  12. L218→L223 (Sai)

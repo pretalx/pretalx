@@ -1,0 +1,42 @@
+{
+  "uid": "U239",
+  "qualified_name": "GenericVerifyView.render_result",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/views/verification.py",
+  "short_file": "common/views/verification.py",
+  "module_import": "pretalx.common.views.verification",
+  "line_start": 131,
+  "line_end": 138,
+  "cc": 4,
+  "batch": "common_views_mw",
+  "signature": "def render_result(self, user, kind, error)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "GenericVerifyView",
+    "bases": [
+      "TemplateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.person.domain.verification import KIND_CHANGE"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "get_context_data",
+    "render_to_response"
+  ],
+  "calls_made": [
+    "self.get_context_data",
+    "self.render_to_response"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_verification.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_verification_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U239_GenericVerifyView.render_result"
+}

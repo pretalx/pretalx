@@ -1,0 +1,45 @@
+{
+  "uid": "U202",
+  "qualified_name": "ProfileStep.set_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/flow/steps.py",
+  "short_file": "cfp/flow/steps.py",
+  "module_import": "pretalx.cfp.flow.steps",
+  "line_start": 427,
+  "line_end": 438,
+  "cc": 5,
+  "batch": "cfp_agenda_person",
+  "signature": "def set_data(self, data)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfileStep",
+    "bases": [
+      "FormFlowStep"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cfp_session",
+    "identifier",
+    "request"
+  ],
+  "calls_made": [
+    "hasattr",
+    "self.request.POST.get",
+    "super",
+    "super().set_data"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_flow_steps.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U202_ProfileStep.set_data"
+}

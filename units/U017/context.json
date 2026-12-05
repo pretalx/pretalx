@@ -1,0 +1,53 @@
+{
+  "uid": "U017",
+  "qualified_name": "render_diff",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/diff.py",
+  "short_file": "common/text/diff.py",
+  "module_import": "pretalx.common.text.diff",
+  "line_start": 88,
+  "line_end": 155,
+  "cc": 20,
+  "batch": "common_misc",
+  "signature": "def render_diff(old_value, new_value, threshold=None, markdown=True)",
+  "decorators": [],
+  "docstring": "Render a diff between old and new values.\n\nReturns:\n    dict with:\n    - is_diff: bool indicating if diff was applied\n    - old: original old value (if not diff)\n    - new: original new value (if not diff)\n    - old_html: rendered HTML for old value (if diff)\n    - new_html: rendered HTML for new value (if diff)",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from diff_match_patch import diff_match_patch",
+    "from django.utils.html import escape",
+    "from django.utils.safestring import mark_safe",
+    "from pretalx.common.templatetags.rich_text import render_markdown"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "''.join",
+    "_render_change",
+    "_tokens_to_chars",
+    "detect_markdown",
+    "diff_match_patch",
+    "dmp.diff_cleanupSemantic",
+    "dmp.diff_main",
+    "escape",
+    "isinstance",
+    "len",
+    "mark_safe",
+    "new_html_parts.append",
+    "old_html_parts.append",
+    "ord",
+    "render_markdown",
+    "str",
+    "text.endswith",
+    "type"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_text_diff.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_text_diff_units.py",
+    "kiemthu_tests/Unit/whitebox/test_common_tt_history_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U017_render_diff"
+}

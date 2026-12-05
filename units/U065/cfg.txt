@@ -1,0 +1,31 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 21, V(G) = 7)
+
+START → 1
+1   L321–332: result = super().get_context_data(**kwargs) … if today < event.date_from:   đúng → 2   sai → 3
+2   L333–334: days = (event.date_from - today).days … result["tiles"].append(   → 7
+3   L343: elif today > event.date_to:   đúng → 4   sai → 5
+4   L344–345: days = (today - event.date_to).days … result["tiles"].append(   → 7
+5   L354: elif event.date_to != event.date_from:   đúng → 6   sai → 7
+6   L355–356: result["running_day"] = (today - event.date_… … result["running_day_total"] = (event.date_to…   → 7
+7   L358–372: talk_count = event.talks.count() … if talk_count or accepted_count:   đúng → 8   sai → 9
+8   L373: result["tiles"].append(   → 9
+9   L400: if submission_count:   đúng → 10   sai → 11
+10  L401: result["tiles"].append(   → 11
+11  L425–426: speaker_count = event.speakers.count() … if speaker_count:   đúng → 12   sai → 13
+12  L427: result["tiles"].append(   → 14
+13  L436–437: submitter_count = submitters_for_event(event… … result["tiles"].append(   → 14
+14  L445–466: count = event.queued_mails.filter(state=Queu… … return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L332→L333 (Đúng)
+  2. L332→L343 (Sai)
+  3. L343→L344 (Đúng)
+  4. L343→L354 (Sai)
+  5. L354→L355 (Đúng)
+  6. L354→L358 (Sai)
+  7. L372→L373 (Đúng)
+  8. L372→L400 (Sai)
+  9. L400→L401 (Đúng)
+  10. L400→L425 (Sai)
+  11. L426→L427 (Đúng)
+  12. L426→L436 (Sai)

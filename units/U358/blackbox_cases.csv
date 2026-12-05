@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U358-BB-01,U358,RemoveSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Phân hoạch,can_delete_profile: P1,-,RemoveSpeakerForm(can_delete_profile=True),"'delete_profile' có trong form.fields, required=False",Đúng như kết quả mong đợi,Pass
+U358-BB-02,U358,RemoveSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Phân hoạch,can_delete_profile: P2,-,"RemoveSpeakerForm(can_delete_profile=None, data={'delete_profile':'on'})",Field 'delete_profile' bị bỏ; form.is_valid() True và cleaned_data không có 'delete_profile',Đúng như kết quả mong đợi,Pass

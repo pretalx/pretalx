@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L527–529: roles = list(submission.speaker_roles.select… … role_map = {str(role.pk): role for role in r…   → 2
+2   L531: for index, pk in enumerate(role_ids):   lặp → 3   thoát vòng lặp → 6
+3   L532: if pk not in role_map:   đúng → 4   sai → 5
+4   L533: raise ValueError(f"Unknown speaker role: {pk!r}")   → EXIT
+5   L534: role_map[pk].position = index   → 2
+6   L535–542: SpeakerRole.objects.bulk_update(role_map.val… … if old_order == new_order:   đúng → 7   sai → 8
+7   L543: return   → EXIT
+8   L544: submission.log_action(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L531→L532 (lặp)
+  2. L531→L535 (thoát vòng lặp)
+  3. L532→L533 (Đúng)
+  4. L532→L534 (Sai)
+  5. L542→L543 (Đúng)
+  6. L542→L544 (Sai)

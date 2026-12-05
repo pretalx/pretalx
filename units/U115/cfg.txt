@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 10, E = 13, V(G) = 5)
+
+START → 1
+1   L314–317: option = super().create_option( … if value and getattr(value, "instance", None…   đúng → 2   sai → 6
+2   L318: if self.description_field and (   đúng → 3   sai → 4
+3   L321: option["attrs"]["data-description"] = description   → 4
+4   L322: if self.color_field and (   đúng → 5   sai → 8
+5   L325: option["attrs"]["data-color"] = color   → 8
+6   L326: elif self.color_field and callable(self.color_field):   đúng → 7   sai → 8
+7   L327: option["attrs"]["data-color"] = self.color_field(value)   → 8
+8   L328: return option   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L317→L318 (Đúng)
+  2. L317→L326 (Sai)
+  3. L318→L321 (Đúng)
+  4. L318→L322 (Sai)
+  5. L322→L325 (Đúng)
+  6. L322→L328 (Sai)
+  7. L326→L327 (Đúng)
+  8. L326→L328 (Sai)

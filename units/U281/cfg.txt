@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L18–19: referer = request.headers.get("referer") … if referer is None:   đúng → 2   sai → 3
+2   L20: return False   → EXIT
+3   L22–25: referer = urllib.parse.urlparse(referer) … if "" in (referer.scheme, referer.netloc):   đúng → 4   sai → 5
+4   L26: return False   → EXIT
+5   L28: return (referer.scheme, referer.netloc) == (request.scheme, request.get_host())   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L19→L20 (Đúng)
+  2. L19→L22 (Sai)
+  3. L25→L26 (Đúng)
+  4. L25→L28 (Sai)

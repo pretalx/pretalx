@@ -1,0 +1,63 @@
+{
+  "uid": "U290",
+  "qualified_name": "TeamMemberDelete.post",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/organiser.py",
+  "short_file": "orga/views/organiser.py",
+  "module_import": "pretalx.orga.views.organiser",
+  "line_start": 289,
+  "line_end": 304,
+  "cc": 3,
+  "batch": "orga_b",
+  "signature": "def post(self, request, *args, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TeamMemberDelete",
+    "bases": [
+      "TeamMemberMixin",
+      "ActionConfirmMixin",
+      "DetailView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.core.exceptions import ValidationError",
+    "from django.db import IntegrityError",
+    "from django.db import transaction",
+    "from django.shortcuts import redirect",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.event.domain.team import remove_team_member",
+    "from pretalx.event.validators.organiser import check_access_permissions"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action_back_url",
+    "member",
+    "request",
+    "team"
+  ],
+  "calls_made": [
+    "_",
+    "check_access_permissions",
+    "messages.error",
+    "messages.success",
+    "messages.warning",
+    "redirect",
+    "remove_team_member",
+    "str",
+    "transaction.atomic"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_organiser.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_organiser_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U290_TeamMemberDelete.post"
+}

@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L357–365: try: … if self.state == SubmissionStates.DRAFT:   đúng → 3   sai → 8
+2   L359–361: except ObjectDoesNotExist: … return True   → EXIT
+3   L371–376: access_code = ( … if (self.track and self.track.requires_acces…   đúng → 4   sai → 5
+4   L377: return False   → EXIT
+5   L378: if self.submission_type.requires_access_code and not access_code:   đúng → 6   sai → 7
+6   L379: return False   → EXIT
+7   L383: return bool(deadline_open or access_code)   → EXIT
+8   L385: if not event.get_feature_flag("speakers_can_edit_submissions"):   sai → 10   đúng → 9
+9   L386: return False   → EXIT
+10  L388: if self.state == SubmissionStates.SUBMITTED:   đúng → 11   sai → 12
+11  L389: return deadline_open or (   → EXIT
+12  L393: return self.state in SubmissionStates.accepted_states   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L365→L371 (Đúng)
+  2. L365→L385 (Sai)
+  3. L376→L377 (Đúng)
+  4. L376→L378 (Sai)
+  5. L378→L379 (Đúng)
+  6. L378→L383 (Sai)
+  7. L385→L386 (Đúng)
+  8. L385→L388 (Sai)
+  9. L388→L389 (Đúng)
+  10. L388→L393 (Sai)

@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L701–702: current = None … if self.current_picture and self.current_pic…   đúng → 2   sai → 3
+2   L703: current = {   → 3
+3   L712–713: other_pictures = [] … if self.user and not self.upload_only:   sai → 12   đúng → 4
+4   L714–715: with scopes_disabled(): … pictures = (   → 5
+5   L723: for pic in pictures:   thoát vòng lặp → 12   lặp → 6
+6   L724–728: is_current = ( … if event_count == 1:   đúng → 7   sai → 8
+7   L729–730: first_speaker = next(iter(pic.speakers.all()… … label = str(first_speaker.event.name) if fir…   → 11
+8   L731: elif event_count > 1:   sai → 10   đúng → 9
+9   L732: label = _("{count} events").format(count=event_count)   → 11
+10  L734: label = ""   → 11
+11  L735: other_pictures.append(   → 5
+12  L745: return {"current_picture": current, "other_pictures": other_pictures}   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L702→L703 (Đúng)
+  2. L702→L712 (Sai)
+  3. L713→L714 (Đúng)
+  4. L713→L745 (Sai)
+  5. L723→L724 (lặp)
+  6. L723→L745 (thoát vòng lặp)
+  7. L728→L729 (Đúng)
+  8. L728→L731 (Sai)
+  9. L731→L732 (Đúng)
+  10. L731→L734 (Sai)

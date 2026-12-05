@@ -1,0 +1,55 @@
+{
+  "uid": "U038",
+  "qualified_name": "Submission.editable",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/submission/models/submission.py",
+  "short_file": "submission/models/submission.py",
+  "module_import": "pretalx.submission.models.submission",
+  "line_start": 353,
+  "line_end": 393,
+  "cc": 17,
+  "batch": "submission",
+  "signature": "def editable(self) -> bool",
+  "decorators": [
+    "cached_property"
+  ],
+  "docstring": "Checks if the speaker is currently allowed to edit the submission.",
+  "enclosing_class": {
+    "name": "Submission",
+    "bases": [
+      "GenerateCode",
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ObjectDoesNotExist",
+    "from django.utils.functional import cached_property",
+    "from django.utils.timezone import now",
+    "from pretalx.submission.enums import SubmissionStates"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "access_code",
+    "event",
+    "state",
+    "submission_type",
+    "track"
+  ],
+  "calls_made": [
+    "bool",
+    "event.get_feature_flag",
+    "now"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cấu hình / cờ tính năng của sự kiện"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_models_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U038_Submission.editable"
+}

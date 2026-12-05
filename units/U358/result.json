@@ -1,0 +1,45 @@
+{
+  "uid": "U358",
+  "qualified_name": "RemoveSpeakerForm.__init__",
+  "source_file": "src/pretalx/orga/forms/submission.py",
+  "line_start": 45,
+  "line_end": 48,
+  "cc": 2,
+  "batch": "orga_b",
+  "blackbox": {
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U358-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U358-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 4,
+    "edges": 4,
+    "vg": 2,
+    "c2_branches_covered": 2,
+    "c2_branches_total": 2,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U358_RemoveSpeakerForm.__init__/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U358_RemoveSpeakerForm.__init__/README.md"
+  }
+}

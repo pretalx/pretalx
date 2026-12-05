@@ -1,0 +1,65 @@
+{
+  "uid": "U164",
+  "qualified_name": "AsyncTaskProgressMixin._check_task_progress",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "line_start": 719,
+  "line_end": 748,
+  "cc": 7,
+  "batch": "common_views_mw",
+  "blackbox": {
+    "total": 5,
+    "passed": 5,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U164-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U164-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U164-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U164-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U164-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 14,
+    "edges": 18,
+    "vg": 6,
+    "c2_branches_covered": 10,
+    "c2_branches_total": 10,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 4,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U164_AsyncTaskProgressMixin._check_task_progress/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U164_AsyncTaskProgressMixin._check_task_progress/README.md"
+  }
+}

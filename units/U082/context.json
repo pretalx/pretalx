@@ -1,0 +1,28 @@
+{
+  "uid": "U082",
+  "qualified_name": "_overlapping_pks",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/schedule/domain/warnings.py",
+  "short_file": "schedule/domain/warnings.py",
+  "module_import": "pretalx.schedule.domain.warnings",
+  "line_start": 239,
+  "line_end": 261,
+  "cc": 12,
+  "batch": "api_schedule",
+  "signature": "def _overlapping_pks(entries, subset_pks)",
+  "decorators": [],
+  "docstring": "Yield pks from ``entries`` that overlap another entry.\n\nWith ``subset_pks=None``, yields both pks of every overlapping pair\n(full pairwise scan). With a ``subset_pks`` set, yields only those pks\nin the subset that overlap anything — each yielded at most once.",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "enumerate"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U082__overlapping_pks"
+}

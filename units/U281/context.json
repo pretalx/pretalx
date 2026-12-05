@@ -1,0 +1,36 @@
+{
+  "uid": "U281",
+  "qualified_name": "_is_samesite_referer",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/redirect.py",
+  "short_file": "common/views/redirect.py",
+  "module_import": "pretalx.common.views.redirect",
+  "line_start": 17,
+  "line_end": 28,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "signature": "def _is_samesite_referer(request)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import urllib.parse"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "request.get_host",
+    "request.headers.get",
+    "urllib.parse.urlparse"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_redirect.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_redirect_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U281__is_samesite_referer"
+}

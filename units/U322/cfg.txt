@@ -1,0 +1,9 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 4, E = 4, V(G) = 2)
+
+START → 1
+1   L52–53: code = self.request.GET.get("access_code") … if code:   đúng → 2   sai → EXIT
+2   L54: return self.request.event.submitter_access_codes.filter(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L53→L54 (Đúng)
+  2. L53→thoát hàm (Sai)

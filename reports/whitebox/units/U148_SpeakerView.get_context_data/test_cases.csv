@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U148-WB-01,U148,SpeakerView.get_context_data,test_speaker_units.py,test_speaker_view_get_context_data_classifies_answers_and_sets_avatar,L78→L79 (lặp); L78→L86 (thoát vòng lặp); L79→L80 (Đúng); L79→L85 (Sai); L80→L81 (Đúng); L80→L83 (Sai),Kịch bản dựng trong test: speaker view get context data classifies answers and sets avatar,"assert ctx[""base""] is True; assert ctx[""extra""] == ""val""; assert ctx[""icon_answers""] == [icon_answer]; … (+5 assert)",Pass

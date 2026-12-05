@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L60–61: schedule = None … if self.version:   đúng → 2   sai → 3
+2   L62–63: with suppress(Exception): … schedule = (   → 3
+3   L68–69: schedule = schedule or self.request.event.cu… … if schedule:   đúng → 4   sai → 5
+4   L71: schedule.event = self.request.event   → 5
+5   L72: return schedule   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L61→L62 (Đúng)
+  2. L61→L68 (Sai)
+  3. L69→L71 (Đúng)
+  4. L69→L72 (Sai)

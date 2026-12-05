@@ -1,0 +1,15 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+
+START → 1
+1   L109: if status_code == 4031:   đúng → 2   sai → 3
+2   L110: return handle_csrf_failure   → EXIT
+3   L111: if status_code == 500:   đúng → 4   sai → 5
+4   L112: return handle_500   → EXIT
+5   L113–123: handlers = { … return error_view_function   → EXIT
+6   L121: return handler(request, exception=exception)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L109→L110 (Đúng)
+  2. L109→L111 (Sai)
+  3. L111→L112 (Đúng)
+  4. L111→L113 (Sai)

@@ -1,0 +1,65 @@
+{
+  "uid": "U278",
+  "qualified_name": "ActionConfirmMixin.action_back_url",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "line_start": 435,
+  "line_end": 441,
+  "cc": 3,
+  "batch": "common_views_mw",
+  "blackbox": {
+    "total": 5,
+    "passed": 5,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U278-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U278-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U278-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U278-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U278-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 7,
+    "edges": 8,
+    "vg": 3,
+    "c2_branches_covered": 4,
+    "c2_branches_total": 4,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U278_ActionConfirmMixin.action_back_url/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U278_ActionConfirmMixin.action_back_url/README.md"
+  }
+}

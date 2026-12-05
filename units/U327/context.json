@@ -1,0 +1,28 @@
+{
+  "uid": "U327",
+  "qualified_name": "get_thumbnail_field_name",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/image.py",
+  "short_file": "common/image.py",
+  "module_import": "pretalx.common.image",
+  "line_start": 187,
+  "line_end": 191,
+  "cc": 2,
+  "batch": "common_misc",
+  "signature": "def get_thumbnail_field_name(image, size)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_image.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_image_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U327_get_thumbnail_field_name"
+}

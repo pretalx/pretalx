@@ -1,0 +1,48 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 25, E = 34, V(G) = 11)
+
+START → 1
+1   L528–529: answer = table.get_answer_for_question(recor… … if not answer:   đúng → 2   sai → 3
+2   L530: return None   → EXIT
+3   L531–532: variant = answer.question.variant … if variant == "multiple_choice":   đúng → 4   sai → 5
+4   L533: return [str(option.answer) for option in answer.options.all()]   → EXIT
+5   L534: if variant == "boolean":   đúng → 6   sai → 7
+6   L535: return answer.boolean_answer   → EXIT
+7   L536: if variant == "file":   sai → 11   đúng → 8
+8   L537: if not answer.answer_file:   sai → 10   đúng → 9
+9   L538: return None   → EXIT
+10  L539: return get_base_url(table.event) + answer.answer_file.url   → EXIT
+11  L540: if variant in ("date", "datetime"):   đúng → 12   sai → 18
+12  L541–545: try: … if variant == "date":   đúng → 14   sai → 15
+13  L543–544: except ValueError: … return answer.answer_string or None   → EXIT
+14  L546: return value.date()   → EXIT
+15  L547: if dj_timezone.is_naive(value):   đúng → 16   sai → 17
+16  L548: value = value.replace(tzinfo=table.event.tz)   → 17
+17  L549: return value   → EXIT
+18  L550: if variant == "number":   đúng → 19   sai → 23
+19  L551–552: try: … number = Decimal(answer.answer)   → 21
+20  L553–554: except InvalidOperation: … number = None   → 21
+21  L555: if number is not None and number.is_finite() and math.isfinite(number):   đúng → 22   sai → 23
+22  L556: return number   → EXIT
+23  L557: return answer.answer_string or None   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L529→L530 (Đúng)
+  2. L529→L531 (Sai)
+  3. L532→L533 (Đúng)
+  4. L532→L534 (Sai)
+  5. L534→L535 (Đúng)
+  6. L534→L536 (Sai)
+  7. L536→L537 (Đúng)
+  8. L536→L540 (Sai)
+  9. L537→L538 (Đúng)
+  10. L537→L539 (Sai)
+  11. L540→L541 (Đúng)
+  12. L540→L550 (Sai)
+  13. L545→L546 (Đúng)
+  14. L545→L547 (Sai)
+  15. L547→L548 (Đúng)
+  16. L547→L549 (Sai)
+  17. L550→L551 (Đúng)
+  18. L550→L557 (Sai)
+  19. L555→L556 (Đúng)
+  20. L555→L557 (Sai)

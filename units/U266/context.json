@@ -1,0 +1,40 @@
+{
+  "uid": "U266",
+  "qualified_name": "check_admin_email",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/checks.py",
+  "short_file": "common/checks.py",
+  "module_import": "pretalx.common.checks",
+  "line_start": 103,
+  "line_end": 115,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def check_admin_email(app_configs, **kwargs)",
+  "decorators": [
+    "register(deploy=True)"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.checks import CheckMessage",
+    "from django.core.checks import INFO",
+    "from django.core.checks import register"
+  ],
+  "module_symbols_referenced": {
+    "CONFIG_HINT": "CONFIG_HINT = 'https://docs.pretalx.org/administrator/configure/'"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "CheckMessage",
+    "register"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_checks.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_checks_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U266_check_admin_email"
+}

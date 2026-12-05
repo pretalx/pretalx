@@ -1,0 +1,47 @@
+{
+  "uid": "U291",
+  "qualified_name": "OrganiserDetail.get_context_data",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/organiser.py",
+  "short_file": "orga/views/organiser.py",
+  "module_import": "pretalx.orga.views.organiser",
+  "line_start": 336,
+  "line_end": 343,
+  "cc": 3,
+  "batch": "orga_b",
+  "signature": "def get_context_data(self, **kwargs)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "OrganiserDetail",
+    "bases": [
+      "PermissionRequired",
+      "CreateOrUpdateView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django_context_decorator import context",
+    "from pretalx.common.ui import Button",
+    "from pretalx.common.ui import delete_link"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "Button",
+    "delete_link",
+    "getattr",
+    "super",
+    "super().get_context_data"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_organiser_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U291_OrganiserDetail.get_context_data"
+}

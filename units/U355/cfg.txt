@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 4, V(G) = 2)
+
+START → 1
+1   L16: from pretalx.mail.domain.queue import expire_stale_queued_mails # noqa: PLC0415 -- rece…
+2   L18–19: count = expire_stale_queued_mails() … if count:   đúng → 3   sai → EXIT
+3   L20: logger.warning("Expired %d stale queued mails", count)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L19→L20 (Đúng)
+  2. L19→thoát hàm (Sai)

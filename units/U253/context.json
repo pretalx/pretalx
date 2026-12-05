@@ -1,0 +1,42 @@
+{
+  "uid": "U253",
+  "qualified_name": "Availability.union",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/schedule/models/availability.py",
+  "short_file": "schedule/models/availability.py",
+  "module_import": "pretalx.schedule.models.availability",
+  "line_start": 144,
+  "line_end": 161,
+  "cc": 4,
+  "batch": "api_schedule",
+  "signature": "def union(cls, availabilities: list['Availability']) -> list['Availability']",
+  "decorators": [
+    "classmethod"
+  ],
+  "docstring": "Return the minimal list of Availability objects which are covered by\nat least one given Availability.",
+  "enclosing_class": {
+    "name": "Availability",
+    "bases": [
+      "PretalxModel"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "avail.overlaps",
+    "list",
+    "result.append",
+    "result[-1].merge_with",
+    "sorted"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_models_availability.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_schedule_models_availability_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U253_Availability.union"
+}

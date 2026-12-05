@@ -1,0 +1,11 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+
+START → 1
+1   L82: if not form.has_speaker_data:   đúng → 2   sai → 3
+2   L83: return redirect(self.request.event.orga_urls.speakers)   → EXIT
+3   L84–91: try: … return redirect(speaker.orga_urls.base)   → EXIT
+4   L87–89: except SendMailException as exception: … return self.form_invalid(form)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L82→L83 (Đúng)
+  2. L82→L84 (Sai)

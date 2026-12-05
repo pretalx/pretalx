@@ -1,0 +1,27 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+
+START → 1
+1   L53–54: keys = path.split(".") … value = self.preferences   → 2
+2   L56: for i, key in enumerate(keys[:-1]):   thoát vòng lặp → 12   lặp → 3
+3   L57: if key in value and type(value[key]) is dict:   đúng → 4   sai → 5
+4   L58: value = value[key]   → 2
+5   L59: elif key in value:   đúng → 6   sai → 9
+6   L60: if create:   đúng → 7   sai → 8
+7   L61–62: err_path = ".".join(keys[: i + 1]) … raise TypeError(   → EXIT
+8   L65: return None, keys[-1]   → EXIT
+9   L66: elif create:   đúng → 10   sai → 11
+10  L67: value = value.setdefault(key, {})   → 2
+11  L69: return None, keys[-1]   → EXIT
+12  L71: return value, keys[-1]   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L56→L57 (lặp)
+  2. L56→L71 (thoát vòng lặp)
+  3. L57→L58 (Đúng)
+  4. L57→L59 (Sai)
+  5. L59→L60 (Đúng)
+  6. L59→L66 (Sai)
+  7. L60→L61 (Đúng)
+  8. L60→L65 (Sai)
+  9. L66→L67 (Đúng)
+  10. L66→L69 (Sai)

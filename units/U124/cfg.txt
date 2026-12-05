@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L485–486: current = self.instance.options.count() if s… … if uploaded := self.cleaned_data.get("option…   đúng → 2   sai → 5
+2   L487: if self.cleaned_data.get("options_replace"):   đúng → 3   sai → 4
+3   L488: return len(uploaded)   → EXIT
+4   L489: return current + len(uploaded)   → EXIT
+5   L490: if self.option_formset is None or not self.option_formset.is_valid():   đúng → 6   sai → 7
+6   L491: return current   → EXIT
+7   L492: return sum(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L486→L487 (Đúng)
+  2. L486→L490 (Sai)
+  3. L487→L488 (Đúng)
+  4. L487→L489 (Sai)
+  5. L490→L491 (Đúng)
+  6. L490→L492 (Sai)

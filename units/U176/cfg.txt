@@ -1,0 +1,21 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 12, E = 14, V(G) = 4)
+
+START → 1
+1   L139–141: super().clean() … errors = {}   → 2
+2   L142: for field in ("start", "end"):   lặp → 3   thoát vòng lặp → 5
+3   L143–144: try: … validate_slot_within_event(getattr(self, fie…   → 2
+4   L145–146: except ValidationError as exc: … errors[field] = exc.messages   → 2
+5   L147–148: try: … validate_slot_time_range(start=self.start, e…   → 7
+6   L149–150: except ValidationError as exc: … errors.setdefault("end", []).extend(exc.mess…   → 7
+7   L151: if self.room_id and self.room.hidden:   đúng → 8   sai → 9
+8   L152: errors["room"] = [ROOM_HIDDEN_ERROR]   → 9
+9   L153: if errors:   đúng → 10   sai → EXIT
+10  L154: raise ValidationError(errors)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L142→L143 (lặp)
+  2. L142→L147 (thoát vòng lặp)
+  3. L151→L152 (Đúng)
+  4. L151→L153 (Sai)
+  5. L153→L154 (Đúng)
+  6. L153→thoát hàm (Sai)

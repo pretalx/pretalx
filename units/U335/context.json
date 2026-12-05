@@ -1,0 +1,42 @@
+{
+  "uid": "U335",
+  "qualified_name": "render_export",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/tables/export.py",
+  "short_file": "common/tables/export.py",
+  "module_import": "pretalx.common.tables.export",
+  "line_start": 414,
+  "line_end": 421,
+  "cc": 2,
+  "batch": "common_tables_forms",
+  "signature": "def render_export(event, user, config, file)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils import timezone"
+  ],
+  "module_symbols_referenced": {
+    "ExportError": "class ExportError(...)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ExportError",
+    "build_export_table",
+    "config.get",
+    "get_table_serializer",
+    "serializer.export",
+    "serializer_class",
+    "timezone.override"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U335_render_export"
+}

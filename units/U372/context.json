@@ -1,0 +1,56 @@
+{
+  "uid": "U372",
+  "qualified_name": "EventReviewSettings.scores_formset",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/orga/views/event.py",
+  "short_file": "orga/views/event.py",
+  "module_import": "pretalx.orga.views.event",
+  "line_start": 423,
+  "line_end": 439,
+  "cc": 2,
+  "batch": "orga_b",
+  "signature": "def scores_formset(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "EventReviewSettings",
+    "bases": [
+      "EventSettingsPermission",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.forms.models import inlineformset_factory",
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.common.forms import I18nEventFormSet",
+    "from pretalx.event.models import Event",
+    "from pretalx.submission.interfaces.forms import ReviewScoreCategoryForm",
+    "from pretalx.submission.models import ReviewScoreCategory"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "request"
+  ],
+  "calls_made": [
+    "ReviewScoreCategory.objects.filter",
+    "ReviewScoreCategory.objects.filter(event=self.request.event…",
+    "formset_class",
+    "inlineformset_factory"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U372_EventReviewSettings.scores_formset"
+}

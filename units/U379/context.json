@@ -1,0 +1,40 @@
+{
+  "uid": "U379",
+  "qualified_name": "SpeakerInvite.get_object",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/speaker.py",
+  "short_file": "orga/views/speaker.py",
+  "module_import": "pretalx.orga.views.speaker",
+  "line_start": 276,
+  "line_end": 280,
+  "cc": 2,
+  "batch": "orga_a",
+  "signature": "def get_object(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerInvite",
+    "bases": [
+      "SpeakerViewMixin",
+      "FormView"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import Http404"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "super",
+    "super().get_object"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_speaker.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_speaker_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U379_SpeakerInvite.get_object"
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "U400",
+  "qualified_name": "can_view_reviewer_names",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/rules.py",
+  "short_file": "submission/rules.py",
+  "module_import": "pretalx.submission.rules",
+  "line_start": 122,
+  "line_end": 129,
+  "cc": 2,
+  "batch": "submission",
+  "signature": "def can_view_reviewer_names(user, obj)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_rules.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_rules_unit.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U400_can_view_reviewer_names"
+}

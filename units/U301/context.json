@@ -1,0 +1,42 @@
+{
+  "uid": "U301",
+  "qualified_name": "SpeakerAvailabilityForm.save",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/person/interfaces/forms/profile.py",
+  "short_file": "person/interfaces/forms/profile.py",
+  "module_import": "pretalx.person.interfaces.forms.profile",
+  "line_start": 200,
+  "line_end": 209,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "signature": "def save(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SpeakerAvailabilityForm",
+    "bases": [
+      "forms.Form"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, speaker=None, **kwargs)"
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "cleaned_data",
+    "fields",
+    "speaker"
+  ],
+  "calls_made": [
+    "getattr",
+    "self.cleaned_data.get",
+    "self.fields['availabilities'].save"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U301_SpeakerAvailabilityForm.save"
+}

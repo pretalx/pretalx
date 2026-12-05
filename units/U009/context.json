@@ -1,0 +1,73 @@
+{
+  "uid": "U009",
+  "qualified_name": "SubmitWizard.dispatch",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/wizard.py",
+  "short_file": "cfp/views/wizard.py",
+  "module_import": "pretalx.cfp.views.wizard",
+  "line_start": 51,
+  "line_end": 112,
+  "cc": 25,
+  "batch": "cfp_agenda_person",
+  "signature": "def dispatch(self, request, *args, **kwargs)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "SubmitWizard",
+    "bases": [
+      "EventPageMixin",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.db import transaction",
+    "from django.http import Http404",
+    "from django.shortcuts import redirect",
+    "from django.urls import reverse",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pretalx.submission.domain.cfp import submission_limit_message"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "done",
+    "event",
+    "http_method_not_allowed",
+    "request"
+  ],
+  "calls_made": [
+    "_",
+    "getattr",
+    "handler",
+    "messages.error",
+    "redirect",
+    "request.GET.get",
+    "request.POST.get",
+    "request.event.submitter_access_codes.filter",
+    "request.event.submitter_access_codes.filter(code__iexact=ac…",
+    "request.method.lower",
+    "reverse",
+    "self.done",
+    "step.get_csp_update",
+    "step.get_next_applicable",
+    "step.get_step_url",
+    "step.is_applicable",
+    "step.is_completed",
+    "submission_limit_message"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_views_wizard.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_views_wizard_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U009_SubmitWizard.dispatch"
+}

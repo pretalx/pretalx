@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U318-WB-01,U318,ScheduleViewSet.release,test_api_views_schedule_units.py,test_schedule_release_raises_validation_error_on_release_error,except ScheduleReleaseError = khớp,Kịch bản dựng trong test: schedule release raises validation error on release error,"assert ""version"" in exc_info.value.detail; ném ValidationError",Pass

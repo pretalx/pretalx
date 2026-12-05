@@ -1,0 +1,48 @@
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 25, E = 34, V(G) = 11)
+
+START → 1
+1   L250–291: workbook = xlsxwriter.Workbook( … widths = {   → 2
+2   L294: for col, header in enumerate(headers):   lặp → 3   thoát vòng lặp → 4
+3   L295: worksheet.write_string(0, col, header, bold)   → 2
+4   L296: last_row = 0   → 5
+5   L297: for last_row, row in enumerate(rows, start=1):   thoát vòng lặp → 19   lặp → 6
+6   L298: for col, raw in enumerate(row):   thoát vòng lặp → 5   lặp → 7
+7   L299–300: value = self.format_value(raw) … if value is None:   đúng → 8   sai → 9
+8   L301: continue   → 6
+9   L302: if isinstance(value, str):   đúng → 10   sai → 13
+10  L303: if not re.fullmatch(   đúng → 11   sai → 12
+11  L307: worksheet.write_string(   → 12
+12  L310: text = value   → 18
+13  L311: elif isinstance(value, bool):   đúng → 14   sai → 15
+14  L312–313: worksheet.write_boolean(last_row, col, value… … text = "TRUE" if value else "FALSE"   → 18
+15  L314: elif isinstance(value, (dt.date, dt.time)):   đúng → 16   sai → 17
+16  L315–321: cell_format, pattern = next( … text = value.strftime(pattern)   → 18
+17  L323–324: worksheet.write_number(last_row, col, value) … text = str(value)   → 18
+18  L325: widths[col] = max(widths[col], self.text_width(text))   → 6
+19  L326: worksheet.autofilter(0, 0, last_row, len(headers) - 1)   → 20
+20  L327: for col, width in widths.items():   lặp → 21   thoát vòng lặp → 23
+21  L329: if width > 64:   sai → 20   đúng → 22
+22  L330: worksheet.set_column_pixels(col, col, min(width, 500))   → 20
+23  L331: workbook.close()   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L294→L295 (lặp)
+  2. L294→L296 (thoát vòng lặp)
+  3. L297→L298 (lặp)
+  4. L297→L326 (thoát vòng lặp)
+  5. L298→L297 (thoát vòng lặp)
+  6. L298→L299 (lặp)
+  7. L300→L301 (Đúng)
+  8. L300→L302 (Sai)
+  9. L302→L303 (Đúng)
+  10. L302→L311 (Sai)
+  11. L303→L307 (Đúng)
+  12. L303→L310 (Sai)
+  13. L311→L312 (Đúng)
+  14. L311→L314 (Sai)
+  15. L314→L315 (Đúng)
+  16. L314→L323 (Sai)
+  17. L327→L329 (lặp)
+  18. L327→L331 (thoát vòng lặp)
+  19. L329→L327 (Sai)
+  20. L329→L330 (Đúng)

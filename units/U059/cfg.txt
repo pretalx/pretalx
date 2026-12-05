@@ -1,0 +1,36 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 19, E = 25, V(G) = 8)
+
+START → 1
+1   L137–143: line_parts = [f"{dt:%H:%M} --" if is_tick el… … if start or end:   đúng → 2   sai → 3
+2   L144: line_parts.append(   → 6
+3   L147: elif run:   đúng → 4   sai → 5
+4   L148: line_parts.append(UD + next(cards_by_id[run.pk]))   → 6
+5   L150: line_parts.append(fill_char * (col_width + 1))   → 6
+6   L152: for loc1, loc2 in pairwise(rooms):   thoát vòng lặp → 12   lặp → 7
+7   L153–166: start1, run1, end1 = ( … if run2:   đúng → 8   sai → 9
+8   L167: line_parts.append(next(cards_by_id[run2.pk]))   → 6
+9   L168: elif start2 or end2:   đúng → 10   sai → 11
+10  L169: line_parts.append(LR * col_width)   → 6
+11  L171: line_parts.append(fill_char * col_width)   → 6
+12  L173–176: room = rooms[-1] … if start or end:   đúng → 13   sai → 14
+13  L177: line_parts.append(get_separator(False, False, bool(start), bool(end)))   → 17
+14  L178: elif run:   đúng → 15   sai → 16
+15  L179: line_parts.append(UD)   → 17
+16  L181: line_parts.append(fill_char)   → 17
+17  L182: return "".join(line_parts)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L143→L144 (Đúng)
+  2. L143→L147 (Sai)
+  3. L147→L148 (Đúng)
+  4. L147→L150 (Sai)
+  5. L152→L153 (lặp)
+  6. L152→L173 (thoát vòng lặp)
+  7. L166→L167 (Đúng)
+  8. L166→L168 (Sai)
+  9. L168→L169 (Đúng)
+  10. L168→L171 (Sai)
+  11. L176→L177 (Đúng)
+  12. L176→L178 (Sai)
+  13. L178→L179 (Đúng)
+  14. L178→L181 (Sai)

@@ -1,0 +1,72 @@
+{
+  "uid": "U104",
+  "qualified_name": "Command.handle",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/management/commands/init.py",
+  "short_file": "common/management/commands/init.py",
+  "module_import": "pretalx.common.management.commands.init",
+  "line_start": 56,
+  "line_end": 128,
+  "cc": 10,
+  "batch": "common_misc",
+  "signature": "def handle(self, *args, **options)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Command",
+    "bases": [
+      "BaseCommand"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.core.exceptions import ValidationError",
+    "from django.core.management import call_command",
+    "from django.db import transaction",
+    "from django.urls import reverse",
+    "from os import environ",
+    "from pretalx.event.domain.organiser import create_organiser_with_team",
+    "from pretalx.person.models import User",
+    "from urllib.parse import urljoin",
+    "import sys"
+  ],
+  "module_symbols_referenced": {
+    "organiser_name_default": "organiser_name_default = 'The Conference Organiser'",
+    "organiser_name_env": "organiser_name_env = f'{env_prefix}NAME'",
+    "organiser_slug_default": "organiser_slug_default = 'conforg'",
+    "organiser_slug_env": "organiser_slug_env = f'{env_prefix}SLUG'"
+  },
+  "self_attributes_accessed": [
+    "get_nonempty",
+    "stdout",
+    "style"
+  ],
+  "calls_made": [
+    "User.objects.order_by",
+    "User.objects.order_by('-id').filter",
+    "User.objects.order_by('-id').filter(is_administrator=True).…",
+    "call_command",
+    "create_organiser_with_team",
+    "environ.get",
+    "reverse",
+    "self.get_nonempty",
+    "self.stdout.write",
+    "self.style.ERROR",
+    "self.style.SUCCESS",
+    "sys.exit",
+    "urljoin"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_init.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_cmd_init_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U104_Command.handle"
+}

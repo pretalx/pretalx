@@ -1,0 +1,62 @@
+{
+  "uid": "U022",
+  "qualified_name": "resolve_log_changes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/log.py",
+  "short_file": "common/log.py",
+  "module_import": "pretalx.common.log",
+  "line_start": 193,
+  "line_end": 251,
+  "cc": 19,
+  "batch": "common_misc",
+  "signature": "def resolve_log_changes(activitylog)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import FieldDoesNotExist",
+    "from django.db.models import ForeignKey",
+    "from django.db.models import ManyToManyField",
+    "from django.db.models.fields.related import ManyToManyRel",
+    "from django.db.models.fields.related import ManyToOneRel",
+    "from pretalx.common.language import get_locale_name"
+  ],
+  "module_symbols_referenced": {
+    "EXTRA_CHANGE_LABELS": "EXTRA_CHANGE_LABELS = {'user_email': _('Account email')}"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "EXTRA_CHANGE_LABELS.get",
+    "activitylog.data.get",
+    "activitylog.event.questions.filter",
+    "activitylog.event.questions.filter(pk=question_pk).first",
+    "dict",
+    "get_locale_name",
+    "isinstance",
+    "key.capitalize",
+    "key.split",
+    "key.split('.')[-1].replace",
+    "key.split('.')[-1].replace('_', ' ').capitalize",
+    "key.startswith",
+    "obj.__class__._meta.get_field",
+    "raw_changes.items",
+    "resolve_foreign_key",
+    "resolve_many_to_many",
+    "settings_form_fields",
+    "settings_form_fields().get",
+    "settings_form_fields().get(type(obj), {}).get",
+    "type",
+    "value.copy",
+    "value.get"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_log.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_log_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U022_resolve_log_changes"
+}

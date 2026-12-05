@@ -1,0 +1,50 @@
+{
+  "uid": "U094",
+  "qualified_name": "shortlink_view",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/shortlink.py",
+  "short_file": "common/views/shortlink.py",
+  "module_import": "pretalx.common.views.shortlink",
+  "line_start": 18,
+  "line_end": 46,
+  "cc": 11,
+  "batch": "common_views_mw",
+  "signature": "def shortlink_view(request, code, *args, **kwargs)",
+  "decorators": [
+    "scopes_disabled()"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from contextlib import suppress",
+    "from django.http import Http404",
+    "from django.http import HttpResponseRedirect",
+    "from django_scopes import scopes_disabled",
+    "from pretalx.person.models import SpeakerProfile",
+    "from pretalx.person.models.user import User",
+    "from pretalx.submission.models.submission import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "HttpResponseRedirect",
+    "SpeakerProfile.objects.filter",
+    "SpeakerProfile.objects.filter(code=code).select_related",
+    "SpeakerProfile.objects.filter(code=code).select_related('ev…",
+    "Submission.objects.select_related",
+    "Submission.objects.select_related('event').get",
+    "User.objects.get",
+    "request.user.has_perm",
+    "scopes_disabled",
+    "suppress"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_shortlink_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U094_shortlink_view"
+}

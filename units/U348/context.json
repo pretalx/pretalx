@@ -1,0 +1,48 @@
+{
+  "uid": "U348",
+  "qualified_name": "Filterable.filterset",
+  "unit_type": "thuộc tính (@property / @cached_property)",
+  "source_file": "src/pretalx/common/views/mixins.py",
+  "short_file": "common/views/mixins.py",
+  "module_import": "pretalx.common.views.mixins",
+  "line_start": 84,
+  "line_end": 94,
+  "cc": 2,
+  "batch": "common_views_mw",
+  "signature": "def filterset(self)",
+  "decorators": [
+    "context",
+    "cached_property"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Filterable",
+    "bases": [],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.utils.functional import cached_property",
+    "from django_context_decorator import context",
+    "from pretalx.common.tables.filters import TableFilterSet"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "filter_table_name",
+    "get_filter_context",
+    "get_view_filters",
+    "request"
+  ],
+  "calls_made": [
+    "TableFilterSet",
+    "self.get_filter_context",
+    "self.get_view_filters"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U348_Filterable.filterset"
+}

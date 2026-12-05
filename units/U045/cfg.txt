@@ -1,0 +1,59 @@
+Số điểm rẽ nhánh: 13 (Tổng nhánh C2: 26; N = 30, E = 42, V(G) = 14)
+
+START → 1
+1   L505–508: url = "" … if isinstance(activitylog.content_object, Su…   đúng → 2   sai → 3
+2   L509–511: url = activitylog.content_object.orga_urls.b… … text = _submission_label_text(activitylog.co…   → 28
+3   L512: elif isinstance(activitylog.content_object, SubmissionComment):   đúng → 4   sai → 5
+4   L513–518: url = ( … text = _submission_label_text(activitylog.co…   → 28
+5   L519: elif isinstance(activitylog.content_object, Review):   đúng → 6   sai → 7
+6   L520–522: url = activitylog.content_object.submission.… … text = _submission_label_text(activitylog.co…   → 28
+7   L523: elif isinstance(activitylog.content_object, Question):   đúng → 8   sai → 9
+8   L524–526: url = activitylog.content_object.urls.base … text = _("Custom field")   → 28
+9   L527: elif isinstance(activitylog.content_object, AnswerOption):   đúng → 10   sai → 11
+10  L528–530: url = activitylog.content_object.question.ur… … text = _("Custom field")   → 28
+11  L531: elif isinstance(activitylog.content_object, Answer):   đúng → 12   sai → 16
+12  L532: if activitylog.content_object.submission:   đúng → 13   sai → 14
+13  L533: url = activitylog.content_object.submission.orga_urls.base   → 15
+14  L535: url = activitylog.content_object.question.urls.base   → 15
+15  L536–537: link_text = escape(activitylog.content_objec… … text = _("Response to custom field")   → 28
+16  L538: elif isinstance(activitylog.content_object, CfP):   đúng → 17   sai → 18
+17  L539–540: url = activitylog.content_object.urls.text … link_text = _("Call for Proposals")   → 28
+18  L541: elif isinstance(activitylog.content_object, MailTemplate):   đúng → 19   sai → 20
+19  L542–544: url = activitylog.content_object.urls.base … link_text = escape(activitylog.content_objec…   → 28
+20  L545: elif isinstance(activitylog.content_object, QueuedMail):   đúng → 21   sai → 22
+21  L546–548: url = activitylog.content_object.urls.base … link_text = escape(activitylog.content_objec…   → 28
+22  L549: elif isinstance(activitylog.content_object, SpeakerProfile):   đúng → 23   sai → 24
+23  L550–552: url = activitylog.content_object.orga_urls.b… … link_text = escape(activitylog.content_objec…   → 28
+24  L553: elif isinstance(activitylog.content_object, Event):   đúng → 25   sai → 26
+25  L554–556: url = activitylog.content_object.orga_urls.b… … link_text = escape(activitylog.content_objec…   → 28
+26  L557: elif url := generic_object_url(activitylog.content_object):   đúng → 27   sai → 28
+27  L558: link_text = escape(str(activitylog.content_object))   → 28
+28  L559–560: link_text = link_text or url … return text, url, link_text   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L508→L509 (Đúng)
+  2. L508→L512 (Sai)
+  3. L512→L513 (Đúng)
+  4. L512→L519 (Sai)
+  5. L519→L520 (Đúng)
+  6. L519→L523 (Sai)
+  7. L523→L524 (Đúng)
+  8. L523→L527 (Sai)
+  9. L527→L528 (Đúng)
+  10. L527→L531 (Sai)
+  11. L531→L532 (Đúng)
+  12. L531→L538 (Sai)
+  13. L532→L533 (Đúng)
+  14. L532→L535 (Sai)
+  15. L538→L539 (Đúng)
+  16. L538→L541 (Sai)
+  17. L541→L542 (Đúng)
+  18. L541→L545 (Sai)
+  19. L545→L546 (Đúng)
+  20. L545→L549 (Sai)
+  21. L549→L550 (Đúng)
+  22. L549→L553 (Sai)
+  23. L553→L554 (Đúng)
+  24. L553→L557 (Sai)
+  25. L557→L558 (Đúng)
+  26. L557→L559 (Sai)

@@ -1,0 +1,56 @@
+Số điểm rẽ nhánh: 12 (Tổng nhánh C2: 24; N = 29, E = 39, V(G) = 13)
+
+START → 1
+1   L65: from pretalx.common.text.diff import preformat_diff, render_diff # noqa: PLC0415 -- slo…
+2   L67–75: event = context.get("request").event … if not label:   đúng → 3   sai → 4
+3   L76: label = field   → 4
+4   L77: if not question:   đúng → 5   sai → 6
+5   L78: label = capfirst(label)   → 6
+6   L80–87: result = { … if "old_display" in change or "new_display" …   đúng → 7   sai → 8
+7   L88–89: result["old"] = change.get("old_display", ol… … result["new"] = change.get("new_display", ne…   → 27
+8   L90: elif (field_obj and isinstance(field_obj, models.BooleanField)) or isinstance(   sai → 10   đúng → 9
+9   L93–94: result["old"] = render_boolean(old_value) … result["new"] = render_boolean(new_value)   → 27
+10  L95: elif choices := (change.get("choices") or form_field_choices(form_field)):   đúng → 11   sai → 12
+11  L96–97: result["old"] = resolve_choices(choices, old… … result["new"] = resolve_choices(choices, new…   → 27
+12  L98: elif isinstance(old_value, (list, tuple)) or isinstance(new_value, (list, tuple)):   đúng → 13   sai → 14
+13  L99–100: result["old"] = render_list(old_value) … result["new"] = render_list(new_value)   → 27
+14  L101: elif getattr(log.content_object, f"get_{field}_display", None):   đúng → 15   sai → 16
+15  L102–103: result["old"] = get_display(log.content_obje… … result["new"] = get_display(log.content_obje…   → 27
+16  L104: elif isinstance(old_value, dict) or isinstance(new_value, dict):   đúng → 17   sai → 25
+17  L105: if not isinstance(old_value, dict):   đúng → 18   sai → 19
+18  L106–107: lang = next(iter(new_value)) if len(new_valu… … old_value = {lang: old_value or ""}   → 19
+19  L108: if not isinstance(new_value, dict):   đúng → 20   sai → 21
+20  L109–110: lang = next(iter(old_value)) if len(old_valu… … new_value = {lang: new_value or ""}   → 21
+21  L112–113: languages = set(old_value.keys()) | set(new_… … rows = []   → 22
+22  L114: for lang in languages:   lặp → 23   thoát vòng lặp → 24
+23  L115–118: lang_old = old_value.get(lang) … rows.append(   → 22
+24  L128–130: rows[0]["label"] = label … return {"rows": rows, "field": field}   → EXIT
+25  L132–136: result["preformatted"] = isinstance(field_ob… … if result["preformatted"]:   đúng → 26   sai → 27
+26  L137: result["diff_data"] = preformat_diff(   → 27
+27  L141: return {"rows": [result], "field": field}   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L75→L76 (Đúng)
+  2. L75→L77 (Sai)
+  3. L77→L78 (Đúng)
+  4. L77→L80 (Sai)
+  5. L87→L88 (Đúng)
+  6. L87→L90 (Sai)
+  7. L90→L93 (Đúng)
+  8. L90→L95 (Sai)
+  9. L95→L96 (Đúng)
+  10. L95→L98 (Sai)
+  11. L98→L101 (Sai)
+  12. L98→L99 (Đúng)
+  13. L101→L102 (Đúng)
+  14. L101→L104 (Sai)
+  15. L104→L105 (Đúng)
+  16. L104→L132 (Sai)
+  17. L105→L106 (Đúng)
+  18. L105→L108 (Sai)
+  19. L108→L109 (Đúng)
+  20. L108→L112 (Sai)
+  21. L114→L115 (lặp)
+  22. L114→L128 (thoát vòng lặp)
+  23. L136→L137 (Đúng)
+  24. L136→L141 (Sai)

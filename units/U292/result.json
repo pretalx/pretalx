@@ -1,0 +1,45 @@
+{
+  "uid": "U292",
+  "qualified_name": "ReviewSubmission.qform",
+  "source_file": "src/pretalx/orga/views/review.py",
+  "line_start": 622,
+  "line_end": 631,
+  "cc": 3,
+  "batch": "orga_a",
+  "blackbox": {
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U292-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U292-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 3,
+    "edges": 2,
+    "vg": 1,
+    "c2_branches_covered": 0,
+    "c2_branches_total": 0,
+    "c2_percent": "N/A",
+    "na_conditions": "4/4",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U292_ReviewSubmission.qform/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U292_ReviewSubmission.qform/README.md"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "uid": "U321",
+  "qualified_name": "TeamViewSet.invite",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/team.py",
+  "short_file": "api/views/team.py",
+  "module_import": "pretalx.api.views.team",
+  "line_start": 107,
+  "line_end": 121,
+  "cc": 2,
+  "batch": "api_schedule",
+  "signature": "def invite(self, request, *args, **kwargs)",
+  "decorators": [
+    "extend_schema(summary='Invite Member to Team', tags=['teams'], description='Creates a team invite, and sends an invite.', request=TeamInviteCreateSerializer)",
+    "action(detail=True, methods=['post'])"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TeamViewSet",
+    "bases": [
+      "PretalxViewSetMixin",
+      "viewsets.ModelViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import ValidationError as DjangoValidationError",
+    "from pretalx.api.documentation import extend_schema",
+    "from pretalx.api.serializers.team import TeamInviteSerializer",
+    "from pretalx.event.domain.team import create_team_invite",
+    "from rest_framework import exceptions",
+    "from rest_framework import status",
+    "from rest_framework.decorators import action",
+    "from rest_framework.response import Response"
+  ],
+  "module_symbols_referenced": {
+    "TeamInviteCreateSerializer": "class TeamInviteCreateSerializer(...)"
+  },
+  "self_attributes_accessed": [
+    "get_object",
+    "get_serializer_context"
+  ],
+  "calls_made": [
+    "Response",
+    "TeamInviteCreateSerializer",
+    "TeamInviteSerializer",
+    "action",
+    "create_team_invite",
+    "exceptions.ValidationError",
+    "extend_schema",
+    "input_serializer.is_valid",
+    "self.get_object",
+    "self.get_serializer_context"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_team_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U321_TeamViewSet.invite"
+}

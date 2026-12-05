@@ -1,0 +1,49 @@
+{
+  "uid": "U049",
+  "qualified_name": "set_submission_state",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/submission.py",
+  "short_file": "submission/domain/submission.py",
+  "module_import": "pretalx.submission.domain.submission",
+  "line_start": 190,
+  "line_end": 265,
+  "cc": 15,
+  "batch": "submission",
+  "signature": "def set_submission_state(submission, new_state, *, person=None, orga=False, from_pending=False)",
+  "decorators": [],
+  "docstring": "Transition a submission to ``new_state`` and persist.\n\nHandles the full lifecycle of a state change, including\n- ``before_submission_state_change`` veto signal (except for DRAFTs)\n- data handling, e.g. clearing ``is_featured`` in rejection states\n- database write\n- slot reconciliation\n- logging\n- state change email generation\n- ``submission_state_change`` signal\n\nWhen the old state and the new state are the same, none of this applies\nand only the pending state is cleared.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.common.exceptions import SubmissionError",
+    "from pretalx.schedule.domain.changes import invalidate_unreleased_schedule_changes",
+    "from pretalx.submission.enums import SubmissionStates",
+    "from pretalx.submission.signals import before_submission_state_change",
+    "from pretalx.submission.signals import submission_state_change"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "before_submission_state_change.send_robust",
+    "invalidate_unreleased_schedule_changes",
+    "isinstance",
+    "send_state_mail",
+    "set_pending_state",
+    "submission.log_action",
+    "submission.save",
+    "submission_state_change.send_robust",
+    "transaction.on_commit",
+    "update_fields.append",
+    "update_talk_slots"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_submission.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U049_set_submission_state"
+}

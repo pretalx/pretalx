@@ -1,0 +1,52 @@
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 27, E = 37, V(G) = 12)
+
+START → 1
+1   L676–678: created = form.instance._state.adding … if speaker_form and not speaker_form.is_vali…   đúng → 2   sai → 3
+2   L679: return self.form_invalid(form)   → EXIT
+3   L680: if not self._questions_form.is_valid():   đúng → 4   sai → 5
+4   L681–682: messages.error(self.request, phrases.base.er… … return self.get(self.request, *self.args, **…   → EXIT
+5   L683: if not created and self._formset and not self._formset.is_valid():   đúng → 6   sai → 7
+6   L684–685: messages.error(self.request, phrases.base.er… … return self.get(self.request, *self.args, **…   → EXIT
+7   L686–690: self.object = form.instance … if not created:   đúng → 8   sai → 9
+8   L691–693: old_submission = Submission.objects.get(pk=f… … old_questions_data = self._questions_form.se…   → 9
+9   L695–697: form.instance.event = self.request.event … if created:   đúng → 10   sai → 12
+10  L698–710: try: … result = redirect(self.get_success_url())   → 13
+11  L705–708: except SubmissionError as e: … return self.form_invalid(form)   → EXIT
+12  L712–713: result = super().form_valid(form, skip_loggi… … self.object = form.instance   → 13
+13  L714: if (scheduling := form.scheduling_kwargs()) is not None:   đúng → 14   sai → 15
+14  L715: set_wip_slot(self.object, **scheduling)   → 15
+15  L716–718: self._questions_form.save(submission=form.in… … if created:   đúng → 16   sai → 19
+16  L719: if speaker_form and speaker_form.has_speaker_data:   đúng → 17   sai → 21
+17  L720–721: try: … speaker_form.add_speaker_to(form.instance, u…   → 21
+18  L722–723: except SendMailException as exception: … messages.error(self.request, str(exception))   → 21
+19  L724: elif self._formset:   đúng → 20   sai → 21
+20  L725: save_related_formset(   → 21
+21  L729: if message := self.messages.get(self.permission_action):   đúng → 22   sai → 23
+22  L730: messages.success(self.request, message)   → 23
+23  L732: if not created and (   đúng → 24   sai → 25
+24  L737–739: new_submission_data = form.instance.get_inst… … form.instance.log_action(   → 25
+25  L746: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L678→L679 (Đúng)
+  2. L678→L680 (Sai)
+  3. L680→L681 (Đúng)
+  4. L680→L683 (Sai)
+  5. L683→L684 (Đúng)
+  6. L683→L686 (Sai)
+  7. L690→L691 (Đúng)
+  8. L690→L695 (Sai)
+  9. L697→L698 (Đúng)
+  10. L697→L712 (Sai)
+  11. L714→L715 (Đúng)
+  12. L714→L716 (Sai)
+  13. L718→L719 (Đúng)
+  14. L718→L724 (Sai)
+  15. L719→L720 (Đúng)
+  16. L719→L729 (Sai)
+  17. L724→L725 (Đúng)
+  18. L724→L729 (Sai)
+  19. L729→L730 (Đúng)
+  20. L729→L732 (Sai)
+  21. L732→L737 (Đúng)
+  22. L732→L746 (Sai)

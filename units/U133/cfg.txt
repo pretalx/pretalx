@@ -1,0 +1,30 @@
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+
+START → 1
+1   L68–69: values = [str(value) for value in values] … if param == "track":   đúng → 2   sai → 3
+2   L70: return param, _remap_values(values, track_map)   → EXIT
+3   L71: if param == "submission_type":   đúng → 4   sai → 5
+4   L72: return param, _remap_values(values, submission_type_map)   → EXIT
+5   L73: if param == "tags":   đúng → 6   sai → 7
+6   L74: return param, _remap_values(values, tag_map)   → EXIT
+7   L75: if param.startswith(QUESTION_PREFIX):   sai → 13   đúng → 8
+8   L76–77: new_param = _remap_prefixed(param, QUESTION_… … if not new_param:   sai → 10   đúng → 9
+9   L78: return None, []   → EXIT
+10  L79–80: options = option_map.get(int(param.removepre… … if not options:   đúng → 11   sai → 12
+11  L81: return new_param, values   → EXIT
+12  L82: return new_param, _remap_option_values(values, options)   → EXIT
+13  L83: return param, values   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L69→L70 (Đúng)
+  2. L69→L71 (Sai)
+  3. L71→L72 (Đúng)
+  4. L71→L73 (Sai)
+  5. L73→L74 (Đúng)
+  6. L73→L75 (Sai)
+  7. L75→L76 (Đúng)
+  8. L75→L83 (Sai)
+  9. L77→L78 (Đúng)
+  10. L77→L79 (Sai)
+  11. L80→L81 (Đúng)
+  12. L80→L82 (Sai)

@@ -1,0 +1,12 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+
+START → 1
+1   L378: if data.get("register_password") != data.get("register_password_repeat"):   đúng → 2   sai → 3
+2   L379: self.add_error(   → 3
+3   L383–384: try: … validate_email_unique(data.get("register_ema…   → 5
+4   L385–388: except ValidationError: … self.add_error(   → 5
+5   L397: return data   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L378→L379 (Đúng)
+  2. L378→L383 (Sai)

@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L367: if not event.wip_schedule.talks.filter(start__isnull=False).exists():   đúng → 2   sai → 3
+2   L368: return   → EXIT
+3   L369–375: start_delta = event.date_from - old_event.da… … if start_delta and end_delta:   đúng → 4   sai → 5
+4   L377: _move_slots(event, start_delta)   → 5
+5   L383: if shortened:   đúng → 6   sai → EXIT
+6   L385–388: event.wip_schedule.talks.filter( … Availability.objects.filter(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L367→L368 (Đúng)
+  2. L367→L369 (Sai)
+  3. L375→L377 (Đúng)
+  4. L375→L383 (Sai)
+  5. L383→L385 (Đúng)
+  6. L383→thoát hàm (Sai)

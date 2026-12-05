@@ -1,0 +1,48 @@
+{
+  "uid": "U272",
+  "qualified_name": "Command.build_room",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/management/commands/create_test_event.py",
+  "short_file": "common/management/commands/create_test_event.py",
+  "module_import": "pretalx.common.management.commands.create_test_event",
+  "line_start": 134,
+  "line_end": 144,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def build_room(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "Command",
+    "bases": [
+      "BaseCommand"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from pretalx.schedule.models import Room",
+    "import re"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "event",
+    "fake"
+  ],
+  "calls_made": [
+    "' '.join",
+    "Room.objects.create",
+    "re.split",
+    "self.fake.color_name",
+    "self.fake.random_digit"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_create_test_event.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_cmd_create_test_event_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U272_Command.build_room"
+}

@@ -1,0 +1,73 @@
+{
+  "uid": "U050",
+  "qualified_name": "TalkSlotViewSet.get_queryset",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/api/views/schedule.py",
+  "short_file": "api/views/schedule.py",
+  "module_import": "pretalx.api.views.schedule",
+  "line_start": 312,
+  "line_end": 379,
+  "cc": 14,
+  "batch": "api_schedule",
+  "signature": "def get_queryset(self)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "TalkSlotViewSet",
+    "bases": [
+      "PretalxViewSetMixin",
+      "mixins.RetrieveModelMixin",
+      "mixins.UpdateModelMixin",
+      "mixins.ListModelMixin",
+      "viewsets.GenericViewSet"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.db.models import Prefetch",
+    "from pretalx.schedule.domain.queries.schedule import public_talk_slots",
+    "from pretalx.schedule.models import TalkSlot",
+    "from pretalx.submission.domain.queries.submission import sorted_speakers_prefetch",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "action",
+    "check_expanded_fields",
+    "event",
+    "filterset_class",
+    "is_orga",
+    "queryset",
+    "request"
+  ],
+  "calls_made": [
+    "Prefetch",
+    "Submission.objects.all",
+    "TalkSlot.objects.filter",
+    "any",
+    "expand.split",
+    "f.replace",
+    "f.strip",
+    "f.strip().startswith",
+    "public_talk_slots",
+    "queryset.filter",
+    "queryset.prefetch_related",
+    "queryset.select_related",
+    "self.check_expanded_fields",
+    "self.filterset_class.get_fields",
+    "self.filterset_class.get_fields().keys",
+    "self.request.query_params.get",
+    "sorted_speakers_prefetch",
+    "submission_qs.only",
+    "submission_qs.select_related"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_api_views_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U050_TalkSlotViewSet.get_queryset"
+}

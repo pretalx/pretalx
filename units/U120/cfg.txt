@@ -1,0 +1,17 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 8, E = 10, V(G) = 4)
+
+START → 1
+1   L466–467: super().clean() … if self.slug:   đúng → 2   sai → 3
+2   L468: self.slug = self.slug.lower()   → 3
+3   L469–472: validate_event_slug_unique( … if self.date_from and self.date_to and self.…   đúng → 4   sai → 5
+4   L473: raise ValidationError({"date_from": phrases.orga.event_date_start_invalid})   → EXIT
+5   L474: if self.locale and self.locales and self.locale not in self.locales:   đúng → 6   sai → EXIT
+6   L475: raise ValidationError(   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L467→L468 (Đúng)
+  2. L467→L469 (Sai)
+  3. L472→L473 (Đúng)
+  4. L472→L474 (Sai)
+  5. L474→L475 (Đúng)
+  6. L474→thoát hàm (Sai)

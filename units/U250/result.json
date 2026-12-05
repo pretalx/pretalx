@@ -1,0 +1,59 @@
+{
+  "uid": "U250",
+  "qualified_name": "Anonymise.form_valid",
+  "source_file": "src/pretalx/orga/views/submission.py",
+  "line_start": 888,
+  "line_end": 897,
+  "cc": 4,
+  "batch": "orga_a",
+  "blackbox": {
+    "total": 4,
+    "passed": 3,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U250-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U250-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U250-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U250-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: next_unanonymised lọc anonymised__isnull khác is_anonymised)"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 8,
+    "edges": 9,
+    "vg": 3,
+    "c2_branches_covered": 4,
+    "c2_branches_total": 4,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 2,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U250_Anonymise.form_valid/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U250_Anonymise.form_valid/README.md"
+  }
+}

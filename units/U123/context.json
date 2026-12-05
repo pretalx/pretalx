@@ -1,0 +1,51 @@
+{
+  "uid": "U123",
+  "qualified_name": "QuestionAnswerFilter.filter",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/submission/interfaces/filters.py",
+  "short_file": "submission/interfaces/filters.py",
+  "module_import": "pretalx.submission.interfaces.filters",
+  "line_start": 120,
+  "line_end": 136,
+  "cc": 9,
+  "batch": "submission",
+  "signature": "def filter(self, qs, value)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "QuestionAnswerFilter",
+    "bases": [
+      "MultiChoiceFilter"
+    ],
+    "init_signature": "def __init__(self, *, question, answer_field='submission_id', **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.db.models import Q"
+  ],
+  "module_symbols_referenced": {
+    "ANSWERED": "ANSWERED = '__answered__'",
+    "UNANSWERED": "UNANSWERED = '__unanswered__'"
+  },
+  "self_attributes_accessed": [
+    "_answers",
+    "_keys",
+    "options"
+  ],
+  "calls_made": [
+    "Q",
+    "base.filter",
+    "qs.filter",
+    "self._answers",
+    "self._keys"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_filters.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_submission_filters_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U123_QuestionAnswerFilter.filter"
+}

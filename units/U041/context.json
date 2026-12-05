@@ -1,0 +1,64 @@
+{
+  "uid": "U041",
+  "qualified_name": "ProfilePictureField.clean",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/forms/fields.py",
+  "short_file": "common/forms/fields.py",
+  "module_import": "pretalx.common.forms.fields",
+  "line_start": 291,
+  "line_end": 350,
+  "cc": 16,
+  "batch": "common_tables_forms",
+  "signature": "def clean(self, value, initial=None)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ProfilePictureField",
+    "bases": [
+      "FileField"
+    ],
+    "init_signature": "def __init__(self, *args, user=None, current_picture=None, upload_only=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.forms import ValidationError",
+    "from django.utils.translation import gettext_lazy as _",
+    "from pathlib import Path",
+    "from pretalx.common.files import IMAGE_EXTENSIONS",
+    "from pretalx.common.image import validate_image",
+    "from pretalx.person.models import ProfilePicture"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "ALLOWED_TYPES",
+    "MAX_SIZE",
+    "current_picture",
+    "required",
+    "upload_only",
+    "user"
+  ],
+  "calls_made": [
+    "Path",
+    "Path(file.name).suffix.lower",
+    "ProfilePicture.objects.get",
+    "ValidationError",
+    "_",
+    "_('Please do not upload files larger than {size}!').format",
+    "action.startswith",
+    "int",
+    "isinstance",
+    "len",
+    "validate_image",
+    "value.get"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_fields.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U041_ProfilePictureField.clean"
+}

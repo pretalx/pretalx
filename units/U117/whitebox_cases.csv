@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U117-WB-01,U117,EventMiddleware._select_locale,test_common_middleware_event_units.py,test_select_locale_event_user_default_and_invalid_timezone,L287→L288 (Đúng); L287→L289 (Sai); L289→L290 (Đúng); L289→L292 (Sai),Kịch bản dựng trong test: event user default and invalid timezone,"assert req.LANGUAGE_CODE == settings.LANGUAGE_CODE; assert req.timezone == ""Europe/Berlin""; assert req.timezone == ""America/New_York""; … (+2 assert)",Pass

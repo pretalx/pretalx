@@ -1,0 +1,45 @@
+{
+  "uid": "U217",
+  "qualified_name": "ScheduleAvailabilities.get",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/orga/views/schedule.py",
+  "short_file": "orga/views/schedule.py",
+  "module_import": "pretalx.orga.views.schedule",
+  "line_start": 358,
+  "line_end": 371,
+  "cc": 5,
+  "batch": "orga_a",
+  "signature": "def get(self, request, event)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "ScheduleAvailabilities",
+    "bases": [
+      "EventPermissionRequired",
+      "View"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [
+    "from django.http import JsonResponse",
+    "from pretalx.schedule.domain.availability import merged_speaker_availabilities"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "JsonResponse",
+    "av.serialize",
+    "merged_speaker_availabilities",
+    "merged_speaker_availabilities(request.event.wip_schedule).i…",
+    "request.event.rooms.visible",
+    "request.event.rooms.visible().prefetch_related"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U217_ScheduleAvailabilities.get"
+}

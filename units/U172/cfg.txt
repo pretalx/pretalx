@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L312–322: data = json.loads(request.body.decode()) … if room:   đúng → 2   sai → 3
+2   L323: room = request.event.rooms.visible().filter(pk=room).first()   → 3
+3   L324: if not room:   đúng → 4   sai → 5
+4   L325: return JsonResponse({"error": "Room unavailable."}, status=400)   → EXIT
+5   L326–338: slot = create_slot( … return JsonResponse(serialize_break(slot))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L322→L323 (Đúng)
+  2. L322→L324 (Sai)
+  3. L324→L325 (Đúng)
+  4. L324→L326 (Sai)

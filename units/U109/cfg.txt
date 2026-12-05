@@ -1,0 +1,31 @@
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 14, E = 20, V(G) = 8)
+
+START → 1
+1   L172–176: heading_font_name = "Titillium-Bold" … if not event:   đúng → 2   sai → 3
+2   L177: return heading_font_name, text_font_name, text_italic_font_name   → EXIT
+3   L179–183: fonts = get_fonts(event) … if heading_font_setting and heading_font_set…   đúng → 4   sai → 7
+4   L184–187: registered = _register_plugin_font( … if "regular" in registered:   đúng → 5   sai → 7
+5   L188–189: heading_font_name = heading_font_setting … if "bold" in registered:   đúng → 6   sai → 7
+6   L190: heading_font_name = heading_font_setting + "-Bold"   → 7
+7   L192: if text_font_setting and text_font_setting in fonts:   sai → 12   đúng → 8
+8   L193–194: registered = _register_plugin_font(text_font… … if "regular" in registered:   sai → 12   đúng → 9
+9   L195–196: text_font_name = text_font_setting … if "italic" in registered:   đúng → 10   sai → 11
+10  L197: text_italic_font_name = text_font_setting + "-Italic"   → 12
+11  L199: text_italic_font_name = text_font_setting   → 12
+12  L201: return heading_font_name, text_font_name, text_italic_font_name   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L176→L177 (Đúng)
+  2. L176→L179 (Sai)
+  3. L183→L184 (Đúng)
+  4. L183→L192 (Sai)
+  5. L187→L188 (Đúng)
+  6. L187→L192 (Sai)
+  7. L189→L190 (Đúng)
+  8. L189→L192 (Sai)
+  9. L192→L193 (Đúng)
+  10. L192→L201 (Sai)
+  11. L194→L195 (Đúng)
+  12. L194→L201 (Sai)
+  13. L196→L197 (Đúng)
+  14. L196→L199 (Sai)

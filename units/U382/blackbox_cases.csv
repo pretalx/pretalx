@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U382-BB-01,U382,SpeakerProfileForm.clean_locale,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data['locale']: P1,cleaned_data={'locale':'de'},clean_locale(),Trả 'de',Đúng như kết quả mong đợi,Pass
+U382-BB-02,U382,SpeakerProfileForm.clean_locale,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data['locale']: P2,cleaned_data={'locale':''},clean_locale(),Trả None,Đúng như kết quả mong đợi,Pass
+U382-BB-03,U382,SpeakerProfileForm.clean_locale,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data['locale']: P2,cleaned_data={} (thiếu khóa locale),clean_locale(),Trả None,Đúng như kết quả mong đợi,Pass

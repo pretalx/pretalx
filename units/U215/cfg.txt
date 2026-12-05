@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L680: if not self.qform.is_valid():   đúng → 2   sai → 3
+2   L681–682: messages.error(self.request, phrases.base.er… … return super().form_invalid(form)   → EXIT
+3   L683: if self.tags_form and not self.tags_form.is_valid():   đúng → 4   sai → 5
+4   L684–685: messages.error(self.request, phrases.base.er… … return super().form_invalid(form)   → EXIT
+5   L686–689: result = super().form_valid(form) … if self.tags_form:   đúng → 6   sai → 7
+6   L690: self.tags_form.save()   → 7
+7   L691: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L680→L681 (Đúng)
+  2. L680→L683 (Sai)
+  3. L683→L684 (Đúng)
+  4. L683→L686 (Sai)
+  5. L689→L690 (Đúng)
+  6. L689→L691 (Sai)

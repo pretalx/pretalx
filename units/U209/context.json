@@ -1,0 +1,41 @@
+{
+  "uid": "U209",
+  "qualified_name": "PretalxTable._is_model_field",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/tables/table.py",
+  "short_file": "common/tables/table.py",
+  "module_import": "pretalx.common.tables.table",
+  "line_start": 503,
+  "line_end": 512,
+  "cc": 5,
+  "batch": "common_tables_forms",
+  "signature": "def _is_model_field(self, field_name)",
+  "decorators": [],
+  "docstring": "Check if field_name is a valid model field that can be used for ordering.",
+  "enclosing_class": {
+    "name": "PretalxTable",
+    "bases": [
+      "BaseTable"
+    ],
+    "init_signature": "def __init__(self, *args, event=None, user=None, has_update_permission=None, has_delete_permission=None, filterset=None, for_export=False, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.core.exceptions import FieldDoesNotExist"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "Meta"
+  ],
+  "calls_made": [
+    "hasattr",
+    "self.Meta.model._meta.get_field"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U209_PretalxTable._is_model_field"
+}

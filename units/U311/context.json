@@ -1,0 +1,35 @@
+{
+  "uid": "U311",
+  "qualified_name": "event_uses_feedback",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/agenda/rules.py",
+  "short_file": "agenda/rules.py",
+  "module_import": "pretalx.agenda.rules",
+  "line_start": 88,
+  "line_end": 90,
+  "cc": 2,
+  "batch": "cfp_agenda_person",
+  "signature": "def event_uses_feedback(user, event)",
+  "decorators": [
+    "rules.predicate"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "import rules"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "event.get_feature_flag",
+    "getattr"
+  ],
+  "environment_dependencies": [
+    "Cấu hình / cờ tính năng của sự kiện"
+  ],
+  "blackbox_test_files": [],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_agenda_rules_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U311_event_uses_feedback"
+}

@@ -1,0 +1,65 @@
+{
+  "uid": "U076",
+  "qualified_name": "update_check",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/update_check.py",
+  "short_file": "common/update_check.py",
+  "module_import": "pretalx.common.update_check",
+  "line_start": 65,
+  "line_end": 118,
+  "cc": 12,
+  "batch": "common_misc",
+  "signature": "def update_check()",
+  "decorators": [
+    "app.task(name='pretalx.common.update_check')",
+    "scopes_disabled()"
+  ],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.timezone import now",
+    "from django_scopes import scopes_disabled",
+    "from pretalx import __version__ as pretalx_version",
+    "from pretalx.celery_app import app",
+    "from pretalx.common.models.settings import GlobalSettings",
+    "from pretalx.common.plugins import get_all_plugins",
+    "from pretalx.event.models import Event",
+    "import sys",
+    "import urllib3",
+    "import uuid"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Event.objects.count",
+    "Event.objects.filter",
+    "Event.objects.filter(is_public=True).count",
+    "GlobalSettings",
+    "any",
+    "app.task",
+    "get_all_plugins",
+    "get_database_info",
+    "get_python_version",
+    "gs.settings.set",
+    "now",
+    "rdata['plugins'].values",
+    "response.json",
+    "scopes_disabled",
+    "send_update_notification_email",
+    "urllib3.request",
+    "uuid.uuid4"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cấu hình / cờ tính năng của sự kiện",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_update_check.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_update_check_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U076_update_check"
+}

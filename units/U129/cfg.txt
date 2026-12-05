@@ -1,0 +1,26 @@
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 17, V(G) = 6)
+
+START → 1
+1   L150–155: config = self.config.copy() … if field_config:   đúng → 2   sai → 6
+2   L156: if label:   đúng → 3   sai → 4
+3   L157: field_config["label"] = label   → 4
+4   L158: if help_text:   sai → 11   đúng → 5
+5   L159: field_config["help_text"] = help_text   → 11
+6   L161–162: new_config = {"key": field_key} … if label:   đúng → 7   sai → 8
+7   L163: new_config["label"] = label   → 8
+8   L164: if help_text:   sai → 10   đúng → 9
+9   L165: new_config["help_text"] = help_text   → 10
+10  L166: fields.append(new_config)   → 11
+11  L168: self.save_config(config)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L155→L156 (Đúng)
+  2. L155→L161 (Sai)
+  3. L156→L157 (Đúng)
+  4. L156→L158 (Sai)
+  5. L158→L159 (Đúng)
+  6. L158→L168 (Sai)
+  7. L162→L163 (Đúng)
+  8. L162→L164 (Sai)
+  9. L164→L165 (Đúng)
+  10. L164→L166 (Sai)

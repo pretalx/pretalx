@@ -1,0 +1,40 @@
+{
+  "uid": "U268",
+  "qualified_name": "PretalxAdminEmailHandler.emit",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/common/exceptions.py",
+  "short_file": "common/exceptions.py",
+  "module_import": "pretalx.common.exceptions",
+  "line_start": 110,
+  "line_end": 114,
+  "cc": 3,
+  "batch": "common_misc",
+  "signature": "def emit(self, record)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "PretalxAdminEmailHandler",
+    "bases": [
+      "AdminEmailHandler"
+    ],
+    "init_signature": null
+  },
+  "imports_referenced": [],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "getattr",
+    "super",
+    "super().emit"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_exceptions.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_exceptions_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U268_PretalxAdminEmailHandler.emit"
+}

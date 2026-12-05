@@ -1,0 +1,46 @@
+{
+  "uid": "U183",
+  "qualified_name": "RequestRequire.validate_tag_count",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/forms.py",
+  "short_file": "cfp/forms.py",
+  "module_import": "pretalx.cfp.forms",
+  "line_start": 218,
+  "line_end": 225,
+  "cc": 6,
+  "batch": "cfp_agenda_person",
+  "signature": "def validate_tag_count(value, min_number, max_number)",
+  "decorators": [
+    "staticmethod"
+  ],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RequestRequire",
+    "bases": [],
+    "init_signature": "def __init__(self, *args, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django import forms",
+    "from django.utils.translation import gettext_lazy as _"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "RequestRequire.get_tag_help_text",
+    "_",
+    "forms.ValidationError",
+    "len",
+    "str",
+    "str(_('You selected {count} tags.')).format"
+  ],
+  "environment_dependencies": [
+    "Ngôn ngữ / chuỗi dịch (translation)"
+  ],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_forms.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U183_RequestRequire.validate_tag_count"
+}

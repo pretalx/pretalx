@@ -1,0 +1,107 @@
+{
+  "uid": "U034",
+  "qualified_name": "etag_cache_page",
+  "source_file": "src/pretalx/common/views/cache.py",
+  "line_start": 87,
+  "line_end": 137,
+  "cc": 17,
+  "batch": "common_views_mw",
+  "blackbox": {
+    "total": 12,
+    "passed": 10,
+    "xfail_nghi_loi": 2,
+    "failed": 0,
+    "test_files": [
+      "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_cache.py"
+    ],
+    "cases": [
+      {
+        "ma_tc": "U034-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-03",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-04",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: etag_cache_page truyền chuỗi alias vào get_cache_key(cache=...) vốn cần đối tượng cache -> AttributeError khi cache_alias khác None)"
+      },
+      {
+        "ma_tc": "U034-BB-05",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-06",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-07",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-08",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-09",
+        "ky_thuat": "Biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-10",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "XFAIL",
+        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: cache_page(server_timeout) đặt max-age=1 trước, patch_response_headers giữ giá trị nhỏ hơn nên client nhận max-age=1 thay vì timeout=60 như docstring mô tả)"
+      },
+      {
+        "ma_tc": "U034-BB-11",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U034-BB-12",
+        "ky_thuat": "Cận biên",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 17,
+    "edges": 23,
+    "vg": 8,
+    "c2_branches_covered": 14,
+    "c2_branches_total": 14,
+    "c2_percent": "100.0%",
+    "na_conditions": "",
+    "wb_test_cases_selected": 5,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_common_views_cache_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U034_etag_cache_page/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U034_etag_cache_page/README.md"
+  }
+}

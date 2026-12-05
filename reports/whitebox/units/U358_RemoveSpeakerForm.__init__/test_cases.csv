@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U358-WB-01,U358,RemoveSpeakerForm.__init__,test_orga_forms_submission_units.py,test_remove_speaker_form_init_keeps_or_pops_delete_profile,L47→L48 (Đúng); L47→thoát hàm (Sai),Kịch bản dựng trong test: remove speaker form init keeps or pops delete profile,"assert ""delete_profile"" not in form_without_delete.fields; assert ""delete_profile"" in form_with_delete.fields",Pass

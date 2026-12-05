@@ -1,0 +1,45 @@
+{
+  "uid": "U262",
+  "qualified_name": "TemplateFlowStep.get_context_data",
+  "source_file": "src/pretalx/cfp/flow/base.py",
+  "line_start": 113,
+  "line_end": 126,
+  "cc": 3,
+  "batch": "cfp_agenda_person",
+  "blackbox": {
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "test_files": [],
+    "cases": [
+      {
+        "ma_tc": "U262-BB-01",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U262-BB-02",
+        "ky_thuat": "Phân hoạch",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "whitebox": {
+    "nodes": 3,
+    "edges": 2,
+    "vg": 1,
+    "c2_branches_covered": 0,
+    "c2_branches_total": 0,
+    "c2_percent": "N/A",
+    "na_conditions": "4/4",
+    "wb_test_cases_selected": 1,
+    "test_files": [
+      "kiemthu_tests/Unit/whitebox/test_cfp_flow_base_units.py"
+    ],
+    "chay_test_ps1": "reports/whitebox/units/U262_TemplateFlowStep.get_context_data/chay_test.ps1",
+    "wb_readme": "reports/whitebox/units/U262_TemplateFlowStep.get_context_data/README.md"
+  }
+}

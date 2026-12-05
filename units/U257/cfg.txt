@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L69: if not version and request.event.current_schedule:   đúng → 2   sai → 3
+2   L70: return request.event.current_schedule.version   → EXIT
+3   L71: return version   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L69→L70 (Đúng)
+  2. L69→L71 (Sai)

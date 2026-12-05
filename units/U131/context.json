@@ -1,0 +1,37 @@
+{
+  "uid": "U131",
+  "qualified_name": "parse_attributes",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/components.py",
+  "short_file": "common/components.py",
+  "module_import": "pretalx.common.components",
+  "line_start": 91,
+  "line_end": 113,
+  "cc": 8,
+  "batch": "common_misc",
+  "signature": "def parse_attributes(parser, token, props, slots=())",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.template.base import TemplateSyntaxError"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "', '.join",
+    "TemplateSyntaxError",
+    "bit.partition",
+    "parser.compile_filter",
+    "sorted",
+    "token.split_contents"
+  ],
+  "environment_dependencies": [],
+  "blackbox_test_files": [
+    "kiemthu_tests/Unit/blackbox/common_misc/test_common_components.py"
+  ],
+  "whitebox_test_files": [
+    "kiemthu_tests/Unit/whitebox/test_common_components_units.py"
+  ],
+  "whitebox_report_dir": "reports/whitebox/units/U131_parse_attributes"
+}
