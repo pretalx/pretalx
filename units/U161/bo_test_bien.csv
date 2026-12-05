@@ -1,9 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U161-BB-07,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,GET page_size: 1 (min),table_class=None,GET ?page_size=1,Trả 1,Đúng như kết quả mong đợi,Pass
-U161-BB-08,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,GET page_size: 250 (max),table_class=None,GET ?page_size=250,Trả 250,Đúng như kết quả mong đợi,Pass
-U161-BB-09,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,_table_page_size: 0,"_table_page_size=0, paginate_by=None, table_class=SubmissionTable",GET không page_size,Trả 50,Đúng như kết quả mong đợi,Pass
-U161-BB-10,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 0 (min-1),"table_class=None, paginate_by=None",GET ?page_size=0,Trả 50 (bỏ qua page_size),Đúng như kết quả mong đợi,Pass
-U161-BB-11,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 2 (min+1),table_class=None,GET ?page_size=2,Trả 2,Đúng như kết quả mong đợi,Pass
-U161-BB-12,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 249 (max-1),table_class=None,GET ?page_size=249,Trả 249,Đúng như kết quả mong đợi,Pass
-U161-BB-13,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 251 (max+1),table_class=None,GET ?page_size=251,Trả 250 (kẹp),Đúng như kết quả mong đợi,Pass
-U161-BB-14,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,_table_page_size: 251,_table_page_size=251,GET không page_size,Trả 250,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U161-BB-07,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,GET page_size: 1 (min),table_class=None,GET ?page_size=1,Trả 1,Đúng như kết quả mong đợi,Pass
+U161-BB-08,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,GET page_size: 250 (max),table_class=None,GET ?page_size=250,Trả 250,Đúng như kết quả mong đợi,Pass
+U161-BB-09,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,_table_page_size: 0,"_table_page_size=0, paginate_by=None, table_class=SubmissionTable",GET không page_size,Trả 50,Đúng như kết quả mong đợi,Pass
+U161-BB-10,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 0 (min-1),"table_class=None, paginate_by=None",GET ?page_size=0,Trả 50 (bỏ qua page_size),Đúng như kết quả mong đợi,Pass
+U161-BB-11,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 2 (min+1),table_class=None,GET ?page_size=2,Trả 2,Đúng như kết quả mong đợi,Pass
+U161-BB-12,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 249 (max-1),table_class=None,GET ?page_size=249,Trả 249,Đúng như kết quả mong đợi,Pass
+U161-BB-13,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,GET page_size: 251 (max+1),table_class=None,GET ?page_size=251,Trả 250 (kẹp),Đúng như kết quả mong đợi,Pass
+U161-BB-14,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Cận biên,_table_page_size: 251,_table_page_size=251,GET không page_size,Trả 250,Đúng như kết quả mong đợi,Pass

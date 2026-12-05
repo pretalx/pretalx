@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U149-WB-01,U149,CfPFormMixin._update_cfp_texts,test_U149_CfPFormMixin__update_cfp_texts.py,test_cfp_form_mixin_update_cfp_texts_early_returns_and_updates,L79→L80 (Đúng); L79→L81 (Sai); L83→L84 (Đúng); L83→L89 (Sai); L89→L90 (Đúng); L89→thoát hàm (Sai),Kịch bản dựng trong test: cfp form mixin update cfp texts early returns and updates,"assert form.fields[""title""].label == ""Custom Title""; assert ""Custom"" in str(form.fields[""title""].help_text); assert form.fields[""notes""].label == ""Default Notes""; … (+1 assert)",Pass

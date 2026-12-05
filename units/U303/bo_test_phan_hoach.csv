@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U303-BB-01,U303,TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,Phân hoạch,annotated: P1; submission: P2,"Slot break (submission_id=None), slot._annotated_signup_status='full'",slot.signup_status,'full' (không truy cập submission),Đúng như kết quả mong đợi,Pass
-U303-BB-02,U303,TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,Phân hoạch,annotated: P2; submission: P1,Không annotate; submission.signup_status='open',slot.signup_status,'open',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,_annotated_signup_status,P1: có thuộc tính (kể cả None); P2: không có,,không có biên số – chỉ phân hoạch
+TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,submission_id,P1: có; P2: None,,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U303-BB-01,TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,Phân hoạch,annotated: P1; submission: P2,"Slot break (submission_id=None), slot._annotated_signup_status='full'",slot.signup_status,'full' (không truy cập submission),Đúng như kết quả mong đợi,Pass
+U303-BB-02,TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,Phân hoạch,annotated: P2; submission: P1,Không annotate; submission.signup_status='open',slot.signup_status,'open',Đúng như kết quả mong đợi,Pass

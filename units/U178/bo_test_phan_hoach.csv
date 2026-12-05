@@ -1,6 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U178-BB-01,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P1,-,additional_speaker=[],Trả về []; không validate,Đúng như kết quả mong đợi,Pass
-U178-BB-02,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P2; adding: P1; tổng: P1,"max_speakers=3, submission mới",emails=['a@x'],1+0+1=2 <= 3 -> hợp lệ; trả về emails,Đúng như kết quả mong đợi,Pass
-U178-BB-03,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P2; adding: P2; đã mời: P2; tổng: P1,"draft đã lưu: 1 speaker, invitation 'A@x'; max=2",emails=['a@x'],new_count=0 -> không validate; trả về emails,Đúng như kết quả mong đợi,Pass
-U178-BB-04,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P2; adding: P2; đã mời: P1; tổng: P1,"draft đã lưu: 1 speaker, 0 invitation; max=3",emails=['new@x'],1+0+1=2 <= 3 -> hợp lệ; trả về emails,Đúng như kết quả mong đợi,Pass
-U178-BB-05,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,tổng: P2,"1 speaker, 1 invitation; max=2",emails=['new@x'],1+1+1=3>2 -> ValidationError 'Currently: 1 speaker(s) and 1 pending invitation(s).',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,emails (additional_speaker),P1: rỗng; P2: >=1 email,-,"số email: 0, 1, nhiều"
+InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,instance._state.adding,"P1: True (current=1,pending=0); P2: False (đếm từ DB)",-,không có biên số – chỉ phân hoạch
+InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,email đã được mời (so sánh không phân biệt hoa thường),P1: chưa mời; P2: đã mời,-,không có biên số – chỉ phân hoạch
+InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,tổng current+pending+new so với max_speakers,P1: <= max,P2: > max,"max=3: tổng 2, 3, 4"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U178-BB-01,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P1,-,additional_speaker=[],Trả về []; không validate,Đúng như kết quả mong đợi,Pass
+U178-BB-02,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P2; adding: P1; tổng: P1,"max_speakers=3, submission mới",emails=['a@x'],1+0+1=2 <= 3 -> hợp lệ; trả về emails,Đúng như kết quả mong đợi,Pass
+U178-BB-03,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P2; adding: P2; đã mời: P2; tổng: P1,"draft đã lưu: 1 speaker, invitation 'A@x'; max=2",emails=['a@x'],new_count=0 -> không validate; trả về emails,Đúng như kết quả mong đợi,Pass
+U178-BB-04,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,emails: P2; adding: P2; đã mời: P1; tổng: P1,"draft đã lưu: 1 speaker, 0 invitation; max=3",emails=['new@x'],1+0+1=2 <= 3 -> hợp lệ; trả về emails,Đúng như kết quả mong đợi,Pass
+U178-BB-05,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,tổng: P2,"1 speaker, 1 invitation; max=2",emails=['new@x'],1+1+1=3>2 -> ValidationError 'Currently: 1 speaker(s) and 1 pending invitation(s).',Đúng như kết quả mong đợi,Pass

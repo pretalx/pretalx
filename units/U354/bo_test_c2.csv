@@ -1,3 +1,3 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U354-WB-01,U354,deliver_payload,test_U354_deliver_payload.py,test_deliver_payload_builds_and_sends_message,L224→L226 (Sai),Kịch bản dựng trong test: builds and sends message,"assert sent == [ { ""to"": [""user@example.org""], ""subject"": ""Hi"", ""body"": ""Body"", ""html"": ""<p>Body</p>"", ""reply_to"": [""r@x.org""], ""sender"": ""Sender <s@x.org>"", ""cc"": [""cc@x.org""], ""bcc"": [""bcc@x.org""], ""attachments"": [], } ]",Pass
 U354-WB-02,U354,deliver_payload,test_U354_deliver_payload.py,test_deliver_payload_noops_when_filtered_empty,L224→L225 (Đúng),Kịch bản dựng trong test: noops when filtered empty,assert result is None; assert called == [],Pass

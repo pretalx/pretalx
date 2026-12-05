@@ -1,7 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U048-BB-01,U048,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,schedules: P1; limit: P1; slot: P1,"Release v1,v2,v3 (v3 mới nhất), mỗi bản 1 slot hợp lệ","build_changelog(event, limit=None)","Trả về [v3,v2,v1]; previous_schedule: v3→v2, v2→v1, v1→None; scheduled_talks mỗi bản 1 slot",Đúng như kết quả mong đợi,Pass
-U048-BB-02,U048,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P1 (submission đã xóa/withdrawn),Slot của v1 trỏ submission đã withdrawn (pretalx không có trạng thái deleted),limit=None,Vẫn lấy (Submission.all_objects); slot.submission.event is event; slot.room/schedule được gán thủ công,Đúng như kết quả mong đợi,Pass
-U048-BB-03,U048,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P2,v1 có slot hợp lệ S1 và slot room=None,limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
-U048-BB-04,U048,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P3,v1 có slot hợp lệ S1 và slot start=None,limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
-U048-BB-05,U048,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P4,v1 có slot hợp lệ S1 và slot is_visible=False,limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
-U048-BB-06,U048,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P5,v1 có slot hợp lệ S1 và slot break (submission=None),limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+build_changelog,src/pretalx/schedule/domain/changelog.py,published_schedules(event),P1: >=1 schedule đã release,P2: không có (trả []),"số schedule n: 0, 1, 3"
+build_changelog,src/pretalx/schedule/domain/changelog.py,limit,P1: None (toàn bộ); P2: 1<=limit<n; P3: limit>=n,P4: 0 (falsy – coi như không giới hạn),"với n=3: 0, 1, 2, 3, 4"
+build_changelog,src/pretalx/schedule/domain/changelog.py,slot (điều kiện lọc),"P1: room, start, submission khác null và is_visible=True",P2: room null; P3: start null; P4: is_visible=False; P5: submission null,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U048-BB-01,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,schedules: P1; limit: P1; slot: P1,"Release v1,v2,v3 (v3 mới nhất), mỗi bản 1 slot hợp lệ","build_changelog(event, limit=None)","Trả về [v3,v2,v1]; previous_schedule: v3→v2, v2→v1, v1→None; scheduled_talks mỗi bản 1 slot",Đúng như kết quả mong đợi,Pass
+U048-BB-02,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P1 (submission đã xóa/withdrawn),Slot của v1 trỏ submission đã withdrawn (pretalx không có trạng thái deleted),limit=None,Vẫn lấy (Submission.all_objects); slot.submission.event is event; slot.room/schedule được gán thủ công,Đúng như kết quả mong đợi,Pass
+U048-BB-03,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P2,v1 có slot hợp lệ S1 và slot room=None,limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
+U048-BB-04,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P3,v1 có slot hợp lệ S1 và slot start=None,limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
+U048-BB-05,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P4,v1 có slot hợp lệ S1 và slot is_visible=False,limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass
+U048-BB-06,build_changelog,src/pretalx/schedule/domain/changelog.py,Phân hoạch,slot: P5,v1 có slot hợp lệ S1 và slot break (submission=None),limit=None,v1.scheduled_talks == [S1],Đúng như kết quả mong đợi,Pass

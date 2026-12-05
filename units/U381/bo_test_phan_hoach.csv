@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U381-BB-01,U381,UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,orga: P1; kwargs 'event': P1,-,"UserForm(request=req, orga=True, hide_register=True, event=ev, success_url='/x')",Không ném TypeError (event bị pop); fields có 'keep_logged_in'; hide_register True; success_url=='/x',Đúng như kết quả mong đợi,Pass
-U381-BB-02,U381,UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,orga: P2; kwargs 'event': P2,-,UserForm(request=req),'keep_logged_in' không có trong fields; is_registration False; self.request == req,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,orga,P1: True (giữ keep_logged_in); P2: False (xóa),-,không có biên số – chỉ phân hoạch
+UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,kwargs 'event',P1: có (bị bỏ); P2: không,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U381-BB-01,UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,orga: P1; kwargs 'event': P1,-,"UserForm(request=req, orga=True, hide_register=True, event=ev, success_url='/x')",Không ném TypeError (event bị pop); fields có 'keep_logged_in'; hide_register True; success_url=='/x',Đúng như kết quả mong đợi,Pass
+U381-BB-02,UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,orga: P2; kwargs 'event': P2,-,UserForm(request=req),'keep_logged_in' không có trong fields; is_registration False; self.request == req,Đúng như kết quả mong đợi,Pass

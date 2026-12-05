@@ -1,6 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U212-BB-01,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P1,"user có team T1 (organiser O), T2 (organiser O2)",organiser=O,[T1],Đúng như kết quả mong đợi,Pass
-U212-BB-02,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P2,"T1(O, can_change_teams=True), T3(O, can_change_teams=False)","organiser=O, can_change_teams=True",[T1],Đúng như kết quả mong đợi,Pass
-U212-BB-03,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P3; filters (**kwargs): P3,"user chỉ có T2(O2, can_change_teams=False)","organiser=O, can_change_teams=True",[],Đúng như kết quả mong đợi,Pass
-U212-BB-04,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P1; filters (**kwargs): P2,user không thuộc team nào,"organiser=O, can_change_teams=True",[],Đúng như kết quả mong đợi,Pass
-U212-BB-05,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P4,T1 thuộc O,"organiser=O, khong_co=True",AttributeError (Team không có thuộc tính 'khong_co'),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,user.cached_teams,P1: rỗng; P2: có team thuộc organiser; P3: chỉ có team organiser khác,-,"số team: 0, 1, 2"
+user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,filters (**kwargs),P1: không có filter; P2: filter khớp; P3: filter không khớp,P4: tên field không tồn tại → AttributeError,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U212-BB-01,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P1,"user có team T1 (organiser O), T2 (organiser O2)",organiser=O,[T1],Đúng như kết quả mong đợi,Pass
+U212-BB-02,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P2,"T1(O, can_change_teams=True), T3(O, can_change_teams=False)","organiser=O, can_change_teams=True",[T1],Đúng như kết quả mong đợi,Pass
+U212-BB-03,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P3; filters (**kwargs): P3,"user chỉ có T2(O2, can_change_teams=False)","organiser=O, can_change_teams=True",[],Đúng như kết quả mong đợi,Pass
+U212-BB-04,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P1; filters (**kwargs): P2,user không thuộc team nào,"organiser=O, can_change_teams=True",[],Đúng như kết quả mong đợi,Pass
+U212-BB-05,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P4,T1 thuộc O,"organiser=O, khong_co=True",AttributeError (Team không có thuộc tính 'khong_co'),Đúng như kết quả mong đợi,Pass

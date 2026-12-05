@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U267-BB-01,U267,check_pillow_webp,src/pretalx/common/checks.py,Phân hoạch,app_configs: P1; PIL.features.check('webp'): P1,mock features.check('webp') → True,app_configs=None,Trả về [],Đúng như kết quả mong đợi,Pass
-U267-BB-02,U267,check_pillow_webp,src/pretalx/common/checks.py,Phân hoạch,app_configs: P2,mock features.check trả False,app_configs=[<AppConfig>],Trả về []; features.check không được gọi,Đúng như kết quả mong đợi,Pass
-U267-BB-03,U267,check_pillow_webp,src/pretalx/common/checks.py,Phân hoạch,app_configs: P1; PIL.features.check('webp'): P2,mock features.check('webp') → False,app_configs=None,"Trả về list 1 CheckMessage level=WARNING, id='pretalx.W005', msg bắt đầu 'Pillow is installed without WebP support'",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+check_pillow_webp,src/pretalx/common/checks.py,app_configs,P1: None/[] → kiểm tra,P2: list khác rỗng → [],không có biên số – chỉ phân hoạch
+check_pillow_webp,src/pretalx/common/checks.py,PIL.features.check('webp'),P1: True → [],P2: False → W005,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U267-BB-01,check_pillow_webp,src/pretalx/common/checks.py,Phân hoạch,app_configs: P1; PIL.features.check('webp'): P1,mock features.check('webp') → True,app_configs=None,Trả về [],Đúng như kết quả mong đợi,Pass
+U267-BB-02,check_pillow_webp,src/pretalx/common/checks.py,Phân hoạch,app_configs: P2,mock features.check trả False,app_configs=[<AppConfig>],Trả về []; features.check không được gọi,Đúng như kết quả mong đợi,Pass
+U267-BB-03,check_pillow_webp,src/pretalx/common/checks.py,Phân hoạch,app_configs: P1; PIL.features.check('webp'): P2,mock features.check('webp') → False,app_configs=None,"Trả về list 1 CheckMessage level=WARNING, id='pretalx.W005', msg bắt đầu 'Pillow is installed without WebP support'",Đúng như kết quả mong đợi,Pass

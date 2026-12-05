@@ -1,5 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U249-BB-01,U249,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,form.data['form'] (action): P1; get_send_mail_exceptions(request): P1,mail nháp M của event; SMTP cấu hình đúng,POST form='send',M được lưu; send_draft(M) được gọi; messages.success 'The email has been sent.'; trả về result của super,Đúng như kết quả mong đợi,Pass
-U249-BB-02,U249,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,get_send_mail_exceptions(request): P2,"get_send_mail_exceptions trả ['e1','e2','e3']",POST form='send',"M đã lưu nhưng không gửi; 3 messages.error 'e1','e2','e3'; send_draft không gọi; redirect get_success_url()",Đúng như kết quả mong đợi,Pass
-U249-BB-03,U249,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,form.data['form'] (action): P2,mail nháp M của event,"POST form='save', subject mới","M lưu với subject mới, event=request.event; messages.success 'The email has been saved. When you send it, the updated text will be used.'; send_draft không gọi; trả về result của super",Đúng như kết quả mong đợi,Pass
-U249-BB-04,U249,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,form.data['form'] (action): P3,mail nháp M,POST form='foo',"Xử lý như save: messages.success 'The email has been saved...', không gửi",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+MailDetail.form_valid,src/pretalx/orga/views/mails.py,form.data['form'] (action),P1: 'send'; P2: 'save' hoặc thiếu; P3: giá trị lạ -> như save,-,không có biên số – chỉ phân hoạch
+MailDetail.form_valid,src/pretalx/orga/views/mails.py,get_send_mail_exceptions(request),P1: rỗng; P2: >=1 lỗi,-,"số lỗi: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U249-BB-01,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,form.data['form'] (action): P1; get_send_mail_exceptions(request): P1,mail nháp M của event; SMTP cấu hình đúng,POST form='send',M được lưu; send_draft(M) được gọi; messages.success 'The email has been sent.'; trả về result của super,Đúng như kết quả mong đợi,Pass
+U249-BB-02,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,get_send_mail_exceptions(request): P2,"get_send_mail_exceptions trả ['e1','e2','e3']",POST form='send',"M đã lưu nhưng không gửi; 3 messages.error 'e1','e2','e3'; send_draft không gọi; redirect get_success_url()",Đúng như kết quả mong đợi,Pass
+U249-BB-03,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,form.data['form'] (action): P2,mail nháp M của event,"POST form='save', subject mới","M lưu với subject mới, event=request.event; messages.success 'The email has been saved. When you send it, the updated text will be used.'; send_draft không gọi; trả về result của super",Đúng như kết quả mong đợi,Pass
+U249-BB-04,MailDetail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,form.data['form'] (action): P3,mail nháp M,POST form='foo',"Xử lý như save: messages.success 'The email has been saved...', không gửi",Đúng như kết quả mong đợi,Pass

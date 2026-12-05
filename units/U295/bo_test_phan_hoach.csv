@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U295-BB-01,U295,SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,Phân hoạch,has_speaker_data: H2,user orga quyền submission.orga_update_submission; event E,"POST form trống (không email, không tên)",302 redirect tới E.orga_urls.speakers; không tạo SpeakerProfile,Đúng như kết quả mong đợi,Pass
-U295-BB-02,U295,SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,Phân hoạch,has_speaker_data: H1; create_speaker: C1,user orga quyền submission.orga_update_submission; event E,"POST email='new@x.com', name='New'",Tạo SpeakerProfile cho E; message success 'The speaker has been created.'; 302 tới speaker.orga_urls.base,Đúng như kết quả mong đợi,Pass
-U295-BB-03,U295,SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,Phân hoạch,has_speaker_data: H1; create_speaker: C2,user orga quyền submission.orga_update_submission; event E; mock create_speaker ném SendMailException('Mail failed'),"POST email='new@x.com', name='New'",form có non-field error 'Mail failed'; 200 form_invalid; transaction rollback (không có SpeakerProfile mới),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,form.has_speaker_data,H1: True; H2: False (không nhập email/tên),-,không có biên số – chỉ phân hoạch
+SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,form.create_speaker(...),C1: thành công,C2: ném SendMailException,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U295-BB-01,SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,Phân hoạch,has_speaker_data: H2,user orga quyền submission.orga_update_submission; event E,"POST form trống (không email, không tên)",302 redirect tới E.orga_urls.speakers; không tạo SpeakerProfile,Đúng như kết quả mong đợi,Pass
+U295-BB-02,SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,Phân hoạch,has_speaker_data: H1; create_speaker: C1,user orga quyền submission.orga_update_submission; event E,"POST email='new@x.com', name='New'",Tạo SpeakerProfile cho E; message success 'The speaker has been created.'; 302 tới speaker.orga_urls.base,Đúng như kết quả mong đợi,Pass
+U295-BB-03,SpeakerCreate.form_valid,src/pretalx/orga/views/speaker.py,Phân hoạch,has_speaker_data: H1; create_speaker: C2,user orga quyền submission.orga_update_submission; event E; mock create_speaker ném SendMailException('Mail failed'),"POST email='new@x.com', name='New'",form có non-field error 'Mail failed'; 200 form_invalid; transaction rollback (không có SpeakerProfile mới),Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,3 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U152-BB-08,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Biên,list: 0,-,order_by=[],order_function_lookup={}; super nhận [],Đúng như kết quả mong đợi,Pass
-U152-BB-09,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Cận biên,list: 1,-,order_by=['name'],"order_by=('name',), lookup={}",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U152-BB-08,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Biên,list: 0,-,order_by=[],order_function_lookup={}; super nhận [],Đúng như kết quả mong đợi,Pass
+U152-BB-09,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Cận biên,list: 1,-,order_by=['name'],"order_by=('name',), lookup={}",Đúng như kết quả mong đợi,Pass

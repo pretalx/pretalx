@@ -1,8 +1,15 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U098-BB-01,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P1; GET role: P1; GET track / submission_type: P1,câu hỏi id=12 target submission; event demo,GET ?role=accepted&track=3&submission_type=4,'/orga/event/demo/submissions/?state=accepted&state=confirmed&track=3&submission_type=4&question_12=',Đúng như kết quả mong đợi,Pass
-U098-BB-02,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,GET role: P2; GET track / submission_type: P2,như trên,GET ?role=confirmed,'/orga/event/demo/submissions/?state=confirmed&question_12=',Đúng như kết quả mong đợi,Pass
-U098-BB-03,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,GET role: P3,như trên,GET ?role=foo,'/orga/event/demo/submissions/?question_12=' (không thêm state),Đúng như kết quả mong đợi,Pass
-U098-BB-04,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P2,câu hỏi id=7 target speaker,GET ?role=accepted&track=3,'/orga/event/demo/speakers/?question_7=' (bỏ qua role/track),Đúng như kết quả mong đợi,Pass
-U098-BB-05,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P3,view.object=None,base_search_url,None,Đúng như kết quả mong đợi,Pass
-U098-BB-06,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P4,câu hỏi target 'reviewer',base_search_url,None,Đúng như kết quả mong đợi,Pass
-U098-BB-07,U098,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,GET track / submission_type: P3,câu hỏi submission id=12,GET ?track=1%26state%3Drejected,Mong đợi giá trị track được URL-encode; thực tế URL chứa 'track=1&state=rejected&' [NGHI LỖI: không encode tham số GET khi ghép URL],XFAIL (NGHI LỖI: không encode tham số GET khi ghép URL),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,self.object,P1: câu hỏi target 'submission'; P2: target 'speaker',P3: None; P4: target 'reviewer' -> None,không có biên số – chỉ phân hoạch
+QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,GET role,P1: 'accepted'; P2: 'confirmed'; P3: khác/rỗng -> không thêm state,-,không có biên số – chỉ phân hoạch
+QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,GET track / submission_type,P1: có giá trị; P2: rỗng/thiếu,"P3: chứa ký tự đặc biệt '&','#' (không được encode)",không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U098-BB-01,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P1; GET role: P1; GET track / submission_type: P1,câu hỏi id=12 target submission; event demo,GET ?role=accepted&track=3&submission_type=4,'/orga/event/demo/submissions/?state=accepted&state=confirmed&track=3&submission_type=4&question_12=',Đúng như kết quả mong đợi,Pass
+U098-BB-02,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,GET role: P2; GET track / submission_type: P2,như trên,GET ?role=confirmed,'/orga/event/demo/submissions/?state=confirmed&question_12=',Đúng như kết quả mong đợi,Pass
+U098-BB-03,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,GET role: P3,như trên,GET ?role=foo,'/orga/event/demo/submissions/?question_12=' (không thêm state),Đúng như kết quả mong đợi,Pass
+U098-BB-04,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P2,câu hỏi id=7 target speaker,GET ?role=accepted&track=3,'/orga/event/demo/speakers/?question_7=' (bỏ qua role/track),Đúng như kết quả mong đợi,Pass
+U098-BB-05,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P3,view.object=None,base_search_url,None,Đúng như kết quả mong đợi,Pass
+U098-BB-06,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P4,câu hỏi target 'reviewer',base_search_url,None,Đúng như kết quả mong đợi,Pass
+U098-BB-07,QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,Phân hoạch,GET track / submission_type: P3,câu hỏi submission id=12,GET ?track=1%26state%3Drejected,Mong đợi giá trị track được URL-encode; thực tế URL chứa 'track=1&state=rejected&' [NGHI LỖI: không encode tham số GET khi ghép URL],XFAIL (NGHI LỖI: không encode tham số GET khi ghép URL),XFAIL

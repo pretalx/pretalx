@@ -1,7 +1,15 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U199-BB-01,U199,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P1,"_annotated_requires_signup=False, attendee_signup_required=True",requires_signup,False,Đúng như kết quả mong đợi,Pass
-U199-BB-02,U199,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P1,attendee_signup_required=True,requires_signup,True,Đúng như kết quả mong đợi,Pass
-U199-BB-03,U199,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P2; track: P1,"attendee_signup_required=False, track yêu cầu",requires_signup,False,Đúng như kết quả mong đợi,Pass
-U199-BB-04,U199,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P3; track: P1; submission_type_id: P1,"attendee=None, track yêu cầu, không type",requires_signup,True,Đúng như kết quả mong đợi,Pass
-U199-BB-05,U199,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P3; track: P2; submission_type_id: P2,"attendee=None, track không yêu cầu, type yêu cầu",requires_signup,True,Đúng như kết quả mong đợi,Pass
-U199-BB-06,U199,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P3; track: P2; submission_type_id: P3,"attendee=None, không track, type không yêu cầu",requires_signup,False,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Submission.requires_signup,src/pretalx/submission/models/submission.py,_annotated_requires_signup,P1: True/False (ưu tiên); P2: None/không có,-,không có biên số – chỉ phân hoạch
+Submission.requires_signup,src/pretalx/submission/models/submission.py,attendee_signup_required,P1: True; P2: False; P3: None (kế thừa),-,không có biên số – chỉ phân hoạch
+Submission.requires_signup,src/pretalx/submission/models/submission.py,track,P1: track yêu cầu signup; P2: không/không có track,-,không có biên số – chỉ phân hoạch
+Submission.requires_signup,src/pretalx/submission/models/submission.py,submission_type_id,"P1: None (chưa có); P2: có, type yêu cầu; P3: có, không yêu cầu",-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U199-BB-01,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P1,"_annotated_requires_signup=False, attendee_signup_required=True",requires_signup,False,Đúng như kết quả mong đợi,Pass
+U199-BB-02,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P1,attendee_signup_required=True,requires_signup,True,Đúng như kết quả mong đợi,Pass
+U199-BB-03,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P2; track: P1,"attendee_signup_required=False, track yêu cầu",requires_signup,False,Đúng như kết quả mong đợi,Pass
+U199-BB-04,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P3; track: P1; submission_type_id: P1,"attendee=None, track yêu cầu, không type",requires_signup,True,Đúng như kết quả mong đợi,Pass
+U199-BB-05,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P3; track: P2; submission_type_id: P2,"attendee=None, track không yêu cầu, type yêu cầu",requires_signup,True,Đúng như kết quả mong đợi,Pass
+U199-BB-06,Submission.requires_signup,src/pretalx/submission/models/submission.py,Phân hoạch,_annotated_requires_signup: P2; attendee_signup_required: P3; track: P2; submission_type_id: P3,"attendee=None, không track, type không yêu cầu",requires_signup,False,Đúng như kết quả mong đợi,Pass

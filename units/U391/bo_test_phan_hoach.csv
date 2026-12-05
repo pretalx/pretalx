@@ -1,2 +1,7 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U391-BB-01,U391,recalculate_event_scores,src/pretalx/submission/domain/review.py,Phân hoạch,event.reviews: P2,3 review ở 2 submission,event,update_review_score gọi đúng 3 lần; reviews của event khác không bị đổi,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+recalculate_event_scores,src/pretalx/submission/domain/review.py,event.reviews,P1: rỗng; P2: >=1 review,-,"số review: 0, 1, nhiều"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U391-BB-01,recalculate_event_scores,src/pretalx/submission/domain/review.py,Phân hoạch,event.reviews: P2,3 review ở 2 submission,event,update_review_score gọi đúng 3 lần; reviews của event khác không bị đổi,Đúng như kết quả mong đợi,Pass

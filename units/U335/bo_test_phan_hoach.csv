@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U335-BB-01,U335,render_export,src/pretalx/common/tables/export.py,Phân hoạch,config['serializer']: P1; config['serializer_options']: P1; build_export_table: P1,"user orga có quyền export SubmissionTable, event.tz=Europe/Berlin","config={'serializer':'csv','table':'SubmissionTable','columns':['title']}","file chứa CSV với header 'ID,Title'; datetime xuất theo tz Europe/Berlin",Đúng như kết quả mong đợi,Pass
-U335-BB-02,U335,render_export,src/pretalx/common/tables/export.py,Phân hoạch,config['serializer']: P1; config['serializer_options']: P2; build_export_table: P1,như trên,serializer_options={'delimiter':';'},CSV dùng dấu ';',Đúng như kết quả mong đợi,Pass
-U335-BB-03,U335,render_export,src/pretalx/common/tables/export.py,Phân hoạch,config['serializer']: P2,event bất kỳ,config={'serializer':'pdf'},ExportError('unknown format'); file không bị ghi,Đúng như kết quả mong đợi,Pass
-U335-BB-04,U335,render_export,src/pretalx/common/tables/export.py,Phân hoạch,build_export_table: P2,config['table']='Unknown',serializer='csv',ExportError('unknown table'),Đúng như kết quả mong đợi,Pass
-U335-BB-05,U335,render_export,src/pretalx/common/tables/export.py,Phân hoạch,build_export_table: P2,user không có export_permission,"serializer='csv', table hợp lệ",ExportError('permission denied'),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+render_export,src/pretalx/common/tables/export.py,config['serializer'],P1: 'csv'/'json'/'xlsx' hoặc serializer plugin,P2: không tồn tại/None,không có biên số – chỉ phân hoạch
+render_export,src/pretalx/common/tables/export.py,config['serializer_options'],P1: None; P2: dict,-,không có biên số – chỉ phân hoạch
+render_export,src/pretalx/common/tables/export.py,build_export_table,P1: thành công,P2: raise ExportError ('unknown table'/'permission denied'),không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U335-BB-01,render_export,src/pretalx/common/tables/export.py,Phân hoạch,config['serializer']: P1; config['serializer_options']: P1; build_export_table: P1,"user orga có quyền export SubmissionTable, event.tz=Europe/Berlin","config={'serializer':'csv','table':'SubmissionTable','columns':['title']}","file chứa CSV với header 'ID,Title'; datetime xuất theo tz Europe/Berlin",Đúng như kết quả mong đợi,Pass
+U335-BB-02,render_export,src/pretalx/common/tables/export.py,Phân hoạch,config['serializer']: P1; config['serializer_options']: P2; build_export_table: P1,như trên,serializer_options={'delimiter':';'},CSV dùng dấu ';',Đúng như kết quả mong đợi,Pass
+U335-BB-03,render_export,src/pretalx/common/tables/export.py,Phân hoạch,config['serializer']: P2,event bất kỳ,config={'serializer':'pdf'},ExportError('unknown format'); file không bị ghi,Đúng như kết quả mong đợi,Pass
+U335-BB-04,render_export,src/pretalx/common/tables/export.py,Phân hoạch,build_export_table: P2,config['table']='Unknown',serializer='csv',ExportError('unknown table'),Đúng như kết quả mong đợi,Pass
+U335-BB-05,render_export,src/pretalx/common/tables/export.py,Phân hoạch,build_export_table: P2,user không có export_permission,"serializer='csv', table hợp lệ",ExportError('permission denied'),Đúng như kết quả mong đợi,Pass

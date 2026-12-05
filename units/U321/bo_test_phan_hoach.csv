@@ -1,6 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U321-BB-01,U321,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P1; team: P1,Team T của organiser; user admin organiser,POST /teams/<T>/invite/ {'email':'new@example.com'},201; body TeamInviteSerializer (email='new@example.com'); TeamInvite được tạo; mail mời được gửi,Đúng như kết quả mong đợi,Pass
-U321-BB-02,U321,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P2,như trên,{'email':'not-an-email'},400 lỗi ở 'email'; không tạo invite,Đúng như kết quả mong đợi,Pass
-U321-BB-03,U321,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P3,member@example.com đã trong team,{'email':'MEMBER@example.com'},400 ['This user is already a member of the team.'],Đúng như kết quả mong đợi,Pass
-U321-BB-04,U321,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P4,invited@example.com đã có invite,{'email':'invited@example.com'},400 ['This user has already been invited to the team.'],Đúng như kết quả mong đợi,Pass
-U321-BB-05,U321,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,team: P2,User admin organiser,POST /teams/999999/invite/ {'email':'new@example.com'},404,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TeamViewSet.invite,src/pretalx/api/views/team.py,request.data['email'],P1: email hợp lệ chưa là thành viên/chưa mời,P2: thiếu/sai định dạng; P3: đã là thành viên (iexact); P4: đã được mời (iexact),không có biên số – chỉ phân hoạch
+TeamViewSet.invite,src/pretalx/api/views/team.py,team (get_object),P1: tồn tại,P2: không tồn tại,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U321-BB-01,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P1; team: P1,Team T của organiser; user admin organiser,POST /teams/<T>/invite/ {'email':'new@example.com'},201; body TeamInviteSerializer (email='new@example.com'); TeamInvite được tạo; mail mời được gửi,Đúng như kết quả mong đợi,Pass
+U321-BB-02,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P2,như trên,{'email':'not-an-email'},400 lỗi ở 'email'; không tạo invite,Đúng như kết quả mong đợi,Pass
+U321-BB-03,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P3,member@example.com đã trong team,{'email':'MEMBER@example.com'},400 ['This user is already a member of the team.'],Đúng như kết quả mong đợi,Pass
+U321-BB-04,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,email: P4,invited@example.com đã có invite,{'email':'invited@example.com'},400 ['This user has already been invited to the team.'],Đúng như kết quả mong đợi,Pass
+U321-BB-05,TeamViewSet.invite,src/pretalx/api/views/team.py,Phân hoạch,team: P2,User admin organiser,POST /teams/999999/invite/ {'email':'new@example.com'},404,Đúng như kết quả mong đợi,Pass

@@ -1,6 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U095-BB-01,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P1; state ban đầu: P3,-,"text='', state=2",2 (giữ nguyên),Đúng như kết quả mong đợi,Pass
-U095-BB-02,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P2; state ban đầu: P1,-,"text='abc', state=0",0,Đúng như kết quả mong đợi,Pass
-U095-BB-03,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P3; state ban đầu: P3,-,"text='abc`', state=2",0 (đóng code),Đúng như kết quả mong đợi,Pass
-U095-BB-04,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P4; state ban đầu: P1,-,"text='[a](x', state=0",1 (LINK_TARGET),Đúng như kết quả mong đợi,Pass
-U095-BB-05,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P5; state ban đầu: P2,-,"text='x\nabc', state=1",0 ('\n' reset về TEXT),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+_scan_markdown_state,src/pretalx/mail/domain/preview.py,text,P1: ''; P2: văn bản thường; P3: có '`'; P4: có ']('; P5: có '\n',-,"len(text): 0, 1, 2"
+_scan_markdown_state,src/pretalx/mail/domain/preview.py,state ban đầu,P1: _STATE_TEXT(0); P2: _STATE_LINK_TARGET(1); P3: _STATE_CODE(2),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U095-BB-01,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P1; state ban đầu: P3,-,"text='', state=2",2 (giữ nguyên),Đúng như kết quả mong đợi,Pass
+U095-BB-02,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P2; state ban đầu: P1,-,"text='abc', state=0",0,Đúng như kết quả mong đợi,Pass
+U095-BB-03,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P3; state ban đầu: P3,-,"text='abc`', state=2",0 (đóng code),Đúng như kết quả mong đợi,Pass
+U095-BB-04,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P4; state ban đầu: P1,-,"text='[a](x', state=0",1 (LINK_TARGET),Đúng như kết quả mong đợi,Pass
+U095-BB-05,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Phân hoạch,text: P5; state ban đầu: P2,-,"text='x\nabc', state=1",0 ('\n' reset về TEXT),Đúng như kết quả mong đợi,Pass

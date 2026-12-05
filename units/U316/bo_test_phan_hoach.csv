@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U316-BB-01,U316,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,questions: P1; variant: P1; expand: P1,"Event E có q_choice (CHOICES, 2 option); event khác có question CHOICES với option o_x; user orga",GET /answer-options/,Queryset gồm đúng 2 option của q_choice; không chứa o_x,Đúng như kết quả mong đợi,Pass
-U316-BB-02,U316,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,questions: P1; variant: P2; expand: P2,"Event E có q_multi (MULTIPLE, 1 option); user orga","GET /answer-options/?expand=question.tracks,question.submission_types","Queryset chứa option của q_multi; prefetch_related có 'question__tracks', 'question__submission_types'",Đúng như kết quả mong đợi,Pass
-U316-BB-03,U316,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,questions: P2,User không được xem question nào,GET list,Queryset rỗng,Đúng như kết quả mong đợi,Pass
-U316-BB-04,U316,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,variant: P3,Event có q_text (TEXT) có option rác; user orga,GET list,Không chứa option của q_text,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,"questions_for_user(event,user)",P1: có question CHOICES/MULTIPLE; P2: rỗng,,không có biên số – chỉ phân hoạch
+AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,question.variant,P1: CHOICES; P2: MULTIPLE,"P3: biến thể khác (TEXT, ...)",không có biên số – chỉ phân hoạch
+AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,expand,P1: không; P2: question.tracks và/hoặc question.submission_types,,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U316-BB-01,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,questions: P1; variant: P1; expand: P1,"Event E có q_choice (CHOICES, 2 option); event khác có question CHOICES với option o_x; user orga",GET /answer-options/,Queryset gồm đúng 2 option của q_choice; không chứa o_x,Đúng như kết quả mong đợi,Pass
+U316-BB-02,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,questions: P1; variant: P2; expand: P2,"Event E có q_multi (MULTIPLE, 1 option); user orga","GET /answer-options/?expand=question.tracks,question.submission_types","Queryset chứa option của q_multi; prefetch_related có 'question__tracks', 'question__submission_types'",Đúng như kết quả mong đợi,Pass
+U316-BB-03,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,questions: P2,User không được xem question nào,GET list,Queryset rỗng,Đúng như kết quả mong đợi,Pass
+U316-BB-04,AnswerOptionViewSet.get_queryset,src/pretalx/api/views/question.py,Phân hoạch,variant: P3,Event có q_text (TEXT) có option rác; user orga,GET list,Không chứa option của q_text,Đúng như kết quả mong đợi,Pass

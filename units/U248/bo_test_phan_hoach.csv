@@ -1,5 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U248-BB-01,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P1,-,"get_field_label('title', Submission)","'Title' (nhãn từ cfp_field_labels, không phải verbose_name)",Đúng như kết quả mong đợi,Pass
-U248-BB-02,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P2,-,"get_field_label('abstract', Submission)",Submission._meta.get_field('abstract').verbose_name,Đúng như kết quả mong đợi,Pass
-U248-BB-03,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P3,-,"get_field_label('foo_bar_baz', Submission)",'Foo Bar Baz',Đúng như kết quả mong đợi,Pass
-U248-BB-04,U248,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P4,-,"get_field_label('', Submission)",'' (FieldDoesNotExist bị bắt),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+get_field_label,src/pretalx/orga/views/cfp.py,field_key,P1: có trong cfp_field_labels ('title'); P2: là field của model ('abstract'); P3: không phải field,P4: chuỗi rỗng,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U248-BB-01,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P1,-,"get_field_label('title', Submission)","'Title' (nhãn từ cfp_field_labels, không phải verbose_name)",Đúng như kết quả mong đợi,Pass
+U248-BB-02,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P2,-,"get_field_label('abstract', Submission)",Submission._meta.get_field('abstract').verbose_name,Đúng như kết quả mong đợi,Pass
+U248-BB-03,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P3,-,"get_field_label('foo_bar_baz', Submission)",'Foo Bar Baz',Đúng như kết quả mong đợi,Pass
+U248-BB-04,get_field_label,src/pretalx/orga/views/cfp.py,Phân hoạch,field_key: P4,-,"get_field_label('', Submission)",'' (FieldDoesNotExist bị bắt),Đúng như kết quả mong đợi,Pass

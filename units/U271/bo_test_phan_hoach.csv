@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U271-BB-01,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P1; css_class: P1,-,"attrs=None, attr='class', css_class='b'",{'class':'b'},Đúng như kết quả mong đợi,Pass
-U271-BB-02,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P2,-,"attrs={}, 'class', 'b'","{'class':'b'} (dict mới, dict truyền vào không đổi)",Đúng như kết quả mong đợi,Pass
-U271-BB-03,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P1; css_class: P1,-,"attrs={'class':'a'}, 'class', 'b'",{'class':'a b'}; dict truyền vào bị sửa trực tiếp (cùng object),Đúng như kết quả mong đợi,Pass
-U271-BB-04,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P2,-,"attrs={'class':None}, 'class','b'",{'class':'b'},Đúng như kết quả mong đợi,Pass
-U271-BB-05,U271,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P3; css_class: P2,-,"attrs={'class':'  a  '}, attr='class', css_class=''",{'class':'a'},Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+add_attribute,src/pretalx/common/forms/widgets.py,attrs,P1: None; P2: {} ; P3: dict có key attr,-,không có biên số – chỉ phân hoạch
+add_attribute,src/pretalx/common/forms/widgets.py,attrs[attr] hiện tại,P1: chuỗi có giá trị; P2: None; P3: chuỗi có khoảng trắng hai đầu,-,không có biên số – chỉ phân hoạch
+add_attribute,src/pretalx/common/forms/widgets.py,css_class,P1: chuỗi không rỗng; P2: '',-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U271-BB-01,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P1; css_class: P1,-,"attrs=None, attr='class', css_class='b'",{'class':'b'},Đúng như kết quả mong đợi,Pass
+U271-BB-02,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P2,-,"attrs={}, 'class', 'b'","{'class':'b'} (dict mới, dict truyền vào không đổi)",Đúng như kết quả mong đợi,Pass
+U271-BB-03,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P1; css_class: P1,-,"attrs={'class':'a'}, 'class', 'b'",{'class':'a b'}; dict truyền vào bị sửa trực tiếp (cùng object),Đúng như kết quả mong đợi,Pass
+U271-BB-04,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P2,-,"attrs={'class':None}, 'class','b'",{'class':'b'},Đúng như kết quả mong đợi,Pass
+U271-BB-05,add_attribute,src/pretalx/common/forms/widgets.py,Phân hoạch,attrs: P3; attrs[attr] hiện tại: P3; css_class: P2,-,"attrs={'class':'  a  '}, attr='class', css_class=''",{'class':'a'},Đúng như kết quả mong đợi,Pass

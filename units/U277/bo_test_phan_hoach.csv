@@ -1,4 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U277-BB-01,U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P1,table_class=None; model=Submission,get_queryset(),Trả super().get_queryset(),Đúng như kết quả mong đợi,Pass
-U277-BB-02,U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P2,table_class=PretalxTable con không override base_queryset,get_queryset(),Trả super().get_queryset(); base_queryset không được gọi,Đúng như kết quả mong đợi,Pass
-U277-BB-03,U277,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P3,"table_class override classmethod base_queryset(event, user)","request.event=democon, request.user=orga; get_queryset()","Gọi table_class.base_queryset(democon, orga) và trả kết quả đó",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,table_class.base_queryset,P1: table_class=None/không có thuộc tính; P2: kế thừa nguyên PretalxTable.base_queryset; P3: override,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U277-BB-01,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P1,table_class=None; model=Submission,get_queryset(),Trả super().get_queryset(),Đúng như kết quả mong đợi,Pass
+U277-BB-02,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P2,table_class=PretalxTable con không override base_queryset,get_queryset(),Trả super().get_queryset(); base_queryset không được gọi,Đúng như kết quả mong đợi,Pass
+U277-BB-03,OrgaTableMixin.get_queryset,src/pretalx/common/views/generic.py,Phân hoạch,table_class.base_queryset: P3,"table_class override classmethod base_queryset(event, user)","request.event=democon, request.user=orga; get_queryset()","Gọi table_class.base_queryset(democon, orga) và trả kết quả đó",Đúng như kết quả mong đợi,Pass

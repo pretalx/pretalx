@@ -1,5 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U241-BB-01,U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P1,ctx.cache={'name':'X'},placeholder identifier='name',Trả 'X'; placeholder.render không được gọi,Đúng như kết quả mong đợi,Pass
-U241-BB-02,U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P2; kết quả placeholder.render: P1,cache rỗng; render trả 'Conf',placeholder 'event_name',Trả 'Conf'; ctx.cache['event_name']=='Conf'; render gọi 1 lần với ctx.context_args,Đúng như kết quả mong đợi,Pass
-U241-BB-03,U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P2; kết quả placeholder.render: P2,cache rỗng; render ném DatabaseError('db'),placeholder 'x',DatabaseError được ném lại nguyên vẹn; cache không có 'x',Đúng như kết quả mong đợi,Pass
-U241-BB-04,U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P2; kết quả placeholder.render: P3,cache rỗng; render ném ValueError('bad'),placeholder 'x',"MailPlaceholderError ""Placeholder 'x' raised ValueError: bad"" (__cause__ là ValueError); cache không có 'x'",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+MailContext.render_placeholder,src/pretalx/mail/domain/context.py,identifier trong cache,P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
+MailContext.render_placeholder,src/pretalx/mail/domain/context.py,kết quả placeholder.render,P1: trả giá trị,P2: ném FieldFetchBlocked/DatabaseError (propagate nguyên); P3: ném Exception khác (bọc MailPlaceholderError),không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U241-BB-01,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P1,ctx.cache={'name':'X'},placeholder identifier='name',Trả 'X'; placeholder.render không được gọi,Đúng như kết quả mong đợi,Pass
+U241-BB-02,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P2; kết quả placeholder.render: P1,cache rỗng; render trả 'Conf',placeholder 'event_name',Trả 'Conf'; ctx.cache['event_name']=='Conf'; render gọi 1 lần với ctx.context_args,Đúng như kết quả mong đợi,Pass
+U241-BB-03,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P2; kết quả placeholder.render: P2,cache rỗng; render ném DatabaseError('db'),placeholder 'x',DatabaseError được ném lại nguyên vẹn; cache không có 'x',Đúng như kết quả mong đợi,Pass
+U241-BB-04,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,Phân hoạch,identifier trong cache: P2; kết quả placeholder.render: P3,cache rỗng; render ném ValueError('bad'),placeholder 'x',"MailPlaceholderError ""Placeholder 'x' raised ValueError: bad"" (__cause__ là ValueError); cache không có 'x'",Đúng như kết quả mong đợi,Pass

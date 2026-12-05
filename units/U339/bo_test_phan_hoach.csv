@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U339-BB-01,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Phân hoạch,_filtered_qs: P1,TableFilterSet chưa gọi filter(),filterset.filtered_count,0,Đúng như kết quả mong đợi,Pass
-U339-BB-02,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Phân hoạch,_filtered_qs: P2,5 bản ghi khớp,filterset.filtered_count,5; gọi lần 2 không query lại (cached),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,_filtered_qs,P1: None (chưa gọi filter); P2: queryset,-,"count: 0, 1, nom=5"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U339-BB-01,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Phân hoạch,_filtered_qs: P1,TableFilterSet chưa gọi filter(),filterset.filtered_count,0,Đúng như kết quả mong đợi,Pass
+U339-BB-02,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Phân hoạch,_filtered_qs: P2,5 bản ghi khớp,filterset.filtered_count,5; gọi lần 2 không query lại (cached),Đúng như kết quả mong đợi,Pass

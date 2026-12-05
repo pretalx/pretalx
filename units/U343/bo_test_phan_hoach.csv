@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U343-BB-01,U343,CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,Phân hoạch,self.permission_action: P1,-,permission_action='create',Trả '.create',Đúng như kết quả mong đợi,Pass
-U343-BB-02,U343,CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,Phân hoạch,self.permission_action: P2,-,permission_action='update' / 'delete' / None / 'Create',"Trả '.update' (mọi giá trị khác 'create', phân biệt hoa thường)",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,self.permission_action,"P1: 'create'; P2: giá trị khác ('update','delete',None,'Create')",-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U343-BB-01,CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,Phân hoạch,self.permission_action: P1,-,permission_action='create',Trả '.create',Đúng như kết quả mong đợi,Pass
+U343-BB-02,CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,Phân hoạch,self.permission_action: P2,-,permission_action='update' / 'delete' / None / 'Create',"Trả '.update' (mọi giá trị khác 'create', phân biệt hoa thường)",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U362-BB-01,U362,SubmitterAccessCodeTable.value_submission_types,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.submission_types: P1,access code không gắn submission type,value_submission_types(record),[],Đúng như kết quả mong đợi,Pass
-U362-BB-02,U362,SubmitterAccessCodeTable.value_submission_types,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.submission_types: P2,"gắn 'Talk','Workshop','Panel'",value_submission_types(record),List 3 phần tử là name của 3 loại,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmitterAccessCodeTable.value_submission_types,src/pretalx/orga/tables/cfp.py,record.submission_types,P1: 0 loại -> []; P2: >=1 loại -> list tên,-,"số phần tử: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U362-BB-01,SubmitterAccessCodeTable.value_submission_types,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.submission_types: P1,access code không gắn submission type,value_submission_types(record),[],Đúng như kết quả mong đợi,Pass
+U362-BB-02,SubmitterAccessCodeTable.value_submission_types,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.submission_types: P2,"gắn 'Talk','Workshop','Panel'",value_submission_types(record),List 3 phần tử là name của 3 loại,Đúng như kết quả mong đợi,Pass

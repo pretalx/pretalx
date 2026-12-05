@@ -1,7 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U105-BB-01,U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,receiver.__module__: P1; sender: P1,receiver.__module__='pretalx.orga.receivers'; event.plugin_list=['x'],"_is_active(sender=event, receiver)",Trả về True,Đúng như kết quả mong đợi,Pass
-U105-BB-02,U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,receiver.__module__: P2; sender: P1; app.name ∈ sender.plugin_list: P1,app_cache có 'pretalx_pages'; event.plugin_list=['pretalx_pages']; module='pretalx_pages.signals.sub',"_is_active(event, receiver)",Trả về True (dò lên module cha 'pretalx_pages'),Đúng như kết quả mong đợi,Pass
-U105-BB-03,U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,sender: P2,receiver.__module__='pretalx_pages.signals',"_is_active(None, receiver)",Trả về False,Đúng như kết quả mong đợi,Pass
-U105-BB-04,U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,sender: P3,event.plugin_list=[]; receiver plugin 'pretalx_pages.signals',"_is_active(event, receiver)",Trả về False,Đúng như kết quả mong đợi,Pass
-U105-BB-05,U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,app.name ∈ sender.plugin_list: P2,app_cache có 'pretalx_pages'; event.plugin_list=['other_plugin'],"_is_active(event, receiver pretalx_pages)",Trả về False,Đúng như kết quả mong đợi,Pass
-U105-BB-06,U105,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,receiver.__module__: P3,module='foo.bar' không có trong app_cache; plugin_list=['x'],"_is_active(event, receiver)",Trả về giá trị falsy (None) — receiver không được gọi,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventPluginSignal._is_active,src/pretalx/common/signals.py,receiver.__module__,P1: bắt đầu bằng module trong CORE_MODULES → True; P2: module plugin có trong app_cache (trực tiếp hoặc qua module cha),P3: module không thuộc app nào,không có biên số – chỉ phân hoạch
+EventPluginSignal._is_active,src/pretalx/common/signals.py,sender,P1: Event có plugin_list khác rỗng,P2: None → False (non-core); P3: plugin_list rỗng → False,không có biên số – chỉ phân hoạch
+EventPluginSignal._is_active,src/pretalx/common/signals.py,app.name ∈ sender.plugin_list,P1: có → True,P2: không → False,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U105-BB-01,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,receiver.__module__: P1; sender: P1,receiver.__module__='pretalx.orga.receivers'; event.plugin_list=['x'],"_is_active(sender=event, receiver)",Trả về True,Đúng như kết quả mong đợi,Pass
+U105-BB-02,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,receiver.__module__: P2; sender: P1; app.name ∈ sender.plugin_list: P1,app_cache có 'pretalx_pages'; event.plugin_list=['pretalx_pages']; module='pretalx_pages.signals.sub',"_is_active(event, receiver)",Trả về True (dò lên module cha 'pretalx_pages'),Đúng như kết quả mong đợi,Pass
+U105-BB-03,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,sender: P2,receiver.__module__='pretalx_pages.signals',"_is_active(None, receiver)",Trả về False,Đúng như kết quả mong đợi,Pass
+U105-BB-04,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,sender: P3,event.plugin_list=[]; receiver plugin 'pretalx_pages.signals',"_is_active(event, receiver)",Trả về False,Đúng như kết quả mong đợi,Pass
+U105-BB-05,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,app.name ∈ sender.plugin_list: P2,app_cache có 'pretalx_pages'; event.plugin_list=['other_plugin'],"_is_active(event, receiver pretalx_pages)",Trả về False,Đúng như kết quả mong đợi,Pass
+U105-BB-06,EventPluginSignal._is_active,src/pretalx/common/signals.py,Phân hoạch,receiver.__module__: P3,module='foo.bar' không có trong app_cache; plugin_list=['x'],"_is_active(event, receiver)",Trả về giá trị falsy (None) — receiver không được gọi,Đúng như kết quả mong đợi,Pass

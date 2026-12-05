@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U091-BB-01,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,"selected_columns: P1; for_export: P1; exempt_columns 'pk','actions': P1","bảng cột pk,title,state,actions; for_export=False; đã gọi export_columns trước","_set_columns(['state','title'])","visible: pk,state,title,actions; sequence=['pk','state','title','actions']; 'export_columns' không còn trong table.__dict__",Đúng như kết quả mong đợi,Pass
-U091-BB-02,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,for_export: P2,"for_export=True, cột abstract export_only",['abstract'],"abstract visible; sequence bắt đầu 'pk','abstract'",Đúng như kết quả mong đợi,Pass
-U091-BB-03,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,"exempt_columns 'pk','actions': P2",bảng không có pk/actions,['title'],"không lỗi; sequence=['title','state']",Đúng như kết quả mong đợi,Pass
-U091-BB-04,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,selected_columns: P3,"bảng cột pk,title,state,actions","_set_columns(['state','zzz'])","'zzz' bị bỏ qua; visible: pk,state,actions; sequence=['pk','state','title','actions']",Đúng như kết quả mong đợi,Pass
-U091-BB-05,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,selected_columns: P4,for_export=False; cột 'abstract' export_only=True,"['abstract','title']",abstract bị ẩn,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxTable._set_columns,src/pretalx/common/tables/table.py,selected_columns,P1: tên hợp lệ; P2: rỗng,P3: tên không tồn tại; P4: cột export_only khi for_export=False,"số phần tử: 0, 1, nom=2"
+PretalxTable._set_columns,src/pretalx/common/tables/table.py,for_export,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+PretalxTable._set_columns,src/pretalx/common/tables/table.py,"exempt_columns 'pk','actions'",P1: có trong bảng; P2: không có,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U091-BB-01,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,"selected_columns: P1; for_export: P1; exempt_columns 'pk','actions': P1","bảng cột pk,title,state,actions; for_export=False; đã gọi export_columns trước","_set_columns(['state','title'])","visible: pk,state,title,actions; sequence=['pk','state','title','actions']; 'export_columns' không còn trong table.__dict__",Đúng như kết quả mong đợi,Pass
+U091-BB-02,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,for_export: P2,"for_export=True, cột abstract export_only",['abstract'],"abstract visible; sequence bắt đầu 'pk','abstract'",Đúng như kết quả mong đợi,Pass
+U091-BB-03,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,"exempt_columns 'pk','actions': P2",bảng không có pk/actions,['title'],"không lỗi; sequence=['title','state']",Đúng như kết quả mong đợi,Pass
+U091-BB-04,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,selected_columns: P3,"bảng cột pk,title,state,actions","_set_columns(['state','zzz'])","'zzz' bị bỏ qua; visible: pk,state,actions; sequence=['pk','state','title','actions']",Đúng như kết quả mong đợi,Pass
+U091-BB-05,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Phân hoạch,selected_columns: P4,for_export=False; cột 'abstract' export_only=True,"['abstract','title']",abstract bị ẩn,Đúng như kết quả mong đợi,Pass

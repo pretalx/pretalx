@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U333-BB-01,U333,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,Phân hoạch,question.target: P1; is_descending: P1,question id=4 target submission; queryset Submission,is_descending=False,"queryset có annotation '_question_4_answer' (Subquery lọc Answer submission_id=OuterRef('pk'), question_id=4); order_keys=['_question_4_answer']",Đúng như kết quả mong đợi,Pass
-U333-BB-02,U333,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,Phân hoạch,question.target: P2; is_descending: P2,question id=4 target speaker; queryset User,is_descending=True,"subquery lọc Answer speaker_id=OuterRef('pk'), question_id=4; order_keys=['-_question_4_answer']",Đúng như kết quả mong đợi,Pass
-U333-BB-03,U333,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,Phân hoạch,question.target: P3,question target reviewer,False,subquery lọc theo review_id,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,question.target,P1: 'submission'; P2: 'speaker'; P3: 'reviewer',-,không có biên số – chỉ phân hoạch
+QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,is_descending,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U333-BB-01,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,Phân hoạch,question.target: P1; is_descending: P1,question id=4 target submission; queryset Submission,is_descending=False,"queryset có annotation '_question_4_answer' (Subquery lọc Answer submission_id=OuterRef('pk'), question_id=4); order_keys=['_question_4_answer']",Đúng như kết quả mong đợi,Pass
+U333-BB-02,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,Phân hoạch,question.target: P2; is_descending: P2,question id=4 target speaker; queryset User,is_descending=True,"subquery lọc Answer speaker_id=OuterRef('pk'), question_id=4; order_keys=['-_question_4_answer']",Đúng như kết quả mong đợi,Pass
+U333-BB-03,QuestionColumn.apply_custom_ordering,src/pretalx/common/tables/columns.py,Phân hoạch,question.target: P3,question target reviewer,False,subquery lọc theo review_id,Đúng như kết quả mong đợi,Pass

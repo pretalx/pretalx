@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U285-BB-01,U285,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,Phân hoạch,fields['smtp_password'].initial: P1,mail_settings smtp_password='',"MailSettingsForm(obj=E,...)",form.stored_password==''; fields['smtp_password'].initial vẫn ''/None,Đúng như kết quả mong đợi,Pass
-U285-BB-02,U285,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,Phân hoạch,fields['smtp_password'].initial: P2,mail_settings smtp_password='secret',MailSettingsForm(...),form.stored_password=='secret'; fields['smtp_password'].initial=='*'*24,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,fields['smtp_password'].initial,P1: None/'' ; P2: mật khẩu đã lưu,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U285-BB-01,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,Phân hoạch,fields['smtp_password'].initial: P1,mail_settings smtp_password='',"MailSettingsForm(obj=E,...)",form.stored_password==''; fields['smtp_password'].initial vẫn ''/None,Đúng như kết quả mong đợi,Pass
+U285-BB-02,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,Phân hoạch,fields['smtp_password'].initial: P2,mail_settings smtp_password='secret',MailSettingsForm(...),form.stored_password=='secret'; fields['smtp_password'].initial=='*'*24,Đúng như kết quả mong đợi,Pass

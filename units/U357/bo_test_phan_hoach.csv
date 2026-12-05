@@ -1,5 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U357-BB-01,U357,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P1,"form đã bind, cleaned_data['import_file']=file","nội dung '{""alice@x.org"": [""ABCDE""]}'",Trả về dict {'alice@x.org': ['ABCDE']},Đúng như kết quả mong đợi,Pass
-U357-BB-02,U357,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P2,như trên,nội dung b'' (file rỗng),ValidationError với thông điệp 'Cannot parse JSON file.',Đúng như kết quả mong đợi,Pass
-U357-BB-03,U357,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P3,như trên,"nội dung '{""a"": [1,'",ValidationError 'Cannot parse JSON file.' (không lộ JSONDecodeError),Đúng như kết quả mong đợi,Pass
-U357-BB-04,U357,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P4,như trên,nội dung b'\xc3\x28',UnicodeDecodeError bị bắt -> ValidationError 'Cannot parse JSON file.',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,nội dung import_file,P1: JSON hợp lệ (object/list/vô hướng),P2: file rỗng; P3: JSON sai cú pháp; P4: byte không giải mã UTF-8,"kích thước: 0 byte, 2 byte '{}' (JSON hợp lệ nhỏ nhất dạng object), nom"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U357-BB-01,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P1,"form đã bind, cleaned_data['import_file']=file","nội dung '{""alice@x.org"": [""ABCDE""]}'",Trả về dict {'alice@x.org': ['ABCDE']},Đúng như kết quả mong đợi,Pass
+U357-BB-02,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P2,như trên,nội dung b'' (file rỗng),ValidationError với thông điệp 'Cannot parse JSON file.',Đúng như kết quả mong đợi,Pass
+U357-BB-03,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P3,như trên,"nội dung '{""a"": [1,'",ValidationError 'Cannot parse JSON file.' (không lộ JSONDecodeError),Đúng như kết quả mong đợi,Pass
+U357-BB-04,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Phân hoạch,nội dung import_file: P4,như trên,nội dung b'\xc3\x28',UnicodeDecodeError bị bắt -> ValidationError 'Cannot parse JSON file.',Đúng như kết quả mong đợi,Pass

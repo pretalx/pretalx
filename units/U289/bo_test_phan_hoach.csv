@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U289-BB-01,U289,QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,Phân hoạch,instance: P1; self.action: P1,Question question='Shirt size'; view.action='create',get_generic_title(instance=q),'Custom field' + ' ' + quotation_open + 'Shirt size' + quotation_close (vd 'Custom field “Shirt size”'); instance được ưu tiên trước action,Đúng như kết quả mong đợi,Pass
-U289-BB-02,U289,QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,Phân hoạch,instance: P2; self.action: P2,view.action='list',get_generic_title(),'Custom fields',Đúng như kết quả mong đợi,Pass
-U289-BB-03,U289,QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,Phân hoạch,instance: P2; self.action: P1,view.action='create',get_generic_title(),'New custom field',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,instance,P1: có instance -> 'Custom field “<question>”'; P2: None,-,không có biên số – chỉ phân hoạch
+QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,self.action,P1: 'create' -> 'New custom field'; P2: khác -> 'Custom fields',-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U289-BB-01,QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,Phân hoạch,instance: P1; self.action: P1,Question question='Shirt size'; view.action='create',get_generic_title(instance=q),'Custom field' + ' ' + quotation_open + 'Shirt size' + quotation_close (vd 'Custom field “Shirt size”'); instance được ưu tiên trước action,Đúng như kết quả mong đợi,Pass
+U289-BB-02,QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,Phân hoạch,instance: P2; self.action: P2,view.action='list',get_generic_title(),'Custom fields',Đúng như kết quả mong đợi,Pass
+U289-BB-03,QuestionView.get_generic_title,src/pretalx/orga/views/cfp.py,Phân hoạch,instance: P2; self.action: P1,view.action='create',get_generic_title(),'New custom field',Đúng như kết quả mong đợi,Pass

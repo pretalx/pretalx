@@ -1,6 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U224-BB-01,U224,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.event: P1; event.is_public: P1; feature flag show_schedule: P1; event.current_schedule: P1,"event public, show_schedule=True, đã release schedule v1","user=AnonymousUser, obj=event",Trả về True (kiểu bool),Đúng như kết quả mong đợi,Pass
-U224-BB-02,U224,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.event: P2,obj là đối tượng có .event=None,obj.event=None,Trả về False,Đúng như kết quả mong đợi,Pass
-U224-BB-03,U224,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.is_public: P2,"event.is_public=False, show_schedule=True, có current_schedule",obj=event,Trả về False,Đúng như kết quả mong đợi,Pass
-U224-BB-04,U224,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,feature flag show_schedule: P2,"event public, feature_flags show_schedule=False, có current_schedule",obj=event,Trả về False,Đúng như kết quả mong đợi,Pass
-U224-BB-05,U224,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.current_schedule: P2,"event public, show_schedule=True, chưa release schedule nào",obj=event,Trả về False,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+is_agenda_visible,src/pretalx/agenda/rules.py,event.event,P1: Event hợp lệ,P2: None,không có biên số – chỉ phân hoạch
+is_agenda_visible,src/pretalx/agenda/rules.py,event.is_public,P1: True,P2: False,không có biên số – chỉ phân hoạch
+is_agenda_visible,src/pretalx/agenda/rules.py,feature flag show_schedule,P1: True,P2: False,không có biên số – chỉ phân hoạch
+is_agenda_visible,src/pretalx/agenda/rules.py,event.current_schedule,P1: có schedule đã phát hành,P2: None,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U224-BB-01,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.event: P1; event.is_public: P1; feature flag show_schedule: P1; event.current_schedule: P1,"event public, show_schedule=True, đã release schedule v1","user=AnonymousUser, obj=event",Trả về True (kiểu bool),Đúng như kết quả mong đợi,Pass
+U224-BB-02,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.event: P2,obj là đối tượng có .event=None,obj.event=None,Trả về False,Đúng như kết quả mong đợi,Pass
+U224-BB-03,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.is_public: P2,"event.is_public=False, show_schedule=True, có current_schedule",obj=event,Trả về False,Đúng như kết quả mong đợi,Pass
+U224-BB-04,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,feature flag show_schedule: P2,"event public, feature_flags show_schedule=False, có current_schedule",obj=event,Trả về False,Đúng như kết quả mong đợi,Pass
+U224-BB-05,is_agenda_visible,src/pretalx/agenda/rules.py,Phân hoạch,event.current_schedule: P2,"event public, show_schedule=True, chưa release schedule nào",obj=event,Trả về False,Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,3 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U395-BB-03,U395,_locale_choices,src/pretalx/submission/interfaces/filters.py,Biên,số submission: count=0 (P1),"locales en,de; chỉ submission en",bound,Choice 'de' có count=0,Đúng như kết quả mong đợi,Pass
-U395-BB-04,U395,_locale_choices,src/pretalx/submission/interfaces/filters.py,Cận biên,số submission: count=1 (P2),"locales en,de; 1 submission content_locale=de",bound,Choice 'de' có count=1; 'en' count=0,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U395-BB-03,_locale_choices,src/pretalx/submission/interfaces/filters.py,Biên,số submission: count=0 (P1),"locales en,de; chỉ submission en",bound,Choice 'de' có count=0,Đúng như kết quả mong đợi,Pass
+U395-BB-04,_locale_choices,src/pretalx/submission/interfaces/filters.py,Cận biên,số submission: count=1 (P2),"locales en,de; 1 submission content_locale=de",bound,Choice 'de' có count=1; 'en' count=0,Đúng như kết quả mong đợi,Pass

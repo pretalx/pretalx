@@ -1,7 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U281-BB-01,U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P1,request https Host 'pretalx.example.com',Referer 'https://pretalx.example.com/orga/',Trả True,Đúng như kết quả mong đợi,Pass
-U281-BB-02,U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P2,request https Host 'pretalx.example.com',không có header Referer,Trả False,Đúng như kết quả mong đợi,Pass
-U281-BB-03,U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P3,request https Host 'pretalx.example.com',Referer: '' và Referer: '/orga/',Trả False,Đúng như kết quả mong đợi,Pass
-U281-BB-04,U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P4,request https Host 'pretalx.example.com',Referer 'http://pretalx.example.com/',Trả False,Đúng như kết quả mong đợi,Pass
-U281-BB-05,U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P5,request https Host 'pretalx.example.com',Referer 'https://evil.com/',Trả False,Đúng như kết quả mong đợi,Pass
-U281-BB-06,U281,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P6,request https Host 'pretalx.example.com',Referer 'https://pretalx.example.com:8443/',Trả False,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+_is_samesite_referer,src/pretalx/common/views/redirect.py,Header Referer,P1: URL tuyệt đối cùng scheme & host:port,P2: vắng; P3: rỗng/tương đối (thiếu scheme/netloc); P4: khác scheme; P5: khác host; P6: cùng host khác port,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U281-BB-01,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P1,request https Host 'pretalx.example.com',Referer 'https://pretalx.example.com/orga/',Trả True,Đúng như kết quả mong đợi,Pass
+U281-BB-02,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P2,request https Host 'pretalx.example.com',không có header Referer,Trả False,Đúng như kết quả mong đợi,Pass
+U281-BB-03,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P3,request https Host 'pretalx.example.com',Referer: '' và Referer: '/orga/',Trả False,Đúng như kết quả mong đợi,Pass
+U281-BB-04,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P4,request https Host 'pretalx.example.com',Referer 'http://pretalx.example.com/',Trả False,Đúng như kết quả mong đợi,Pass
+U281-BB-05,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P5,request https Host 'pretalx.example.com',Referer 'https://evil.com/',Trả False,Đúng như kết quả mong đợi,Pass
+U281-BB-06,_is_samesite_referer,src/pretalx/common/views/redirect.py,Phân hoạch,Header Referer: P6,request https Host 'pretalx.example.com',Referer 'https://pretalx.example.com:8443/',Trả False,Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U263-BB-01,U263,ProfileView.profile_form,src/pretalx/cfp/views/user.py,Phân hoạch,"is_form_bound(request,'profile'): P2; can_edit_speaker: P1","GET trang profile, CfP mở (user được sửa); flow step profile có fields [{'key':'name'}]",profile_form,"SpeakerProfileForm không bound (data=None, files=None), with_email=False, read_only=False, event=request.event, instance=user.get_speaker(event), field_configuration = [{'key':'name'}]",Đúng như kết quả mong đợi,Pass
-U263-BB-02,U263,ProfileView.profile_form,src/pretalx/cfp/views/user.py,Phân hoạch,"is_form_bound(request,'profile'): P1; can_edit_speaker: P2","POST form=profile, name='A'; CfP đóng, user không được sửa",profile_form,"Form bound với data=request.POST, files=request.FILES; read_only=True (field name disabled)",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ProfileView.profile_form,src/pretalx/cfp/views/user.py,"is_form_bound(request,'profile')",P1: True (POST form=profile); P2: False,-,không có biên số – chỉ phân hoạch
+ProfileView.profile_form,src/pretalx/cfp/views/user.py,can_edit_speaker,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U263-BB-01,ProfileView.profile_form,src/pretalx/cfp/views/user.py,Phân hoạch,"is_form_bound(request,'profile'): P2; can_edit_speaker: P1","GET trang profile, CfP mở (user được sửa); flow step profile có fields [{'key':'name'}]",profile_form,"SpeakerProfileForm không bound (data=None, files=None), with_email=False, read_only=False, event=request.event, instance=user.get_speaker(event), field_configuration = [{'key':'name'}]",Đúng như kết quả mong đợi,Pass
+U263-BB-02,ProfileView.profile_form,src/pretalx/cfp/views/user.py,Phân hoạch,"is_form_bound(request,'profile'): P1; can_edit_speaker: P2","POST form=profile, name='A'; CfP đóng, user không được sửa",profile_form,"Form bound với data=request.POST, files=request.FILES; read_only=True (field name disabled)",Đúng như kết quả mong đợi,Pass

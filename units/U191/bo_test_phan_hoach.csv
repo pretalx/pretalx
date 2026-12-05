@@ -1,5 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U191-BB-01,U191,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,email: P1; name: P1; tổ hợp email/name: P1; locale: P1,event E,"create_speaker_profile(E, name='Ann', email='a@x.org', locale='de', log_user=orga)","Tạo SpeakerProfile(event=E, name='Ann', email='a@x.org', locale='de', origin=ORGA, user=None); log 'pretalx.speaker.create' orga=True data {'email':'a@x.org','name':'Ann'}; trả về profile",Đúng như kết quả mong đợi,Pass
-U191-BB-02,U191,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,email: P1; name: P2; tổ hợp email/name: P1; locale: P2,event E,"create_speaker_profile(E, email='b@x.org', name='', locale='')","profile.name None, email 'b@x.org', locale None; được tạo thành công",Đúng như kết quả mong đợi,Pass
-U191-BB-03,U191,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,email: P2; name: P1; tổ hợp email/name: P1; locale: P1,event E,"create_speaker_profile(E, name='Bob', email='', locale='de')","profile.email None, name 'Bob', locale 'de'",Đúng như kết quả mong đợi,Pass
-U191-BB-04,U191,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,tổ hợp email/name: P2,-,"create_speaker_profile(E, name='', email=None)",ValueError 'create_speaker_profile() requires an email or a name'; không tạo bản ghi,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+create_speaker_profile,src/pretalx/person/domain/profile.py,email,P1: chuỗi email; P2: None/'',-,không có biên số – chỉ phân hoạch
+create_speaker_profile,src/pretalx/person/domain/profile.py,name,P1: chuỗi; P2: None/'',-,không có biên số – chỉ phân hoạch
+create_speaker_profile,src/pretalx/person/domain/profile.py,tổ hợp email/name,P1: ít nhất một có giá trị,P2: cả hai rỗng → ValueError,không có biên số – chỉ phân hoạch
+create_speaker_profile,src/pretalx/person/domain/profile.py,locale,P1: 'de'; P2: None/'' → lưu None,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U191-BB-01,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,email: P1; name: P1; tổ hợp email/name: P1; locale: P1,event E,"create_speaker_profile(E, name='Ann', email='a@x.org', locale='de', log_user=orga)","Tạo SpeakerProfile(event=E, name='Ann', email='a@x.org', locale='de', origin=ORGA, user=None); log 'pretalx.speaker.create' orga=True data {'email':'a@x.org','name':'Ann'}; trả về profile",Đúng như kết quả mong đợi,Pass
+U191-BB-02,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,email: P1; name: P2; tổ hợp email/name: P1; locale: P2,event E,"create_speaker_profile(E, email='b@x.org', name='', locale='')","profile.name None, email 'b@x.org', locale None; được tạo thành công",Đúng như kết quả mong đợi,Pass
+U191-BB-03,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,email: P2; name: P1; tổ hợp email/name: P1; locale: P1,event E,"create_speaker_profile(E, name='Bob', email='', locale='de')","profile.email None, name 'Bob', locale 'de'",Đúng như kết quả mong đợi,Pass
+U191-BB-04,create_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,tổ hợp email/name: P2,-,"create_speaker_profile(E, name='', email=None)",ValueError 'create_speaker_profile() requires an email or a name'; không tạo bản ghi,Đúng như kết quả mong đợi,Pass

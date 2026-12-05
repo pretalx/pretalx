@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U345-BB-01,U345,CRUDView.get_back_button,src/pretalx/common/views/generic.py,Phân hoạch,self.next_url: P1,-,GET ?next=/orga/event/democon/talks/,"Trả LinkButton href='/orga/event/democon/talks/', label=phrases.base.back_button, color='secondary', icon=None",Đúng như kết quả mong đợi,Pass
-U345-BB-02,U345,CRUDView.get_back_button,src/pretalx/common/views/generic.py,Phân hoạch,self.next_url: P2,"url_name='speaker', namespace='orga'",GET không next (hoặc next=https://evil.com),Trả LinkButton href=reverse('orga:speaker.list'),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CRUDView.get_back_button,src/pretalx/common/views/generic.py,self.next_url,P1: có URL hợp lệ; P2: None,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U345-BB-01,CRUDView.get_back_button,src/pretalx/common/views/generic.py,Phân hoạch,self.next_url: P1,-,GET ?next=/orga/event/democon/talks/,"Trả LinkButton href='/orga/event/democon/talks/', label=phrases.base.back_button, color='secondary', icon=None",Đúng như kết quả mong đợi,Pass
+U345-BB-02,CRUDView.get_back_button,src/pretalx/common/views/generic.py,Phân hoạch,self.next_url: P2,"url_name='speaker', namespace='orga'",GET không next (hoặc next=https://evil.com),Trả LinkButton href=reverse('orga:speaker.list'),Đúng như kết quả mong đợi,Pass

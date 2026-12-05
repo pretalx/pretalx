@@ -1,3 +1,3 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U322-WB-01,U322,EventStartpage.access_code,test_U322_EventStartpage_access_code.py,test_event_startpage_access_code_returns_matching_code,L53→L54 (Đúng),Kịch bản dựng trong test: event startpage access code returns matching code,"assert result is expected; assert query.filter_kwargs == {""code__iexact"": ""VIP2026""}",Pass
 U322-WB-02,U322,EventStartpage.access_code,test_U322_EventStartpage_access_code.py,test_event_startpage_access_code_returns_none_when_missing_or_empty[/?access_code=],L53→thoát hàm (Sai),url='/?access_code=',assert result is None; assert query.filter_kwargs is None,Pass

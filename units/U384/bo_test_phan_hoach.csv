@@ -1,6 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U384-BB-01,U384,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P1,-,validate_username('Jane Doe'),Không ném lỗi,Đúng như kết quả mong đợi,Pass
-U384-BB-02,U384,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P1,-,validate_username('a < b'),Không ném lỗi (unescape trả lại '<'),Đúng như kết quả mong đợi,Pass
-U384-BB-03,U384,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P2,-,validate_username('**Jane**'),ValidationError 'Your username must not contain HTML or other markup.',Đúng như kết quả mong đợi,Pass
-U384-BB-04,U384,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P3,-,validate_username('<b>Jane</b>'),ValidationError 'Your username must not contain HTML or other markup.' [NGHI LỖI: render_markdown giữ nguyên thẻ <b> (được phép) nên validate_username không chặn HTML như thông điệp mô tả],XFAIL (NGHI LỖI: render_markdown giữ nguyên thẻ <b> (được phép) nên validate_username không chặn HTML như thông điệp mô tả),XFAIL
-U384-BB-05,U384,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P4,-,validate_username('Jane\n\nDoe'),ValidationError 'Your username must not contain HTML or other markup.',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+validate_username,src/pretalx/person/models/user.py,value,"P1: chữ thường không markup (kể cả '<', '>' đơn lẻ, ký tự unicode)","P2: có markdown (**x**, [a](b)); P3: có HTML tag; P4: nhiều đoạn/khoảng trắng đầu cuối",không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U384-BB-01,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P1,-,validate_username('Jane Doe'),Không ném lỗi,Đúng như kết quả mong đợi,Pass
+U384-BB-02,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P1,-,validate_username('a < b'),Không ném lỗi (unescape trả lại '<'),Đúng như kết quả mong đợi,Pass
+U384-BB-03,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P2,-,validate_username('**Jane**'),ValidationError 'Your username must not contain HTML or other markup.',Đúng như kết quả mong đợi,Pass
+U384-BB-04,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P3,-,validate_username('<b>Jane</b>'),ValidationError 'Your username must not contain HTML or other markup.' [NGHI LỖI: render_markdown giữ nguyên thẻ <b> (được phép) nên validate_username không chặn HTML như thông điệp mô tả],XFAIL (NGHI LỖI: render_markdown giữ nguyên thẻ <b> (được phép) nên validate_username không chặn HTML như thông điệp mô tả),XFAIL
+U384-BB-05,validate_username,src/pretalx/person/models/user.py,Phân hoạch,value: P4,-,validate_username('Jane\n\nDoe'),ValidationError 'Your username must not contain HTML or other markup.',Đúng như kết quả mong đợi,Pass

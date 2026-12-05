@@ -1,4 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U218-BB-01,U218,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Phân hoạch,request_resources: E1; request.method: M1; self.submission: S1,user orga; event E; submission ABC có 1 resource; request_resources=True,"POST resource-TOTAL_FORMS=1, resource-INITIAL_FORMS=0, ...","Formset bound (is_bound=True), data=request.POST, files=request.FILES, prefix 'resource', queryset = ABC.resources.all()",Đúng như kết quả mong đợi,Pass
-U218-BB-02,U218,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Phân hoạch,request_resources: E1; request.method: M2; self.submission: S0,user orga; request_resources=True; GET /orga/event/e/submissions/new,GET,Formset với queryset Resource.objects.none() → 0 form,Đúng như kết quả mong đợi,Pass
-U218-BB-03,U218,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Phân hoạch,request_resources: E0,user orga; event E; submission ABC; cfp.request_resources=False,"GET trang ABC, truy cập view._formset",None,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionContent._formset,src/pretalx/orga/views/submission.py,event.cfp.request_resources,E1: True; E0: False → None,-,không có biên số – chỉ phân hoạch
+SubmissionContent._formset,src/pretalx/orga/views/submission.py,request.method,M1: POST (bound); M2: GET (unbound),-,không có biên số – chỉ phân hoạch
+SubmissionContent._formset,src/pretalx/orga/views/submission.py,self.submission,S1: submission có sẵn; S0: None (trang /new),-,không có biên số – chỉ phân hoạch
+SubmissionContent._formset,src/pretalx/orga/views/submission.py,số resource của submission,≥0,-,"0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U218-BB-01,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Phân hoạch,request_resources: E1; request.method: M1; self.submission: S1,user orga; event E; submission ABC có 1 resource; request_resources=True,"POST resource-TOTAL_FORMS=1, resource-INITIAL_FORMS=0, ...","Formset bound (is_bound=True), data=request.POST, files=request.FILES, prefix 'resource', queryset = ABC.resources.all()",Đúng như kết quả mong đợi,Pass
+U218-BB-02,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Phân hoạch,request_resources: E1; request.method: M2; self.submission: S0,user orga; request_resources=True; GET /orga/event/e/submissions/new,GET,Formset với queryset Resource.objects.none() → 0 form,Đúng như kết quả mong đợi,Pass
+U218-BB-03,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Phân hoạch,request_resources: E0,user orga; event E; submission ABC; cfp.request_resources=False,"GET trang ABC, truy cập view._formset",None,Đúng như kết quả mong đợi,Pass

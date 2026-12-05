@@ -1,4 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U231-BB-01,U231,settings_keys,src/pretalx/common/log.py,Phân hoạch,số form: P2; form.Meta.json_fields: P2; form.Meta.hierarkey_fields: P2; form.Meta: P1,"FormA.Meta.json_fields={'a':'p'}, FormA.Meta.hierarkey_fields=('b',)",settings_keys(FormA),"Trả về ['p.a','settings.b'] (json trước hierarkey)",Đúng như kết quả mong đợi,Pass
-U231-BB-02,U231,settings_keys,src/pretalx/common/log.py,Phân hoạch,số form: P2; form.Meta.json_fields: P1; form.Meta.hierarkey_fields: P1; form.Meta: P1,FormA.Meta không khai báo json_fields/hierarkey_fields,settings_keys(FormA),Trả về [],Đúng như kết quả mong đợi,Pass
-U231-BB-03,U231,settings_keys,src/pretalx/common/log.py,Phân hoạch,form.Meta: P2,class không có Meta,settings_keys(object),Ném AttributeError,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+settings_keys,src/pretalx/common/log.py,số form,P1: 0 → []; P2: >=1,-,"0, 1, 2"
+settings_keys,src/pretalx/common/log.py,form.Meta.json_fields,P1: không có → bỏ; P2: dict {name: path} → 'path.name',-,không có biên số – chỉ phân hoạch
+settings_keys,src/pretalx/common/log.py,form.Meta.hierarkey_fields,P1: không có; P2: tuple tên → 'settings.name',-,không có biên số – chỉ phân hoạch
+settings_keys,src/pretalx/common/log.py,form.Meta,P1: tồn tại,P2: form không có Meta → AttributeError,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U231-BB-01,settings_keys,src/pretalx/common/log.py,Phân hoạch,số form: P2; form.Meta.json_fields: P2; form.Meta.hierarkey_fields: P2; form.Meta: P1,"FormA.Meta.json_fields={'a':'p'}, FormA.Meta.hierarkey_fields=('b',)",settings_keys(FormA),"Trả về ['p.a','settings.b'] (json trước hierarkey)",Đúng như kết quả mong đợi,Pass
+U231-BB-02,settings_keys,src/pretalx/common/log.py,Phân hoạch,số form: P2; form.Meta.json_fields: P1; form.Meta.hierarkey_fields: P1; form.Meta: P1,FormA.Meta không khai báo json_fields/hierarkey_fields,settings_keys(FormA),Trả về [],Đúng như kết quả mong đợi,Pass
+U231-BB-03,settings_keys,src/pretalx/common/log.py,Phân hoạch,form.Meta: P2,class không có Meta,settings_keys(object),Ném AttributeError,Đúng như kết quả mong đợi,Pass

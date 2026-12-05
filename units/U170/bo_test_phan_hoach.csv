@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U170-BB-01,U170,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,POST action: P1; event.is_public: P2; activate_event trả exceptions: P1,"event chưa public; activate_event trả ([], ['m1'])",POST action=activate,"activate_event được gọi; 2 messages.success: 'This event is now public.', 'm1'; redirect 302 event.orga_urls.base",Đúng như kết quả mong đợi,Pass
-U170-BB-02,U170,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,activate_event trả exceptions: P2,"event chưa public; activate_event trả (['Missing **room**'], [])",POST action=activate,messages.error chứa HTML render markdown '<strong>room</strong>'; không có messages.success; event vẫn không public; redirect orga base,Đúng như kết quả mong đợi,Pass
-U170-BB-03,U170,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,POST action: P2; event.is_public: P1,event public,POST action=deactivate,"deactivate_event(event, user) được gọi; messages.success 'This event is now hidden.'; redirect",Đúng như kết quả mong đợi,Pass
-U170-BB-04,U170,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,POST action: P3,event public,POST không có action,Mong đợi không thay đổi/400; thực tế event bị ẩn ('This event is now hidden.') [NGHI LỖI: mọi action khác 'activate' kể cả thiếu đều ẩn sự kiện],XFAIL (NGHI LỖI: thiếu action vẫn ẩn sự kiện),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventLive.post,src/pretalx/orga/views/event.py,POST action,P1: 'activate'; P2: khác 'activate' (vd 'deactivate'),P3: thiếu/giá trị lạ -> rơi vào nhánh ẩn,không có biên số – chỉ phân hoạch
+EventLive.post,src/pretalx/orga/views/event.py,event.is_public,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+EventLive.post,src/pretalx/orga/views/event.py,activate_event trả exceptions,P1: rỗng (kèm extra_messages 0..n); P2: >=1 exception,-,"số extra_messages: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U170-BB-01,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,POST action: P1; event.is_public: P2; activate_event trả exceptions: P1,"event chưa public; activate_event trả ([], ['m1'])",POST action=activate,"activate_event được gọi; 2 messages.success: 'This event is now public.', 'm1'; redirect 302 event.orga_urls.base",Đúng như kết quả mong đợi,Pass
+U170-BB-02,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,activate_event trả exceptions: P2,"event chưa public; activate_event trả (['Missing **room**'], [])",POST action=activate,messages.error chứa HTML render markdown '<strong>room</strong>'; không có messages.success; event vẫn không public; redirect orga base,Đúng như kết quả mong đợi,Pass
+U170-BB-03,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,POST action: P2; event.is_public: P1,event public,POST action=deactivate,"deactivate_event(event, user) được gọi; messages.success 'This event is now hidden.'; redirect",Đúng như kết quả mong đợi,Pass
+U170-BB-04,EventLive.post,src/pretalx/orga/views/event.py,Phân hoạch,POST action: P3,event public,POST không có action,Mong đợi không thay đổi/400; thực tế event bị ẩn ('This event is now hidden.') [NGHI LỖI: mọi action khác 'activate' kể cả thiếu đều ẩn sự kiện],XFAIL (NGHI LỖI: thiếu action vẫn ẩn sự kiện),XFAIL

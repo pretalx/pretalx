@@ -10,7 +10,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **m�
 # 2. KHÁI NIỆM VÀ QUY ƯỚC
 
 - **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
-- **Đầu vào (Input)**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Đầu vào không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
+- **Input**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Input không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
   - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
   - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
   - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
@@ -18,11 +18,12 @@ Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **m�
   - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
   - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
 - **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
-- **Đầu ra (Output)**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Đầu vào, gồm:
+- **Output**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Input, gồm:
   - Giá trị hàm trả về.
   - Lỗi (ngoại lệ) được ném ra (ghi rõ tên lỗi, ví dụ `ValidationError`, `Http404`, `KeyError`).
   - Thay đổi dữ liệu bên ngoài (ghi vào cơ sở dữ liệu, sửa thuộc tính, gửi email).
-- **Thứ tự ưu tiên**: các dòng trong bảng Đầu ra phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
+- **Precondition**: điều kiện bắt buộc phải thỏa trước khi gọi unit (nếu có).
+- **Thứ tự ưu tiên**: các dòng trong bảng Output phải phủ hết mọi trường hợp có thể xảy ra. Nếu nhiều dòng cùng thỏa một lúc, **dòng đứng trước được ưu tiên áp dụng**.
 - **Ký hiệu thống nhất**:
   - `"rỗng"`: các giá trị mang nghĩa trống hoặc sai giống nhau khi unit kiểm tra (`None`, `""`, `[]`, `0`).
   - `"—"`: không áp dụng hoặc không cần tách thêm.
@@ -159,7 +160,7 @@ Trình bày đúng mẫu sau:
 |---|---|
 | ... | ... |
 
-**Ghi chú** (chỉ ghi nếu có điểm bất thường / điều kiện đầu vào bắt buộc / tác dụng phụ):
+**Precondition / Ghi chú** (chỉ ghi nếu có Precondition, điểm bất thường, hoặc tác dụng phụ):
 - ...
 
 ---

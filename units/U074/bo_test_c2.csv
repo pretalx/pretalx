@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U074-WB-01,U074,XLSXSerializer.format_value,test_U074_XLSXSerializer_format_value.py,test_xlsx_serializer_format_value_branches,L227→L228 (Đúng); L227→L238 (Sai); L238→L239 (Đúng); L238→L240 (Sai); L240→L242 (Đúng); L240→L243 (Sai); L243→L246 (Đúng); L243→L247 (Sai),Kịch bản dựng trong test: xlsx serializer format value branches,"assert ser.format_value([True, False, None, ""x""]) == ""Yes, No, , x""; assert ser.format_value(aware_dt) == timezone.localtime(aware_dt); assert ser.format_value(old_date) == ""1899-12-31""; … (+6 assert)",Pass

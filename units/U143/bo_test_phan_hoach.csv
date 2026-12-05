@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U143-BB-01,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,fields_config: P1; key thuộc step_fields nhưng không có trong config: P1; always_required: P1,-,"_get_ordered_field_keys([{'key':'b'}], ['title','b','c'], always_required={'title'})","['title','b','c']",Đúng như kết quả mong đợi,Pass
-U143-BB-02,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,key thuộc step_fields nhưng không có trong config: P2; always_required: P2,-,"_get_ordered_field_keys([{'key':'b'},{'key':'a'}], ['a','b','c'], always_required=None)","['b','a','c']",Đúng như kết quả mong đợi,Pass
-U143-BB-03,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,fields_config: P2,-,"_get_ordered_field_keys(None, ('a','b'))","['a','b'] (kiểu list)",Đúng như kết quả mong đợi,Pass
-U143-BB-04,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,fields_config: P3,-,"_get_ordered_field_keys([{'label':'x'},{'key':''},{'key':'a'}], ['a'])",['a'],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,fields_config,P1: list khác rỗng; P2: [] hoặc None -> list(step_fields),P3: phần tử thiếu 'key' hoặc key rỗng -> bỏ qua,"số phần tử: 0, 1, nhiều"
+CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,key thuộc step_fields nhưng không có trong config,P1: thuộc always_required -> chèn đầu; P2: không -> nối cuối,-,"số key bắt buộc bị thiếu: 0, 1, 2"
+CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,always_required,P1: set; P2: None -> set(),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U143-BB-01,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,fields_config: P1; key thuộc step_fields nhưng không có trong config: P1; always_required: P1,-,"_get_ordered_field_keys([{'key':'b'}], ['title','b','c'], always_required={'title'})","['title','b','c']",Đúng như kết quả mong đợi,Pass
+U143-BB-02,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,key thuộc step_fields nhưng không có trong config: P2; always_required: P2,-,"_get_ordered_field_keys([{'key':'b'},{'key':'a'}], ['a','b','c'], always_required=None)","['b','a','c']",Đúng như kết quả mong đợi,Pass
+U143-BB-03,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,fields_config: P2,-,"_get_ordered_field_keys(None, ('a','b'))","['a','b'] (kiểu list)",Đúng như kết quả mong đợi,Pass
+U143-BB-04,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Phân hoạch,fields_config: P3,-,"_get_ordered_field_keys([{'label':'x'},{'key':''},{'key':'a'}], ['a'])",['a'],Đúng như kết quả mong đợi,Pass

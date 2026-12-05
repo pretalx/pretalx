@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U167-BB-06,U167,AddSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Biên,named_locales: 2 (min),named_locales 2 ngôn ngữ,AddSpeakerForm(event=demo),"'locale' có trong fields, choices 2 mục",Đúng như kết quả mong đợi,Pass
-U167-BB-07,U167,AddSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Cận biên,named_locales: 1 (min-1),"named_locales=[('en','English')]",AddSpeakerForm(event=demo),'locale' bị bỏ khỏi fields,Đúng như kết quả mong đợi,Pass
-U167-BB-08,U167,AddSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Cận biên,named_locales: 3 (min+1),named_locales en/de/fr,AddSpeakerForm(event=demo),"'locale' có trong fields, choices 3 mục",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U167-BB-06,AddSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Biên,named_locales: 2 (min),named_locales 2 ngôn ngữ,AddSpeakerForm(event=demo),"'locale' có trong fields, choices 2 mục",Đúng như kết quả mong đợi,Pass
+U167-BB-07,AddSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Cận biên,named_locales: 1 (min-1),"named_locales=[('en','English')]",AddSpeakerForm(event=demo),'locale' bị bỏ khỏi fields,Đúng như kết quả mong đợi,Pass
+U167-BB-08,AddSpeakerForm.__init__,src/pretalx/orga/forms/submission.py,Cận biên,named_locales: 3 (min+1),named_locales en/de/fr,AddSpeakerForm(event=demo),"'locale' có trong fields, choices 3 mục",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U262-BB-01,U262,TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,Phân hoạch,kwargs truyền vào: P1; step.is_applicable(request): P1,"event với flow mặc định, request GET ở step 'info'",get_context_data(),"Trả dict có step=self, event=self.event, prev_url, next_url, cfp_flow = list các step áp dụng (có step 'info')",Đúng như kết quả mong đợi,Pass
-U262-BB-02,U262,TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,Phân hoạch,kwargs truyền vào: P2; step.is_applicable(request): P2,như trên; event không có câu hỏi nên step 'questions' không áp dụng,get_context_data(step='X'),kwargs['step']=='X' (setdefault không ghi đè); cfp_flow không chứa step 'questions',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,kwargs truyền vào,P1: rỗng; P2: đã có khóa step/event/... (không bị ghi đè),-,không có biên số – chỉ phân hoạch
+TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,step.is_applicable(request),P1: True (đưa vào cfp_flow); P2: False (loại),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U262-BB-01,TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,Phân hoạch,kwargs truyền vào: P1; step.is_applicable(request): P1,"event với flow mặc định, request GET ở step 'info'",get_context_data(),"Trả dict có step=self, event=self.event, prev_url, next_url, cfp_flow = list các step áp dụng (có step 'info')",Đúng như kết quả mong đợi,Pass
+U262-BB-02,TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,Phân hoạch,kwargs truyền vào: P2; step.is_applicable(request): P2,như trên; event không có câu hỏi nên step 'questions' không áp dụng,get_context_data(step='X'),kwargs['step']=='X' (setdefault không ghi đè); cfp_flow không chứa step 'questions',Đúng như kết quả mong đợi,Pass

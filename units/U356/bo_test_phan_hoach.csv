@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U356-BB-01,U356,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P1; requestor_id: P1; mail_pks: P2,event E; mock send_outbox_mails trả 3,"event_id=E.pk, mail_pks=[1,2,3], requestor_id=None","send_outbox_mails gọi với event=E, mail_pks=[1,2,3], requestor=None, progress=partial; trả 3",Đúng như kết quả mong đợi,Pass
-U356-BB-02,U356,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P1; requestor_id: P2; mail_pks: P1,event E; user U; mock send_outbox_mails trả 0,"event_id=E.pk, mail_pks=[], requestor_id=U.pk","send_outbox_mails nhận event=E, mail_pks=[], requestor=U; trả 0",Đúng như kết quả mong đợi,Pass
-U356-BB-03,U356,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P1; requestor_id: P3; mail_pks: P2,event E; mock send_outbox_mails,"event_id=E.pk, mail_pks=[1], requestor_id=99999",send_outbox_mails nhận requestor=None (không lỗi),Đúng như kết quả mong đợi,Pass
-U356-BB-04,U356,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P2,-,"event_id=99999, mail_pks=[]",Event.DoesNotExist,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+task_send_outbox_mails,src/pretalx/mail/tasks.py,event_id,P1: tồn tại,P2: không tồn tại → Event.DoesNotExist,không có biên số – chỉ phân hoạch
+task_send_outbox_mails,src/pretalx/mail/tasks.py,requestor_id,P1: None/0 → requestor=None; P2: id user tồn tại; P3: id không tồn tại → None,-,không có biên số – chỉ phân hoạch
+task_send_outbox_mails,src/pretalx/mail/tasks.py,mail_pks,P1: rỗng; P2: list pk,-,"số pk: 0, 1"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U356-BB-01,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P1; requestor_id: P1; mail_pks: P2,event E; mock send_outbox_mails trả 3,"event_id=E.pk, mail_pks=[1,2,3], requestor_id=None","send_outbox_mails gọi với event=E, mail_pks=[1,2,3], requestor=None, progress=partial; trả 3",Đúng như kết quả mong đợi,Pass
+U356-BB-02,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P1; requestor_id: P2; mail_pks: P1,event E; user U; mock send_outbox_mails trả 0,"event_id=E.pk, mail_pks=[], requestor_id=U.pk","send_outbox_mails nhận event=E, mail_pks=[], requestor=U; trả 0",Đúng như kết quả mong đợi,Pass
+U356-BB-03,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P1; requestor_id: P3; mail_pks: P2,event E; mock send_outbox_mails,"event_id=E.pk, mail_pks=[1], requestor_id=99999",send_outbox_mails nhận requestor=None (không lỗi),Đúng như kết quả mong đợi,Pass
+U356-BB-04,task_send_outbox_mails,src/pretalx/mail/tasks.py,Phân hoạch,event_id: P2,-,"event_id=99999, mail_pks=[]",Event.DoesNotExist,Đúng như kết quả mong đợi,Pass

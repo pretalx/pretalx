@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U126-BB-01,U126,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P1; answers: P1; expand: P1,"qA SPEAKER position=2, qB SPEAKER position=1; context questions=[qA,qB]; speaker có aA, aB; không ?expand",obj=speaker,"Trả về [aB.pk, aA.pk] (sắp theo question.position)",Đúng như kết quả mong đợi,Pass
-U126-BB-02,U126,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P1; answers: P1; expand: P2,questions=[qA SPEAKER]; request ?expand=answers,obj=speaker có aA,"Trả về list dict serialize của aA (có 'id', 'answer', ...)",Đúng như kết quả mong đợi,Pass
-U126-BB-03,U126,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P1; answers: P2; expand: P1,questions=[qA SPEAKER]; speaker chỉ có aC (qC không trong questions),obj=speaker,Trả về [],Đúng như kết quả mong đợi,Pass
-U126-BB-04,U126,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P3,questions=[q_sub target SUBMISSION]; speaker có answer cho q_sub,obj=speaker,Trả về [],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,context['questions'],P1: có question target SPEAKER,P2: thiếu khóa/[]; P3: chỉ question target khác (SUBMISSION/REVIEWER),"số question: 0, 1, 2"
+SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,obj.answers,P1: answer cho question trong danh sách; P2: answer cho question ngoài danh sách; P3: không answer,,"số answer: 0, 1, 2"
+SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,flex field expand 'answers',P1: không expand (trả pk); P2: expand=answers (serialize),,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U126-BB-01,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P1; answers: P1; expand: P1,"qA SPEAKER position=2, qB SPEAKER position=1; context questions=[qA,qB]; speaker có aA, aB; không ?expand",obj=speaker,"Trả về [aB.pk, aA.pk] (sắp theo question.position)",Đúng như kết quả mong đợi,Pass
+U126-BB-02,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P1; answers: P1; expand: P2,questions=[qA SPEAKER]; request ?expand=answers,obj=speaker có aA,"Trả về list dict serialize của aA (có 'id', 'answer', ...)",Đúng như kết quả mong đợi,Pass
+U126-BB-03,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P1; answers: P2; expand: P1,questions=[qA SPEAKER]; speaker chỉ có aC (qC không trong questions),obj=speaker,Trả về [],Đúng như kết quả mong đợi,Pass
+U126-BB-04,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Phân hoạch,questions: P3,questions=[q_sub target SUBMISSION]; speaker có answer cho q_sub,obj=speaker,Trả về [],Đúng như kết quả mong đợi,Pass

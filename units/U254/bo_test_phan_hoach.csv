@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U254-BB-01,U254,set_pending_state,src/pretalx/submission/domain/submission.py,Phân hoạch,new_state: P1; accepted_states: P1,"state=submitted, pending_state=None",new_state='accepted',pending_state='accepted' được lưu (update_fields=['pending_state']); update_talk_slots gọi -> slot wip được tạo,Đúng như kết quả mong đợi,Pass
-U254-BB-02,U254,set_pending_state,src/pretalx/submission/domain/submission.py,Phân hoạch,new_state: P2; accepted_states: P2,"state=submitted, pending_state=None",new_state=None,Lưu pending_state=None; không gọi update_talk_slots,Đúng như kết quả mong đợi,Pass
-U254-BB-03,U254,set_pending_state,src/pretalx/submission/domain/submission.py,Phân hoạch,new_state: P3,state=submitted,new_state='submitted',"Raise SubmissionError(""A proposal's pending state cannot be the same as its current state.""); DB không đổi",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+set_pending_state,src/pretalx/submission/domain/submission.py,new_state so với submission.state,P1: khác state hiện tại; P2: None,P3: bằng state hiện tại,không có biên số – chỉ phân hoạch
+set_pending_state,src/pretalx/submission/domain/submission.py,previous pending_state / new_state thuộc accepted_states,P1: một trong hai thuộc accepted/confirmed; P2: không cái nào,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U254-BB-01,set_pending_state,src/pretalx/submission/domain/submission.py,Phân hoạch,new_state: P1; accepted_states: P1,"state=submitted, pending_state=None",new_state='accepted',pending_state='accepted' được lưu (update_fields=['pending_state']); update_talk_slots gọi -> slot wip được tạo,Đúng như kết quả mong đợi,Pass
+U254-BB-02,set_pending_state,src/pretalx/submission/domain/submission.py,Phân hoạch,new_state: P2; accepted_states: P2,"state=submitted, pending_state=None",new_state=None,Lưu pending_state=None; không gọi update_talk_slots,Đúng như kết quả mong đợi,Pass
+U254-BB-03,set_pending_state,src/pretalx/submission/domain/submission.py,Phân hoạch,new_state: P3,state=submitted,new_state='submitted',"Raise SubmissionError(""A proposal's pending state cannot be the same as its current state.""); DB không đổi",Đúng như kết quả mong đợi,Pass

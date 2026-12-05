@@ -1,7 +1,7 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U256-BB-07,U256,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Biên,giá trị nhập: =min (P1),min=2026-01-01T10:00Z,field.clean('2026-01-01T10:00:00Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
-U256-BB-08,U256,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Biên,giá trị nhập: =max (P1),max=2026-01-31T18:00Z,field.clean('2026-01-31T18:00:00Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
-U256-BB-09,U256,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: min-1s (P2),min=2026-01-01T10:00Z,field.clean('2026-01-01T09:59:59Z'),ValidationError từ MinDateTimeValidator,Đúng như kết quả mong đợi,Pass
-U256-BB-10,U256,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: min+1s (P1),min=2026-01-01T10:00Z,field.clean('2026-01-01T10:00:01Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
-U256-BB-11,U256,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: max-1s (P1),max=2026-01-31T18:00Z,field.clean('2026-01-31T17:59:59Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
-U256-BB-12,U256,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: max+1s (P3),max=2026-01-31T18:00Z,field.clean('2026-01-31T18:00:01Z'),ValidationError từ MaxDateTimeValidator,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U256-BB-07,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Biên,giá trị nhập: =min (P1),min=2026-01-01T10:00Z,field.clean('2026-01-01T10:00:00Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
+U256-BB-08,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Biên,giá trị nhập: =max (P1),max=2026-01-31T18:00Z,field.clean('2026-01-31T18:00:00Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
+U256-BB-09,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: min-1s (P2),min=2026-01-01T10:00Z,field.clean('2026-01-01T09:59:59Z'),ValidationError từ MinDateTimeValidator,Đúng như kết quả mong đợi,Pass
+U256-BB-10,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: min+1s (P1),min=2026-01-01T10:00Z,field.clean('2026-01-01T10:00:01Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
+U256-BB-11,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: max-1s (P1),max=2026-01-31T18:00Z,field.clean('2026-01-31T17:59:59Z'),Hợp lệ,Đúng như kết quả mong đợi,Pass
+U256-BB-12,_build_datetime,src/pretalx/submission/interfaces/forms/question.py,Cận biên,giá trị nhập: max+1s (P3),max=2026-01-31T18:00Z,field.clean('2026-01-31T18:00:01Z'),ValidationError từ MaxDateTimeValidator,Đúng như kết quả mong đợi,Pass

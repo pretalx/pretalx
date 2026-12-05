@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U268-BB-01,U268,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,Phân hoạch,record.request: P1,mock AdminEmailHandler.emit (super),emit(record) với record không có thuộc tính request,super().emit(record) được gọi 1 lần,Đúng như kết quả mong đợi,Pass
-U268-BB-02,U268,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,Phân hoạch,request.path: P1,mock super().emit,emit(record) với record.request.path='/orga/event/',super().emit được gọi 1 lần,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,record.request,P1: không có/None → gửi mail,-,không có biên số – chỉ phân hoạch
+PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,request.path,P1: khác '/500' → gửi mail; P2: đúng '/500' → bỏ qua,-,"'/500' (biên), '/500/' và '/50' (cận biên)"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U268-BB-01,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,Phân hoạch,record.request: P1,mock AdminEmailHandler.emit (super),emit(record) với record không có thuộc tính request,super().emit(record) được gọi 1 lần,Đúng như kết quả mong đợi,Pass
+U268-BB-02,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,Phân hoạch,request.path: P1,mock super().emit,emit(record) với record.request.path='/orga/event/',super().emit được gọi 1 lần,Đúng như kết quả mong đợi,Pass

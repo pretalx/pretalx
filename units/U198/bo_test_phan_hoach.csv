@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U198-BB-01,U198,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P1; resource.resource: P2; số resource: P2,R1 link='https://b.org',active_resources,[R1],Đúng như kết quả mong đợi,Pass
-U198-BB-02,U198,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P2; resource.resource: P1; số resource: P2,"R2 link='', file 'slides.pdf'",active_resources,[R2],Đúng như kết quả mong đợi,Pass
-U198-BB-03,U198,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P2; resource.resource: P2; số resource: P1,"R3 link='', resource name 'None'",active_resources,[] (R3 bị loại),Đúng như kết quả mong đợi,Pass
-U198-BB-04,U198,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P1; resource.resource: P2; số resource: P3,"R1 link='https://b.org', R4 link='https://a.org'",active_resources,"[R4, R1] (sắp xếp theo link)",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Submission.active_resources,src/pretalx/submission/models/submission.py,resource.link,P1: có; P2: rỗng,-,không có biên số – chỉ phân hoạch
+Submission.active_resources,src/pretalx/submission/models/submission.py,resource.resource (file),P1: có file tên hợp lệ; P2: không file / name == 'None',-,không có biên số – chỉ phân hoạch
+Submission.active_resources,src/pretalx/submission/models/submission.py,số resource hợp lệ,P1: 0; P2: 1; P3: nhiều (sắp xếp theo link),-,"0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U198-BB-01,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P1; resource.resource: P2; số resource: P2,R1 link='https://b.org',active_resources,[R1],Đúng như kết quả mong đợi,Pass
+U198-BB-02,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P2; resource.resource: P1; số resource: P2,"R2 link='', file 'slides.pdf'",active_resources,[R2],Đúng như kết quả mong đợi,Pass
+U198-BB-03,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P2; resource.resource: P2; số resource: P1,"R3 link='', resource name 'None'",active_resources,[] (R3 bị loại),Đúng như kết quả mong đợi,Pass
+U198-BB-04,Submission.active_resources,src/pretalx/submission/models/submission.py,Phân hoạch,resource.link: P1; resource.resource: P2; số resource: P3,"R1 link='https://b.org', R4 link='https://a.org'",active_resources,"[R4, R1] (sắp xếp theo link)",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U257-BB-01,U257,version_prefix,src/pretalx/agenda/views/widget.py,Phân hoạch,version: P1; event.current_schedule: P1,event current_schedule.version='v1',version=None,Trả về 'v1',Đúng như kết quả mong đợi,Pass
-U257-BB-02,U257,version_prefix,src/pretalx/agenda/views/widget.py,Phân hoạch,version: P2; event.current_schedule: P2,event chưa release schedule (current_schedule None),version='v0',Trả về 'v0',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+version_prefix,src/pretalx/agenda/views/widget.py,version,P1: None/''; P2: chuỗi khác rỗng,-,không có biên số – chỉ phân hoạch
+version_prefix,src/pretalx/agenda/views/widget.py,event.current_schedule,P1: có (version 'v1'); P2: None,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U257-BB-01,version_prefix,src/pretalx/agenda/views/widget.py,Phân hoạch,version: P1; event.current_schedule: P1,event current_schedule.version='v1',version=None,Trả về 'v1',Đúng như kết quả mong đợi,Pass
+U257-BB-02,version_prefix,src/pretalx/agenda/views/widget.py,Phân hoạch,version: P2; event.current_schedule: P2,event chưa release schedule (current_schedule None),version='v0',Trả về 'v0',Đúng như kết quả mong đợi,Pass

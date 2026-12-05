@@ -1,8 +1,17 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U145-BB-01,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,flag: P1; room: P1; annotated: P2; capacity: P1; so_sanh: P2,Không có thuộc tính _annotated_requires_signup; submission.requires_signup=True; room 'Hall' capacity 10; attendee_signup_capacity 50,_signup_capacity_warnings(talk),1 cảnh báo type 'signup_room_too_small',Đúng như kết quả mong đợi,Pass
-U145-BB-02,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,flag: P1; room: P1; annotated: P1; capacity: P1; so_sanh: P1,_annotated_requires_signup=True; room capacity 60; signup capacity 50,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
-U145-BB-03,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,flag: P2,"Flag tắt; room 10, capacity 50, requires_signup",_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
-U145-BB-04,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,room: P2,Flag bật; talk.room=None,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
-U145-BB-05,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,room: P3,Flag bật; room.capacity=0,_signup_capacity_warnings(talk),[] (0 falsy),Đúng như kết quả mong đợi,Pass
-U145-BB-06,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,annotated: P3,_annotated_requires_signup=False; submission.requires_signup=True; room 10 < 50,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
-U145-BB-07,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,capacity: P2,Flag bật; requires_signup True; room 10; attendee_signup_capacity=None,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,feature flag attendee_signup,P1: bật,P2: tắt,không có biên số – chỉ phân hoạch
+_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,talk.room / room.capacity,P1: room có capacity>0,P2: room None; P3: capacity None/0,không có biên số – chỉ phân hoạch
+_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,_annotated_requires_signup / submission.requires_signup,P1: annotated True; P2: annotated None → dùng submission.requires_signup,P3: annotated False (bỏ qua submission),không có biên số – chỉ phân hoạch
+_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,submission.attendee_signup_capacity,P1: số nguyên,P2: None,không có biên số – chỉ phân hoạch
+_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,room.capacity so với signup capacity,P1: room >= capacity (không cảnh báo),P2: room < capacity (cảnh báo),"capacity=50: room 49, 50, 51"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U145-BB-01,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,flag: P1; room: P1; annotated: P2; capacity: P1; so_sanh: P2,Không có thuộc tính _annotated_requires_signup; submission.requires_signup=True; room 'Hall' capacity 10; attendee_signup_capacity 50,_signup_capacity_warnings(talk),1 cảnh báo type 'signup_room_too_small',Đúng như kết quả mong đợi,Pass
+U145-BB-02,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,flag: P1; room: P1; annotated: P1; capacity: P1; so_sanh: P1,_annotated_requires_signup=True; room capacity 60; signup capacity 50,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
+U145-BB-03,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,flag: P2,"Flag tắt; room 10, capacity 50, requires_signup",_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
+U145-BB-04,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,room: P2,Flag bật; talk.room=None,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
+U145-BB-05,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,room: P3,Flag bật; room.capacity=0,_signup_capacity_warnings(talk),[] (0 falsy),Đúng như kết quả mong đợi,Pass
+U145-BB-06,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,annotated: P3,_annotated_requires_signup=False; submission.requires_signup=True; room 10 < 50,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass
+U145-BB-07,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Phân hoạch,capacity: P2,Flag bật; requires_signup True; room 10; attendee_signup_capacity=None,_signup_capacity_warnings(talk),[],Đúng như kết quả mong đợi,Pass

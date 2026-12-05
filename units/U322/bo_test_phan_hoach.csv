@@ -1,4 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U322-BB-01,U322,EventStartpage.access_code,src/pretalx/cfp/views/event.py,Phân hoạch,GET access_code: P1,event có access code 'SECRET',GET ?access_code=secret,Trả về đối tượng SubmitterAccessCode 'SECRET' (khớp iexact),Đúng như kết quả mong đợi,Pass
-U322-BB-02,U322,EventStartpage.access_code,src/pretalx/cfp/views/event.py,Phân hoạch,GET access_code: P2,-,GET không tham số access_code,Trả về None,Đúng như kết quả mong đợi,Pass
-U322-BB-03,U322,EventStartpage.access_code,src/pretalx/cfp/views/event.py,Phân hoạch,GET access_code: P3,event có access code 'SECRET',GET ?access_code=nope,Trả về None,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventStartpage.access_code,src/pretalx/cfp/views/event.py,GET access_code,P1: mã tồn tại (khác hoa thường); P2: thiếu/rỗng,P3: mã không tồn tại,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U322-BB-01,EventStartpage.access_code,src/pretalx/cfp/views/event.py,Phân hoạch,GET access_code: P1,event có access code 'SECRET',GET ?access_code=secret,Trả về đối tượng SubmitterAccessCode 'SECRET' (khớp iexact),Đúng như kết quả mong đợi,Pass
+U322-BB-02,EventStartpage.access_code,src/pretalx/cfp/views/event.py,Phân hoạch,GET access_code: P2,-,GET không tham số access_code,Trả về None,Đúng như kết quả mong đợi,Pass
+U322-BB-03,EventStartpage.access_code,src/pretalx/cfp/views/event.py,Phân hoạch,GET access_code: P3,event có access code 'SECRET',GET ?access_code=nope,Trả về None,Đúng như kết quả mong đợi,Pass

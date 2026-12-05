@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U247-BB-01,U247,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,event: P1; user: P1; quyền submission.list_all_review: P1,user đã lưu có submission.list_all_review trên event,"ReviewTable.get_can_see_all_reviews(event, user)",True,Đúng như kết quả mong đợi,Pass
-U247-BB-02,U247,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,quyền submission.list_all_review: P2,reviewer đã lưu không có quyền xem tất cả review,"get_can_see_all_reviews(event, user)",False,Đúng như kết quả mong đợi,Pass
-U247-BB-03,U247,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,event: P2,-,"get_can_see_all_reviews(None, orga)",False,Đúng như kết quả mong đợi,Pass
-U247-BB-04,U247,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,user: P2,-,"get_can_see_all_reviews(event, None)",False,Đúng như kết quả mong đợi,Pass
-U247-BB-05,U247,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,user: P3,User() chưa lưu,"get_can_see_all_reviews(event, user)",False (không gọi has_perm),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,event,P1: Event,P2: None,không có biên số – chỉ phân hoạch
+ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,user,P1: user đã lưu,P2: None; P3: pk None,không có biên số – chỉ phân hoạch
+ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,quyền submission.list_all_review,P1: có -> True; P2: không -> False,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U247-BB-01,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,event: P1; user: P1; quyền submission.list_all_review: P1,user đã lưu có submission.list_all_review trên event,"ReviewTable.get_can_see_all_reviews(event, user)",True,Đúng như kết quả mong đợi,Pass
+U247-BB-02,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,quyền submission.list_all_review: P2,reviewer đã lưu không có quyền xem tất cả review,"get_can_see_all_reviews(event, user)",False,Đúng như kết quả mong đợi,Pass
+U247-BB-03,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,event: P2,-,"get_can_see_all_reviews(None, orga)",False,Đúng như kết quả mong đợi,Pass
+U247-BB-04,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,user: P2,-,"get_can_see_all_reviews(event, None)",False,Đúng như kết quả mong đợi,Pass
+U247-BB-05,ReviewTable.get_can_see_all_reviews,src/pretalx/orga/tables/submission.py,Phân hoạch,user: P3,User() chưa lưu,"get_can_see_all_reviews(event, user)",False (không gọi has_perm),Đúng như kết quả mong đợi,Pass

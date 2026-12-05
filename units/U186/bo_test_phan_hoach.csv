@@ -1,6 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U186-BB-01,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P1,"title, state sortable","ordering=['state','-title']","['state','-title']",Đúng như kết quả mong đợi,Pass
-U186-BB-02,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P2,-,ordering=[] / ordering=None,[] / None (trả lại nguyên),Đúng như kết quả mong đợi,Pass
-U186-BB-03,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P3,title sortable,"['unknown','title']",['title'],Đúng như kết quả mong đợi,Pass
-U186-BB-04,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P4,"title sortable; pk, actions là exempt","['pk','title']",['title'],Đúng như kết quả mong đợi,Pass
-U186-BB-05,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P5,-,"['title','-title','state']","['title','state']",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,ordering,P1: list trường sortable; P2: rỗng/None,"P3: cột không sortable/không tồn tại; P4: cột exempt (pk, actions); P5: trùng cột","số phần tử hợp lệ: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U186-BB-01,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P1,"title, state sortable","ordering=['state','-title']","['state','-title']",Đúng như kết quả mong đợi,Pass
+U186-BB-02,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P2,-,ordering=[] / ordering=None,[] / None (trả lại nguyên),Đúng như kết quả mong đợi,Pass
+U186-BB-03,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P3,title sortable,"['unknown','title']",['title'],Đúng như kết quả mong đợi,Pass
+U186-BB-04,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P4,"title sortable; pk, actions là exempt","['pk','title']",['title'],Đúng như kết quả mong đợi,Pass
+U186-BB-05,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P5,-,"['title','-title','state']","['title','state']",Đúng như kết quả mong đợi,Pass

@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U004-BB-04,U004,build_widget_data,src/pretalx/schedule/interfaces/widget.py,Biên,filter_updated = updated,T.updated=2026-06-01 12:00:00,filter_updated=12:00:00,T có trong talks,Đúng như kết quả mong đợi,Pass
-U004-BB-05,U004,build_widget_data,src/pretalx/schedule/interfaces/widget.py,Cận biên,filter_updated: updated = filter-1s,T.updated=11:59:59,filter_updated=12:00:00,T không có,Đúng như kết quả mong đợi,Pass
-U004-BB-06,U004,build_widget_data,src/pretalx/schedule/interfaces/widget.py,Cận biên,filter_updated: updated = filter+1s,T.updated=12:00:01,filter_updated=12:00:00,T có trong talks,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U004-BB-04,build_widget_data,src/pretalx/schedule/interfaces/widget.py,Biên,filter_updated = updated,T.updated=2026-06-01 12:00:00,filter_updated=12:00:00,T có trong talks,Đúng như kết quả mong đợi,Pass
+U004-BB-05,build_widget_data,src/pretalx/schedule/interfaces/widget.py,Cận biên,filter_updated: updated = filter-1s,T.updated=11:59:59,filter_updated=12:00:00,T không có,Đúng như kết quả mong đợi,Pass
+U004-BB-06,build_widget_data,src/pretalx/schedule/interfaces/widget.py,Cận biên,filter_updated: updated = filter+1s,T.updated=12:00:01,filter_updated=12:00:00,T có trong talks,Đúng như kết quả mong đợi,Pass

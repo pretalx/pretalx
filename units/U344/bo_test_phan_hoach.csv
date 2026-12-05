@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U344-BB-01,U344,CRUDView.permission_object,src/pretalx/common/views/generic.py,Phân hoạch,self.is_generic (action ∈ list/create): P1,Subclass override get_generic_permission_object trả request.event,action='list',Trả request.event,Đúng như kết quả mong đợi,Pass
-U344-BB-02,U344,CRUDView.permission_object,src/pretalx/common/views/generic.py,Phân hoạch,self.is_generic (action ∈ list/create): P2,self.object=submission,action='update' (tương tự detail/delete),Trả submission (get_permission_object),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CRUDView.permission_object,src/pretalx/common/views/generic.py,self.is_generic (action ∈ list/create),P1: True -> get_generic_permission_object(); P2: False -> get_permission_object() (=self.object),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U344-BB-01,CRUDView.permission_object,src/pretalx/common/views/generic.py,Phân hoạch,self.is_generic (action ∈ list/create): P1,Subclass override get_generic_permission_object trả request.event,action='list',Trả request.event,Đúng như kết quả mong đợi,Pass
+U344-BB-02,CRUDView.permission_object,src/pretalx/common/views/generic.py,Phân hoạch,self.is_generic (action ∈ list/create): P2,self.object=submission,action='update' (tương tự detail/delete),Trả submission (get_permission_object),Đúng như kết quả mong đợi,Pass

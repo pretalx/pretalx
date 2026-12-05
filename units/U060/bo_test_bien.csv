@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U060-BB-06,U060,AnswerViewSet.perform_create,src/pretalx/api/views/question.py,Biên,variant: P1; options: P1 / 0,Question CHOICES,options=[],save_answer value=None,Đúng như kết quả mong đợi,Pass
-U060-BB-07,U060,AnswerViewSet.perform_create,src/pretalx/api/views/question.py,Cận biên,variant: P1; options: P2 / 1,Question CHOICES,options=[o1],save_answer value=o1,Đúng như kết quả mong đợi,Pass
-U060-BB-08,U060,AnswerViewSet.perform_create,src/pretalx/api/views/question.py,Cận biên,variant: P1; options: P3 / 2,Question CHOICES,"options=[o1,o2]","save_answer value=o1 (lấy phần tử đầu, bỏ o2) [NGHI LỖI: CHOICES nhận nhiều option nhưng bỏ qua im lặng thay vì báo lỗi]",XFAIL (NGHI LỖI: CHOICES nhận nhiều option nhưng bỏ qua im lặng thay vì báo lỗi),XFAIL
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U060-BB-06,AnswerViewSet.perform_create,src/pretalx/api/views/question.py,Biên,variant: P1; options: P1 / 0,Question CHOICES,options=[],save_answer value=None,Đúng như kết quả mong đợi,Pass
+U060-BB-07,AnswerViewSet.perform_create,src/pretalx/api/views/question.py,Cận biên,variant: P1; options: P2 / 1,Question CHOICES,options=[o1],save_answer value=o1,Đúng như kết quả mong đợi,Pass
+U060-BB-08,AnswerViewSet.perform_create,src/pretalx/api/views/question.py,Cận biên,variant: P1; options: P3 / 2,Question CHOICES,"options=[o1,o2]","save_answer value=o1 (lấy phần tử đầu, bỏ o2) [NGHI LỖI: CHOICES nhận nhiều option nhưng bỏ qua im lặng thay vì báo lỗi]",XFAIL (NGHI LỖI: CHOICES nhận nhiều option nhưng bỏ qua im lặng thay vì báo lỗi),XFAIL

@@ -1,4 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U119-BB-01,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Phân hoạch,forms (sau _flatten): P3; form.error_summary_rendered: P1; fields: P2,"FormSet non_form_errors=['Too many'], form con 1 có non_field_error 'X' và field lỗi","form_errors(formset, fields=False)","errors==['Too many','X']; field_errors==[]; formset và form con đều được đánh dấu rendered",Đúng như kết quả mong đợi,Pass
-U119-BB-02,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Phân hoạch,forms (sau _flatten): P4,-,form_errors(None),"Trả về {'errors': [], 'field_errors': []} (None bị bỏ)",Đúng như kết quả mong đợi,Pass
-U119-BB-03,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Phân hoạch,form.error_summary_rendered: P2,form đã được form_errors xử lý 1 lần (error_summary_rendered=True),form_errors(form) lần 2,"Trả về {'errors': [], 'field_errors': []}",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+form_errors,src/pretalx/common/templatetags/form_errors.py,forms (sau _flatten),P1: rỗng; P2: Form; P3: FormSet (có non_form_errors) + các form con; P4: None (bị bỏ),-,"số form: 0, 1, 2"
+form_errors,src/pretalx/common/templatetags/form_errors.py,form.error_summary_rendered,P1: chưa có/False → xử lý và đánh dấu True,P2: True → bỏ qua (tránh lặp),không có biên số – chỉ phân hoạch
+form_errors,src/pretalx/common/templatetags/form_errors.py,fields,P1: True → field_errors; P2: False → [],-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U119-BB-01,form_errors,src/pretalx/common/templatetags/form_errors.py,Phân hoạch,forms (sau _flatten): P3; form.error_summary_rendered: P1; fields: P2,"FormSet non_form_errors=['Too many'], form con 1 có non_field_error 'X' và field lỗi","form_errors(formset, fields=False)","errors==['Too many','X']; field_errors==[]; formset và form con đều được đánh dấu rendered",Đúng như kết quả mong đợi,Pass
+U119-BB-02,form_errors,src/pretalx/common/templatetags/form_errors.py,Phân hoạch,forms (sau _flatten): P4,-,form_errors(None),"Trả về {'errors': [], 'field_errors': []} (None bị bỏ)",Đúng như kết quả mong đợi,Pass
+U119-BB-03,form_errors,src/pretalx/common/templatetags/form_errors.py,Phân hoạch,form.error_summary_rendered: P2,form đã được form_errors xử lý 1 lần (error_summary_rendered=True),form_errors(form) lần 2,"Trả về {'errors': [], 'field_errors': []}",Đúng như kết quả mong đợi,Pass

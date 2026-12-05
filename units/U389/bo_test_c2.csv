@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U389-WB-01,U389,TalkSlot.frab_slug,test_U389_TalkSlot_frab_slug.py,test_talk_slot_frab_slug_with_and_without_cleaned_title,L239→L240 (Đúng); L239→L241 (Sai),Kịch bản dựng trong test: talk slot frab slug with and without cleaned title,"assert TalkSlot.frab_slug.func(slot_with_title) == ""conf-42-0-hello-world-2025""; assert TalkSlot.frab_slug.func(slot_empty_title) == ""conf-43""",Pass

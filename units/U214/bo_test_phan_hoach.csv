@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U214-BB-01,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,has_update_permission: P1; GET target: P1; POST order: P1,"orga có quyền; câu hỏi pk 5,3,9 target submission","POST ?target=sessions, order='9,5,3'","reorder_questions gọi với target=QuestionTarget.SUBMISSION, ordered_positions=[(0,9),(1,5),(2,3)], person=user; trả về self.list(...) 200",Đúng như kết quả mong đợi,Pass
-U214-BB-02,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,POST order: P2,orga có quyền,"POST ?target=speakers, không có trường order",Không gọi reorder_questions; trả về list (200),Đúng như kết quả mong đợi,Pass
-U214-BB-03,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,has_update_permission: P2,user chỉ xem,"POST ?target=sessions, order='1,2'","Gọi permission_denied, raise Http404 (user đã đăng nhập); không reorder",Đúng như kết quả mong đợi,Pass
-U214-BB-04,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,GET target: P2,orga có quyền,POST ?target=reviews,Http404,Đúng như kết quả mong đợi,Pass
-U214-BB-05,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,POST order: P3,orga có quyền,"POST ?target=sessions, order='1,a,3'",HttpResponseBadRequest 400 'Invalid order parameter'; không reorder,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+QuestionView.order_handler,src/pretalx/orga/views/cfp.py,has_update_permission,P1: True,P2: False -> permission_denied,không có biên số – chỉ phân hoạch
+QuestionView.order_handler,src/pretalx/orga/views/cfp.py,GET target,P1: 'sessions' hoặc 'speakers',"P2: 'reviews', '', None, giá trị lạ -> Http404",không có biên số – chỉ phân hoạch
+QuestionView.order_handler,src/pretalx/orga/views/cfp.py,POST order,P1: chuỗi id số phân tách dấu phẩy; P2: rỗng/thiếu -> chỉ trả list,P3: chứa phần tử không phải số (kể cả rỗng do dấu phẩy thừa),"số phần tử: 0 (''), 1, nhiều"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U214-BB-01,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,has_update_permission: P1; GET target: P1; POST order: P1,"orga có quyền; câu hỏi pk 5,3,9 target submission","POST ?target=sessions, order='9,5,3'","reorder_questions gọi với target=QuestionTarget.SUBMISSION, ordered_positions=[(0,9),(1,5),(2,3)], person=user; trả về self.list(...) 200",Đúng như kết quả mong đợi,Pass
+U214-BB-02,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,POST order: P2,orga có quyền,"POST ?target=speakers, không có trường order",Không gọi reorder_questions; trả về list (200),Đúng như kết quả mong đợi,Pass
+U214-BB-03,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,has_update_permission: P2,user chỉ xem,"POST ?target=sessions, order='1,2'","Gọi permission_denied, raise Http404 (user đã đăng nhập); không reorder",Đúng như kết quả mong đợi,Pass
+U214-BB-04,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,GET target: P2,orga có quyền,POST ?target=reviews,Http404,Đúng như kết quả mong đợi,Pass
+U214-BB-05,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,POST order: P3,orga có quyền,"POST ?target=sessions, order='1,a,3'",HttpResponseBadRequest 400 'Invalid order parameter'; không reorder,Đúng như kết quả mong đợi,Pass

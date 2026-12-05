@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U395-BB-01,U395,_locale_choices,src/pretalx/submission/interfaces/filters.py,Phân hoạch,named_content_locales: P2; số submission: P2,"locales en,de; 3 submission en, 1 de",bound,"[FilterChoice('en','English',count=3), FilterChoice('de','Deutsch',count=1)]",Đúng như kết quả mong đợi,Pass
-U395-BB-02,U395,_locale_choices,src/pretalx/submission/interfaces/filters.py,Phân hoạch,named_content_locales: P1; số submission: P1,chỉ en; không submission,bound,"[FilterChoice('en',...,count=0)]",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+_locale_choices,src/pretalx/submission/interfaces/filters.py,event.named_content_locales,P1: 1 locale; P2: nhiều locale,-,không có biên số – chỉ phân hoạch
+_locale_choices,src/pretalx/submission/interfaces/filters.py,số submission theo content_locale,P1: 0; P2: >=1,-,"count=0, 1, nhiều"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U395-BB-01,_locale_choices,src/pretalx/submission/interfaces/filters.py,Phân hoạch,named_content_locales: P2; số submission: P2,"locales en,de; 3 submission en, 1 de",bound,"[FilterChoice('en','English',count=3), FilterChoice('de','Deutsch',count=1)]",Đúng như kết quả mong đợi,Pass
+U395-BB-02,_locale_choices,src/pretalx/submission/interfaces/filters.py,Phân hoạch,named_content_locales: P1; số submission: P1,chỉ en; không submission,bound,"[FilterChoice('en',...,count=0)]",Đúng như kết quả mong đợi,Pass

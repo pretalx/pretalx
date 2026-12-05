@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U261-BB-01,U261,RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,Phân hoạch,method: P2; perm: P2,User không có quyền update room,POST /rooms/,Trả về RoomOrgaSerializer,Đúng như kết quả mong đợi,Pass
-U261-BB-02,U261,RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,Phân hoạch,method: P1; perm: P1,User orga có quyền update room,GET /rooms/,Trả về RoomOrgaSerializer,Đúng như kết quả mong đợi,Pass
-U261-BB-03,U261,RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,Phân hoạch,method: P1; perm: P2,"Anonymous/user thường, lịch public",GET /rooms/,Trả về RoomSerializer,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,request.method,P1: an toàn (GET/HEAD/OPTIONS); P2: không an toàn (POST/PUT/PATCH/DELETE),,không có biên số – chỉ phân hoạch
+RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,has_perm('update'),P1: True; P2: False,,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U261-BB-01,RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,Phân hoạch,method: P2; perm: P2,User không có quyền update room,POST /rooms/,Trả về RoomOrgaSerializer,Đúng như kết quả mong đợi,Pass
+U261-BB-02,RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,Phân hoạch,method: P1; perm: P1,User orga có quyền update room,GET /rooms/,Trả về RoomOrgaSerializer,Đúng như kết quả mong đợi,Pass
+U261-BB-03,RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,Phân hoạch,method: P1; perm: P2,"Anonymous/user thường, lịch public",GET /rooms/,Trả về RoomSerializer,Đúng như kết quả mong đợi,Pass

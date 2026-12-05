@@ -1,7 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U227-BB-01,U227,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P1,event có SubmissionType pk=3,GET không tham số,result không có khóa submission_type/track (chỉ giá trị từ super),Đúng như kết quả mong đợi,Pass
-U227-BB-02,U227,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P2,SubmissionType pk=3 thuộc event,GET ?submission_type=3,result['submission_type'] == SubmissionType(pk=3),Đúng như kết quả mong đợi,Pass
-U227-BB-03,U227,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P3,Track pk=5 thuộc event,GET ?track=5-security,result['track'] == Track(pk=5),Đúng như kết quả mong đợi,Pass
-U227-BB-04,U227,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P4,-,GET ?track=abc,Không ném lỗi (ValueError bị nuốt); không có khóa track,Đúng như kết quả mong đợi,Pass
-U227-BB-05,U227,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P4,-,GET ?track=-5,split('-')[0]=='' → ValueError bị nuốt; không có khóa track,Đúng như kết quả mong đợi,Pass
-U227-BB-06,U227,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P5,Track pk=9 thuộc event khác,GET ?track=9,Không có khóa track,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,GET submission_type/track,P1: thiếu/rỗng; P2: '<pk>' số; P3: '<pk>-slug',"P4: không phải số ('abc', '-5'); P5: pk không tồn tại / thuộc event khác","pk: 0, 1, nom"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U227-BB-01,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P1,event có SubmissionType pk=3,GET không tham số,result không có khóa submission_type/track (chỉ giá trị từ super),Đúng như kết quả mong đợi,Pass
+U227-BB-02,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P2,SubmissionType pk=3 thuộc event,GET ?submission_type=3,result['submission_type'] == SubmissionType(pk=3),Đúng như kết quả mong đợi,Pass
+U227-BB-03,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P3,Track pk=5 thuộc event,GET ?track=5-security,result['track'] == Track(pk=5),Đúng như kết quả mong đợi,Pass
+U227-BB-04,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P4,-,GET ?track=abc,Không ném lỗi (ValueError bị nuốt); không có khóa track,Đúng như kết quả mong đợi,Pass
+U227-BB-05,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P4,-,GET ?track=-5,split('-')[0]=='' → ValueError bị nuốt; không có khóa track,Đúng như kết quả mong đợi,Pass
+U227-BB-06,InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,Phân hoạch,GET submission_type/track: P5,Track pk=9 thuộc event khác,GET ?track=9,Không có khóa track,Đúng như kết quả mong đợi,Pass

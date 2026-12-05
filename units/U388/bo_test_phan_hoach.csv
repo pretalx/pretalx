@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U388-BB-01,U388,TalkSlot.event,src/pretalx/schedule/models/slot.py,Phân hoạch,submission: P1; schedule: P1,"Slot có submission thuộc event E, schedule của E",slot.event,E,Đúng như kết quả mong đợi,Pass
-U388-BB-02,U388,TalkSlot.event,src/pretalx/schedule/models/slot.py,Phân hoạch,submission: P2,Break (submission=None) thuộc schedule của event F,slot.event,F,Đúng như kết quả mong đợi,Pass
-U388-BB-03,U388,TalkSlot.event,src/pretalx/schedule/models/slot.py,Phân hoạch,schedule: P2,"Slot chưa lưu, submission=None, schedule=None",slot.event,Ném RelatedObjectDoesNotExist/AttributeError,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TalkSlot.event,src/pretalx/schedule/models/slot.py,self.submission,P1: có,P2: None,không có biên số – chỉ phân hoạch
+TalkSlot.event,src/pretalx/schedule/models/slot.py,self.schedule,P1: có,P2: None (khi cũng không có submission),không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U388-BB-01,TalkSlot.event,src/pretalx/schedule/models/slot.py,Phân hoạch,submission: P1; schedule: P1,"Slot có submission thuộc event E, schedule của E",slot.event,E,Đúng như kết quả mong đợi,Pass
+U388-BB-02,TalkSlot.event,src/pretalx/schedule/models/slot.py,Phân hoạch,submission: P2,Break (submission=None) thuộc schedule của event F,slot.event,F,Đúng như kết quả mong đợi,Pass
+U388-BB-03,TalkSlot.event,src/pretalx/schedule/models/slot.py,Phân hoạch,schedule: P2,"Slot chưa lưu, submission=None, schedule=None",slot.event,Ném RelatedObjectDoesNotExist/AttributeError,Đúng như kết quả mong đợi,Pass

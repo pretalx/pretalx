@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U355-BB-01,U355,expire_stale_mails_periodic,src/pretalx/mail/receivers.py,Phân hoạch,expire_stale_queued_mails() trả count: P1,mock expire_stale_queued_mails trả 0,expire_stale_mails_periodic(sender=None),Không log warning,Đúng như kết quả mong đợi,Pass
-U355-BB-02,U355,expire_stale_mails_periodic,src/pretalx/mail/receivers.py,Phân hoạch,expire_stale_queued_mails() trả count: P2,mock expire_stale_queued_mails trả 5,expire_stale_mails_periodic(sender=None),"logger.warning('Expired %d stale queued mails', 5)",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+expire_stale_mails_periodic,src/pretalx/mail/receivers.py,expire_stale_queued_mails() trả count,P1: 0; P2: >0,-,"count: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U355-BB-01,expire_stale_mails_periodic,src/pretalx/mail/receivers.py,Phân hoạch,expire_stale_queued_mails() trả count: P1,mock expire_stale_queued_mails trả 0,expire_stale_mails_periodic(sender=None),Không log warning,Đúng như kết quả mong đợi,Pass
+U355-BB-02,expire_stale_mails_periodic,src/pretalx/mail/receivers.py,Phân hoạch,expire_stale_queued_mails() trả count: P2,mock expire_stale_queued_mails trả 5,expire_stale_mails_periodic(sender=None),"logger.warning('Expired %d stale queued mails', 5)",Đúng như kết quả mong đợi,Pass

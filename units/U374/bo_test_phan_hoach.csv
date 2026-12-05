@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U374-BB-01,U374,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Phân hoạch,self.export_table_class: P1,view.export_table_class=SubmissionTable,view.table_picker_form,None,Đúng như kết quả mong đợi,Pass
-U374-BB-02,U374,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Phân hoạch,self.export_table_class: P2,"export_table_class=None; export_table_choices=[('SubmissionTable','Sessions'),('SpeakerTable','Speakers')]",view.table_picker_form,Instance TablePickerForm với choices == export_table_choices (2 mục),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,self.export_table_class,P1: có class -> None; P2: None -> TablePickerForm,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U374-BB-01,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Phân hoạch,self.export_table_class: P1,view.export_table_class=SubmissionTable,view.table_picker_form,None,Đúng như kết quả mong đợi,Pass
+U374-BB-02,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Phân hoạch,self.export_table_class: P2,"export_table_class=None; export_table_choices=[('SubmissionTable','Sessions'),('SpeakerTable','Speakers')]",view.table_picker_form,Instance TablePickerForm với choices == export_table_choices (2 mục),Đúng như kết quả mong đợi,Pass

@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U303-WB-01,U303,TalkSlot.signup_status,test_U303_TalkSlot_signup_status.py,test_talk_slot_signup_status_branches,L202→L203 (Đúng); L202→L204 (Sai); L204→L205 (Đúng); L204→L206 (Sai),Kịch bản dựng trong test: talk slot signup status branches,"assert TalkSlot.signup_status.func(annotated) == ""waiting""; assert TalkSlot.signup_status.func(no_sub) is None; assert TalkSlot.signup_status.func(with_sub) == ""available""",Pass

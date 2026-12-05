@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U234-WB-01,U234,PretalxTable.current_ordering,test_U234_PretalxTable_current_ordering.py,test_pretalx_table_current_ordering,L363→L364 (Đúng); L363→L365 (Sai); L366→L367 (lặp); L366→L371 (thoát vòng lặp); L367→L368 (Đúng); L367→L370 (Sai),Kịch bản dựng trong test: pretalx table current ordering,"assert table.current_ordering == []; assert table.current_ordering == [ {""column"": ""title"", ""direction"": ""asc""}, {""column"": ""state"", ""direction"": ""desc""}, ]",Pass

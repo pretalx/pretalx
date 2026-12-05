@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U361-BB-01,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.maximum_uses: P1,maximum_uses=10,render_maximum_uses(record),10,Đúng như kết quả mong đợi,Pass
-U361-BB-02,U361,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.maximum_uses: P2,access code maximum_uses=None,render_maximum_uses(record),'∞',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,record.maximum_uses,P1: số nguyên >=1 -> trả số,P2: None hoặc 0 -> '∞',"0 (min-1), 1 (min), 2 (min+1), 10 (nom)"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U361-BB-01,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.maximum_uses: P1,maximum_uses=10,render_maximum_uses(record),10,Đúng như kết quả mong đợi,Pass
+U361-BB-02,SubmitterAccessCodeTable.render_maximum_uses,src/pretalx/orga/tables/cfp.py,Phân hoạch,record.maximum_uses: P2,access code maximum_uses=None,render_maximum_uses(record),'∞',Đúng như kết quả mong đợi,Pass

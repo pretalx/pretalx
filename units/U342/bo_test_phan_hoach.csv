@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U342-BB-01,U342,_channel_luminance,src/pretalx/common/ui.py,Phân hoạch,c (kênh màu chuẩn hoá 0..1): P1,-,c=0.02,≈ 0.0015480 (c/12.92),Đúng như kết quả mong đợi,Pass
-U342-BB-02,U342,_channel_luminance,src/pretalx/common/ui.py,Phân hoạch,c (kênh màu chuẩn hoá 0..1): P2,-,c=0.5,≈ 0.2140411,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+_channel_luminance,src/pretalx/common/ui.py,c (kênh màu chuẩn hoá 0..1),P1: c <= 0.03928 → c/12.92; P2: c > 0.03928 → ((c+0.055)/1.055)^2.4,"P3: ngoài [0,1] (không kiểm tra)","min-1=-0.01, min=0, min+1=0.01, ngưỡng-=0.03927, ngưỡng=0.03928, ngưỡng+=0.03929, nom=0.5, max-1=0.99, max=1, max+1=1.01"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U342-BB-01,_channel_luminance,src/pretalx/common/ui.py,Phân hoạch,c (kênh màu chuẩn hoá 0..1): P1,-,c=0.02,≈ 0.0015480 (c/12.92),Đúng như kết quả mong đợi,Pass
+U342-BB-02,_channel_luminance,src/pretalx/common/ui.py,Phân hoạch,c (kênh màu chuẩn hoá 0..1): P2,-,c=0.5,≈ 0.2140411,Đúng như kết quả mong đợi,Pass

@@ -125,7 +125,7 @@ Danh sách nhánh C2 cần phủ:
 1. Đọc mã nguồn (mục 3.1) và CFG / bảng điều kiện (mục 3.2).
 2. Liệt kê tất cả các nhánh cần phủ (hoặc các điều kiện con nếu `C2 = N/A`).
 3. Chọn các test path từ `START` tới `EXIT` sao cho phủ hết mọi nhánh có thể đi tới.
-4. Với mỗi test path: xác định điều kiện đường đi → chọn bộ dữ liệu đầu vào cụ thể thỏa điều kiện đó → xác định kết quả mong đợi.
+4. Với mỗi test path: xác định điều kiện đường đi → chọn bộ `Input` cụ thể thỏa điều kiện đó → xác định `Expected Output (EO)`.
 5. Viết code `pytest` hoàn chỉnh, kiểm tra lại từng nhánh ở mục 3.2 xem đã có test phủ hết chưa.
 
 ---
@@ -140,9 +140,9 @@ Danh sách nhánh C2 cần phủ:
 
 **B. Bộ test case**
 
-| Mã TC | Path | Đầu vào cụ thể | Kết quả mong đợi (`assert`) | Nhánh / điều kiện phủ |
-|---|---|---|---|---|
-| `U105-WB-01` | `P1` | `...` | `...` | `L...→L... (Đúng); ...` |
+| Test Case ID | Path | Input | Expected Output (EO) (`assert`) | Covered Branches / Conditions | Result |
+|---|---|---|---|---|---|
+| `U105-WB-01` | `P1` | `...` | `...` | `L...→L... (Đúng); ...` | *(Pass / Fail)* |
 
 **C. Nhánh không test** (nếu có): nhánh nào, vì sao. Kèm 1 dòng: `C2 dự kiến = <số nhánh có test> / <tổng số nhánh>` (hoặc số điều kiện con đã phủ nếu `C2 = N/A`).
 

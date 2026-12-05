@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U125-BB-04,U125,ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Biên,value score cũ: 0 (P1),S1 value=1,"value_1=0, label_1='zero'",S1 value=0 (không bị xóa vì 0 khác None/''),Đúng như kết quả mong đợi,Pass
-U125-BB-05,U125,ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Biên,score mới: value=0 (P1),new_label_ids=['n1'],"value_n1=0, label_n1='zero'",Tạo score value=0,Đúng như kết quả mong đợi,Pass
-U125-BB-06,U125,ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Cận biên,value score cũ: 1 (P1),S1 value=2,"value_1=1, label_1='one'","S1 value=1, label='one' (không bị xóa)",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U125-BB-04,ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Biên,value score cũ: 0 (P1),S1 value=1,"value_1=0, label_1='zero'",S1 value=0 (không bị xóa vì 0 khác None/''),Đúng như kết quả mong đợi,Pass
+U125-BB-05,ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Biên,score mới: value=0 (P1),new_label_ids=['n1'],"value_n1=0, label_n1='zero'",Tạo score value=0,Đúng như kết quả mong đợi,Pass
+U125-BB-06,ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Cận biên,value score cũ: 1 (P1),S1 value=2,"value_1=1, label_1='one'","S1 value=1, label='one' (không bị xóa)",Đúng như kết quả mong đợi,Pass

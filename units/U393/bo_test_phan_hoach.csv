@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U393-BB-01,U393,question_scope_filters,src/pretalx/submission/interfaces/filters.py,Phân hoạch,context: P1,"event có track active T1,T2; types ST1,ST2",question_scope_filters(context); gọi queryset(bound) của filter 'track',"Trả về list 3 filter 'role' (choices 'accepted','confirmed'), 'track', 'submission_type'; queryset track = event.tracks.all() = {T1,T2}",Đúng như kết quả mong đợi,Pass
-U393-BB-02,U393,question_scope_filters,src/pretalx/submission/interfaces/filters.py,Phân hoạch,context: P2,event không có track active,queryset(bound) của 'track',Trả về [],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+question_scope_filters,src/pretalx/submission/interfaces/filters.py,context (bound.event),P1: event.has_active_tracks=True; P2: False,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U393-BB-01,question_scope_filters,src/pretalx/submission/interfaces/filters.py,Phân hoạch,context: P1,"event có track active T1,T2; types ST1,ST2",question_scope_filters(context); gọi queryset(bound) của filter 'track',"Trả về list 3 filter 'role' (choices 'accepted','confirmed'), 'track', 'submission_type'; queryset track = event.tracks.all() = {T1,T2}",Đúng như kết quả mong đợi,Pass
+U393-BB-02,question_scope_filters,src/pretalx/submission/interfaces/filters.py,Phân hoạch,context: P2,event không có track active,queryset(bound) của 'track',Trả về [],Đúng như kết quả mong đợi,Pass

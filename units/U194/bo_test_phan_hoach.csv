@@ -1,6 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U194-BB-01,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P2; phase.start: P2; phase.end: P2,"mock now=2026-05-10 12:00; phase A active start=05-01, end=05-20",event,Trả về A; không đổi DB,Đúng như kết quả mong đợi,Pass
-U194-BB-02,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P1; phase.start: P1; phase.end: P1; phase kế tiếp: P1,"phase C start=None end=None, không active",event,activate C; trả về C,Đúng như kết quả mong đợi,Pass
-U194-BB-03,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P3; phase kế tiếp: P2,A active end đã qua; không phase khác khớp,event,A.is_active=False; trả về None,Đúng như kết quả mong đợi,Pass
-U194-BB-04,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,phase.start: P3,"không phase nào active; B start=now+1 ngày, end=None",event,Không activate B; trả về None; DB không đổi,Đúng như kết quả mong đợi,Pass
-U194-BB-05,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,phase.end: P3,"không phase nào active; B start=now-2 ngày, end=now-1 ngày",event,Không activate B; trả về None; DB không đổi,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+update_review_phase,src/pretalx/submission/domain/review.py,event.active_review_phase,"P1: None; P2: có, now trong cửa sổ; P3: có, now ngoài cửa sổ",-,không có biên số – chỉ phân hoạch
+update_review_phase,src/pretalx/submission/domain/review.py,phase.start,P1: None; P2: <= now,P3: > now,"now=T: start=T-1s, T, T+1s"
+update_review_phase,src/pretalx/submission/domain/review.py,phase.end,P1: None; P2: >= now,P3: < now,"now=T: end=T-1s, T, T+1s"
+update_review_phase,src/pretalx/submission/domain/review.py,phase kế tiếp trong review_phases,P1: có phase khớp; P2: không có,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U194-BB-01,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P2; phase.start: P2; phase.end: P2,"mock now=2026-05-10 12:00; phase A active start=05-01, end=05-20",event,Trả về A; không đổi DB,Đúng như kết quả mong đợi,Pass
+U194-BB-02,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P1; phase.start: P1; phase.end: P1; phase kế tiếp: P1,"phase C start=None end=None, không active",event,activate C; trả về C,Đúng như kết quả mong đợi,Pass
+U194-BB-03,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P3; phase kế tiếp: P2,A active end đã qua; không phase khác khớp,event,A.is_active=False; trả về None,Đúng như kết quả mong đợi,Pass
+U194-BB-04,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,phase.start: P3,"không phase nào active; B start=now+1 ngày, end=None",event,Không activate B; trả về None; DB không đổi,Đúng như kết quả mong đợi,Pass
+U194-BB-05,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,phase.end: P3,"không phase nào active; B start=now-2 ngày, end=now-1 ngày",event,Không activate B; trả về None; DB không đổi,Đúng như kết quả mong đợi,Pass

@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U365-BB-01,U365,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.accepted_submission_count: P2; record.has_arrived: P1,"accepted_submission_count=3, has_arrived=True",value_has_arrived(record),True,Đúng như kết quả mong đợi,Pass
-U365-BB-02,U365,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.accepted_submission_count: P2; record.has_arrived: P2,"accepted_submission_count=3, has_arrived=False",value_has_arrived(record),False,Đúng như kết quả mong đợi,Pass
-U365-BB-03,U365,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.accepted_submission_count: P1,"speaker annotate accepted_submission_count=None, has_arrived=True",value_has_arrived(record),None,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,record.accepted_submission_count,P2: >=1 -> trả record.has_arrived,P1: None hoặc 0 -> None,"0 (min-1), 1 (min), 2 (min+1)"
+SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,record.has_arrived,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U365-BB-01,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.accepted_submission_count: P2; record.has_arrived: P1,"accepted_submission_count=3, has_arrived=True",value_has_arrived(record),True,Đúng như kết quả mong đợi,Pass
+U365-BB-02,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.accepted_submission_count: P2; record.has_arrived: P2,"accepted_submission_count=3, has_arrived=False",value_has_arrived(record),False,Đúng như kết quả mong đợi,Pass
+U365-BB-03,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Phân hoạch,record.accepted_submission_count: P1,"speaker annotate accepted_submission_count=None, has_arrived=True",value_has_arrived(record),None,Đúng như kết quả mong đợi,Pass

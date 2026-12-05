@@ -1,3 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U196-BB-01,U196,SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,require_duration: P1; _submission_type_locked: P2; số type: P3; restricted_by_access_code: P2; duration required: P1,cfp.require_duration=True (duration required); 2 type mở; không access code,form khởi tạo,"submission_type.widget.description_field=None; queryset 2 type, không disabled; help_text duration không thay đổi",Đúng như kết quả mong đợi,Pass
-U196-BB-02,U196,SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,require_duration: P2; _submission_type_locked: P1,require_duration=False; instance đã lưu state=accepted type=ST1,form khởi tạo,"queryset={ST1}; field disabled=True; return sớm, duration help không đổi",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,cfp.require_duration,P1: True (ẩn description); P2: False,-,không có biên số – chỉ phân hoạch
+SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,_submission_type_locked() (instance đã lưu và state!=SUBMITTED hoặc cfp đóng),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,số type khả dụng,P1: 0; P2: 1; P3: >=2,-,"0, 1, 2"
+SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,restricted_by_access_code,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,duration field required,P1: True; P2: False (thêm duration_help),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U196-BB-01,SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,require_duration: P1; _submission_type_locked: P2; số type: P3; restricted_by_access_code: P2; duration required: P1,cfp.require_duration=True (duration required); 2 type mở; không access code,form khởi tạo,"submission_type.widget.description_field=None; queryset 2 type, không disabled; help_text duration không thay đổi",Đúng như kết quả mong đợi,Pass
+U196-BB-02,SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,require_duration: P2; _submission_type_locked: P1,require_duration=False; instance đã lưu state=accepted type=ST1,form khởi tạo,"queryset={ST1}; field disabled=True; return sớm, duration help không đổi",Đúng như kết quả mong đợi,Pass

@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U317-WB-01,U317,AnswerOptionViewSet.get_unversioned_serializer_class,test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py,test_answer_option_get_unversioned_serializer_class,L197→L198 (Đúng); L197→L199 (Sai),Kịch bản dựng trong test: answer option get unversioned serializer class,assert ( view.get_unversioned_serializer_class() is question_views.AnswerOptionCreateSerializer ); assert view.get_unversioned_serializer_class() is view.serializer_class,Pass

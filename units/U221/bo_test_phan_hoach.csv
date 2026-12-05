@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U221-BB-01,U221,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,score_<category>: P1; score_mandatory: P2; số điểm được chọn: P1,1 category C1; score_mandatory=True,score_C1=<score 2>,Không lỗi,Đúng như kết quả mong đợi,Pass
-U221-BB-02,U221,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,score_<category>: P2; score_mandatory: P1,"2 category C1,C2; score_mandatory=False","score_C1='', score_C2=None",Không lỗi,Đúng như kết quả mong đợi,Pass
-U221-BB-03,U221,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,score_<category>: P3; score_mandatory: P1,score_mandatory=False,score_C1='-',cleaned_data['score_C1']=''; không lỗi,Đúng như kết quả mong đợi,Pass
-U221-BB-04,U221,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,số điểm được chọn: P2,"2 category C1,C2; score_mandatory=True","score_C1='', score_C2=None",non_field error 'Please provide at least one review score!',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,score_<category> của từng category,P1: giá trị điểm; P2: '' / None; P3: '-' (chuyển thành ''),-,không có biên số – chỉ phân hoạch
+ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,review_settings['score_mandatory'],P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,số điểm được chọn,P1: >=1,P2: 0 (khi mandatory),"số điểm: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U221-BB-01,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,score_<category>: P1; score_mandatory: P2; số điểm được chọn: P1,1 category C1; score_mandatory=True,score_C1=<score 2>,Không lỗi,Đúng như kết quả mong đợi,Pass
+U221-BB-02,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,score_<category>: P2; score_mandatory: P1,"2 category C1,C2; score_mandatory=False","score_C1='', score_C2=None",Không lỗi,Đúng như kết quả mong đợi,Pass
+U221-BB-03,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,score_<category>: P3; score_mandatory: P1,score_mandatory=False,score_C1='-',cleaned_data['score_C1']=''; không lỗi,Đúng như kết quả mong đợi,Pass
+U221-BB-04,ReviewForm.clean,src/pretalx/submission/interfaces/forms/review.py,Phân hoạch,số điểm được chọn: P2,"2 category C1,C2; score_mandatory=True","score_C1='', score_C2=None",non_field error 'Please provide at least one review score!',Đúng như kết quả mong đợi,Pass

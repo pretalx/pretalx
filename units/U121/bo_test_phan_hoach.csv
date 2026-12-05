@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U121-BB-01,U121,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P1; settings.DEBUG / backend locmem: P2; đuôi địa chỉ: P1,"DEBUG=False, MAILERS default backend smtp",to='a@pretalx.org',['a@pretalx.org'],Đúng như kết quả mong đợi,Pass
-U121-BB-02,U121,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P2; settings.DEBUG / backend locmem: P1; đuôi địa chỉ: P2,DEBUG=True,"to=['b@example.com','c@localhost']","['b@example.com','c@localhost']",Đúng như kết quả mong đợi,Pass
-U121-BB-03,U121,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P3; settings.DEBUG / backend locmem: P2; đuôi địa chỉ: P2,"DEBUG=False, smtp backend","to=['', None, 'x@example.org']","[] (phần tử rỗng bị loại, debug domain bị lọc)",Đúng như kết quả mong đợi,Pass
-U121-BB-04,U121,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P4; settings.DEBUG / backend locmem: P2,-,to=None,Mong đợi []; thực tế TypeError 'NoneType' object is not iterable [NGHI LỖI: to=None không được chuẩn hoá],XFAIL (NGHI LỖI: to=None không được chuẩn hoá (TypeError)),XFAIL
-U121-BB-05,U121,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P2; settings.DEBUG / backend locmem: P2; đuôi địa chỉ: P1 (myexample.com),"DEBUG=False, smtp backend",to=['x@myexample.com'],Mong đợi giữ lại (domain myexample.com hợp lệ); thực tế bị loại do endswith('example.com') không kiểm '@'/'.' [NGHI LỖI: so khớp hậu tố quá rộng],XFAIL (NGHI LỖI: endswith('example.com') loại cả myexample.com),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+filter_recipients,src/pretalx/mail/domain/smtp.py,to,P1: str; P2: list; P3: list có phần tử rỗng/None (bị loại),P4: None → TypeError,"số phần tử hợp lệ: 0, 1, 2"
+filter_recipients,src/pretalx/mail/domain/smtp.py,settings.DEBUG / backend locmem,P1: DEBUG=True hoặc backend locmem → giữ debug domain; P2: DEBUG=False và backend khác → lọc,-,không có biên số – chỉ phân hoạch
+filter_recipients,src/pretalx/mail/domain/smtp.py,đuôi địa chỉ,P1: thường; P2: kết thúc localhost/example.org/example.com,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U121-BB-01,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P1; settings.DEBUG / backend locmem: P2; đuôi địa chỉ: P1,"DEBUG=False, MAILERS default backend smtp",to='a@pretalx.org',['a@pretalx.org'],Đúng như kết quả mong đợi,Pass
+U121-BB-02,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P2; settings.DEBUG / backend locmem: P1; đuôi địa chỉ: P2,DEBUG=True,"to=['b@example.com','c@localhost']","['b@example.com','c@localhost']",Đúng như kết quả mong đợi,Pass
+U121-BB-03,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P3; settings.DEBUG / backend locmem: P2; đuôi địa chỉ: P2,"DEBUG=False, smtp backend","to=['', None, 'x@example.org']","[] (phần tử rỗng bị loại, debug domain bị lọc)",Đúng như kết quả mong đợi,Pass
+U121-BB-04,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P4; settings.DEBUG / backend locmem: P2,-,to=None,Mong đợi []; thực tế TypeError 'NoneType' object is not iterable [NGHI LỖI: to=None không được chuẩn hoá],XFAIL (NGHI LỖI: to=None không được chuẩn hoá (TypeError)),XFAIL
+U121-BB-05,filter_recipients,src/pretalx/mail/domain/smtp.py,Phân hoạch,to: P2; settings.DEBUG / backend locmem: P2; đuôi địa chỉ: P1 (myexample.com),"DEBUG=False, smtp backend",to=['x@myexample.com'],Mong đợi giữ lại (domain myexample.com hợp lệ); thực tế bị loại do endswith('example.com') không kiểm '@'/'.' [NGHI LỖI: so khớp hậu tố quá rộng],XFAIL (NGHI LỖI: endswith('example.com') loại cả myexample.com),XFAIL

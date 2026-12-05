@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U294-WB-01,U294,RoomHide.perform_action,test_U294_RoomHide_perform_action.py,test_room_hide_perform_action_validation_error,except ValidationError = khớp,Kịch bản dựng trong test: room hide perform action validation error,"assert error_calls == [(view.request, schedule_views.ROOM_IN_USE_ERROR)]",Pass

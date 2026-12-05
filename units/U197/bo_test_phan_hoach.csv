@@ -1,7 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U197-BB-01,U197,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P1; end: P1; room: P1,-,"start=None, end=None, room=None",Không lỗi,Đúng như kết quả mong đợi,Pass
-U197-BB-02,U197,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P2; end: P2; room: P2,-,"start=10:00, end=10:30, room=R1",Không lỗi,Đúng như kết quả mong đợi,Pass
-U197-BB-03,U197,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P2; end: P1; room: P2,-,"start=10:00, end=None, room=R1",Không lỗi,Đúng như kết quả mong đợi,Pass
-U197-BB-04,U197,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P1; room: P2,-,"room=R1, start=None",Lỗi trên 'room': 'You cannot assign a room without setting the start time as well.',Đúng như kết quả mong đợi,Pass
-U197-BB-05,U197,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P2; room: P1,-,"start=10:00, room=None",Lỗi trên 'start': 'You cannot set a start time without assigning the room as well.',Đúng như kết quả mong đợi,Pass
-U197-BB-06,U197,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,end: P3,-,"start=10:00, end=09:00, room=R1",Lỗi trên 'end': 'The end time has to be after the start time.',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,start,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,end so với start,P1: None; P2: end >= start,P3: end < start,"start=10:00: end=09:59:59, 10:00:00, 10:00:01"
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,room,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U197-BB-01,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P1; end: P1; room: P1,-,"start=None, end=None, room=None",Không lỗi,Đúng như kết quả mong đợi,Pass
+U197-BB-02,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P2; end: P2; room: P2,-,"start=10:00, end=10:30, room=R1",Không lỗi,Đúng như kết quả mong đợi,Pass
+U197-BB-03,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P2; end: P1; room: P2,-,"start=10:00, end=None, room=R1",Không lỗi,Đúng như kết quả mong đợi,Pass
+U197-BB-04,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P1; room: P2,-,"room=R1, start=None",Lỗi trên 'room': 'You cannot assign a room without setting the start time as well.',Đúng như kết quả mong đợi,Pass
+U197-BB-05,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,start: P2; room: P1,-,"start=10:00, room=None",Lỗi trên 'start': 'You cannot set a start time without assigning the room as well.',Đúng như kết quả mong đợi,Pass
+U197-BB-06,SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Phân hoạch,end: P3,-,"start=10:00, end=09:00, room=R1",Lỗi trên 'end': 'The end time has to be after the start time.',Đúng như kết quả mong đợi,Pass

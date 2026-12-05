@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U376-BB-01,U376,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Phân hoạch,số SUBMITTED: K1; has_perm: Q1,"event E, user U, ReviewDashboard với request.event=E, request.user=U; U có quyền accept/reject",E có 1 submission SUBMITTED và 1 ACCEPTED,True,Đúng như kết quả mong đợi,Pass
-U376-BB-02,U376,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Phân hoạch,số SUBMITTED: K1; has_perm: Q2,"event E, user U, ReviewDashboard với request.event=E, request.user=U; U chỉ là reviewer, không có quyền accept/reject",E có 1 submission SUBMITTED,False,Đúng như kết quả mong đợi,Pass
-U376-BB-03,U376,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Phân hoạch,số SUBMITTED: K0; has_perm: Q1,"event E, user U, ReviewDashboard với request.event=E, request.user=U; U có quyền","E có 1 ACCEPTED, 1 REJECTED, 0 SUBMITTED",False,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,số submission state=SUBMITTED trong event,K1: >=1,K0: 0 (chỉ có submission ở trạng thái khác hoặc không có),"0, 1, 2 (min=1 để True)"
+ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,"user.has_perm('submission.accept_or_reject_submission', event)",Q1: True; Q2: False,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U376-BB-01,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Phân hoạch,số SUBMITTED: K1; has_perm: Q1,"event E, user U, ReviewDashboard với request.event=E, request.user=U; U có quyền accept/reject",E có 1 submission SUBMITTED và 1 ACCEPTED,True,Đúng như kết quả mong đợi,Pass
+U376-BB-02,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Phân hoạch,số SUBMITTED: K1; has_perm: Q2,"event E, user U, ReviewDashboard với request.event=E, request.user=U; U chỉ là reviewer, không có quyền accept/reject",E có 1 submission SUBMITTED,False,Đúng như kết quả mong đợi,Pass
+U376-BB-03,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Phân hoạch,số SUBMITTED: K0; has_perm: Q1,"event E, user U, ReviewDashboard với request.event=E, request.user=U; U có quyền","E có 1 ACCEPTED, 1 REJECTED, 0 SUBMITTED",False,Đúng như kết quả mong đợi,Pass

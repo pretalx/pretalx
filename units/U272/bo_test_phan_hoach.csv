@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U272-BB-01,U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Phân hoạch,fake.color_name(): P1; fake.random_digit() (position): P1,"self.event tồn tại; mock color_name→'DarkSlateGray', random_digit→5",build_room(),"Tạo Room event=self.event, name='Dark Slate Gray Room', position=5",Đúng như kết quả mong đợi,Pass
-U272-BB-02,U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Phân hoạch,fake.color_name(): P2; fake.random_digit() (position): P1,"mock color_name→'Red', random_digit→3",build_room(),"Room name='Red Room', position=3",Đúng như kết quả mong đợi,Pass
-U272-BB-03,U272,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Phân hoạch,fake.color_name(): P3,"mock color_name→'gray', random_digit→5",build_room(),Room name='gray Room',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Command.build_room,src/pretalx/common/management/commands/create_test_event.py,fake.color_name(),P1: CamelCase nhiều từ → tách bằng khoảng trắng; P2: một từ,P3: toàn chữ thường (không khớp regex) → giữ nguyên,không có biên số – chỉ phân hoạch
+Command.build_room,src/pretalx/common/management/commands/create_test_event.py,fake.random_digit() (position),P1: 0..9,-,"min=0, min+1=1, max-1=8, max=9"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U272-BB-01,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Phân hoạch,fake.color_name(): P1; fake.random_digit() (position): P1,"self.event tồn tại; mock color_name→'DarkSlateGray', random_digit→5",build_room(),"Tạo Room event=self.event, name='Dark Slate Gray Room', position=5",Đúng như kết quả mong đợi,Pass
+U272-BB-02,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Phân hoạch,fake.color_name(): P2; fake.random_digit() (position): P1,"mock color_name→'Red', random_digit→3",build_room(),"Room name='Red Room', position=3",Đúng như kết quả mong đợi,Pass
+U272-BB-03,Command.build_room,src/pretalx/common/management/commands/create_test_event.py,Phân hoạch,fake.color_name(): P3,"mock color_name→'gray', random_digit→5",build_room(),Room name='gray Room',Đúng như kết quả mong đợi,Pass

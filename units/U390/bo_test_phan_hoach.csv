@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U390-BB-01,U390,talks_for_event,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,event.current_schedule: P1,"schedule v1 có slot cho S1 (có giờ), S2 không có slot",event,Trả về [S1] kèm speakers đã sắp xếp (with_sorted_speakers),Đúng như kết quả mong đợi,Pass
-U390-BB-02,U390,talks_for_event,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,event.current_schedule: P2,event chưa release schedule,event,Trả về queryset rỗng (event.submissions.none()),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+talks_for_event,src/pretalx/submission/domain/queries/submission.py,event.current_schedule,P1: có schedule đã release; P2: None (chưa release),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U390-BB-01,talks_for_event,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,event.current_schedule: P1,"schedule v1 có slot cho S1 (có giờ), S2 không có slot",event,Trả về [S1] kèm speakers đã sắp xếp (with_sorted_speakers),Đúng như kết quả mong đợi,Pass
+U390-BB-02,talks_for_event,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,event.current_schedule: P2,event chưa release schedule,event,Trả về queryset rỗng (event.submissions.none()),Đúng như kết quả mong đợi,Pass

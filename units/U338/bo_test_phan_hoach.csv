@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U338-BB-01,U338,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,Phân hoạch,value: P1; yes_label/no_label: P2,"BooleanFilter(name='featured', label='Featured', yes_label='Có')",True,label='Featured: Có',Đúng như kết quả mong đợi,Pass
-U338-BB-02,U338,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,Phân hoạch,value: P2; yes_label/no_label: P1,như trên,False,"[FilterPill(value='false', label='Featured: No')]",Đúng như kết quả mong đợi,Pass
-U338-BB-03,U338,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,Phân hoạch,value: P3,như trên,None,kỳ vọng [] ; thực tế pill 'Featured: No' [NGHI LỖI: None bị coi là False],XFAIL (NGHI LỖI: None bị coi là False),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,value,P1: True; P2: False,P3: None (không đặt),không có biên số – chỉ phân hoạch
+BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,yes_label/no_label,P1: mặc định; P2: tuỳ chỉnh,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U338-BB-01,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,Phân hoạch,value: P1; yes_label/no_label: P2,"BooleanFilter(name='featured', label='Featured', yes_label='Có')",True,label='Featured: Có',Đúng như kết quả mong đợi,Pass
+U338-BB-02,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,Phân hoạch,value: P2; yes_label/no_label: P1,như trên,False,"[FilterPill(value='false', label='Featured: No')]",Đúng như kết quả mong đợi,Pass
+U338-BB-03,BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,Phân hoạch,value: P3,như trên,None,kỳ vọng [] ; thực tế pill 'Featured: No' [NGHI LỖI: None bị coi là False],XFAIL (NGHI LỖI: None bị coi là False),XFAIL

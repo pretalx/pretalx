@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U399-BB-01,U399,can_be_removed,src/pretalx/submission/rules.py,Phân hoạch,obj: P1; obj.state: P1,submission state=submitted,"can_be_removed(user, obj)",True,Đúng như kết quả mong đợi,Pass
-U399-BB-02,U399,can_be_removed,src/pretalx/submission/rules.py,Phân hoạch,obj: P1; obj.state: P2,state=draft,"can_be_removed(user, obj)",False,Đúng như kết quả mong đợi,Pass
-U399-BB-03,U399,can_be_removed,src/pretalx/submission/rules.py,Phân hoạch,obj: P2,-,"can_be_removed(user, None)",Falsy (None) – không lỗi,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+can_be_removed,src/pretalx/submission/rules.py,obj,P1: submission; P2: None,-,không có biên số – chỉ phân hoạch
+can_be_removed,src/pretalx/submission/rules.py,obj.state,P1: khác DRAFT; P2: DRAFT,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U399-BB-01,can_be_removed,src/pretalx/submission/rules.py,Phân hoạch,obj: P1; obj.state: P1,submission state=submitted,"can_be_removed(user, obj)",True,Đúng như kết quả mong đợi,Pass
+U399-BB-02,can_be_removed,src/pretalx/submission/rules.py,Phân hoạch,obj: P1; obj.state: P2,state=draft,"can_be_removed(user, obj)",False,Đúng như kết quả mong đợi,Pass
+U399-BB-03,can_be_removed,src/pretalx/submission/rules.py,Phân hoạch,obj: P2,-,"can_be_removed(user, None)",Falsy (None) – không lỗi,Đúng như kết quả mong đợi,Pass

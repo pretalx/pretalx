@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U299-BB-01,U299,UserForm._increment_rate_limit,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,ratelimit_key: P1; cache key tồn tại: P1,"request REMOTE_ADDR='8.8.8.8', cache['pretalx_login_8.8.8.8']=10",_increment_rate_limit(),cache key == 11,Đúng như kết quả mong đợi,Pass
-U299-BB-02,U299,UserForm._increment_rate_limit,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,ratelimit_key: P2,request có REMOTE_ADDR='10.0.0.1' (private),_increment_rate_limit(),Không đụng cache,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+UserForm._increment_rate_limit,src/pretalx/person/interfaces/forms/auth.py,ratelimit_key,P1: có (IP public); P2: None (không request/IP private),-,không có biên số – chỉ phân hoạch
+UserForm._increment_rate_limit,src/pretalx/person/interfaces/forms/auth.py,cache key tồn tại,P1: có (incr); P2: chưa có (ValueError → set 1),-,"giá trị trước: 0(chưa có), 1, 10"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U299-BB-01,UserForm._increment_rate_limit,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,ratelimit_key: P1; cache key tồn tại: P1,"request REMOTE_ADDR='8.8.8.8', cache['pretalx_login_8.8.8.8']=10",_increment_rate_limit(),cache key == 11,Đúng như kết quả mong đợi,Pass
+U299-BB-02,UserForm._increment_rate_limit,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,ratelimit_key: P2,request có REMOTE_ADDR='10.0.0.1' (private),_increment_rate_limit(),Không đụng cache,Đúng như kết quả mong đợi,Pass

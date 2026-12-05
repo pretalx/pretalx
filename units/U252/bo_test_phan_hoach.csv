@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U252-BB-01,U252,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj: P1; obj.is_managed (user_id None): P1; submission_count (annotate): P3,"profile managed (user None), không annotate submission_count, không có submission","is_deletable_speaker_profile(user, profile)",True (submissions.exists() False),Đúng như kết quả mong đợi,Pass
-U252-BB-02,U252,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj: P1; obj.is_managed (user_id None): P1; submission_count (annotate): P2,"profile managed, annotate submission_count=3","is_deletable_speaker_profile(user, profile)",False,Đúng như kết quả mong đợi,Pass
-U252-BB-03,U252,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj: P2,-,"is_deletable_speaker_profile(user, some_user)",False,Đúng như kết quả mong đợi,Pass
-U252-BB-04,U252,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj.is_managed (user_id None): P2,profile có user (không managed),"is_deletable_speaker_profile(user, profile)",False,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+is_deletable_speaker_profile,src/pretalx/person/rules.py,obj,P1: SpeakerProfile,P2: kiểu khác (User/None),không có biên số – chỉ phân hoạch
+is_deletable_speaker_profile,src/pretalx/person/rules.py,obj.is_managed (user_id None),P1: True,P2: False,không có biên số – chỉ phân hoạch
+is_deletable_speaker_profile,src/pretalx/person/rules.py,submission_count (annotate),P1: 0; P2: >0; P3: không annotate → query,-,"0, 1"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U252-BB-01,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj: P1; obj.is_managed (user_id None): P1; submission_count (annotate): P3,"profile managed (user None), không annotate submission_count, không có submission","is_deletable_speaker_profile(user, profile)",True (submissions.exists() False),Đúng như kết quả mong đợi,Pass
+U252-BB-02,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj: P1; obj.is_managed (user_id None): P1; submission_count (annotate): P2,"profile managed, annotate submission_count=3","is_deletable_speaker_profile(user, profile)",False,Đúng như kết quả mong đợi,Pass
+U252-BB-03,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj: P2,-,"is_deletable_speaker_profile(user, some_user)",False,Đúng như kết quả mong đợi,Pass
+U252-BB-04,is_deletable_speaker_profile,src/pretalx/person/rules.py,Phân hoạch,obj.is_managed (user_id None): P2,profile có user (không managed),"is_deletable_speaker_profile(user, profile)",False,Đúng như kết quả mong đợi,Pass

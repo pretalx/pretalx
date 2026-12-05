@@ -1,4 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U312-BB-01,U312,draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,Phân hoạch,output_format: P1,"data = 1 ngày có 1 talk 10:00 'Talk' (Alice, en) phòng 'A'",output_format='list',"Trả về kết quả draw_schedule_list(data): chứa '* \033[33m10:00\033[0m Talk, Alice (en); in A'",Đúng như kết quả mong đợi,Pass
-U312-BB-02,U312,draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,Phân hoạch,output_format: P2,như trên,không truyền output_format (mặc định 'table'),"Trả về draw_schedule_grid(data, col_width=20): chứa header '        | A...'",Đúng như kết quả mong đợi,Pass
-U312-BB-03,U312,draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,Phân hoạch,output_format: P2,như trên,output_format='xyz',Rơi về dạng lưới giống 'table',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,output_format,P1: 'list'; P2: 'table' (mặc định) / giá trị khác,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U312-BB-01,draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,Phân hoạch,output_format: P1,"data = 1 ngày có 1 talk 10:00 'Talk' (Alice, en) phòng 'A'",output_format='list',"Trả về kết quả draw_schedule_list(data): chứa '* \033[33m10:00\033[0m Talk, Alice (en); in A'",Đúng như kết quả mong đợi,Pass
+U312-BB-02,draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,Phân hoạch,output_format: P2,như trên,không truyền output_format (mặc định 'table'),"Trả về draw_schedule_grid(data, col_width=20): chứa header '        | A...'",Đúng như kết quả mong đợi,Pass
+U312-BB-03,draw_ascii_schedule,src/pretalx/agenda/views/ascii.py,Phân hoạch,output_format: P2,như trên,output_format='xyz',Rơi về dạng lưới giống 'table',Đúng như kết quả mong đợi,Pass

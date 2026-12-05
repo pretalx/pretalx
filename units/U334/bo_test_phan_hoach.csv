@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U334-BB-01,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P1; event.locales: P1,"CSVSerializer, event 1 locale",options=None,"self.options={'delimiter':',','list_delimiter':'newline'}; self.event is event",Đúng như kết quả mong đợi,Pass
-U334-BB-02,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P2; event.locales: P2,"CSVSerializer, event.locales=['en','de'], event.locale='en'",options={'delimiter':';'},"self.options={'locale':'en','delimiter':';','list_delimiter':'newline'}",Đúng như kết quả mong đợi,Pass
-U334-BB-03,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P3,như trên,options={'foo':1},options chứa thêm 'foo':1,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TableSerializer.__init__,src/pretalx/common/tables/export.py,options,P1: None; P2: dict ghi đè key mặc định; P3: dict có key mới,-,không có biên số – chỉ phân hoạch
+TableSerializer.__init__,src/pretalx/common/tables/export.py,event.locales,P1: 1 locale; P2: >=2 locale,-,"1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U334-BB-01,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P1; event.locales: P1,"CSVSerializer, event 1 locale",options=None,"self.options={'delimiter':',','list_delimiter':'newline'}; self.event is event",Đúng như kết quả mong đợi,Pass
+U334-BB-02,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P2; event.locales: P2,"CSVSerializer, event.locales=['en','de'], event.locale='en'",options={'delimiter':';'},"self.options={'locale':'en','delimiter':';','list_delimiter':'newline'}",Đúng như kết quả mong đợi,Pass
+U334-BB-03,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P3,như trên,options={'foo':1},options chứa thêm 'foo':1,Đúng như kết quả mong đợi,Pass

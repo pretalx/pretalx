@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U259-BB-01,U259,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P1; value: P1,Serializer không instance (tạo mới),value='Coffee break',Trả về 'Coffee break',Đúng như kết quả mong đợi,Pass
-U259-BB-02,U259,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P2; value: P1,Slot break submission=None,value='' (rỗng),Trả về '',Đúng như kết quả mong đợi,Pass
-U259-BB-03,U259,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P3,Slot gắn submission S,value='New text',"ValidationError 'Description can only be edited if there is no submission associated with the slot. Otherwise, update the submission abstract.'",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,self.instance,P1: None (tạo mới); P2: slot không có submission (break/blocker),P3: slot có submission,không có biên số – chỉ phân hoạch
+TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,value,P1: chuỗi bất kỳ (kể cả rỗng),,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U259-BB-01,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P1; value: P1,Serializer không instance (tạo mới),value='Coffee break',Trả về 'Coffee break',Đúng như kết quả mong đợi,Pass
+U259-BB-02,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P2; value: P1,Slot break submission=None,value='' (rỗng),Trả về '',Đúng như kết quả mong đợi,Pass
+U259-BB-03,TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,Phân hoạch,instance: P3,Slot gắn submission S,value='New text',"ValidationError 'Description can only be edited if there is no submission associated with the slot. Otherwise, update the submission abstract.'",Đúng như kết quả mong đợi,Pass

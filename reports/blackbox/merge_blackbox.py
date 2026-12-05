@@ -17,11 +17,11 @@ PH_COLS = ["unit", "source_file", "bien_dau_vao", "lop_hop_le",
            "lop_khong_hop_le", "gia_tri_bien_chon"]
 TC_COLS = ["ma_tc", "unit", "source_file", "ky_thuat", "lop_hoac_bien",
            "tien_dieu_kien", "dau_vao", "ket_qua_mong_doi"]
-PH_HEAD = ["Unit", "File nguồn", "Biến đầu vào", "Lớp hợp lệ",
-           "Lớp không hợp lệ", "Giá trị biên / cận biên chọn"]
-TC_HEAD = ["Mã TC", "Unit", "File nguồn", "Kỹ thuật", "Lớp / biên được phủ",
-           "Tiền điều kiện", "Đầu vào", "Kết quả mong đợi",
-           "Kết quả thực tế", "Pass/Fail"]
+PH_HEAD = ["Unit", "Source File", "Input Variable", "Valid Partitions",
+           "Invalid Partitions", "Selected Boundaries"]
+TC_HEAD = ["Test Case ID", "Unit", "Source File", "Technique", "Partition / Boundary",
+           "Precondition", "Input", "Expected Output (EO)",
+           "Actual Output", "Result"]
 CODE = re.compile(r"\b([A-Z]{1,2}\d{1,2})\b")
 
 

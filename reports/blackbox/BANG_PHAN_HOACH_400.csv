@@ -1,4 +1,4 @@
-﻿Unit,File nguồn,Biến đầu vào,Lớp hợp lệ,Lớp không hợp lệ,Giá trị biên / cận biên chọn
+﻿Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,instance,P1: có profile có user; P2: profile managed (user None); P3: None,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,with_email & essential_only,"P1: with_email True, essential_only False, có instance → hiện email; P2: điều kiện khác → bỏ email",-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,is_orga & số named_locales,"P1: is_orga, >1 locale → hiện locale; P2: còn lại → bỏ locale",-,"số locale: 1, 2"

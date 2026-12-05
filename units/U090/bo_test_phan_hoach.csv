@@ -1,7 +1,15 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U090-BB-01,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,_ordering_applied: P1,_ordering_applied=False,order_by='title',gọi setter của django_tables2 (dữ liệu được sắp lại theo title),Đúng như kết quả mong đợi,Pass
-U090-BB-02,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,_ordering_applied: P2; value: P1; từng alias: P1; số alias hợp lệ & len(_order_by) cũ: P3,"_ordering_applied=True; _order_by cũ=('a','b','c'); cột title, state orderable","order_by='title,-state'","_order_by == ('title','-state') (>=2 alias hợp lệ nên không giữ cấp cũ); không sắp lại dữ liệu",Đúng như kết quả mong đợi,Pass
-U090-BB-03,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,_ordering_applied: P2; value: P2; số alias hợp lệ & len(_order_by) cũ: P1,"_ordering_applied=True; _order_by cũ=('state','-track'); cột title orderable",order_by=['-title'] (list),"_order_by == ('-title','-track')",Đúng như kết quả mong đợi,Pass
-U090-BB-04,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,value: P3,applied True,order_by=None,_order_by == () rỗng,Đúng như kết quả mong đợi,Pass
-U090-BB-05,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,từng alias: P2,_ordering_applied=True; cột title orderable,"order_by=['x','title']","_order_by == ('title',) ('x' không tồn tại bị loại)",Đúng như kết quả mong đợi,Pass
-U090-BB-06,U090,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,từng alias: P3,_ordering_applied=True; 'actions' không orderable,"order_by=['actions','title']","_order_by == ('title',)",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxTable.order_by,src/pretalx/common/tables/table.py,_ordering_applied,P1: False (dùng setter cha); P2: True,-,không có biên số – chỉ phân hoạch
+PretalxTable.order_by,src/pretalx/common/tables/table.py,value,"P1: chuỗi 'a,-b'; P2: tuple/list; P3: None/rỗng",-,không có biên số – chỉ phân hoạch
+PretalxTable.order_by,src/pretalx/common/tables/table.py,từng alias,P1: cột tồn tại & orderable,P2: không tồn tại; P3: không orderable,không có biên số – chỉ phân hoạch
+PretalxTable.order_by,src/pretalx/common/tables/table.py,số alias hợp lệ & len(_order_by) cũ,P1: 1 hợp lệ và cũ >=2 (giữ cấp dưới); P2: 1 hợp lệ và cũ <2; P3: >=2 hợp lệ,-,"len cũ: 1, 2; tổng sau gộp: 5, 6 (cắt còn 5)"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U090-BB-01,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,_ordering_applied: P1,_ordering_applied=False,order_by='title',gọi setter của django_tables2 (dữ liệu được sắp lại theo title),Đúng như kết quả mong đợi,Pass
+U090-BB-02,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,_ordering_applied: P2; value: P1; từng alias: P1; số alias hợp lệ & len(_order_by) cũ: P3,"_ordering_applied=True; _order_by cũ=('a','b','c'); cột title, state orderable","order_by='title,-state'","_order_by == ('title','-state') (>=2 alias hợp lệ nên không giữ cấp cũ); không sắp lại dữ liệu",Đúng như kết quả mong đợi,Pass
+U090-BB-03,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,_ordering_applied: P2; value: P2; số alias hợp lệ & len(_order_by) cũ: P1,"_ordering_applied=True; _order_by cũ=('state','-track'); cột title orderable",order_by=['-title'] (list),"_order_by == ('-title','-track')",Đúng như kết quả mong đợi,Pass
+U090-BB-04,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,value: P3,applied True,order_by=None,_order_by == () rỗng,Đúng như kết quả mong đợi,Pass
+U090-BB-05,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,từng alias: P2,_ordering_applied=True; cột title orderable,"order_by=['x','title']","_order_by == ('title',) ('x' không tồn tại bị loại)",Đúng như kết quả mong đợi,Pass
+U090-BB-06,PretalxTable.order_by,src/pretalx/common/tables/table.py,Phân hoạch,từng alias: P3,_ordering_applied=True; 'actions' không orderable,"order_by=['actions','title']","_order_by == ('title',)",Đúng như kết quả mong đợi,Pass

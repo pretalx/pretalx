@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U305-BB-01,U305,submission_state_facets,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,usable_states: P1; pending_state: P2,"event: 2 submitted (1 pending_state=accepted), 1 rejected",usable_states=None,"Trả về {'submitted':2,'rejected':1,'pending_state__accepted':1}",Đúng như kết quả mong đợi,Pass
-U305-BB-02,U305,submission_state_facets,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,usable_states: P2; pending_state: P1,"event: 2 submission submitted, 1 rejected; tất cả pending_state=null","usable_states=['submitted','rejected']","Trả về {'submitted':2,'rejected':1}; không có key pending_state__*",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+submission_state_facets,src/pretalx/submission/domain/queries/submission.py,usable_states,P1: None/[] (không lọc); P2: danh sách trạng thái,-,"số phần tử: 0, 1, nhiều"
+submission_state_facets,src/pretalx/submission/domain/queries/submission.py,pending_state các submission,P1: null; P2: có giá trị,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U305-BB-01,submission_state_facets,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,usable_states: P1; pending_state: P2,"event: 2 submitted (1 pending_state=accepted), 1 rejected",usable_states=None,"Trả về {'submitted':2,'rejected':1,'pending_state__accepted':1}",Đúng như kết quả mong đợi,Pass
+U305-BB-02,submission_state_facets,src/pretalx/submission/domain/queries/submission.py,Phân hoạch,usable_states: P2; pending_state: P1,"event: 2 submission submitted, 1 rejected; tất cả pending_state=null","usable_states=['submitted','rejected']","Trả về {'submitted':2,'rejected':1}; không có key pending_state__*",Đúng như kết quả mong đợi,Pass

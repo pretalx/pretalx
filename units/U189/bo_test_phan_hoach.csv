@@ -1,7 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U189-BB-01,U189,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P1; text: P1; text_html: P1,-,"FormattedString('S'), FormattedString('T'), None",Không lỗi (None),Đúng như kết quả mong đợi,Pass
-U189-BB-02,U189,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P2; text: P1; text_html: P2,-,"mark_safe('S'), FormattedString('T'), mark_safe('<p>T</p>')",Không lỗi,Đúng như kết quả mong đợi,Pass
-U189-BB-03,U189,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P3; text: P1; text_html: P1,-,"'S', FormattedString('T'), None","TypeError 'Mail subject must be a FormattedString or SafeString, got str.'",Đúng như kết quả mong đợi,Pass
-U189-BB-04,U189,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P4; text: P1; text_html: P1,-,"None, FormattedString('T'), None","TypeError 'Mail subject must be a FormattedString or SafeString, got NoneType.'",Đúng như kết quả mong đợi,Pass
-U189-BB-05,U189,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P1; text: P2; text_html: P1,-,"FormattedString('S'), 'T', None","TypeError 'Mail text must be a FormattedString or SafeString, got str.'",Đúng như kết quả mong đợi,Pass
-U189-BB-06,U189,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P1; text: P1; text_html: P3,-,"FormattedString('S'), FormattedString('T'), '<p>'","TypeError 'Mail text_html must be a FormattedString or SafeString or None, got str.'",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+assert_rendered,src/pretalx/mail/domain/render.py,subject,P1: FormattedString; P2: SafeString,P3: str thường; P4: None,không có biên số – chỉ phân hoạch
+assert_rendered,src/pretalx/mail/domain/render.py,text,P1: FormattedString/SafeString,P2: str/None,không có biên số – chỉ phân hoạch
+assert_rendered,src/pretalx/mail/domain/render.py,text_html,P1: None; P2: FormattedString/SafeString,P3: str thường,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U189-BB-01,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P1; text: P1; text_html: P1,-,"FormattedString('S'), FormattedString('T'), None",Không lỗi (None),Đúng như kết quả mong đợi,Pass
+U189-BB-02,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P2; text: P1; text_html: P2,-,"mark_safe('S'), FormattedString('T'), mark_safe('<p>T</p>')",Không lỗi,Đúng như kết quả mong đợi,Pass
+U189-BB-03,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P3; text: P1; text_html: P1,-,"'S', FormattedString('T'), None","TypeError 'Mail subject must be a FormattedString or SafeString, got str.'",Đúng như kết quả mong đợi,Pass
+U189-BB-04,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P4; text: P1; text_html: P1,-,"None, FormattedString('T'), None","TypeError 'Mail subject must be a FormattedString or SafeString, got NoneType.'",Đúng như kết quả mong đợi,Pass
+U189-BB-05,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P1; text: P2; text_html: P1,-,"FormattedString('S'), 'T', None","TypeError 'Mail text must be a FormattedString or SafeString, got str.'",Đúng như kết quả mong đợi,Pass
+U189-BB-06,assert_rendered,src/pretalx/mail/domain/render.py,Phân hoạch,subject: P1; text: P1; text_html: P3,-,"FormattedString('S'), FormattedString('T'), '<p>'","TypeError 'Mail text_html must be a FormattedString or SafeString or None, got str.'",Đúng như kết quả mong đợi,Pass

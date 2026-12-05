@@ -1,5 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U282-BB-01,U282,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P2; data['<prefix>-organiser']: P1,organiser O (pk=3) thuộc queryset của field,data={'organiser': '3'},Trả về đối tượng Organiser O,Đúng như kết quả mong đợi,Pass
-U282-BB-02,U282,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P1,form không có data,EventWizardOrganiserForm(user=u),submitted_organiser() is None,Đúng như kết quả mong đợi,Pass
-U282-BB-03,U282,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P2; data['<prefix>-organiser']: P2,-,data={},None (ValidationError required bị nuốt),Đúng như kết quả mong đợi,Pass
-U282-BB-04,U282,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P2; data['<prefix>-organiser']: P3,organiser pk=999 không tồn tại,data={'organiser':'999'},None,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,is_bound,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
+EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,data['<prefix>-organiser'],P1: pk organiser hợp lệ trong queryset,P2: thiếu/rỗng; P3: pk không tồn tại/không nằm trong queryset,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U282-BB-01,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P2; data['<prefix>-organiser']: P1,organiser O (pk=3) thuộc queryset của field,data={'organiser': '3'},Trả về đối tượng Organiser O,Đúng như kết quả mong đợi,Pass
+U282-BB-02,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P1,form không có data,EventWizardOrganiserForm(user=u),submitted_organiser() is None,Đúng như kết quả mong đợi,Pass
+U282-BB-03,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P2; data['<prefix>-organiser']: P2,-,data={},None (ValidationError required bị nuốt),Đúng như kết quả mong đợi,Pass
+U282-BB-04,EventWizardOrganiserForm.submitted_organiser,src/pretalx/event/interfaces/forms/event.py,Phân hoạch,is_bound: P2; data['<prefix>-organiser']: P3,organiser pk=999 không tồn tại,data={'organiser':'999'},None,Đúng như kết quả mong đợi,Pass

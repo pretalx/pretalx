@@ -1,7 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U318-BB-01,U318,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P1; comment: P2; freeze: P1,Event có WIP schedule với 1 talk; user orga có quyền release,"POST /schedules/release/ {'version':'v1','comment':'first'}","201; body = ScheduleSerializer(schedule v1); freeze_schedule gọi name='v1', notify_speakers=False, comment='first'",Đúng như kết quả mong đợi,Pass
-U318-BB-02,U318,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P1; comment: P1; freeze: P1,như trên,{'version':'v2'},201; freeze_schedule comment=None,Đúng như kết quả mong đợi,Pass
-U318-BB-03,U318,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P2,như trên,{} hoặc {'version':''},"400, lỗi ở 'version'; freeze_schedule không được gọi",Đúng như kết quả mong đợi,Pass
-U318-BB-04,U318,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P3,Đã release 'v1',{'version':'V1'},"400, lỗi ở 'version' (trùng, không phân biệt hoa thường)",Đúng như kết quả mong đợi,Pass
-U318-BB-05,U318,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P4,như trên,{'version':'a/b'},400 'Schedule versions cannot contain slashes or be “.” or “..”.',Đúng như kết quả mong đợi,Pass
-U318-BB-06,U318,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,freeze: P2,Mock freeze_schedule ném ScheduleReleaseError (race),{'version':'v3'},400 {'version': ['This schedule version was already released.']},Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ScheduleViewSet.release,src/pretalx/api/views/schedule.py,request.data['version'],"P1: chuỗi mới, hợp lệ",P2: thiếu/rỗng; P3: trùng version đã release; P4: tên dành riêng/chứa '/' hoặc '.'/'..',không có biên số – chỉ phân hoạch
+ScheduleViewSet.release,src/pretalx/api/views/schedule.py,request.data['comment'],P1: thiếu/None/''; P2: chuỗi,,không có biên số – chỉ phân hoạch
+ScheduleViewSet.release,src/pretalx/api/views/schedule.py,freeze_schedule,P1: thành công,P2: ném ScheduleReleaseError,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U318-BB-01,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P1; comment: P2; freeze: P1,Event có WIP schedule với 1 talk; user orga có quyền release,"POST /schedules/release/ {'version':'v1','comment':'first'}","201; body = ScheduleSerializer(schedule v1); freeze_schedule gọi name='v1', notify_speakers=False, comment='first'",Đúng như kết quả mong đợi,Pass
+U318-BB-02,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P1; comment: P1; freeze: P1,như trên,{'version':'v2'},201; freeze_schedule comment=None,Đúng như kết quả mong đợi,Pass
+U318-BB-03,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P2,như trên,{} hoặc {'version':''},"400, lỗi ở 'version'; freeze_schedule không được gọi",Đúng như kết quả mong đợi,Pass
+U318-BB-04,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P3,Đã release 'v1',{'version':'V1'},"400, lỗi ở 'version' (trùng, không phân biệt hoa thường)",Đúng như kết quả mong đợi,Pass
+U318-BB-05,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,version: P4,như trên,{'version':'a/b'},400 'Schedule versions cannot contain slashes or be “.” or “..”.',Đúng như kết quả mong đợi,Pass
+U318-BB-06,ScheduleViewSet.release,src/pretalx/api/views/schedule.py,Phân hoạch,freeze: P2,Mock freeze_schedule ném ScheduleReleaseError (race),{'version':'v3'},400 {'version': ['This schedule version was already released.']},Đúng như kết quả mong đợi,Pass

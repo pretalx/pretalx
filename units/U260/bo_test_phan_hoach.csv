@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U260-BB-01,U260,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,show_icon: P1; icon: P1; question: P1,"Question show_icon=True, icon='github', user được xem",GET /api/events/<e>/questions/<id>/icon/,"200, Content-Type 'image/svg+xml', body = PLATFORM_ICONS['github']",Đúng như kết quả mong đợi,Pass
-U260-BB-02,U260,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,show_icon: P2,"show_icon=False, icon='github'",GET icon,"404, body rỗng",Đúng như kết quả mong đợi,Pass
-U260-BB-03,U260,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,icon: P2,"show_icon=True, icon=None",GET icon,404,Đúng như kết quả mong đợi,Pass
-U260-BB-04,U260,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,icon: P3,"show_icon=True, icon='myspace'",GET icon,404,Đúng như kết quả mong đợi,Pass
-U260-BB-05,U260,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,question: P2,Question id không tồn tại,GET icon id=999999,404 (Http404 từ get_object),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+QuestionViewSet.icon,src/pretalx/api/views/question.py,question.show_icon,P1: True,P2: False,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,question.icon,"P1: khóa có trong PLATFORM_ICONS ('github','bsky',...)",P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,question (get_object),P1: tồn tại và user được xem,P2: không tồn tại/không được xem,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U260-BB-01,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,show_icon: P1; icon: P1; question: P1,"Question show_icon=True, icon='github', user được xem",GET /api/events/<e>/questions/<id>/icon/,"200, Content-Type 'image/svg+xml', body = PLATFORM_ICONS['github']",Đúng như kết quả mong đợi,Pass
+U260-BB-02,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,show_icon: P2,"show_icon=False, icon='github'",GET icon,"404, body rỗng",Đúng như kết quả mong đợi,Pass
+U260-BB-03,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,icon: P2,"show_icon=True, icon=None",GET icon,404,Đúng như kết quả mong đợi,Pass
+U260-BB-04,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,icon: P3,"show_icon=True, icon='myspace'",GET icon,404,Đúng như kết quả mong đợi,Pass
+U260-BB-05,QuestionViewSet.icon,src/pretalx/api/views/question.py,Phân hoạch,question: P2,Question id không tồn tại,GET icon id=999999,404 (Http404 từ get_object),Đúng như kết quả mong đợi,Pass

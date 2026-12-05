@@ -1,3 +1,3 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U284-WB-01,U284,render_to_mail,test_U284_render_to_mail.py,test_render_to_mail_wraps_key_error_as_send_mail_exception,context_kwargs = Sai; except KeyError = khớp,Kịch bản dựng trong test: wraps key error as send mail exception,ném SendMailException,Pass
 U284-WB-02,U284,render_to_mail,test_U284_render_to_mail.py,test_render_to_mail_renders_and_truncates_subject,context_kwargs = Đúng,Kịch bản dựng trong test: renders and truncates subject,"assert captured[""safe_extra_context""] == {""k"": 1}; assert captured[""kwargs""] == {""user"": ""u"", ""event"": None}; assert len(mail.subject) == 199; … (+5 assert)",Pass

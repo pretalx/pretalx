@@ -1,4 +1,4 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U214-WB-01,U214,QuestionView.order_handler,test_U214_QuestionView_order_handler.py,test_question_view_order_handler_invalid_order_returns_400,L262→L264 (Sai); L265→L267 (Sai); L267→L268 (Đúng); L269→L270 (Đúng),Kịch bản dựng trong test: question view order handler invalid order returns 400,"assert response.status_code == 400; assert response.content == b""Invalid order parameter""",Pass
 U214-WB-02,U214,QuestionView.order_handler,test_U214_QuestionView_order_handler.py,test_question_view_order_handler_invalid_target_raises_404,L262→L264 (Sai); L265→L266 (Đúng),Kịch bản dựng trong test: question view order handler invalid target raises 404,ném Http404,Pass
 U214-WB-03,U214,QuestionView.order_handler,test_U214_QuestionView_order_handler.py,test_question_view_order_handler_permission_denied,L262→L263 (Đúng),Kịch bản dựng trong test: question view order handler permission denied,"assert view.order_handler(request) == ""denied""",Pass

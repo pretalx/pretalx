@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U092-BB-01,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P2; saved_ordering: P1,-,"new=['a'], saved=None",['a'],Đúng như kết quả mong đợi,Pass
-U092-BB-02,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P3; saved_ordering: P2,-,"new=['a','b'], saved=['c']","['a','b'] (new >1 phần tử nên bỏ saved)",Đúng như kết quả mong đợi,Pass
-U092-BB-03,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P1; saved_ordering: P3,-,"new=None, saved=['a','b']",[],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,new_ordering (sau lọc rỗng),P1: rỗng; P2: 1 phần tử; P3: >1 phần tử,-,"0, 1, 2, 5, 6"
+PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,saved_ordering (sau lọc rỗng),P1: rỗng/None; P2: 1 phần tử; P3: >1 phần tử,-,"0, 1, 2, 5, 6"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U092-BB-01,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P2; saved_ordering: P1,-,"new=['a'], saved=None",['a'],Đúng như kết quả mong đợi,Pass
+U092-BB-02,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P3; saved_ordering: P2,-,"new=['a','b'], saved=['c']","['a','b'] (new >1 phần tử nên bỏ saved)",Đúng như kết quả mong đợi,Pass
+U092-BB-03,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P1; saved_ordering: P3,-,"new=None, saved=['a','b']",[],Đúng như kết quả mong đợi,Pass

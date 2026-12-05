@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U350-WB-01,U350,BaseEventExtraLinkFormSet.save_new,test_U350_BaseEventExtraLinkFormSet_save_new.py,test_base_event_extra_link_formset_save_new_sets_role_and_respects_commit,L432→L433 (Đúng); L432→L434 (Sai),Kịch bản dựng trong test: base event extra link formset save new sets role and respects commit,"assert inst_committed.role == ""footer""; assert inst_uncommitted.role == ""footer""; assert saved_instances == [inst_committed]",Pass

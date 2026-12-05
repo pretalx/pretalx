@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U294-BB-01,U294,RoomHide.perform_action,src/pretalx/orga/views/schedule.py,Phân hoạch,room.is_in_use: I1; room.hidden: H1,user orga quyền schedule.update_room; room R1; R1 không có slot nào,POST hide R1,"R1.hidden=True lưu DB; log '.hide' (person=user, orga=True); message success 'The room has been hidden.'; redirect action_back_url",Đúng như kết quả mong đợi,Pass
-U294-BB-02,U294,RoomHide.perform_action,src/pretalx/orga/views/schedule.py,Phân hoạch,room.is_in_use: I1; room.hidden: H2,"user orga quyền schedule.update_room; room R1; R1 đã hidden, không dùng",POST hide R1,R1.hidden vẫn True; message success; log '.hide' ghi thêm,Đúng như kết quả mong đợi,Pass
-U294-BB-03,U294,RoomHide.perform_action,src/pretalx/orga/views/schedule.py,Phân hoạch,room.is_in_use: I2; room.hidden: H1,user orga quyền schedule.update_room; room R1; R1 có talk slot đang xếp lịch trong wip,POST hide R1,R1.hidden vẫn False; message error ROOM_IN_USE_ERROR; không ghi log,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+RoomHide.perform_action,src/pretalx/orga/views/schedule.py,room.is_in_use,I1: False → ẩn được,I2: True → ValidationError,không có biên số – chỉ phân hoạch
+RoomHide.perform_action,src/pretalx/orga/views/schedule.py,room.hidden ban đầu,H1: False; H2: True,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U294-BB-01,RoomHide.perform_action,src/pretalx/orga/views/schedule.py,Phân hoạch,room.is_in_use: I1; room.hidden: H1,user orga quyền schedule.update_room; room R1; R1 không có slot nào,POST hide R1,"R1.hidden=True lưu DB; log '.hide' (person=user, orga=True); message success 'The room has been hidden.'; redirect action_back_url",Đúng như kết quả mong đợi,Pass
+U294-BB-02,RoomHide.perform_action,src/pretalx/orga/views/schedule.py,Phân hoạch,room.is_in_use: I1; room.hidden: H2,"user orga quyền schedule.update_room; room R1; R1 đã hidden, không dùng",POST hide R1,R1.hidden vẫn True; message success; log '.hide' ghi thêm,Đúng như kết quả mong đợi,Pass
+U294-BB-03,RoomHide.perform_action,src/pretalx/orga/views/schedule.py,Phân hoạch,room.is_in_use: I2; room.hidden: H1,user orga quyền schedule.update_room; room R1; R1 có talk slot đang xếp lịch trong wip,POST hide R1,R1.hidden vẫn False; message error ROOM_IN_USE_ERROR; không ghi log,Đúng như kết quả mong đợi,Pass

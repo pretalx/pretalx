@@ -1,5 +1,5 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U367-BB-04,U367,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 0,-,_raw_score(0),Decimal('0.0'),Đúng như kết quả mong đợi,Pass
-U367-BB-05,U367,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 2.25,-,_raw_score(2.25),Decimal('2.2') do định dạng float làm tròn nửa chẵn [NGHI LỖI: có thể kỳ vọng 2.3 (làm tròn nửa lên)],Đúng như kết quả mong đợi,Pass
-U367-BB-06,U367,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,value: 2.249,-,_raw_score(2.249),Decimal('2.2'),Đúng như kết quả mong đợi,Pass
-U367-BB-07,U367,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,value: 2.251,-,_raw_score(2.251),Decimal('2.3'),Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U367-BB-04,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 0,-,_raw_score(0),Decimal('0.0'),Đúng như kết quả mong đợi,Pass
+U367-BB-05,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Biên,value: 2.25,-,_raw_score(2.25),Decimal('2.2') do định dạng float làm tròn nửa chẵn [NGHI LỖI: có thể kỳ vọng 2.3 (làm tròn nửa lên)],Đúng như kết quả mong đợi,Pass
+U367-BB-06,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,value: 2.249,-,_raw_score(2.249),Decimal('2.2'),Đúng như kết quả mong đợi,Pass
+U367-BB-07,ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,Cận biên,value: 2.251,-,_raw_score(2.251),Decimal('2.3'),Đúng như kết quả mong đợi,Pass

@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U300-BB-01,U300,UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,register_password vs repeat: P1; register_email: P1,không có user 'new@x.org',"register_password='Abc12345!', repeat giống, email='new@x.org'",Không lỗi; trả data; cache rate limit không đổi,Đúng như kết quả mong đợi,Pass
-U300-BB-02,U300,UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,register_password vs repeat: P2; register_email: P1,không có user 'new@x.org',"register_password='Abc12345!', repeat='Xyz12345!', email='new@x.org'",Lỗi tại register_password_repeat = phrases.base.passwords_differ; không lỗi email,Đúng như kết quả mong đợi,Pass
-U300-BB-03,U300,UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,register_password vs repeat: P1; register_email: P2,user 'Old@x.org' tồn tại; IP public,"password và repeat giống, email='old@x.org'",Lỗi register_email 'We already have a user with that email address. Did you already register before and just need to log in?'; counter rate limit tăng 1,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,register_password vs repeat,P1: bằng nhau,P2: khác nhau,không có biên số – chỉ phân hoạch
+UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,register_email,P1: chưa tồn tại,P2: đã có user (không phân biệt hoa thường),không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U300-BB-01,UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,register_password vs repeat: P1; register_email: P1,không có user 'new@x.org',"register_password='Abc12345!', repeat giống, email='new@x.org'",Không lỗi; trả data; cache rate limit không đổi,Đúng như kết quả mong đợi,Pass
+U300-BB-02,UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,register_password vs repeat: P2; register_email: P1,không có user 'new@x.org',"register_password='Abc12345!', repeat='Xyz12345!', email='new@x.org'",Lỗi tại register_password_repeat = phrases.base.passwords_differ; không lỗi email,Đúng như kết quả mong đợi,Pass
+U300-BB-03,UserForm._clean_register,src/pretalx/person/interfaces/forms/auth.py,Phân hoạch,register_password vs repeat: P1; register_email: P2,user 'Old@x.org' tồn tại; IP public,"password và repeat giống, email='old@x.org'",Lỗi register_email 'We already have a user with that email address. Did you already register before and just need to log in?'; counter rate limit tăng 1,Đúng như kết quả mong đợi,Pass

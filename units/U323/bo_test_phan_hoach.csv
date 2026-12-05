@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U323-BB-01,U323,DeleteAccountView.post,src/pretalx/cfp/views/user.py,Phân hoạch,POST really: P1,user đăng nhập,POST really=on,deactivate_user(user) gọi; logout; message 'Your account has now been deleted.'; redirect event.urls.base,Đúng như kết quả mong đợi,Pass
-U323-BB-02,U323,DeleteAccountView.post,src/pretalx/cfp/views/user.py,Phân hoạch,POST really: P2,user đăng nhập,POST không có really,message error 'Are you really sure? Please tick the box'; redirect event.urls.user + '?really'; user vẫn active,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+DeleteAccountView.post,src/pretalx/cfp/views/user.py,POST really,P1: có giá trị truthy,P2: thiếu/rỗng,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U323-BB-01,DeleteAccountView.post,src/pretalx/cfp/views/user.py,Phân hoạch,POST really: P1,user đăng nhập,POST really=on,deactivate_user(user) gọi; logout; message 'Your account has now been deleted.'; redirect event.urls.base,Đúng như kết quả mong đợi,Pass
+U323-BB-02,DeleteAccountView.post,src/pretalx/cfp/views/user.py,Phân hoạch,POST really: P2,user đăng nhập,POST không có really,message error 'Are you really sure? Please tick the box'; redirect event.urls.user + '?really'; user vẫn active,Đúng như kết quả mong đợi,Pass

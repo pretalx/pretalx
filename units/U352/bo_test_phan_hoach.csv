@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U352-BB-01,U352,BaseRichMailTextPlaceholder.explanation,src/pretalx/mail/domain/placeholders.py,Phân hoạch,_explanation: P1 (None),placeholder tạo với explanation=None,ph.explanation,'',Đúng như kết quả mong đợi,Pass
-U352-BB-02,U352,BaseRichMailTextPlaceholder.explanation,src/pretalx/mail/domain/placeholders.py,Phân hoạch,_explanation: P2,explanation='Tên sự kiện',ph.explanation,'Tên sự kiện',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+BaseRichMailTextPlaceholder.explanation,src/pretalx/mail/domain/placeholders.py,_explanation,P1: None/'' → ''; P2: chuỗi/lazy string có nội dung,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U352-BB-01,BaseRichMailTextPlaceholder.explanation,src/pretalx/mail/domain/placeholders.py,Phân hoạch,_explanation: P1 (None),placeholder tạo với explanation=None,ph.explanation,'',Đúng như kết quả mong đợi,Pass
+U352-BB-02,BaseRichMailTextPlaceholder.explanation,src/pretalx/mail/domain/placeholders.py,Phân hoạch,_explanation: P2,explanation='Tên sự kiện',ph.explanation,'Tên sự kiện',Đúng như kết quả mong đợi,Pass

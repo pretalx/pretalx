@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U385-BB-01,U385,User.get_initials,src/pretalx/person/models/user.py,Phân hoạch,số từ trong display name: P1,user.name='émile',get_initials(),'É',Đúng như kết quả mong đợi,Pass
-U385-BB-02,U385,User.get_initials,src/pretalx/person/models/user.py,Phân hoạch,số từ trong display name: P4,user.name='',get_initials(),'UU' (từ 'Unnamed user'),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+User.get_initials,src/pretalx/person/models/user.py,số từ trong display name,P1: 1 từ; P2: 2 từ; P3: >2 từ (lấy 2),P4: name rỗng → 'Unnamed user',"1, 2, 3"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U385-BB-01,User.get_initials,src/pretalx/person/models/user.py,Phân hoạch,số từ trong display name: P1,user.name='émile',get_initials(),'É',Đúng như kết quả mong đợi,Pass
+U385-BB-02,User.get_initials,src/pretalx/person/models/user.py,Phân hoạch,số từ trong display name: P4,user.name='',get_initials(),'UU' (từ 'Unnamed user'),Đúng như kết quả mong đợi,Pass

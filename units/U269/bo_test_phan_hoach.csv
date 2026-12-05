@@ -1,5 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U269-BB-01,U269,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P1; data: P1,field.disabled=True,"initial=None, data=[upload,'x']",False,Đúng như kết quả mong đợi,Pass
-U269-BB-02,U269,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P2; data[0]: P2; data: P1,disabled=False,"initial=None, data=[SimpleUploadedFile('a.css',b''),'']",True,Đúng như kết quả mong đợi,Pass
-U269-BB-03,U269,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P2; data[0]: P1; data[1]: P2; data: P1,initial là file chứa 'a{}',"data=[None,'b{}']",True,Đúng như kết quả mong đợi,Pass
-U269-BB-04,U269,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P2; data[0]: P1; data[1]: P1; data: P2,initial=None,data=None,"False (data None -> (None,''); upload None và text '' == '' của initial)",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CssField.has_changed,src/pretalx/common/forms/fields.py,disabled,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+CssField.has_changed,src/pretalx/common/forms/fields.py,data[0] (upload),P1: None; P2: khác None (UploadedFile hoặc False),-,không có biên số – chỉ phân hoạch
+CssField.has_changed,src/pretalx/common/forms/fields.py,data[1] (text) so với text của initial,P1: giống sau chuẩn hoá; P2: khác,-,không có biên số – chỉ phân hoạch
+CssField.has_changed,src/pretalx/common/forms/fields.py,data,"P1: list 2 phần tử; P2: None/[] -> (None,'')",-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U269-BB-01,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P1; data: P1,field.disabled=True,"initial=None, data=[upload,'x']",False,Đúng như kết quả mong đợi,Pass
+U269-BB-02,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P2; data[0]: P2; data: P1,disabled=False,"initial=None, data=[SimpleUploadedFile('a.css',b''),'']",True,Đúng như kết quả mong đợi,Pass
+U269-BB-03,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P2; data[0]: P1; data[1]: P2; data: P1,initial là file chứa 'a{}',"data=[None,'b{}']",True,Đúng như kết quả mong đợi,Pass
+U269-BB-04,CssField.has_changed,src/pretalx/common/forms/fields.py,Phân hoạch,disabled: P2; data[0]: P1; data[1]: P1; data: P2,initial=None,data=None,"False (data None -> (None,''); upload None và text '' == '' của initial)",Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,3 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U091-BB-06,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Biên,selected_columns: P2 – 0 phần tử,"bảng cột pk,title,state,actions",_set_columns([]),"chỉ pk, actions visible; sequence = ['pk','title','state','actions']",Đúng như kết quả mong đợi,Pass
-U091-BB-07,U091,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Cận biên,selected: 1,như trên,['state'],"state, pk, actions visible; title ẩn; sequence=['pk','state','title','actions']",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U091-BB-06,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Biên,selected_columns: P2 – 0 phần tử,"bảng cột pk,title,state,actions",_set_columns([]),"chỉ pk, actions visible; sequence = ['pk','title','state','actions']",Đúng như kết quả mong đợi,Pass
+U091-BB-07,PretalxTable._set_columns,src/pretalx/common/tables/table.py,Cận biên,selected: 1,như trên,['state'],"state, pk, actions visible; title ẩn; sequence=['pk','state','title','actions']",Đúng như kết quả mong đợi,Pass

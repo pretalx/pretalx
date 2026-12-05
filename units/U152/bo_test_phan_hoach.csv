@@ -1,8 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U152-BB-01,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P1,SortableColumn,order_by=None,order_function_lookup={}; column.order_by rỗng/mặc định (super nhận None),Đúng như kết quả mong đợi,Pass
-U152-BB-02,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P2,-,order_by={'title': Lower('title')},"order_function_lookup={'title': Lower('title')}; order_by=('title',)",Đúng như kết quả mong đợi,Pass
-U152-BB-03,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P3,-,order_by='name',"order_function_lookup={}; order_by=('name',)",Đúng như kết quả mong đợi,Pass
-U152-BB-04,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P4,SortableColumn,"order_by=('name','title')","order_function_lookup={}; order_by=('name','title')",Đúng như kết quả mong đợi,Pass
-U152-BB-05,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P5; độ lồng Transform trong expression: P1,-,"order_by=['name', Lower('title')]","order_function_lookup={'title': Lower('title')}; order_by=('name','title')",Đúng như kết quả mong đợi,Pass
-U152-BB-06,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P5; độ lồng Transform trong expression: P2,-,order_by=[Lower(Upper('title'))],"lookup={'title': <expr gốc>}; order_by=('title',)",Đúng như kết quả mong đợi,Pass
-U152-BB-07,U152,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P6,-,order_by=[F('title')],kỳ vọng lookup theo 'title' hoặc lỗi cấu hình rõ ràng; thực tế AttributeError (F không có source_expressions) [NGHI LỖI],XFAIL (NGHI LỖI: F('title') gây AttributeError (không có source_expressions)),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,order_by,P1: None/[]/'' (falsy); P2: dict {field: expression}; P3: chuỗi đơn; P4: list/tuple chuỗi; P5: list có expression (Lower(F)),"P6: expression mà source_expressions[0] không có .name (Value, F trần)","số phần tử list: 0, 1, 2"
+FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,độ lồng Transform trong expression,P1: 0 lớp (Lower('x')); P2: >=1 lớp lồng (Lower(Upper('x'))),-,"0, 1, 2 lớp"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U152-BB-01,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P1,SortableColumn,order_by=None,order_function_lookup={}; column.order_by rỗng/mặc định (super nhận None),Đúng như kết quả mong đợi,Pass
+U152-BB-02,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P2,-,order_by={'title': Lower('title')},"order_function_lookup={'title': Lower('title')}; order_by=('title',)",Đúng như kết quả mong đợi,Pass
+U152-BB-03,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P3,-,order_by='name',"order_function_lookup={}; order_by=('name',)",Đúng như kết quả mong đợi,Pass
+U152-BB-04,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P4,SortableColumn,"order_by=('name','title')","order_function_lookup={}; order_by=('name','title')",Đúng như kết quả mong đợi,Pass
+U152-BB-05,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P5; độ lồng Transform trong expression: P1,-,"order_by=['name', Lower('title')]","order_function_lookup={'title': Lower('title')}; order_by=('name','title')",Đúng như kết quả mong đợi,Pass
+U152-BB-06,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P5; độ lồng Transform trong expression: P2,-,order_by=[Lower(Upper('title'))],"lookup={'title': <expr gốc>}; order_by=('title',)",Đúng như kết quả mong đợi,Pass
+U152-BB-07,FunctionOrderMixin.__init__,src/pretalx/common/tables/columns.py,Phân hoạch,order_by: P6,-,order_by=[F('title')],kỳ vọng lookup theo 'title' hoặc lỗi cấu hình rõ ràng; thực tế AttributeError (F không có source_expressions) [NGHI LỖI],XFAIL (NGHI LỖI: F('title') gây AttributeError (không có source_expressions)),XFAIL

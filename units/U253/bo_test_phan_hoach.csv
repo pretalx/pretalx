@@ -1,4 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U253-BB-01,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P3,,"Availability.union([10-11, 12-13])","2 phần tử 10-11, 12-13",Đúng như kết quả mong đợi,Pass
-U253-BB-02,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P6,,"union([10-14, 11-12])",[10:00-14:00],Đúng như kết quả mong đợi,Pass
-U253-BB-03,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P7,,"union(generator (12-13, 10-11, 10:30-12:30))",[10:00-13:00] (sắp theo start rồi gộp),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Availability.union,src/pretalx/schedule/models/availability.py,availabilities,"P1: rỗng; P2: 1 phần tử; P3: nhiều, rời nhau; P4: chồng; P5: kề nhau (gộp vì non-strict); P6: lồng nhau; P7: chưa sắp xếp / generator",,"số phần tử: 0, 1, 2; khoảng cách: -1s, 0, +1s"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U253-BB-01,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P3,,"Availability.union([10-11, 12-13])","2 phần tử 10-11, 12-13",Đúng như kết quả mong đợi,Pass
+U253-BB-02,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P6,,"union([10-14, 11-12])",[10:00-14:00],Đúng như kết quả mong đợi,Pass
+U253-BB-03,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P7,,"union(generator (12-13, 10-11, 10:30-12:30))",[10:00-13:00] (sắp theo start rồi gộp),Đúng như kết quả mong đợi,Pass

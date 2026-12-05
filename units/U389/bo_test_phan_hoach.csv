@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U389-BB-01,U389,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Phân hoạch,title: P1; id_suffix: P1,"Event slug 'conf', submission pk 42",title 'Hello World!'; slot.frab_slug,'conf-42-hello-world',Đúng như kết quả mong đợi,Pass
-U389-BB-02,U389,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Phân hoạch,title: P2; id_suffix: P2,"Flag present_multiple_times; submission pk 42 có 2 slot, slot sau",title 'Ünïcödé Talk'; slot.frab_slug,'conf-42-1-unicode-talk',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,submission.title (sau chuẩn hóa),P1: ASCII có khoảng trắng/ký tự đặc biệt; P2: có dấu (bỏ dấu NFD); P3: kết quả rỗng (chỉ ký tự không ASCII/ký tự đặc biệt),,"độ dài slug-title: 0, 1, nhiều"
+TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,id_suffix,"P1: ''; P2: '-0','-1' (present_multiple_times, nhiều slot)",,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U389-BB-01,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Phân hoạch,title: P1; id_suffix: P1,"Event slug 'conf', submission pk 42",title 'Hello World!'; slot.frab_slug,'conf-42-hello-world',Đúng như kết quả mong đợi,Pass
+U389-BB-02,TalkSlot.frab_slug,src/pretalx/schedule/models/slot.py,Phân hoạch,title: P2; id_suffix: P2,"Flag present_multiple_times; submission pk 42 có 2 slot, slot sau",title 'Ünïcödé Talk'; slot.frab_slug,'conf-42-1-unicode-talk',Đúng như kết quả mong đợi,Pass

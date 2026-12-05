@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U248-WB-01,U248,get_field_label,test_U248_get_field_label.py,test_get_field_label_branches,L840→L841 (Đúng); L840→L842 (Sai),Kịch bản dựng trong test: branches,"assert get_field_label(""title"", model) == ""Talk Title""; assert get_field_label(""duration"", model) == ""Duration Verbose""; assert get_field_label(""custom_field_name"", model) == ""Custom Field Name""",Pass

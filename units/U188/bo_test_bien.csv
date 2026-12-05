@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U188-BB-07,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Biên,domains: P1 / 0 phần tử,-,value={'signup_domains': []},Không lỗi,Đúng như kết quả mong đợi,Pass
-U188-BB-08,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Biên,domains: 1 phần tử hợp lệ,-,value={'signup_domains':['example.org']},Không lỗi,Đúng như kết quả mong đợi,Pass
-U188-BB-09,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Cận biên,"domains: 2 phần tử, phần tử 2 sai",-,"value={'signup_domains':['example.org','not a domain']}",ValidationError từ validate_domain_name ('Enter a valid domain name.'),Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U188-BB-07,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Biên,domains: P1 / 0 phần tử,-,value={'signup_domains': []},Không lỗi,Đúng như kết quả mong đợi,Pass
+U188-BB-08,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Biên,domains: 1 phần tử hợp lệ,-,value={'signup_domains':['example.org']},Không lỗi,Đúng như kết quả mong đợi,Pass
+U188-BB-09,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Cận biên,"domains: 2 phần tử, phần tử 2 sai",-,"value={'signup_domains':['example.org','not a domain']}",ValidationError từ validate_domain_name ('Enter a valid domain name.'),Đúng như kết quả mong đợi,Pass

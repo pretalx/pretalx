@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U309-WB-01,U309,Submission.integer_uuid,test_U309_Submission_integer_uuid.py,test_submission_integer_uuid_encodes_code_and_empty,L526→L527 (lặp); L526→L529 (thoát vòng lặp),Kịch bản dựng trong test: encodes code and empty,assert Submission.integer_uuid.func(empty_sub) == 0; assert Submission.integer_uuid.func(coded_sub) == base - 1,Pass

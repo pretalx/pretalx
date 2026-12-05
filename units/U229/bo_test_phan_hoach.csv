@@ -1,4 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U229-BB-01,U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Phân hoạch,"cleaned_data chứa field?: P1; getattr(instance, path): P1; Meta.json_fields: P2","json_fields={'a':'flags','c':'opts'}; instance.flags={'b':1}; instance.opts={'z':0}","cleaned_data={'a':True,'c':2}","instance.flags={'b':1,'a':True}; instance.opts={'z':0,'c':2}; trả {'flags','opts'}",Đúng như kết quả mong đợi,Pass
-U229-BB-02,U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Phân hoạch,cleaned_data chứa field?: P2,như trên,cleaned_data={},instance.flags giữ nguyên; trả set(),Đúng như kết quả mong đợi,Pass
-U229-BB-03,U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Phân hoạch,"getattr(instance, path): P2; Meta.json_fields: P1","json_fields={'a':'flags','b':'flags'}; instance.flags=None","cleaned_data={'a':5,'b':6}","instance.flags={'a':5,'b':6}; trả {'flags'}",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,cleaned_data chứa field?,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,"getattr(instance, path)",P1: dict sẵn; P2: None/không có thuộc tính,-,không có biên số – chỉ phân hoạch
+JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Meta.json_fields,P1: nhiều field cùng path; P2: các path khác nhau; P3: rỗng,-,"số field: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U229-BB-01,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Phân hoạch,"cleaned_data chứa field?: P1; getattr(instance, path): P1; Meta.json_fields: P2","json_fields={'a':'flags','c':'opts'}; instance.flags={'b':1}; instance.opts={'z':0}","cleaned_data={'a':True,'c':2}","instance.flags={'b':1,'a':True}; instance.opts={'z':0,'c':2}; trả {'flags','opts'}",Đúng như kết quả mong đợi,Pass
+U229-BB-02,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Phân hoạch,cleaned_data chứa field?: P2,như trên,cleaned_data={},instance.flags giữ nguyên; trả set(),Đúng như kết quả mong đợi,Pass
+U229-BB-03,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Phân hoạch,"getattr(instance, path): P2; Meta.json_fields: P1","json_fields={'a':'flags','b':'flags'}; instance.flags=None","cleaned_data={'a':5,'b':6}","instance.flags={'a':5,'b':6}; trả {'flags'}",Đúng như kết quả mong đợi,Pass

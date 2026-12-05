@@ -1,5 +1,5 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U101-BB-06,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Biên,any(start/end): P1 (biên số cờ True=1),-,"start1=talk, các khác None","Trả về ['┐'] (get_separator(False,False,True,False))",Đúng như kết quả mong đợi,Pass
-U101-BB-07,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Biên,any(start/end): P1 (biên số cờ True=4),-,"end2=start2=start1=end1=talk, run1=run2=None",Trả về ['┼'] (tổng cờ >=3),Đúng như kết quả mong đợi,Pass
-U101-BB-08,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Cận biên,any(start/end): P1 (cận biên số cờ True=2),-,"end2=talk, end1=talk, các khác None",Trả về ['┴'],Đúng như kết quả mong đợi,Pass
-U101-BB-09,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Cận biên,any(start/end): P1 (cận biên số cờ True=3),-,"end2=start2=start1=talk, end1=None, run1=run2=None",Trả về ['┼'],Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U101-BB-06,get_line_parts,src/pretalx/agenda/views/ascii.py,Biên,any(start/end): P1 (biên số cờ True=1),-,"start1=talk, các khác None","Trả về ['┐'] (get_separator(False,False,True,False))",Đúng như kết quả mong đợi,Pass
+U101-BB-07,get_line_parts,src/pretalx/agenda/views/ascii.py,Biên,any(start/end): P1 (biên số cờ True=4),-,"end2=start2=start1=end1=talk, run1=run2=None",Trả về ['┼'] (tổng cờ >=3),Đúng như kết quả mong đợi,Pass
+U101-BB-08,get_line_parts,src/pretalx/agenda/views/ascii.py,Cận biên,any(start/end): P1 (cận biên số cờ True=2),-,"end2=talk, end1=talk, các khác None",Trả về ['┴'],Đúng như kết quả mong đợi,Pass
+U101-BB-09,get_line_parts,src/pretalx/agenda/views/ascii.py,Cận biên,any(start/end): P1 (cận biên số cờ True=3),-,"end2=start2=start1=talk, end1=None, run1=run2=None",Trả về ['┼'],Đúng như kết quả mong đợi,Pass

@@ -1,3 +1,3 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U118-BB-09,U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,Biên,QUERY_STRING: '%00',-,GET /?q=%00,Ném BadRequest('Invalid characters in input.'),Đúng như kết quả mong đợi,Pass
-U118-BB-10,U118,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,Cận biên,"QUERY_STRING: '%0', '%01'",-,GET /?q=%0 và GET /?q=%01,Trả None cả hai,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U118-BB-09,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,Biên,QUERY_STRING: '%00',-,GET /?q=%00,Ném BadRequest('Invalid characters in input.'),Đúng như kết quả mong đợi,Pass
+U118-BB-10,RejectInvalidInputMiddleware.process_request,src/pretalx/common/middleware/security.py,Cận biên,"QUERY_STRING: '%0', '%01'",-,GET /?q=%0 và GET /?q=%01,Trả None cả hai,Đúng như kết quả mong đợi,Pass

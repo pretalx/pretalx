@@ -1,5 +1,5 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U200-BB-05,U200,validate_option_count,src/pretalx/submission/validators/question.py,Biên,value (count): =min (P1),-,"value=['a','b'], min=2, max=4",Không lỗi,Đúng như kết quả mong đợi,Pass
-U200-BB-06,U200,validate_option_count,src/pretalx/submission/validators/question.py,Biên,value (count): =max (P1),-,"value=['a','b','c','d'], min=2, max=4",Không lỗi,Đúng như kết quả mong đợi,Pass
-U200-BB-07,U200,validate_option_count,src/pretalx/submission/validators/question.py,Cận biên,value (count): min-1 (P2),-,"value=['a'], min=2, max=4",ValidationError 'Please select between 2 and 4 options. You selected 1 options.',Đúng như kết quả mong đợi,Pass
-U200-BB-08,U200,validate_option_count,src/pretalx/submission/validators/question.py,Cận biên,value (count): max+1 (P3),-,"value=['a','b','c','d','e'], min=2, max=4",ValidationError '... You selected 5 options.',Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U200-BB-05,validate_option_count,src/pretalx/submission/validators/question.py,Biên,value (count): =min (P1),-,"value=['a','b'], min=2, max=4",Không lỗi,Đúng như kết quả mong đợi,Pass
+U200-BB-06,validate_option_count,src/pretalx/submission/validators/question.py,Biên,value (count): =max (P1),-,"value=['a','b','c','d'], min=2, max=4",Không lỗi,Đúng như kết quả mong đợi,Pass
+U200-BB-07,validate_option_count,src/pretalx/submission/validators/question.py,Cận biên,value (count): min-1 (P2),-,"value=['a'], min=2, max=4",ValidationError 'Please select between 2 and 4 options. You selected 1 options.',Đúng như kết quả mong đợi,Pass
+U200-BB-08,validate_option_count,src/pretalx/submission/validators/question.py,Cận biên,value (count): max+1 (P3),-,"value=['a','b','c','d','e'], min=2, max=4",ValidationError '... You selected 5 options.',Đúng như kết quả mong đợi,Pass

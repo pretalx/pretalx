@@ -1,4 +1,4 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U171-WB-01,U171,BulkReview.post,test_U171_BulkReview_post.py,test_bulk_review_post_invalid_htmx_and_non_htmx,L345→L351 (Sai); L358→L366 (Sai); L366→L367 (Đúng); L366→L369 (Sai),Kịch bản dựng trong test: bulk review post invalid htmx and non htmx,"assert view_htmx.post(req_htmx) == ""err-row""; assert rendered[0][""row""][""state""] == ""error""; assert len(error_msgs) == 1; … (+1 assert)",Pass
 U171-WB-02,U171,BulkReview.post,test_U171_BulkReview_post.py,test_bulk_review_post_valid_htmx[False],L345→L351 (Sai); L358→L359 (Đúng); L359→L361 (Sai); L361→L364 (Sai),has_changed=False,"assert result == ""htmx-row""; assert saved == ([True] if has_changed else []); assert rendered[0][1][""row""][""state""] == ""saved""",Pass
 U171-WB-03,U171,BulkReview.post,test_U171_BulkReview_post.py,test_bulk_review_post_missing_submission_htmx,L345→L346 (Đúng); L346→L347 (Đúng),Kịch bản dựng trong test: bulk review post missing submission htmx,assert response.status_code == 404,Pass

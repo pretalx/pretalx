@@ -1,3 +1,3 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U367-WB-01,U367,ReviewTable._raw_score,test_U367_ReviewTable__raw_score.py,test_review_table_raw_score[4.26-expected1],value is None = Sai,value=4.26,expected=Decimal('4.3') | assert table._raw_score(value) == expected,Pass
 U367-WB-02,U367,ReviewTable._raw_score,test_U367_ReviewTable__raw_score.py,test_review_table_raw_score[None-None],value is None = Đúng,value=None,expected=None | assert table._raw_score(value) == expected,Pass

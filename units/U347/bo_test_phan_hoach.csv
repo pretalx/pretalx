@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U347-BB-01,U347,OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,Phân hoạch,request.event / request.user: P1; self.filterset: P1,"request.event=democon, request.user=orga; view.filterset=fs (TableFilterSet)",get_table_kwargs(),"Dict chứa các khoá của super và event=democon, user=orga, filterset is fs",Đúng như kết quả mong đợi,Pass
-U347-BB-02,U347,OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,Phân hoạch,request.event / request.user: P2; self.filterset: P2,request không gán event và user; view không có filterset,get_table_kwargs(),"kwargs['event'] is None, kwargs['user'] is None; không có khoá 'filterset'",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,request.event / request.user,P1: có; P2: thiếu thuộc tính -> None,-,không có biên số – chỉ phân hoạch
+OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,self.filterset,P1: đối tượng TableFilterSet; P2: None/không có,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U347-BB-01,OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,Phân hoạch,request.event / request.user: P1; self.filterset: P1,"request.event=democon, request.user=orga; view.filterset=fs (TableFilterSet)",get_table_kwargs(),"Dict chứa các khoá của super và event=democon, user=orga, filterset is fs",Đúng như kết quả mong đợi,Pass
+U347-BB-02,OrgaTableMixin.get_table_kwargs,src/pretalx/common/views/generic.py,Phân hoạch,request.event / request.user: P2; self.filterset: P2,request không gán event và user; view không có filterset,get_table_kwargs(),"kwargs['event'] is None, kwargs['user'] is None; không có khoá 'filterset'",Đúng như kết quả mong đợi,Pass

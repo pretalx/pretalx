@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U147-BB-01,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P1; max_number: P1; text: P2,-,"text='Pick', min=None, max=None",'Pick' (giữ nguyên),Đúng như kết quả mong đợi,Pass
-U147-BB-02,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P2; max_number: P2; text: P2,-,"text='Pick', min=2, max=4",'Pick Please select between 2 and 4 options.',Đúng như kết quả mong đợi,Pass
-U147-BB-03,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P2; max_number: P1; text: P1,-,"text=None, min=1, max=None",'Please select at least 1 options.',Đúng như kết quả mong đợi,Pass
-U147-BB-04,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P1; max_number: P2; text: P1,-,"text='', min=0, max=4",'Please select at most 4 options.',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+get_option_count_help_text,src/pretalx/submission/validators/question.py,min_number,P1: None/0; P2: >=1,-,"0, 1, 2"
+get_option_count_help_text,src/pretalx/submission/validators/question.py,max_number,P1: None/0; P2: >=1,-,"max so với min: min-1, =min, min+1"
+get_option_count_help_text,src/pretalx/submission/validators/question.py,text,P1: rỗng/None; P2: có nội dung,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U147-BB-01,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P1; max_number: P1; text: P2,-,"text='Pick', min=None, max=None",'Pick' (giữ nguyên),Đúng như kết quả mong đợi,Pass
+U147-BB-02,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P2; max_number: P2; text: P2,-,"text='Pick', min=2, max=4",'Pick Please select between 2 and 4 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-03,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P2; max_number: P1; text: P1,-,"text=None, min=1, max=None",'Please select at least 1 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-04,get_option_count_help_text,src/pretalx/submission/validators/question.py,Phân hoạch,min_number: P1; max_number: P2; text: P1,-,"text='', min=0, max=4",'Please select at most 4 options.',Đúng như kết quả mong đợi,Pass

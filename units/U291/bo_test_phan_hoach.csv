@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U291-BB-01,U291,OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,Phân hoạch,request.user.is_administrator: P1; request.organiser: P1,user is_administrator=True; request.organiser=org,GET trang organiser,context['submit_buttons_extra']==[delete_link(org.orga_urls.delete)]; context['submit_buttons'] là list 1 Button,Đúng như kết quả mong đợi,Pass
-U291-BB-02,U291,OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,Phân hoạch,request.user.is_administrator: P2,user thường có quyền organiser; request.organiser=org,GET trang organiser,'submit_buttons_extra' không có; submit_buttons có 1 Button,Đúng như kết quả mong đợi,Pass
-U291-BB-03,U291,OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,Phân hoạch,request.organiser: P2,admin; request không có thuộc tính organiser,get_context_data(),Không AttributeError; không có 'submit_buttons_extra'; submit_buttons có 1 Button,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,request.user.is_administrator,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,request.organiser,P1: có; P2: None/không có thuộc tính,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U291-BB-01,OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,Phân hoạch,request.user.is_administrator: P1; request.organiser: P1,user is_administrator=True; request.organiser=org,GET trang organiser,context['submit_buttons_extra']==[delete_link(org.orga_urls.delete)]; context['submit_buttons'] là list 1 Button,Đúng như kết quả mong đợi,Pass
+U291-BB-02,OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,Phân hoạch,request.user.is_administrator: P2,user thường có quyền organiser; request.organiser=org,GET trang organiser,'submit_buttons_extra' không có; submit_buttons có 1 Button,Đúng như kết quả mong đợi,Pass
+U291-BB-03,OrganiserDetail.get_context_data,src/pretalx/orga/views/organiser.py,Phân hoạch,request.organiser: P2,admin; request không có thuộc tính organiser,get_context_data(),Không AttributeError; không có 'submit_buttons_extra'; submit_buttons có 1 Button,Đúng như kết quả mong đợi,Pass

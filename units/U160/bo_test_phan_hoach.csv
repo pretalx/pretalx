@@ -1,5 +1,12 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U160-BB-01,U160,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,label/color/size/_type: P1; icon: P1; name/value/extra_classes/_id: P1,-,Button(),"label=phrases.base.save, color='success', size='', icon=None, type='submit', id=None, name='', value='', extra_classes=''; template_context gồm 9 tên ('label','color','size','icon','extra_classes','name','value','type','id')",Đúng như kết quả mong đợi,Pass
-U160-BB-02,U160,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,label/color/size/_type: P2; icon: P3; name/value/extra_classes/_id: P1,-,"Button(label='Delete', color='danger', size='sm', _type='button', _id='del', name='action', value='delete', extra_classes='w-100', icon='trash')",Các thuộc tính đúng giá trị truyền; type=='button'; id=='del'; icon=='trash',Đúng như kết quả mong đợi,Pass
-U160-BB-03,U160,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,label/color/size/_type: P1; icon: P2; name/value/extra_classes/_id: P1,class Sub(Button): icon='plus',Sub(icon=None),icon is None (tắt icon của class),Đúng như kết quả mong đợi,Pass
-U160-BB-04,U160,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,icon: P1 (subclass),class Sub(Button): icon='plus',Sub(),icon=='plus',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Button.__init__,src/pretalx/common/ui.py,label/color/size/_type,P1: rỗng → giá trị mặc định của class; P2: khác rỗng → giá trị truyền,-,không có biên số – chỉ phân hoạch
+Button.__init__,src/pretalx/common/ui.py,icon,P1: '' (mặc định) → icon của class; P2: None → None (tắt icon); P3: chuỗi → chuỗi đó,-,không có biên số – chỉ phân hoạch
+Button.__init__,src/pretalx/common/ui.py,name/value/extra_classes/_id,P1: gán nguyên,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U160-BB-01,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,label/color/size/_type: P1; icon: P1; name/value/extra_classes/_id: P1,-,Button(),"label=phrases.base.save, color='success', size='', icon=None, type='submit', id=None, name='', value='', extra_classes=''; template_context gồm 9 tên ('label','color','size','icon','extra_classes','name','value','type','id')",Đúng như kết quả mong đợi,Pass
+U160-BB-02,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,label/color/size/_type: P2; icon: P3; name/value/extra_classes/_id: P1,-,"Button(label='Delete', color='danger', size='sm', _type='button', _id='del', name='action', value='delete', extra_classes='w-100', icon='trash')",Các thuộc tính đúng giá trị truyền; type=='button'; id=='del'; icon=='trash',Đúng như kết quả mong đợi,Pass
+U160-BB-03,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,label/color/size/_type: P1; icon: P2; name/value/extra_classes/_id: P1,class Sub(Button): icon='plus',Sub(icon=None),icon is None (tắt icon của class),Đúng như kết quả mong đợi,Pass
+U160-BB-04,Button.__init__,src/pretalx/common/ui.py,Phân hoạch,icon: P1 (subclass),class Sub(Button): icon='plus',Sub(),icon=='plus',Đúng như kết quả mong đợi,Pass

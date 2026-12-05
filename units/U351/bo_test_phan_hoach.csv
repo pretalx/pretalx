@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U351-BB-01,U351,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P1; _args: P2,"ph=TrustedPlainMailTextPlaceholder('name',['event'], func=lambda event: event.name)","render({'event':E(name='Conf'),'user':u})",'Conf' (chỉ truyền khoá 'event' cho func),Đúng như kết quả mong đợi,Pass
-U351-BB-02,U351,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P1; _args: P1,"ph với args=[], func=lambda: 'x'",render({'event':E}),'x' (func gọi không tham số),Đúng như kết quả mong đợi,Pass
-U351-BB-03,U351,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P2; _args: P2,ph args=['event'],render({}),KeyError 'event',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,context,P1: chứa đủ các key trong self._args,P2: thiếu key → KeyError,không có biên số – chỉ phân hoạch
+TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,_args,P1: rỗng; P2: ≥1 tham số,-,"số args: 0, 1"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U351-BB-01,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P1; _args: P2,"ph=TrustedPlainMailTextPlaceholder('name',['event'], func=lambda event: event.name)","render({'event':E(name='Conf'),'user':u})",'Conf' (chỉ truyền khoá 'event' cho func),Đúng như kết quả mong đợi,Pass
+U351-BB-02,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P1; _args: P1,"ph với args=[], func=lambda: 'x'",render({'event':E}),'x' (func gọi không tham số),Đúng như kết quả mong đợi,Pass
+U351-BB-03,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P2; _args: P2,ph args=['event'],render({}),KeyError 'event',Đúng như kết quả mong đợi,Pass

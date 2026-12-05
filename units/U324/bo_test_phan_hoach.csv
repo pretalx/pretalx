@@ -1,7 +1,14 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U324-BB-01,U324,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P1; đuôi file: P1; value.size: P1,ImageField(required=False),"SimpleUploadedFile('A.PNG', <png 1x1 hợp lệ>, 'image/png') (đuôi viết hoa)",không raise,Đúng như kết quả mong đợi,Pass
-U324-BB-02,U324,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P2,"File('x.png') đã lưu, nội dung bất kỳ",value=FieldFile,"không raise, validate_image không được gọi",Đúng như kết quả mong đợi,Pass
-U324-BB-03,U324,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P3,required=False,value=None,không raise,Đúng như kết quả mong đợi,Pass
-U324-BB-04,U324,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P4,required=False,"SimpleUploadedFile('a.png', b'not an image')",ValidationError 'Upload a valid image. The file you uploaded was either not an image or a corrupted image.',Đúng như kết quả mong đợi,Pass
-U324-BB-05,U324,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P5,required=True,value=None,ValidationError 'This field is required.',Đúng như kết quả mong đợi,Pass
-U324-BB-06,U324,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,đuôi file: P2,required=False,"SimpleUploadedFile('a.svg', <svg>)","ValidationError 'This filetype (.svg) is not allowed, it has to be one of the following: .png, .jpg, .jpeg, .gif, .webp'",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ImageField.validate,src/pretalx/common/forms/fields.py,value (kiểu),P1: UploadedFile ảnh hợp lệ; P2: File đã lưu (không phải UploadedFile) -> không kiểm tra ảnh; P3: None/'' khi required=False,P4: UploadedFile hỏng/không phải ảnh; P5: None khi required=True,không có biên số – chỉ phân hoạch
+ImageField.validate,src/pretalx/common/forms/fields.py,đuôi file,P1: .png/.jpg/.jpeg/.gif/.webp (không phân biệt hoa thường),"P2: đuôi khác (.svg, .pdf, không đuôi)",không có biên số – chỉ phân hoạch
+ImageField.validate,src/pretalx/common/forms/fields.py,"value.size (byte), max_size=10485760",P1: 0 < size <= max_size,P2: size > max_size,"max-1=10485759, max=10485760, max+1=10485761"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U324-BB-01,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P1; đuôi file: P1; value.size: P1,ImageField(required=False),"SimpleUploadedFile('A.PNG', <png 1x1 hợp lệ>, 'image/png') (đuôi viết hoa)",không raise,Đúng như kết quả mong đợi,Pass
+U324-BB-02,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P2,"File('x.png') đã lưu, nội dung bất kỳ",value=FieldFile,"không raise, validate_image không được gọi",Đúng như kết quả mong đợi,Pass
+U324-BB-03,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P3,required=False,value=None,không raise,Đúng như kết quả mong đợi,Pass
+U324-BB-04,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P4,required=False,"SimpleUploadedFile('a.png', b'not an image')",ValidationError 'Upload a valid image. The file you uploaded was either not an image or a corrupted image.',Đúng như kết quả mong đợi,Pass
+U324-BB-05,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,value: P5,required=True,value=None,ValidationError 'This field is required.',Đúng như kết quả mong đợi,Pass
+U324-BB-06,ImageField.validate,src/pretalx/common/forms/fields.py,Phân hoạch,đuôi file: P2,required=False,"SimpleUploadedFile('a.svg', <svg>)","ValidationError 'This filetype (.svg) is not allowed, it has to be one of the following: .png, .jpg, .jpeg, .gif, .webp'",Đúng như kết quả mong đợi,Pass

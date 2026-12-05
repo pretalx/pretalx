@@ -1,7 +1,16 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U230-BB-01,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P1; inner.exclude_from_export: P1; column có thuộc tính .column: P1,export=True,"name='title', column là BoundColumn",True,Đúng như kết quả mong đợi,Pass
-U230-BB-02,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P1; inner.exclude_from_export: P2,export=True,cột exclude_from_export=True,False,Đúng như kết quả mong đợi,Pass
-U230-BB-03,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P2; self.export: P1,export=True,name='code',False,Đúng như kết quả mong đợi,Pass
-U230-BB-04,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P2; inner.export_only: P2,export=False,cột export_only=True,False,Đúng như kết quả mong đợi,Pass
-U230-BB-05,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P2; self.export: P2; inner.export_only: P1; column có thuộc tính .column: P2,export=False,"name='code', column là Column trần (không có .column), export_only=False",True,Đúng như kết quả mong đợi,Pass
-U230-BB-06,U230,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P3,"form.table.exempt_columns=('pk','actions')",name='pk',False,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,name,P1: thường; P2: 'code',"P3: thuộc exempt_columns (pk, actions)",không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,self.export,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.exclude_from_export,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.export_only,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,column có thuộc tính .column,P1: BoundColumn (có .column); P2: Column trần,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U230-BB-01,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P1; inner.exclude_from_export: P1; column có thuộc tính .column: P1,export=True,"name='title', column là BoundColumn",True,Đúng như kết quả mong đợi,Pass
+U230-BB-02,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P1; inner.exclude_from_export: P2,export=True,cột exclude_from_export=True,False,Đúng như kết quả mong đợi,Pass
+U230-BB-03,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P2; self.export: P1,export=True,name='code',False,Đúng như kết quả mong đợi,Pass
+U230-BB-04,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P1; self.export: P2; inner.export_only: P2,export=False,cột export_only=True,False,Đúng như kết quả mong đợi,Pass
+U230-BB-05,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P2; self.export: P2; inner.export_only: P1; column có thuộc tính .column: P2,export=False,"name='code', column là Column trần (không có .column), export_only=False",True,Đúng như kết quả mong đợi,Pass
+U230-BB-06,TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,Phân hoạch,name: P3,"form.table.exempt_columns=('pk','actions')",name='pk',False,Đúng như kết quả mong đợi,Pass

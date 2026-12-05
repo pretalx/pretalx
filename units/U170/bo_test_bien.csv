@@ -1,3 +1,3 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U170-BB-05,U170,EventLive.post,src/pretalx/orga/views/event.py,Biên,extra: 0,"event chưa public; activate_event trả ([], [])",POST action=activate,1 messages.success 'This event is now public.'; redirect,Đúng như kết quả mong đợi,Pass
-U170-BB-06,U170,EventLive.post,src/pretalx/orga/views/event.py,Cận biên,extra: 2,"event chưa public; activate_event trả ([], ['m1','m2'])",POST action=activate,"3 messages.success: 'This event is now public.', 'm1', 'm2'",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U170-BB-05,EventLive.post,src/pretalx/orga/views/event.py,Biên,extra: 0,"event chưa public; activate_event trả ([], [])",POST action=activate,1 messages.success 'This event is now public.'; redirect,Đúng như kết quả mong đợi,Pass
+U170-BB-06,EventLive.post,src/pretalx/orga/views/event.py,Cận biên,extra: 2,"event chưa public; activate_event trả ([], ['m1','m2'])",POST action=activate,"3 messages.success: 'This event is now public.', 'm1', 'm2'",Đúng như kết quả mong đợi,Pass

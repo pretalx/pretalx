@@ -1,3 +1,3 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U378-WB-01,U378,SpeakerDetail.mails,test_U378_SpeakerDetail_mails.py,test_speaker_detail_mails_filters_sent_mails_when_history_visible,L163→L165 (Sai),Kịch bản dựng trong test: speaker detail mails filters sent mails when history visible,"assert result == ""sent-qs""; assert queued_mails.calls == [ (""filter"", {""to_speakers"": speaker_obj}), (""filter"", {""state"": speaker_views.QueuedMailStates.SENT}), (""distinct"",), (""order_by"", (""-sent"",)), ]",Pass
 U378-WB-02,U378,SpeakerDetail.mails,test_U378_SpeakerDetail_mails.py,test_speaker_detail_mails_returns_empty_when_history_hidden,L163→L164 (Đúng),Kịch bản dựng trong test: speaker detail mails returns empty when history hidden,"assert result == ""none-qs""; assert queued_mails.calls == [(""none"",)]",Pass

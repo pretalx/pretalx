@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U150-BB-01,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,self.celery_args: P1; cargs: P2; ckwargs: P2,"celery_args=([], {})",get_extra_intro(),Trả về '',Đúng như kết quả mong đợi,Pass
-U150-BB-02,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,self.celery_args: P1; cargs: P3; ckwargs: P2,"celery_args=(5, None)",get_extra_intro(),Trả về '\nTask args: 5',Đúng như kết quả mong đợi,Pass
-U150-BB-03,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,self.celery_args: P2,reporter tạo với celery_args=None,get_extra_intro(),Trả về '',Đúng như kết quả mong đợi,Pass
-U150-BB-04,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,cargs: P4,"celery_args=([1, 2], {})",get_extra_intro(),"Mong đợi '\nTask args: 1, 2'; thực tế ', '.join([1,2]) ném TypeError (sequence item 0: expected str instance) [NGHI LỖI: tham số task kiểu int (pk) làm hỏng báo cáo lỗi]",XFAIL (NGHI LỖI: tham số task kiểu int (pk) làm hỏng báo cáo lỗi),XFAIL
-U150-BB-05,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,cargs: P5,"celery_args=('abc', {})",get_extra_intro(),"Mong đợi '\nTask args: abc'; thực tế trả '\nTask args: a, b, c' [NGHI LỖI: chuỗi bị coi là iterable]",XFAIL (NGHI LỖI: chuỗi bị coi là iterable),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,self.celery_args,"P1: tuple độ dài 2 (cargs, ckwargs)",P2: None/rỗng → ''; P3: độ dài !=2 → '',"len: 1, 2, 3"
+PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,cargs,"P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên",P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự),không có biên số – chỉ phân hoạch
+PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,ckwargs,P1: dict khác rỗng → in 'Task kwargs'; P2: rỗng/None → bỏ,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U150-BB-01,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,self.celery_args: P1; cargs: P2; ckwargs: P2,"celery_args=([], {})",get_extra_intro(),Trả về '',Đúng như kết quả mong đợi,Pass
+U150-BB-02,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,self.celery_args: P1; cargs: P3; ckwargs: P2,"celery_args=(5, None)",get_extra_intro(),Trả về '\nTask args: 5',Đúng như kết quả mong đợi,Pass
+U150-BB-03,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,self.celery_args: P2,reporter tạo với celery_args=None,get_extra_intro(),Trả về '',Đúng như kết quả mong đợi,Pass
+U150-BB-04,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,cargs: P4,"celery_args=([1, 2], {})",get_extra_intro(),"Mong đợi '\nTask args: 1, 2'; thực tế ', '.join([1,2]) ném TypeError (sequence item 0: expected str instance) [NGHI LỖI: tham số task kiểu int (pk) làm hỏng báo cáo lỗi]",XFAIL (NGHI LỖI: tham số task kiểu int (pk) làm hỏng báo cáo lỗi),XFAIL
+U150-BB-05,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Phân hoạch,cargs: P5,"celery_args=('abc', {})",get_extra_intro(),"Mong đợi '\nTask args: abc'; thực tế trả '\nTask args: a, b, c' [NGHI LỖI: chuỗi bị coi là iterable]",XFAIL (NGHI LỖI: chuỗi bị coi là iterable),XFAIL

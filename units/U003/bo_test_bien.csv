@@ -1,5 +1,5 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U003-BB-08,U003,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Biên,content_locales: 1 (P1),content_locales=['en'],Form(event),Không có 'content_locale',Đúng như kết quả mong đợi,Pass
-U003-BB-09,U003,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Biên,submission_types: 1 (P1),"1 type, duration không required",Form(event),help_text duration không thêm duration_help,Đúng như kết quả mong đợi,Pass
-U003-BB-10,U003,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,content_locales: 2 (P2),"['en','de']",Form(event),content_locale.choices = named_content_locales,Đúng như kết quả mong đợi,Pass
-U003-BB-11,U003,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,submission_types: 2 (P2),"2 type, duration không required",Form(event),help_text duration có thêm duration_help,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U003-BB-08,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Biên,content_locales: 1 (P1),content_locales=['en'],Form(event),Không có 'content_locale',Đúng như kết quả mong đợi,Pass
+U003-BB-09,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Biên,submission_types: 1 (P1),"1 type, duration không required",Form(event),help_text duration không thêm duration_help,Đúng như kết quả mong đợi,Pass
+U003-BB-10,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,content_locales: 2 (P2),"['en','de']",Form(event),content_locale.choices = named_content_locales,Đúng như kết quả mong đợi,Pass
+U003-BB-11,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,submission_types: 2 (P2),"2 type, duration không required",Form(event),help_text duration có thêm duration_help,Đúng như kết quả mong đợi,Pass

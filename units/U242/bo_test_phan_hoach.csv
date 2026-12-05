@@ -1,5 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U242-BB-01,U242,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P1,-,None,"Return None, không lỗi",Đúng như kết quả mong đợi,Pass
-U242-BB-02,U242,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P2,-,"{'a': mark_safe('x'), 'b': 3, 'c': 1.5, 'd': Decimal('2'), 'e': event.urls.base}",Không lỗi,Đúng như kết quả mong đợi,Pass
-U242-BB-03,U242,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P3,-,{'a': None},TypeError ... got 'NoneType',Đúng như kết quả mong đợi,Pass
-U242-BB-04,U242,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P3 (bool),-,{'flag': True},"Theo đặc tả chỉ cho phép số; mong đợi TypeError, thực tế được chấp nhận vì bool là lớp con int [NGHI LỖI: bool lọt qua kiểm tra numeric]",XFAIL (NGHI LỖI: bool lọt qua kiểm tra numeric (bool là lớp con int)),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+_validate_safe_extra_context,src/pretalx/mail/domain/context.py,safe_extra_context,"P1: None/{}; P2: dict mọi value thuộc {SafeString, EmailAlternativeString, UrlString, int, float, Decimal}","P3: có value kiểu khác (str, None, list)","số phần tử: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U242-BB-01,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P1,-,None,"Return None, không lỗi",Đúng như kết quả mong đợi,Pass
+U242-BB-02,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P2,-,"{'a': mark_safe('x'), 'b': 3, 'c': 1.5, 'd': Decimal('2'), 'e': event.urls.base}",Không lỗi,Đúng như kết quả mong đợi,Pass
+U242-BB-03,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P3,-,{'a': None},TypeError ... got 'NoneType',Đúng như kết quả mong đợi,Pass
+U242-BB-04,_validate_safe_extra_context,src/pretalx/mail/domain/context.py,Phân hoạch,safe_extra_context: P3 (bool),-,{'flag': True},"Theo đặc tả chỉ cho phép số; mong đợi TypeError, thực tế được chấp nhận vì bool là lớp con int [NGHI LỖI: bool lọt qua kiểm tra numeric]",XFAIL (NGHI LỖI: bool lọt qua kiểm tra numeric (bool là lớp con int)),XFAIL

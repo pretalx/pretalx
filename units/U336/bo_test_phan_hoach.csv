@@ -1,4 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U336-BB-01,U336,TableFilter.field,src/pretalx/common/tables/filters.py,Phân hoạch,_field: P1,-,"TableFilter(name='state', field='state__in')",'state__in',Đúng như kết quả mong đợi,Pass
-U336-BB-02,U336,TableFilter.field,src/pretalx/common/tables/filters.py,Phân hoạch,_field: P2,-,TableFilter(name='state'),'state',Đúng như kết quả mong đợi,Pass
-U336-BB-03,U336,TableFilter.field,src/pretalx/common/tables/filters.py,Phân hoạch,_field: P2,-,"TableFilter(name='state', field='')",'state',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TableFilter.field,src/pretalx/common/tables/filters.py,_field,P1: chuỗi khác rỗng; P2: None/'',-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U336-BB-01,TableFilter.field,src/pretalx/common/tables/filters.py,Phân hoạch,_field: P1,-,"TableFilter(name='state', field='state__in')",'state__in',Đúng như kết quả mong đợi,Pass
+U336-BB-02,TableFilter.field,src/pretalx/common/tables/filters.py,Phân hoạch,_field: P2,-,TableFilter(name='state'),'state',Đúng như kết quả mong đợi,Pass
+U336-BB-03,TableFilter.field,src/pretalx/common/tables/filters.py,Phân hoạch,_field: P2,-,"TableFilter(name='state', field='')",'state',Đúng như kết quả mong đợi,Pass

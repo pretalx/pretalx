@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U147-BB-05,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Biên,max_number: =min (P2),-,"text='', min=2, max=2",'Please select exactly 2 options.',Đúng như kết quả mong đợi,Pass
-U147-BB-06,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Cận biên,max_number: min+1 (P2),-,"text='Pick', min=2, max=3",'Pick Please select between 2 and 3 options.',Đúng như kết quả mong đợi,Pass
-U147-BB-07,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Cận biên,max_number: min-1 (P2),-,"text='', min=3, max=2",'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max],XFAIL (NGHI LỖI: không kiểm tra min>max),XFAIL
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U147-BB-05,get_option_count_help_text,src/pretalx/submission/validators/question.py,Biên,max_number: =min (P2),-,"text='', min=2, max=2",'Please select exactly 2 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-06,get_option_count_help_text,src/pretalx/submission/validators/question.py,Cận biên,max_number: min+1 (P2),-,"text='Pick', min=2, max=3",'Pick Please select between 2 and 3 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-07,get_option_count_help_text,src/pretalx/submission/validators/question.py,Cận biên,max_number: min-1 (P2),-,"text='', min=3, max=2",'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max],XFAIL (NGHI LỖI: không kiểm tra min>max),XFAIL

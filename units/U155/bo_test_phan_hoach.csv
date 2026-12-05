@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U155-BB-01,U155,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Phân hoạch,self.choices: P2; choice.group: P1,-,"ChoiceFilter(choices=[('a','A'),('b','B')])","[('a','A'),('b','B')]",Đúng như kết quả mong đợi,Pass
-U155-BB-02,U155,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Phân hoạch,self.choices: P3; choice.group: P2,"choices=[FilterChoice('a','A',group='G'), FilterChoice('b','B',group='G')]",table_filter._grouped_choices(),"[('G', [('a','A'),('b','B')])]",Đúng như kết quả mong đợi,Pass
-U155-BB-03,U155,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Phân hoạch,self.choices: P4,"group G, H, G",table_filter._grouped_choices(),"kỳ vọng gom về 1 nhóm G; thực tế [('G',[a]),('H',[b]),('G',[c])] [NGHI LỖI: nhóm trùng tên khi choices không sắp theo group]",XFAIL (NGHI LỖI: nhóm trùng tên khi choices không sắp theo group),XFAIL
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,self.choices,P1: rỗng; P2: không có group; P3: group liên tiếp giống nhau; P4: group xen kẽ,-,"số choice: 0, 1, 2"
+ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,choice.group,P1: ''/None; P2: chuỗi/lazy string,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U155-BB-01,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Phân hoạch,self.choices: P2; choice.group: P1,-,"ChoiceFilter(choices=[('a','A'),('b','B')])","[('a','A'),('b','B')]",Đúng như kết quả mong đợi,Pass
+U155-BB-02,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Phân hoạch,self.choices: P3; choice.group: P2,"choices=[FilterChoice('a','A',group='G'), FilterChoice('b','B',group='G')]",table_filter._grouped_choices(),"[('G', [('a','A'),('b','B')])]",Đúng như kết quả mong đợi,Pass
+U155-BB-03,ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,Phân hoạch,self.choices: P4,"group G, H, G",table_filter._grouped_choices(),"kỳ vọng gom về 1 nhóm G; thực tế [('G',[a]),('H',[b]),('G',[c])] [NGHI LỖI: nhóm trùng tên khi choices không sắp theo group]",XFAIL (NGHI LỖI: nhóm trùng tên khi choices không sắp theo group),XFAIL

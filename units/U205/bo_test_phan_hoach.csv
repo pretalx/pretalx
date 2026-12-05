@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U205-BB-01,U205,TableExport.config,src/pretalx/common/models/exports.py,Phân hoạch,columns / ordering: P1; filters / serializer_options: P1,"TableExport(table='submissions', columns=None, ordering=None, filters=None, serializer='csv', serializer_options=None)",export.config,"Trả về {'table':'submissions','columns':[],'ordering':[],'filters':{},'serializer':'csv','serializer_options':{}}",Đúng như kết quả mong đợi,Pass
-U205-BB-02,U205,TableExport.config,src/pretalx/common/models/exports.py,Phân hoạch,columns / ordering: P2; filters / serializer_options: P2,"columns=('title','state'), ordering=['-title'], filters={'state':['accepted']}, serializer_options={'delimiter':';'}",export.config,"columns==['title','state'] (kiểu list); các giá trị khác bằng nội dung đầu vào",Đúng như kết quả mong đợi,Pass
-U205-BB-03,U205,TableExport.config,src/pretalx/common/models/exports.py,Phân hoạch,columns / ordering: P2 (bản sao),columns=['a'],cfg=export.config; cfg['columns'].append('b'),export.columns vẫn là ['a'] (config trả bản sao),Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TableExport.config,src/pretalx/common/models/exports.py,columns / ordering,P1: None → []; P2: list/tuple → list mới,-,không có biên số – chỉ phân hoạch
+TableExport.config,src/pretalx/common/models/exports.py,filters / serializer_options,P1: None → {}; P2: dict → dict mới,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U205-BB-01,TableExport.config,src/pretalx/common/models/exports.py,Phân hoạch,columns / ordering: P1; filters / serializer_options: P1,"TableExport(table='submissions', columns=None, ordering=None, filters=None, serializer='csv', serializer_options=None)",export.config,"Trả về {'table':'submissions','columns':[],'ordering':[],'filters':{},'serializer':'csv','serializer_options':{}}",Đúng như kết quả mong đợi,Pass
+U205-BB-02,TableExport.config,src/pretalx/common/models/exports.py,Phân hoạch,columns / ordering: P2; filters / serializer_options: P2,"columns=('title','state'), ordering=['-title'], filters={'state':['accepted']}, serializer_options={'delimiter':';'}",export.config,"columns==['title','state'] (kiểu list); các giá trị khác bằng nội dung đầu vào",Đúng như kết quả mong đợi,Pass
+U205-BB-03,TableExport.config,src/pretalx/common/models/exports.py,Phân hoạch,columns / ordering: P2 (bản sao),columns=['a'],cfg=export.config; cfg['columns'].append('b'),export.columns vẫn là ['a'] (config trả bản sao),Đúng như kết quả mong đợi,Pass

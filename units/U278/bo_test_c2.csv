@@ -1,2 +1,2 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U278-WB-01,U278,ActionConfirmMixin.action_back_url,test_U278_ActionConfirmMixin_action_back_url.py,test_action_confirm_mixin_action_back_url_branches,L436→L437 (Đúng); L436→L438 (Sai); L438→L439 (Đúng); L438→L441 (Sai),Kịch bản dựng trong test: action confirm mixin action back url branches,"assert view.action_back_url == ""/custom-next/""; assert view.action_back_url == ""/from-back/""; assert view.action_back_url == ""/events/1""",Pass

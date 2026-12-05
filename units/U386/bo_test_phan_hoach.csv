@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U386-BB-01,U386,active_schedule_pks,src/pretalx/schedule/domain/room.py,Phân hoạch,current: P1,Event chỉ có WIP (pk 10),active_schedule_pks(event),[10],Đúng như kết quả mong đợi,Pass
-U386-BB-02,U386,active_schedule_pks,src/pretalx/schedule/domain/room.py,Phân hoạch,current: P2,"WIP pk 10, current pk 9",active_schedule_pks(event),"[10, 9]",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+active_schedule_pks,src/pretalx/schedule/domain/room.py,event.current_schedule,P1: None; P2: có,,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U386-BB-01,active_schedule_pks,src/pretalx/schedule/domain/room.py,Phân hoạch,current: P1,Event chỉ có WIP (pk 10),active_schedule_pks(event),[10],Đúng như kết quả mong đợi,Pass
+U386-BB-02,active_schedule_pks,src/pretalx/schedule/domain/room.py,Phân hoạch,current: P2,"WIP pk 10, current pk 9",active_schedule_pks(event),"[10, 9]",Đúng như kết quả mong đợi,Pass

@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U353-BB-01,U353,render_template_to_mail,src/pretalx/mail/domain/render.py,Phân hoạch,template._state.adding: P1; template.reply_to/bcc: P2,"template đã lưu, subject='S', text='T', reply_to='r@x.org', bcc='b@x.org'","render_template_to_mail(t, locale='en')",mail.template==t; mail.reply_to=='r@x.org'; mail.bcc=='b@x.org'; mail.subject=='S'; mail.event==t.event; mail chưa lưu,Đúng như kết quả mong đợi,Pass
-U353-BB-02,U353,render_template_to_mail,src/pretalx/mail/domain/render.py,Phân hoạch,template._state.adding: P1; template.reply_to/bcc: P1,"template đã lưu, reply_to='', bcc=''",render_template_to_mail(t),mail.reply_to=='' ; mail.bcc=='',Đúng như kết quả mong đợi,Pass
-U353-BB-03,U353,render_template_to_mail,src/pretalx/mail/domain/render.py,Phân hoạch,template._state.adding: P2,"MailTemplate(event=E, subject='S', text='T') chưa save",render_template_to_mail(t),ValueError 'render_template_to_mail requires a saved MailTemplate; use render_to_mail for ad-hoc subject/text strings.',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+render_template_to_mail,src/pretalx/mail/domain/render.py,template._state.adding,P1: False (đã lưu),P2: True (chưa lưu) → ValueError,không có biên số – chỉ phân hoạch
+render_template_to_mail,src/pretalx/mail/domain/render.py,template.reply_to/bcc,P1: rỗng; P2: có giá trị,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U353-BB-01,render_template_to_mail,src/pretalx/mail/domain/render.py,Phân hoạch,template._state.adding: P1; template.reply_to/bcc: P2,"template đã lưu, subject='S', text='T', reply_to='r@x.org', bcc='b@x.org'","render_template_to_mail(t, locale='en')",mail.template==t; mail.reply_to=='r@x.org'; mail.bcc=='b@x.org'; mail.subject=='S'; mail.event==t.event; mail chưa lưu,Đúng như kết quả mong đợi,Pass
+U353-BB-02,render_template_to_mail,src/pretalx/mail/domain/render.py,Phân hoạch,template._state.adding: P1; template.reply_to/bcc: P1,"template đã lưu, reply_to='', bcc=''",render_template_to_mail(t),mail.reply_to=='' ; mail.bcc=='',Đúng như kết quả mong đợi,Pass
+U353-BB-03,render_template_to_mail,src/pretalx/mail/domain/render.py,Phân hoạch,template._state.adding: P2,"MailTemplate(event=E, subject='S', text='T') chưa save",render_template_to_mail(t),ValueError 'render_template_to_mail requires a saved MailTemplate; use render_to_mail for ad-hoc subject/text strings.',Đúng như kết quả mong đợi,Pass

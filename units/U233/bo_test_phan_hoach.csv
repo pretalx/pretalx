@@ -1,6 +1,13 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U233-BB-01,U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột: P1; cache: P1,"bảng có cột visible title, state (cột thường)",table.export_columns (lần đầu),"[BoundColumn title, BoundColumn state]",Đúng như kết quả mong đợi,Pass
-U233-BB-02,U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột: P2,bảng visible: title và cột C exclude_from_export=True,table.export_columns,chỉ BoundColumn 'title',Đúng như kết quả mong đợi,Pass
-U233-BB-03,U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột: P3,"bảng visible: pk, code, title, actions",table.export_columns,chỉ BoundColumn 'title',Đúng như kết quả mong đợi,Pass
-U233-BB-04,U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột ẩn: P1,cột 'state' bị hide,table.export_columns,'state' không có trong kết quả,Đúng như kết quả mong đợi,Pass
-U233-BB-05,U233,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cache: P2,"gọi export_columns, rồi _set_columns(['state'])",table.export_columns,lần gọi sau phản ánh cột mới ['state'],Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxTable.export_columns,src/pretalx/common/tables/table.py,cột (visible),P1: cột thường,"P2: exclude_from_export=True; P3: tên 'pk','actions','code'",không có biên số – chỉ phân hoạch
+PretalxTable.export_columns,src/pretalx/common/tables/table.py,cột ẩn,-,P1: column.visible=False (không duyệt),không có biên số – chỉ phân hoạch
+PretalxTable.export_columns,src/pretalx/common/tables/table.py,cache,P1: lần đầu; P2: sau khi _set_columns xoá cache,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U233-BB-01,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột: P1; cache: P1,"bảng có cột visible title, state (cột thường)",table.export_columns (lần đầu),"[BoundColumn title, BoundColumn state]",Đúng như kết quả mong đợi,Pass
+U233-BB-02,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột: P2,bảng visible: title và cột C exclude_from_export=True,table.export_columns,chỉ BoundColumn 'title',Đúng như kết quả mong đợi,Pass
+U233-BB-03,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột: P3,"bảng visible: pk, code, title, actions",table.export_columns,chỉ BoundColumn 'title',Đúng như kết quả mong đợi,Pass
+U233-BB-04,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cột ẩn: P1,cột 'state' bị hide,table.export_columns,'state' không có trong kết quả,Đúng như kết quả mong đợi,Pass
+U233-BB-05,PretalxTable.export_columns,src/pretalx/common/tables/table.py,Phân hoạch,cache: P2,"gọi export_columns, rồi _set_columns(['state'])",table.export_columns,lần gọi sau phản ánh cột mới ['state'],Đúng như kết quả mong đợi,Pass

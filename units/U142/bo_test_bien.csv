@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U142-BB-08,U142,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Biên,số placeholder: 0,-,'Hello',set(),Đúng như kết quả mong đợi,Pass
-U142-BB-09,U142,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Biên,số placeholder: 1,-,'Hi {name}',{'name'},Đúng như kết quả mong đợi,Pass
-U142-BB-10,U142,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Cận biên,"số placeholder: 2 (+ trùng, + '{}')",-,'{a} {b} {a} {}',"{'a','b'}",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U142-BB-08,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Biên,số placeholder: 0,-,'Hello',set(),Đúng như kết quả mong đợi,Pass
+U142-BB-09,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Biên,số placeholder: 1,-,'Hi {name}',{'name'},Đúng như kết quả mong đợi,Pass
+U142-BB-10,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Cận biên,"số placeholder: 2 (+ trùng, + '{}')",-,'{a} {b} {a} {}',"{'a','b'}",Đúng như kết quả mong đợi,Pass

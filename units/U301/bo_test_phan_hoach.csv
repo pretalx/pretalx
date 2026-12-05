@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U301-BB-01,U301,SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data: P1; 'availabilities' trong fields: P1,form hợp lệ (đã is_valid) với 1 khoảng availability,form.save(),"fields['availabilities'].save(speaker, data) được gọi; trả về self.speaker",Đúng như kết quả mong đợi,Pass
-U301-BB-02,U301,SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data: P2; 'availabilities' trong fields: P1,form chưa gọi is_valid (không có cleaned_data),form.save(),"Trả None, không lưu",Đúng như kết quả mong đợi,Pass
-U301-BB-03,U301,SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data: P1; 'availabilities' trong fields: P2,form hợp lệ nhưng khởi tạo không có field availabilities,form.save(),"Trả None, không lưu",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,cleaned_data,P1: có (đã validate),P2: chưa có/rỗng,không có biên số – chỉ phân hoạch
+SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,'availabilities' trong fields,P1: có,P2: không,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U301-BB-01,SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data: P1; 'availabilities' trong fields: P1,form hợp lệ (đã is_valid) với 1 khoảng availability,form.save(),"fields['availabilities'].save(speaker, data) được gọi; trả về self.speaker",Đúng như kết quả mong đợi,Pass
+U301-BB-02,SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data: P2; 'availabilities' trong fields: P1,form chưa gọi is_valid (không có cleaned_data),form.save(),"Trả None, không lưu",Đúng như kết quả mong đợi,Pass
+U301-BB-03,SpeakerAvailabilityForm.save,src/pretalx/person/interfaces/forms/profile.py,Phân hoạch,cleaned_data: P1; 'availabilities' trong fields: P2,form hợp lệ nhưng khởi tạo không có field availabilities,form.save(),"Trả None, không lưu",Đúng như kết quả mong đợi,Pass

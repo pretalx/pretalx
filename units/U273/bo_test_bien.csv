@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U273-BB-04,U273,_score_prefix,src/pretalx/common/receivers.py,Biên,name: độ dài 6 'score_',-,name='score_',Trả về 'score_',Đúng như kết quả mong đợi,Pass
-U273-BB-05,U273,_score_prefix,src/pretalx/common/receivers.py,Cận biên,name: độ dài 5 'score',-,name='score',Trả về None,Đúng như kết quả mong đợi,Pass
-U273-BB-06,U273,_score_prefix,src/pretalx/common/receivers.py,Cận biên,name: độ dài 7 'score_1',-,name='score_1',Trả về 'score_',Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U273-BB-04,_score_prefix,src/pretalx/common/receivers.py,Biên,name: độ dài 6 'score_',-,name='score_',Trả về 'score_',Đúng như kết quả mong đợi,Pass
+U273-BB-05,_score_prefix,src/pretalx/common/receivers.py,Cận biên,name: độ dài 5 'score',-,name='score',Trả về None,Đúng như kết quả mong đợi,Pass
+U273-BB-06,_score_prefix,src/pretalx/common/receivers.py,Cận biên,name: độ dài 7 'score_1',-,name='score_1',Trả về 'score_',Đúng như kết quả mong đợi,Pass

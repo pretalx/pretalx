@@ -1,4 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U239-BB-01,U239,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,Phân hoạch,user: P1; error: P1; kind: P1,"User email='a@x.org', pending_email='b@x.org'; template_name đặt sẵn","render_result(user, 'change', None)","TemplateResponse 200; context target_email='b@x.org', kind='change', error=None",Đúng như kết quả mong đợi,Pass
-U239-BB-02,U239,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,Phân hoạch,user: P1; error: P1; kind: P2,"User email='a@x.org', pending_email='b@x.org'","render_result(user, 'verify', None)","context target_email='a@x.org', kind='verify'",Đúng như kết quả mong đợi,Pass
-U239-BB-03,U239,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,Phân hoạch,user: P2; error: P2; kind: P3,-,"render_result(None, None, 'invalid')","context target_email=None, error='invalid', kind=None; status 200",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+GenericVerifyView.render_result,src/pretalx/common/views/verification.py,user,P1: đối tượng User; P2: None,-,không có biên số – chỉ phân hoạch
+GenericVerifyView.render_result,src/pretalx/common/views/verification.py,error,P1: None; P2: 'expired'/'invalid'/'pending_expired'/'already_verified',-,không có biên số – chỉ phân hoạch
+GenericVerifyView.render_result,src/pretalx/common/views/verification.py,kind,P1: KIND_CHANGE ('change'); P2: KIND_VERIFY ('verify'); P3: None,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U239-BB-01,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,Phân hoạch,user: P1; error: P1; kind: P1,"User email='a@x.org', pending_email='b@x.org'; template_name đặt sẵn","render_result(user, 'change', None)","TemplateResponse 200; context target_email='b@x.org', kind='change', error=None",Đúng như kết quả mong đợi,Pass
+U239-BB-02,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,Phân hoạch,user: P1; error: P1; kind: P2,"User email='a@x.org', pending_email='b@x.org'","render_result(user, 'verify', None)","context target_email='a@x.org', kind='verify'",Đúng như kết quả mong đợi,Pass
+U239-BB-03,GenericVerifyView.render_result,src/pretalx/common/views/verification.py,Phân hoạch,user: P2; error: P2; kind: P3,-,"render_result(None, None, 'invalid')","context target_email=None, error='invalid', kind=None; status 200",Đúng như kết quả mong đợi,Pass

@@ -1,5 +1,11 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U222-BB-01,U222,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P1; resource: P2,-,"link='https://x.org', resource=None",Không lỗi,Đúng như kết quả mong đợi,Pass
-U222-BB-02,U222,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P2; resource: P1,-,"link='', resource=<file>",Không lỗi,Đúng như kết quả mong đợi,Pass
-U222-BB-03,U222,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P1; resource: P1,-,"link='https://x.org', resource=<file>","ValidationError 'Please either provide a link or upload a file, you cannot do both!'",Đúng như kết quả mong đợi,Pass
-U222-BB-04,U222,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P2; resource: P2,-,"link=None, resource=None",ValidationError 'Please provide a link or upload a file!',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,link,P1: có; P2: rỗng/None,-,không có biên số – chỉ phân hoạch
+validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,resource (file),P1: có; P2: None,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U222-BB-01,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P1; resource: P2,-,"link='https://x.org', resource=None",Không lỗi,Đúng như kết quả mong đợi,Pass
+U222-BB-02,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P2; resource: P1,-,"link='', resource=<file>",Không lỗi,Đúng như kết quả mong đợi,Pass
+U222-BB-03,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P1; resource: P1,-,"link='https://x.org', resource=<file>","ValidationError 'Please either provide a link or upload a file, you cannot do both!'",Đúng như kết quả mong đợi,Pass
+U222-BB-04,validate_resource_link_xor_file,src/pretalx/submission/validators/resource.py,Phân hoạch,link: P2; resource: P2,-,"link=None, resource=None",ValidationError 'Please provide a link or upload a file!',Đúng như kết quả mong đợi,Pass

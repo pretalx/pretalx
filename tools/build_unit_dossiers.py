@@ -149,6 +149,7 @@ def _build_html_report(records: list[dict], out_path: Path) -> None:
             f"<td class='num'>{r['wb_tc_count']}</td>"
             f"<td>"
             f"{' · '.join(suite_links)}<br>"
+            f"<a href='../units/{uid}/bo_test_phan_hoach.md'>Bảng PH</a> · "
             f"<a href='../units/{uid}/prompt_dac_ta.md'>Prompt ĐT</a> · "
             f"<a href='../units/{uid}/prompt_hop_den.md'>Prompt BB</a> · "
             f"<a href='../units/{uid}/prompt_hop_trang.md'>Prompt WB</a> · "
@@ -287,14 +288,16 @@ def main() -> int:
             wb_cases_by_uid[row["Mã unit"].strip()].append(row)
 
     bb_cases_by_uid: dict[str, list[dict]] = defaultdict(list)
-    bb_tc_fields: list[str] = []
     for f in sorted((REPORTS_DIR / "blackbox" / "theo_lo" / "testcase").glob("*.csv")):
         with f.open(encoding="utf-8-sig", newline="") as fh:
-            reader = csv.DictReader(fh)
-            if not bb_tc_fields:
-                bb_tc_fields = list(reader.fieldnames or [])
-            for row in reader:
+            for row in csv.DictReader(fh):
                 bb_cases_by_uid[row["uid"].strip()].append(row)
+
+    ph_table_by_uid: dict[str, list[dict]] = defaultdict(list)
+    for f in sorted((REPORTS_DIR / "blackbox" / "theo_lo" / "phan_hoach").glob("*.csv")):
+        with f.open(encoding="utf-8-sig", newline="") as fh:
+            for row in csv.DictReader(fh):
+                ph_table_by_uid[row["uid"].strip()].append(row)
 
     tpl_spec = _extract_master_template(PROMPTS_DIR / "01_prompt_dac_ta_unit.md")
     tpl_bb = _extract_master_template(PROMPTS_DIR / "02_prompt_hop_den.md")
@@ -404,33 +407,115 @@ def main() -> int:
         )
         (u_dir / "prompt_hop_trang.md").write_text(p_wb, encoding="utf-8")
 
-        # 4. Per-unit CSVs split by test suite (Phân hoạch / Biên & Cận biên / C2)
+        # 4. Per-unit CSVs & Markdown split by test suite (Phân hoạch / Biên / C2)
         for old_name in ("blackbox_cases.csv", "whitebox_cases.csv", "bo_test_can_bien.csv"):
             old_path = u_dir / old_name
             if old_path.is_file():
                 old_path.unlink()
 
         bb_cases = bb_cases_by_uid.get(uid, [])
+        ph_rows = ph_table_by_uid.get(uid, [])
         ph_cases = [r for r in bb_cases if r["ky_thuat"] == "Phân hoạch"]
         bi_cases = [r for r in bb_cases if r["ky_thuat"] in ("Biên", "Cận biên")]
 
-        for csv_name, subset in (
-            ("bo_test_phan_hoach.csv", ph_cases),
-            ("bo_test_bien.csv", bi_cases),
-        ):
-            csv_path = u_dir / csv_name
-            if subset:
-                with csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
-                    w = csv.DictWriter(fh, fieldnames=bb_tc_fields)
-                    w.writeheader()
-                    w.writerows(subset)
-            elif csv_path.is_file():
-                csv_path.unlink()
+        ph_head = [
+            "Unit", "Source File", "Input Variable",
+            "Valid Partitions", "Invalid Partitions", "Selected Boundaries",
+        ]
+        bb_head = [
+            "Test Case ID", "Unit", "Source File", "Technique",
+            "Partition / Boundary", "Precondition", "Input",
+            "Expected Output (EO)", "Actual Output", "Result",
+        ]
+        wb_head = [
+            "Test Case ID", "Unit ID", "Unit", "Test File", "Test",
+            "Covered Targets", "Input", "Expected Output (EO)", "Result",
+        ]
 
+        def _bb_row_vals(r: dict) -> list[str]:
+            return [
+                r.get("ma_tc", ""), r.get("unit", ""), r.get("source_file", ""),
+                r.get("ky_thuat", ""), r.get("lop_hoac_bien", ""),
+                r.get("tien_dieu_kien", ""), r.get("dau_vao", ""),
+                r.get("ket_qua_mong_doi", ""), r.get("ket_qua_thuc_te", ""),
+                r.get("pass_fail", ""),
+            ]
+
+        def _md_esc(val: str) -> str:
+            return (val or "").replace("|", "¦").replace("\n", " ")
+
+        # bo_test_phan_hoach.csv: Bảng phân hoạch ở trên + Test cases Phân hoạch ngay bên dưới
+        with (u_dir / "bo_test_phan_hoach.csv").open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ==="])
+            w.writerow(ph_head)
+            for r in ph_rows:
+                w.writerow([
+                    r.get("unit", ""), r.get("source_file", ""), r.get("bien_dau_vao", ""),
+                    r.get("lop_hop_le", ""), r.get("lop_khong_hop_le", ""),
+                    r.get("gia_tri_bien_chon", ""),
+                ])
+            w.writerow([])
+            w.writerow(["=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ==="])
+            w.writerow(bb_head)
+            for r in ph_cases:
+                w.writerow(_bb_row_vals(r))
+
+        # bo_test_phan_hoach.md: hiển thị trực quan trên GitHub gồm cả 2 bảng
+        md_lines = [
+            f"# {uid} · `{unit.name}` — Bộ test Phân hoạch (Equivalence Partitioning)",
+            "",
+            f"- Source File: `{unit.source_file}` (dòng {unit.def_line}–{unit.end})",
+            f"- Test File: `{suite_files['phan_hoach'] or ''}`",
+            "",
+            "## 1. Bảng Phân hoạch (Equivalence Partitioning)",
+            "",
+            "| Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |",
+            "|---|---|---|---|",
+        ]
+        for r in ph_rows:
+            md_lines.append(
+                f"| {_md_esc(r.get('bien_dau_vao', ''))} | {_md_esc(r.get('lop_hop_le', ''))} "
+                f"| {_md_esc(r.get('lop_khong_hop_le', ''))} | {_md_esc(r.get('gia_tri_bien_chon', ''))} |"
+            )
+        md_lines += [
+            "",
+            "## 2. Bảng Test Case Phân hoạch",
+            "",
+            "| Test Case ID | Partition | Precondition | Input | Expected Output (EO) | Actual Output | Result |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for r in ph_cases:
+            md_lines.append(
+                f"| {_md_esc(r.get('ma_tc', ''))} | {_md_esc(r.get('lop_hoac_bien', ''))} "
+                f"| {_md_esc(r.get('tien_dieu_kien', ''))} | {_md_esc(r.get('dau_vao', ''))} "
+                f"| {_md_esc(r.get('ket_qua_mong_doi', ''))} | {_md_esc(r.get('ket_qua_thuc_te', ''))} "
+                f"| {_md_esc(r.get('pass_fail', ''))} |"
+            )
+        (u_dir / "bo_test_phan_hoach.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+        # bo_test_bien.csv (Biên + Cận biên)
+        bi_csv_path = u_dir / "bo_test_bien.csv"
+        if bi_cases:
+            with bi_csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(bb_head)
+                for r in bi_cases:
+                    w.writerow(_bb_row_vals(r))
+        elif bi_csv_path.is_file():
+            bi_csv_path.unlink()
+
+        # bo_test_c2.csv
         with (u_dir / "bo_test_c2.csv").open("w", encoding="utf-8-sig", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=wb_tc_fields)
-            w.writeheader()
-            w.writerows(wb_cases)
+            w = csv.writer(fh)
+            w.writerow(wb_head)
+            for r in wb_cases:
+                w.writerow([
+                    r.get("Mã TC", ""), r.get("Mã unit", ""), r.get("Unit", ""),
+                    r.get("File test", ""), r.get("Test", ""),
+                    r.get("Mục tiêu được phủ", ""), r.get("Đầu vào", ""),
+                    r.get("Kết quả mong đợi", ""), r.get("Kết quả thực tế", ""),
+                ])
 
         # Script chạy đủ 3 bộ test của riêng unit
         run_cmds = []

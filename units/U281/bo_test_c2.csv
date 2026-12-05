@@ -1,4 +1,4 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U281-WB-01,U281,_is_samesite_referer,test_U281_is_samesite_referer.py,test_is_samesite_referer_branches[/relative/path-False],L19→L22 (Sai); L25→L26 (Đúng),referer='/relative/path',expected=False | assert _is_samesite_referer(request) is expected,Pass
 U281-WB-02,U281,_is_samesite_referer,test_U281_is_samesite_referer.py,test_is_samesite_referer_branches[None-False],L19→L20 (Đúng),referer=None,expected=False | assert _is_samesite_referer(request) is expected,Pass
 U281-WB-03,U281,_is_samesite_referer,test_U281_is_samesite_referer.py,test_is_samesite_referer_branches[http://evil.example/other/-False],L19→L22 (Sai); L25→L28 (Sai),referer='http://evil.example/other/',expected=False | assert _is_samesite_referer(request) is expected,Pass

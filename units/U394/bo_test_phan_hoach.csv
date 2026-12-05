@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U394-BB-01,U394,ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,Phân hoạch,value: P1; resource: P1,S1 có link resource active; S2 chỉ có resource không active,value=True,Trả về {S1},Đúng như kết quả mong đợi,Pass
-U394-BB-02,U394,ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,Phân hoạch,value: P2; resource: P2,S1 có link resource active; S2 chỉ có resource không active,value=False,Trả về {S2},Đúng như kết quả mong đợi,Pass
-U394-BB-03,U394,ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,Phân hoạch,value: P2; resource: P3,S1 có link resource active; S3 không có resource,value=False,Trả về {S3},Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,value,P1: truthy (có resource active); P2: falsy (không có),-,không có biên số – chỉ phân hoạch
+ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,resource của submission,P1: có resource active; P2: chỉ resource không active; P3: không có,-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U394-BB-01,ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,Phân hoạch,value: P1; resource: P1,S1 có link resource active; S2 chỉ có resource không active,value=True,Trả về {S1},Đúng như kết quả mong đợi,Pass
+U394-BB-02,ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,Phân hoạch,value: P2; resource: P2,S1 có link resource active; S2 chỉ có resource không active,value=False,Trả về {S2},Đúng như kết quả mong đợi,Pass
+U394-BB-03,ResourcesFilter.filter,src/pretalx/submission/interfaces/filters.py,Phân hoạch,value: P2; resource: P3,S1 có link resource active; S3 không có resource,value=False,Trả về {S3},Đúng như kết quả mong đợi,Pass

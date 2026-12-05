@@ -1,4 +1,10 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U298-BB-01,U298,set_verification_state,src/pretalx/person/domain/verification.py,Phân hoạch,state: P1; state hiện tại == state: P1,user UNVERIFIED,"set_verification_state(user, VERIFIED, actor=admin)",user.email_verification_state==VERIFIED lưu DB (update_fields); log 'pretalx.user.email.verification.set' orga=True data {'state': VERIFIED},Đúng như kết quả mong đợi,Pass
-U298-BB-02,U298,set_verification_state,src/pretalx/person/domain/verification.py,Phân hoạch,state: P2; state hiện tại == state: P2,user UNVERIFIED,"set_verification_state(user, UNVERIFIED, actor=admin)","Trả None, không save, không log",Đúng như kết quả mong đợi,Pass
-U298-BB-03,U298,set_verification_state,src/pretalx/person/domain/verification.py,Phân hoạch,state: P3,-,state='pending',ValueError 'Administrators may only set accounts to verified or unverified',Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+set_verification_state,src/pretalx/person/domain/verification.py,state,P1: VERIFIED; P2: UNVERIFIED,P3: giá trị khác (vd PENDING),không có biên số – chỉ phân hoạch
+set_verification_state,src/pretalx/person/domain/verification.py,state hiện tại == state,P1: khác (đổi); P2: bằng (no-op),-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U298-BB-01,set_verification_state,src/pretalx/person/domain/verification.py,Phân hoạch,state: P1; state hiện tại == state: P1,user UNVERIFIED,"set_verification_state(user, VERIFIED, actor=admin)",user.email_verification_state==VERIFIED lưu DB (update_fields); log 'pretalx.user.email.verification.set' orga=True data {'state': VERIFIED},Đúng như kết quả mong đợi,Pass
+U298-BB-02,set_verification_state,src/pretalx/person/domain/verification.py,Phân hoạch,state: P2; state hiện tại == state: P2,user UNVERIFIED,"set_verification_state(user, UNVERIFIED, actor=admin)","Trả None, không save, không log",Đúng như kết quả mong đợi,Pass
+U298-BB-03,set_verification_state,src/pretalx/person/domain/verification.py,Phân hoạch,state: P3,-,state='pending',ValueError 'Administrators may only set accounts to verified or unverified',Đúng như kết quả mong đợi,Pass

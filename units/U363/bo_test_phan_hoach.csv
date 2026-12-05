@@ -1,3 +1,8 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U363-BB-01,U363,TrackTable.__init__,src/pretalx/orga/tables/cfp.py,Phân hoạch,event.get_feature_flag('attendee_signup'): P1,event feature_flags attendee_signup=True; trước đó đã tạo 1 TrackTable với flag False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' không có trong table.exclude (Meta.exclude của lớp không bị mutate); table.exclude là list,Đúng như kết quả mong đợi,Pass
-U363-BB-02,U363,TrackTable.__init__,src/pretalx/orga/tables/cfp.py,Phân hoạch,event.get_feature_flag('attendee_signup'): P2,attendee_signup=False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' có trong table.exclude,Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TrackTable.__init__,src/pretalx/orga/tables/cfp.py,event.get_feature_flag('attendee_signup'),P1: True -> không thêm exclude; P2: False -> thêm 'attendee_signup_required',-,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U363-BB-01,TrackTable.__init__,src/pretalx/orga/tables/cfp.py,Phân hoạch,event.get_feature_flag('attendee_signup'): P1,event feature_flags attendee_signup=True; trước đó đã tạo 1 TrackTable với flag False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' không có trong table.exclude (Meta.exclude của lớp không bị mutate); table.exclude là list,Đúng như kết quả mong đợi,Pass
+U363-BB-02,TrackTable.__init__,src/pretalx/orga/tables/cfp.py,Phân hoạch,event.get_feature_flag('attendee_signup'): P2,attendee_signup=False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' có trong table.exclude,Đúng như kết quả mong đợi,Pass

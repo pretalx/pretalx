@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U214-BB-06,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Biên,order: 1 phần tử,orga có quyền,"POST ?target=sessions, order='7'","reorder_questions với [(0,7)]",Đúng như kết quả mong đợi,Pass
-U214-BB-07,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Cận biên,order: 0 phần tử (''),orga có quyền,"POST ?target=speakers, order=''",Không gọi reorder_questions; trả về list (200),Đúng như kết quả mong đợi,Pass
-U214-BB-08,U214,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Cận biên,order: dấu phẩy thừa,orga có quyền,"POST ?target=sessions, order='1,2,'",HttpResponseBadRequest 400 (phần tử rỗng không phải số),Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U214-BB-06,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Biên,order: 1 phần tử,orga có quyền,"POST ?target=sessions, order='7'","reorder_questions với [(0,7)]",Đúng như kết quả mong đợi,Pass
+U214-BB-07,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Cận biên,order: 0 phần tử (''),orga có quyền,"POST ?target=speakers, order=''",Không gọi reorder_questions; trả về list (200),Đúng như kết quả mong đợi,Pass
+U214-BB-08,QuestionView.order_handler,src/pretalx/orga/views/cfp.py,Cận biên,order: dấu phẩy thừa,orga có quyền,"POST ?target=sessions, order='1,2,'",HttpResponseBadRequest 400 (phần tử rỗng không phải số),Đúng như kết quả mong đợi,Pass

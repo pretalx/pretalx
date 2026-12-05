@@ -1,3 +1,9 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U372-BB-01,U372,EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,Phân hoạch,request.method: P2; ReviewScoreCategory theo event: P1,"event demo có 2 category, không event khác có category",GET trang review settings,formset.is_bound False; prefix 'scores'; len(formset.forms)==2 (extra=0); can_delete True,Đúng như kết quả mong đợi,Pass
-U372-BB-02,U372,EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,Phân hoạch,request.method: P1; ReviewScoreCategory theo event: P2,event demo có 1 category c1; event khác có 1 category c9,"POST scores-TOTAL_FORMS=1, scores-INITIAL_FORMS=1, ...","formset.is_bound True; formset.data là request.POST; queryset chỉ chứa c1, không chứa c9",Đúng như kết quả mong đợi,Pass
+﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,request.method,P1: 'POST' -> formset bound với request.POST; P2: khác (GET) -> unbound,-,không có biên số – chỉ phân hoạch
+EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,ReviewScoreCategory theo event,P1: category của event hiện tại; P2: category của event khác -> loại,-,"số category: 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U372-BB-01,EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,Phân hoạch,request.method: P2; ReviewScoreCategory theo event: P1,"event demo có 2 category, không event khác có category",GET trang review settings,formset.is_bound False; prefix 'scores'; len(formset.forms)==2 (extra=0); can_delete True,Đúng như kết quả mong đợi,Pass
+U372-BB-02,EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,Phân hoạch,request.method: P1; ReviewScoreCategory theo event: P2,event demo có 1 category c1; event khác có 1 category c9,"POST scores-TOTAL_FORMS=1, scores-INITIAL_FORMS=1, ...","formset.is_bound True; formset.data là request.POST; queryset chỉ chứa c1, không chứa c9",Đúng như kết quả mong đợi,Pass

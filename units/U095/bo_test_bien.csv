@@ -1,5 +1,5 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U095-BB-06,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Biên,len 0,-,"text='', state=2",2 (giữ nguyên),Đúng như kết quả mong đợi,Pass
-U095-BB-07,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Biên,len 1: '`' từ TEXT,-,"text='`', state=0",2 (CODE),Đúng như kết quả mong đợi,Pass
-U095-BB-08,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Cận biên,len 2: '](' ,-,"text='](', state=0",1 (LINK_TARGET),Đúng như kết quả mong đợi,Pass
-U095-BB-09,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Cận biên,'(' ở index 0,-,"text='(', state=0",0 (index=0 không xét ký tự trước),Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U095-BB-06,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Biên,len 0,-,"text='', state=2",2 (giữ nguyên),Đúng như kết quả mong đợi,Pass
+U095-BB-07,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Biên,len 1: '`' từ TEXT,-,"text='`', state=0",2 (CODE),Đúng như kết quả mong đợi,Pass
+U095-BB-08,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Cận biên,len 2: '](' ,-,"text='](', state=0",1 (LINK_TARGET),Đúng như kết quả mong đợi,Pass
+U095-BB-09,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Cận biên,'(' ở index 0,-,"text='(', state=0",0 (index=0 không xét ký tự trước),Đúng như kết quả mong đợi,Pass

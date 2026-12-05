@@ -1,4 +1,4 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U368-BB-04,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Biên,time: now-1d,mock now cố định; pw_reset_time = now-1 ngày đúng,GET /orga/reset/abc,"Hợp lệ (gte): 200, self.user==u",Đúng như kết quả mong đợi,Pass
-U368-BB-05,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Cận biên,time: now-1d+1s,pw_reset_time = now-1d+1s,GET /orga/reset/abc,Hợp lệ: 200,Đúng như kết quả mong đợi,Pass
-U368-BB-06,U368,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Cận biên,time: now-1d-1s,pw_reset_time = now-1d-1s,GET /orga/reset/abc,messages.error phrases.cfp.auth_reset_fail; redirect tới orga:auth.reset,Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U368-BB-04,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Biên,time: now-1d,mock now cố định; pw_reset_time = now-1 ngày đúng,GET /orga/reset/abc,"Hợp lệ (gte): 200, self.user==u",Đúng như kết quả mong đợi,Pass
+U368-BB-05,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Cận biên,time: now-1d+1s,pw_reset_time = now-1d+1s,GET /orga/reset/abc,Hợp lệ: 200,Đúng như kết quả mong đợi,Pass
+U368-BB-06,RecoverView.dispatch,src/pretalx/orga/views/auth.py,Cận biên,time: now-1d-1s,pw_reset_time = now-1d-1s,GET /orga/reset/abc,messages.error phrases.cfp.auth_reset_fail; redirect tới orga:auth.reset,Đúng như kết quả mong đợi,Pass

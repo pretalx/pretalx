@@ -1,3 +1,3 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
 U259-WB-01,U259,TalkSlotOrgaSerializer.validate_description,test_U259_TalkSlotOrgaSerializer_validate_description.py,test_talk_slot_orga_serializer_validate_description_allows_break_slot[None],L137→L141 (Sai),instance=None,"assert serializer.validate_description(""Coffee break"") == ""Coffee break""",Pass
 U259-WB-02,U259,TalkSlotOrgaSerializer.validate_description,test_U259_TalkSlotOrgaSerializer_validate_description.py,test_talk_slot_orga_serializer_validate_description_rejects_submission_slot,L137→L138 (Đúng),Kịch bản dựng trong test: talk slot orga serializer validate description rejects submission slot,"assert ""no submission associated with the slot"" in str(exc_info.value); ném ValidationError",Pass

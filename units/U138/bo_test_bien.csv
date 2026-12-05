@@ -1,3 +1,3 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U138-BB-03,U138,PretalxTable.as_values,src/pretalx/common/tables/table.py,Biên,số dòng: P1 – 0 dòng,"bảng rỗng, export_columns [title, state]",list(table.as_values()),"[['ID', 'Title', 'State']] (chỉ header)",Đúng như kết quả mong đợi,Pass
-U138-BB-04,U138,PretalxTable.as_values,src/pretalx/common/tables/table.py,Cận biên,"dòng: 1, code:P1","1 submission code='ABC', title='T'",list(as_values()),"[[header], ['ABC', 'T', <state>]]",Đúng như kết quả mong đợi,Pass
+﻿Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+U138-BB-03,PretalxTable.as_values,src/pretalx/common/tables/table.py,Biên,số dòng: P1 – 0 dòng,"bảng rỗng, export_columns [title, state]",list(table.as_values()),"[['ID', 'Title', 'State']] (chỉ header)",Đúng như kết quả mong đợi,Pass
+U138-BB-04,PretalxTable.as_values,src/pretalx/common/tables/table.py,Cận biên,"dòng: 1, code:P1","1 submission code='ABC', title='T'",list(as_values()),"[[header], ['ABC', 'T', <state>]]",Đúng như kết quả mong đợi,Pass
