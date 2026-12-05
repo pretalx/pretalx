@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `ExportDownloadMixin.get_async_download_filename`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/exports.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_exports.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U375_ExportDownloadMixin_get_async_download_filename.py, kiemthu_tests/Unit/bo_test_bien/test_U375_ExportDownloadMixin_get_async_download_filename.py, kiemthu_tests/Unit/bo_test_can_bien/test_U375_ExportDownloadMixin_get_async_download_filename.py`
 
 ```markdown
 ### U375 `ExportDownloadMixin.get_async_download_filename`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U375-BB-01` | `ExportDownloadMixin.get_async_download_filename` | `src/pretalx/orga/views/exports.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_exports.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U375_ExportDownloadMixin_get_async_download_filename.py, kiemthu_tests/Unit/bo_test_bien/test_U375_ExportDownloadMixin_get_async_download_filename.py, kiemthu_tests/Unit/bo_test_can_bien/test_U375_ExportDownloadMixin_get_async_download_filename.py`.
 
 ---
 

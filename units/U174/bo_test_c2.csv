@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U174-WB-01,U174,merged_speaker_availabilities,test_U174_merged_speaker_availabilities.py,test_merged_speaker_availabilities_handles_zero_one_and_multiple_speakers,L32→L33 (lặp); L32→L35 (thoát vòng lặp); L41→L42 (lặp); L41→L53 (thoát vòng lặp); L47→L48 (Đúng); L47→L49 (Sai); L49→L50 (Đúng); L49→L52 (Sai),Kịch bản dựng trong test: handles zero one and multiple speakers,"assert result == { 10: [], 11: [""union"", a1], 12: [""intersection"", [a1], [a2, a3]], }",Pass

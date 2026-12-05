@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_models_cfp_units.py::test_cfp_tag_limits_falls_back_to_default_fields' `
-    'Unit/whitebox/test_submission_models_cfp_units.py::test_cfp_tag_limits_uses_configured_tags_field'
+    'Unit/bo_test_c2/test_U396_CfP_tag_limits.py::test_cfp_tag_limits_falls_back_to_default_fields' `
+    'Unit/bo_test_c2/test_U396_CfP_tag_limits.py::test_cfp_tag_limits_uses_configured_tags_field'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U396 $data
 } finally {
     Pop-Location

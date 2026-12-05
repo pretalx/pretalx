@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `widget_data`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/agenda/views/widget.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U085_widget_data.py`
 
 ```markdown
 ### U085 `widget_data`
@@ -121,7 +121,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U085-BB-01` | `widget_data` | `src/pretalx/agenda/views/widget.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U085_widget_data.py`.
 
 ---
 

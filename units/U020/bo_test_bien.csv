@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U020-BB-06,U020,draw_grid_for_day,src/pretalx/agenda/views/ascii.py,Biên,số talk trong day['rooms']: P2 (biên số talk=0),"day={'rooms':[{'name':'A','talks':[]}]}",draw_grid_for_day(day),Trả về None,Đúng như kết quả mong đợi,Pass
+U020-BB-07,U020,draw_grid_for_day,src/pretalx/agenda/views/ascii.py,Biên,khoảng thời gian global_end-global_start (bước 5 phút): P1 (biên khoảng thời gian=0 phút),"first_start=last_end=10:00, 1 talk 10:00-10:00",col_width=20,Header + 1 dòng thời gian bắt đầu '10:00 --',Đúng như kết quả mong đợi,Pass

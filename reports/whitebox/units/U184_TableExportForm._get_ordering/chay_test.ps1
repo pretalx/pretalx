@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_ordering_sources[initial-expected3]' `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_ordering_sources[bound-expected0]' `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_ordering_sources[instance-expected1]'
+    'Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py::test_table_export_form_get_ordering_sources[initial-expected3]' `
+    'Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py::test_table_export_form_get_ordering_sources[bound-expected0]' `
+    'Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py::test_table_export_form_get_ordering_sources[instance-expected1]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U184 $data
 } finally {
     Pop-Location

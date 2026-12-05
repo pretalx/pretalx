@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_speaker_units.py) |
+| File test | [`test_U379_SpeakerInvite_get_object.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U379_SpeakerInvite_get_object.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -57,8 +57,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U379-WB-01: `Unit/whitebox/test_orga_views_speaker_units.py::test_speaker_invite_get_object_raises_404_when_user_exists`
-- U379-WB-02: `Unit/whitebox/test_orga_views_speaker_units.py::test_speaker_invite_get_object_returns_speaker_without_user`
+- U379-WB-01: `Unit/bo_test_c2/test_U379_SpeakerInvite_get_object.py::test_speaker_invite_get_object_raises_404_when_user_exists`
+- U379-WB-02: `Unit/bo_test_c2/test_U379_SpeakerInvite_get_object.py::test_speaker_invite_get_object_returns_speaker_without_user`
 
 ## 5. Chạy lại
 

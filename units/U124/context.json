@@ -36,11 +36,11 @@
     "sum"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_question.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U124_QuestionOrgaForm__get_pending_option_count.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U124_QuestionOrgaForm__get_pending_option_count.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U124_QuestionOrgaForm__get_pending_option_count.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U124_QuestionOrgaForm__get_pending_option_count.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U124_QuestionOrgaForm._get_pending_option_count"
 }

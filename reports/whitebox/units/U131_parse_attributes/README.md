@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 15 − 12 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 4 |
-| File test | [`test_common_components_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_components_units.py) |
+| File test | [`test_U131_parse_attributes.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U131_parse_attributes.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -81,13 +81,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L95→L113 (thoát vòng lặp) | U131-WB-01 |
-| 2 | L95→L96 (lặp) | U131-WB-02, U131-WB-03, U131-WB-01, U131-WB-04 |
-| 3 | L97→L101 (Sai) | U131-WB-02, U131-WB-01, U131-WB-04 |
+| 2 | L95→L96 (lặp) | U131-WB-01, U131-WB-03, U131-WB-04, U131-WB-02 |
+| 3 | L97→L101 (Sai) | U131-WB-01, U131-WB-04, U131-WB-02 |
 | 4 | L97→L98 (Đúng) | U131-WB-03 |
 | 5 | L101→L102 (Đúng) | U131-WB-04 |
-| 6 | L101→L108 (Sai) | U131-WB-02, U131-WB-01 |
+| 6 | L101→L108 (Sai) | U131-WB-01, U131-WB-02 |
 | 7 | L108→L109 (Đúng) | U131-WB-02 |
-| 8 | L108→L112 (Sai) | U131-WB-02, U131-WB-01 |
+| 8 | L108→L112 (Sai) | U131-WB-01, U131-WB-02 |
 
 ## 4. Test case
 
@@ -100,10 +100,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U131-WB-01: `Unit/whitebox/test_common_components_units.py::test_parse_attributes_empty_and_valid_pairs`
-- U131-WB-02: `Unit/whitebox/test_common_components_units.py::test_parse_attributes_rejects_duplicate_attribute`
-- U131-WB-03: `Unit/whitebox/test_common_components_units.py::test_parse_attributes_rejects_malformed_pair[card title=]`
-- U131-WB-04: `Unit/whitebox/test_common_components_units.py::test_parse_attributes_rejects_unknown_attribute_with_and_without_slots`
+- U131-WB-01: `Unit/bo_test_c2/test_U131_parse_attributes.py::test_parse_attributes_empty_and_valid_pairs`
+- U131-WB-02: `Unit/bo_test_c2/test_U131_parse_attributes.py::test_parse_attributes_rejects_duplicate_attribute`
+- U131-WB-03: `Unit/bo_test_c2/test_U131_parse_attributes.py::test_parse_attributes_rejects_malformed_pair[card title=]`
+- U131-WB-04: `Unit/bo_test_c2/test_U131_parse_attributes.py::test_parse_attributes_rejects_unknown_attribute_with_and_without_slots`
 
 ## 5. Chạy lại
 

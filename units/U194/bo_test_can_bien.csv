@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U194-BB-08,U194,update_review_phase,src/pretalx/submission/domain/review.py,Cận biên,phase.end: now-1s (P3),"now=T; A active end=T-1s; B start=T, end=None",event,"A.is_active=False lưu; B được activate (is_active=True, log '.activate'); trả về B",Đúng như kết quả mong đợi,Pass
+U194-BB-09,U194,update_review_phase,src/pretalx/submission/domain/review.py,Cận biên,phase.end: now+1s (P2),now=T; A active end=T+1s,event,Trả về A,Đúng như kết quả mong đợi,Pass
+U194-BB-10,U194,update_review_phase,src/pretalx/submission/domain/review.py,Cận biên,phase.start: now+1s (P3),không phase active; B start=T+1s,event,Không activate; trả về None,Đúng như kết quả mong đợi,Pass
+U194-BB-11,U194,update_review_phase,src/pretalx/submission/domain/review.py,Cận biên,phase.start: now-1s (P2),"không phase active; B start=T-1s, end=T+1 ngày",event,activate B; trả về B,Đúng như kết quả mong đợi,Pass

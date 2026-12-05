@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U166-BB-05,U166,ReviewAssignmentForm.__init__,src/pretalx/orga/forms/review.py,Biên,reviewers: 0 phần tử (P2),event có 2 reviewer,"ReviewAssignmentForm(event=demo, reviewers=User.objects.none())",form.reviewers rỗng (không fallback về event.reviewers vì không phải None),Đúng như kết quả mong đợi,Pass

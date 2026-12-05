@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U188-BB-01,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Phân hoạch,value: P2; value['signup_domains']: P1,-,value={},Không lỗi,Đúng như kết quả mong đợi,Pass
+U188-BB-02,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Phân hoạch,value: P2; value['signup_domains']: P2,-,"value={'signup_domains':['example.org','conf.example.com']}",Không lỗi,Đúng như kết quả mong đợi,Pass
+U188-BB-03,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Phân hoạch,value: P1,-,value=None,"Return None, không lỗi",Đúng như kết quả mong đợi,Pass
+U188-BB-04,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Phân hoạch,value: P3,-,value=['a.com'],ValidationError 'Attendee signup settings must be a dictionary.' code='not_dict',Đúng như kết quả mong đợi,Pass
+U188-BB-05,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Phân hoạch,value: P2; value['signup_domains']: P3,-,value={'signup_domains':'example.org'},ValidationError 'signup_domains must be a list of domain strings.' code='domains_not_list',Đúng như kết quả mong đợi,Pass
+U188-BB-06,U188,validate_attendee_signup_settings,src/pretalx/event/validators/event.py,Phân hoạch,value: P2; value['signup_domains']: P4,-,value={'signup_domains':['not a domain']},ValidationError từ validate_domain_name ('Enter a valid domain name.'),Đúng như kết quả mong đợi,Pass

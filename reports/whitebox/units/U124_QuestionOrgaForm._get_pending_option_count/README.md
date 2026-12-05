@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_submission_forms_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py) |
+| File test | [`test_U124_QuestionOrgaForm__get_pending_option_count.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U124_QuestionOrgaForm__get_pending_option_count.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -63,7 +63,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L486→L487 (Đúng) | U124-WB-01, U124-WB-03 |
+| 1 | L486→L487 (Đúng) | U124-WB-03, U124-WB-01 |
 | 2 | L486→L490 (Sai) | U124-WB-02, U124-WB-04 |
 | 3 | L487→L488 (Đúng) | U124-WB-01 |
 | 4 | L487→L489 (Sai) | U124-WB-03 |
@@ -77,14 +77,14 @@ flowchart TD
 | U124-WB-01 | pk=1; existing_count=3; cleaned_data={'options': ['a', 'b'], 'options_replace': True}; formset=None | expected=2 ¦ assert form._get_pending_option_count() == expected | L486→L487 (Đúng); L487→L488 (Đúng) | Pass |
 | U124-WB-02 | pk=1; existing_count=4; cleaned_data={}; formset=None | expected=4 ¦ assert form._get_pending_option_count() == expected | L486→L490 (Sai); L490→L491 (Đúng) | Pass |
 | U124-WB-03 | pk=1; existing_count=3; cleaned_data={'options': ['a', 'b'], 'options_replace': False}; formset=None | expected=5 ¦ assert form._get_pending_option_count() == expected | L486→L487 (Đúng); L487→L489 (Sai) | Pass |
-| U124-WB-04 | pk=1; existing_count=4; cleaned_data={}; formset=namespace(is_valid=<function <lambda> at 0x000001898B322020>, cleaned_data=[{'a… | expected=1 ¦ assert form._get_pending_option_count() == expected | L486→L490 (Sai); L490→L492 (Sai) | Pass |
+| U124-WB-04 | pk=1; existing_count=4; cleaned_data={}; formset=namespace(is_valid=<function <lambda> at 0x00000259305344A0>, cleaned_data=[{'a… | expected=1 ¦ assert form._get_pending_option_count() == expected | L486→L490 (Sai); L490→L492 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U124-WB-01: `Unit/whitebox/test_submission_forms_question_units.py::test_question_orga_form_get_pending_option_count[1-3-cleaned_data0-None-2]`
-- U124-WB-02: `Unit/whitebox/test_submission_forms_question_units.py::test_question_orga_form_get_pending_option_count[1-4-cleaned_data3-None-4]`
-- U124-WB-03: `Unit/whitebox/test_submission_forms_question_units.py::test_question_orga_form_get_pending_option_count[1-3-cleaned_data1-None-5]`
-- U124-WB-04: `Unit/whitebox/test_submission_forms_question_units.py::test_question_orga_form_get_pending_option_count[1-4-cleaned_data5-formset5-1]`
+- U124-WB-01: `Unit/bo_test_c2/test_U124_QuestionOrgaForm__get_pending_option_count.py::test_question_orga_form_get_pending_option_count[1-3-cleaned_data0-None-2]`
+- U124-WB-02: `Unit/bo_test_c2/test_U124_QuestionOrgaForm__get_pending_option_count.py::test_question_orga_form_get_pending_option_count[1-4-cleaned_data3-None-4]`
+- U124-WB-03: `Unit/bo_test_c2/test_U124_QuestionOrgaForm__get_pending_option_count.py::test_question_orga_form_get_pending_option_count[1-3-cleaned_data1-None-5]`
+- U124-WB-04: `Unit/bo_test_c2/test_U124_QuestionOrgaForm__get_pending_option_count.py::test_question_orga_form_get_pending_option_count[1-4-cleaned_data5-formset5-1]`
 
 ## 5. Chạy lại
 

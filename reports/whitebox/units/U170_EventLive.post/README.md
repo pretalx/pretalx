@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 15 − 12 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 4 |
-| File test | [`test_orga_views_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_event_units.py) |
+| File test | [`test_U170_EventLive_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U170_EventLive_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -103,10 +103,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U170-WB-01: `Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_activate_success_with_extra_messages`
-- U170-WB-02: `Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_deactivate_already_hidden`
-- U170-WB-03: `Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_activate_already_public`
-- U170-WB-04: `Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_deactivate_public_event`
+- U170-WB-01: `Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_activate_success_with_extra_messages`
+- U170-WB-02: `Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_deactivate_already_hidden`
+- U170-WB-03: `Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_activate_already_public`
+- U170-WB-04: `Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_deactivate_public_event`
 
 ## 5. Chạy lại
 

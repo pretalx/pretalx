@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `build_slot_vevent`
 - Lô phân hệ: `api_schedule`
 - Tệp nguồn: `src/pretalx/schedule/domain/ical.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_domain_ical.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U175_build_slot_vevent.py`
 
 ```markdown
 ### U175 `build_slot_vevent`
@@ -110,7 +110,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U175-BB-01` | `build_slot_vevent` | `src/pretalx/schedule/domain/ical.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_domain_ical.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U175_build_slot_vevent.py`.
 
 ---
 

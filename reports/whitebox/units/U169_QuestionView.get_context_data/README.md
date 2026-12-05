@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 16 − 12 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 4 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U169_QuestionView_get_context_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U169_QuestionView_get_context_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -90,13 +90,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L386→L387 (Đúng) | U169-WB-03, U169-WB-02 |
-| 2 | L386→L389 (Sai) | U169-WB-04, U169-WB-01 |
+| 2 | L386→L389 (Sai) | U169-WB-01, U169-WB-04 |
 | 3 | L389→L390 (Đúng) | U169-WB-03, U169-WB-02 |
-| 4 | L389→L397 (Sai) | U169-WB-04, U169-WB-01 |
+| 4 | L389→L397 (Sai) | U169-WB-01, U169-WB-04 |
 | 5 | L394→L395 (Đúng) | U169-WB-03 |
 | 6 | L394→L397 (Sai) | U169-WB-02 |
 | 7 | L397→L398 (Đúng) | U169-WB-03, U169-WB-02 |
-| 8 | L397→L400 (Sai) | U169-WB-04, U169-WB-01 |
+| 8 | L397→L400 (Sai) | U169-WB-01, U169-WB-04 |
 | 9 | L409→L410 (Đúng) | U169-WB-01 |
 | 10 | L409→L413 (Sai) | U169-WB-04 |
 
@@ -111,10 +111,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U169-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_context_data_detail_with_object`
-- U169-WB-02: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_context_data_list_without_object[False]`
-- U169-WB-03: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_context_data_list_without_object[True]`
-- U169-WB-04: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_context_data_update_with_object_non_detail`
+- U169-WB-01: `Unit/bo_test_c2/test_U169_QuestionView_get_context_data.py::test_question_view_get_context_data_detail_with_object`
+- U169-WB-02: `Unit/bo_test_c2/test_U169_QuestionView_get_context_data.py::test_question_view_get_context_data_list_without_object[False]`
+- U169-WB-03: `Unit/bo_test_c2/test_U169_QuestionView_get_context_data.py::test_question_view_get_context_data_list_without_object[True]`
+- U169-WB-04: `Unit/bo_test_c2/test_U169_QuestionView_get_context_data.py::test_question_view_get_context_data_update_with_object_non_detail`
 
 ## 5. Chạy lại
 

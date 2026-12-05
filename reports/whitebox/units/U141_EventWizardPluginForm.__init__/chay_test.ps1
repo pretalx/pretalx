@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_forms_event_units.py::test_event_wizard_plugin_form_init_handles_empty_and_copied_plugins'
+    'Unit/bo_test_c2/test_U141_EventWizardPluginForm___init.py::test_event_wizard_plugin_form_init_handles_empty_and_copied_plugins'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U141 $data
 } finally {
     Pop-Location

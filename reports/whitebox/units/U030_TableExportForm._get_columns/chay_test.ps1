@@ -7,11 +7,11 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[fallback-expected4]' `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[bound-expected0]' `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[instance-expected1]' `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[live_table-expected2]' `
-    'Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[preferences-expected3]'
+    'Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[fallback-expected4]' `
+    'Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[bound-expected0]' `
+    'Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[instance-expected1]' `
+    'Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[live_table-expected2]' `
+    'Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[preferences-expected3]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U030 $data
 } finally {
     Pop-Location

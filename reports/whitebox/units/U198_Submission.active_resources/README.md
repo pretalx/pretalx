@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_submission_models_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py) |
+| File test | [`test_U198_Submission_active_resources.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U198_Submission_active_resources.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -59,7 +59,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U198-WB-01: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_active_resources_filters_and_sorts`
+- U198-WB-01: `Unit/bo_test_c2/test_U198_Submission_active_resources.py::test_submission_active_resources_filters_and_sorts`
 
 ## 5. Chạy lại
 

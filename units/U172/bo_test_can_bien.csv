@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U172-BB-11,U172,TalkList.post,src/pretalx/orga/views/schedule.py,Cận biên,duration: D1 / duration=1 (min),"user orga có quyền schedule.release_schedule; event E datetime_from=2026-12-10T09:00+01:00; room R1 (pk=5, visible); POST JSON tới TalkList","{'room':5,'duration':1}",create_slot nhận duration=1; slot dài 1 phút; 200,Đúng như kết quả mong đợi,Pass

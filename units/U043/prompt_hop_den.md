@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `FrabJsonExporter._get_data`
 - Lô phân hệ: `api_schedule`
 - Tệp nguồn: `src/pretalx/schedule/interfaces/exporters.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_interfaces_exporters.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U043_FrabJsonExporter__get_data.py, kiemthu_tests/Unit/bo_test_bien/test_U043_FrabJsonExporter__get_data.py, kiemthu_tests/Unit/bo_test_can_bien/test_U043_FrabJsonExporter__get_data.py`
 
 ```markdown
 ### U043 `FrabJsonExporter._get_data`
@@ -119,7 +119,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U043-BB-01` | `FrabJsonExporter._get_data` | `src/pretalx/schedule/interfaces/exporters.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_interfaces_exporters.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U043_FrabJsonExporter__get_data.py, kiemthu_tests/Unit/bo_test_bien/test_U043_FrabJsonExporter__get_data.py, kiemthu_tests/Unit/bo_test_can_bien/test_U043_FrabJsonExporter__get_data.py`.
 
 ---
 

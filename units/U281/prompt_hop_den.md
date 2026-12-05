@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `_is_samesite_referer`
 - Lô phân hệ: `common_views_mw`
 - Tệp nguồn: `src/pretalx/common/views/redirect.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_redirect.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U281_is_samesite_referer.py`
 
 ```markdown
 ### U281 `_is_samesite_referer`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U281-BB-01` | `_is_samesite_referer` | `src/pretalx/common/views/redirect.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_redirect.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U281_is_samesite_referer.py`.
 
 ---
 

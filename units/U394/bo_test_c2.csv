@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U394-WB-01,U394,ResourcesFilter.filter,test_U394_ResourcesFilter_filter.py,test_resources_filter_applies_exists_or_negated_exists[False],value = Sai,value=False,"assert result is qs; assert ""submission"" in captured[""kwargs""]; assert isinstance(query, Exists); … (+2 assert)",Pass
+U394-WB-02,U394,ResourcesFilter.filter,test_U394_ResourcesFilter_filter.py,test_resources_filter_applies_exists_or_negated_exists[True],value = Đúng,value=True,"assert result is qs; assert ""submission"" in captured[""kwargs""]; assert isinstance(query, Exists); … (+2 assert)",Pass

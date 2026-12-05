@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 7 − 6 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_submission_validators_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_validators_speaker_units.py) |
+| File test | [`test_U310_validate_speakers_within_limit.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U310_validate_speakers_within_limit.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -82,8 +82,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U310-WB-01: `Unit/whitebox/test_submission_validators_speaker_units.py::test_validate_speakers_within_limit_allows_within_bound[3-1-1-1]`
-- U310-WB-02: `Unit/whitebox/test_submission_validators_speaker_units.py::test_validate_speakers_within_limit_raises_when_exceeded[None-50-0-1]`
+- U310-WB-01: `Unit/bo_test_c2/test_U310_validate_speakers_within_limit.py::test_validate_speakers_within_limit_allows_within_bound[3-1-1-1]`
+- U310-WB-02: `Unit/bo_test_c2/test_U310_validate_speakers_within_limit.py::test_validate_speakers_within_limit_raises_when_exceeded[None-50-0-1]`
 
 ## 5. Chạy lại
 

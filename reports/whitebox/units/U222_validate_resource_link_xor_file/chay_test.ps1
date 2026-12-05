@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_validators_resource_units.py::test_validate_resource_link_xor_file_invalid[-None-provide a link or upload a file]' `
-    'Unit/whitebox/test_submission_validators_resource_units.py::test_validate_resource_link_xor_file_invalid[https://example.com/slides.pdf-slides.pdf-cannot do both]' `
-    'Unit/whitebox/test_submission_validators_resource_units.py::test_validate_resource_link_xor_file_valid[None-slides.pdf]'
+    'Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py::test_validate_resource_link_xor_file_invalid[-None-provide a link or upload a file]' `
+    'Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py::test_validate_resource_link_xor_file_invalid[https://example.com/slides.pdf-slides.pdf-cannot do both]' `
+    'Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py::test_validate_resource_link_xor_file_valid[None-slides.pdf]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U222 $data
 } finally {
     Pop-Location

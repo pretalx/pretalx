@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 27 − 20 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 6 |
-| File test | [`test_submission_models_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_models_question_units.py) |
+| File test | [`test_U068_Answer_answer_string.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U068_Answer_answer_string.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -103,11 +103,11 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L534→L535 (Đúng) | U068-WB-06 |
-| 2 | L534→L536 (Sai) | U068-WB-05, U068-WB-02, U068-WB-04, U068-WB-03, U068-WB-01 |
-| 3 | L536→L537 (Đúng) | U068-WB-05, U068-WB-02, U068-WB-04 |
+| 2 | L534→L536 (Sai) | U068-WB-03, U068-WB-04, U068-WB-02, U068-WB-01, U068-WB-05 |
+| 3 | L536→L537 (Đúng) | U068-WB-04, U068-WB-02, U068-WB-05 |
 | 4 | L536→L542 (Sai) | U068-WB-03, U068-WB-01 |
 | 5 | L537→L538 (Đúng) | U068-WB-05 |
-| 6 | L537→L539 (Sai) | U068-WB-02, U068-WB-04 |
+| 6 | L537→L539 (Sai) | U068-WB-04, U068-WB-02 |
 | 7 | L539→L540 (Đúng) | U068-WB-02 |
 | 8 | L539→L541 (Sai) | U068-WB-04 |
 | 9 | L542→L543 (Đúng) | U068-WB-01 |
@@ -132,12 +132,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U068-WB-01: `Unit/whitebox/test_submission_models_question_units.py::test_answer_string_date_and_datetime_variants`
-- U068-WB-02: `Unit/whitebox/test_submission_models_question_units.py::test_answer_string_boolean_variant[False-No]`
-- U068-WB-03: `Unit/whitebox/test_submission_models_question_units.py::test_answer_string_file_and_choice_variants`
-- U068-WB-04: `Unit/whitebox/test_submission_models_question_units.py::test_answer_string_boolean_variant[None-]`
-- U068-WB-05: `Unit/whitebox/test_submission_models_question_units.py::test_answer_string_boolean_variant[True-Yes]`
-- U068-WB-06: `Unit/whitebox/test_submission_models_question_units.py::test_answer_string_text_variants[number-42-42]`
+- U068-WB-01: `Unit/bo_test_c2/test_U068_Answer_answer_string.py::test_answer_string_date_and_datetime_variants`
+- U068-WB-02: `Unit/bo_test_c2/test_U068_Answer_answer_string.py::test_answer_string_boolean_variant[False-No]`
+- U068-WB-03: `Unit/bo_test_c2/test_U068_Answer_answer_string.py::test_answer_string_file_and_choice_variants`
+- U068-WB-04: `Unit/bo_test_c2/test_U068_Answer_answer_string.py::test_answer_string_boolean_variant[None-]`
+- U068-WB-05: `Unit/bo_test_c2/test_U068_Answer_answer_string.py::test_answer_string_boolean_variant[True-Yes]`
+- U068-WB-06: `Unit/bo_test_c2/test_U068_Answer_answer_string.py::test_answer_string_text_variants[number-42-42]`
 
 ## 5. Chạy lại
 

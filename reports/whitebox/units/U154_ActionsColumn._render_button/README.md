@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 1 |
-| File test | [`test_common_tables_columns_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py) |
+| File test | [`test_U154_ActionsColumn__render_button.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U154_ActionsColumn__render_button.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -106,7 +106,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U154-WB-01: `Unit/whitebox/test_common_tables_columns_units.py::test_actions_column_render_button_variants`
+- U154-WB-01: `Unit/bo_test_c2/test_U154_ActionsColumn__render_button.py::test_actions_column_render_button_variants`
 
 ## 5. Chạy lại
 

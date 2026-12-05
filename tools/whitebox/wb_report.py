@@ -31,7 +31,7 @@ from wb_units import ROOT, load_units, parse_file
 OUT = ROOT / "reports" / "whitebox"
 DATA = OUT / "data"
 COVERAGE_DB = ROOT / ".wb_cache" / ".coverage"
-TEST_DIR = ROOT / "kiemthu_tests" / "Unit" / "whitebox"
+TEST_DIR = ROOT / "kiemthu_tests" / "Unit" / "bo_test_c2"
 EXIT = "EXIT"
 
 
@@ -480,7 +480,7 @@ def write_unit_folder(folder, r):
         f"| Nhánh C2 | {s['arcs_cov']}/{s['arcs']} |" if s["arcs"] else "| Nhánh C2 | N/A |",
         f"| Số test case | {s['tc']} |",
         "| File test | " + ", ".join(
-            f"[`{f}`]({up}kiemthu_tests/Unit/whitebox/{f})" for f in test_files) + " |",
+            f"[`{f}`]({up}kiemthu_tests/Unit/bo_test_c2/{f})" for f in test_files) + " |",
         "| Chạy lại | `.\\chay_test.ps1` (trong thư mục này) |",
         "",
         "## 1. Mã nguồn",

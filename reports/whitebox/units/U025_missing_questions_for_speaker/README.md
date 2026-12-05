@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 23 − 16 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 2 |
-| File test | [`test_submission_domain_queries_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_queries_question_units.py) |
+| File test | [`test_U025_missing_questions_for_speaker.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U025_missing_questions_for_speaker.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -141,8 +141,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U025-WB-01: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_missing_questions_for_speaker_covers_submission_and_speaker_questions`
-- U025-WB-02: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_missing_questions_for_speaker_handles_empty_submissions_and_questions`
+- U025-WB-01: `Unit/bo_test_c2/test_U025_missing_questions_for_speaker.py::test_missing_questions_for_speaker_covers_submission_and_speaker_questions`
+- U025-WB-02: `Unit/bo_test_c2/test_U025_missing_questions_for_speaker.py::test_missing_questions_for_speaker_handles_empty_submissions_and_questions`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 10 − 8 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_schedule_validators_slot_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_validators_slot_units.py) |
+| File test | [`test_U177_validate_slot_within_event.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U177_validate_slot_within_event.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -56,9 +56,9 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L9→L10 (Đúng) | U177-WB-02 |
-| 2 | L9→L11 (Sai) | U177-WB-03, U177-WB-01, U177-WB-04 |
+| 2 | L9→L11 (Sai) | U177-WB-04, U177-WB-01, U177-WB-03 |
 | 3 | L11→L12 (Đúng) | U177-WB-04 |
-| 4 | L11→L13 (Sai) | U177-WB-03, U177-WB-01 |
+| 4 | L11→L13 (Sai) | U177-WB-01, U177-WB-03 |
 | 5 | L13→L14 (Đúng) | U177-WB-03 |
 | 6 | L13→thoát hàm (Sai) | U177-WB-01 |
 
@@ -73,10 +73,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U177-WB-01: `Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[value2-event2]`
-- U177-WB-02: `Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[None-event0]`
-- U177-WB-03: `Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_rejects_after_end`
-- U177-WB-04: `Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_rejects_before_start`
+- U177-WB-01: `Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[value2-event2]`
+- U177-WB-02: `Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[None-event0]`
+- U177-WB-03: `Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_rejects_after_end`
+- U177-WB-04: `Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_rejects_before_start`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 1 |
-| File test | [`test_schedule_models_slot_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py) |
+| File test | [`test_U303_TalkSlot_signup_status.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U303_TalkSlot_signup_status.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -65,7 +65,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U303-WB-01: `Unit/whitebox/test_schedule_models_slot_units.py::test_talk_slot_signup_status_branches`
+- U303-WB-01: `Unit/bo_test_c2/test_U303_TalkSlot_signup_status.py::test_talk_slot_signup_status_branches`
 
 ## 5. Chạy lại
 

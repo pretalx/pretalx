@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U309-BB-05,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,giá trị ký tự: min 'A'=0,-,code='AAAAAA',0,Đúng như kết quả mong đợi,Pass
+U309-BB-06,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,giá trị ký tự: max '0'=33,-,code='000000',34**6-1 = 1544804415 (< 2**31-1),Đúng như kết quả mong đợi,Pass
+U309-BB-07,U309,Submission.integer_uuid,src/pretalx/submission/models/submission.py,Biên,độ dài: len=0 (P2),-,code='',0 (trùng với 'AAAAAA') [NGHI LỖI: không duy nhất với code rỗng/khác độ dài],XFAIL (NGHI LỖI: không duy nhất với code rỗng/khác độ dài),XFAIL

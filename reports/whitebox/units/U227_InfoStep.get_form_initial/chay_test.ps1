@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_get_form_initial_skips_missing_objects' `
-    'Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_get_form_initial_resolves_valid_and_ignores_invalid_params'
+    'Unit/bo_test_c2/test_U227_InfoStep_get_form_initial.py::test_info_step_get_form_initial_skips_missing_objects' `
+    'Unit/bo_test_c2/test_U227_InfoStep_get_form_initial.py::test_info_step_get_form_initial_resolves_valid_and_ignores_invalid_params'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U227 $data
 } finally {
     Pop-Location

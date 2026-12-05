@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U138-WB-01,U138,PretalxTable.as_values,test_U138_PretalxTable_as_values.py,test_pretalx_table_export_columns_and_as_values,L253→L254 (lặp); L253→thoát hàm (thoát vòng lặp),Kịch bản dựng trong test: pretalx table export columns and as values,"assert export_names == [""title"", ""state"", ""static_col""]; assert len(rows) == 3; assert rows[0][0] == ""ID""; … (+4 assert)",Pass

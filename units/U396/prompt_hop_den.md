@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `CfP.tag_limits`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/models/cfp.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/submission/test_submission_models_cfp.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U396_CfP_tag_limits.py`
 
 ```markdown
 ### U396 `CfP.tag_limits`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U396-BB-01` | `CfP.tag_limits` | `src/pretalx/submission/models/cfp.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/submission/test_submission_models_cfp.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U396_CfP_tag_limits.py`.
 
 ---
 

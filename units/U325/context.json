@@ -33,9 +33,11 @@
     "super().clean"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U325_CssField_clean.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U325_CssField_clean.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U325_CssField.clean"
 }

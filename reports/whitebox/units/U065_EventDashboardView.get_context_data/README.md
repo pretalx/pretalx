@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 21 − 16 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 4 |
-| File test | [`test_orga_views_dashboard_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_dashboard_units.py) |
+| File test | [`test_U065_EventDashboardView_get_context_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U065_EventDashboardView_get_context_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -244,10 +244,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U065-WB-01: `Unit/whitebox/test_orga_views_dashboard_units.py::test_dashboard_get_context_data_during_event[date_from0-date_to0-True]`
-- U065-WB-02: `Unit/whitebox/test_orga_views_dashboard_units.py::test_dashboard_get_context_data_before_event_with_talks_and_speakers`
-- U065-WB-03: `Unit/whitebox/test_orga_views_dashboard_units.py::test_dashboard_get_context_data_after_event_no_talks_no_submissions`
-- U065-WB-04: `Unit/whitebox/test_orga_views_dashboard_units.py::test_dashboard_get_context_data_during_event[date_from1-date_to1-False]`
+- U065-WB-01: `Unit/bo_test_c2/test_U065_EventDashboardView_get_context_data.py::test_dashboard_get_context_data_during_event[date_from0-date_to0-True]`
+- U065-WB-02: `Unit/bo_test_c2/test_U065_EventDashboardView_get_context_data.py::test_dashboard_get_context_data_before_event_with_talks_and_speakers`
+- U065-WB-03: `Unit/bo_test_c2/test_U065_EventDashboardView_get_context_data.py::test_dashboard_get_context_data_after_event_no_talks_no_submissions`
+- U065-WB-04: `Unit/bo_test_c2/test_U065_EventDashboardView_get_context_data.py::test_dashboard_get_context_data_during_event[date_from1-date_to1-False]`
 
 ## 5. Chạy lại
 

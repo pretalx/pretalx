@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_common_tables_table_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py) |
+| File test | [`test_U136_QuestionColumnMixin__load_all_answers.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U136_QuestionColumnMixin__load_all_answers.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -88,8 +88,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U136-WB-01: `Unit/whitebox/test_common_tables_table_units.py::test_question_column_mixin_load_all_answers_populates_and_handles_zero_answers`
-- U136-WB-02: `Unit/whitebox/test_common_tables_table_units.py::test_question_column_mixin_load_all_answers_empty_records`
+- U136-WB-01: `Unit/bo_test_c2/test_U136_QuestionColumnMixin__load_all_answers.py::test_question_column_mixin_load_all_answers_populates_and_handles_zero_answers`
+- U136-WB-02: `Unit/bo_test_c2/test_U136_QuestionColumnMixin__load_all_answers.py::test_question_column_mixin_load_all_answers_empty_records`
 
 ## 5. Chạy lại
 

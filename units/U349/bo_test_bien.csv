@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U349-BB-03,U349,EventForm._init_attendee_signup_fields,src/pretalx/event/interfaces/forms/event.py,Biên,required: 0,use_tracks=True; không type/track nào required,EventForm(instance=event),initial['attendee_signup_types']==[]; initial['attendee_signup_tracks']==[],Đúng như kết quả mong đợi,Pass

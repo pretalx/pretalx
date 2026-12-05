@@ -1,0 +1,138 @@
+# U122 (serialize_slot) — Bộ test Biên
+import datetime as dt
+import json
+import pytest
+from django.http import Http404
+from pretalx.common.models import ActivityLog
+from pretalx.orga.views.schedule import (
+    RoomHide,
+    ScheduleAvailabilities,
+    TalkList,
+    TalkUpdate,
+    serialize_slot,
+)
+from pretalx.schedule.domain.slot import create_slot
+from pretalx.schedule.domain.warnings import get_talk_warnings
+from pretalx.schedule.models import TalkSlot
+from pretalx.schedule.models.room import ROOM_IN_USE_ERROR
+from pretalx.submission.models.submission import SpeakerRole
+from tests.factories import (
+    AvailabilityFactory,
+    EventFactory,
+    RoomFactory,
+    SpeakerFactory,
+    SubmissionFactory,
+    TalkSlotFactory,
+    TrackFactory,
+)
+from tests.utils import make_orga_user, make_view
+from django.contrib.messages.storage.fallback import FallbackStorage
+from django.test import RequestFactory
+from tests.factories import EventFactory
+from tests.utils import SimpleSession, make_orga_user
+
+
+_rf = RequestFactory()
+
+def build_request(event, user, method="get", data=None, body=None, path="/", headers=None):
+    """Request kèm session + message storage; body (dict/str) -> gửi dạng JSON thô."""
+    kw = {"headers": headers} if headers else {}
+    if body is not None:
+        raw = body if isinstance(body, str) else json.dumps(body)
+        request = getattr(_rf, method)(path, data=raw, content_type="application/json", **kw)
+    else:
+        request = getattr(_rf, method)(path, data=data or {}, **kw)
+    request.event = event
+    request.user = user
+    request.session = SimpleSession()
+    request._messages = FallbackStorage(request)
+    return request
+
+def msgs(request):
+    names = {10: "debug", 20: "info", 25: "success", 30: "warning", 40: "error"}
+    return [(names[m.level], str(m.message)) for m in request._messages._queued_messages]
+
+@pytest.fixture
+def event():
+    return EventFactory()
+
+@pytest.fixture
+def orga(event):
+    return make_orga_user(event)
+
+
+UTC = dt.timezone.utc
+
+V = "pretalx.orga.views.schedule."
+
+def at(h, m=0):
+    return dt.datetime(2026, 12, 10, h, m, tzinfo=UTC)
+
+@pytest.fixture
+def ev():
+    return EventFactory(timezone="Europe/Berlin", date_from=dt.date(2026, 12, 10), date_to=dt.date(2026, 12, 12))
+
+@pytest.fixture
+def user(ev):
+    return make_orga_user(ev)
+
+@pytest.fixture
+def room(ev):
+    return RoomFactory(event=ev)
+
+@pytest.fixture
+def task(mocker):
+    return mocker.patch(V + "task_update_unreleased_schedule_changes")
+
+def _break(ev, room=None, start=None, end=None, description="Coffee"):
+    return TalkSlotFactory(submission=None, schedule=ev.wip_schedule, room=room,
+                           start=start, end=end, description=description, slot_type="break")
+
+def _load(slot):
+    return TalkSlot.objects.with_display_data().with_sorted_speakers().get(pk=slot.pk)
+
+def _talk(ev, room=None, start=None, end=None, **sub_kwargs):
+    sub = SubmissionFactory(event=ev, **sub_kwargs)
+    return TalkSlotFactory(submission=sub, room=room, start=start, end=end), sub
+
+def _post(ev, user, body):
+    request = build_request(ev, user, method="post", body=body)
+    resp = make_view(TalkList, request, event=ev.slug).post(request, event=ev.slug)
+    return resp, json.loads(resp.content)
+
+def _avails(ev, user):
+    request = build_request(ev, user)
+    resp = make_view(ScheduleAvailabilities, request, event=ev.slug).get(request, event=ev.slug)
+    return resp.status_code, json.loads(resp.content)
+
+def _ser(start, end):
+    return {"start": start.isoformat(), "end": end.isoformat()}
+
+def _patch(ev, user, pk, body):
+    request = build_request(ev, user, method="patch", body=body)
+    resp = make_view(TalkUpdate, request, event=ev.slug, pk=pk).patch(request, event=ev.slug, pk=pk)
+    return resp, json.loads(resp.content)
+
+def _availabilities(ev, on):
+    ev.cfp.fields["availabilities"] = {"visibility": "optional" if on else "do_not_ask"}
+    ev.cfp.save()
+
+@pytest.fixture
+def warn_spy(mocker):
+    return mocker.patch(V + "get_talk_warnings", wraps=get_talk_warnings)
+
+def _hide(ev, user, room):
+    request = build_request(ev, user, method="post")
+    resp = make_view(RoomHide, request, event=ev.slug, pk=room.pk).post(request)
+    room.refresh_from_db()
+    logs = ActivityLog.objects.filter(action_type__endswith=".hide", object_id=room.pk, person=user, is_orga_action=True)
+    return request, resp, logs.count()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('duration, expected', [(0, 45)], ids=['U122-BB-05'])
+def test_serialize_duration(ev, room, duration, expected):
+    ev.cfp.default_type.default_duration = 45
+    ev.cfp.default_type.save()
+    slot, sub = _talk(ev, room, at(10), at(10, 30), duration=duration)
+    assert serialize_slot(_load(slot))["duration"] == expected

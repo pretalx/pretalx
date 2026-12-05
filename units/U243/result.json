@@ -6,36 +6,48 @@
   "line_end": 57,
   "cc": 4,
   "batch": "mail_event",
-  "blackbox": {
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U243_mail_backend_for_event.py",
     "total": 3,
     "passed": 3,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_smtp.py"
-    ],
     "cases": [
       {
         "ma_tc": "U243-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U243-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U243-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_can_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U243_mail_backend_for_event.py",
     "nodes": 5,
     "edges": 5,
     "vg": 2,
@@ -44,9 +56,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 2,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_mail_domain_smtp_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U243_mail_backend_for_event/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U243_mail_backend_for_event/README.md"
   }

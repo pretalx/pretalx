@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U092-BB-01,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P2; saved_ordering: P1,-,"new=['a'], saved=None",['a'],Đúng như kết quả mong đợi,Pass
+U092-BB-02,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P3; saved_ordering: P2,-,"new=['a','b'], saved=['c']","['a','b'] (new >1 phần tử nên bỏ saved)",Đúng như kết quả mong đợi,Pass
+U092-BB-03,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Phân hoạch,new_ordering: P1; saved_ordering: P3,-,"new=None, saved=['a','b']",[],Đúng như kết quả mong đợi,Pass

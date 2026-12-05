@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U335-WB-01,U335,render_export,test_common_tables_export_units.py,test_render_export_success,L416→L418 (Sai),Kịch bản dựng trong test: success,"assert calls == [ (""init"", event, {""delimiter"": "";""}), (""build"", tz), (""export"", fake_table, out, tz), ]",Pass
-U335-WB-02,U335,render_export,test_common_tables_export_units.py,test_render_export_unknown_format_raises,L416→L417 (Đúng),Kịch bản dựng trong test: unknown format raises,ném export.ExportError,Pass

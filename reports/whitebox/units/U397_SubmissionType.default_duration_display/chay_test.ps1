@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_models_type_units.py::test_submission_type_default_duration_display_empty_when_zero' `
-    'Unit/whitebox/test_submission_models_type_units.py::test_submission_type_default_duration_display_formats_duration'
+    'Unit/bo_test_c2/test_U397_SubmissionType_default_duration_display.py::test_submission_type_default_duration_display_empty_when_zero' `
+    'Unit/bo_test_c2/test_U397_SubmissionType_default_duration_display.py::test_submission_type_default_duration_display_formats_duration'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U397 $data
 } finally {
     Pop-Location

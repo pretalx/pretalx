@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U035-BB-11,U035,orga_events,src/pretalx/orga/context_processors.py,Biên,request.path: '/orga/' (đúng mốc),user đã đăng nhập; request không có event; không receiver nav_global,orga_events(request) với request.path='/orga/',"Coi là trang orga: trả về {'settings': settings, 'nav_global': []}",Đúng như kết quả mong đợi,Pass

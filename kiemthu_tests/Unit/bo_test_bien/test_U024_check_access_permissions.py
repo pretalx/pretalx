@@ -1,0 +1,47 @@
+# U024 (check_access_permissions) — Bộ test Biên
+import pytest
+from django.core.exceptions import ValidationError
+from pretalx.event.validators.organiser import check_access_permissions
+from tests.factories import EventFactory, TeamFactory, UserFactory
+from tests.factories import EventFactory, OrganiserFactory, UserFactory
+
+
+@pytest.fixture
+def organiser(db):
+    return OrganiserFactory()
+
+@pytest.fixture
+def event(organiser):
+    return EventFactory(organiser=organiser, name="Conf")
+
+@pytest.fixture
+def user(db):
+    return UserFactory()
+
+
+FULL = dict(all_events=True, can_change_teams=True, can_create_events=True,
+            can_change_organiser_settings=True, can_change_event_settings=True)
+
+MSG_TEAMS = "There must be at least one team with the permission to change teams"
+
+def _team(organiser, members=1, limit_events=(), **flags):
+    team = TeamFactory(organiser=organiser, **{**FULL, **flags})
+    for _ in range(members):
+        team.members.add(UserFactory())
+    team.limit_events.set(limit_events)
+    return team
+
+pytestmark = pytest.mark.django_db
+
+
+def test_U024_BB_06(organiser):
+    _team(organiser)
+    assert check_access_permissions(organiser) == []
+
+
+@pytest.mark.parametrize('members, flags', [(1, {'can_change_teams': False}), (0, {})], ids=['U024-BB-07', 'U024-BB-08'])
+def test_no_team_can_change_teams(organiser, members, flags):
+    _team(organiser, members=members, **flags)
+    EventFactory(organiser=organiser)
+    with pytest.raises(ValidationError, match=MSG_TEAMS):
+        check_access_permissions(organiser)

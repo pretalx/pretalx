@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_models_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py) |
+| File test | [`test_U185_LogMixin_delete.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U185_LogMixin_delete.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -60,12 +60,12 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U185-WB-01 | Kịch bản dựng trong test: logs on parent when enabled | assert result == "deleted"; assert obj.delete_calls == [(("arg1",), {"using": "default"})]; assert parent_calls == [("talk.resource.delete", {"person": "bob"})] | L184→L190 (Đúng) | Pass |
-| U185-WB-02 | skip_log=False; log_prefix=None; log_parent=namespace(log_action=<function <lambda> at 0x000001898A0223E0>) | assert obj.delete(skip_log=skip_log) == "deleted" | L184→L192 (Sai) | Pass |
+| U185-WB-02 | skip_log=False; log_prefix=None; log_parent=namespace(log_action=<function <lambda> at 0x000002593094D8A0>) | assert obj.delete(skip_log=skip_log) == "deleted" | L184→L192 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U185-WB-01: `Unit/whitebox/test_common_models_mixins_units.py::test_delete_logs_on_parent_when_enabled`
-- U185-WB-02: `Unit/whitebox/test_common_models_mixins_units.py::test_delete_skips_parent_logging_when_disabled_or_unconfigured[False-None-log_parent3]`
+- U185-WB-01: `Unit/bo_test_c2/test_U185_LogMixin_delete.py::test_delete_logs_on_parent_when_enabled`
+- U185-WB-02: `Unit/bo_test_c2/test_U185_LogMixin_delete.py::test_delete_skips_parent_logging_when_disabled_or_unconfigured[False-None-log_parent3]`
 
 ## 5. Chạy lại
 

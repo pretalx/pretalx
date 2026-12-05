@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 6 − 6 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_event_forms_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py) |
+| File test | [`test_U282_EventWizardOrganiserForm_submitted_organiser.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U282_EventWizardOrganiserForm_submitted_organiser.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -63,7 +63,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U282-WB-01: `Unit/whitebox/test_event_forms_event_units.py::test_event_wizard_organiser_form_submitted_organiser`
+- U282-WB-01: `Unit/bo_test_c2/test_U282_EventWizardOrganiserForm_submitted_organiser.py::test_event_wizard_organiser_form_submitted_organiser`
 
 ## 5. Chạy lại
 

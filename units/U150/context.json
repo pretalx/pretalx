@@ -30,11 +30,11 @@
     "len"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_misc/test_common_exceptions.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_exceptions_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U150_PretalxCeleryExceptionReporter.get_extra_intro"
 }

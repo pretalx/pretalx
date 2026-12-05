@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 20 + 1 = 21 (đồ thị có P = 2 thành phần rời: E − N + 2P = 23) |
 | Nhánh C2 | 40/40 |
 | Số test case | 2 |
-| File test | [`test_event_domain_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_domain_event_units.py) |
+| File test | [`test_U002_copy_event_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U002_copy_event_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -343,22 +343,22 @@ flowchart TD
 |---:|---|---|
 | 1 | L178→L179 (Đúng) | U002-WB-01 |
 | 2 | L178→L182 (Sai) | U002-WB-02 |
-| 3 | L182→L183 (lặp) | U002-WB-01, U002-WB-02 |
-| 4 | L182→L184 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 3 | L182→L183 (lặp) | U002-WB-02, U002-WB-01 |
+| 4 | L182→L184 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 5 | L186→L187 (lặp) | U002-WB-01 |
-| 6 | L186→L191 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 6 | L186→L191 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 7 | L192→L193 (lặp) | U002-WB-01 |
-| 8 | L192→L200 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 8 | L192→L200 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 9 | L202→L203 (lặp) | U002-WB-01 |
-| 10 | L202→L215 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 10 | L202→L215 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 11 | L209→L202 (Sai) | U002-WB-01 |
 | 12 | L209→L210 (Đúng) | U002-WB-01 |
 | 13 | L216→L217 (lặp) | U002-WB-01 |
-| 14 | L216→L223 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 14 | L216→L223 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 15 | L223→L224 (lặp) | U002-WB-01 |
-| 16 | L223→L228 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 16 | L223→L228 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 17 | L229→L230 (lặp) | U002-WB-01 |
-| 18 | L229→L236 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 18 | L229→L236 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 19 | L236→L239 (Đúng) | U002-WB-01 |
 | 20 | L236→L253 (Sai) | U002-WB-02 |
 | 21 | L239→L240 (lặp) | U002-WB-01 |
@@ -366,13 +366,13 @@ flowchart TD
 | 23 | L244→L239 (thoát vòng lặp) | U002-WB-01 |
 | 24 | L244→L245 (lặp) | U002-WB-01 |
 | 25 | L254→L255 (lặp) | U002-WB-01 |
-| 26 | L254→L270 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 26 | L254→L270 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 27 | L264→L265 (lặp) | U002-WB-01 |
 | 28 | L264→L268 (thoát vòng lặp) | U002-WB-01 |
 | 29 | L271→L272 (lặp) | U002-WB-01 |
-| 30 | L271→L282 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 30 | L271→L282 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 31 | L285→L286 (lặp) | U002-WB-01 |
-| 32 | L285→L295 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 32 | L285→L295 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 | 33 | L289→L290 (Đúng) | U002-WB-01 |
 | 34 | L289→L291 (Sai) | U002-WB-01 |
 | 35 | L291→L292 (Đúng) | U002-WB-01 |
@@ -380,7 +380,7 @@ flowchart TD
 | 37 | L306→L307 (lặp) | U002-WB-01 |
 | 38 | L306→L310 (thoát vòng lặp) | U002-WB-01 |
 | 39 | L320→L321 (lặp) | U002-WB-01 |
-| 40 | L320→L325 (thoát vòng lặp) | U002-WB-01, U002-WB-02 |
+| 40 | L320→L325 (thoát vòng lặp) | U002-WB-02, U002-WB-01 |
 
 ## 4. Test case
 
@@ -391,8 +391,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U002-WB-01: `Unit/whitebox/test_event_domain_event_units.py::test_copy_event_data_copies_all_relations_and_skips_attributes`
-- U002-WB-02: `Unit/whitebox/test_event_domain_event_units.py::test_copy_event_data_without_skip_attributes_and_with_existing_rooms`
+- U002-WB-01: `Unit/bo_test_c2/test_U002_copy_event_data.py::test_copy_event_data_copies_all_relations_and_skips_attributes`
+- U002-WB-02: `Unit/bo_test_c2/test_U002_copy_event_data.py::test_copy_event_data_without_skip_attributes_and_with_existing_rooms`
 
 ## 5. Chạy lại
 

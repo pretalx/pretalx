@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_schedule_domain_availability_units.py::test_merged_speaker_availabilities_handles_zero_one_and_multiple_speakers'
+    'Unit/bo_test_c2/test_U174_merged_speaker_availabilities.py::test_merged_speaker_availabilities_handles_zero_one_and_multiple_speakers'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U174 $data
 } finally {
     Pop-Location

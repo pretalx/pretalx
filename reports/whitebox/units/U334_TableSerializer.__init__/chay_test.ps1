@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tables_export_units.py::test_table_serializer_init_merges_defaults_and_options'
+    'Unit/bo_test_c2/test_U334_TableSerializer___init.py::test_table_serializer_init_merges_defaults_and_options'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U334 $data
 } finally {
     Pop-Location

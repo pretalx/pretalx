@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 26 − 18 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 2 |
-| File test | [`test_cfp_forms_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py) |
+| File test | [`test_U061_RequestRequire___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U061_RequestRequire___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -130,19 +130,19 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L106→L107 (lặp) | U061-WB-01, U061-WB-02 |
-| 2 | L106→L138 (thoát vòng lặp) | U061-WB-01, U061-WB-02 |
+| 1 | L106→L107 (lặp) | U061-WB-02, U061-WB-01 |
+| 2 | L106→L138 (thoát vòng lặp) | U061-WB-02, U061-WB-01 |
 | 3 | L110→L111 (Đúng) | U061-WB-02 |
-| 4 | L110→L112 (Sai) | U061-WB-01, U061-WB-02 |
-| 5 | L112→L106 (Sai) | U061-WB-01, U061-WB-02 |
-| 6 | L112→L113 (Đúng) | U061-WB-01, U061-WB-02 |
+| 4 | L110→L112 (Sai) | U061-WB-02, U061-WB-01 |
+| 5 | L112→L106 (Sai) | U061-WB-02, U061-WB-01 |
+| 6 | L112→L113 (Đúng) | U061-WB-02, U061-WB-01 |
 | 7 | L117→L106 (Sai) | U061-WB-01 |
-| 8 | L117→L118 (Đúng) | U061-WB-01, U061-WB-02 |
+| 8 | L117→L118 (Đúng) | U061-WB-02, U061-WB-01 |
 | 9 | L118→L119 (Đúng) | U061-WB-02 |
 | 10 | L118→L120 (Sai) | U061-WB-01 |
-| 11 | L120→L121 (Đúng) | U061-WB-01, U061-WB-02 |
+| 11 | L120→L121 (Đúng) | U061-WB-02, U061-WB-01 |
 | 12 | L120→L122 (Sai) | U061-WB-02 |
-| 13 | L138→L139 (Đúng) | U061-WB-01, U061-WB-02 |
+| 13 | L138→L139 (Đúng) | U061-WB-02, U061-WB-01 |
 | 14 | L138→thoát hàm (Sai) | U061-WB-01 |
 | 15 | L143→L144 (Đúng) | U061-WB-02 |
 | 16 | L143→L157 (Sai) | U061-WB-01 |
@@ -158,8 +158,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U061-WB-01: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_init_handles_max_only_no_limits_and_no_tags_field`
-- U061-WB-02: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_init_configures_visibility_lengths_and_tags`
+- U061-WB-01: `Unit/bo_test_c2/test_U061_RequestRequire___init.py::test_request_require_init_handles_max_only_no_limits_and_no_tags_field`
+- U061-WB-02: `Unit/bo_test_c2/test_U061_RequestRequire___init.py::test_request_require_init_configures_visibility_lengths_and_tags`
 
 ## 5. Chạy lại
 

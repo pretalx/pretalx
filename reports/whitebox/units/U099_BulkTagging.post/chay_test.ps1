@@ -7,11 +7,11 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[add]' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[remove]' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_invalid_form' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_no_submissions_selected' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_zero_matching_submissions'
+    'Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[add]' `
+    'Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[remove]' `
+    'Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_invalid_form' `
+    'Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_no_submissions_selected' `
+    'Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_zero_matching_submissions'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U099 $data
 } finally {
     Pop-Location

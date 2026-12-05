@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py) |
+| File test | [`test_U296_SubmissionDelete_action_text.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U296_SubmissionDelete_action_text.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -59,12 +59,12 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U296-WB-01 | current_slots=None; is_scheduled=False | assert "part of the current schedule" in result; assert result == str(submission_views.phrases.base.delete_warning) | L340→L346 (Sai) | Pass |
-| U296-WB-02 | current_slots=namespace(exists=<function <lambda> at 0x000001898AC5D3A0>); is_scheduled=True | assert "part of the current schedule" in result; assert result == str(submission_views.phrases.base.delete_warning) | L340→L341 (Đúng) | Pass |
+| U296-WB-02 | current_slots=namespace(exists=<function <lambda> at 0x0000025930D28220>); is_scheduled=True | assert "part of the current schedule" in result; assert result == str(submission_views.phrases.base.delete_warning) | L340→L341 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U296-WB-01: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_delete_action_text[None-False]`
-- U296-WB-02: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_delete_action_text[current_slots2-True]`
+- U296-WB-01: `Unit/bo_test_c2/test_U296_SubmissionDelete_action_text.py::test_submission_delete_action_text[None-False]`
+- U296-WB-02: `Unit/bo_test_c2/test_U296_SubmissionDelete_action_text.py::test_submission_delete_action_text[current_slots2-True]`
 
 ## 5. Chạy lại
 

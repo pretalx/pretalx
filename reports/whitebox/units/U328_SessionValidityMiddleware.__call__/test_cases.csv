@@ -1,2 +1,2 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U328-WB-01,U328,SessionValidityMiddleware.__call__,test_common_middleware_security_units.py,test_session_validity_middleware_call_branches,self._gate(request) = Sai; self._gate(request) = Đúng,Kịch bản dựng trong test: session validity middleware call branches,assert mw(request) is gate_resp; assert mw(request) is downstream,Pass
+U328-WB-01,U328,SessionValidityMiddleware.__call__,test_U328_SessionValidityMiddleware___call.py,test_session_validity_middleware_call_branches,self._gate(request) = Sai; self._gate(request) = Đúng,Kịch bản dựng trong test: session validity middleware call branches,assert mw(request) is gate_resp; assert mw(request) is downstream,Pass

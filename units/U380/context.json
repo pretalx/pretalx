@@ -31,11 +31,11 @@
   ],
   "calls_made": [],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U380_SubmissionDelete_action_object_name.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U380_SubmissionDelete_action_object_name.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U380_SubmissionDelete.action_object_name"
 }

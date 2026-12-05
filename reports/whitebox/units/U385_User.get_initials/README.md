@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_person_models_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_models_user_units.py) |
+| File test | [`test_U385_User_get_initials.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U385_User_get_initials.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -49,7 +49,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U385-WB-01: `Unit/whitebox/test_person_models_user_units.py::test_user_get_initials[Ada Byron Lovelace-AB]`
+- U385-WB-01: `Unit/bo_test_c2/test_U385_User_get_initials.py::test_user_get_initials[Ada Byron Lovelace-AB]`
 
 ## 5. Chạy lại
 

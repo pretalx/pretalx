@@ -34,9 +34,11 @@
     "self.access_code.tracks.first"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U111_SubmissionInfoForm__prefill_initial.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U111_SubmissionInfoForm__prefill_initial.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U111_SubmissionInfoForm._prefill_initial"
 }

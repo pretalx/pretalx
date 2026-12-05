@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 3 |
-| File test | [`test_cfp_views_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py) |
+| File test | [`test_U265_SubmissionsEditView_signup_enabled.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U265_SubmissionsEditView_signup_enabled.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,9 +58,9 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U265-WB-01: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_signup_enabled[True-False-accepted-False]`
-- U265-WB-02: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_signup_enabled[False-True-accepted-False]`
-- U265-WB-03: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_signup_enabled[True-True-accepted-True]`
+- U265-WB-01: `Unit/bo_test_c2/test_U265_SubmissionsEditView_signup_enabled.py::test_submissions_edit_view_signup_enabled[True-False-accepted-False]`
+- U265-WB-02: `Unit/bo_test_c2/test_U265_SubmissionsEditView_signup_enabled.py::test_submissions_edit_view_signup_enabled[False-True-accepted-False]`
+- U265-WB-03: `Unit/bo_test_c2/test_U265_SubmissionsEditView_signup_enabled.py::test_submissions_edit_view_signup_enabled[True-True-accepted-True]`
 
 ## 5. Chạy lại
 

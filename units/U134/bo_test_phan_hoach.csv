@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U134-BB-01,U134,EventPluginSignal.send,src/pretalx/common/signals.py,Phân hoạch,sender: P2; self.receivers / cache: P1; app_cache: P2; _is_active từng receiver: P2,app_cache rỗng; chỉ 1 receiver plugin 'pretalx_pages.signals.r2',signal.send(sender=None),_populate_app_cache được gọi 1 lần trước khi duyệt receiver; r2 không được gọi; trả về [],Đúng như kết quả mong đợi,Pass
+U134-BB-02,U134,EventPluginSignal.send,src/pretalx/common/signals.py,Phân hoạch,sender: P3,signal có receiver,signal.send(sender='abc'),ValueError 'Sender needs to be an event.',Đúng như kết quả mong đợi,Pass
+U134-BB-03,U134,EventPluginSignal.send,src/pretalx/common/signals.py,Phân hoạch,self.receivers / cache: P2,signal mới không có receiver,signal.send(sender=event),Trả về [],Đúng như kết quả mong đợi,Pass

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 28 − 20 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 8 |
-| File test | [`test_common_views_shortlink_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_shortlink_units.py) |
+| File test | [`test_U094_shortlink_view.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U094_shortlink_view.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -109,19 +109,19 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L21→L22 (Đúng) | U094-WB-06 |
-| 2 | L21→L23 (Sai) | U094-WB-07, U094-WB-01 |
+| 2 | L21→L23 (Sai) | U094-WB-01, U094-WB-07 |
 | 3 | L23→L24 (Đúng) | U094-WB-07 |
 | 4 | L23→L25 (Sai) | U094-WB-01 |
-| 5 | L30→L31 (lặp) | U094-WB-03, U094-WB-05, U094-WB-04, U094-WB-02, U094-WB-01 |
-| 6 | L30→L39 (thoát vòng lặp) | U094-WB-04, U094-WB-08, U094-WB-01 |
+| 5 | L30→L31 (lặp) | U094-WB-05, U094-WB-01, U094-WB-03, U094-WB-04, U094-WB-02 |
+| 6 | L30→L39 (thoát vòng lặp) | U094-WB-01, U094-WB-04, U094-WB-08 |
 | 7 | L31→L34 (Đúng) | U094-WB-02 |
-| 8 | L31→L35 (Sai) | U094-WB-03, U094-WB-05, U094-WB-04, U094-WB-01 |
+| 8 | L31→L35 (Sai) | U094-WB-05, U094-WB-01, U094-WB-03, U094-WB-04 |
 | 9 | L35→L36 (Đúng) | U094-WB-03 |
-| 10 | L35→L37 (Sai) | U094-WB-05, U094-WB-04, U094-WB-01 |
-| 11 | L37→L30 (Sai) | U094-WB-04, U094-WB-01 |
+| 10 | L35→L37 (Sai) | U094-WB-05, U094-WB-01, U094-WB-04 |
+| 11 | L37→L30 (Sai) | U094-WB-01, U094-WB-04 |
 | 12 | L37→L38 (Đúng) | U094-WB-05 |
-| 13 | L39→L40 (lặp) | U094-WB-04, U094-WB-01 |
-| 14 | L39→L42 (thoát vòng lặp) | U094-WB-08, U094-WB-01 |
+| 13 | L39→L40 (lặp) | U094-WB-01, U094-WB-04 |
+| 14 | L39→L42 (thoát vòng lặp) | U094-WB-01, U094-WB-08 |
 | 15 | L40→L39 (Sai) | U094-WB-01 |
 | 16 | L40→L41 (Đúng) | U094-WB-04 |
 | 17 | L44→L45 (Đúng) | U094-WB-08 |
@@ -142,14 +142,14 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U094-WB-01: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_raises_404_when_nothing_matches`
-- U094-WB-02: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_speaker_admin_redirect`
-- U094-WB-03: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_speaker_orga_redirect`
-- U094-WB-04: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_speaker_public_redirect`
-- U094-WB-05: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_speaker_self_redirect`
-- U094-WB-06: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_submission_redirects[allowed_perms0-/orga/sub/]`
-- U094-WB-07: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_submission_redirects[allowed_perms1-/public/sub/]`
-- U094-WB-08: `Unit/whitebox/test_common_views_shortlink_units.py::test_shortlink_view_user_admin_redirect`
+- U094-WB-01: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_raises_404_when_nothing_matches`
+- U094-WB-02: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_speaker_admin_redirect`
+- U094-WB-03: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_speaker_orga_redirect`
+- U094-WB-04: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_speaker_public_redirect`
+- U094-WB-05: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_speaker_self_redirect`
+- U094-WB-06: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_submission_redirects[allowed_perms0-/orga/sub/]`
+- U094-WB-07: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_submission_redirects[allowed_perms1-/public/sub/]`
+- U094-WB-08: `Unit/bo_test_c2/test_U094_shortlink_view.py::test_shortlink_view_user_admin_redirect`
 
 ## 5. Chạy lại
 

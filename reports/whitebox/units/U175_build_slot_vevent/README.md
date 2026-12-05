@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 3 − 4 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 6 |
-| File test | [`test_schedule_domain_ical_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_ical_units.py) |
+| File test | [`test_U175_build_slot_vevent.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U175_build_slot_vevent.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -66,8 +66,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `slot.start` (L27) | if | Đúng: U175-WB-05, U175-WB-06, U175-WB-04, U175-WB-01, U175-WB-02 | Sai: U175-WB-03 |
-| 2 | `slot.local_end` (L27) | if | Đúng: U175-WB-05, U175-WB-06, U175-WB-01, U175-WB-02 | Sai: U175-WB-04 |
+| 1 | `slot.start` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-04, U175-WB-05, U175-WB-02 | Sai: U175-WB-03 |
+| 2 | `slot.local_end` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-05, U175-WB-02 | Sai: U175-WB-04 |
 | 3 | `slot.room` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-02 | Sai: U175-WB-05 |
 | 4 | `slot.submission` (L27) | if | Đúng: U175-WB-01, U175-WB-02 | Sai: U175-WB-06 |
 | 5 | `creation_time` (L31) | toán hạng or | Đúng: U175-WB-02 | Sai: U175-WB-01 |
@@ -86,12 +86,12 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U175-WB-01: `Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_uses_defaults_and_adds_event`
-- U175-WB-02: `Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_uses_explicit_creation_time_and_netloc`
-- U175-WB-03: `Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides0]`
-- U175-WB-04: `Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides1]`
-- U175-WB-05: `Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides2]`
-- U175-WB-06: `Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides3]`
+- U175-WB-01: `Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_uses_defaults_and_adds_event`
+- U175-WB-02: `Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_uses_explicit_creation_time_and_netloc`
+- U175-WB-03: `Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides0]`
+- U175-WB-04: `Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides1]`
+- U175-WB-05: `Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides2]`
+- U175-WB-06: `Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides3]`
 
 ## 5. Chạy lại
 

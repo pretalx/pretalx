@@ -70,15 +70,18 @@ def _load_specs(spec_path: Path) -> dict[str, str]:
     return specs
 
 
-def _map_bb_test_files() -> dict[str, list[str]]:
-    mapping: dict[str, set[str]] = defaultdict(set)
-    bb_root = ROOT / "kiemthu_tests" / "Unit" / "blackbox"
-    for py_file in sorted(bb_root.rglob("test_*.py")):
-        rel = py_file.relative_to(ROOT).as_posix()
-        content = py_file.read_text(encoding="utf-8", errors="replace")
-        for m in BB_UID_RE.finditer(content):
-            mapping[m.group(1)].add(rel)
-    return {uid: sorted(paths) for uid, paths in mapping.items()}
+def _unit_suite_files(uid: str, unit_name: str) -> dict[str, str | None]:
+    slug = re.sub(r"[^A-Za-z0-9_]+", "_", unit_name).strip("_")
+    fname = f"test_{uid}_{slug}.py"
+    suites = {
+        "phan_hoach": f"kiemthu_tests/Unit/bo_test_phan_hoach/{fname}",
+        "bien": f"kiemthu_tests/Unit/bo_test_bien/{fname}",
+        "can_bien": f"kiemthu_tests/Unit/bo_test_can_bien/{fname}",
+        "c2": f"kiemthu_tests/Unit/bo_test_c2/{fname}",
+    }
+    return {
+        k: (rel if (ROOT / rel).is_file() else None) for k, rel in suites.items()
+    }
 
 
 def _extract_na_conditions_from_wb_readme(readme_path: Path) -> str:
@@ -127,6 +130,15 @@ def _build_html_report(records: list[dict], out_path: Path) -> None:
             if r["bb_xfail"]
             else "0"
         )
+        suite_links = []
+        if r["suite_files"]["phan_hoach"]:
+            suite_links.append(f"<a href='../{html.escape(r['suite_files']['phan_hoach'])}'>Test PH</a>")
+        if r["suite_files"]["bien"]:
+            suite_links.append(f"<a href='../{html.escape(r['suite_files']['bien'])}'>Test Biên</a>")
+        if r["suite_files"]["can_bien"]:
+            suite_links.append(f"<a href='../{html.escape(r['suite_files']['can_bien'])}'>Test Cận biên</a>")
+        if r["suite_files"]["c2"]:
+            suite_links.append(f"<a href='../{html.escape(r['suite_files']['c2'])}'>Test C2</a>")
         rows_html.append(
             f"<tr data-batch='{html.escape(r['batch'])}' data-na='{'1' if r['wb_c2_total']==0 else '0'}' data-xfail='{'1' if r['bb_xfail']>0 else '0'}'>"
             f"<td><strong>{uid}</strong></td>"
@@ -139,6 +151,7 @@ def _build_html_report(records: list[dict], out_path: Path) -> None:
             f"<td class='num'><span class='badge ok'>{html.escape(c2_str)}</span></td>"
             f"<td class='num'>{r['wb_tc_count']}</td>"
             f"<td>"
+            f"{' · '.join(suite_links)}<br>"
             f"<a href='../units/{uid}/prompt_dac_ta.md'>Prompt ĐT</a> · "
             f"<a href='../units/{uid}/prompt_hop_den.md'>Prompt BB</a> · "
             f"<a href='../units/{uid}/prompt_hop_trang.md'>Prompt WB</a> · "
@@ -252,7 +265,6 @@ apply();
 def main() -> int:
     units = wb_units.load_units()
     batch_map = ctx_mod.load_batch_map()
-    bb_test_map = _map_bb_test_files()
     specs = _load_specs(REPORTS_DIR / "dac_ta_400_unit.md")
 
     cfg_list = json.loads(
@@ -314,14 +326,16 @@ def main() -> int:
         (u_dir / "source.py").write_text(source_code + "\n", encoding="utf-8")
 
         context = ctx_mod.extract_context(unit, batch_map)
-        bb_files = bb_test_map.get(uid, [])
+        suite_files = _unit_suite_files(uid, unit.name)
+        bb_files = [
+            p
+            for k in ("phan_hoach", "bien", "can_bien")
+            if (p := suite_files[k]) is not None
+        ]
         wb_sum = wb_summary_by_uid[uid]
         wb_cases = wb_cases_by_uid.get(uid, [])
-        wb_files = sorted(
-            {f"kiemthu_tests/Unit/whitebox/{r['File test']}" for r in wb_cases if r.get("File test")}
-        )
-        context["blackbox_test_files"] = bb_files
-        context["whitebox_test_files"] = wb_files
+        wb_files = [suite_files["c2"]] if suite_files["c2"] else []
+        context["suite_test_files"] = suite_files
         context["whitebox_report_dir"] = f"reports/whitebox/units/{wb_sum['Thư mục']}"
         (u_dir / "context.json").write_text(
             json.dumps(context, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -393,19 +407,91 @@ def main() -> int:
         )
         (u_dir / "prompt_hop_trang.md").write_text(p_wb, encoding="utf-8")
 
-        # 4. Per-unit CSVs
-        bb_cases = bb_cases_by_uid.get(uid, [])
-        with (u_dir / "blackbox_cases.csv").open("w", encoding="utf-8-sig", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=bb_tc_fields)
-            w.writeheader()
-            w.writerows(bb_cases)
+        # 4. Per-unit CSVs split by test suite (Phân hoạch / Biên / Cận biên / C2)
+        for old_name in ("blackbox_cases.csv", "whitebox_cases.csv"):
+            old_path = u_dir / old_name
+            if old_path.is_file():
+                old_path.unlink()
 
-        with (u_dir / "whitebox_cases.csv").open("w", encoding="utf-8-sig", newline="") as fh:
+        bb_cases = bb_cases_by_uid.get(uid, [])
+        ph_cases = [r for r in bb_cases if r["ky_thuat"] == "Phân hoạch"]
+        bi_cases = [r for r in bb_cases if r["ky_thuat"] == "Biên"]
+        cb_cases = [r for r in bb_cases if r["ky_thuat"] == "Cận biên"]
+
+        for csv_name, subset in (
+            ("bo_test_phan_hoach.csv", ph_cases),
+            ("bo_test_bien.csv", bi_cases),
+            ("bo_test_can_bien.csv", cb_cases),
+        ):
+            csv_path = u_dir / csv_name
+            if subset:
+                with csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
+                    w = csv.DictWriter(fh, fieldnames=bb_tc_fields)
+                    w.writeheader()
+                    w.writerows(subset)
+            elif csv_path.is_file():
+                csv_path.unlink()
+
+        with (u_dir / "bo_test_c2.csv").open("w", encoding="utf-8-sig", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=wb_tc_fields)
             w.writeheader()
             w.writerows(wb_cases)
 
+        # Script chạy đủ các bộ test của riêng unit
+        run_cmds = []
+        for k, label in (
+            ("phan_hoach", "Bộ test Phân hoạch"),
+            ("bien", "Bộ test Giá trị biên"),
+            ("can_bien", "Bộ test Cận biên"),
+        ):
+            if suite_files[k]:
+                rel_in_kt = suite_files[k].replace("kiemthu_tests/", "")
+                run_cmds.append(
+                    f'    Write-Host "=== {label} ===" -ForegroundColor Cyan\n'
+                    f'    & $py -m pytest -c pytest.ini "{rel_in_kt}" --no-cov -q'
+                )
+        if suite_files["c2"]:
+            rel_c2 = suite_files["c2"].replace("kiemthu_tests/", "")
+            run_cmds.append(
+                f'    Write-Host "=== Bộ test Hộp trắng C2 ===" -ForegroundColor Cyan\n'
+                f'    $env:COVERAGE_FILE = $data\n'
+                f'    & $py -m pytest -c pytest.ini "{rel_c2}" --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 -q\n'
+                f'    & $py (Join-Path $root "tools\\whitebox\\wb_check_unit.py") {uid} $data'
+            )
+        chay_unit_ps1 = (
+            f"# Chạy đủ các bộ test của {uid} ({unit.name})\n"
+            f'$ErrorActionPreference = "Stop"\n'
+            f'$root = (Resolve-Path (Join-Path $PSScriptRoot "..\\..")).Path\n'
+            f'$py = Join-Path $root ".venv\\Scripts\\python.exe"\n'
+            f'$data = Join-Path $env:TEMP "unit_{uid}.coverage"\n'
+            f'Push-Location (Join-Path $root "kiemthu_tests")\n'
+            f"try {{\n"
+            + "\n".join(run_cmds)
+            + "\n} finally {\n"
+            + "    Pop-Location\n"
+            + "    Remove-Item Env:COVERAGE_FILE -ErrorAction SilentlyContinue\n"
+            + "}\n"
+        )
+        (u_dir / "chay_unit.ps1").write_text(chay_unit_ps1, encoding="utf-8-sig")
+
         # 5. Per-unit result.json
+        def _bb_stats(rows_subset: list[dict], test_file: str | None) -> dict:
+            return {
+                "test_file": test_file,
+                "total": len(rows_subset),
+                "passed": sum(1 for r in rows_subset if r.get("pass_fail") == "Pass"),
+                "xfail_nghi_loi": sum(1 for r in rows_subset if r.get("pass_fail") == "XFAIL"),
+                "failed": sum(1 for r in rows_subset if r.get("pass_fail") not in ("Pass", "XFAIL")),
+                "cases": [
+                    {
+                        "ma_tc": r["ma_tc"],
+                        "pass_fail": r.get("pass_fail", ""),
+                        "ket_qua_thuc_te": r.get("ket_qua_thuc_te", ""),
+                    }
+                    for r in rows_subset
+                ],
+            }
+
         bb_passed = sum(1 for r in bb_cases if r.get("pass_fail") == "Pass")
         bb_xfail = sum(1 for r in bb_cases if r.get("pass_fail") == "XFAIL")
         bb_failed = sum(
@@ -421,23 +507,11 @@ def main() -> int:
             "line_end": unit.end,
             "cc": unit.cc,
             "batch": context["batch"],
-            "blackbox": {
-                "total": len(bb_cases),
-                "passed": bb_passed,
-                "xfail_nghi_loi": bb_xfail,
-                "failed": bb_failed,
-                "test_files": bb_files,
-                "cases": [
-                    {
-                        "ma_tc": r["ma_tc"],
-                        "ky_thuat": r["ky_thuat"],
-                        "pass_fail": r.get("pass_fail", ""),
-                        "ket_qua_thuc_te": r.get("ket_qua_thuc_te", ""),
-                    }
-                    for r in bb_cases
-                ],
-            },
-            "whitebox": {
+            "bo_test_phan_hoach": _bb_stats(ph_cases, suite_files["phan_hoach"]),
+            "bo_test_bien": _bb_stats(bi_cases, suite_files["bien"]),
+            "bo_test_can_bien": _bb_stats(cb_cases, suite_files["can_bien"]),
+            "bo_test_c2": {
+                "test_file": suite_files["c2"],
                 "nodes": int(wb_sum["Số khối N"]),
                 "edges": int(wb_sum["Số cạnh E"]),
                 "vg": int(wb_sum["V(G)"]),
@@ -446,7 +520,6 @@ def main() -> int:
                 "c2_percent": wb_sum["C2"],
                 "na_conditions": wb_sum["Điều kiện con đã phủ (unit N/A)"],
                 "wb_test_cases_selected": int(wb_sum["Số TC WB"]),
-                "test_files": wb_files,
                 "chay_test_ps1": f"reports/whitebox/units/{wb_sum['Thư mục']}/chay_test.ps1",
                 "wb_readme": f"reports/whitebox/units/{wb_sum['Thư mục']}/README.md",
             },
@@ -478,6 +551,7 @@ def main() -> int:
                 "wb_na_cond": wb_sum["Điều kiện con đã phủ (unit N/A)"],
                 "wb_tc_count": int(wb_sum["Số TC WB"]),
                 "wb_folder": wb_sum["Thư mục"],
+                "suite_files": suite_files,
             }
         )
 

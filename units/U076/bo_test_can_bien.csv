@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U076-BB-10,U076,update_check,src/pretalx/common/update_check.py,Cận biên,response.status: status 199 (P2),response.status=199,update_check(),update_check_result=={'error':'http_error'}; update_check_last=now,Đúng như kết quả mong đợi,Pass
+U076-BB-11,U076,update_check,src/pretalx/common/update_check.py,Cận biên,response.status: status 201 (P2),response.status=201,update_check(),update_check_result=={'error':'http_error'},Đúng như kết quả mong đợi,Pass

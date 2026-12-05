@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 22 − 17 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 7 |
-| File test | [`test_submission_domain_queries_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_queries_question_units.py) |
+| File test | [`test_U108_questions_for_user.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U108_questions_for_user.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -108,17 +108,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L65→L66 (Đúng) | U108-WB-02 |
-| 2 | L65→L70 (Sai) | U108-WB-01, U108-WB-04, U108-WB-03, U108-WB-07, U108-WB-05, U108-WB-06 |
+| 2 | L65→L70 (Sai) | U108-WB-04, U108-WB-03, U108-WB-05, U108-WB-07, U108-WB-06, U108-WB-01 |
 | 3 | L70→L72 (Đúng) | U108-WB-03 |
-| 4 | L70→L73 (Sai) | U108-WB-01, U108-WB-04, U108-WB-07, U108-WB-05, U108-WB-06 |
+| 4 | L70→L73 (Sai) | U108-WB-04, U108-WB-05, U108-WB-07, U108-WB-06, U108-WB-01 |
 | 5 | L73→L75 (Đúng) | U108-WB-04 |
-| 6 | L73→L76 (Sai) | U108-WB-01, U108-WB-07, U108-WB-05, U108-WB-06 |
+| 6 | L73→L76 (Sai) | U108-WB-05, U108-WB-07, U108-WB-06, U108-WB-01 |
 | 7 | L76→L79 (Đúng) | U108-WB-05 |
-| 8 | L76→L80 (Sai) | U108-WB-01, U108-WB-07, U108-WB-06 |
-| 9 | L80→L82 (Đúng) | U108-WB-01, U108-WB-06 |
+| 8 | L76→L80 (Sai) | U108-WB-07, U108-WB-06, U108-WB-01 |
+| 9 | L80→L82 (Đúng) | U108-WB-06, U108-WB-01 |
 | 10 | L80→L84 (Sai) | U108-WB-07 |
 | 11 | L86→L87 (Đúng) | U108-WB-06 |
-| 12 | L86→L89 (Sai) | U108-WB-01, U108-WB-04, U108-WB-03, U108-WB-05, U108-WB-02 |
+| 12 | L86→L89 (Sai) | U108-WB-04, U108-WB-03, U108-WB-05, U108-WB-02, U108-WB-01 |
 
 ## 4. Test case
 
@@ -134,13 +134,13 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U108-WB-01: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_branches[False-perms4-False-False-default]`
-- U108-WB-02: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_branches[False-perms0-True-True-all_objects]`
-- U108-WB-03: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_branches[False-perms1-True-False-default]`
-- U108-WB-04: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_branches[False-perms2-False-False-all_objects]`
-- U108-WB-05: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_branches[False-perms3-False-False-all_objects]`
-- U108-WB-06: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_branches[True-perms5-False-False-default]`
-- U108-WB-07: `Unit/whitebox/test_submission_domain_queries_question_units.py::test_questions_for_user_returns_none_without_permissions`
+- U108-WB-01: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_branches[False-perms4-False-False-default]`
+- U108-WB-02: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_branches[False-perms0-True-True-all_objects]`
+- U108-WB-03: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_branches[False-perms1-True-False-default]`
+- U108-WB-04: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_branches[False-perms2-False-False-all_objects]`
+- U108-WB-05: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_branches[False-perms3-False-False-all_objects]`
+- U108-WB-06: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_branches[True-perms5-False-False-default]`
+- U108-WB-07: `Unit/bo_test_c2/test_U108_questions_for_user.py::test_questions_for_user_returns_none_without_permissions`
 
 ## 5. Chạy lại
 

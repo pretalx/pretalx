@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U341-WB-01,U341,render_markdown_plaintext,test_common_tt_rich_text_units.py,test_render_markdown_plaintext_empty_returns_empty_string[None],L379→L380 (Đúng),text=None,"assert render_markdown_plaintext(text) == """"",Pass
-U341-WB-02,U341,render_markdown_plaintext,test_common_tt_rich_text_units.py,test_render_markdown_plaintext_strips_tags_and_whitespace,L379→L381 (Sai),Kịch bản dựng trong test: strips tags and whitespace,"assert result == ""Hello world""",Pass

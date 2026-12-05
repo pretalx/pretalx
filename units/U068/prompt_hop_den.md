@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `Answer.answer_string`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/models/question.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/submission/test_submission_models_question.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U068_Answer_answer_string.py, kiemthu_tests/Unit/bo_test_bien/test_U068_Answer_answer_string.py, kiemthu_tests/Unit/bo_test_can_bien/test_U068_Answer_answer_string.py`
 
 ```markdown
 ### U068 `Answer.answer_string`
@@ -118,7 +118,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U068-BB-01` | `Answer.answer_string` | `src/pretalx/submission/models/question.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/submission/test_submission_models_question.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U068_Answer_answer_string.py, kiemthu_tests/Unit/bo_test_bien/test_U068_Answer_answer_string.py, kiemthu_tests/Unit/bo_test_can_bien/test_U068_Answer_answer_string.py`.
 
 ---
 

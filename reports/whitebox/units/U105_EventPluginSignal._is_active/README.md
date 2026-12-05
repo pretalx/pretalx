@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 15 − 12 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_common_signals_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_signals_units.py) |
+| File test | [`test_U105_EventPluginSignal__is_active.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -78,9 +78,9 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L45→L46 (Đúng) | U105-WB-03 |
-| 2 | L45→L48 (Sai) | U105-WB-01, U105-WB-02 |
+| 2 | L45→L48 (Sai) | U105-WB-02, U105-WB-01 |
 | 3 | L48→L49 (Đúng) | U105-WB-02 |
-| 4 | L48→L50 (Sai) | U105-WB-01, U105-WB-02 |
+| 4 | L48→L50 (Sai) | U105-WB-02, U105-WB-01 |
 | 5 | L50→L51 (Đúng) | U105-WB-01 |
 | 6 | L50→L58 (Sai) | U105-WB-02 |
 | 7 | L54→L55 (Đúng) | U105-WB-01 |
@@ -96,9 +96,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U105-WB-01: `Unit/whitebox/test_common_signals_units.py::test_is_active_resolves_plugin_from_app_cache_by_parent_module`
-- U105-WB-02: `Unit/whitebox/test_common_signals_units.py::test_is_active_returns_false_when_sender_has_no_plugins_or_is_none`
-- U105-WB-03: `Unit/whitebox/test_common_signals_units.py::test_is_active_returns_true_for_core_module`
+- U105-WB-01: `Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py::test_is_active_resolves_plugin_from_app_cache_by_parent_module`
+- U105-WB-02: `Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py::test_is_active_returns_false_when_sender_has_no_plugins_or_is_none`
+- U105-WB-03: `Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py::test_is_active_returns_true_for_core_module`
 
 ## 5. Chạy lại
 

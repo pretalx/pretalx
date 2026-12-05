@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U374-BB-03,U374,TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,Biên,choices: 0,export_table_class=None; export_table_choices=[],view.table_picker_form,TablePickerForm với choices rỗng (không None),Đúng như kết quả mong đợi,Pass

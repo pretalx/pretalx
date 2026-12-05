@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 5 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U214_QuestionView_order_handler.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U214_QuestionView_order_handler.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -93,11 +93,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U214-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_order_handler_invalid_order_returns_400`
-- U214-WB-02: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_order_handler_invalid_target_raises_404`
-- U214-WB-03: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_order_handler_permission_denied`
-- U214-WB-04: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_order_handler_reorders_and_returns_list`
-- U214-WB-05: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_order_handler_without_order_returns_list`
+- U214-WB-01: `Unit/bo_test_c2/test_U214_QuestionView_order_handler.py::test_question_view_order_handler_invalid_order_returns_400`
+- U214-WB-02: `Unit/bo_test_c2/test_U214_QuestionView_order_handler.py::test_question_view_order_handler_invalid_target_raises_404`
+- U214-WB-03: `Unit/bo_test_c2/test_U214_QuestionView_order_handler.py::test_question_view_order_handler_permission_denied`
+- U214-WB-04: `Unit/bo_test_c2/test_U214_QuestionView_order_handler.py::test_question_view_order_handler_reorders_and_returns_list`
+- U214-WB-05: `Unit/bo_test_c2/test_U214_QuestionView_order_handler.py::test_question_view_order_handler_without_order_returns_list`
 
 ## 5. Chạy lại
 

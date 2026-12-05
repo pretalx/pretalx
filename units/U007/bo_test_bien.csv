@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U007-BB-09,U007,form_media,src/pretalx/common/templatetags/form_media.py,Biên,phần tử trong context: kích thước list 0 (P7),context {'forms': []},form_media(context),Media rỗng,Đúng như kết quả mong đợi,Pass
+U007-BB-10,U007,form_media,src/pretalx/common/templatetags/form_media.py,Biên,extra_js / extra_css: số mục 0 (extra_js ''),Context({}),"form_media(context, extra_js='')",Không thêm Script nào,Đúng như kết quả mong đợi,Pass

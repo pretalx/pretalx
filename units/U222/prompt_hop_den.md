@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `validate_resource_link_xor_file`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/validators/resource.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/submission/test_submission_validators_resource.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U222_validate_resource_link_xor_file.py`
 
 ```markdown
 ### U222 `validate_resource_link_xor_file`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U222-BB-01` | `validate_resource_link_xor_file` | `src/pretalx/submission/validators/resource.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/submission/test_submission_validators_resource.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U222_validate_resource_link_xor_file.py`.
 
 ---
 

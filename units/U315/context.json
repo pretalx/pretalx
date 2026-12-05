@@ -35,11 +35,11 @@
     "validate_text_placeholders"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_serializers_mail.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_api_serializers_mail_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U315_MailTemplateSerializer_validate_subject.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U315_MailTemplateSerializer_validate_subject.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U315_MailTemplateSerializer.validate_subject"
 }

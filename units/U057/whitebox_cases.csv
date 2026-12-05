@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U057-WB-01,U057,_handle_submission_move,test_schedule_domain_changes_units.py,test_handle_submission_move_diff_positive_negative_and_zero,L266→L267 (Đúng); L266→L269 (Sai); L269→L270 (Đúng); L269→L274 (Sai); L274→L275 (lặp); L274→L286 (thoát vòng lặp),Kịch bản dựng trong test: diff positive negative and zero,assert new == []; assert canceled == [old_a]; assert len(moved) == 1; … (+7 assert),Pass

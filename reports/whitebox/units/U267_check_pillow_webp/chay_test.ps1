@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_checks_units.py::test_check_pillow_webp_ok_when_webp_supported' `
-    'Unit/whitebox/test_common_checks_units.py::test_check_pillow_webp_warns_when_webp_unsupported'
+    'Unit/bo_test_c2/test_U267_check_pillow_webp.py::test_check_pillow_webp_ok_when_webp_supported' `
+    'Unit/bo_test_c2/test_U267_check_pillow_webp.py::test_check_pillow_webp_warns_when_webp_unsupported'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U267 $data
 } finally {
     Pop-Location

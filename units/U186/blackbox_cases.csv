@@ -1,9 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U186-BB-01,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P1,"title, state sortable","ordering=['state','-title']","['state','-title']",Đúng như kết quả mong đợi,Pass
-U186-BB-02,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P2,-,ordering=[] / ordering=None,[] / None (trả lại nguyên),Đúng như kết quả mong đợi,Pass
-U186-BB-03,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P3,title sortable,"['unknown','title']",['title'],Đúng như kết quả mong đợi,Pass
-U186-BB-04,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P4,"title sortable; pk, actions là exempt","['pk','title']",['title'],Đúng như kết quả mong đợi,Pass
-U186-BB-05,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Phân hoạch,ordering: P5,-,"['title','-title','state']","['title','state']",Đúng như kết quả mong đợi,Pass
-U186-BB-06,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Biên,"hợp lệ: 0 (P3,P4)",-,"['unknown','pk','actions']",None,Đúng như kết quả mong đợi,Pass
-U186-BB-07,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Cận biên,hợp lệ: 1,title sortable,['-title'],['-title'],Đúng như kết quả mong đợi,Pass
-U186-BB-08,U186,PretalxTable._validate_ordering,src/pretalx/common/tables/table.py,Cận biên,hợp lệ: 2,"title,state sortable","['title','-state']","['title','-state']",Đúng như kết quả mong đợi,Pass

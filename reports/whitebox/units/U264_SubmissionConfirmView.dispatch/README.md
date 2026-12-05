@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_cfp_views_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py) |
+| File test | [`test_U264_SubmissionConfirmView_dispatch.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U264_SubmissionConfirmView_dispatch.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -54,7 +54,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L337→L338 (Đúng) | U264-WB-02 |
-| 2 | L337→L339 (Sai) | U264-WB-03, U264-WB-01 |
+| 2 | L337→L339 (Sai) | U264-WB-01, U264-WB-03 |
 | 3 | L339→L342 (Đúng) | U264-WB-03 |
 | 4 | L339→L343 (Sai) | U264-WB-01 |
 
@@ -68,9 +68,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U264-WB-01: `Unit/whitebox/test_cfp_views_user_units.py::test_submission_confirm_view_dispatch_with_perm_calls_super`
-- U264-WB-02: `Unit/whitebox/test_cfp_views_user_units.py::test_submission_confirm_view_dispatch_anonymous_redirects`
-- U264-WB-03: `Unit/whitebox/test_cfp_views_user_units.py::test_submission_confirm_view_dispatch_without_perm_renders_error`
+- U264-WB-01: `Unit/bo_test_c2/test_U264_SubmissionConfirmView_dispatch.py::test_submission_confirm_view_dispatch_with_perm_calls_super`
+- U264-WB-02: `Unit/bo_test_c2/test_U264_SubmissionConfirmView_dispatch.py::test_submission_confirm_view_dispatch_anonymous_redirects`
+- U264-WB-03: `Unit/bo_test_c2/test_U264_SubmissionConfirmView_dispatch.py::test_submission_confirm_view_dispatch_without_perm_renders_error`
 
 ## 5. Chạy lại
 

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `LogMixin.log_action`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/models/mixins.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U032_LogMixin_log_action.py, kiemthu_tests/Unit/bo_test_bien/test_U032_LogMixin_log_action.py, kiemthu_tests/Unit/bo_test_can_bien/test_U032_LogMixin_log_action.py`
 
 ```markdown
 ### U032 `LogMixin.log_action`
@@ -118,7 +118,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U032-BB-01` | `LogMixin.log_action` | `src/pretalx/common/models/mixins.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U032_LogMixin_log_action.py, kiemthu_tests/Unit/bo_test_bien/test_U032_LogMixin_log_action.py, kiemthu_tests/Unit/bo_test_can_bien/test_U032_LogMixin_log_action.py`.
 
 ---
 

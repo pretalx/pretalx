@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 9 − 7 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 2 |
-| File test | [`test_mail_domain_context_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_context_units.py) |
+| File test | [`test_U242_validate_safe_extra_context.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U242_validate_safe_extra_context.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -63,8 +63,8 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L125→L126 (Đúng) | U242-WB-01 |
-| 2 | L125→L127 (Sai) | U242-WB-01, U242-WB-02 |
-| 3 | L127→L128 (lặp) | U242-WB-01, U242-WB-02 |
+| 2 | L125→L127 (Sai) | U242-WB-02, U242-WB-01 |
+| 3 | L127→L128 (lặp) | U242-WB-02, U242-WB-01 |
 | 4 | L127→thoát hàm (thoát vòng lặp) | U242-WB-01 |
 | 5 | L128→L127 (Sai) | U242-WB-01 |
 | 6 | L128→L131 (Đúng) | U242-WB-02 |
@@ -78,8 +78,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U242-WB-01: `Unit/whitebox/test_mail_domain_context_units.py::test_validate_safe_extra_context_accepts_empty_and_allowed_types`
-- U242-WB-02: `Unit/whitebox/test_mail_domain_context_units.py::test_validate_safe_extra_context_rejects_untrusted_types[bad_value1]`
+- U242-WB-01: `Unit/bo_test_c2/test_U242_validate_safe_extra_context.py::test_validate_safe_extra_context_accepts_empty_and_allowed_types`
+- U242-WB-02: `Unit/bo_test_c2/test_U242_validate_safe_extra_context.py::test_validate_safe_extra_context_rejects_untrusted_types[bad_value1]`
 
 ## 5. Chạy lại
 

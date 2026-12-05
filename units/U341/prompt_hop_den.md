@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `render_markdown_plaintext`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/templatetags/rich_text.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U341_render_markdown_plaintext.py`
 
 ```markdown
 ### U341 `render_markdown_plaintext`
@@ -106,7 +106,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U341-BB-01` | `render_markdown_plaintext` | `src/pretalx/common/templatetags/rich_text.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U341_render_markdown_plaintext.py`.
 
 ---
 

@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_person_forms_auth_units.py::test_user_form_init_handles_keep_logged_in_and_event_kwarg[False]' `
-    'Unit/whitebox/test_person_forms_auth_units.py::test_user_form_init_handles_keep_logged_in_and_event_kwarg[True]'
+    'Unit/bo_test_c2/test_U381_UserForm___init.py::test_user_form_init_handles_keep_logged_in_and_event_kwarg[False]' `
+    'Unit/bo_test_c2/test_U381_UserForm___init.py::test_user_form_init_handles_keep_logged_in_and_event_kwarg[True]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U381 $data
 } finally {
     Pop-Location

@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U241-WB-01,U241,MailContext.render_placeholder,test_mail_domain_context_units.py,test_mail_context_render_placeholder_caches_value,L56→L57 (Đúng); L56→L58 (Sai),Kịch bản dựng trong test: mail context render placeholder caches value,"assert first == ""hi Ada""; assert second == ""hi Ada""; assert calls == [{""name"": ""Ada""}]",Pass

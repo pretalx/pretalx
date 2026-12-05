@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_check_task_progress_ready_branches[False-False-/task-error/]' `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_check_task_progress_running_branches[PENDING-None-False-orga/includes/async_task_waiting.html]' `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_check_task_progress_ready_branches[True-True-/success/done/]' `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_check_task_progress_running_branches[PROGRESS-info0-True-orga/includes/async_progress.html#progress]'
+    'Unit/bo_test_c2/test_U164_AsyncTaskProgressMixin__check_task_progress.py::test_check_task_progress_ready_branches[False-False-/task-error/]' `
+    'Unit/bo_test_c2/test_U164_AsyncTaskProgressMixin__check_task_progress.py::test_check_task_progress_running_branches[PENDING-None-False-orga/includes/async_task_waiting.html]' `
+    'Unit/bo_test_c2/test_U164_AsyncTaskProgressMixin__check_task_progress.py::test_check_task_progress_ready_branches[True-True-/success/done/]' `
+    'Unit/bo_test_c2/test_U164_AsyncTaskProgressMixin__check_task_progress.py::test_check_task_progress_running_branches[PROGRESS-info0-True-orga/includes/async_progress.html#progress]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U164 $data
 } finally {
     Pop-Location

@@ -42,11 +42,11 @@
     "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_domain_warnings.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U100_get_all_talk_warnings.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U100_get_all_talk_warnings.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U100_get_all_talk_warnings.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U100_get_all_talk_warnings.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U100_get_all_talk_warnings"
 }

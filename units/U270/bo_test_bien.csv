@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U270-BB-06,U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,Biên,biên trên: max,như trên,'9999-12-31 18:59:59',trả datetime aware (UTC 9999-12-31 23:59:59),Đúng như kết quả mong đợi,Pass
+U270-BB-07,U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,Biên,biên dưới: min,như trên,'0001-01-01 01:00:00',"trả datetime aware (Europe/Berlin năm 0001 dùng giờ địa phương LMT +0:53:28, nên giá trị UTC là 0001-01-01 00:06:32)",Đúng như kết quả mong đợi,Pass

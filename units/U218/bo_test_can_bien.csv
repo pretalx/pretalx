@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U218-BB-05,U218,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Cận biên,số resource=1 (min+1),user orga; event E; submission ABC; ABC có 1 resource,GET,Formset với 1 form,Đúng như kết quả mong đợi,Pass
+U218-BB-06,U218,SubmissionContent._formset,src/pretalx/orga/views/submission.py,Cận biên,số resource=2 (min+2),user orga; event E; submission ABC; request_resources=True; ABC có 2 resource,GET,"Formset unbound (is_bound=False), prefix 'resource', 2 form (extra=0), can_delete=True",Đúng như kết quả mong đợi,Pass

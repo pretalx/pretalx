@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_forms_auth_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py) |
+| File test | [`test_U219_SpeakerLoginInfoForm_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U219_SpeakerLoginInfoForm_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -68,8 +68,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U219-WB-01: `Unit/whitebox/test_person_forms_auth_units.py::test_speaker_login_info_form_clean[changed_data0-cleaned0-existing_errors0-False]`
-- U219-WB-02: `Unit/whitebox/test_person_forms_auth_units.py::test_speaker_login_info_form_clean[changed_data3-cleaned3-existing_errors3-True]`
+- U219-WB-01: `Unit/bo_test_c2/test_U219_SpeakerLoginInfoForm_clean.py::test_speaker_login_info_form_clean[changed_data0-cleaned0-existing_errors0-False]`
+- U219-WB-02: `Unit/bo_test_c2/test_U219_SpeakerLoginInfoForm_clean.py::test_speaker_login_info_form_clean[changed_data3-cleaned3-existing_errors3-True]`
 
 ## 5. Chạy lại
 

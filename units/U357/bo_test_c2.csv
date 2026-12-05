@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U357-WB-01,U357,ReviewAssignImportForm.clean_import_file,test_U357_ReviewAssignImportForm_clean_import_file.py,test_review_assign_import_form_clean_import_file_rejects_invalid_json[bad_file0],"except (ValueError, UnicodeDecodeError) = khớp",bad_file=<_io.StringIO object at 0x0000025930E64640>,ném forms.ValidationError,Pass

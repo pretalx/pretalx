@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 25 − 19 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 4 |
-| File test | [`test_ascii_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_ascii_units.py) |
+| File test | [`test_U020_draw_grid_for_day.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U020_draw_grid_for_day.py), [`test_U059_draw_dt_line.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U059_draw_dt_line.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -131,17 +131,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L143→L144 (Đúng) | U059-WB-03 |
-| 2 | L143→L147 (Sai) | U059-WB-02, U059-WB-04, U059-WB-03, U059-WB-01 |
-| 3 | L147→L148 (Đúng) | U059-WB-02, U059-WB-03, U059-WB-01 |
+| 2 | L143→L147 (Sai) | U059-WB-03, U059-WB-04, U059-WB-02, U059-WB-01 |
+| 3 | L147→L148 (Đúng) | U059-WB-03, U059-WB-02, U059-WB-01 |
 | 4 | L147→L150 (Sai) | U059-WB-04 |
 | 5 | L152→L153 (lặp) | U059-WB-02, U059-WB-01 |
-| 6 | L152→L173 (thoát vòng lặp) | U059-WB-02, U059-WB-04, U059-WB-03, U059-WB-01 |
+| 6 | L152→L173 (thoát vòng lặp) | U059-WB-03, U059-WB-04, U059-WB-02, U059-WB-01 |
 | 7 | L166→L167 (Đúng) | U059-WB-02 |
 | 8 | L166→L168 (Sai) | U059-WB-02, U059-WB-01 |
 | 9 | L168→L169 (Đúng) | U059-WB-02 |
 | 10 | L168→L171 (Sai) | U059-WB-01 |
-| 11 | L176→L177 (Đúng) | U059-WB-02, U059-WB-03 |
-| 12 | L176→L178 (Sai) | U059-WB-04, U059-WB-03, U059-WB-01 |
+| 11 | L176→L177 (Đúng) | U059-WB-03, U059-WB-02 |
+| 12 | L176→L178 (Sai) | U059-WB-03, U059-WB-04, U059-WB-01 |
 | 13 | L178→L179 (Đúng) | U059-WB-03 |
 | 14 | L178→L181 (Sai) | U059-WB-04, U059-WB-01 |
 
@@ -156,10 +156,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U059-WB-01: `Unit/whitebox/test_ascii_units.py::test_draw_dt_line_fills_idle_middle_room`
-- U059-WB-02: `Unit/whitebox/test_ascii_units.py::test_draw_dt_line_handles_running_and_ending_events_in_other_rooms`
-- U059-WB-03: `Unit/whitebox/test_ascii_units.py::test_draw_grid_for_day_renders_talk_schedule`
-- U059-WB-04: `Unit/whitebox/test_ascii_units.py::test_draw_dt_line_single_room_states[False-False-False-False]`
+- U059-WB-01: `Unit/bo_test_c2/test_U059_draw_dt_line.py::test_draw_dt_line_fills_idle_middle_room`
+- U059-WB-02: `Unit/bo_test_c2/test_U059_draw_dt_line.py::test_draw_dt_line_handles_running_and_ending_events_in_other_rooms`
+- U059-WB-03: `Unit/bo_test_c2/test_U020_draw_grid_for_day.py::test_draw_grid_for_day_renders_talk_schedule`
+- U059-WB-04: `Unit/bo_test_c2/test_U059_draw_dt_line.py::test_draw_dt_line_single_room_states[False-False-False-False]`
 
 ## 5. Chạy lại
 

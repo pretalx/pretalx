@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U161-BB-07,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,GET page_size: 1 (min),table_class=None,GET ?page_size=1,Trả 1,Đúng như kết quả mong đợi,Pass
+U161-BB-08,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,GET page_size: 250 (max),table_class=None,GET ?page_size=250,Trả 250,Đúng như kết quả mong đợi,Pass
+U161-BB-09,U161,OrgaTableMixin.get_paginate_by,src/pretalx/common/views/generic.py,Biên,_table_page_size: 0,"_table_page_size=0, paginate_by=None, table_class=SubmissionTable",GET không page_size,Trả 50,Đúng như kết quả mong đợi,Pass

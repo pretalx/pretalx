@@ -43,9 +43,11 @@
   "environment_dependencies": [
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_context_processors_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U035_orga_events.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U035_orga_events.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U035_orga_events.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U035_orga_events.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U035_orga_events"
 }

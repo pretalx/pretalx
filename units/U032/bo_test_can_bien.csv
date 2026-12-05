@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U032-BB-10,U032,LogMixin.log_action,src/pretalx/common/models/mixins.py,Cận biên,old_data/new_data: số changes = 1,Submission đã lưu,"sub.log_action('.update', old_data={'title':'A'}, new_data={'title':'B'})","ActivityLog.data=={'changes':{'title':{'old':'A','new':'B'}}}",Đúng như kết quả mong đợi,Pass

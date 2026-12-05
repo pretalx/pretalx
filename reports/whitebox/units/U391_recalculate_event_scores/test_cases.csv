@@ -1,2 +1,2 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U391-WB-01,U391,recalculate_event_scores,test_submission_domain_review_units.py,test_recalculate_event_scores_updates_each_review,L48→L51 (lặp); L48→thoát hàm (thoát vòng lặp),Kịch bản dựng trong test: updates each review,"assert query.selected_related == (""submission__event"", ""submission__track""); assert updated == [r1, r2]",Pass
+U391-WB-01,U391,recalculate_event_scores,test_U391_recalculate_event_scores.py,test_recalculate_event_scores_updates_each_review,L48→L51 (lặp); L48→thoát hàm (thoát vòng lặp),Kịch bản dựng trong test: updates each review,"assert query.selected_related == (""submission__event"", ""submission__track""); assert updated == [r1, r2]",Pass

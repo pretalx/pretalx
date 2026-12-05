@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U169-BB-06,U169,QuestionView.get_context_data,src/pretalx/orga/views/cfp.py,Cận biên,số câu trả lời: 1,câu hỏi có 1 câu trả lời; action detail,GET chi tiết,json.loads(context['grouped_answers_json']) là list 1 phần tử,Đúng như kết quả mong đợi,Pass

@@ -1,9 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U253-BB-01,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P3,,"Availability.union([10-11, 12-13])","2 phần tử 10-11, 12-13",Đúng như kết quả mong đợi,Pass
-U253-BB-02,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P6,,"union([10-14, 11-12])",[10:00-14:00],Đúng như kết quả mong đợi,Pass
-U253-BB-03,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P7,,"union(generator (12-13, 10-11, 10:30-12:30))",[10:00-13:00] (sắp theo start rồi gộp),Đúng như kết quả mong đợi,Pass
-U253-BB-04,U253,Availability.union,src/pretalx/schedule/models/availability.py,Biên,availabilities: P1 / 0,,Availability.union([]),[],Đúng như kết quả mong đợi,Pass
-U253-BB-05,U253,Availability.union,src/pretalx/schedule/models/availability.py,Biên,availabilities: P5 / kề nhau (khoảng cách 0),,"union([10-11, 11-12])",[10:00-12:00],Đúng như kết quả mong đợi,Pass
-U253-BB-06,U253,Availability.union,src/pretalx/schedule/models/availability.py,Cận biên,availabilities: P2 / 1,,union([A 10:00-11:00]),[A],Đúng như kết quả mong đợi,Pass
-U253-BB-07,U253,Availability.union,src/pretalx/schedule/models/availability.py,Cận biên,availabilities: P4 / chồng 1s,,"union([10:00-11:00, 10:59:59-12:00])",[10:00-12:00],Đúng như kết quả mong đợi,Pass
-U253-BB-08,U253,Availability.union,src/pretalx/schedule/models/availability.py,Cận biên,availabilities: P3 / cách 1s,,"union([10:00-11:00, 11:00:01-12:00])",2 phần tử,Đúng như kết quả mong đợi,Pass

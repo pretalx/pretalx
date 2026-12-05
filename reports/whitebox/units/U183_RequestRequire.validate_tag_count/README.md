@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_cfp_forms_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py) |
+| File test | [`test_U183_RequestRequire_validate_tag_count.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U183_RequestRequire_validate_tag_count.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,7 +58,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U183-WB-01: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_validate_tag_count_accepts_and_rejects`
+- U183-WB-01: `Unit/bo_test_c2/test_U183_RequestRequire_validate_tag_count.py::test_request_require_validate_tag_count_accepts_and_rejects`
 
 ## 5. Chạy lại
 

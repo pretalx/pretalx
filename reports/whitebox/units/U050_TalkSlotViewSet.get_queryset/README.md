@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 32 − 24 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 4 |
-| File test | [`test_api_views_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_schedule_units.py) |
+| File test | [`test_U050_TalkSlotViewSet_get_queryset.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U050_TalkSlotViewSet_get_queryset.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -155,16 +155,16 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L313→L314 (Đúng) | U050-WB-04 |
-| 2 | L313→L316 (Sai) | U050-WB-03, U050-WB-01, U050-WB-02 |
+| 2 | L313→L316 (Sai) | U050-WB-01, U050-WB-03, U050-WB-02 |
 | 3 | L316→L317 (Đúng) | U050-WB-01 |
 | 4 | L316→L319 (Sai) | U050-WB-03, U050-WB-02 |
 | 5 | L326→L327 (Đúng) | U050-WB-01, U050-WB-02 |
 | 6 | L326→L342 (Sai) | U050-WB-03 |
 | 7 | L328→L329 (Đúng) | U050-WB-02 |
 | 8 | L328→L333 (Sai) | U050-WB-01 |
-| 9 | L350→L351 (Đúng) | U050-WB-03, U050-WB-01 |
+| 9 | L350→L351 (Đúng) | U050-WB-01, U050-WB-03 |
 | 10 | L350→L356 (Sai) | U050-WB-02 |
-| 11 | L356→L359 (Đúng) | U050-WB-03, U050-WB-01 |
+| 11 | L356→L359 (Đúng) | U050-WB-01, U050-WB-03 |
 | 12 | L356→L365 (Sai) | U050-WB-02 |
 | 13 | L360→L361 (Đúng) | U050-WB-01 |
 | 14 | L360→L363 (Sai) | U050-WB-03 |
@@ -184,10 +184,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U050-WB-01: `Unit/whitebox/test_api_views_schedule_units.py::test_talk_slot_get_queryset_list_orga_expanded_with_active_filter`
-- U050-WB-02: `Unit/whitebox/test_api_views_schedule_units.py::test_talk_slot_get_queryset_list_public_unexpanded_filters_current_schedule`
-- U050-WB-03: `Unit/whitebox/test_api_views_schedule_units.py::test_talk_slot_get_queryset_retrieve_expanded`
-- U050-WB-04: `Unit/whitebox/test_api_views_schedule_units.py::test_talk_slot_get_queryset_returns_default_without_event`
+- U050-WB-01: `Unit/bo_test_c2/test_U050_TalkSlotViewSet_get_queryset.py::test_talk_slot_get_queryset_list_orga_expanded_with_active_filter`
+- U050-WB-02: `Unit/bo_test_c2/test_U050_TalkSlotViewSet_get_queryset.py::test_talk_slot_get_queryset_list_public_unexpanded_filters_current_schedule`
+- U050-WB-03: `Unit/bo_test_c2/test_U050_TalkSlotViewSet_get_queryset.py::test_talk_slot_get_queryset_retrieve_expanded`
+- U050-WB-04: `Unit/bo_test_c2/test_U050_TalkSlotViewSet_get_queryset.py::test_talk_slot_get_queryset_returns_default_without_event`
 
 ## 5. Chạy lại
 

@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U200-BB-01,U200,validate_option_count,src/pretalx/submission/validators/question.py,Phân hoạch,value (count): P1; min_number / max_number: P2,-,"value=['a','b','c'], min=2, max=4",Không lỗi,Đúng như kết quả mong đợi,Pass
+U200-BB-02,U200,validate_option_count,src/pretalx/submission/validators/question.py,Phân hoạch,value (count): P1; min_number / max_number: P1; value rỗng: P1,-,"value=None, min=None, max=None","Không lỗi (count=0, không giới hạn)",Đúng như kết quả mong đợi,Pass
+U200-BB-03,U200,validate_option_count,src/pretalx/submission/validators/question.py,Phân hoạch,value (count): P2,-,"value=['a','a','a'], min=2, max=None",count=1 -> ValidationError 'Please select at least 2 options. You selected 1 options.',Đúng như kết quả mong đợi,Pass
+U200-BB-04,U200,validate_option_count,src/pretalx/submission/validators/question.py,Phân hoạch,value (count): P3,-,"value=['a','b','c'], min=None, max=2",ValidationError 'Please select at most 2 options. You selected 3 options.',Đúng như kết quả mong đợi,Pass

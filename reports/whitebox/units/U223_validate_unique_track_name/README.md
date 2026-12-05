@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 7 − 6 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_submission_validators_track_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_validators_track_units.py) |
+| File test | [`test_U223_validate_unique_track_name.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U223_validate_unique_track_name.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -56,7 +56,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L14→L15 (Đúng) | U223-WB-03 |
-| 2 | L14→L16 (Sai) | U223-WB-01, U223-WB-02 |
+| 2 | L14→L16 (Sai) | U223-WB-02, U223-WB-01 |
 | 3 | L18→L19 (Đúng) | U223-WB-02 |
 | 4 | L18→thoát hàm (Sai) | U223-WB-01 |
 
@@ -70,9 +70,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U223-WB-01: `Unit/whitebox/test_submission_validators_track_units.py::test_validate_unique_track_name_allows_distinct_sibling_names`
-- U223-WB-02: `Unit/whitebox/test_submission_validators_track_units.py::test_validate_unique_track_name_rejects_duplicate_name`
-- U223-WB-03: `Unit/whitebox/test_submission_validators_track_units.py::test_validate_unique_track_name_skips_without_event_or_name`
+- U223-WB-01: `Unit/bo_test_c2/test_U223_validate_unique_track_name.py::test_validate_unique_track_name_allows_distinct_sibling_names`
+- U223-WB-02: `Unit/bo_test_c2/test_U223_validate_unique_track_name.py::test_validate_unique_track_name_rejects_duplicate_name`
+- U223-WB-03: `Unit/bo_test_c2/test_U223_validate_unique_track_name.py::test_validate_unique_track_name_skips_without_event_or_name`
 
 ## 5. Chạy lại
 

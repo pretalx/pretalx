@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_middleware_security_units.py::test_reject_invalid_input_allows_clean_get_and_post' `
-    'Unit/whitebox/test_common_middleware_security_units.py::test_reject_invalid_input_blocks_null_bytes_in_form_post' `
-    'Unit/whitebox/test_common_middleware_security_units.py::test_reject_invalid_input_blocks_null_bytes_in_path_or_query[/hello-a=1%002]'
+    'Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py::test_reject_invalid_input_allows_clean_get_and_post' `
+    'Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py::test_reject_invalid_input_blocks_null_bytes_in_form_post' `
+    'Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py::test_reject_invalid_input_blocks_null_bytes_in_path_or_query[/hello-a=1%002]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U118 $data
 } finally {
     Pop-Location

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `ProfilePictureField.clean`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/forms/fields.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_fields.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U041_ProfilePictureField_clean.py, kiemthu_tests/Unit/bo_test_bien/test_U041_ProfilePictureField_clean.py, kiemthu_tests/Unit/bo_test_can_bien/test_U041_ProfilePictureField_clean.py`
 
 ```markdown
 ### U041 `ProfilePictureField.clean`
@@ -131,7 +131,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U041-BB-01` | `ProfilePictureField.clean` | `src/pretalx/common/forms/fields.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_fields.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U041_ProfilePictureField_clean.py, kiemthu_tests/Unit/bo_test_bien/test_U041_ProfilePictureField_clean.py, kiemthu_tests/Unit/bo_test_can_bien/test_U041_ProfilePictureField_clean.py`.
 
 ---
 

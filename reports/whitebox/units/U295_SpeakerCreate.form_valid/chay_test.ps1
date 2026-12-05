@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_speaker_units.py::test_speaker_create_form_valid_creates_speaker_and_redirects' `
-    'Unit/whitebox/test_orga_views_speaker_units.py::test_speaker_create_form_valid_without_speaker_data'
+    'Unit/bo_test_c2/test_U295_SpeakerCreate_form_valid.py::test_speaker_create_form_valid_creates_speaker_and_redirects' `
+    'Unit/bo_test_c2/test_U295_SpeakerCreate_form_valid.py::test_speaker_create_form_valid_without_speaker_data'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U295 $data
 } finally {
     Pop-Location

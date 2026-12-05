@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_agenda_rules_units.py::test_event_uses_feedback_flag_branches[feedback-disabled]' `
-    'Unit/whitebox/test_agenda_rules_units.py::test_event_uses_feedback_returns_false_without_event'
+    'Unit/bo_test_c2/test_U311_event_uses_feedback.py::test_event_uses_feedback_flag_branches[feedback-disabled]' `
+    'Unit/bo_test_c2/test_U311_event_uses_feedback.py::test_event_uses_feedback_returns_false_without_event'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U311 $data
 } finally {
     Pop-Location

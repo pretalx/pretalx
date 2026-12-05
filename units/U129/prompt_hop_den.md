@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `CfPFlow.update_field_config`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/cfp/flow/flow.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U129_CfPFlow_update_field_config.py`
 
 ```markdown
 ### U129 `CfPFlow.update_field_config`
@@ -117,7 +117,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U129-BB-01` | `CfPFlow.update_field_config` | `src/pretalx/cfp/flow/flow.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U129_CfPFlow_update_field_config.py`.
 
 ---
 

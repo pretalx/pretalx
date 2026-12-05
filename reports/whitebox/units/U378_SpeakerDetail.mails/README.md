@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_speaker_units.py) |
+| File test | [`test_U378_SpeakerDetail_mails.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U378_SpeakerDetail_mails.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -63,8 +63,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U378-WB-01: `Unit/whitebox/test_orga_views_speaker_units.py::test_speaker_detail_mails_filters_sent_mails_when_history_visible`
-- U378-WB-02: `Unit/whitebox/test_orga_views_speaker_units.py::test_speaker_detail_mails_returns_empty_when_history_hidden`
+- U378-WB-01: `Unit/bo_test_c2/test_U378_SpeakerDetail_mails.py::test_speaker_detail_mails_filters_sent_mails_when_history_visible`
+- U378-WB-02: `Unit/bo_test_c2/test_U378_SpeakerDetail_mails.py::test_speaker_detail_mails_returns_empty_when_history_hidden`
 
 ## 5. Chạy lại
 

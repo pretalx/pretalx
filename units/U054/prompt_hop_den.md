@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `UserSettings.post`
 - Lô phân hệ: `orga_a`
 - Tệp nguồn: `src/pretalx/orga/views/person.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_person.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U054_UserSettings_post.py`
 
 ```markdown
 ### U054 `UserSettings.post`
@@ -117,7 +117,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U054-BB-01` | `UserSettings.post` | `src/pretalx/orga/views/person.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_person.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U054_UserSettings_post.py`.
 
 ---
 

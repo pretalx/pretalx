@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U057-BB-04,U057,_handle_submission_move,src/pretalx/schedule/domain/changes.py,Biên,"diff=0 (P2), moved","Submission S: old [(R1,10:00)], new [(R2,10:00)]","_handle_submission_move(S, old, new)","new=[], canceled=[], moved=[{submission:S, old_room:R1, new_room:R2, old_start=new_start=10:00 local, new_info:str(R2.speaker_info), new_slot:slot mới}]",Đúng như kết quả mong đợi,Pass

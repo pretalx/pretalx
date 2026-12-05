@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_forms_question_units.py::test_build_datetime_sets_bounds_validators_and_initial[None-None-None-expected_validators1]' `
-    'Unit/whitebox/test_submission_forms_question_units.py::test_build_datetime_sets_bounds_validators_and_initial[min_dt0-max_dt0-2026-01-01T12:00:00+00:00-expected_validators0]'
+    'Unit/bo_test_c2/test_U256_build_datetime.py::test_build_datetime_sets_bounds_validators_and_initial[None-None-None-expected_validators1]' `
+    'Unit/bo_test_c2/test_U256_build_datetime.py::test_build_datetime_sets_bounds_validators_and_initial[min_dt0-max_dt0-2026-01-01T12:00:00+00:00-expected_validators0]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U256 $data
 } finally {
     Pop-Location

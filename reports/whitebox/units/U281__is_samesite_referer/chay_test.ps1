@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_views_redirect_units.py::test_is_samesite_referer_branches[/relative/path-False]' `
-    'Unit/whitebox/test_common_views_redirect_units.py::test_is_samesite_referer_branches[None-False]' `
-    'Unit/whitebox/test_common_views_redirect_units.py::test_is_samesite_referer_branches[http://evil.example/other/-False]'
+    'Unit/bo_test_c2/test_U281_is_samesite_referer.py::test_is_samesite_referer_branches[/relative/path-False]' `
+    'Unit/bo_test_c2/test_U281_is_samesite_referer.py::test_is_samesite_referer_branches[None-False]' `
+    'Unit/bo_test_c2/test_U281_is_samesite_referer.py::test_is_samesite_referer_branches[http://evil.example/other/-False]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U281 $data
 } finally {
     Pop-Location

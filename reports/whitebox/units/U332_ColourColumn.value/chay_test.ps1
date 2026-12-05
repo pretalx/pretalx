@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tables_columns_units.py::test_colour_column_value_with_and_without_color_attr'
+    'Unit/bo_test_c2/test_U332_ColourColumn_value.py::test_colour_column_value_with_and_without_color_attr'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U332 $data
 } finally {
     Pop-Location

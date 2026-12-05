@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[value2-event2]' `
-    'Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[None-event0]' `
-    'Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_rejects_after_end' `
-    'Unit/whitebox/test_schedule_validators_slot_units.py::test_validate_slot_within_event_rejects_before_start'
+    'Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[value2-event2]' `
+    'Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_allows_valid_or_missing_bounds[None-event0]' `
+    'Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_rejects_after_end' `
+    'Unit/bo_test_c2/test_U177_validate_slot_within_event.py::test_validate_slot_within_event_rejects_before_start'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U177 $data
 } finally {
     Pop-Location

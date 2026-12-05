@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `TableExportForm._get_ordering`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/forms/exports.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_exports.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U184_TableExportForm__get_ordering.py, kiemthu_tests/Unit/bo_test_bien/test_U184_TableExportForm__get_ordering.py, kiemthu_tests/Unit/bo_test_can_bien/test_U184_TableExportForm__get_ordering.py`
 
 ```markdown
 ### U184 `TableExportForm._get_ordering`
@@ -112,7 +112,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U184-BB-01` | `TableExportForm._get_ordering` | `src/pretalx/common/forms/exports.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_exports.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U184_TableExportForm__get_ordering.py, kiemthu_tests/Unit/bo_test_bien/test_U184_TableExportForm__get_ordering.py, kiemthu_tests/Unit/bo_test_can_bien/test_U184_TableExportForm__get_ordering.py`.
 
 ---
 

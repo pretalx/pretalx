@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 14 + 1 = 15 (= E − N + 2 = 48 − 35 + 2) |
 | Nhánh C2 | 28/28 |
 | Số test case | 3 |
-| File test | [`test_person_domain_profile_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_domain_profile_units.py) |
+| File test | [`test_U019_merge_speaker_profiles.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U019_merge_speaker_profiles.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -187,34 +187,34 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L175→L176 (lặp) | U019-WB-03, U019-WB-01, U019-WB-02 |
-| 2 | L175→L179 (thoát vòng lặp) | U019-WB-03, U019-WB-01, U019-WB-02 |
-| 3 | L176→L175 (Sai) | U019-WB-03, U019-WB-01, U019-WB-02 |
+| 1 | L175→L176 (lặp) | U019-WB-02, U019-WB-01, U019-WB-03 |
+| 2 | L175→L179 (thoát vòng lặp) | U019-WB-02, U019-WB-01, U019-WB-03 |
+| 3 | L176→L175 (Sai) | U019-WB-02, U019-WB-01, U019-WB-03 |
 | 4 | L176→L177 (Đúng) | U019-WB-01 |
-| 5 | L179→L180 (Đúng) | U019-WB-01, U019-WB-02 |
+| 5 | L179→L180 (Đúng) | U019-WB-02, U019-WB-01 |
 | 6 | L179→L187 (Sai) | U019-WB-03 |
 | 7 | L181→L182 (Đúng) | U019-WB-01 |
 | 8 | L181→L186 (Sai) | U019-WB-02 |
 | 9 | L187→L188 (Đúng) | U019-WB-01 |
-| 10 | L187→L191 (Sai) | U019-WB-03, U019-WB-02 |
+| 10 | L187→L191 (Sai) | U019-WB-02, U019-WB-03 |
 | 11 | L192→L193 (Đúng) | U019-WB-01 |
-| 12 | L192→L198 (Sai) | U019-WB-03, U019-WB-02 |
-| 13 | L198→L200 (Đúng) | U019-WB-03, U019-WB-01 |
+| 12 | L192→L198 (Sai) | U019-WB-02, U019-WB-03 |
+| 13 | L198→L200 (Đúng) | U019-WB-01, U019-WB-03 |
 | 14 | L198→L202 (Sai) | U019-WB-02 |
 | 15 | L202→L203 (Đúng) | U019-WB-01 |
-| 16 | L202→L206 (Sai) | U019-WB-03, U019-WB-02 |
-| 17 | L212→L213 (lặp) | U019-WB-01, U019-WB-02 |
-| 18 | L212→L223 (thoát vòng lặp) | U019-WB-03, U019-WB-01, U019-WB-02 |
-| 19 | L215→L216 (Đúng) | U019-WB-01, U019-WB-02 |
+| 16 | L202→L206 (Sai) | U019-WB-02, U019-WB-03 |
+| 17 | L212→L213 (lặp) | U019-WB-02, U019-WB-01 |
+| 18 | L212→L223 (thoát vòng lặp) | U019-WB-02, U019-WB-01, U019-WB-03 |
+| 19 | L215→L216 (Đúng) | U019-WB-02, U019-WB-01 |
 | 20 | L215→L221 (Sai) | U019-WB-01 |
 | 21 | L216→L217 (Đúng) | U019-WB-01 |
-| 22 | L216→L218 (Sai) | U019-WB-01, U019-WB-02 |
+| 22 | L216→L218 (Sai) | U019-WB-02, U019-WB-01 |
 | 23 | L228→L229 (lặp) | U019-WB-01 |
-| 24 | L228→L235 (thoát vòng lặp) | U019-WB-03, U019-WB-01, U019-WB-02 |
+| 24 | L228→L235 (thoát vòng lặp) | U019-WB-02, U019-WB-01, U019-WB-03 |
 | 25 | L229→L230 (Đúng) | U019-WB-01 |
 | 26 | L229→L232 (Sai) | U019-WB-01 |
 | 27 | L237→L238 (lặp) | U019-WB-01 |
-| 28 | L237→L241 (thoát vòng lặp) | U019-WB-03, U019-WB-01, U019-WB-02 |
+| 28 | L237→L241 (thoát vòng lặp) | U019-WB-02, U019-WB-01, U019-WB-03 |
 
 ## 4. Test case
 
@@ -226,9 +226,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U019-WB-01: `Unit/whitebox/test_person_domain_profile_units.py::test_merge_speaker_profiles_merges_fields_picture_availability_answers_roles_and_mails`
-- U019-WB-02: `Unit/whitebox/test_person_domain_profile_units.py::test_merge_speaker_profiles_handles_survivor_defaults_and_empty_relations`
-- U019-WB-03: `Unit/whitebox/test_person_domain_profile_units.py::test_merge_speaker_profiles_without_notes_or_merged_picture`
+- U019-WB-01: `Unit/bo_test_c2/test_U019_merge_speaker_profiles.py::test_merge_speaker_profiles_merges_fields_picture_availability_answers_roles_and_mails`
+- U019-WB-02: `Unit/bo_test_c2/test_U019_merge_speaker_profiles.py::test_merge_speaker_profiles_handles_survivor_defaults_and_empty_relations`
+- U019-WB-03: `Unit/bo_test_c2/test_U019_merge_speaker_profiles.py::test_merge_speaker_profiles_without_notes_or_merged_picture`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 12 − 9 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 4 |
-| File test | [`test_common_text_css_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_text_css_units.py) |
+| File test | [`test_U187_validate_key.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U187_validate_key.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -71,10 +71,10 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L113→L114 (Đúng) | U187-WB-02 |
-| 2 | L113→L115 (Sai) | U187-WB-01, U187-WB-03, U187-WB-04 |
-| 3 | L115→L116 (Đúng) | U187-WB-01, U187-WB-03 |
+| 2 | L113→L115 (Sai) | U187-WB-03, U187-WB-01, U187-WB-04 |
+| 3 | L115→L116 (Đúng) | U187-WB-03, U187-WB-01 |
 | 4 | L115→L126 (Sai) | U187-WB-04 |
-| 5 | L116→L117 (lặp) | U187-WB-01, U187-WB-03 |
+| 5 | L116→L117 (lặp) | U187-WB-03, U187-WB-01 |
 | 6 | L116→thoát hàm (thoát vòng lặp) | U187-WB-01 |
 | 7 | L117→L116 (Sai) | U187-WB-01 |
 | 8 | L117→L120 (Đúng) | U187-WB-03 |
@@ -90,10 +90,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U187-WB-01: `Unit/whitebox/test_common_text_css_units.py::test_validate_key_allows_valid_prefixed_property_values[border-top-1px solid black]`
-- U187-WB-02: `Unit/whitebox/test_common_text_css_units.py::test_validate_key_allows_acceptable_css_property`
-- U187-WB-03: `Unit/whitebox/test_common_text_css_units.py::test_validate_key_rejects_disallowed_attribute_in_prefixed_property`
-- U187-WB-04: `Unit/whitebox/test_common_text_css_units.py::test_validate_key_rejects_disallowed_css_property`
+- U187-WB-01: `Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_allows_valid_prefixed_property_values[border-top-1px solid black]`
+- U187-WB-02: `Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_allows_acceptable_css_property`
+- U187-WB-03: `Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_rejects_disallowed_attribute_in_prefixed_property`
+- U187-WB-04: `Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_rejects_disallowed_css_property`
 
 ## 5. Chạy lại
 

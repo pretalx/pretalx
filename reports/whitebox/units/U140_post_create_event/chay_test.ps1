@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_domain_event_units.py::test_post_create_event_skips_optional_branches_and_existing_rights' `
-    'Unit/whitebox/test_event_domain_event_units.py::test_post_create_event_with_all_options_and_no_control_rights'
+    'Unit/bo_test_c2/test_U140_post_create_event.py::test_post_create_event_skips_optional_branches_and_existing_rights' `
+    'Unit/bo_test_c2/test_U140_post_create_event.py::test_post_create_event_with_all_options_and_no_control_rights'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U140 $data
 } finally {
     Pop-Location

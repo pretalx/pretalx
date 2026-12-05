@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 2 |
-| File test | [`test_mail_forms_queued_mail_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_forms_queued_mail_units.py) |
+| File test | [`test_U097_MailDetailForm_save.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U097_MailDetailForm_save.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -102,8 +102,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U097-WB-01: `Unit/whitebox/test_mail_forms_queued_mail_units.py::test_mail_detail_form_save_clears_text_html_and_resolves_some_speakers`
-- U097-WB-02: `Unit/whitebox/test_mail_forms_queued_mail_units.py::test_mail_detail_form_save_unchanged_keeps_html_and_skips_speaker_lookup`
+- U097-WB-01: `Unit/bo_test_c2/test_U097_MailDetailForm_save.py::test_mail_detail_form_save_clears_text_html_and_resolves_some_speakers`
+- U097-WB-02: `Unit/bo_test_c2/test_U097_MailDetailForm_save.py::test_mail_detail_form_save_unchanged_keeps_html_and_skips_speaker_lookup`
 
 ## 5. Chạy lại
 

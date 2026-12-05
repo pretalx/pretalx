@@ -6,42 +6,55 @@
   "line_end": 353,
   "cc": 3,
   "batch": "cfp_agenda_person",
-  "blackbox": {
-    "total": 4,
-    "passed": 4,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U299_UserForm__increment_rate_limit.py",
+    "total": 2,
+    "passed": 2,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_auth.py"
-    ],
     "cases": [
       {
         "ma_tc": "U299-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U299-BB-02",
-        "ky_thuat": "Phân hoạch",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U299-BB-03",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U299-BB-04",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U299_UserForm__increment_rate_limit.py",
+    "total": 1,
+    "passed": 1,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U299-BB-03",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U299_UserForm__increment_rate_limit.py",
+    "total": 1,
+    "passed": 1,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U299-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U299_UserForm__increment_rate_limit.py",
     "nodes": 5,
     "edges": 5,
     "vg": 2,
@@ -50,9 +63,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 2,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U299_UserForm._increment_rate_limit/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U299_UserForm._increment_rate_limit/README.md"
   }

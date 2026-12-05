@@ -33,11 +33,11 @@
     "touched_paths.add"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_mixins.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U229_JsonSubfieldMixin__apply_json_subfields.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U229_JsonSubfieldMixin__apply_json_subfields.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U229_JsonSubfieldMixin__apply_json_subfields.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U229_JsonSubfieldMixin__apply_json_subfields.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U229_JsonSubfieldMixin._apply_json_subfields"
 }

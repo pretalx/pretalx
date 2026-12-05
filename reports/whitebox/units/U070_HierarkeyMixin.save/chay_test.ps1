@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_forms_mixins_units.py::test_hierarkey_mixin_save_covers_all_branches'
+    'Unit/bo_test_c2/test_U070_HierarkeyMixin_save.py::test_hierarkey_mixin_save_covers_all_branches'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U070 $data
 } finally {
     Pop-Location

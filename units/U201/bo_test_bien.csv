@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U201-BB-05,U201,event_talk_urls,src/pretalx/agenda/html_export.py,Biên,event.talks (số talk): P1 (biên min=0),event không có talk công khai,event.talks=[],Generator rỗng: list(event_talk_urls(event)) == [],Đúng như kết quả mong đợi,Pass

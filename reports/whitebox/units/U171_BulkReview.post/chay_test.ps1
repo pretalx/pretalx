@@ -7,12 +7,12 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_invalid_htmx_and_non_htmx' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_valid_htmx[False]' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_missing_submission_htmx' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_missing_submission_non_htmx' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_valid_htmx[True]' `
-    'Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_valid_non_htmx'
+    'Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_invalid_htmx_and_non_htmx' `
+    'Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_valid_htmx[False]' `
+    'Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_missing_submission_htmx' `
+    'Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_missing_submission_non_htmx' `
+    'Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_valid_htmx[True]' `
+    'Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_valid_non_htmx'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U171 $data
 } finally {
     Pop-Location

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `TablePreferencesForm._is_configurable`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/forms/tables.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U230_TablePreferencesForm__is_configurable.py`
 
 ```markdown
 ### U230 `TablePreferencesForm._is_configurable`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U230-BB-01` | `TablePreferencesForm._is_configurable` | `src/pretalx/common/forms/tables.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U230_TablePreferencesForm__is_configurable.py`.
 
 ---
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 6 − 6 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_tt_vite_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_vite_units.py) |
+| File test | [`test_U274_generate_script_tag.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U274_generate_script_tag.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,8 +61,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U274-WB-01: `Unit/whitebox/test_common_tt_vite_units.py::test_generate_script_tag_dev_mode`
-- U274-WB-02: `Unit/whitebox/test_common_tt_vite_units.py::test_generate_script_tag_static_mode`
+- U274-WB-01: `Unit/bo_test_c2/test_U274_generate_script_tag.py::test_generate_script_tag_dev_mode`
+- U274-WB-02: `Unit/bo_test_c2/test_U274_generate_script_tag.py::test_generate_script_tag_static_mode`
 
 ## 5. Chạy lại
 

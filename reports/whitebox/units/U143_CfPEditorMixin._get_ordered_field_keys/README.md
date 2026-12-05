@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 1 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U143_CfPEditorMixin__get_ordered_field_keys.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U143_CfPEditorMixin__get_ordered_field_keys.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -85,7 +85,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U143-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_cfp_editor_mixin_get_ordered_field_keys`
+- U143-WB-01: `Unit/bo_test_c2/test_U143_CfPEditorMixin__get_ordered_field_keys.py::test_cfp_editor_mixin_get_ordered_field_keys`
 
 ## 5. Chạy lại
 

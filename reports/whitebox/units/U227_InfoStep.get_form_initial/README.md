@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 10 − 8 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 2 |
-| File test | [`test_cfp_flow_steps_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py) |
+| File test | [`test_U227_InfoStep_get_form_initial.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U227_InfoStep_get_form_initial.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -75,8 +75,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U227-WB-01: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_get_form_initial_skips_missing_objects`
-- U227-WB-02: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_get_form_initial_resolves_valid_and_ignores_invalid_params`
+- U227-WB-01: `Unit/bo_test_c2/test_U227_InfoStep_get_form_initial.py::test_info_step_get_form_initial_skips_missing_objects`
+- U227-WB-02: `Unit/bo_test_c2/test_U227_InfoStep_get_form_initial.py::test_info_step_get_form_initial_resolves_valid_and_ignores_invalid_params`
 
 ## 5. Chạy lại
 

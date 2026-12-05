@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 16 + 1 = 17 (= E − N + 2 = 48 − 33 + 2) |
 | Nhánh C2 | 32/32 |
 | Số test case | 4 |
-| File test | [`test_common_tt_form_media_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_form_media_units.py) |
+| File test | [`test_U007_form_media.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U007_form_media.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -174,14 +174,14 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L41→L42 (Đúng) | U007-WB-04 |
-| 2 | L41→L43 (Sai) | U007-WB-01, U007-WB-02, U007-WB-03 |
+| 2 | L41→L43 (Sai) | U007-WB-01, U007-WB-03, U007-WB-02 |
 | 3 | L47→L49 (Đúng) | U007-WB-01 |
-| 4 | L47→L56 (Sai) | U007-WB-01, U007-WB-02, U007-WB-03 |
+| 4 | L47→L56 (Sai) | U007-WB-01, U007-WB-03, U007-WB-02 |
 | 5 | L56→L57 (Đúng) | U007-WB-01 |
-| 6 | L56→L58 (Sai) | U007-WB-01, U007-WB-02, U007-WB-03 |
+| 6 | L56→L58 (Sai) | U007-WB-01, U007-WB-03, U007-WB-02 |
 | 7 | L58→L59 (Đúng) | U007-WB-01 |
-| 8 | L58→L60 (Sai) | U007-WB-01, U007-WB-02, U007-WB-03 |
-| 9 | L60→L46 (Sai) | U007-WB-01, U007-WB-02, U007-WB-03 |
+| 8 | L58→L60 (Sai) | U007-WB-01, U007-WB-03, U007-WB-02 |
+| 9 | L60→L46 (Sai) | U007-WB-01, U007-WB-03, U007-WB-02 |
 | 10 | L60→L61 (Đúng) | U007-WB-01 |
 | 11 | L62→L46 (Sai) | U007-WB-01 |
 | 12 | L62→L63 (Đúng) | U007-WB-01 |
@@ -191,11 +191,11 @@ flowchart TD
 | 16 | L66→L67 (lặp) | U007-WB-01 |
 | 17 | L67→L66 (Sai) | U007-WB-01 |
 | 18 | L67→L68 (Đúng) | U007-WB-01 |
-| 19 | L75→L76 (Đúng) | U007-WB-02, U007-WB-03 |
+| 19 | L75→L76 (Đúng) | U007-WB-03, U007-WB-02 |
 | 20 | L75→L87 (Sai) | U007-WB-01 |
 | 21 | L79→L80 (Đúng) | U007-WB-02 |
 | 22 | L79→L81 (Sai) | U007-WB-03 |
-| 23 | L81→L82 (Đúng) | U007-WB-02, U007-WB-03 |
+| 23 | L81→L82 (Đúng) | U007-WB-03, U007-WB-02 |
 | 24 | L81→L87 (Sai) | U007-WB-03 |
 | 25 | L83→L84 (Đúng) | U007-WB-02 |
 | 26 | L83→L85 (Sai) | U007-WB-03 |
@@ -217,10 +217,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U007-WB-01: `Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_collects_formsets_forms_media_and_lists`
-- U007-WB-02: `Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_table_media_with_filterset_config_export_and_extras`
-- U007-WB-03: `Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_table_media_without_table_or_optional_features`
-- U007-WB-04: `Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_is_noop_when_already_rendered`
+- U007-WB-01: `Unit/bo_test_c2/test_U007_form_media.py::test_form_media_collects_formsets_forms_media_and_lists`
+- U007-WB-02: `Unit/bo_test_c2/test_U007_form_media.py::test_form_media_table_media_with_filterset_config_export_and_extras`
+- U007-WB-03: `Unit/bo_test_c2/test_U007_form_media.py::test_form_media_table_media_without_table_or_optional_features`
+- U007-WB-04: `Unit/bo_test_c2/test_U007_form_media.py::test_form_media_is_noop_when_already_rendered`
 
 ## 5. Chạy lại
 

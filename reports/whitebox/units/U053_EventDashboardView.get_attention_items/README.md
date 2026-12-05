@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 25 − 18 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 4 |
-| File test | [`test_orga_views_dashboard_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_dashboard_units.py) |
+| File test | [`test_U053_EventDashboardView_get_attention_items.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U053_EventDashboardView_get_attention_items.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -169,7 +169,7 @@ flowchart TD
 | 1 | L208→L209 (Đúng) | U053-WB-01, U053-WB-03 |
 | 2 | L208→L210 (Sai) | U053-WB-02, U053-WB-04 |
 | 3 | L215→L216 (Đúng) | U053-WB-03 |
-| 4 | L215→L226 (Sai) | U053-WB-02, U053-WB-04, U053-WB-01 |
+| 4 | L215→L226 (Sai) | U053-WB-01, U053-WB-02, U053-WB-04 |
 | 5 | L226→L227 (Đúng) | U053-WB-01 |
 | 6 | L226→L237 (Sai) | U053-WB-02, U053-WB-04 |
 | 7 | L237→L238 (Đúng) | U053-WB-01, U053-WB-03 |
@@ -178,7 +178,7 @@ flowchart TD
 | 10 | L250→L268 (Sai) | U053-WB-02, U053-WB-04 |
 | 11 | L268→L269 (Đúng) | U053-WB-01, U053-WB-03 |
 | 12 | L268→L282 (Sai) | U053-WB-02, U053-WB-04 |
-| 13 | L282→L283 (Đúng) | U053-WB-02, U053-WB-01, U053-WB-03 |
+| 13 | L282→L283 (Đúng) | U053-WB-01, U053-WB-03, U053-WB-02 |
 | 14 | L282→L297 (Sai) | U053-WB-04 |
 | 15 | L284→L285 (Đúng) | U053-WB-01, U053-WB-03 |
 | 16 | L284→L297 (Sai) | U053-WB-02 |
@@ -194,10 +194,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U053-WB-01: `Unit/whitebox/test_orga_views_dashboard_units.py::test_get_attention_items_all_branches_active[type-/cfp/types/]`
-- U053-WB-02: `Unit/whitebox/test_orga_views_dashboard_units.py::test_get_attention_items_empty_when_all_clear`
-- U053-WB-03: `Unit/whitebox/test_orga_views_dashboard_units.py::test_get_attention_items_all_branches_active[track-/cfp/tracks/]`
-- U053-WB-04: `Unit/whitebox/test_orga_views_dashboard_units.py::test_get_attention_items_skips_outbox_without_permission`
+- U053-WB-01: `Unit/bo_test_c2/test_U053_EventDashboardView_get_attention_items.py::test_get_attention_items_all_branches_active[type-/cfp/types/]`
+- U053-WB-02: `Unit/bo_test_c2/test_U053_EventDashboardView_get_attention_items.py::test_get_attention_items_empty_when_all_clear`
+- U053-WB-03: `Unit/bo_test_c2/test_U053_EventDashboardView_get_attention_items.py::test_get_attention_items_all_branches_active[track-/cfp/tracks/]`
+- U053-WB-04: `Unit/bo_test_c2/test_U053_EventDashboardView_get_attention_items.py::test_get_attention_items_skips_outbox_without_permission`
 
 ## 5. Chạy lại
 

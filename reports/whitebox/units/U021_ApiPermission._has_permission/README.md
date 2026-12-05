@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 10 + 1 = 11 (= E − N + 2 = 28 − 19 + 2) |
 | Nhánh C2 | 20/20 |
 | Số test case | 8 |
-| File test | [`test_api_permissions_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_permissions_units.py) |
+| File test | [`test_U021_ApiPermission__has_permission.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -134,26 +134,26 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L38→L39 (Đúng) | U021-WB-08, U021-WB-05, U021-WB-01, U021-WB-06, U021-WB-03, U021-WB-07, U021-WB-02 |
+| 1 | L38→L39 (Đúng) | U021-WB-01, U021-WB-02, U021-WB-06, U021-WB-07, U021-WB-03, U021-WB-08, U021-WB-05 |
 | 2 | L38→L70 (Sai) | U021-WB-04 |
-| 3 | L39→L40 (Đúng) | U021-WB-05, U021-WB-01, U021-WB-06, U021-WB-07 |
-| 4 | L39→L50 (Sai) | U021-WB-08, U021-WB-03, U021-WB-02 |
+| 3 | L39→L40 (Đúng) | U021-WB-01, U021-WB-06, U021-WB-07, U021-WB-05 |
+| 4 | L39→L50 (Sai) | U021-WB-02, U021-WB-03, U021-WB-08 |
 | 5 | L40→L41 (Đúng) | U021-WB-06 |
-| 6 | L40→L46 (Sai) | U021-WB-05, U021-WB-01, U021-WB-07 |
+| 6 | L40→L46 (Sai) | U021-WB-01, U021-WB-07, U021-WB-05 |
 | 7 | L46→L49 (Đúng) | U021-WB-07 |
-| 8 | L46→L64 (Sai) | U021-WB-05, U021-WB-01 |
-| 9 | L50→L58 (Đúng) | U021-WB-08, U021-WB-03 |
+| 8 | L46→L64 (Sai) | U021-WB-01, U021-WB-05 |
+| 9 | L50→L58 (Đúng) | U021-WB-03, U021-WB-08 |
 | 10 | L50→L64 (Sai) | U021-WB-02 |
 | 11 | L62→L63 (Đúng) | U021-WB-03 |
 | 12 | L62→L64 (Sai) | U021-WB-08 |
-| 13 | L65→L66 (Đúng) | U021-WB-05, U021-WB-02 |
-| 14 | L65→L70 (Sai) | U021-WB-08, U021-WB-01 |
+| 13 | L65→L66 (Đúng) | U021-WB-02, U021-WB-05 |
+| 14 | L65→L70 (Sai) | U021-WB-01, U021-WB-08 |
 | 15 | L67→L68 (Đúng) | U021-WB-05 |
 | 16 | L67→L70 (Sai) | U021-WB-02 |
 | 17 | L70→L73 (Đúng) | U021-WB-02 |
-| 18 | L70→L75 (Sai) | U021-WB-08, U021-WB-04, U021-WB-01 |
+| 18 | L70→L75 (Sai) | U021-WB-04, U021-WB-01, U021-WB-08 |
 | 19 | L82→L83 (Đúng) | U021-WB-04 |
-| 20 | L82→L85 (Sai) | U021-WB-08, U021-WB-01 |
+| 20 | L82→L85 (Sai) | U021-WB-01, U021-WB-08 |
 
 ## 4. Test case
 
@@ -170,14 +170,14 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U021-WB-01: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_event_reviewer_anonymisation_check[False-False-True]`
-- U021-WB-02: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_without_event_or_organiser_skips_scope_checks`
-- U021-WB-03: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_organiser_event_coverage[coverage0-False]`
-- U021-WB-04: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_without_permission_map_uses_model_perm`
-- U021-WB-05: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_endpoint_denied_returns_false`
-- U021-WB-06: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_event_not_in_limit_events_returns_false`
-- U021-WB-07: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_event_reviewer_anonymisation_check[True-False-False]`
-- U021-WB-08: `Unit/whitebox/test_api_permissions_units.py::test_has_permission_token_organiser_event_coverage[coverage2-True]`
+- U021-WB-01: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_event_reviewer_anonymisation_check[False-False-True]`
+- U021-WB-02: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_without_event_or_organiser_skips_scope_checks`
+- U021-WB-03: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_organiser_event_coverage[coverage0-False]`
+- U021-WB-04: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_without_permission_map_uses_model_perm`
+- U021-WB-05: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_endpoint_denied_returns_false`
+- U021-WB-06: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_event_not_in_limit_events_returns_false`
+- U021-WB-07: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_event_reviewer_anonymisation_check[True-False-False]`
+- U021-WB-08: `Unit/bo_test_c2/test_U021_ApiPermission__has_permission.py::test_has_permission_token_organiser_event_coverage[coverage2-True]`
 
 ## 5. Chạy lại
 

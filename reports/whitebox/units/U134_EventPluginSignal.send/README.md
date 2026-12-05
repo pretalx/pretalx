@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (đồ thị có P = 2 thành phần rời: E − N + 2P = 7) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_common_signals_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_signals_units.py) |
+| File test | [`test_U134_EventPluginSignal_send.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U134_EventPluginSignal_send.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -90,7 +90,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L69→L70 (Đúng) | U134-WB-02 |
-| 2 | L69→L72 (Sai) | U134-WB-03, U134-WB-01 |
+| 2 | L69→L72 (Sai) | U134-WB-01, U134-WB-03 |
 | 3 | L73→L77 (Đúng) | U134-WB-03 |
 | 4 | L73→L79 (Sai) | U134-WB-01 |
 | 5 | L79→L80 (Đúng) | U134-WB-01 |
@@ -110,9 +110,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U134-WB-01: `Unit/whitebox/test_common_signals_units.py::test_send_populates_app_cache_filters_active_and_sorts_responses`
-- U134-WB-02: `Unit/whitebox/test_common_signals_units.py::test_send_raises_value_error_for_non_event_sender`
-- U134-WB-03: `Unit/whitebox/test_common_signals_units.py::test_send_returns_empty_when_no_receivers_or_no_receivers_cached`
+- U134-WB-01: `Unit/bo_test_c2/test_U134_EventPluginSignal_send.py::test_send_populates_app_cache_filters_active_and_sorts_responses`
+- U134-WB-02: `Unit/bo_test_c2/test_U134_EventPluginSignal_send.py::test_send_raises_value_error_for_non_event_sender`
+- U134-WB-03: `Unit/bo_test_c2/test_U134_EventPluginSignal_send.py::test_send_returns_empty_when_no_receivers_or_no_receivers_cached`
 
 ## 5. Chạy lại
 

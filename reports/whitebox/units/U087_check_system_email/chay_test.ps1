@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_checks_units.py::test_check_system_email_missing_fields_and_both_tls_ssl' `
-    'Unit/whitebox/test_common_checks_units.py::test_check_system_email_missing_options_and_invalid_from' `
-    'Unit/whitebox/test_common_checks_units.py::test_check_system_email_skips_when_app_configs_given'
+    'Unit/bo_test_c2/test_U087_check_system_email.py::test_check_system_email_missing_fields_and_both_tls_ssl' `
+    'Unit/bo_test_c2/test_U087_check_system_email.py::test_check_system_email_missing_options_and_invalid_from' `
+    'Unit/bo_test_c2/test_U087_check_system_email.py::test_check_system_email_skips_when_app_configs_given'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U087 $data
 } finally {
     Pop-Location

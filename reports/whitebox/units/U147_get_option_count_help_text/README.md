@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 15 − 12 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 5 |
-| File test | [`test_submission_validators_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_validators_question_units.py) |
+| File test | [`test_U147_get_option_count_help_text.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U147_get_option_count_help_text.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -76,8 +76,8 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L12→L13 (Đúng) | U147-WB-04 |
-| 2 | L12→L14 (Sai) | U147-WB-03, U147-WB-01, U147-WB-05, U147-WB-02 |
-| 3 | L15→L16 (Đúng) | U147-WB-01, U147-WB-05 |
+| 2 | L12→L14 (Sai) | U147-WB-03, U147-WB-05, U147-WB-02, U147-WB-01 |
+| 3 | L15→L16 (Đúng) | U147-WB-05, U147-WB-01 |
 | 4 | L15→L24 (Sai) | U147-WB-03, U147-WB-02 |
 | 5 | L16→L17 (Đúng) | U147-WB-01 |
 | 6 | L16→L21 (Sai) | U147-WB-05 |
@@ -96,11 +96,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U147-WB-01: `Unit/whitebox/test_submission_validators_question_units.py::test_get_option_count_help_text_branches[-2-2-Please select exactly 2 options.]`
-- U147-WB-02: `Unit/whitebox/test_submission_validators_question_units.py::test_get_option_count_help_text_branches[-2-None-Please select at least 2 options.]`
-- U147-WB-03: `Unit/whitebox/test_submission_validators_question_units.py::test_get_option_count_help_text_branches[-None-4-Please select at most 4 options.]`
-- U147-WB-04: `Unit/whitebox/test_submission_validators_question_units.py::test_get_option_count_help_text_branches[Base help-0-0-Base help]`
-- U147-WB-05: `Unit/whitebox/test_submission_validators_question_units.py::test_get_option_count_help_text_branches[Base help-1-3-Base help Please select between 1 and 3 options.]`
+- U147-WB-01: `Unit/bo_test_c2/test_U147_get_option_count_help_text.py::test_get_option_count_help_text_branches[-2-2-Please select exactly 2 options.]`
+- U147-WB-02: `Unit/bo_test_c2/test_U147_get_option_count_help_text.py::test_get_option_count_help_text_branches[-2-None-Please select at least 2 options.]`
+- U147-WB-03: `Unit/bo_test_c2/test_U147_get_option_count_help_text.py::test_get_option_count_help_text_branches[-None-4-Please select at most 4 options.]`
+- U147-WB-04: `Unit/bo_test_c2/test_U147_get_option_count_help_text.py::test_get_option_count_help_text_branches[Base help-0-0-Base help]`
+- U147-WB-05: `Unit/bo_test_c2/test_U147_get_option_count_help_text.py::test_get_option_count_help_text_branches[Base help-1-3-Base help Please select between 1 and 3 options.]`
 
 ## 5. Chạy lại
 

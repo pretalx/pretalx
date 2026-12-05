@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (đồ thị có P = 2 thành phần rời: E − N + 2P = 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U369_CfPTextDetail_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U369_CfPTextDetail_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -71,7 +71,7 @@ Lý do không có nhánh: cấu hình coverage của dự án loại trừ các 
 
 Test tương ứng (pytest node id):
 
-- U369-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_cfp_text_detail_form_valid`
+- U369-WB-01: `Unit/bo_test_c2/test_U369_CfPTextDetail_form_valid.py::test_cfp_text_detail_form_valid`
 
 ## 5. Chạy lại
 

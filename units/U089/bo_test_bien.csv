@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U089-BB-10,U089,EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,Biên,request.port: '' (trùng port mặc định của SITE_NETLOC),DEBUG=False; SITE_NETLOC='pretalx.example.com'; request.event=None,"Host 'pretalx.example.com', GET /",request.uses_custom_domain=False; trả None,Đúng như kết quả mong đợi,Pass

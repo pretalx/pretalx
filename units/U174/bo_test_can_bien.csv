@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U174-BB-05,U174,merged_speaker_availabilities,src/pretalx/schedule/domain/availability.py,Cận biên,speaker_sets: P2 / 1,Speaker A có avail 10:00-12:00 và 11:00-13:00,merged_speaker_availabilities(schedule),result[T1.id] == [Availability 10:00-13:00] (union),Đúng như kết quả mong đợi,Pass
+U174-BB-06,U174,merged_speaker_availabilities,src/pretalx/schedule/domain/availability.py,Cận biên,speaker_sets: P3 / 2 (giao nhau),A: 10-14; B: 12-16,"merged_speaker_availabilities(schedule) (talk có A,B)",result[T1.id] == [Availability 12:00-14:00],Đúng như kết quả mong đợi,Pass

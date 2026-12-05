@@ -38,11 +38,11 @@
   "environment_dependencies": [
     "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_create_test_event.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_cmd_create_test_event_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U272_Command_build_room.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U272_Command_build_room.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U272_Command_build_room.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U272_Command_build_room.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U272_Command.build_room"
 }

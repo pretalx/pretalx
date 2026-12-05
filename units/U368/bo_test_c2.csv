@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U368-WB-01,U368,RecoverView.dispatch,test_U368_RecoverView_dispatch.py,test_recover_view_dispatch_handles_missing_user,except User.DoesNotExist = khớp,Kịch bản dựng trong test: recover view dispatch handles missing user,"assert result == ""invalid-token-response""; assert view.user is None",Pass

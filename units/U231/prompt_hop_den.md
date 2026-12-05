@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `settings_keys`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/log.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_misc/test_common_log.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U231_settings_keys.py, kiemthu_tests/Unit/bo_test_bien/test_U231_settings_keys.py, kiemthu_tests/Unit/bo_test_can_bien/test_U231_settings_keys.py`
 
 ```markdown
 ### U231 `settings_keys`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U231-BB-01` | `settings_keys` | `src/pretalx/common/log.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_misc/test_common_log.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U231_settings_keys.py, kiemthu_tests/Unit/bo_test_bien/test_U231_settings_keys.py, kiemthu_tests/Unit/bo_test_can_bien/test_U231_settings_keys.py`.
 
 ---
 

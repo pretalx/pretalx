@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_handle_async_download_dispatches_to_check_status_and_start' `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_handle_async_download_invalid_or_disallowed_cached_file_redirects[None-None]' `
-    'Unit/whitebox/test_common_views_mixins_units.py::test_handle_async_download_serves_valid_cached_file'
+    'Unit/bo_test_c2/test_U163_AsyncFileDownloadMixin_handle_async_download.py::test_handle_async_download_dispatches_to_check_status_and_start' `
+    'Unit/bo_test_c2/test_U163_AsyncFileDownloadMixin_handle_async_download.py::test_handle_async_download_invalid_or_disallowed_cached_file_redirects[None-None]' `
+    'Unit/bo_test_c2/test_U163_AsyncFileDownloadMixin_handle_async_download.py::test_handle_async_download_serves_valid_cached_file'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U163 $data
 } finally {
     Pop-Location

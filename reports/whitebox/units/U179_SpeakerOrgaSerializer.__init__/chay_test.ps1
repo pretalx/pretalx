@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-False-True-False]' `
-    'Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_configures_cfp_fields[False-False-False-None]' `
-    'Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-True-True-True]' `
-    'Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_without_event_keeps_availabilities'
+    'Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-False-True-False]' `
+    'Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_configures_cfp_fields[False-False-False-None]' `
+    'Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-True-True-True]' `
+    'Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_without_event_keeps_availabilities'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U179 $data
 } finally {
     Pop-Location

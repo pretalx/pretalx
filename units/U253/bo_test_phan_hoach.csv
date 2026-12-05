@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U253-BB-01,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P3,,"Availability.union([10-11, 12-13])","2 phần tử 10-11, 12-13",Đúng như kết quả mong đợi,Pass
+U253-BB-02,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P6,,"union([10-14, 11-12])",[10:00-14:00],Đúng như kết quả mong đợi,Pass
+U253-BB-03,U253,Availability.union,src/pretalx/schedule/models/availability.py,Phân hoạch,availabilities: P7,,"union(generator (12-13, 10-11, 10:30-12:30))",[10:00-13:00] (sắp theo start rồi gộp),Đúng như kết quả mong đợi,Pass

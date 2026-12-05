@@ -1,6 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U334-BB-01,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P1; event.locales: P1,"CSVSerializer, event 1 locale",options=None,"self.options={'delimiter':',','list_delimiter':'newline'}; self.event is event",Đúng như kết quả mong đợi,Pass
-U334-BB-02,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P2; event.locales: P2,"CSVSerializer, event.locales=['en','de'], event.locale='en'",options={'delimiter':';'},"self.options={'locale':'en','delimiter':';','list_delimiter':'newline'}",Đúng như kết quả mong đợi,Pass
-U334-BB-03,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Phân hoạch,options: P3,như trên,options={'foo':1},options chứa thêm 'foo':1,Đúng như kết quả mong đợi,Pass
-U334-BB-04,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Biên,locales: 1,"JSONSerializer, event.locales=['en']",options=None,options={},Đúng như kết quả mong đợi,Pass
-U334-BB-05,U334,TableSerializer.__init__,src/pretalx/common/tables/export.py,Cận biên,locales: 2,"JSONSerializer, locales ['en','de']",options=None,options={'locale':'__all__'},Đúng như kết quả mong đợi,Pass

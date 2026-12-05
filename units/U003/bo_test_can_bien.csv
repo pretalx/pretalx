@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U003-BB-10,U003,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,content_locales: 2 (P2),"['en','de']",Form(event),content_locale.choices = named_content_locales,Đúng như kết quả mong đợi,Pass
+U003-BB-11,U003,SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,Cận biên,submission_types: 2 (P2),"2 type, duration không required",Form(event),help_text duration có thêm duration_help,Đúng như kết quả mong đợi,Pass

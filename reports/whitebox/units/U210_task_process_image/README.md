@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (đồ thị có P = 2 thành phần rời: E − N + 2P = 3) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_tasks_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tasks_units.py) |
+| File test | [`test_U210_task_process_image.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U210_task_process_image.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -69,8 +69,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U210-WB-01: `Unit/whitebox/test_common_tasks_units.py::test_task_process_image_logs_processing_errors[OSError]`
-- U210-WB-02: `Unit/whitebox/test_common_tasks_units.py::test_task_process_image_returns_when_image_missing_or_name_mismatch`
+- U210-WB-01: `Unit/bo_test_c2/test_U210_task_process_image.py::test_task_process_image_logs_processing_errors[OSError]`
+- U210-WB-02: `Unit/bo_test_c2/test_U210_task_process_image.py::test_task_process_image_returns_when_image_missing_or_name_mismatch`
 
 ## 5. Chạy lại
 

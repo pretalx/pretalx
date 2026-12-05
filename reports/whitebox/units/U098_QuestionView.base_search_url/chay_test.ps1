@@ -7,11 +7,11 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj3-query3-/orga/subs/?state=confirmed&question_5=]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj2-query2-/orga/subs/?state=accepted&state=confirmed&track=2&submission_type=3&question_5=]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[None-query0-None]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj4-query4-/orga/subs/?question_5=]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj5-query5-/orga/speakers/?question_7=]'
+    'Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj3-query3-/orga/subs/?state=confirmed&question_5=]' `
+    'Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj2-query2-/orga/subs/?state=accepted&state=confirmed&track=2&submission_type=3&question_5=]' `
+    'Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[None-query0-None]' `
+    'Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj4-query4-/orga/subs/?question_5=]' `
+    'Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj5-query5-/orga/speakers/?question_7=]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U098 $data
 } finally {
     Pop-Location

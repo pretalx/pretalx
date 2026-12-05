@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 34 − 26 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 2 |
-| File test | [`test_schedule_domain_changes_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py) |
+| File test | [`test_U056_calculate_schedule_changes.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U056_calculate_schedule_changes.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -196,8 +196,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U056-WB-01: `Unit/whitebox/test_schedule_domain_changes_units.py::test_calculate_schedule_changes_covers_new_canceled_moved_and_duplicates`
-- U056-WB-02: `Unit/whitebox/test_schedule_domain_changes_units.py::test_calculate_schedule_changes_first_schedule`
+- U056-WB-01: `Unit/bo_test_c2/test_U056_calculate_schedule_changes.py::test_calculate_schedule_changes_covers_new_canceled_moved_and_duplicates`
+- U056-WB-02: `Unit/bo_test_c2/test_U056_calculate_schedule_changes.py::test_calculate_schedule_changes_first_schedule`
 
 ## 5. Chạy lại
 

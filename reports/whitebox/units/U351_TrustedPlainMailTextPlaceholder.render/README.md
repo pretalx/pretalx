@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_mail_domain_placeholders_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_placeholders_units.py) |
+| File test | [`test_U351_TrustedPlainMailTextPlaceholder_render.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U351_TrustedPlainMailTextPlaceholder_render.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -49,7 +49,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U351-WB-01: `Unit/whitebox/test_mail_domain_placeholders_units.py::test_trusted_plain_mail_text_placeholder_render`
+- U351-WB-01: `Unit/bo_test_c2/test_U351_TrustedPlainMailTextPlaceholder_render.py::test_trusted_plain_mail_text_placeholder_render`
 
 ## 5. Chạy lại
 

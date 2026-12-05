@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U357-BB-06,U357,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Cận biên,kích thước: 1 byte '{',như trên,nội dung '{',ValidationError 'Cannot parse JSON file.',Đúng như kết quả mong đợi,Pass

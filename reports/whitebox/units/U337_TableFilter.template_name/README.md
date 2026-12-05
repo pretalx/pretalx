@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_common_tables_filters_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py) |
+| File test | [`test_U337_TableFilter_template_name.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U337_TableFilter_template_name.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -52,8 +52,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U337-WB-01: `Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_template_name_by_control[multi-common/tables/controls/widget.html]`
-- U337-WB-02: `Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_template_name_by_control[range-common/tables/controls/range.html]`
+- U337-WB-01: `Unit/bo_test_c2/test_U337_TableFilter_template_name.py::test_table_filter_template_name_by_control[multi-common/tables/controls/widget.html]`
+- U337-WB-02: `Unit/bo_test_c2/test_U337_TableFilter_template_name.py::test_table_filter_template_name_by_control[range-common/tables/controls/range.html]`
 
 ## 5. Chạy lại
 

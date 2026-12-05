@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U237-WB-01,U237,detect_markdown,test_U010_change_row.py,test_change_row_localized_dict_diffs,L33→L34 (Đúng); L33→L36 (Sai),Kịch bản dựng trong test: change row localized dict diffs,"assert len(res_single[""rows""]) == 1; assert res_single[""rows""][0][""language""] == ""en""; assert res_single[""rows""][0][""old""] == ""Hello""; … (+5 assert)",Pass

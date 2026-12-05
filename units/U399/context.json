@@ -23,11 +23,11 @@
   "self_attributes_accessed": [],
   "calls_made": [],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/submission/test_submission_rules.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_rules_unit.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U399_can_be_removed.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U399_can_be_removed.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U399_can_be_removed"
 }

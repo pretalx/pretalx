@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U270-BB-08,U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,Cận biên,biên trên: max-1,timezone.activate('America/New_York'),'9999-12-31 18:59:58',"trả datetime aware, không lỗi",Đúng như kết quả mong đợi,Pass
+U270-BB-09,U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,Cận biên,thời điểm biên trên: P2 – max+1=19:00:00,như trên,'9999-12-31 19:00:00',ValidationError 'Enter a valid date/time.' code='invalid',Đúng như kết quả mong đợi,Pass
+U270-BB-10,U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,Cận biên,thời điểm biên dưới: P2 – min-1=00:53:27 (Europe/Berlin năm 0001 lệch UTC +0:53:28),timezone.activate('Europe/Berlin'),'0001-01-01 00:53:27',ValidationError 'Enter a valid date/time.' code='invalid',Đúng như kết quả mong đợi,Pass
+U270-BB-11,U270,DateTimeField.to_python,src/pretalx/common/forms/fields.py,Cận biên,biên dưới: min+1,như trên,'0001-01-01 01:00:01',trả datetime aware,Đúng như kết quả mong đợi,Pass

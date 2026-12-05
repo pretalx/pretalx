@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_auth_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_auth_units.py) |
+| File test | [`test_U288_VerifyView_get_success_url.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U288_VerifyView_get_success_url.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -57,8 +57,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U288-WB-01: `Unit/whitebox/test_orga_views_auth_units.py::test_verify_view_get_success_url_builds_login_redirect_for_other_user`
-- U288-WB-02: `Unit/whitebox/test_orga_views_auth_units.py::test_verify_view_get_success_url_falls_back_to_event_list_for_same_user`
+- U288-WB-01: `Unit/bo_test_c2/test_U288_VerifyView_get_success_url.py::test_verify_view_get_success_url_builds_login_redirect_for_other_user`
+- U288-WB-02: `Unit/bo_test_c2/test_U288_VerifyView_get_success_url.py::test_verify_view_get_success_url_falls_back_to_event_list_for_same_user`
 
 ## 5. Chạy lại
 

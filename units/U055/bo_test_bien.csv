@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U055-BB-09,U055,ReviewDashboard.post,src/pretalx/orga/views/review.py,Biên,số mục hợp lệ: n_ok=0; n_error=0,"event E, user orga U có quyền accept/reject; submission ABC (SUBMITTED, speaker có tài khoản)",POST rỗng,message error '... all 0 proposals.'; 200 [NGHI LỖI: như trên],Đúng như kết quả mong đợi,Pass

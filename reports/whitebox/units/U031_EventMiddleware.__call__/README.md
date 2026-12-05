@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 23 − 17 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 6 |
-| File test | [`test_common_middleware_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_middleware_event_units.py) |
+| File test | [`test_U031_EventMiddleware___call.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U031_EventMiddleware___call.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -125,16 +125,16 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L77→L78 (Đúng) | U031-WB-05 |
-| 2 | L77→L80 (Sai) | U031-WB-06, U031-WB-03, U031-WB-04, U031-WB-02, U031-WB-01 |
+| 2 | L77→L80 (Sai) | U031-WB-03, U031-WB-01, U031-WB-04, U031-WB-06, U031-WB-02 |
 | 3 | L82→L88 (Đúng) | U031-WB-04, U031-WB-02 |
-| 4 | L82→L94 (Sai) | U031-WB-06, U031-WB-03, U031-WB-01 |
+| 4 | L82→L94 (Sai) | U031-WB-03, U031-WB-01, U031-WB-06 |
 | 5 | L91→L92 (Đúng) | U031-WB-04 |
 | 6 | L91→L94 (Sai) | U031-WB-02 |
 | 7 | L100→L101 (Đúng) | U031-WB-03, U031-WB-01 |
 | 8 | L100→L104 (Sai) | U031-WB-06, U031-WB-02 |
 | 9 | L102→L103 (Đúng) | U031-WB-03 |
 | 10 | L102→L104 (Sai) | U031-WB-01 |
-| 11 | L104→L105 (Đúng) | U031-WB-02, U031-WB-01 |
+| 11 | L104→L105 (Đúng) | U031-WB-01, U031-WB-02 |
 | 12 | L104→L108 (Sai) | U031-WB-06 |
 | 13 | L110→L111 (Đúng) | U031-WB-01 |
 | 14 | L110→L112 (Sai) | U031-WB-06, U031-WB-02 |
@@ -152,12 +152,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U031-WB-01: `Unit/whitebox/test_common_middleware_event_units.py::test_call_orga_url_none_with_event_scope_and_exempt_cors`
-- U031-WB-02: `Unit/whitebox/test_common_middleware_event_units.py::test_call_plugin_visible_and_non_exempt_preserves_existing_cors`
-- U031-WB-03: `Unit/whitebox/test_common_middleware_event_units.py::test_call_orga_url_early_response_updates_csp`
-- U031-WB-04: `Unit/whitebox/test_common_middleware_event_units.py::test_call_plugin_visibility_check_raises_404_when_not_in_event_plugins`
-- U031-WB-05: `Unit/whitebox/test_common_middleware_event_units.py::test_call_returns_early_on_domain_redirect`
-- U031-WB-06: `Unit/whitebox/test_common_middleware_event_units.py::test_call_without_event_and_non_orga_calls_get_response_directly`
+- U031-WB-01: `Unit/bo_test_c2/test_U031_EventMiddleware___call.py::test_call_orga_url_none_with_event_scope_and_exempt_cors`
+- U031-WB-02: `Unit/bo_test_c2/test_U031_EventMiddleware___call.py::test_call_plugin_visible_and_non_exempt_preserves_existing_cors`
+- U031-WB-03: `Unit/bo_test_c2/test_U031_EventMiddleware___call.py::test_call_orga_url_early_response_updates_csp`
+- U031-WB-04: `Unit/bo_test_c2/test_U031_EventMiddleware___call.py::test_call_plugin_visibility_check_raises_404_when_not_in_event_plugins`
+- U031-WB-05: `Unit/bo_test_c2/test_U031_EventMiddleware___call.py::test_call_returns_early_on_domain_redirect`
+- U031-WB-06: `Unit/bo_test_c2/test_U031_EventMiddleware___call.py::test_call_without_event_and_non_orga_calls_get_response_directly`
 
 ## 5. Chạy lại
 

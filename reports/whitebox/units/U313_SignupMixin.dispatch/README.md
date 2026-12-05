@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_agenda_talk_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_agenda_talk_units.py) |
+| File test | [`test_U139_CRUDView_get_url_pattern.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U139_CRUDView_get_url_pattern.py), [`test_U313_SignupMixin_dispatch.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U313_SignupMixin_dispatch.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -48,20 +48,20 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L320→L321 (Đúng) | U313-WB-02 |
-| 2 | L320→L326 (Sai) | U313-WB-01 |
+| 1 | L320→L321 (Đúng) | U313-WB-01 |
+| 2 | L320→L326 (Sai) | U313-WB-02 |
 
 ## 4. Test case
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
-| U313-WB-01 | Kịch bản dựng trong test: signup mixin dispatch delegates for authenticated user | assert result == "dispatched"; assert calls == [(request, ("pos",), {"slug": "ABC"})] | L320→L326 (Sai) | Pass |
-| U313-WB-02 | Kịch bản dựng trong test: signup mixin dispatch redirects anonymous user | assert response.status_code == 302; assert response["Location"] == "/login/?next=/event/talk/ABC/#signup"; assert calls == [(event, "/event/talk/ABC/", "signup")] | L320→L321 (Đúng) | Pass |
+| U313-WB-01 | Kịch bản dựng trong test: signup mixin dispatch redirects anonymous user | assert response.status_code == 302; assert response["Location"] == "/login/?next=/event/talk/ABC/#signup"; assert calls == [(event, "/event/talk/ABC/", "signup")] | L320→L321 (Đúng) | Pass |
+| U313-WB-02 | Kịch bản dựng trong test: signup mixin dispatch delegates for authenticated user | assert result == "dispatched"; assert calls == [(request, ("pos",), {"slug": "ABC"})] | L320→L326 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U313-WB-01: `Unit/whitebox/test_agenda_talk_units.py::test_signup_mixin_dispatch_delegates_for_authenticated_user`
-- U313-WB-02: `Unit/whitebox/test_agenda_talk_units.py::test_signup_mixin_dispatch_redirects_anonymous_user`
+- U313-WB-01: `Unit/bo_test_c2/test_U139_CRUDView_get_url_pattern.py::test_signup_mixin_dispatch_redirects_anonymous_user`
+- U313-WB-02: `Unit/bo_test_c2/test_U313_SignupMixin_dispatch.py::test_signup_mixin_dispatch_delegates_for_authenticated_user`
 
 ## 5. Chạy lại
 

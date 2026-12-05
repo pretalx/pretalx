@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 26 − 20 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 1 |
-| File test | [`test_common_fonts_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_fonts_units.py) |
+| File test | [`test_U103_get_font_definitions.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U103_get_font_definitions.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -137,7 +137,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U103-WB-01: `Unit/whitebox/test_common_fonts_units.py::test_get_font_definitions_handles_variants_formats_and_skips`
+- U103-WB-01: `Unit/bo_test_c2/test_U103_get_font_definitions.py::test_get_font_definitions_handles_variants_formats_and_skips`
 
 ## 5. Chạy lại
 

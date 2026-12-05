@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_person_forms_auth_units.py::test_user_form_increment_rate_limit_increments_existing_key' `
-    'Unit/whitebox/test_person_forms_auth_units.py::test_user_form_increment_rate_limit_without_key'
+    'Unit/bo_test_c2/test_U299_UserForm__increment_rate_limit.py::test_user_form_increment_rate_limit_increments_existing_key' `
+    'Unit/bo_test_c2/test_U299_UserForm__increment_rate_limit.py::test_user_form_increment_rate_limit_without_key'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U299 $data
 } finally {
     Pop-Location

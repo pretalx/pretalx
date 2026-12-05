@@ -7,11 +7,11 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_keeps_existing_etag_and_sets_header' `
-    'Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_recomputes_etag_and_returns_304_when_matches_request' `
-    'Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_returns_304_on_matching_cached_etag' `
-    'Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_returns_cached_response_when_no_etag_match' `
-    'Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_skips_caching_when_should_cache_false'
+    'Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_keeps_existing_etag_and_sets_header' `
+    'Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_recomputes_etag_and_returns_304_when_matches_request' `
+    'Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_returns_304_on_matching_cached_etag' `
+    'Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_returns_cached_response_when_no_etag_match' `
+    'Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_skips_caching_when_should_cache_false'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U034 $data
 } finally {
     Pop-Location

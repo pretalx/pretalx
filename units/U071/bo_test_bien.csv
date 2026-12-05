@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U071-BB-07,U071,ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,Biên,event_count=0,user có ảnh pk=5 không gắn speaker,widget.picture_options,other_pictures[0]['label']='',Đúng như kết quả mong đợi,Pass

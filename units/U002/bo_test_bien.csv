@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U002-BB-04,U002,copy_event_data,src/pretalx/event/domain/event.py,Biên,delta: 0,"event.date_from = source.date_from; review_phase start=2026-05-01, end=2026-05-10, is_active=True","copy_event_data(event, source), skip_attributes=None, teams=()","review_phase copy có start=2026-05-01, end=2026-05-10, is_active=False; review_phases cũ của event bị xoá",Đúng như kết quả mong đợi,Pass

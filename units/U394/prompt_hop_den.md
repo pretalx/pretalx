@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `ResourcesFilter.filter`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/interfaces/filters.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_filters.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U394_ResourcesFilter_filter.py`
 
 ```markdown
 ### U394 `ResourcesFilter.filter`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U394-BB-01` | `ResourcesFilter.filter` | `src/pretalx/submission/interfaces/filters.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_filters.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U394_ResourcesFilter_filter.py`.
 
 ---
 

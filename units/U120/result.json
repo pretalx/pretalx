@@ -6,72 +6,80 @@
   "line_end": 481,
   "cc": 9,
   "batch": "mail_event",
-  "blackbox": {
-    "total": 9,
-    "passed": 9,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U120_Event_clean.py",
+    "total": 6,
+    "passed": 6,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/mail_event/test_event_models_event.py"
-    ],
     "cases": [
       {
         "ma_tc": "U120-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U120-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U120-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U120-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U120-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U120-BB-06",
-        "ky_thuat": "Phân hoạch",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U120-BB-07",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U120-BB-08",
-        "ky_thuat": "Cận biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U120-BB-09",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U120_Event_clean.py",
+    "total": 1,
+    "passed": 1,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U120-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U120_Event_clean.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U120-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U120-BB-09",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U120_Event_clean.py",
     "nodes": 8,
     "edges": 10,
     "vg": 4,
@@ -80,9 +88,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 3,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_event_models_event_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U120_Event.clean/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U120_Event.clean/README.md"
   }

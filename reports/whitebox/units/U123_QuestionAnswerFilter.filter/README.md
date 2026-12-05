@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 15 − 12 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_submission_filters_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_filters_units.py) |
+| File test | [`test_U123_QuestionAnswerFilter_filter.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U123_QuestionAnswerFilter_filter.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -74,14 +74,14 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L125→L126 (Đúng) | U123-WB-01, U123-WB-03 |
+| 1 | L125→L126 (Đúng) | U123-WB-03, U123-WB-01 |
 | 2 | L125→L131 (Sai) | U123-WB-02 |
 | 3 | L126→L127 (Đúng) | U123-WB-01 |
 | 4 | L126→L129 (Sai) | U123-WB-03 |
 | 5 | L131→L132 (Đúng) | U123-WB-02 |
-| 6 | L131→L134 (Sai) | U123-WB-01, U123-WB-03 |
+| 6 | L131→L134 (Sai) | U123-WB-03, U123-WB-01 |
 | 7 | L134→L135 (Đúng) | U123-WB-02 |
-| 8 | L134→L136 (Sai) | U123-WB-01, U123-WB-03 |
+| 8 | L134→L136 (Sai) | U123-WB-03, U123-WB-01 |
 
 ## 4. Test case
 
@@ -93,9 +93,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U123-WB-01: `Unit/whitebox/test_submission_filters_units.py::test_question_answer_filter_concrete_with_options`
-- U123-WB-02: `Unit/whitebox/test_submission_filters_units.py::test_question_answer_filter_answered_and_unanswered_sentinels`
-- U123-WB-03: `Unit/whitebox/test_submission_filters_units.py::test_question_answer_filter_concrete_without_options`
+- U123-WB-01: `Unit/bo_test_c2/test_U123_QuestionAnswerFilter_filter.py::test_question_answer_filter_concrete_with_options`
+- U123-WB-02: `Unit/bo_test_c2/test_U123_QuestionAnswerFilter_filter.py::test_question_answer_filter_answered_and_unanswered_sentinels`
+- U123-WB-03: `Unit/bo_test_c2/test_U123_QuestionAnswerFilter_filter.py::test_question_answer_filter_concrete_without_options`
 
 ## 5. Chạy lại
 

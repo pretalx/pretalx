@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U121-BB-06,U121,filter_recipients,src/pretalx/mail/domain/smtp.py,Biên,0 phần tử hợp lệ (P3),như trên,"to=['', None]",[],Đúng như kết quả mong đợi,Pass

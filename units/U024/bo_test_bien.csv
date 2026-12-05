@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U024-BB-06,U024,check_access_permissions,src/pretalx/event/validators/organiser.py,Biên,events: 0,"organiser có 1 team T(member=1, all_events=True, can_change_teams=True, can_create_events=True, can_change_organiser_settings=True, can_change_event_settings=True); không event",organiser,[],Đúng như kết quả mong đợi,Pass
+U024-BB-07,U024,check_access_permissions,src/pretalx/event/validators/organiser.py,Biên,can_change_teams: 0,"chỉ 1 team member=1, can_change_teams=False, các quyền khác True",organiser,"ValidationError 'There must be at least one team with the permission to change teams, ...'",Đúng như kết quả mong đợi,Pass
+U024-BB-08,U024,check_access_permissions,src/pretalx/event/validators/organiser.py,Biên,member_count: 0,team T có đủ quyền nhưng 0 member,organiser,ValidationError (can_change_teams) vì T bị loại,Đúng như kết quả mong đợi,Pass

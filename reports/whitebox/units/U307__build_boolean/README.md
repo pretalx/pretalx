@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_submission_forms_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py) |
+| File test | [`test_U307_build_boolean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U307_build_boolean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U307-WB-01: `Unit/whitebox/test_submission_forms_question_units.py::test_build_boolean_sets_required_attr_and_initial[False---False-None]`
-- U307-WB-02: `Unit/whitebox/test_submission_forms_question_units.py::test_build_boolean_sets_required_attr_and_initial[True-True--True-required]`
+- U307-WB-01: `Unit/bo_test_c2/test_U307_build_boolean.py::test_build_boolean_sets_required_attr_and_initial[False---False-None]`
+- U307-WB-02: `Unit/bo_test_c2/test_U307_build_boolean.py::test_build_boolean_sets_required_attr_and_initial[True-True--True-required]`
 
 ## 5. Chạy lại
 

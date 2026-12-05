@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 3 − 4 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_api_views_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_schedule_units.py) |
+| File test | [`test_U318_ScheduleViewSet_release.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U318_ScheduleViewSet_release.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -90,7 +90,7 @@ Lý do không có nhánh: quyết định duy nhất là khớp `except`; covera
 
 Test tương ứng (pytest node id):
 
-- U318-WB-01: `Unit/whitebox/test_api_views_schedule_units.py::test_schedule_release_raises_validation_error_on_release_error`
+- U318-WB-01: `Unit/bo_test_c2/test_U318_ScheduleViewSet_release.py::test_schedule_release_raises_validation_error_on_release_error`
 
 ## 5. Chạy lại
 

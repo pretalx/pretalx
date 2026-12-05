@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U057-BB-05,U057,_handle_submission_move,src/pretalx/schedule/domain/changes.py,Cận biên,diff=1 (P1),"old [(R1,10),(R1,12)], new [(R1,10)]","_handle_submission_move(S, old, new)","canceled=[slot cũ 12:00], new=[], moved=[]",Đúng như kết quả mong đợi,Pass
+U057-BB-06,U057,_handle_submission_move,src/pretalx/schedule/domain/changes.py,Cận biên,diff=-1 (P3),"old [(R1,10)], new [(R1,10),(R2,14)]","_handle_submission_move(S, old, new)","new=[slot mới R2 14:00], canceled=[], moved=[]",Đúng như kết quả mong đợi,Pass

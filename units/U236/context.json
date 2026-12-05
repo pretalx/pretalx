@@ -30,11 +30,11 @@
   "environment_dependencies": [
     "Ngôn ngữ / chuỗi dịch (translation)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_times.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_tt_times_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U236_times.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U236_times.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U236_times.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U236_times.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U236_times"
 }

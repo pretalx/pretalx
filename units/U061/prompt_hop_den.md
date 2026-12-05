@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `RequestRequire.__init__`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/cfp/forms.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U061_RequestRequire___init.py, kiemthu_tests/Unit/bo_test_bien/test_U061_RequestRequire___init.py, kiemthu_tests/Unit/bo_test_can_bien/test_U061_RequestRequire___init.py`
 
 ```markdown
 ### U061 `RequestRequire.__init__`
@@ -121,7 +121,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U061-BB-01` | `RequestRequire.__init__` | `src/pretalx/cfp/forms.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U061_RequestRequire___init.py, kiemthu_tests/Unit/bo_test_bien/test_U061_RequestRequire___init.py, kiemthu_tests/Unit/bo_test_can_bien/test_U061_RequestRequire___init.py`.
 
 ---
 

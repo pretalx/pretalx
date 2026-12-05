@@ -43,11 +43,11 @@
     "Cấu hình / cờ tính năng của sự kiện",
     "Ngôn ngữ / chuỗi dịch (translation)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_submission.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U067_SubmissionOrgaForm__configure_attendee_signup_required.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U067_SubmissionOrgaForm__configure_attendee_signup_required.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U067_SubmissionOrgaForm._configure_attendee_signup_required"
 }

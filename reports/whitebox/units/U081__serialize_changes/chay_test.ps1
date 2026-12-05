@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_schedule_domain_changes_units.py::test_serialize_changes_handles_all_populated_and_none_fields'
+    'Unit/bo_test_c2/test_U081_serialize_changes.py::test_serialize_changes_handles_all_populated_and_none_fields'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U081 $data
 } finally {
     Pop-Location

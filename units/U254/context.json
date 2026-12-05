@@ -27,9 +27,11 @@
   "environment_dependencies": [
     "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
   ],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U254_set_pending_state.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U254_set_pending_state.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U254_set_pending_state"
 }

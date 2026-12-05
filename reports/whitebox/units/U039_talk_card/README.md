@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 28 − 20 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 5 |
-| File test | [`test_ascii_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_ascii_units.py) |
+| File test | [`test_U039_talk_card.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U039_talk_card.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -149,12 +149,12 @@ flowchart TD
 | 1 | L54→L55 (Đúng) | U039-WB-02 |
 | 2 | L54→L62 (Sai) | U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-01 |
 | 3 | L74→L75 (Đúng) | U039-WB-04, U039-WB-01 |
-| 4 | L74→L77 (Sai) | U039-WB-02, U039-WB-05, U039-WB-03 |
-| 5 | L77→L78 (lặp) | U039-WB-02, U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-01 |
-| 6 | L77→L80 (thoát vòng lặp) | U039-WB-02, U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-01 |
+| 4 | L74→L77 (Sai) | U039-WB-05, U039-WB-03, U039-WB-02 |
+| 5 | L77→L78 (lặp) | U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01 |
+| 6 | L77→L80 (thoát vòng lặp) | U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01 |
 | 7 | L80→L81 (Đúng) | U039-WB-04, U039-WB-01 |
-| 8 | L80→L83 (Sai) | U039-WB-02, U039-WB-05, U039-WB-03 |
-| 9 | L83→L101 (Sai) | U039-WB-02, U039-WB-05 |
+| 8 | L80→L83 (Sai) | U039-WB-05, U039-WB-03, U039-WB-02 |
+| 9 | L83→L101 (Sai) | U039-WB-05, U039-WB-02 |
 | 10 | L83→L84 (Đúng) | U039-WB-04, U039-WB-03, U039-WB-01 |
 | 11 | L84→L85 (Đúng) | U039-WB-03 |
 | 12 | L84→L91 (Sai) | U039-WB-04, U039-WB-01 |
@@ -162,8 +162,8 @@ flowchart TD
 | 14 | L93→L96 (Sai) | U039-WB-04 |
 | 15 | L101→L102 (Đúng) | U039-WB-05 |
 | 16 | L101→L107 (Sai) | U039-WB-02 |
-| 17 | L107→L108 (lặp) | U039-WB-02, U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-01 |
-| 18 | L107→thoát hàm (thoát vòng lặp) | U039-WB-02, U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-01 |
+| 17 | L107→L108 (lặp) | U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01 |
+| 18 | L107→thoát hàm (thoát vòng lặp) | U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01 |
 
 ## 4. Test case
 
@@ -177,11 +177,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U039-WB-01: `Unit/whitebox/test_ascii_units.py::test_talk_card_adds_spacing_on_tall_card_with_speaker`
-- U039-WB-02: `Unit/whitebox/test_ascii_units.py::test_talk_card_without_submission`
-- U039-WB-03: `Unit/whitebox/test_ascii_units.py::test_talk_card_joins_speaker_and_locale_when_card_is_short`
-- U039-WB-04: `Unit/whitebox/test_ascii_units.py::test_talk_card_truncates_title_and_speaker`
-- U039-WB-05: `Unit/whitebox/test_ascii_units.py::test_talk_card_without_speaker_still_shows_locale`
+- U039-WB-01: `Unit/bo_test_c2/test_U039_talk_card.py::test_talk_card_adds_spacing_on_tall_card_with_speaker`
+- U039-WB-02: `Unit/bo_test_c2/test_U039_talk_card.py::test_talk_card_without_submission`
+- U039-WB-03: `Unit/bo_test_c2/test_U039_talk_card.py::test_talk_card_joins_speaker_and_locale_when_card_is_short`
+- U039-WB-04: `Unit/bo_test_c2/test_U039_talk_card.py::test_talk_card_truncates_title_and_speaker`
+- U039-WB-05: `Unit/bo_test_c2/test_U039_talk_card.py::test_talk_card_without_speaker_still_shows_locale`
 
 ## 5. Chạy lại
 

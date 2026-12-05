@@ -1,5 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U339-BB-01,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Phân hoạch,_filtered_qs: P1,TableFilterSet chưa gọi filter(),filterset.filtered_count,0,Đúng như kết quả mong đợi,Pass
-U339-BB-02,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Phân hoạch,_filtered_qs: P2,5 bản ghi khớp,filterset.filtered_count,5; gọi lần 2 không query lại (cached),Đúng như kết quả mong đợi,Pass
-U339-BB-03,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Biên,count: 0,filter() trả qs rỗng,filterset.filtered_count,0,Đúng như kết quả mong đợi,Pass
-U339-BB-04,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Cận biên,count: 1,1 bản ghi khớp,filterset.filtered_count,1,Đúng như kết quả mong đợi,Pass

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_views_generic_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py) |
+| File test | [`test_U346_OrgaTableMixin__clamp_page_size.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U346_OrgaTableMixin__clamp_page_size.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U346-WB-01: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_clamp_page_size[0-120-120]`
-- U346-WB-02: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_clamp_page_size[50-120-50]`
+- U346-WB-01: `Unit/bo_test_c2/test_U346_OrgaTableMixin__clamp_page_size.py::test_orga_table_mixin_clamp_page_size[0-120-120]`
+- U346-WB-02: `Unit/bo_test_c2/test_U346_OrgaTableMixin__clamp_page_size.py::test_orga_table_mixin_clamp_page_size[50-120-50]`
 
 ## 5. Chạy lại
 

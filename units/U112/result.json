@@ -6,90 +6,95 @@
   "line_end": 297,
   "cc": 9,
   "batch": "api_schedule",
-  "blackbox": {
-    "total": 12,
-    "passed": 11,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U112_AnswerSerializer_validate.py",
+    "total": 7,
+    "passed": 6,
     "xfail_nghi_loi": 1,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/api_schedule/test_api_serializers_question.py"
-    ],
     "cases": [
       {
         "ma_tc": "U112-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-06",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-07",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: token lạ trong allowed_file_types gây KeyError không được bắt)"
-      },
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U112_AnswerSerializer_validate.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
       {
         "ma_tc": "U112-BB-08",
-        "ky_thuat": "Biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-09",
-        "ky_thuat": "Biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U112-BB-10",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U112-BB-11",
-        "ky_thuat": "Cận biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U112-BB-12",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U112_AnswerSerializer_validate.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U112-BB-11",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U112-BB-12",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U112_AnswerSerializer_validate.py",
     "nodes": 9,
     "edges": 11,
     "vg": 4,
@@ -98,9 +103,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 3,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_api_serializers_question_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U112_AnswerSerializer.validate/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U112_AnswerSerializer.validate/README.md"
   }

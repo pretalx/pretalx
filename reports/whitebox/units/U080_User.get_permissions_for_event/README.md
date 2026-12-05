@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 4 |
-| File test | [`test_person_models_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_models_user_units.py) |
+| File test | [`test_U080_User_get_permissions_for_event.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U080_User_get_permissions_for_event.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -101,13 +101,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L337→L338 (Đúng) | U080-WB-04 |
-| 2 | L337→L339 (Sai) | U080-WB-03, U080-WB-01, U080-WB-02 |
+| 2 | L337→L339 (Sai) | U080-WB-01, U080-WB-02, U080-WB-03 |
 | 3 | L340→L341 (Đúng) | U080-WB-02 |
-| 4 | L340→L350 (Sai) | U080-WB-03, U080-WB-01 |
-| 5 | L357→L358 (lặp) | U080-WB-03, U080-WB-01 |
-| 6 | L357→L367 (thoát vòng lặp) | U080-WB-03, U080-WB-01, U080-WB-02 |
-| 7 | L359→L360 (Đúng) | U080-WB-03, U080-WB-01 |
-| 8 | L359→L361 (Sai) | U080-WB-03, U080-WB-01 |
+| 4 | L340→L350 (Sai) | U080-WB-01, U080-WB-03 |
+| 5 | L357→L358 (lặp) | U080-WB-01, U080-WB-03 |
+| 6 | L357→L367 (thoát vòng lặp) | U080-WB-01, U080-WB-02, U080-WB-03 |
+| 7 | L359→L360 (Đúng) | U080-WB-01, U080-WB-03 |
+| 8 | L359→L361 (Sai) | U080-WB-01, U080-WB-03 |
 | 9 | L361→L364 (Đúng) | U080-WB-01 |
 | 10 | L361→L366 (Sai) | U080-WB-03 |
 
@@ -122,10 +122,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U080-WB-01: `Unit/whitebox/test_person_models_user_units.py::test_get_permissions_for_event_blanket_reviewer_team_short_circuits_track_pks`
-- U080-WB-02: `Unit/whitebox/test_person_models_user_units.py::test_get_permissions_for_event_administrator_with_no_teams`
-- U080-WB-03: `Unit/whitebox/test_person_models_user_units.py::test_get_permissions_for_event_combines_matching_teams_and_track_restrictions`
-- U080-WB-04: `Unit/whitebox/test_person_models_user_units.py::test_get_permissions_for_event_returns_cached_permissions`
+- U080-WB-01: `Unit/bo_test_c2/test_U080_User_get_permissions_for_event.py::test_get_permissions_for_event_blanket_reviewer_team_short_circuits_track_pks`
+- U080-WB-02: `Unit/bo_test_c2/test_U080_User_get_permissions_for_event.py::test_get_permissions_for_event_administrator_with_no_teams`
+- U080-WB-03: `Unit/bo_test_c2/test_U080_User_get_permissions_for_event.py::test_get_permissions_for_event_combines_matching_teams_and_track_restrictions`
+- U080-WB-04: `Unit/bo_test_c2/test_U080_User_get_permissions_for_event.py::test_get_permissions_for_event_returns_cached_permissions`
 
 ## 5. Chạy lại
 

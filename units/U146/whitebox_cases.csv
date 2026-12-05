@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U146-WB-01,U146,reorder_speakers,test_submission_domain_submission_units.py,test_reorder_speakers_branches,L531→L532 (lặp); L531→L535 (thoát vòng lặp); L532→L533 (Đúng); L532→L534 (Sai); L542→L543 (Đúng); L542→L544 (Sai),Kịch bản dựng trong test: branches,assert logs == []; assert len(bulk_updates) == 1; assert role2.position == 0; … (+4 assert),Pass

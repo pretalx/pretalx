@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U274-WB-01,U274,generate_script_tag,test_U274_generate_script_tag.py,test_generate_script_tag_dev_mode,L29→L30 (Đúng),Kịch bản dựng trong test: dev mode,"assert ( result == '<script type=""module"" defer="""" src=""http://localhost:5173/src/main.js""></script>' )",Pass
+U274-WB-02,U274,generate_script_tag,test_U274_generate_script_tag.py,test_generate_script_tag_static_mode,L29→L32 (Sai),Kịch bản dựng trong test: static mode,"assert result == '<script src=""/static/assets/app.js""></script>'",Pass

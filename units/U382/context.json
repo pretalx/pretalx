@@ -31,11 +31,11 @@
     "self.cleaned_data.get"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_interfaces_forms_profile.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U382_SpeakerProfileForm_clean_locale.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U382_SpeakerProfileForm_clean_locale.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U382_SpeakerProfileForm.clean_locale"
 }

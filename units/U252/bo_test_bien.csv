@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U252-BB-05,U252,is_deletable_speaker_profile,src/pretalx/person/rules.py,Biên,submission_count (annotate): P1 (biên count=0),"profile managed, annotate submission_count=0","is_deletable_speaker_profile(user, profile)",True,Đúng như kết quả mong đợi,Pass

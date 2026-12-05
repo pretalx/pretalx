@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (đồ thị có P = 2 thành phần rời: E − N + 2P = 3) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_models_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_models_user_units.py) |
+| File test | [`test_U384_validate_username.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U384_validate_username.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U384-WB-01: `Unit/whitebox/test_person_models_user_units.py::test_validate_username_accepts_plain_text_and_single_angle_brackets[Alice <Bob>]`
-- U384-WB-02: `Unit/whitebox/test_person_models_user_units.py::test_validate_username_rejects_html_or_markdown`
+- U384-WB-01: `Unit/bo_test_c2/test_U384_validate_username.py::test_validate_username_accepts_plain_text_and_single_angle_brackets[Alice <Bob>]`
+- U384-WB-02: `Unit/bo_test_c2/test_U384_validate_username.py::test_validate_username_rejects_html_or_markdown`
 
 ## 5. Chạy lại
 

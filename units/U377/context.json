@@ -30,11 +30,11 @@
     "form.get_score_field"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_review.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U377_BulkReview__build_row.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U377_BulkReview__build_row.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U377_BulkReview__build_row.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U377_BulkReview__build_row.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U377_BulkReview._build_row"
 }

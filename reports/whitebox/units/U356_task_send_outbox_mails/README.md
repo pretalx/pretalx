@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (đồ thị có P = 2 thành phần rời: E − N + 2P = 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_mail_tasks_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_tasks_units.py) |
+| File test | [`test_U356_task_send_outbox_mails.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U356_task_send_outbox_mails.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -69,8 +69,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U356-WB-01: `Unit/whitebox/test_mail_tasks_units.py::test_task_send_outbox_mails_resolves_optional_requestor[99]`
-- U356-WB-02: `Unit/whitebox/test_mail_tasks_units.py::test_task_send_outbox_mails_resolves_optional_requestor[None]`
+- U356-WB-01: `Unit/bo_test_c2/test_U356_task_send_outbox_mails.py::test_task_send_outbox_mails_resolves_optional_requestor[99]`
+- U356-WB-02: `Unit/bo_test_c2/test_U356_task_send_outbox_mails.py::test_task_send_outbox_mails_resolves_optional_requestor[None]`
 
 ## 5. Chạy lại
 

@@ -6,72 +6,80 @@
   "line_end": 35,
   "cc": 3,
   "batch": "submission",
-  "blackbox": {
-    "total": 9,
-    "passed": 8,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U310_validate_speakers_within_limit.py",
+    "total": 4,
+    "passed": 3,
     "xfail_nghi_loi": 1,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/submission/test_submission_validators_speaker.py"
-    ],
     "cases": [
       {
         "ma_tc": "U310-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U310-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U310-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U310-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: chặn cả khi additional=0 nếu đã vượt giới hạn)"
-      },
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U310_validate_speakers_within_limit.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
       {
         "ma_tc": "U310-BB-05",
-        "ky_thuat": "Biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U310-BB-06",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U310-BB-07",
-        "ky_thuat": "Cận biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U310-BB-08",
-        "ky_thuat": "Cận biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U310-BB-09",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U310_validate_speakers_within_limit.py",
+    "total": 3,
+    "passed": 3,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U310-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U310-BB-08",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U310-BB-09",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U310_validate_speakers_within_limit.py",
     "nodes": 6,
     "edges": 7,
     "vg": 3,
@@ -80,9 +88,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 2,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_submission_validators_speaker_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U310_validate_speakers_within_limit/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U310_validate_speakers_within_limit/README.md"
   }

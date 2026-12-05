@@ -1,2 +1,2 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U208-WB-01,U208,PretalxTable._reflect_data_ordering,test_common_tables_table_units.py,test_pretalx_table_reflect_data_ordering[order_by2-None],L281→L282 (Đúng); L281→L283 (Sai),"order_by=['unknown', 'pk']",expected=None | assert not table.order_by; assert tuple(table.order_by) == expected,Pass
+U208-WB-01,U208,PretalxTable._reflect_data_ordering,test_U208_PretalxTable__reflect_data_ordering.py,test_pretalx_table_reflect_data_ordering[order_by2-None],L281→L282 (Đúng); L281→L283 (Sai),"order_by=['unknown', 'pk']",expected=None | assert not table.order_by; assert tuple(table.order_by) == expected,Pass

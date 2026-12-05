@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U213-BB-04,U213,can_view_speaker_names,src/pretalx/orga/rules.py,Biên,số team: 0,user không thuộc team reviewer; phase cho phép (can_see_speaker_names=True),"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass

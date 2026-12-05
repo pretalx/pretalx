@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U013-BB-05,U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,Biên,submissions: 1 code; has_filters P2,sub B code='ABC' speaker S3,submissions=['ABC'],"_recipients==[{'submission':B,'speaker':S3}]",Đúng như kết quả mong đợi,Pass
+U013-BB-06,U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,Biên,speakers: 1,-,speakers=[S4],_recipients==[{'speaker':S4}],Đúng như kết quả mong đợi,Pass
+U013-BB-07,U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,Biên,schedule P2: 1 slot visible,current_schedule có slot X (is_visible=True) của sub A,"has_filters=True (A, speaker S1)","_recipients==[{'submission':A,'slot':X,'speaker':S1}]",Đúng như kết quả mong đợi,Pass

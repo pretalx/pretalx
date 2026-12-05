@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 21 − 16 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 6 |
-| File test | [`test_orga_context_processors_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_context_processors_units.py) |
+| File test | [`test_U035_orga_events.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U035_orga_events.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -128,13 +128,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L27→L28 (Đúng) | U035-WB-04 |
-| 2 | L27→L30 (Sai) | U035-WB-03, U035-WB-01, U035-WB-05, U035-WB-06, U035-WB-02 |
+| 2 | L27→L30 (Sai) | U035-WB-02, U035-WB-01, U035-WB-05, U035-WB-06, U035-WB-03 |
 | 3 | L30→L31 (Đúng) | U035-WB-05 |
-| 4 | L30→L33 (Sai) | U035-WB-03, U035-WB-01, U035-WB-06, U035-WB-02 |
+| 4 | L30→L33 (Sai) | U035-WB-02, U035-WB-01, U035-WB-06, U035-WB-03 |
 | 5 | L33→L34 (Đúng) | U035-WB-03 |
-| 6 | L33→L43 (Sai) | U035-WB-01, U035-WB-06, U035-WB-02 |
+| 6 | L33→L43 (Sai) | U035-WB-02, U035-WB-01, U035-WB-06 |
 | 7 | L44→L45 (lặp) | U035-WB-02 |
-| 8 | L44→L47 (thoát vòng lặp) | U035-WB-01, U035-WB-06, U035-WB-02 |
+| 8 | L44→L47 (thoát vòng lặp) | U035-WB-02, U035-WB-01, U035-WB-06 |
 | 9 | L60→L67 (Đúng) | U035-WB-01, U035-WB-06 |
 | 10 | L60→L80 (Sai) | U035-WB-02 |
 | 11 | L70→L71 (Đúng) | U035-WB-01 |
@@ -153,12 +153,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U035-WB-01: `Unit/whitebox/test_orga_context_processors_units.py::test_orga_events_creates_child_session_for_private_custom_domain_with_perm`
-- U035-WB-02: `Unit/whitebox/test_orga_context_processors_units.py::test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain`
-- U035-WB-03: `Unit/whitebox/test_orga_context_processors_units.py::test_orga_events_collects_nav_global_without_event`
-- U035-WB-04: `Unit/whitebox/test_orga_context_processors_units.py::test_orga_events_returns_empty_outside_orga_path`
-- U035-WB-05: `Unit/whitebox/test_orga_context_processors_units.py::test_orga_events_returns_settings_only_when_unauthenticated`
-- U035-WB-06: `Unit/whitebox/test_orga_context_processors_units.py::test_orga_events_reuses_existing_child_session_when_store_has_key`
+- U035-WB-01: `Unit/bo_test_c2/test_U035_orga_events.py::test_orga_events_creates_child_session_for_private_custom_domain_with_perm`
+- U035-WB-02: `Unit/bo_test_c2/test_U035_orga_events.py::test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain`
+- U035-WB-03: `Unit/bo_test_c2/test_U035_orga_events.py::test_orga_events_collects_nav_global_without_event`
+- U035-WB-04: `Unit/bo_test_c2/test_U035_orga_events.py::test_orga_events_returns_empty_outside_orga_path`
+- U035-WB-05: `Unit/bo_test_c2/test_U035_orga_events.py::test_orga_events_returns_settings_only_when_unauthenticated`
+- U035-WB-06: `Unit/bo_test_c2/test_U035_orga_events.py::test_orga_events_reuses_existing_child_session_when_store_has_key`
 
 ## 5. Chạy lại
 

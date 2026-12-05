@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U346-WB-01,U346,OrgaTableMixin._clamp_page_size,test_common_views_generic_units.py,test_orga_table_mixin_clamp_page_size[0-120-120],L689→L693 (Sai),max_page_size=0; size=120,expected=120 | assert view._clamp_page_size(size) == expected,Pass
-U346-WB-02,U346,OrgaTableMixin._clamp_page_size,test_common_views_generic_units.py,test_orga_table_mixin_clamp_page_size[50-120-50],L689→L692 (Đúng),max_page_size=50; size=120,expected=50 | assert view._clamp_page_size(size) == expected,Pass

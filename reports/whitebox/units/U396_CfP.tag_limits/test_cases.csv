@@ -1,3 +1,3 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U396-WB-01,U396,CfP.tag_limits,test_submission_models_cfp_units.py,test_cfp_tag_limits_falls_back_to_default_fields,"self.fields.get(""tags"") = Sai",Kịch bản dựng trong test: falls back to default fields,"assert cfp.tag_limits == (expected.get(""min""), expected.get(""max""))",Pass
-U396-WB-02,U396,CfP.tag_limits,test_submission_models_cfp_units.py,test_cfp_tag_limits_uses_configured_tags_field,"self.fields.get(""tags"") = Đúng",Kịch bản dựng trong test: uses configured tags field,"assert cfp.tag_limits == (1, 4)",Pass
+U396-WB-01,U396,CfP.tag_limits,test_U396_CfP_tag_limits.py,test_cfp_tag_limits_falls_back_to_default_fields,"self.fields.get(""tags"") = Sai",Kịch bản dựng trong test: falls back to default fields,"assert cfp.tag_limits == (expected.get(""min""), expected.get(""max""))",Pass
+U396-WB-02,U396,CfP.tag_limits,test_U396_CfP_tag_limits.py,test_cfp_tag_limits_uses_configured_tags_field,"self.fields.get(""tags"") = Đúng",Kịch bản dựng trong test: uses configured tags field,"assert cfp.tag_limits == (1, 4)",Pass

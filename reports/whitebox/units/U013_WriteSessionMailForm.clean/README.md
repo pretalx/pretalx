@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 12 + 1 = 13 (= E − N + 2 = 40 − 29 + 2) |
 | Nhánh C2 | 24/24 |
 | Số test case | 4 |
-| File test | [`test_mail_forms_compose_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_forms_compose_units.py) |
+| File test | [`test_U013_WriteSessionMailForm_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U013_WriteSessionMailForm_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -180,17 +180,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L174→L175 (Đúng) | U013-WB-04 |
-| 2 | L174→L181 (Sai) | U013-WB-02, U013-WB-01, U013-WB-03 |
+| 2 | L174→L181 (Sai) | U013-WB-02, U013-WB-03, U013-WB-01 |
 | 3 | L181→L182 (Đúng) | U013-WB-01 |
 | 4 | L181→L186 (Sai) | U013-WB-02, U013-WB-03 |
-| 5 | L188→L189 (Đúng) | U013-WB-01, U013-WB-03 |
+| 5 | L188→L189 (Đúng) | U013-WB-03, U013-WB-01 |
 | 6 | L188→L196 (Sai) | U013-WB-02 |
 | 7 | L197→L198 (Đúng) | U013-WB-01 |
 | 8 | L197→L208 (Sai) | U013-WB-02, U013-WB-03 |
-| 9 | L209→L210 (lặp) | U013-WB-01, U013-WB-03 |
-| 10 | L209→L223 (thoát vòng lặp) | U013-WB-02, U013-WB-01, U013-WB-03 |
+| 9 | L209→L210 (lặp) | U013-WB-03, U013-WB-01 |
+| 10 | L209→L223 (thoát vòng lặp) | U013-WB-02, U013-WB-03, U013-WB-01 |
 | 11 | L212→L213 (Đúng) | U013-WB-01 |
-| 12 | L212→L219 (Sai) | U013-WB-01, U013-WB-03 |
+| 12 | L212→L219 (Sai) | U013-WB-03, U013-WB-01 |
 | 13 | L213→L209 (thoát vòng lặp) | U013-WB-01 |
 | 14 | L213→L214 (lặp) | U013-WB-01 |
 | 15 | L223→L224 (Đúng) | U013-WB-02, U013-WB-01 |
@@ -199,10 +199,10 @@ flowchart TD
 | 18 | L228→L230 (không khớp) | U013-WB-02, U013-WB-03 |
 | 19 | L230→L231 (khớp) | U013-WB-03 |
 | 20 | L230→L232 (không khớp) | U013-WB-02 |
-| 21 | L236→L237 (lặp) | U013-WB-02, U013-WB-01, U013-WB-03 |
-| 22 | L236→L242 (thoát vòng lặp) | U013-WB-02, U013-WB-01, U013-WB-03 |
+| 21 | L236→L237 (lặp) | U013-WB-02, U013-WB-03, U013-WB-01 |
+| 22 | L236→L242 (thoát vòng lặp) | U013-WB-02, U013-WB-03, U013-WB-01 |
 | 23 | L238→L239 (Đúng) | U013-WB-02, U013-WB-01 |
-| 24 | L238→L240 (Sai) | U013-WB-01, U013-WB-03 |
+| 24 | L238→L240 (Sai) | U013-WB-03, U013-WB-01 |
 
 ## 4. Test case
 
@@ -215,10 +215,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U013-WB-01: `Unit/whitebox/test_mail_forms_compose_units.py::test_write_session_mail_form_clean_filters_schedule_slots_and_managed_exclude`
-- U013-WB-02: `Unit/whitebox/test_mail_forms_compose_units.py::test_write_session_mail_form_clean_with_added_speakers_only_and_no_narrowing`
-- U013-WB-03: `Unit/whitebox/test_mail_forms_compose_units.py::test_write_session_mail_form_clean_without_filters_or_schedule_and_managed_only`
-- U013-WB-04: `Unit/whitebox/test_mail_forms_compose_units.py::test_write_session_mail_form_clean_requires_filter_or_explicit_recipients`
+- U013-WB-01: `Unit/bo_test_c2/test_U013_WriteSessionMailForm_clean.py::test_write_session_mail_form_clean_filters_schedule_slots_and_managed_exclude`
+- U013-WB-02: `Unit/bo_test_c2/test_U013_WriteSessionMailForm_clean.py::test_write_session_mail_form_clean_with_added_speakers_only_and_no_narrowing`
+- U013-WB-03: `Unit/bo_test_c2/test_U013_WriteSessionMailForm_clean.py::test_write_session_mail_form_clean_without_filters_or_schedule_and_managed_only`
+- U013-WB-04: `Unit/bo_test_c2/test_U013_WriteSessionMailForm_clean.py::test_write_session_mail_form_clean_requires_filter_or_explicit_recipients`
 
 ## 5. Chạy lại
 

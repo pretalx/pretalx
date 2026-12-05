@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (đồ thị có P = 2 thành phần rời: E − N + 2P = 5) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_person_rules_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_rules_units.py) |
+| File test | [`test_U252_is_deletable_speaker_profile.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U252_is_deletable_speaker_profile.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -81,10 +81,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U252-WB-01: `Unit/whitebox/test_person_rules_units.py::test_is_deletable_speaker_profile_falls_back_to_submissions_exists[False-True]`
-- U252-WB-02: `Unit/whitebox/test_person_rules_units.py::test_is_deletable_speaker_profile_rejects_non_speaker_profile`
-- U252-WB-03: `Unit/whitebox/test_person_rules_units.py::test_is_deletable_speaker_profile_rejects_unmanaged_profile`
-- U252-WB-04: `Unit/whitebox/test_person_rules_units.py::test_is_deletable_speaker_profile_uses_annotated_submission_count[0-True]`
+- U252-WB-01: `Unit/bo_test_c2/test_U252_is_deletable_speaker_profile.py::test_is_deletable_speaker_profile_falls_back_to_submissions_exists[False-True]`
+- U252-WB-02: `Unit/bo_test_c2/test_U252_is_deletable_speaker_profile.py::test_is_deletable_speaker_profile_rejects_non_speaker_profile`
+- U252-WB-03: `Unit/bo_test_c2/test_U252_is_deletable_speaker_profile.py::test_is_deletable_speaker_profile_rejects_unmanaged_profile`
+- U252-WB-04: `Unit/bo_test_c2/test_U252_is_deletable_speaker_profile.py::test_is_deletable_speaker_profile_uses_annotated_submission_count[0-True]`
 
 ## 5. Chạy lại
 

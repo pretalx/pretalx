@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 19 − 14 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 4 |
-| File test | [`test_api_views_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_submission_units.py) |
+| File test | [`test_U127_SubmissionViewSet_get_queryset.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -102,7 +102,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L259→L261 (Đúng) | U127-WB-03 |
-| 2 | L259→L263 (Sai) | U127-WB-04, U127-WB-01, U127-WB-02 |
+| 2 | L259→L263 (Sai) | U127-WB-04, U127-WB-02, U127-WB-01 |
 | 3 | L271→L272 (Đúng) | U127-WB-04, U127-WB-01 |
 | 4 | L271→L280 (Sai) | U127-WB-02 |
 | 5 | L278→L279 (Đúng) | U127-WB-01 |
@@ -125,10 +125,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U127-WB-01: `Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_all_expansions_and_signup_annotation`
-- U127-WB-02: `Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_minimal`
-- U127-WB-03: `Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_returns_default_without_event`
-- U127-WB-04: `Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_speakers_expanded_without_availabilities`
+- U127-WB-01: `Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_all_expansions_and_signup_annotation`
+- U127-WB-02: `Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_minimal`
+- U127-WB-03: `Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_returns_default_without_event`
+- U127-WB-04: `Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_speakers_expanded_without_availabilities`
 
 ## 5. Chạy lại
 

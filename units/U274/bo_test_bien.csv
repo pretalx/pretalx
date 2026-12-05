@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U274-BB-03,U274,generate_script_tag,src/pretalx/common/templatetags/vite.py,Biên,attrs: số thuộc tính 0,"VITE_DEV_MODE=False, STATIC_URL='/static/'","path='js/app.js', attrs={}","Trả về '<script  src=""/static/js/app.js""></script>' (2 khoảng trắng)",Đúng như kết quả mong đợi,Pass

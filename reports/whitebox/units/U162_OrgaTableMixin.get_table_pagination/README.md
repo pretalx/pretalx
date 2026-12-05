@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_common_views_generic_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py) |
+| File test | [`test_U162_OrgaTableMixin_get_table_pagination.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U162_OrgaTableMixin_get_table_pagination.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -68,7 +68,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L714→L715 (Đúng) | U162-WB-02 |
-| 2 | L714→L716 (Sai) | U162-WB-03, U162-WB-01, U162-WB-04 |
+| 2 | L714→L716 (Sai) | U162-WB-01, U162-WB-04, U162-WB-03 |
 | 3 | L716→L717 (Đúng) | U162-WB-03 |
 | 4 | L716→L718 (Sai) | U162-WB-01, U162-WB-04 |
 | 5 | L719→L724 (Đúng) | U162-WB-01 |
@@ -85,10 +85,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U162-WB-01: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_table_pagination_persists_page_size_for_authenticated_user`
-- U162-WB-02: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_table_pagination_false_for_dragsort`
-- U162-WB-03: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_table_pagination_false_for_print`
-- U162-WB-04: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_table_pagination_skips_preference_when_unauthenticated`
+- U162-WB-01: `Unit/bo_test_c2/test_U162_OrgaTableMixin_get_table_pagination.py::test_orga_table_mixin_get_table_pagination_persists_page_size_for_authenticated_user`
+- U162-WB-02: `Unit/bo_test_c2/test_U162_OrgaTableMixin_get_table_pagination.py::test_orga_table_mixin_get_table_pagination_false_for_dragsort`
+- U162-WB-03: `Unit/bo_test_c2/test_U162_OrgaTableMixin_get_table_pagination.py::test_orga_table_mixin_get_table_pagination_false_for_print`
+- U162-WB-04: `Unit/bo_test_c2/test_U162_OrgaTableMixin_get_table_pagination.py::test_orga_table_mixin_get_table_pagination_skips_preference_when_unauthenticated`
 
 ## 5. Chạy lại
 

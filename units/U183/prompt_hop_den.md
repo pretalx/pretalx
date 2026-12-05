@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `RequestRequire.validate_tag_count`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/cfp/forms.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_forms.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U183_RequestRequire_validate_tag_count.py, kiemthu_tests/Unit/bo_test_bien/test_U183_RequestRequire_validate_tag_count.py, kiemthu_tests/Unit/bo_test_can_bien/test_U183_RequestRequire_validate_tag_count.py`
 
 ```markdown
 ### U183 `RequestRequire.validate_tag_count`
@@ -115,7 +115,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U183-BB-01` | `RequestRequire.validate_tag_count` | `src/pretalx/cfp/forms.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_forms.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U183_RequestRequire_validate_tag_count.py, kiemthu_tests/Unit/bo_test_bien/test_U183_RequestRequire_validate_tag_count.py, kiemthu_tests/Unit/bo_test_can_bien/test_U183_RequestRequire_validate_tag_count.py`.
 
 ---
 

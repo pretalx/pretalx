@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 5 |
-| File test | [`test_common_forms_exports_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_exports_units.py) |
+| File test | [`test_U030_TableExportForm__get_columns.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -86,7 +86,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L140→L141 (Đúng) | U030-WB-02 |
-| 2 | L140→L142 (Sai) | U030-WB-01, U030-WB-04, U030-WB-05, U030-WB-03 |
+| 2 | L140→L142 (Sai) | U030-WB-01, U030-WB-03, U030-WB-04, U030-WB-05 |
 | 3 | L142→L143 (Đúng) | U030-WB-03 |
 | 4 | L142→L144 (Sai) | U030-WB-01, U030-WB-04, U030-WB-05 |
 | 5 | L144→L145 (Đúng) | U030-WB-04 |
@@ -94,7 +94,7 @@ flowchart TD
 | 7 | L148→L149 (Đúng) | U030-WB-05 |
 | 8 | L148→L151 (Sai) | U030-WB-01 |
 | 9 | L152→L153 (Đúng) | U030-WB-01 |
-| 10 | L152→L154 (Sai) | U030-WB-04, U030-WB-05, U030-WB-03, U030-WB-02 |
+| 10 | L152→L154 (Sai) | U030-WB-02, U030-WB-03, U030-WB-04, U030-WB-05 |
 
 ## 4. Test case
 
@@ -108,11 +108,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U030-WB-01: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[fallback-expected4]`
-- U030-WB-02: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[bound-expected0]`
-- U030-WB-03: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[instance-expected1]`
-- U030-WB-04: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[live_table-expected2]`
-- U030-WB-05: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_columns_sources_and_filtering[preferences-expected3]`
+- U030-WB-01: `Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[fallback-expected4]`
+- U030-WB-02: `Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[bound-expected0]`
+- U030-WB-03: `Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[instance-expected1]`
+- U030-WB-04: `Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[live_table-expected2]`
+- U030-WB-05: `Unit/bo_test_c2/test_U030_TableExportForm__get_columns.py::test_table_export_form_get_columns_sources_and_filtering[preferences-expected3]`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 6 |
-| File test | [`test_submission_models_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py) |
+| File test | [`test_U038_Submission_editable.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U038_Submission_editable.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -104,14 +104,14 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L365→L371 (Đúng) | U038-WB-04, U038-WB-01, U038-WB-03 |
-| 2 | L365→L385 (Sai) | U038-WB-05, U038-WB-02, U038-WB-06 |
+| 1 | L365→L371 (Đúng) | U038-WB-03, U038-WB-04, U038-WB-01 |
+| 2 | L365→L385 (Sai) | U038-WB-06, U038-WB-02, U038-WB-05 |
 | 3 | L376→L377 (Đúng) | U038-WB-03 |
 | 4 | L376→L378 (Sai) | U038-WB-04, U038-WB-01 |
 | 5 | L378→L379 (Đúng) | U038-WB-04 |
 | 6 | L378→L383 (Sai) | U038-WB-01 |
 | 7 | L385→L386 (Đúng) | U038-WB-05 |
-| 8 | L385→L388 (Sai) | U038-WB-02, U038-WB-06 |
+| 8 | L385→L388 (Sai) | U038-WB-06, U038-WB-02 |
 | 9 | L388→L389 (Đúng) | U038-WB-06 |
 | 10 | L388→L393 (Sai) | U038-WB-02 |
 
@@ -128,12 +128,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U038-WB-01: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_editable_draft_branches[deadline_delta0-None-False-False-True]`
-- U038-WB-02: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_editable_non_draft_branches[accepted-True-deadline_delta5-None-True]`
-- U038-WB-03: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_editable_draft_branches[deadline_delta3-access_code3-True-False-False]`
-- U038-WB-04: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_editable_draft_branches[deadline_delta4-None-False-True-False]`
-- U038-WB-05: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_editable_non_draft_branches[submitted-False-deadline_delta0-None-False]`
-- U038-WB-06: `Unit/whitebox/test_submission_models_submission_units.py::test_submission_editable_non_draft_branches[submitted-True-deadline_delta1-None-True]`
+- U038-WB-01: `Unit/bo_test_c2/test_U038_Submission_editable.py::test_submission_editable_draft_branches[deadline_delta0-None-False-False-True]`
+- U038-WB-02: `Unit/bo_test_c2/test_U038_Submission_editable.py::test_submission_editable_non_draft_branches[accepted-True-deadline_delta5-None-True]`
+- U038-WB-03: `Unit/bo_test_c2/test_U038_Submission_editable.py::test_submission_editable_draft_branches[deadline_delta3-access_code3-True-False-False]`
+- U038-WB-04: `Unit/bo_test_c2/test_U038_Submission_editable.py::test_submission_editable_draft_branches[deadline_delta4-None-False-True-False]`
+- U038-WB-05: `Unit/bo_test_c2/test_U038_Submission_editable.py::test_submission_editable_non_draft_branches[submitted-False-deadline_delta0-None-False]`
+- U038-WB-06: `Unit/bo_test_c2/test_U038_Submission_editable.py::test_submission_editable_non_draft_branches[submitted-True-deadline_delta1-None-True]`
 
 ## 5. Chạy lại
 

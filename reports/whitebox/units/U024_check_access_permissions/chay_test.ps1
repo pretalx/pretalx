@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_collects_soft_warnings' `
-    'Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_returns_empty_warnings_when_fully_covered' `
-    'Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_raises_when_no_team_can_change_teams' `
-    'Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_raises_when_event_has_no_covering_team'
+    'Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_collects_soft_warnings' `
+    'Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_returns_empty_warnings_when_fully_covered' `
+    'Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_raises_when_no_team_can_change_teams' `
+    'Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_raises_when_event_has_no_covering_team'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U024 $data
 } finally {
     Pop-Location

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 4 |
-| File test | [`test_schedule_domain_warnings_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py) |
+| File test | [`test_U145_signup_capacity_warnings.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U145_signup_capacity_warnings.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -87,11 +87,11 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L139→L144 (Đúng) | U145-WB-03 |
-| 2 | L139→L145 (Sai) | U145-WB-01, U145-WB-02, U145-WB-04 |
+| 2 | L139→L145 (Sai) | U145-WB-02, U145-WB-04, U145-WB-01 |
 | 3 | L146→L147 (Đúng) | U145-WB-01 |
 | 4 | L146→L148 (Sai) | U145-WB-02, U145-WB-04 |
 | 5 | L148→L149 (Đúng) | U145-WB-02 |
-| 6 | L148→L150 (Sai) | U145-WB-01, U145-WB-04 |
+| 6 | L148→L150 (Sai) | U145-WB-04, U145-WB-01 |
 | 7 | L151→L152 (Đúng) | U145-WB-01 |
 | 8 | L151→L153 (Sai) | U145-WB-04 |
 
@@ -106,10 +106,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U145-WB-01: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_signup_capacity_warnings_branches[True-room5-True-None-None-0]`
-- U145-WB-02: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_signup_capacity_warnings_branches[True-room4-True-False-20-0]`
-- U145-WB-03: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_signup_capacity_warnings_branches[False-room0-True-None-20-0]`
-- U145-WB-04: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_signup_capacity_warnings_branches[True-room7-False-True-20-1]`
+- U145-WB-01: `Unit/bo_test_c2/test_U145_signup_capacity_warnings.py::test_signup_capacity_warnings_branches[True-room5-True-None-None-0]`
+- U145-WB-02: `Unit/bo_test_c2/test_U145_signup_capacity_warnings.py::test_signup_capacity_warnings_branches[True-room4-True-False-20-0]`
+- U145-WB-03: `Unit/bo_test_c2/test_U145_signup_capacity_warnings.py::test_signup_capacity_warnings_branches[False-room0-True-None-20-0]`
+- U145-WB-04: `Unit/bo_test_c2/test_U145_signup_capacity_warnings.py::test_signup_capacity_warnings_branches[True-room7-False-True-20-1]`
 
 ## 5. Chạy lại
 

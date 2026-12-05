@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (đồ thị có P = 2 thành phần rời: E − N + 2P = 6) |
 | Nhánh C2 | 8/8 |
 | Số test case | 4 |
-| File test | [`test_common_tasks_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tasks_units.py) |
+| File test | [`test_U157_task_cleanup_file.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U157_task_cleanup_file.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -90,7 +90,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L71→L72 (Đúng) | U157-WB-04 |
-| 2 | L71→L74 (Sai) | U157-WB-02, U157-WB-03, U157-WB-01 |
+| 2 | L71→L74 (Sai) | U157-WB-03, U157-WB-02, U157-WB-01 |
 | 3 | L78→L79 (Đúng) | U157-WB-03, U157-WB-01 |
 | 4 | L78→L83 (Sai) | U157-WB-02 |
 | 5 | L80→L81 (Đúng) | U157-WB-03 |
@@ -109,10 +109,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U157-WB-01: `Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_deletes_existing_unreferenced_file[True]`
-- U157-WB-02: `Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_skips_missing_and_logs_delete_error`
-- U157-WB-03: `Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_keeps_file_still_referenced`
-- U157-WB-04: `Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_returns_for_unknown_model`
+- U157-WB-01: `Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_deletes_existing_unreferenced_file[True]`
+- U157-WB-02: `Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_skips_missing_and_logs_delete_error`
+- U157-WB-03: `Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_keeps_file_still_referenced`
+- U157-WB-04: `Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_returns_for_unknown_model`
 
 ## 5. Chạy lại
 

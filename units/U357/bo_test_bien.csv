@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U357-BB-05,U357,ReviewAssignImportForm.clean_import_file,src/pretalx/orga/forms/review.py,Biên,kích thước: 2 byte '{}',như trên,nội dung '{}',Trả về {} (không lỗi ở bước này),Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U376-BB-04,U376,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Biên,số SUBMITTED: 0 (min-1),"event E, user U, ReviewDashboard với request.event=E, request.user=U; U có quyền accept/reject",E không có submission SUBMITTED,False,Đúng như kết quả mong đợi,Pass
+U376-BB-05,U376,ReviewDashboard.can_accept_submissions,src/pretalx/orga/views/review.py,Biên,số SUBMITTED: 1 (min),"event E, user U, ReviewDashboard với request.event=E, request.user=U; U có quyền",E có 1 submission SUBMITTED,True,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U012-BB-10,U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,Biên,recipients: 0,template của event E,"bulk_create_drafts(template, [])","([], 0); không tạo QueuedMail",Đúng như kết quả mong đợi,Pass
+U012-BB-11,U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,Biên,recipients: 1 (P2),"speaker S (pk=1) thuộc E, email hợp lệ; template text 'Hi {name}'",[{'speaker_id':1}],"Trả ([mail], 0); 1 QueuedMail DRAFT, to_speakers={S}",Đúng như kết quả mong đợi,Pass

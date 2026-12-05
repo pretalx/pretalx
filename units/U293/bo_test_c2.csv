@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U293-WB-01,U293,ReviewAssignment.form_type,test_U293_ReviewAssignment_form_type.py,test_review_assignment_form_type[None-reviewer],L825→L826 (Đúng),direction=None,expected='reviewer' | assert view.form_type == expected,Pass
+U293-WB-02,U293,ReviewAssignment.form_type,test_U293_ReviewAssignment_form_type.py,test_review_assignment_form_type[reviewer-reviewer],L825→L827 (Sai),direction='reviewer',expected='reviewer' | assert view.form_type == expected,Pass

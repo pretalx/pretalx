@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U103-BB-06,U103,get_font_definitions,src/pretalx/common/fonts.py,Biên,selected_fonts: P1 / số font chọn: 0,"fonts={'Foo':{'regular':{'woff2':'fonts/foo.woff2'}}}, STATIC_URL='/static/'",selected_fonts=[],Trả về '',Đúng như kết quả mong đợi,Pass
+U103-BB-07,U103,get_font_definitions,src/pretalx/common/fonts.py,Biên,formats: P1 / số định dạng hỗ trợ: 3,"fonts={'Foo':{'regular':{'truetype':'a.ttf','woff':'a.woff','woff2':'a.woff2'}}}",selected_fonts=['Foo'],"Dòng src theo thứ tự cố định: ""src: url('/static/a.woff2') format('woff2'), url('/static/a.woff') format('woff'), url('/static/a.ttf') format('truetype');""",Đúng như kết quả mong đợi,Pass
+U103-BB-08,U103,get_font_definitions,src/pretalx/common/fonts.py,Biên,formats: P2 / số định dạng hỗ trợ: 0,fonts={'Foo':{'regular':{'otf':'a.otf'}}},selected_fonts=['Foo'],Trả về '',Đúng như kết quả mong đợi,Pass

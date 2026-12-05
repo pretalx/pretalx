@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `PretalxCeleryExceptionReporter.get_extra_intro`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/exceptions.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_misc/test_common_exceptions.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py, kiemthu_tests/Unit/bo_test_bien/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py, kiemthu_tests/Unit/bo_test_can_bien/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py`
 
 ```markdown
 ### U150 `PretalxCeleryExceptionReporter.get_extra_intro`
@@ -115,7 +115,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U150-BB-01` | `PretalxCeleryExceptionReporter.get_extra_intro` | `src/pretalx/common/exceptions.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_misc/test_common_exceptions.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py, kiemthu_tests/Unit/bo_test_bien/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py, kiemthu_tests/Unit/bo_test_can_bien/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py`.
 
 ---
 

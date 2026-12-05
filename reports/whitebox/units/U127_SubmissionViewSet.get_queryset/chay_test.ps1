@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_all_expansions_and_signup_annotation' `
-    'Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_minimal' `
-    'Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_returns_default_without_event' `
-    'Unit/whitebox/test_api_views_submission_units.py::test_submission_get_queryset_speakers_expanded_without_availabilities'
+    'Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_all_expansions_and_signup_annotation' `
+    'Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_minimal' `
+    'Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_returns_default_without_event' `
+    'Unit/bo_test_c2/test_U127_SubmissionViewSet_get_queryset.py::test_submission_get_queryset_speakers_expanded_without_availabilities'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U127 $data
 } finally {
     Pop-Location

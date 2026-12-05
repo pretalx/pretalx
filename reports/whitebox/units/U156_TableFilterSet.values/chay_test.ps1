@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_set_values_applies_initials_when_no_params_present' `
-    'Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_set_values_uses_empty_querydict_when_unavailable'
+    'Unit/bo_test_c2/test_U156_TableFilterSet_values.py::test_table_filter_set_values_applies_initials_when_no_params_present' `
+    'Unit/bo_test_c2/test_U156_TableFilterSet_values.py::test_table_filter_set_values_uses_empty_querydict_when_unavailable'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U156 $data
 } finally {
     Pop-Location

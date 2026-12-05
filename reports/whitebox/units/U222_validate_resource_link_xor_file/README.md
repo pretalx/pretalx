@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 7 − 6 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_submission_validators_resource_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_validators_resource_units.py) |
+| File test | [`test_U222_validate_resource_link_xor_file.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -51,7 +51,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L9→L10 (Đúng) | U222-WB-02 |
-| 2 | L9→L13 (Sai) | U222-WB-01, U222-WB-03 |
+| 2 | L9→L13 (Sai) | U222-WB-03, U222-WB-01 |
 | 3 | L13→L14 (Đúng) | U222-WB-01 |
 | 4 | L13→thoát hàm (Sai) | U222-WB-03 |
 
@@ -65,9 +65,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U222-WB-01: `Unit/whitebox/test_submission_validators_resource_units.py::test_validate_resource_link_xor_file_invalid[-None-provide a link or upload a file]`
-- U222-WB-02: `Unit/whitebox/test_submission_validators_resource_units.py::test_validate_resource_link_xor_file_invalid[https://example.com/slides.pdf-slides.pdf-cannot do both]`
-- U222-WB-03: `Unit/whitebox/test_submission_validators_resource_units.py::test_validate_resource_link_xor_file_valid[None-slides.pdf]`
+- U222-WB-01: `Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py::test_validate_resource_link_xor_file_invalid[-None-provide a link or upload a file]`
+- U222-WB-02: `Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py::test_validate_resource_link_xor_file_invalid[https://example.com/slides.pdf-slides.pdf-cannot do both]`
+- U222-WB-03: `Unit/bo_test_c2/test_U222_validate_resource_link_xor_file.py::test_validate_resource_link_xor_file_valid[None-slides.pdf]`
 
 ## 5. Chạy lại
 

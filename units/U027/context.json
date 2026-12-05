@@ -47,11 +47,11 @@
   "environment_dependencies": [
     "Thời gian hiện tại (cố định bằng @freeze_time)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U027_QuestionColumn_value.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U027_QuestionColumn_value.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U027_QuestionColumn.value"
 }

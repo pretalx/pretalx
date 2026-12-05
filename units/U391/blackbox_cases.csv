@@ -1,4 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U391-BB-01,U391,recalculate_event_scores,src/pretalx/submission/domain/review.py,Phân hoạch,event.reviews: P2,3 review ở 2 submission,event,update_review_score gọi đúng 3 lần; reviews của event khác không bị đổi,Đúng như kết quả mong đợi,Pass
-U391-BB-02,U391,recalculate_event_scores,src/pretalx/submission/domain/review.py,Biên,event.reviews: 0 (P1),event không có review,event,Không gọi update_review_score; không lỗi,Đúng như kết quả mong đợi,Pass
-U391-BB-03,U391,recalculate_event_scores,src/pretalx/submission/domain/review.py,Cận biên,event.reviews: 1 (P2),"1 review có scores 2+3, score lưu sai = 0",event,review.score được tính lại và lưu = 5 (theo update_review_score),Đúng như kết quả mong đợi,Pass

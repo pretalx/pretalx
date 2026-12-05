@@ -1,3 +1,3 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U386-WB-01,U386,active_schedule_pks,test_schedule_domain_room_units.py,test_active_schedule_pks_with_current_schedule,L37→L38 (Đúng),Kịch bản dựng trong test: with current schedule,"assert active_schedule_pks(event) == [10, 20]",Pass
-U386-WB-02,U386,active_schedule_pks,test_schedule_domain_room_units.py,test_active_schedule_pks_without_current_schedule,L37→L39 (Sai),Kịch bản dựng trong test: without current schedule,assert active_schedule_pks(event) == [10],Pass
+U386-WB-01,U386,active_schedule_pks,test_U386_active_schedule_pks.py,test_active_schedule_pks_with_current_schedule,L37→L38 (Đúng),Kịch bản dựng trong test: with current schedule,"assert active_schedule_pks(event) == [10, 20]",Pass
+U386-WB-02,U386,active_schedule_pks,test_U386_active_schedule_pks.py,test_active_schedule_pks_without_current_schedule,L37→L39 (Sai),Kịch bản dựng trong test: without current schedule,assert active_schedule_pks(event) == [10],Pass

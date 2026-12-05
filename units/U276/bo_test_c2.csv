@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U276-WB-01,U276,error_view,test_U008_SubmissionContent_form_valid.py,test_submission_content_form_valid_create_with_scheduling_and_speaker_mail_error,L109→L110 (Đúng); L109→L111 (Sai); L111→L112 (Đúng); L111→L113 (Sai),Kịch bản dựng trong test: submission content form valid create with scheduling and speaker mail error,"assert response.status_code == 302; assert response.url == ""/orga/submissions/SUB1/""; assert wip_calls == [(form.instance, {""room"": 1})]; … (+2 assert)",Pass

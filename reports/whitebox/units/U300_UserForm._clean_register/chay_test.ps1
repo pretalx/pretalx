@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_person_forms_auth_units.py::test_user_form_clean_register_mismatched_passwords_and_duplicate_email' `
-    'Unit/whitebox/test_person_forms_auth_units.py::test_user_form_clean_register_valid_passwords_and_unique_email'
+    'Unit/bo_test_c2/test_U300_UserForm__clean_register.py::test_user_form_clean_register_mismatched_passwords_and_duplicate_email' `
+    'Unit/bo_test_c2/test_U300_UserForm__clean_register.py::test_user_form_clean_register_valid_passwords_and_unique_email'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U300 $data
 } finally {
     Pop-Location

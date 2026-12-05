@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `render_export`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/tables/export.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U335_render_export.py`
 
 ```markdown
 ### U335 `render_export`
@@ -110,7 +110,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U335-BB-01` | `render_export` | `src/pretalx/common/tables/export.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U335_render_export.py`.
 
 ---
 

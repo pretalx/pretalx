@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U382-WB-01,U382,SpeakerProfileForm.clean_locale,test_U382_SpeakerProfileForm_clean_locale.py,test_speaker_profile_form_clean_locale[-None],"self.cleaned_data.get(""locale"") = Sai",raw_locale='',expected=None | assert form.clean_locale() == expected,Pass
+U382-WB-02,U382,SpeakerProfileForm.clean_locale,test_U382_SpeakerProfileForm_clean_locale.py,test_speaker_profile_form_clean_locale[de-de],"self.cleaned_data.get(""locale"") = Đúng",raw_locale='de',expected='de' | assert form.clean_locale() == expected,Pass

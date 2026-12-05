@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 10 − 9 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 1 |
-| File test | [`test_submission_forms_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_forms_submission_units.py) |
+| File test | [`test_U197_SubmissionOrgaForm_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U197_SubmissionOrgaForm_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -88,7 +88,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U197-WB-01: `Unit/whitebox/test_submission_forms_submission_units.py::test_submission_orga_form_clean_branches`
+- U197-WB-01: `Unit/bo_test_c2/test_U197_SubmissionOrgaForm_clean.py::test_submission_orga_form_clean_branches`
 
 ## 5. Chạy lại
 

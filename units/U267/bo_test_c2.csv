@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U267-WB-01,U267,check_pillow_webp,test_U267_check_pillow_webp.py,test_check_pillow_webp_ok_when_webp_supported,L252→L266 (Sai),Kịch bản dựng trong test: ok when webp supported,assert checks.check_pillow_webp(app_configs=None) == [],Pass
+U267-WB-02,U267,check_pillow_webp,test_U267_check_pillow_webp.py,test_check_pillow_webp_warns_when_webp_unsupported,L252→L253 (Đúng),Kịch bản dựng trong test: warns when webp unsupported,"assert len(messages) == 1; assert messages[0].level == WARNING; assert messages[0].id == ""pretalx.W005""",Pass

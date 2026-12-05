@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 10 − 8 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 3 |
-| File test | [`test_event_domain_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_domain_event_units.py) |
+| File test | [`test_U211_apply_date_edit.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U211_apply_date_edit.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -96,9 +96,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U211-WB-01: `Unit/whitebox/test_event_domain_event_units.py::test_apply_date_edit_extends_without_moving_or_deleting`
-- U211-WB-02: `Unit/whitebox/test_event_domain_event_units.py::test_apply_date_edit_moves_slots_and_deschedules_when_shortened`
-- U211-WB-03: `Unit/whitebox/test_event_domain_event_units.py::test_apply_date_edit_returns_early_when_no_scheduled_talks`
+- U211-WB-01: `Unit/bo_test_c2/test_U211_apply_date_edit.py::test_apply_date_edit_extends_without_moving_or_deleting`
+- U211-WB-02: `Unit/bo_test_c2/test_U211_apply_date_edit.py::test_apply_date_edit_moves_slots_and_deschedules_when_shortened`
+- U211-WB-03: `Unit/bo_test_c2/test_U211_apply_date_edit.py::test_apply_date_edit_returns_early_when_no_scheduled_talks`
 
 ## 5. Chạy lại
 

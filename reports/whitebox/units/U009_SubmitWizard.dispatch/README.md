@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 11 + 1 = 12 (= E − N + 2 = 35 − 25 + 2) |
 | Nhánh C2 | 22/22 |
 | Số test case | 7 |
-| File test | [`test_cfp_views_wizard_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_wizard_units.py) |
+| File test | [`test_U009_SubmitWizard_dispatch.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -154,22 +154,22 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L54→L55 (Đúng) | U009-WB-02, U009-WB-04 |
-| 2 | L54→L60 (Sai) | U009-WB-07, U009-WB-06, U009-WB-03, U009-WB-01, U009-WB-05 |
+| 2 | L54→L60 (Sai) | U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01 |
 | 3 | L58→L59 (Đúng) | U009-WB-02 |
 | 4 | L58→L60 (Sai) | U009-WB-04 |
 | 5 | L60→L64 (Đúng) | U009-WB-04 |
-| 6 | L60→L68 (Sai) | U009-WB-07, U009-WB-06, U009-WB-03, U009-WB-01, U009-WB-02, U009-WB-05 |
+| 6 | L60→L68 (Sai) | U009-WB-05, U009-WB-07, U009-WB-02, U009-WB-03, U009-WB-06, U009-WB-01 |
 | 7 | L68→L69 (Đúng) | U009-WB-02 |
-| 8 | L68→L71 (Sai) | U009-WB-07, U009-WB-06, U009-WB-03, U009-WB-01, U009-WB-05 |
-| 9 | L72→L73 (lặp) | U009-WB-07, U009-WB-06, U009-WB-03, U009-WB-01, U009-WB-05 |
+| 8 | L68→L71 (Sai) | U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01 |
+| 9 | L72→L73 (lặp) | U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01 |
 | 10 | L72→L79 (thoát vòng lặp) | U009-WB-03 |
 | 11 | L73→L74 (Đúng) | U009-WB-03 |
-| 12 | L73→L75 (Sai) | U009-WB-07, U009-WB-06, U009-WB-03, U009-WB-01, U009-WB-05 |
-| 13 | L75→L76 (Đúng) | U009-WB-07, U009-WB-06, U009-WB-01, U009-WB-05 |
+| 12 | L73→L75 (Sai) | U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01 |
+| 13 | L75→L76 (Đúng) | U009-WB-05, U009-WB-07, U009-WB-06, U009-WB-01 |
 | 14 | L75→L77 (Sai) | U009-WB-03, U009-WB-01 |
 | 15 | L79→L80 (Đúng) | U009-WB-03 |
-| 16 | L79→L81 (Sai) | U009-WB-07, U009-WB-06, U009-WB-01, U009-WB-05 |
-| 17 | L84→L106 (Sai) | U009-WB-07, U009-WB-05 |
+| 16 | L79→L81 (Sai) | U009-WB-05, U009-WB-07, U009-WB-06, U009-WB-01 |
+| 17 | L84→L106 (Sai) | U009-WB-05, U009-WB-07 |
 | 18 | L84→L91 (Đúng) | U009-WB-06, U009-WB-01 |
 | 19 | L92→L94 (Đúng) | U009-WB-06 |
 | 20 | L92→L95 (Sai) | U009-WB-01 |
@@ -190,13 +190,13 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U009-WB-01: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_post_draft_valid_calls_done_with_subset`
-- U009-WB-02: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_blocked_by_submission_limit`
-- U009-WB-03: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_raises_404_when_step_not_found_after_prior`
-- U009-WB-04: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_closed_without_valid_access_code`
-- U009-WB-05: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_get_sets_csp_update`
-- U009-WB-06: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_post_draft_invalid_step_returns_result`
-- U009-WB-07: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_post_final_step_calls_done`
+- U009-WB-01: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_post_draft_valid_calls_done_with_subset`
+- U009-WB-02: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_blocked_by_submission_limit`
+- U009-WB-03: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_raises_404_when_step_not_found_after_prior`
+- U009-WB-04: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_closed_without_valid_access_code`
+- U009-WB-05: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_get_sets_csp_update`
+- U009-WB-06: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_post_draft_invalid_step_returns_result`
+- U009-WB-07: `Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_post_final_step_calls_done`
 
 ## 5. Chạy lại
 

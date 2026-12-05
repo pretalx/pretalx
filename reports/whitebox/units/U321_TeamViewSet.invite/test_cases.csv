@@ -1,2 +1,2 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U321-WB-01,U321,TeamViewSet.invite,test_api_views_team_units.py,test_team_invite_translates_django_validation_error,except DjangoValidationError = khớp,Kịch bản dựng trong test: team invite translates django validation error,"assert exc_info.value.detail == [""Already invited""]; ném exceptions.ValidationError",Pass
+U321-WB-01,U321,TeamViewSet.invite,test_U321_TeamViewSet_invite.py,test_team_invite_translates_django_validation_error,except DjangoValidationError = khớp,Kịch bản dựng trong test: team invite translates django validation error,"assert exc_info.value.detail == [""Already invited""]; ném exceptions.ValidationError",Pass

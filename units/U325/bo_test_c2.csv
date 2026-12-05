@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U325-WB-01,U325,CssField.clean,test_U325_CssField_clean.py,test_css_field_clean_runs_tail_validation_only_when_empty,L217→L218 (Đúng); L217→L220 (Sai),Kịch bản dựng trong test: css field clean runs tail validation only when empty,assert result_empty is None; assert validate_calls == [None]; assert run_calls == [None]; … (+3 assert),Pass

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U232-BB-05,U232,drop_sensitive_keys,src/pretalx/common/models/mixins.py,Biên,độ sâu lồng: độ sâu 0 (dict phẳng); khóa: P2,-,"data={'name':'A','password':'x'}",Trả về {'name':'A'},Đúng như kết quả mong đợi,Pass

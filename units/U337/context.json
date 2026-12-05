@@ -28,11 +28,11 @@
   ],
   "calls_made": [],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_filters.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U337_TableFilter_template_name.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U337_TableFilter_template_name.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U337_TableFilter.template_name"
 }

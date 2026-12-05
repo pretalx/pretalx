@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_branches[True-False-True-False]' `
-    'Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_branches[False-True-True-False]' `
-    'Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_branches[True-True-False-False]' `
-    'Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_when_wrapped_object_has_no_event'
+    'Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_branches[True-False-True-False]' `
+    'Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_branches[False-True-True-False]' `
+    'Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_branches[True-True-False-False]' `
+    'Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_when_wrapped_object_has_no_event'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U224 $data
 } finally {
     Pop-Location

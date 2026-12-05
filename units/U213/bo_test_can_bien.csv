@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U213-BB-05,U213,can_view_speaker_names,src/pretalx/orga/rules.py,Cận biên,số team: 1 không force_hide,user ở 1 team force_hide=False; phase cho phép,"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+U213-BB-06,U213,can_view_speaker_names,src/pretalx/orga/rules.py,Cận biên,"số team: 2, 1 không force_hide","team A force_hide=True, team B False; phase cho phép","can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass

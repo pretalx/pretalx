@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 13 − 10 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_common_exceptions_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_exceptions_units.py) |
+| File test | [`test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -83,9 +83,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U150-WB-01: `Unit/whitebox/test_common_exceptions_units.py::test_celery_exception_reporter_get_extra_intro[celery_args2-]`
-- U150-WB-02: `Unit/whitebox/test_common_exceptions_units.py::test_celery_exception_reporter_get_extra_intro[celery_args3-\nTask args: a, b\nTask kwargs: {'k': 'v'}]`
-- U150-WB-03: `Unit/whitebox/test_common_exceptions_units.py::test_celery_exception_reporter_get_extra_intro[None-]`
+- U150-WB-01: `Unit/bo_test_c2/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py::test_celery_exception_reporter_get_extra_intro[celery_args2-]`
+- U150-WB-02: `Unit/bo_test_c2/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py::test_celery_exception_reporter_get_extra_intro[celery_args3-\nTask args: a, b\nTask kwargs: {'k': 'v'}]`
+- U150-WB-03: `Unit/bo_test_c2/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py::test_celery_exception_reporter_get_extra_intro[None-]`
 
 ## 5. Chạy lại
 

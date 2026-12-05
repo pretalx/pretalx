@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U234-BB-03,U234,PretalxTable.current_ordering,src/pretalx/common/tables/table.py,Biên,self.order_by: P1 – 0 trường,table.order_by rỗng,table.current_ordering,[],Đúng như kết quả mong đợi,Pass

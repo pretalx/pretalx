@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 19 − 15 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 4 |
-| File test | [`test_common_middleware_domains_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_middleware_domains_units.py) |
+| File test | [`test_U072_SessionMiddleware_process_response.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U072_SessionMiddleware_process_response.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -106,10 +106,10 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L39→L40 (Đúng) | U072-WB-04 |
-| 2 | L39→L42 (Sai) | U072-WB-02, U072-WB-03, U072-WB-01 |
-| 3 | L42→L43 (Đúng) | U072-WB-03, U072-WB-01 |
+| 2 | L39→L42 (Sai) | U072-WB-01, U072-WB-02, U072-WB-03 |
+| 3 | L42→L43 (Đúng) | U072-WB-01, U072-WB-03 |
 | 4 | L42→L44 (Sai) | U072-WB-02 |
-| 5 | L44→L45 (Đúng) | U072-WB-02, U072-WB-01 |
+| 5 | L44→L45 (Đúng) | U072-WB-01, U072-WB-02 |
 | 6 | L44→L69 (Sai) | U072-WB-03 |
 | 7 | L47→L48 (Đúng) | U072-WB-01 |
 | 8 | L47→L53 (Sai) | U072-WB-02 |
@@ -127,10 +127,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U072-WB-01: `Unit/whitebox/test_common_middleware_domains_units.py::test_process_response_saves_and_sets_cookie_with_expiry_and_update_error`
-- U072-WB-02: `Unit/whitebox/test_common_middleware_domains_units.py::test_process_response_skips_save_on_500_status`
-- U072-WB-03: `Unit/whitebox/test_common_middleware_domains_units.py::test_process_response_accessed_not_modified_patches_vary_only`
-- U072-WB-04: `Unit/whitebox/test_common_middleware_domains_units.py::test_process_response_deletes_cookie_when_session_empty_and_cookie_present`
+- U072-WB-01: `Unit/bo_test_c2/test_U072_SessionMiddleware_process_response.py::test_process_response_saves_and_sets_cookie_with_expiry_and_update_error`
+- U072-WB-02: `Unit/bo_test_c2/test_U072_SessionMiddleware_process_response.py::test_process_response_skips_save_on_500_status`
+- U072-WB-03: `Unit/bo_test_c2/test_U072_SessionMiddleware_process_response.py::test_process_response_accessed_not_modified_patches_vary_only`
+- U072-WB-04: `Unit/bo_test_c2/test_U072_SessionMiddleware_process_response.py::test_process_response_deletes_cookie_when_session_empty_and_cookie_present`
 
 ## 5. Chạy lại
 

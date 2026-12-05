@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U136-BB-05,U136,QuestionColumnMixin._load_all_answers,src/pretalx/common/tables/table.py,Biên,số dòng: P1 – 0 dòng,"SubmissionTable dữ liệu rỗng, questions=[q1]",gọi _load_all_answers(),_answers_cache == {} và không truy vấn Answer,Đúng như kết quả mong đợi,Pass

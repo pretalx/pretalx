@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U138-BB-03,U138,PretalxTable.as_values,src/pretalx/common/tables/table.py,Biên,số dòng: P1 – 0 dòng,"bảng rỗng, export_columns [title, state]",list(table.as_values()),"[['ID', 'Title', 'State']] (chỉ header)",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U273-WB-01,U273,_score_prefix,test_U273_score_prefix.py,test_score_prefix_matches_known_prefixes[independent_score_7-independent_score_],L30→L31 (lặp); L31→L30 (Sai); L31→L32 (Đúng),name='independent_score_7',expected='independent_score_' | assert _score_prefix(name) == expected,Pass
+U273-WB-02,U273,_score_prefix,test_U273_score_prefix.py,test_score_prefix_matches_known_prefixes[other-None],L30→L31 (lặp); L30→L33 (thoát vòng lặp); L31→L30 (Sai),name='other',expected=None | assert _score_prefix(name) == expected,Pass

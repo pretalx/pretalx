@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 17 − 13 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 4 |
-| File test | [`test_cfp_flow_flow_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_flow_flow_units.py) |
+| File test | [`test_U129_CfPFlow_update_field_config.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U129_CfPFlow_update_field_config.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -80,8 +80,8 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L155→L156 (Đúng) | U129-WB-03, U129-WB-01 |
-| 2 | L155→L161 (Sai) | U129-WB-02, U129-WB-04 |
+| 1 | L155→L156 (Đúng) | U129-WB-01, U129-WB-03 |
+| 2 | L155→L161 (Sai) | U129-WB-04, U129-WB-02 |
 | 3 | L156→L157 (Đúng) | U129-WB-01 |
 | 4 | L156→L158 (Sai) | U129-WB-03 |
 | 5 | L158→L159 (Đúng) | U129-WB-01 |
@@ -102,10 +102,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U129-WB-01: `Unit/whitebox/test_cfp_flow_flow_units.py::test_cfp_flow_update_field_config_branches[initial_fields0-New Title-New Help-expected_field0]`
-- U129-WB-02: `Unit/whitebox/test_cfp_flow_flow_units.py::test_cfp_flow_update_field_config_branches[initial_fields2-Created Label-Created Help-expected_field2]`
-- U129-WB-03: `Unit/whitebox/test_cfp_flow_flow_units.py::test_cfp_flow_update_field_config_branches[initial_fields1-None-None-expected_field1]`
-- U129-WB-04: `Unit/whitebox/test_cfp_flow_flow_units.py::test_cfp_flow_update_field_config_branches[initial_fields3-None-None-expected_field3]`
+- U129-WB-01: `Unit/bo_test_c2/test_U129_CfPFlow_update_field_config.py::test_cfp_flow_update_field_config_branches[initial_fields0-New Title-New Help-expected_field0]`
+- U129-WB-02: `Unit/bo_test_c2/test_U129_CfPFlow_update_field_config.py::test_cfp_flow_update_field_config_branches[initial_fields2-Created Label-Created Help-expected_field2]`
+- U129-WB-03: `Unit/bo_test_c2/test_U129_CfPFlow_update_field_config.py::test_cfp_flow_update_field_config_branches[initial_fields1-None-None-expected_field1]`
+- U129-WB-04: `Unit/bo_test_c2/test_U129_CfPFlow_update_field_config.py::test_cfp_flow_update_field_config_branches[initial_fields3-None-None-expected_field3]`
 
 ## 5. Chạy lại
 

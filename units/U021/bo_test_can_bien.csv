@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U021-BB-12,U021,ApiPermission._has_permission,src/pretalx/api/permissions.py,Cận biên,"coverage: P3 / total=2, uncovered=1","O có E1,E2; token.limit_events=[E1], all_events=False","request.event=None, action='list'",Trả về False,Đúng như kết quả mong đợi,Pass

@@ -7,14 +7,14 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_questions_form[False]' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_login_form[False-changed_data1]' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_login_form[True-changed_data0]' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_profile_form[False]' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_cancel_email_change' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_falls_back_to_super_get' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_profile_form[True]' `
-    'Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_questions_form[True]'
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_questions_form[False]' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_login_form[False-changed_data1]' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_login_form[True-changed_data0]' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_profile_form[False]' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_cancel_email_change' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_falls_back_to_super_get' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_profile_form[True]' `
+    'Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_questions_form[True]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U069 $data
 } finally {
     Pop-Location

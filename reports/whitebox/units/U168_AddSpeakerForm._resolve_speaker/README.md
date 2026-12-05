@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_orga_forms_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py) |
+| File test | [`test_U168_AddSpeakerForm__resolve_speaker.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U168_AddSpeakerForm__resolve_speaker.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -77,9 +77,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U168-WB-01: `Unit/whitebox/test_orga_forms_submission_units.py::test_add_speaker_form_resolve_speaker_creates_new_profile`
-- U168-WB-02: `Unit/whitebox/test_orga_forms_submission_units.py::test_add_speaker_form_resolve_speaker_returns_existing_by_email`
-- U168-WB-03: `Unit/whitebox/test_orga_forms_submission_units.py::test_add_speaker_form_resolve_speaker_returns_selected_profile`
+- U168-WB-01: `Unit/bo_test_c2/test_U168_AddSpeakerForm__resolve_speaker.py::test_add_speaker_form_resolve_speaker_creates_new_profile`
+- U168-WB-02: `Unit/bo_test_c2/test_U168_AddSpeakerForm__resolve_speaker.py::test_add_speaker_form_resolve_speaker_returns_existing_by_email`
+- U168-WB-03: `Unit/bo_test_c2/test_U168_AddSpeakerForm__resolve_speaker.py::test_add_speaker_form_resolve_speaker_returns_selected_profile`
 
 ## 5. Chạy lại
 

@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_views_question_units.py::test_question_icon_returns_404_when_hidden_or_unknown[False-bsky]' `
-    'Unit/whitebox/test_api_views_question_units.py::test_question_icon_returns_svg_for_known_icon'
+    'Unit/bo_test_c2/test_U260_QuestionViewSet_icon.py::test_question_icon_returns_404_when_hidden_or_unknown[False-bsky]' `
+    'Unit/bo_test_c2/test_U260_QuestionViewSet_icon.py::test_question_icon_returns_svg_for_known_icon'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U260 $data
 } finally {
     Pop-Location

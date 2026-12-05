@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `ReviewTable.__init__`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/tables/submission.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_submission.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U006_ReviewTable___init.py, kiemthu_tests/Unit/bo_test_bien/test_U006_ReviewTable___init.py, kiemthu_tests/Unit/bo_test_can_bien/test_U006_ReviewTable___init.py`
 
 ```markdown
 ### U006 `ReviewTable.__init__`
@@ -121,7 +121,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U006-BB-01` | `ReviewTable.__init__` | `src/pretalx/orga/tables/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_submission.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U006_ReviewTable___init.py, kiemthu_tests/Unit/bo_test_bien/test_U006_ReviewTable___init.py, kiemthu_tests/Unit/bo_test_can_bien/test_U006_ReviewTable___init.py`.
 
 ---
 

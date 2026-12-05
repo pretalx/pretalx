@@ -91,15 +91,15 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `slot.start` (L27) | if | Đúng: U175-WB-05, U175-WB-06, U175-WB-04, U175-WB-01, U175-WB-02 | Sai: U175-WB-03 |
-| 2 | `slot.local_end` (L27) | if | Đúng: U175-WB-05, U175-WB-06, U175-WB-01, U175-WB-02 | Sai: U175-WB-04 |
+| 1 | `slot.start` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-04, U175-WB-05, U175-WB-02 | Sai: U175-WB-03 |
+| 2 | `slot.local_end` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-05, U175-WB-02 | Sai: U175-WB-04 |
 | 3 | `slot.room` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-02 | Sai: U175-WB-05 |
 | 4 | `slot.submission` (L27) | if | Đúng: U175-WB-01, U175-WB-02 | Sai: U175-WB-06 |
 | 5 | `creation_time` (L31) | toán hạng or | Đúng: U175-WB-02 | Sai: U175-WB-01 |
 | 6 | `netloc` (L32) | toán hạng or | Đúng: U175-WB-02 | Sai: U175-WB-01 |
 
 ## 3.3. Cách gọi unit và chuẩn bị dữ liệu trong file test
-- File test đích: `kiemthu_tests/Unit/whitebox/test_schedule_domain_ical_units.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_c2/test_U175_build_slot_vevent.py`
 - Môi trường `kiemthu_tests/conftest.py` tự động tắt kiểm tra phạm vi sự kiện (`scopes_disabled`), xóa bộ nhớ đệm (`cache`) sau mỗi test và tạo file JS giả cho widget.
 
 - Đường dẫn import: `pretalx.schedule.domain.ical`
@@ -146,7 +146,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 **C. Nhánh không test** (nếu có): nhánh nào, vì sao. Kèm 1 dòng: `C2 dự kiến = <số nhánh có test> / <tổng số nhánh>` (hoặc số điều kiện con đã phủ nếu `C2 = N/A`).
 
-**D. File test**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho phần code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/whitebox/test_schedule_domain_ical_units.py`. Ngay trên mỗi hàm test (hoặc khối `@pytest.mark.parametrize`) có 1 dòng chú thích ghi path/nhánh tương ứng.
+**D. File test**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho phần code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_c2/test_U175_build_slot_vevent.py`. Ngay trên mỗi hàm test (hoặc khối `@pytest.mark.parametrize`) có 1 dòng chú thích ghi path/nhánh tương ứng.
 
 ---
 

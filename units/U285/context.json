@@ -37,11 +37,11 @@
   "environment_dependencies": [
     "Ngôn ngữ / chuỗi dịch (translation)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_interfaces_forms_config.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_mail_forms_config_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U285_MailSettingsForm___init.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U285_MailSettingsForm___init.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U285_MailSettingsForm.__init__"
 }

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 19 − 15 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_submission_domain_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py) |
+| File test | [`test_U083_available_submission_types_for_submitter.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U083_available_submission_types_for_submitter.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -105,15 +105,15 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L696→L701 (Đúng) | U083-WB-03 |
-| 2 | L696→L703 (Sai) | U083-WB-02, U083-WB-01 |
+| 2 | L696→L703 (Sai) | U083-WB-01, U083-WB-02 |
 | 3 | L704→L705 (Đúng) | U083-WB-02 |
-| 4 | L704→L707 (Sai) | U083-WB-02, U083-WB-01 |
+| 4 | L704→L707 (Sai) | U083-WB-01, U083-WB-02 |
 | 5 | L707→L708 (Đúng) | U083-WB-02 |
 | 6 | L707→L714 (Sai) | U083-WB-01 |
 | 7 | L716→L717 (Đúng) | U083-WB-01 |
 | 8 | L716→L719 (Sai) | U083-WB-01 |
 | 9 | L722→L723 (Đúng) | U083-WB-01 |
-| 10 | L722→L724 (Sai) | U083-WB-02, U083-WB-01 |
+| 10 | L722→L724 (Sai) | U083-WB-01, U083-WB-02 |
 
 ## 4. Test case
 
@@ -125,9 +125,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U083-WB-01: `Unit/whitebox/test_submission_domain_submission_units.py::test_available_submission_types_for_submitter_deadlines_and_instance`
-- U083-WB-02: `Unit/whitebox/test_submission_domain_submission_units.py::test_available_submission_types_for_submitter_access_code_branches`
-- U083-WB-03: `Unit/whitebox/test_submission_domain_submission_units.py::test_available_submission_types_for_submitter_locked_instance`
+- U083-WB-01: `Unit/bo_test_c2/test_U083_available_submission_types_for_submitter.py::test_available_submission_types_for_submitter_deadlines_and_instance`
+- U083-WB-02: `Unit/bo_test_c2/test_U083_available_submission_types_for_submitter.py::test_available_submission_types_for_submitter_access_code_branches`
+- U083-WB-03: `Unit/bo_test_c2/test_U083_available_submission_types_for_submitter.py::test_available_submission_types_for_submitter_locked_instance`
 
 ## 5. Chạy lại
 

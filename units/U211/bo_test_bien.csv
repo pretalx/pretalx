@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U211-BB-05,U211,apply_date_edit,src/pretalx/event/domain/event.py,Biên,talk xếp lịch: 0,wip_schedule không có slot nào có start,old: 2026-06-10→06-12; new: 2026-06-11→06-12,Return None sớm; không gọi _move_slots; không thay đổi Availability,Đúng như kết quả mong đợi,Pass
+U211-BB-06,U211,apply_date_edit,src/pretalx/event/domain/event.py,Biên,"start_delta=0, end_delta=0",old=new 06-10→06-12,new 06-10→06-12,Không thay đổi gì,Đúng như kết quả mong đợi,Pass

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `MailSettingsForm.__init__`
 - Lô phân hệ: `mail_event`
 - Tệp nguồn: `src/pretalx/mail/interfaces/forms/config.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/mail_event/test_mail_interfaces_forms_config.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U285_MailSettingsForm___init.py`
 
 ```markdown
 ### U285 `MailSettingsForm.__init__`
@@ -110,7 +110,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U285-BB-01` | `MailSettingsForm.__init__` | `src/pretalx/mail/interfaces/forms/config.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/mail_event/test_mail_interfaces_forms_config.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U285_MailSettingsForm___init.py`.
 
 ---
 

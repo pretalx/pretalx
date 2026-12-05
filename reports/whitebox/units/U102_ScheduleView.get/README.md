@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (đồ thị có P = 2 thành phần rời: E − N + 2P = 7) |
 | Nhánh C2 | 10/10 |
 | Số test case | 5 |
-| File test | [`test_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_units.py) |
+| File test | [`test_U102_ScheduleView_get.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U102_ScheduleView_get.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -92,14 +92,14 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L151→L152 (Đúng) | U102-WB-04 |
-| 2 | L151→L155 (Sai) | U102-WB-05, U102-WB-01, U102-WB-02, U102-WB-03 |
+| 2 | L151→L155 (Sai) | U102-WB-05, U102-WB-03, U102-WB-01, U102-WB-02 |
 | 3 | L155→L156 (Đúng) | U102-WB-02 |
-| 4 | L155→L158 (Sai) | U102-WB-05, U102-WB-01, U102-WB-03 |
+| 4 | L155→L158 (Sai) | U102-WB-05, U102-WB-03, U102-WB-01 |
 | 5 | L158→L159 (Đúng) | U102-WB-05 |
-| 6 | L158→L161 (Sai) | U102-WB-01, U102-WB-03 |
-| 7 | L165→L166 (lặp) | U102-WB-01, U102-WB-03 |
+| 6 | L158→L161 (Sai) | U102-WB-03, U102-WB-01 |
+| 7 | L165→L166 (lặp) | U102-WB-03, U102-WB-01 |
 | 8 | L165→L172 (thoát vòng lặp) | U102-WB-01 |
-| 9 | L166→L165 (Sai) | U102-WB-01, U102-WB-03 |
+| 9 | L166→L165 (Sai) | U102-WB-03, U102-WB-01 |
 | 10 | L166→L167 (Đúng) | U102-WB-03 |
 
 ## 4. Test case
@@ -114,11 +114,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U102-WB-01: `Unit/whitebox/test_schedule_units.py::test_schedule_view_get_delegates_to_super_for_export_html_or_fallback[False-application/octet-stream]`
-- U102-WB-02: `Unit/whitebox/test_schedule_units.py::test_schedule_view_get_delegates_to_super_for_export_html_or_fallback[False-text/html]`
-- U102-WB-03: `Unit/whitebox/test_schedule_units.py::test_schedule_view_get_redirects_for_export_accept_headers[application/json-https://example.com/schedule.json]`
-- U102-WB-04: `Unit/whitebox/test_schedule_units.py::test_schedule_view_get_returns_text_for_empty_wildcard_or_plain_accept[ */* ]`
-- U102-WB-05: `Unit/whitebox/test_schedule_units.py::test_schedule_view_get_returns_text_for_empty_wildcard_or_plain_accept[text/plain]`
+- U102-WB-01: `Unit/bo_test_c2/test_U102_ScheduleView_get.py::test_schedule_view_get_delegates_to_super_for_export_html_or_fallback[False-application/octet-stream]`
+- U102-WB-02: `Unit/bo_test_c2/test_U102_ScheduleView_get.py::test_schedule_view_get_delegates_to_super_for_export_html_or_fallback[False-text/html]`
+- U102-WB-03: `Unit/bo_test_c2/test_U102_ScheduleView_get.py::test_schedule_view_get_redirects_for_export_accept_headers[application/json-https://example.com/schedule.json]`
+- U102-WB-04: `Unit/bo_test_c2/test_U102_ScheduleView_get.py::test_schedule_view_get_returns_text_for_empty_wildcard_or_plain_accept[ */* ]`
+- U102-WB-05: `Unit/bo_test_c2/test_U102_ScheduleView_get.py::test_schedule_view_get_returns_text_for_empty_wildcard_or_plain_accept[text/plain]`
 
 ## 5. Chạy lại
 

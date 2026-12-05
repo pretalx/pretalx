@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_mail_forms_template_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_forms_template_units.py) |
+| File test | [`test_U244_MailTemplateForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U244_MailTemplateForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -57,7 +57,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L21→L22 (Đúng) | U244-WB-02 |
-| 2 | L21→L23 (Sai) | U244-WB-03, U244-WB-01 |
+| 2 | L21→L23 (Sai) | U244-WB-01, U244-WB-03 |
 | 3 | L26→L27 (Đúng) | U244-WB-03 |
 | 4 | L26→L28 (Sai) | U244-WB-01 |
 
@@ -71,9 +71,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U244-WB-01: `Unit/whitebox/test_mail_forms_template_units.py::test_mail_template_form_init_preserves_existing_instance_event`
-- U244-WB-02: `Unit/whitebox/test_mail_forms_template_units.py::test_mail_template_form_init_requires_event`
-- U244-WB-03: `Unit/whitebox/test_mail_forms_template_units.py::test_mail_template_form_init_sets_event_and_required_fields`
+- U244-WB-01: `Unit/bo_test_c2/test_U244_MailTemplateForm___init.py::test_mail_template_form_init_preserves_existing_instance_event`
+- U244-WB-02: `Unit/bo_test_c2/test_U244_MailTemplateForm___init.py::test_mail_template_form_init_requires_event`
+- U244-WB-03: `Unit/bo_test_c2/test_U244_MailTemplateForm___init.py::test_mail_template_form_init_sets_event_and_required_fields`
 
 ## 5. Chạy lại
 

@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_rules_units.py::test_can_change_any_organiser_settings[False-teams2-False]' `
-    'Unit/whitebox/test_event_rules_units.py::test_can_change_any_organiser_settings[True-teams0-True]'
+    'Unit/bo_test_c2/test_U283_can_change_any_organiser_settings.py::test_can_change_any_organiser_settings[False-teams2-False]' `
+    'Unit/bo_test_c2/test_U283_can_change_any_organiser_settings.py::test_can_change_any_organiser_settings[True-teams0-True]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U283 $data
 } finally {
     Pop-Location

@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U334-WB-01,U334,TableSerializer.__init__,test_U334_TableSerializer___init.py,test_table_serializer_init_merges_defaults_and_options,options = Sai; options = Đúng,Kịch bản dựng trong test: table serializer init merges defaults and options,"assert default_ser.event is event; assert default_ser.options[""delimiter""] == "",""; assert custom_ser.options[""delimiter""] == "";""",Pass

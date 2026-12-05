@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U254-WB-01,U254,set_pending_state,test_U254_set_pending_state.py,test_set_pending_state_branches,L408→L409 (Đúng); L408→L412 (Sai); L415→L419 (Đúng); L415→thoát hàm (Sai),Kịch bản dựng trong test: branches,assert sub.pending_state == SubmissionStates.REJECTED; assert slot_calls == []; assert sub.pending_state == SubmissionStates.ACCEPTED; … (+3 assert),Pass

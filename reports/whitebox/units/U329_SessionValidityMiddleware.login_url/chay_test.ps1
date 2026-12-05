@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_middleware_security_units.py::test_session_validity_middleware_login_url'
+    'Unit/bo_test_c2/test_U329_SessionValidityMiddleware_login_url.py::test_session_validity_middleware_login_url'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U329 $data
 } finally {
     Pop-Location

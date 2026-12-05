@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_person_forms_profile_units.py::test_speaker_merge_form_init_populates_diff_items' `
-    'Unit/whitebox/test_person_forms_profile_units.py::test_speaker_merge_form_init_omits_picture_and_availability_when_empty'
+    'Unit/bo_test_c2/test_U037_SpeakerMergeForm___init.py::test_speaker_merge_form_init_populates_diff_items' `
+    'Unit/bo_test_c2/test_U037_SpeakerMergeForm___init.py::test_speaker_merge_form_init_omits_picture_and_availability_when_empty'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U037 $data
 } finally {
     Pop-Location

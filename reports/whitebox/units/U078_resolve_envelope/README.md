@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 4 |
-| File test | [`test_mail_domain_smtp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_smtp_units.py) |
+| File test | [`test_U078_resolve_envelope.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U078_resolve_envelope.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -82,12 +82,12 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L112→L113 (Đúng) | U078-WB-04 |
-| 2 | L112→L115 (Sai) | U078-WB-03, U078-WB-01, U078-WB-02 |
+| 2 | L112→L115 (Sai) | U078-WB-03, U078-WB-02, U078-WB-01 |
 | 3 | L117→L118 (Đúng) | U078-WB-03, U078-WB-01 |
 | 4 | L117→L120 (Sai) | U078-WB-02 |
 | 5 | L121→L122 (Đúng) | U078-WB-02 |
 | 6 | L121→L123 (Sai) | U078-WB-03, U078-WB-01 |
-| 7 | L123→L124 (Đúng) | U078-WB-01, U078-WB-02 |
+| 7 | L123→L124 (Đúng) | U078-WB-02, U078-WB-01 |
 | 8 | L123→L126 (Sai) | U078-WB-03 |
 
 ## 4. Test case
@@ -101,10 +101,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U078-WB-01: `Unit/whitebox/test_mail_domain_smtp_units.py::test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to`
-- U078-WB-02: `Unit/whitebox/test_mail_domain_smtp_units.py::test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str`
-- U078-WB-03: `Unit/whitebox/test_mail_domain_smtp_units.py::test_resolve_envelope_with_event_custom_smtp_and_reply_to_list`
-- U078-WB-04: `Unit/whitebox/test_mail_domain_smtp_units.py::test_resolve_envelope_without_event`
+- U078-WB-01: `Unit/bo_test_c2/test_U078_resolve_envelope.py::test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to`
+- U078-WB-02: `Unit/bo_test_c2/test_U078_resolve_envelope.py::test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str`
+- U078-WB-03: `Unit/bo_test_c2/test_U078_resolve_envelope.py::test_resolve_envelope_with_event_custom_smtp_and_reply_to_list`
+- U078-WB-04: `Unit/bo_test_c2/test_U078_resolve_envelope.py::test_resolve_envelope_without_event`
 
 ## 5. Chạy lại
 

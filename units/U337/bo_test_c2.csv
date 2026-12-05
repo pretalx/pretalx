@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U337-WB-01,U337,TableFilter.template_name,test_U337_TableFilter_template_name.py,test_table_filter_template_name_by_control[multi-common/tables/controls/widget.html],self.control == RANGE = Sai,control='multi',expected='common/tables/controls/widget.html' | assert table_filter.template_name == expected,Pass
+U337-WB-02,U337,TableFilter.template_name,test_U337_TableFilter_template_name.py,test_table_filter_template_name_by_control[range-common/tables/controls/range.html],self.control == RANGE = Đúng,control='range',expected='common/tables/controls/range.html' | assert table_filter.template_name == expected,Pass

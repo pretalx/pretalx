@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 14 − 10 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 4 |
-| File test | [`test_api_serializers_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_speaker_units.py) |
+| File test | [`test_U179_SpeakerOrgaSerializer___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -64,12 +64,12 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L117→L118 (Đúng) | U179-WB-02, U179-WB-03, U179-WB-01 |
+| 1 | L117→L118 (Đúng) | U179-WB-03, U179-WB-01, U179-WB-02 |
 | 2 | L117→thoát hàm (Sai) | U179-WB-04 |
-| 3 | L118→L119 (lặp) | U179-WB-02, U179-WB-03, U179-WB-01 |
-| 4 | L118→thoát hàm (thoát vòng lặp) | U179-WB-02, U179-WB-03, U179-WB-01 |
-| 5 | L119→L120 (Đúng) | U179-WB-02, U179-WB-03, U179-WB-01 |
-| 6 | L119→L121 (Sai) | U179-WB-02, U179-WB-03, U179-WB-01 |
+| 3 | L118→L119 (lặp) | U179-WB-03, U179-WB-01, U179-WB-02 |
+| 4 | L118→thoát hàm (thoát vòng lặp) | U179-WB-03, U179-WB-01, U179-WB-02 |
+| 5 | L119→L120 (Đúng) | U179-WB-03, U179-WB-01, U179-WB-02 |
+| 6 | L119→L121 (Sai) | U179-WB-03, U179-WB-01, U179-WB-02 |
 | 7 | L121→L122 (Đúng) | U179-WB-02 |
 | 8 | L121→L123 (Sai) | U179-WB-03, U179-WB-01 |
 | 9 | L123→L118 (Sai) | U179-WB-01 |
@@ -86,10 +86,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U179-WB-01: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-False-True-False]`
-- U179-WB-02: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_configures_cfp_fields[False-False-False-None]`
-- U179-WB-03: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-True-True-True]`
-- U179-WB-04: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_orga_serializer_init_without_event_keeps_availabilities`
+- U179-WB-01: `Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-False-True-False]`
+- U179-WB-02: `Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_configures_cfp_fields[False-False-False-None]`
+- U179-WB-03: `Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_configures_cfp_fields[True-True-True-True]`
+- U179-WB-04: `Unit/bo_test_c2/test_U179_SpeakerOrgaSerializer___init.py::test_speaker_orga_serializer_init_without_event_keeps_availabilities`
 
 ## 5. Chạy lại
 

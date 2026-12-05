@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_api_filters_ordering_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_filters_ordering_units.py) |
+| File test | [`test_U226_TiebreakerOrderingFilter_get_ordering.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U226_TiebreakerOrderingFilter_get_ordering.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -60,8 +60,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U226-WB-01: `Unit/whitebox/test_api_filters_ordering_units.py::test_tiebreaker_ordering_filter_get_ordering[None-id-id-expected0]`
-- U226-WB-02: `Unit/whitebox/test_api_filters_ordering_units.py::test_tiebreaker_ordering_filter_get_ordering[super_ordering2-id-id-expected2]`
+- U226-WB-01: `Unit/bo_test_c2/test_U226_TiebreakerOrderingFilter_get_ordering.py::test_tiebreaker_ordering_filter_get_ordering[None-id-id-expected0]`
+- U226-WB-02: `Unit/bo_test_c2/test_U226_TiebreakerOrderingFilter_get_ordering.py::test_tiebreaker_ordering_filter_get_ordering[super_ordering2-id-id-expected2]`
 
 ## 5. Chạy lại
 

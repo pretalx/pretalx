@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_forms_review_units.py::test_review_assign_import_form_clean_import_file_rejects_invalid_json[bad_file0]'
+    'Unit/bo_test_c2/test_U357_ReviewAssignImportForm_clean_import_file.py::test_review_assign_import_form_clean_import_file_rejects_invalid_json[bad_file0]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U357 $data
 } finally {
     Pop-Location

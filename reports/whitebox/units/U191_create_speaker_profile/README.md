@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_domain_profile_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_domain_profile_units.py) |
+| File test | [`test_U191_create_speaker_profile.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U191_create_speaker_profile.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -73,8 +73,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U191-WB-01: `Unit/whitebox/test_person_domain_profile_units.py::test_create_speaker_profile_requires_email_or_name`
-- U191-WB-02: `Unit/whitebox/test_person_domain_profile_units.py::test_create_speaker_profile_saves_and_logs`
+- U191-WB-01: `Unit/bo_test_c2/test_U191_create_speaker_profile.py::test_create_speaker_profile_requires_email_or_name`
+- U191-WB-02: `Unit/bo_test_c2/test_U191_create_speaker_profile.py::test_create_speaker_profile_saves_and_logs`
 
 ## 5. Chạy lại
 

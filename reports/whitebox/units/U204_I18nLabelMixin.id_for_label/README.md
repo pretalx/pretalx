@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_forms_widgets_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py) |
+| File test | [`test_U204_I18nLabelMixin_id_for_label.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U204_I18nLabelMixin_id_for_label.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -64,8 +64,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U204-WB-01: `Unit/whitebox/test_common_forms_widgets_units.py::test_i18n_label_mixin_id_for_label[locales0-enabled_locales0-id_title-]`
-- U204-WB-02: `Unit/whitebox/test_common_forms_widgets_units.py::test_i18n_label_mixin_id_for_label[locales3-enabled_locales3-id_title-id_title_1]`
+- U204-WB-01: `Unit/bo_test_c2/test_U204_I18nLabelMixin_id_for_label.py::test_i18n_label_mixin_id_for_label[locales0-enabled_locales0-id_title-]`
+- U204-WB-02: `Unit/bo_test_c2/test_U204_I18nLabelMixin_id_for_label.py::test_i18n_label_mixin_id_for_label[locales3-enabled_locales3-id_title-id_title_1]`
 
 ## 5. Chạy lại
 

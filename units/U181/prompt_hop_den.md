@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `FeedbackViewSet.get_queryset`
 - Lô phân hệ: `api_schedule`
 - Tệp nguồn: `src/pretalx/api/views/feedback.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_feedback.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U181_FeedbackViewSet_get_queryset.py`
 
 ```markdown
 ### U181 `FeedbackViewSet.get_queryset`
@@ -110,7 +110,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U181-BB-01` | `FeedbackViewSet.get_queryset` | `src/pretalx/api/views/feedback.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_feedback.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U181_FeedbackViewSet_get_queryset.py`.
 
 ---
 

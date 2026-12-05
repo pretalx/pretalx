@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 10 + 1 = 11 (= E − N + 2 = 35 − 26 + 2) |
 | Nhánh C2 | 20/20 |
 | Số test case | 4 |
-| File test | [`test_orga_views_typeahead_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_typeahead_units.py) |
+| File test | [`test_U015_nav_typeahead.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U015_nav_typeahead.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -234,25 +234,25 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L104→L105 (Đúng) | U015-WB-03 |
-| 2 | L104→L118 (Sai) | U015-WB-02, U015-WB-04, U015-WB-01 |
+| 2 | L104→L118 (Sai) | U015-WB-02, U015-WB-01, U015-WB-04 |
 | 3 | L106→L107 (lặp) | U015-WB-03 |
 | 4 | L106→L110 (thoát vòng lặp) | U015-WB-03 |
-| 5 | L129→L130 (Đúng) | U015-WB-04, U015-WB-01 |
+| 5 | L129→L130 (Đúng) | U015-WB-01, U015-WB-04 |
 | 6 | L129→L134 (Sai) | U015-WB-02 |
-| 7 | L136→L137 (Đúng) | U015-WB-04, U015-WB-01 |
+| 7 | L136→L137 (Đúng) | U015-WB-01, U015-WB-04 |
 | 8 | L136→L139 (Sai) | U015-WB-02 |
-| 9 | L141→L146 (Đúng) | U015-WB-04, U015-WB-01 |
+| 9 | L141→L146 (Đúng) | U015-WB-01, U015-WB-04 |
 | 10 | L141→L184 (Sai) | U015-WB-02 |
 | 11 | L149→L150 (Đúng) | U015-WB-01 |
 | 12 | L149→L164 (Sai) | U015-WB-04 |
 | 13 | L185→L186 (Đúng) | U015-WB-01 |
 | 14 | L185→L192 (Sai) | U015-WB-02, U015-WB-04 |
-| 15 | L206→L207 (Đúng) | U015-WB-04, U015-WB-01 |
+| 15 | L206→L207 (Đúng) | U015-WB-01, U015-WB-04 |
 | 16 | L206→L212 (Sai) | U015-WB-02 |
 | 17 | L208→L209 (Đúng) | U015-WB-01 |
 | 18 | L208→L210 (Sai) | U015-WB-04 |
-| 19 | L213→L214 (lặp) | U015-WB-04, U015-WB-01 |
-| 20 | L213→L216 (thoát vòng lặp) | U015-WB-02, U015-WB-04, U015-WB-01 |
+| 19 | L213→L214 (lặp) | U015-WB-01, U015-WB-04 |
+| 20 | L213→L216 (thoát vòng lặp) | U015-WB-02, U015-WB-01, U015-WB-04 |
 
 ## 4. Test case
 
@@ -265,10 +265,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U015-WB-01: `Unit/whitebox/test_orga_views_typeahead_units.py::test_nav_typeahead_long_query_admin_with_matching_user_and_organiser_in_results`
-- U015-WB-02: `Unit/whitebox/test_orga_views_typeahead_units.py::test_nav_typeahead_short_query_non_admin_invalid_page`
-- U015-WB-03: `Unit/whitebox/test_orga_views_typeahead_units.py::test_nav_typeahead_empty_query_with_more_than_five_events`
-- U015-WB-04: `Unit/whitebox/test_orga_views_typeahead_units.py::test_nav_typeahead_long_query_no_submission_events_and_organiser_not_in_results`
+- U015-WB-01: `Unit/bo_test_c2/test_U015_nav_typeahead.py::test_nav_typeahead_long_query_admin_with_matching_user_and_organiser_in_results`
+- U015-WB-02: `Unit/bo_test_c2/test_U015_nav_typeahead.py::test_nav_typeahead_short_query_non_admin_invalid_page`
+- U015-WB-03: `Unit/bo_test_c2/test_U015_nav_typeahead.py::test_nav_typeahead_empty_query_with_more_than_five_events`
+- U015-WB-04: `Unit/bo_test_c2/test_U015_nav_typeahead.py::test_nav_typeahead_long_query_no_submission_events_and_organiser_not_in_results`
 
 ## 5. Chạy lại
 

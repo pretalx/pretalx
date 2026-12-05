@@ -38,9 +38,11 @@
     "serializer.to_representation"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_api_serializers_submission_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U180_SubmissionSerializer_get_tags.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U180_SubmissionSerializer_get_tags.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U180_SubmissionSerializer_get_tags.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U180_SubmissionSerializer_get_tags.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U180_SubmissionSerializer.get_tags"
 }

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U283-BB-04,U283,can_change_any_organiser_settings,src/pretalx/event/rules.py,Biên,teams: 0,admin=False; không team,"user, obj",False,Đúng như kết quả mong đợi,Pass

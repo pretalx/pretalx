@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U272-WB-01,U272,Command.build_room,test_U272_Command_build_room.py,test_build_room_splits_camel_case_color_and_creates_room,"for clr in re.split(r""([A-Z][a-z]*\d*)"", self.fak… = lặp; for clr in re.split(r""([A-Z][a-z]*\d*)"", self.fak… = thoát; clr = Sai; clr = Đúng",Kịch bản dựng trong test: splits camel case color and creates room,"assert room.name == ""Dark Blue2 Room""; assert room.position == 4; assert room.event is cmd.event; … (+1 assert)",Pass

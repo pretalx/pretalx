@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_api_serializers_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_schedule_units.py) |
+| File test | [`test_U259_TalkSlotOrgaSerializer_validate_description.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U259_TalkSlotOrgaSerializer_validate_description.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U259-WB-01: `Unit/whitebox/test_api_serializers_schedule_units.py::test_talk_slot_orga_serializer_validate_description_allows_break_slot[None]`
-- U259-WB-02: `Unit/whitebox/test_api_serializers_schedule_units.py::test_talk_slot_orga_serializer_validate_description_rejects_submission_slot`
+- U259-WB-01: `Unit/bo_test_c2/test_U259_TalkSlotOrgaSerializer_validate_description.py::test_talk_slot_orga_serializer_validate_description_allows_break_slot[None]`
+- U259-WB-02: `Unit/bo_test_c2/test_U259_TalkSlotOrgaSerializer_validate_description.py::test_talk_slot_orga_serializer_validate_description_rejects_submission_slot`
 
 ## 5. Chạy lại
 

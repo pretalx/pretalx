@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U005-BB-11,U005,_deserialize_changes,src/pretalx/schedule/domain/changes.py,Biên,số item: 0 (tất cả rỗng),,"{'count':0,'action':'update','new_talks':[],'canceled_talks':[],'moved_talks':[]}","Trả về dict cùng count/action, 3 list rỗng; 0 truy vấn DB",Đúng như kết quả mong đợi,Pass

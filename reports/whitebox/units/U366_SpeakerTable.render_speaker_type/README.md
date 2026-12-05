@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_tables_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_tables_speaker_units.py) |
+| File test | [`test_U366_SpeakerTable_render_speaker_type.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U366_SpeakerTable_render_speaker_type.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -56,8 +56,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U366-WB-01: `Unit/whitebox/test_orga_tables_speaker_units.py::test_speaker_table_render_speaker_type[False-Self-managed]`
-- U366-WB-02: `Unit/whitebox/test_orga_tables_speaker_units.py::test_speaker_table_render_speaker_type[True-Managed]`
+- U366-WB-01: `Unit/bo_test_c2/test_U366_SpeakerTable_render_speaker_type.py::test_speaker_table_render_speaker_type[False-Self-managed]`
+- U366-WB-02: `Unit/bo_test_c2/test_U366_SpeakerTable_render_speaker_type.py::test_speaker_table_render_speaker_type[True-Managed]`
 
 ## 5. Chạy lại
 

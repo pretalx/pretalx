@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `SubmissionContent._formset`
 - Lô phân hệ: `orga_a`
 - Tệp nguồn: `src/pretalx/orga/views/submission.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U218_SubmissionContent__formset.py, kiemthu_tests/Unit/bo_test_bien/test_U218_SubmissionContent__formset.py, kiemthu_tests/Unit/bo_test_can_bien/test_U218_SubmissionContent__formset.py`
 
 ```markdown
 ### U218 `SubmissionContent._formset`
@@ -113,7 +113,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U218-BB-01` | `SubmissionContent._formset` | `src/pretalx/orga/views/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U218_SubmissionContent__formset.py, kiemthu_tests/Unit/bo_test_bien/test_U218_SubmissionContent__formset.py, kiemthu_tests/Unit/bo_test_can_bien/test_U218_SubmissionContent__formset.py`.
 
 ---
 

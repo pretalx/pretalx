@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 11 (= E − N + 2 = 32 − 25 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 6 |
-| File test | [`test_common_cmd_shell_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_cmd_shell_units.py) |
+| File test | [`test_U046_Command_handle.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U046_Command_handle.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -171,18 +171,18 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L60→L61 (Đúng) | U046-WB-02 |
-| 2 | L60→L63 (Sai) | U046-WB-01, U046-WB-05, U046-WB-03, U046-WB-04, U046-WB-06 |
+| 2 | L60→L63 (Sai) | U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-04, U046-WB-06 |
 | 3 | L63→L64 (Đúng) | U046-WB-02 |
-| 4 | L63→L73 (Sai) | U046-WB-01, U046-WB-05, U046-WB-03, U046-WB-04, U046-WB-06 |
+| 4 | L63→L73 (Sai) | U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-04, U046-WB-06 |
 | 5 | L69→L70 (Đúng) | U046-WB-02 |
 | 6 | L69→L73 (Sai) | U046-WB-02 |
 | 7 | L73→L74 (Đúng) | U046-WB-02 |
-| 8 | L73→L77 (Sai) | U046-WB-01, U046-WB-05, U046-WB-03, U046-WB-04, U046-WB-06 |
+| 8 | L73→L77 (Sai) | U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-04, U046-WB-06 |
 | 9 | L78→L79 (Đúng) | U046-WB-04 |
-| 10 | L78→L86 (Sai) | U046-WB-01, U046-WB-05, U046-WB-03, U046-WB-06 |
+| 10 | L78→L86 (Sai) | U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-06 |
 | 11 | L87→L88 (Đúng) | U046-WB-06 |
-| 12 | L87→L90 (Sai) | U046-WB-01, U046-WB-05, U046-WB-03 |
-| 13 | L92→L104 (Sai) | U046-WB-01, U046-WB-03 |
+| 12 | L87→L90 (Sai) | U046-WB-03, U046-WB-01, U046-WB-05 |
+| 13 | L92→L104 (Sai) | U046-WB-03, U046-WB-01 |
 | 14 | L92→L99 (Đúng) | U046-WB-05 |
 | 15 | L116→L117 (Đúng) | U046-WB-01 |
 | 16 | L116→L122 (Sai) | U046-WB-03 |
@@ -202,12 +202,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U046-WB-01: `Unit/whitebox/test_common_cmd_shell_units.py::test_handle_interactive_ipython_style_and_cleanup`
-- U046-WB-02: `Unit/whitebox/test_common_cmd_shell_units.py::test_handle_unsafe_disable_scopes_and_print_sql`
-- U046-WB-03: `Unit/whitebox/test_common_cmd_shell_units.py::test_handle_interactive_python_interface_and_missing_startup_file`
-- U046-WB-04: `Unit/whitebox/test_common_cmd_shell_units.py::test_handle_missing_event_flag_exits`
-- U046-WB-05: `Unit/whitebox/test_common_cmd_shell_units.py::test_handle_skips_startup_when_no_startup_is_true`
-- U046-WB-06: `Unit/whitebox/test_common_cmd_shell_units.py::test_handle_unknown_event_exits`
+- U046-WB-01: `Unit/bo_test_c2/test_U046_Command_handle.py::test_handle_interactive_ipython_style_and_cleanup`
+- U046-WB-02: `Unit/bo_test_c2/test_U046_Command_handle.py::test_handle_unsafe_disable_scopes_and_print_sql`
+- U046-WB-03: `Unit/bo_test_c2/test_U046_Command_handle.py::test_handle_interactive_python_interface_and_missing_startup_file`
+- U046-WB-04: `Unit/bo_test_c2/test_U046_Command_handle.py::test_handle_missing_event_flag_exits`
+- U046-WB-05: `Unit/bo_test_c2/test_U046_Command_handle.py::test_handle_skips_startup_when_no_startup_is_true`
+- U046-WB-06: `Unit/bo_test_c2/test_U046_Command_handle.py::test_handle_unknown_event_exits`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_submission_filters_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_filters_units.py) |
+| File test | [`test_U394_ResourcesFilter_filter.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U394_ResourcesFilter_filter.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -53,8 +53,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U394-WB-01: `Unit/whitebox/test_submission_filters_units.py::test_resources_filter_applies_exists_or_negated_exists[False]`
-- U394-WB-02: `Unit/whitebox/test_submission_filters_units.py::test_resources_filter_applies_exists_or_negated_exists[True]`
+- U394-WB-01: `Unit/bo_test_c2/test_U394_ResourcesFilter_filter.py::test_resources_filter_applies_exists_or_negated_exists[False]`
+- U394-WB-02: `Unit/bo_test_c2/test_U394_ResourcesFilter_filter.py::test_resources_filter_applies_exists_or_negated_exists[True]`
 
 ## 5. Chạy lại
 

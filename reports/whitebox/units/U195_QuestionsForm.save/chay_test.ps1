@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_forms_question_units.py::test_questions_form_save_uses_default_and_override_targets' `
-    'Unit/whitebox/test_submission_forms_question_units.py::test_questions_form_save_raises_when_target_missing'
+    'Unit/bo_test_c2/test_U195_QuestionsForm_save.py::test_questions_form_save_uses_default_and_override_targets' `
+    'Unit/bo_test_c2/test_U195_QuestionsForm_save.py::test_questions_form_save_raises_when_target_missing'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U195 $data
 } finally {
     Pop-Location

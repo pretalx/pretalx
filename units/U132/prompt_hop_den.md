@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `get_language_from_query`
 - Lô phân hệ: `common_views_mw`
 - Tệp nguồn: `src/pretalx/common/middleware/locale.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_views_mw/test_common_middleware_locale.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U132_get_language_from_query.py`
 
 ```markdown
 ### U132 `get_language_from_query`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U132-BB-01` | `get_language_from_query` | `src/pretalx/common/middleware/locale.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_views_mw/test_common_middleware_locale.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U132_get_language_from_query.py`.
 
 ---
 

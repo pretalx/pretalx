@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 9 − 8 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_person_domain_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_domain_user_units.py) |
+| File test | [`test_U192_shred_user.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U192_shred_user.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -89,8 +89,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U192-WB-01: `Unit/whitebox/test_person_domain_user_units.py::test_shred_user_deletes_actions_files_review_answers_feedback_and_user`
-- U192-WB-02: `Unit/whitebox/test_person_domain_user_units.py::test_shred_user_raises_when_user_has_linked_records[False-False-False-True]`
+- U192-WB-01: `Unit/bo_test_c2/test_U192_shred_user.py::test_shred_user_deletes_actions_files_review_answers_feedback_and_user`
+- U192-WB-02: `Unit/bo_test_c2/test_U192_shred_user.py::test_shred_user_raises_when_user_has_linked_records[False-False-False-True]`
 
 ## 5. Chạy lại
 

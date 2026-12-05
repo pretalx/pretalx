@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 9 − 8 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 1 |
-| File test | [`test_agenda_talk_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_agenda_talk_units.py) |
+| File test | [`test_U008_SubmissionContent_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -74,11 +74,11 @@ flowchart TD
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
-| U276-WB-01 | Kịch bản dựng trong test: signup mixin dispatch redirects anonymous user | assert response.status_code == 302; assert response["Location"] == "/login/?next=/event/talk/ABC/#signup"; assert calls == [(event, "/event/talk/ABC/", "signup")] | L109→L110 (Đúng); L109→L111 (Sai); L111→L112 (Đúng); L111→L113 (Sai) | Pass |
+| U276-WB-01 | Kịch bản dựng trong test: submission content form valid create with scheduling and speaker mail error | assert response.status_code == 302; assert response.url == "/orga/submissions/SUB1/"; assert wip_calls == [(form.instance, {"room": 1})]; … (+2 assert) | L109→L110 (Đúng); L109→L111 (Sai); L111→L112 (Đúng); L111→L113 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U276-WB-01: `Unit/whitebox/test_agenda_talk_units.py::test_signup_mixin_dispatch_redirects_anonymous_user`
+- U276-WB-01: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_create_with_scheduling_and_speaker_mail_error`
 
 ## 5. Chạy lại
 

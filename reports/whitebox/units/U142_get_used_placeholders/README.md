@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_mail_domain_placeholders_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_placeholders_units.py) |
+| File test | [`test_U142_get_used_placeholders.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U142_get_used_placeholders.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -76,11 +76,11 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L373→L374 (Đúng) | U142-WB-02 |
-| 2 | L373→L375 (Sai) | U142-WB-03, U142-WB-01 |
+| 2 | L373→L375 (Sai) | U142-WB-01, U142-WB-03 |
 | 3 | L375→L376 (Đúng) | U142-WB-01 |
-| 4 | L375→L377 (Sai) | U142-WB-03, U142-WB-01 |
+| 4 | L375→L377 (Sai) | U142-WB-01, U142-WB-03 |
 | 5 | L377→L378 (Đúng) | U142-WB-01 |
-| 6 | L377→L379 (Sai) | U142-WB-03, U142-WB-01 |
+| 6 | L377→L379 (Sai) | U142-WB-01, U142-WB-03 |
 | 7 | L379→L380 (Đúng) | U142-WB-01 |
 | 8 | L379→L384 (Sai) | U142-WB-03 |
 | 9 | L381→L382 (lặp) | U142-WB-01 |
@@ -90,15 +90,15 @@ flowchart TD
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
-| U142-WB-01 | text=namespace(data={'en': 'Hi {a}', 'de': 'Hallo {b}'}) | expected={'a', 'b'} ¦ assert get_used_placeholders(text) == expected | L373→L375 (Sai); L375→L376 (Đúng); L375→L377 (Sai); L377→L378 (Đúng); L377→L379 (Sai); L379→L380 (Đúng); L381→L382 (lặp); L381→L383 (thoát vòng lặp) | Pass |
+| U142-WB-01 | text=namespace(data={'en': 'Hi {a}', 'de': 'Hallo {b}'}) | expected={'b', 'a'} ¦ assert get_used_placeholders(text) == expected | L373→L375 (Sai); L375→L376 (Đúng); L375→L377 (Sai); L377→L378 (Đúng); L377→L379 (Sai); L379→L380 (Đúng); L381→L382 (lặp); L381→L383 (thoát vòng lặp) | Pass |
 | U142-WB-02 | text='' | expected=set() ¦ assert get_used_placeholders(text) == expected | L373→L374 (Đúng) | Pass |
 | U142-WB-03 | text=12345 | expected=set() ¦ assert get_used_placeholders(text) == expected | L373→L375 (Sai); L375→L377 (Sai); L377→L379 (Sai); L379→L384 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U142-WB-01: `Unit/whitebox/test_mail_domain_placeholders_units.py::test_get_used_placeholders[text5-expected5]`
-- U142-WB-02: `Unit/whitebox/test_mail_domain_placeholders_units.py::test_get_used_placeholders[-expected1]`
-- U142-WB-03: `Unit/whitebox/test_mail_domain_placeholders_units.py::test_get_used_placeholders[12345-expected7]`
+- U142-WB-01: `Unit/bo_test_c2/test_U142_get_used_placeholders.py::test_get_used_placeholders[text5-expected5]`
+- U142-WB-02: `Unit/bo_test_c2/test_U142_get_used_placeholders.py::test_get_used_placeholders[-expected1]`
+- U142-WB-03: `Unit/bo_test_c2/test_U142_get_used_placeholders.py::test_get_used_placeholders[12345-expected7]`
 
 ## 5. Chạy lại
 

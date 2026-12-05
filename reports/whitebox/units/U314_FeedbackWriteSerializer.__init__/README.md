@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_api_serializers_feedback_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_feedback_units.py) |
+| File test | [`test_U314_FeedbackWriteSerializer___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U314_FeedbackWriteSerializer___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -55,8 +55,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U314-WB-01: `Unit/whitebox/test_api_serializers_feedback_units.py::test_feedback_write_serializer_init_with_event_sets_querysets`
-- U314-WB-02: `Unit/whitebox/test_api_serializers_feedback_units.py::test_feedback_write_serializer_init_without_event_keeps_empty_querysets`
+- U314-WB-01: `Unit/bo_test_c2/test_U314_FeedbackWriteSerializer___init.py::test_feedback_write_serializer_init_with_event_sets_querysets`
+- U314-WB-02: `Unit/bo_test_c2/test_U314_FeedbackWriteSerializer___init.py::test_feedback_write_serializer_init_without_event_keeps_empty_querysets`
 
 ## 5. Chạy lại
 

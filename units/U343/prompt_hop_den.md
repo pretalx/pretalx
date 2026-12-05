@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `CreateOrUpdateView.get_log_action`
 - Lô phân hệ: `common_views_mw`
 - Tệp nguồn: `src/pretalx/common/views/generic.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_generic.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U343_CreateOrUpdateView_get_log_action.py`
 
 ```markdown
 ### U343 `CreateOrUpdateView.get_log_action`
@@ -107,7 +107,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U343-BB-01` | `CreateOrUpdateView.get_log_action` | `src/pretalx/common/views/generic.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_generic.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U343_CreateOrUpdateView_get_log_action.py`.
 
 ---
 

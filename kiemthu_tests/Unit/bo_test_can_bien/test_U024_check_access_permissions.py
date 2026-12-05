@@ -1,0 +1,43 @@
+# U024 (check_access_permissions) — Bộ test Cận biên
+import pytest
+from django.core.exceptions import ValidationError
+from pretalx.event.validators.organiser import check_access_permissions
+from tests.factories import EventFactory, TeamFactory, UserFactory
+from tests.factories import EventFactory, OrganiserFactory, UserFactory
+
+
+@pytest.fixture
+def organiser(db):
+    return OrganiserFactory()
+
+@pytest.fixture
+def event(organiser):
+    return EventFactory(organiser=organiser, name="Conf")
+
+@pytest.fixture
+def user(db):
+    return UserFactory()
+
+
+FULL = dict(all_events=True, can_change_teams=True, can_create_events=True,
+            can_change_organiser_settings=True, can_change_event_settings=True)
+
+MSG_TEAMS = "There must be at least one team with the permission to change teams"
+
+def _team(organiser, members=1, limit_events=(), **flags):
+    team = TeamFactory(organiser=organiser, **{**FULL, **flags})
+    for _ in range(members):
+        team.members.add(UserFactory())
+    team.limit_events.set(limit_events)
+    return team
+
+pytestmark = pytest.mark.django_db
+
+
+def test_U024_BB_09(organiser):
+    e1 = EventFactory(organiser=organiser, name="E1")
+    EventFactory(organiser=organiser, name="E2")
+    _team(organiser, all_events=False, limit_events=[e1])
+    with pytest.raises(ValidationError) as exc:
+        check_access_permissions(organiser)
+    assert "E2" in exc.value.messages[0]

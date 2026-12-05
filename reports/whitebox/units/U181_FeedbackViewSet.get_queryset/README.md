@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_api_views_feedback_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_feedback_units.py) |
+| File test | [`test_U181_FeedbackViewSet_get_queryset.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U181_FeedbackViewSet_get_queryset.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -76,7 +76,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L73→L74 (Đúng) | U181-WB-03 |
-| 2 | L73→L76 (Sai) | U181-WB-01, U181-WB-02 |
+| 2 | L73→L76 (Sai) | U181-WB-02, U181-WB-01 |
 | 3 | L79→L80 (Đúng) | U181-WB-01 |
 | 4 | L79→L81 (Sai) | U181-WB-02 |
 | 5 | L81→L82 (Đúng) | U181-WB-01 |
@@ -94,9 +94,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U181-WB-01: `Unit/whitebox/test_api_views_feedback_units.py::test_feedback_get_queryset_with_all_expands`
-- U181-WB-02: `Unit/whitebox/test_api_views_feedback_units.py::test_feedback_get_queryset_without_expands`
-- U181-WB-03: `Unit/whitebox/test_api_views_feedback_units.py::test_feedback_get_queryset_returns_none_for_anonymous_user`
+- U181-WB-01: `Unit/bo_test_c2/test_U181_FeedbackViewSet_get_queryset.py::test_feedback_get_queryset_with_all_expands`
+- U181-WB-02: `Unit/bo_test_c2/test_U181_FeedbackViewSet_get_queryset.py::test_feedback_get_queryset_without_expands`
+- U181-WB-03: `Unit/bo_test_c2/test_U181_FeedbackViewSet_get_queryset.py::test_feedback_get_queryset_returns_none_for_anonymous_user`
 
 ## 5. Chạy lại
 

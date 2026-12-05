@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U192-BB-07,U192,shred_user,src/pretalx/person/domain/user.py,Cận biên,user có submission/teams/answers: P1; answers trong review của user: P2 (cận biên review answers=1),"user là reviewer cũ (không team), review có 1 answer file",shred_user(user),Answer bị xóa (skip_log=True) kèm file; Feedback speaker__user xóa; user xóa,Đúng như kết quả mong đợi,Pass

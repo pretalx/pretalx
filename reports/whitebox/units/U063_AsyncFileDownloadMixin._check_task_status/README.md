@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 24 − 18 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 4 |
-| File test | [`test_common_views_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py) |
+| File test | [`test_U063_AsyncFileDownloadMixin__check_task_status.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U063_AsyncFileDownloadMixin__check_task_status.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -116,9 +116,9 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L593→L594 (Đúng) | U063-WB-02, U063-WB-04, U063-WB-01 |
-| 2 | L593→L605 (Sai) | U063-WB-03, U063-WB-01 |
-| 3 | L594→L595 (Đúng) | U063-WB-04, U063-WB-01 |
+| 1 | L593→L594 (Đúng) | U063-WB-02, U063-WB-01, U063-WB-04 |
+| 2 | L593→L605 (Sai) | U063-WB-01, U063-WB-03 |
+| 3 | L594→L595 (Đúng) | U063-WB-01, U063-WB-04 |
 | 4 | L594→L599 (Sai) | U063-WB-02 |
 | 5 | L607→L608 (Đúng) | U063-WB-02, U063-WB-03, U063-WB-04 |
 | 6 | L607→L624 (Sai) | U063-WB-01 |
@@ -138,14 +138,14 @@ flowchart TD
 | U063-WB-01 | Kịch bản dựng trong test: non htmx branches | assert view._check_task_status(request, "t1").content == b"file-ok"; assert resp_err.status_code == 302; assert resp_err.url == "/error-redirect/"; … (+2 assert) | L593→L594 (Đúng); L593→L605 (Sai); L594→L595 (Đúng); L607→L624 (Sai); L624→L625 (Đúng); L624→L630 (Sai); L625→L626 (Đúng); L625→L627 (Sai) | Pass |
 | U063-WB-02 | ready=True; successful=True; task_result=None; cf_result=None; cf_error=None | expected_tpl='orga/includes/async_download.html#error' ¦ assert response.status_code == 200; assert rendered[0][0] == expected_tpl | L593→L594 (Đúng); L594→L599 (Sai); L607→L608 (Đúng); L608→L609 (Đúng); L609→L616 (Sai) | Pass |
 | U063-WB-03 | ready=False; successful=False; task_result=None; cf_result=None; cf_error=None | expected_tpl='orga/includes/async_download.html#waiting-spinner' ¦ assert response.status_code == 200; assert rendered[0][0] == expected_tpl | L593→L605 (Sai); L607→L608 (Đúng); L608→L620 (Sai) | Pass |
-| U063-WB-04 | ready=True; successful=True; task_result='cf-1'; cf_result=namespace(file=True, allowed_for_session=<function <lambda> at 0x000001898A1830…; cf_error=None | expected_tpl='orga/includes/async_download.html#success' ¦ assert response.status_code == 200; assert rendered[0][0] == expected_tpl | L593→L594 (Đúng); L594→L595 (Đúng); L607→L608 (Đúng); L608→L609 (Đúng); L609→L610 (Đúng) | Pass |
+| U063-WB-04 | ready=True; successful=True; task_result='cf-1'; cf_result=namespace(file=True, allowed_for_session=<function <lambda> at 0x000002592FE4F2…; cf_error=None | expected_tpl='orga/includes/async_download.html#success' ¦ assert response.status_code == 200; assert rendered[0][0] == expected_tpl | L593→L594 (Đúng); L594→L595 (Đúng); L607→L608 (Đúng); L608→L609 (Đúng); L609→L610 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U063-WB-01: `Unit/whitebox/test_common_views_mixins_units.py::test_check_task_status_non_htmx_branches`
-- U063-WB-02: `Unit/whitebox/test_common_views_mixins_units.py::test_check_task_status_htmx_branches[True-True-None-None-None-orga/includes/async_download.html#error]`
-- U063-WB-03: `Unit/whitebox/test_common_views_mixins_units.py::test_check_task_status_htmx_branches[False-False-None-None-None-orga/includes/async_download.html#waiting-spinner]`
-- U063-WB-04: `Unit/whitebox/test_common_views_mixins_units.py::test_check_task_status_htmx_branches[True-True-cf-1-cf_result0-None-orga/includes/async_download.html#success]`
+- U063-WB-01: `Unit/bo_test_c2/test_U063_AsyncFileDownloadMixin__check_task_status.py::test_check_task_status_non_htmx_branches`
+- U063-WB-02: `Unit/bo_test_c2/test_U063_AsyncFileDownloadMixin__check_task_status.py::test_check_task_status_htmx_branches[True-True-None-None-None-orga/includes/async_download.html#error]`
+- U063-WB-03: `Unit/bo_test_c2/test_U063_AsyncFileDownloadMixin__check_task_status.py::test_check_task_status_htmx_branches[False-False-None-None-None-orga/includes/async_download.html#waiting-spinner]`
+- U063-WB-04: `Unit/bo_test_c2/test_U063_AsyncFileDownloadMixin__check_task_status.py::test_check_task_status_htmx_branches[True-True-cf-1-cf_result0-None-orga/includes/async_download.html#success]`
 
 ## 5. Chạy lại
 

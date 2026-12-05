@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tasks_units.py::test_task_process_image_logs_processing_errors[OSError]' `
-    'Unit/whitebox/test_common_tasks_units.py::test_task_process_image_returns_when_image_missing_or_name_mismatch'
+    'Unit/bo_test_c2/test_U210_task_process_image.py::test_task_process_image_logs_processing_errors[OSError]' `
+    'Unit/bo_test_c2/test_U210_task_process_image.py::test_task_process_image_returns_when_image_missing_or_name_mismatch'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U210 $data
 } finally {
     Pop-Location

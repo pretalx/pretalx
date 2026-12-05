@@ -50,9 +50,11 @@
   "environment_dependencies": [
     "Ngôn ngữ / chuỗi dịch (translation)"
   ],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_forms_review_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U166_ReviewAssignmentForm___init.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U166_ReviewAssignmentForm___init.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U166_ReviewAssignmentForm___init.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U166_ReviewAssignmentForm___init.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U166_ReviewAssignmentForm.__init__"
 }

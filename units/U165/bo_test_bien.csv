@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U165-BB-09,U165,custom_domain_points_to_site,src/pretalx/event/validators/event.py,Biên,khớp: P2 / giao = 1,"_resolve_host(SITE_HOST)=('a',{'1.2.3.4','5.6.7.8'})","custom_resolution=('b',{'1.2.3.4'})",True,Đúng như kết quả mong đợi,Pass

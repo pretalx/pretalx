@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 13 − 10 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_common_forms_widgets_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py) |
+| File test | [`test_U115_EnhancedSelectMixin_create_option.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U115_EnhancedSelectMixin_create_option.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -85,14 +85,14 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U115-WB-01 | Kịch bản dựng trong test: enhanced select mixin create option with instance fields | assert opt_both["attrs"]["data-description"] == "Desc"; assert opt_both["attrs"]["data-color"] == "#fff"; assert "data-description" not in opt_empty["attrs"]; … (+3 assert) | L317→L318 (Đúng); L318→L321 (Đúng); L318→L322 (Sai); L322→L325 (Đúng); L322→L328 (Sai) | Pass |
-| U115-WB-02 | value=''; color_field=<function <lambda> at 0x0000018989F485E0> | expected_color='c-' ¦ assert "data-color" not in option["attrs"]; assert option["attrs"]["data-color"] == expected_color | L317→L326 (Sai); L326→L327 (Đúng) | Pass |
+| U115-WB-02 | value=''; color_field=<function <lambda> at 0x00000259304CE660> | expected_color='c-' ¦ assert "data-color" not in option["attrs"]; assert option["attrs"]["data-color"] == expected_color | L317→L326 (Sai); L326→L327 (Đúng) | Pass |
 | U115-WB-03 | value='plain'; color_field='color_attr' | expected_color=None ¦ assert "data-color" not in option["attrs"]; assert option["attrs"]["data-color"] == expected_color | L317→L326 (Sai); L326→L328 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U115-WB-01: `Unit/whitebox/test_common_forms_widgets_units.py::test_enhanced_select_mixin_create_option_with_instance_fields`
-- U115-WB-02: `Unit/whitebox/test_common_forms_widgets_units.py::test_enhanced_select_mixin_create_option_without_instance[-<lambda>-c-]`
-- U115-WB-03: `Unit/whitebox/test_common_forms_widgets_units.py::test_enhanced_select_mixin_create_option_without_instance[plain-color_attr-None]`
+- U115-WB-01: `Unit/bo_test_c2/test_U115_EnhancedSelectMixin_create_option.py::test_enhanced_select_mixin_create_option_with_instance_fields`
+- U115-WB-02: `Unit/bo_test_c2/test_U115_EnhancedSelectMixin_create_option.py::test_enhanced_select_mixin_create_option_without_instance[-<lambda>-c-]`
+- U115-WB-03: `Unit/bo_test_c2/test_U115_EnhancedSelectMixin_create_option.py::test_enhanced_select_mixin_create_option_without_instance[plain-color_attr-None]`
 
 ## 5. Chạy lại
 

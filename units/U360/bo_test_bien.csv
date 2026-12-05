@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U360-BB-05,U360,add_html_below_session_pages,src/pretalx/orga/receivers.py,Biên,độ dài: 1,texts={'agenda_session_below':'a'},"add_html_below_session_pages(sender=event, request=req, submission=s)","Trả về rich_text('a') (vd '<p>a</p>'), khác ''",Đúng như kết quả mong đợi,Pass

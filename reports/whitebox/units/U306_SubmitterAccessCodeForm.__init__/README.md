@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_submission_forms_access_code_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_forms_access_code_units.py) |
+| File test | [`test_U306_SubmitterAccessCodeForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U306_SubmitterAccessCodeForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -73,8 +73,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U306-WB-01: `Unit/whitebox/test_submission_forms_access_code_units.py::test_submitter_access_code_form_init_with_instance_preserves_initial`
-- U306-WB-02: `Unit/whitebox/test_submission_forms_access_code_units.py::test_submitter_access_code_form_init_without_instance_generates_code[True]`
+- U306-WB-01: `Unit/bo_test_c2/test_U306_SubmitterAccessCodeForm___init.py::test_submitter_access_code_form_init_with_instance_preserves_initial`
+- U306-WB-02: `Unit/bo_test_c2/test_U306_SubmitterAccessCodeForm___init.py::test_submitter_access_code_form_init_without_instance_generates_code[True]`
 
 ## 5. Chạy lại
 

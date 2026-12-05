@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_submission_models_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_models_cfp_units.py) |
+| File test | [`test_U396_CfP_tag_limits.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U396_CfP_tag_limits.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -52,8 +52,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U396-WB-01: `Unit/whitebox/test_submission_models_cfp_units.py::test_cfp_tag_limits_falls_back_to_default_fields`
-- U396-WB-02: `Unit/whitebox/test_submission_models_cfp_units.py::test_cfp_tag_limits_uses_configured_tags_field`
+- U396-WB-01: `Unit/bo_test_c2/test_U396_CfP_tag_limits.py::test_cfp_tag_limits_falls_back_to_default_fields`
+- U396-WB-02: `Unit/bo_test_c2/test_U396_CfP_tag_limits.py::test_cfp_tag_limits_uses_configured_tags_field`
 
 ## 5. Chạy lại
 

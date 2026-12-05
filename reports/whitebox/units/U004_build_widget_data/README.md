@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 10 + 1 = 11 (= E − N + 2 = 33 − 24 + 2) |
 | Nhánh C2 | 20/20 |
 | Số test case | 2 |
-| File test | [`test_schedule_widget_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_widget_units.py) |
+| File test | [`test_U004_build_widget_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U004_build_widget_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -230,14 +230,14 @@ flowchart TD
 | 4 | L21→L23 (Sai) | U004-WB-02 |
 | 5 | L35→L36 (Đúng) | U004-WB-01 |
 | 6 | L35→L37 (Sai) | U004-WB-02 |
-| 7 | L52→L53 (lặp) | U004-WB-01, U004-WB-02 |
-| 8 | L52→L98 (thoát vòng lặp) | U004-WB-01, U004-WB-02 |
+| 7 | L52→L53 (lặp) | U004-WB-02, U004-WB-01 |
+| 8 | L52→L98 (thoát vòng lặp) | U004-WB-02, U004-WB-01 |
 | 9 | L53→L54 (Đúng) | U004-WB-01 |
-| 10 | L53→L55 (Sai) | U004-WB-01, U004-WB-02 |
-| 11 | L55→L56 (Đúng) | U004-WB-01, U004-WB-02 |
+| 10 | L53→L55 (Sai) | U004-WB-02, U004-WB-01 |
+| 11 | L55→L56 (Đúng) | U004-WB-02, U004-WB-01 |
 | 12 | L55→L88 (Sai) | U004-WB-01 |
 | 13 | L56→L57 (Đúng) | U004-WB-01 |
-| 14 | L56→L58 (Sai) | U004-WB-01, U004-WB-02 |
+| 14 | L56→L58 (Sai) | U004-WB-02, U004-WB-01 |
 | 15 | L80→L81 (Đúng) | U004-WB-01 |
 | 16 | L80→L82 (Sai) | U004-WB-02 |
 | 17 | L82→L83 (Đúng) | U004-WB-01 |
@@ -254,8 +254,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U004-WB-01: `Unit/whitebox/test_schedule_widget_units.py::test_build_widget_data_full_branches`
-- U004-WB-02: `Unit/whitebox/test_schedule_widget_units.py::test_build_widget_data_defaults_and_no_avatar`
+- U004-WB-01: `Unit/bo_test_c2/test_U004_build_widget_data.py::test_build_widget_data_full_branches`
+- U004-WB-02: `Unit/bo_test_c2/test_U004_build_widget_data.py::test_build_widget_data_defaults_and_no_avatar`
 
 ## 5. Chạy lại
 

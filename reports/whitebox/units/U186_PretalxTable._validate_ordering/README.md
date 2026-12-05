@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 1 |
-| File test | [`test_common_tables_table_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py) |
+| File test | [`test_U186_PretalxTable__validate_ordering.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U186_PretalxTable__validate_ordering.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -77,7 +77,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U186-WB-01: `Unit/whitebox/test_common_tables_table_units.py::test_pretalx_table_validate_ordering_branches`
+- U186-WB-01: `Unit/bo_test_c2/test_U186_PretalxTable__validate_ordering.py::test_pretalx_table_validate_ordering_branches`
 
 ## 5. Chạy lại
 

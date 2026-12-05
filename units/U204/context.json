@@ -28,11 +28,11 @@
     "next"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_forms_widgets.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_forms_widgets_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U204_I18nLabelMixin_id_for_label.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U204_I18nLabelMixin_id_for_label.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U204_I18nLabelMixin_id_for_label.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U204_I18nLabelMixin_id_for_label.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U204_I18nLabelMixin.id_for_label"
 }

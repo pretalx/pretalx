@@ -1,4 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U223-WB-01,U223,validate_unique_track_name,test_submission_validators_track_units.py,test_validate_unique_track_name_allows_distinct_sibling_names,L14→L16 (Sai); L18→thoát hàm (Sai),Kịch bản dựng trong test: allows distinct sibling names,assert siblings.excluded_pk == 5,Pass
-U223-WB-02,U223,validate_unique_track_name,test_submission_validators_track_units.py,test_validate_unique_track_name_rejects_duplicate_name,L14→L16 (Sai); L18→L19 (Đúng),Kịch bản dựng trong test: rejects duplicate name,"assert ""name"" in exc_info.value.message_dict; ném ValidationError",Pass
-U223-WB-03,U223,validate_unique_track_name,test_submission_validators_track_units.py,test_validate_unique_track_name_skips_without_event_or_name,L14→L15 (Đúng),Kịch bản dựng trong test: skips without event or name,Không ném ngoại lệ (test không có assert: chạy hết là đạt),Pass

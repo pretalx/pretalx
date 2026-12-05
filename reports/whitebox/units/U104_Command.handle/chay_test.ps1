@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_cmd_init_units.py::test_handle_non_interactive_validation_error_exits' `
-    'Unit/whitebox/test_common_cmd_init_units.py::test_handle_interactive_retries_validation_error_and_succeeds' `
-    'Unit/whitebox/test_common_cmd_init_units.py::test_handle_non_interactive_missing_env_var_exits'
+    'Unit/bo_test_c2/test_U104_Command_handle.py::test_handle_non_interactive_validation_error_exits' `
+    'Unit/bo_test_c2/test_U104_Command_handle.py::test_handle_interactive_retries_validation_error_and_succeeds' `
+    'Unit/bo_test_c2/test_U104_Command_handle.py::test_handle_non_interactive_missing_env_var_exits'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U104 $data
 } finally {
     Pop-Location

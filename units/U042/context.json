@@ -48,11 +48,11 @@
   "environment_dependencies": [
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U042_CfPEditorMixin__build_field_data.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U042_CfPEditorMixin__build_field_data.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U042_CfPEditorMixin._build_field_data"
 }

@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_person_models_user_units.py::test_user_get_initials[Ada Byron Lovelace-AB]'
+    'Unit/bo_test_c2/test_U385_User_get_initials.py::test_user_get_initials[Ada Byron Lovelace-AB]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U385 $data
 } finally {
     Pop-Location

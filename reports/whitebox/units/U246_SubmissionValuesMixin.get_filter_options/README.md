@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_tables_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py) |
+| File test | [`test_U246_SubmissionValuesMixin_get_filter_options.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U246_SubmissionValuesMixin_get_filter_options.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -55,12 +55,12 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U246-WB-01 | user=None; only_reviewer=False | expected_limit=False ¦ assert options["base"] is True; assert "can_view_speakers" in options; assert options["limit_tracks"] == ["Track A"]; … (+1 assert) | L181→L183 (Sai) | Pass |
-| U246-WB-02 | user=namespace(pk=2, has_perm=<function <lambda> at 0x000001898A7BE700>, get_reviewe…; only_reviewer=True | expected_limit=True ¦ assert options["base"] is True; assert "can_view_speakers" in options; assert options["limit_tracks"] == ["Track A"]; … (+1 assert) | L181→L182 (Đúng) | Pass |
+| U246-WB-02 | user=namespace(pk=2, has_perm=<function <lambda> at 0x0000025930B95A80>, get_reviewe…; only_reviewer=True | expected_limit=True ¦ assert options["base"] is True; assert "can_view_speakers" in options; assert options["limit_tracks"] == ["Track A"]; … (+1 assert) | L181→L182 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U246-WB-01: `Unit/whitebox/test_orga_tables_submission_units.py::test_submission_values_mixin_get_filter_options[None-False-False]`
-- U246-WB-02: `Unit/whitebox/test_orga_tables_submission_units.py::test_submission_values_mixin_get_filter_options[user3-True-True]`
+- U246-WB-01: `Unit/bo_test_c2/test_U246_SubmissionValuesMixin_get_filter_options.py::test_submission_values_mixin_get_filter_options[None-False-False]`
+- U246-WB-02: `Unit/bo_test_c2/test_U246_SubmissionValuesMixin_get_filter_options.py::test_submission_values_mixin_get_filter_options[user3-True-True]`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_event_domain_team_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_domain_team_units.py) |
+| File test | [`test_U212_user_teams_in_organiser.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U212_user_teams_in_organiser.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -64,7 +64,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U212-WB-01: `Unit/whitebox/test_event_domain_team_units.py::test_user_teams_in_organiser_filters_by_organiser_and_extra_fields`
+- U212-WB-01: `Unit/bo_test_c2/test_U212_user_teams_in_organiser.py::test_user_teams_in_organiser_filters_by_organiser_and_extra_fields`
 
 ## 5. Chạy lại
 

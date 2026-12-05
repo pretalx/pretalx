@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U229-BB-04,U229,JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Biên,Meta.json_fields: P3 – 0 field,json_fields={},cleaned_data={'a':1},trả set(),Đúng như kết quả mong đợi,Pass

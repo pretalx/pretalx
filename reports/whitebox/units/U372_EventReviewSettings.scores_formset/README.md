@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_orga_views_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_event_units.py) |
+| File test | [`test_U372_EventReviewSettings_scores_formset.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U372_EventReviewSettings_scores_formset.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -67,8 +67,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U372-WB-01: `Unit/whitebox/test_orga_views_event_units.py::test_event_review_settings_scores_formset[GET]`
-- U372-WB-02: `Unit/whitebox/test_orga_views_event_units.py::test_event_review_settings_scores_formset[POST]`
+- U372-WB-01: `Unit/bo_test_c2/test_U372_EventReviewSettings_scores_formset.py::test_event_review_settings_scores_formset[GET]`
+- U372-WB-02: `Unit/bo_test_c2/test_U372_EventReviewSettings_scores_formset.py::test_event_review_settings_scores_formset[POST]`
 
 ## 5. Chạy lại
 

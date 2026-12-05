@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 12 + 1 = 13 (đồ thị có P = 2 thành phần rời: E − N + 2P = 14) |
 | Nhánh C2 | 24/24 |
 | Số test case | 7 |
-| File test | [`test_common_tt_history_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_history_units.py) |
+| File test | [`test_U010_change_row.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U010_change_row.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -177,17 +177,17 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L75→L76 (Đúng) | U010-WB-01, U010-WB-03, U010-WB-02, U010-WB-04, U010-WB-07, U010-WB-05, U010-WB-06 |
+| 1 | L75→L76 (Đúng) | U010-WB-04, U010-WB-03, U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02 |
 | 2 | L75→L77 (Sai) | U010-WB-03, U010-WB-05 |
-| 3 | L77→L78 (Đúng) | U010-WB-01, U010-WB-03, U010-WB-02, U010-WB-04, U010-WB-07, U010-WB-05, U010-WB-06 |
+| 3 | L77→L78 (Đúng) | U010-WB-04, U010-WB-03, U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02 |
 | 4 | L77→L80 (Sai) | U010-WB-03 |
 | 5 | L87→L88 (Đúng) | U010-WB-03 |
-| 6 | L87→L90 (Sai) | U010-WB-01, U010-WB-02, U010-WB-04, U010-WB-07, U010-WB-05, U010-WB-06 |
+| 6 | L87→L90 (Sai) | U010-WB-04, U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02 |
 | 7 | L90→L93 (Đúng) | U010-WB-04 |
-| 8 | L90→L95 (Sai) | U010-WB-01, U010-WB-02, U010-WB-07, U010-WB-05, U010-WB-06 |
+| 8 | L90→L95 (Sai) | U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02 |
 | 9 | L95→L96 (Đúng) | U010-WB-05 |
-| 10 | L95→L98 (Sai) | U010-WB-01, U010-WB-02, U010-WB-07, U010-WB-06 |
-| 11 | L98→L101 (Sai) | U010-WB-01, U010-WB-02, U010-WB-07 |
+| 10 | L95→L98 (Sai) | U010-WB-07, U010-WB-06, U010-WB-01, U010-WB-02 |
+| 11 | L98→L101 (Sai) | U010-WB-07, U010-WB-01, U010-WB-02 |
 | 12 | L98→L99 (Đúng) | U010-WB-06 |
 | 13 | L101→L102 (Đúng) | U010-WB-07 |
 | 14 | L101→L104 (Sai) | U010-WB-01, U010-WB-02 |
@@ -216,13 +216,13 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U010-WB-01: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_localized_dict_diffs`
-- U010-WB-02: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_default_and_file_field_diffs`
-- U010-WB-03: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_label_resolution_and_explicit_display`
-- U010-WB-04: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_boolean_fields[change0]`
-- U010-WB-05: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_choices_from_change_and_form_field`
-- U010-WB-06: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_list_and_tuple_values`
-- U010-WB-07: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_model_get_display`
+- U010-WB-01: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_localized_dict_diffs`
+- U010-WB-02: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_default_and_file_field_diffs`
+- U010-WB-03: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_label_resolution_and_explicit_display`
+- U010-WB-04: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_boolean_fields[change0]`
+- U010-WB-05: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_choices_from_change_and_form_field`
+- U010-WB-06: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_list_and_tuple_values`
+- U010-WB-07: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_model_get_display`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 26 − 19 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 3 |
-| File test | [`test_mail_domain_queue_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_queue_units.py) |
+| File test | [`test_U077_save_draft.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U077_save_draft.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -119,7 +119,7 @@ flowchart TD
 | 7 | L44→L45 (Đúng) | U077-WB-01 |
 | 8 | L44→L46 (Sai) | U077-WB-03, U077-WB-02 |
 | 9 | L46→L47 (Đúng) | U077-WB-03 |
-| 10 | L46→L48 (Sai) | U077-WB-02, U077-WB-01 |
+| 10 | L46→L48 (Sai) | U077-WB-01, U077-WB-02 |
 | 11 | L48→L49 (Đúng) | U077-WB-01 |
 | 12 | L48→L54 (Sai) | U077-WB-02 |
 | 13 | L55→L56 (Đúng) | U077-WB-01 |
@@ -137,9 +137,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U077-WB-01: `Unit/whitebox/test_mail_domain_queue_units.py::test_save_draft_persists_with_to_attachments_speakers_and_submissions`
-- U077-WB-02: `Unit/whitebox/test_mail_domain_queue_units.py::test_save_draft_persists_with_only_to_and_no_m2m`
-- U077-WB-03: `Unit/whitebox/test_mail_domain_queue_units.py::test_save_draft_returns_none_when_no_recipients_remain`
+- U077-WB-01: `Unit/bo_test_c2/test_U077_save_draft.py::test_save_draft_persists_with_to_attachments_speakers_and_submissions`
+- U077-WB-02: `Unit/bo_test_c2/test_U077_save_draft.py::test_save_draft_persists_with_only_to_and_no_m2m`
+- U077-WB-03: `Unit/bo_test_c2/test_U077_save_draft.py::test_save_draft_returns_none_when_no_recipients_remain`
 
 ## 5. Chạy lại
 

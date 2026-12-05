@@ -6,40 +6,53 @@
   "line_end": 194,
   "cc": 2,
   "batch": "api_schedule",
-  "blackbox": {
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U316_AnswerOptionViewSet_get_queryset.py",
     "total": 4,
     "passed": 4,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [],
     "cases": [
       {
         "ma_tc": "U316-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U316-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U316-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U316-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_can_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U316_AnswerOptionViewSet_get_queryset.py",
     "nodes": 6,
     "edges": 6,
     "vg": 2,
@@ -48,9 +61,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 1,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U316_AnswerOptionViewSet.get_queryset/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U316_AnswerOptionViewSet.get_queryset/README.md"
   }

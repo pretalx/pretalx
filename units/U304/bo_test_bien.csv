@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U304-BB-05,U304,redeem_access_code,src/pretalx/submission/domain/access_code.py,Biên,redeemed: max (P2),"maximum_uses=5, redeemed=5",access_code,Raise SubmissionError('This access code can no longer be used.'); redeemed vẫn 5,Đúng như kết quả mong đợi,Pass
+U304-BB-06,U304,redeem_access_code,src/pretalx/submission/domain/access_code.py,Biên,maximum_uses: P1 (=0),"maximum_uses=0, redeemed=0",access_code,maximum_uses=0 coi là không giới hạn -> thành công; redeemed=1,Đúng như kết quả mong đợi,Pass

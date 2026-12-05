@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 28 − 20 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 3 |
-| File test | [`test_submission_domain_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py) |
+| File test | [`test_U066_create_submission.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U066_create_submission.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -157,7 +157,7 @@ flowchart TD
 | 9 | L88→L89 (Đúng) | U066-WB-01 |
 | 10 | L88→L93 (Sai) | U066-WB-02 |
 | 11 | L93→L94 (lặp) | U066-WB-01 |
-| 12 | L93→L95 (thoát vòng lặp) | U066-WB-01, U066-WB-02 |
+| 12 | L93→L95 (thoát vòng lặp) | U066-WB-02, U066-WB-01 |
 | 13 | L96→L97 (Đúng) | U066-WB-01 |
 | 14 | L96→L98 (Sai) | U066-WB-02 |
 | 15 | L98→L100 (Sai) | U066-WB-02 |
@@ -175,9 +175,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U066-WB-01: `Unit/whitebox/test_submission_domain_submission_units.py::test_create_submission_full_side_effects`
-- U066-WB-02: `Unit/whitebox/test_submission_domain_submission_units.py::test_create_submission_draft_minimal_path`
-- U066-WB-03: `Unit/whitebox/test_submission_domain_submission_units.py::test_create_submission_raises_on_before_signal_veto`
+- U066-WB-01: `Unit/bo_test_c2/test_U066_create_submission.py::test_create_submission_full_side_effects`
+- U066-WB-02: `Unit/bo_test_c2/test_U066_create_submission.py::test_create_submission_draft_minimal_path`
+- U066-WB-03: `Unit/bo_test_c2/test_U066_create_submission.py::test_create_submission_raises_on_before_signal_veto`
 
 ## 5. Chạy lại
 

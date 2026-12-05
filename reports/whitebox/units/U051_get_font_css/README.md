@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 26 − 19 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 4 |
-| File test | [`test_common_fonts_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_fonts_units.py) |
+| File test | [`test_U051_get_font_css.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U051_get_font_css.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -115,13 +115,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L72→L73 (Đúng) | U051-WB-04 |
-| 2 | L72→L75 (Sai) | U051-WB-02, U051-WB-01, U051-WB-03 |
+| 2 | L72→L75 (Sai) | U051-WB-03, U051-WB-02, U051-WB-01 |
 | 3 | L76→L77 (Đúng) | U051-WB-03 |
-| 4 | L76→L79 (Sai) | U051-WB-02, U051-WB-01, U051-WB-03 |
+| 4 | L76→L79 (Sai) | U051-WB-03, U051-WB-02, U051-WB-01 |
 | 5 | L80→L81 (Đúng) | U051-WB-02, U051-WB-01 |
-| 6 | L80→L82 (Sai) | U051-WB-01, U051-WB-03 |
+| 6 | L80→L82 (Sai) | U051-WB-03, U051-WB-01 |
 | 7 | L82→L83 (Đúng) | U051-WB-01 |
-| 8 | L82→L85 (Sai) | U051-WB-02, U051-WB-03 |
+| 8 | L82→L85 (Sai) | U051-WB-03, U051-WB-02 |
 | 9 | L85→L86 (Đúng) | U051-WB-03 |
 | 10 | L85→L88 (Sai) | U051-WB-02, U051-WB-01 |
 | 11 | L90→L91 (Đúng) | U051-WB-01 |
@@ -142,10 +142,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U051-WB-01: `Unit/whitebox/test_common_fonts_units.py::test_get_font_css_text_and_both_fonts_with_font_face`
-- U051-WB-02: `Unit/whitebox/test_common_fonts_units.py::test_get_font_css_heading_only_without_font_face`
-- U051-WB-03: `Unit/whitebox/test_common_fonts_units.py::test_get_font_css_returns_empty_when_no_registered_or_matching_fonts`
-- U051-WB-04: `Unit/whitebox/test_common_fonts_units.py::test_get_font_css_returns_empty_when_no_fonts_configured`
+- U051-WB-01: `Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_text_and_both_fonts_with_font_face`
+- U051-WB-02: `Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_heading_only_without_font_face`
+- U051-WB-03: `Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_returns_empty_when_no_registered_or_matching_fonts`
+- U051-WB-04: `Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_returns_empty_when_no_fonts_configured`
 
 ## 5. Chạy lại
 

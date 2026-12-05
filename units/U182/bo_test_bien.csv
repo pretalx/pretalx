@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U182-BB-05,U182,RequestRequire.get_help_text,src/pretalx/cfp/forms.py,Biên,"min_length: P1; max_length: P1 (biên min=0, max=0)",-,"get_help_text('', 0, 0)",Trả về '',Đúng như kết quả mong đợi,Pass

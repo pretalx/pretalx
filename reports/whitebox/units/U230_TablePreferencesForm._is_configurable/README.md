@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 1 |
-| File test | [`test_common_forms_tables_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_tables_units.py) |
+| File test | [`test_U230_TablePreferencesForm__is_configurable.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U230_TablePreferencesForm__is_configurable.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -66,7 +66,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U230-WB-01: `Unit/whitebox/test_common_forms_tables_units.py::test_table_preferences_form_is_configurable_branches`
+- U230-WB-01: `Unit/bo_test_c2/test_U230_TablePreferencesForm__is_configurable.py::test_table_preferences_form_is_configurable_branches`
 
 ## 5. Chạy lại
 

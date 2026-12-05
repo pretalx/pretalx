@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U100-BB-03,U100,get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,Biên,talks: P2 / 0,Schedule rỗng,get_all_talk_warnings(sch),{},Đúng như kết quả mong đợi,Pass
+U100-BB-04,U100,get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,Biên,filter: updated = filter,"T1.updated=2026-06-01 12:00:00, T1 chồng T2 (updated cũ)",filter_updated=2026-06-01 12:00:00,result có T1 (updated__gte) có 'room_overlap'; T2 không có trong result,Đúng như kết quả mong đợi,Pass

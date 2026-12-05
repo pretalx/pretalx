@@ -36,11 +36,11 @@
   "environment_dependencies": [
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U278_ActionConfirmMixin_action_back_url.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U278_ActionConfirmMixin_action_back_url.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U278_ActionConfirmMixin.action_back_url"
 }

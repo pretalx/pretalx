@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 9 − 8 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_common_forms_exports_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_exports_units.py) |
+| File test | [`test_U184_TableExportForm__get_ordering.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -70,9 +70,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U184-WB-01: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_ordering_sources[initial-expected3]`
-- U184-WB-02: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_ordering_sources[bound-expected0]`
-- U184-WB-03: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_get_ordering_sources[instance-expected1]`
+- U184-WB-01: `Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py::test_table_export_form_get_ordering_sources[initial-expected3]`
+- U184-WB-02: `Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py::test_table_export_form_get_ordering_sources[bound-expected0]`
+- U184-WB-03: `Unit/bo_test_c2/test_U184_TableExportForm__get_ordering.py::test_table_export_form_get_ordering_sources[instance-expected1]`
 
 ## 5. Chạy lại
 

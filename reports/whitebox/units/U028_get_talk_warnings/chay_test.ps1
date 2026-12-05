@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_room_and_speaker_paths_with_bulk_maps' `
-    'Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_no_warnings_when_available_and_no_overlaps' `
-    'Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_uses_db_overlap_queries_when_maps_not_provided' `
-    'Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_returns_empty_for_incomplete_talk[overrides0]'
+    'Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_room_and_speaker_paths_with_bulk_maps' `
+    'Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_no_warnings_when_available_and_no_overlaps' `
+    'Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_uses_db_overlap_queries_when_maps_not_provided' `
+    'Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_returns_empty_for_incomplete_talk[overrides0]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U028 $data
 } finally {
     Pop-Location

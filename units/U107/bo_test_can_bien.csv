@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U107-BB-13,U107,PreferencesView.post,src/pretalx/orga/views/person.py,Cận biên,ordering: D3 / len=1 (min+1),"user orga có quyền event.orga_access_event, request.event=E, POST JSON tới PreferencesView","body={'table_name':'submissions','ordering':['title']}",200 success; ordering=['title'] được lưu,Đúng như kết quả mong đợi,Pass
+U107-BB-14,U107,PreferencesView.post,src/pretalx/orga/views/person.py,Cận biên,columns: C2 / len=1 (min+1),"user orga có quyền event.orga_access_event, request.event=E, POST JSON tới PreferencesView","body={'table_name':'submissions','columns':['title']}",200 success; columns=['title'],Đúng như kết quả mong đợi,Pass

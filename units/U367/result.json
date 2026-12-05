@@ -6,60 +6,70 @@
   "line_end": 507,
   "cc": 2,
   "batch": "orga_b",
-  "blackbox": {
-    "total": 7,
-    "passed": 7,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U367_ReviewTable__raw_score.py",
+    "total": 3,
+    "passed": 3,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/orga_b/test_orga_tables_submission.py"
-    ],
     "cases": [
       {
         "ma_tc": "U367-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U367-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U367-BB-03",
-        "ky_thuat": "Phân hoạch",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U367-BB-04",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U367-BB-05",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U367-BB-06",
-        "ky_thuat": "Cận biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U367-BB-07",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U367_ReviewTable__raw_score.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U367-BB-04",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U367-BB-05",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U367_ReviewTable__raw_score.py",
+    "total": 2,
+    "passed": 2,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U367-BB-06",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      },
+      {
+        "ma_tc": "U367-BB-07",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U367_ReviewTable__raw_score.py",
     "nodes": 3,
     "edges": 2,
     "vg": 1,
@@ -68,9 +78,6 @@
     "c2_percent": "N/A",
     "na_conditions": "2/2",
     "wb_test_cases_selected": 2,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U367_ReviewTable._raw_score/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U367_ReviewTable._raw_score/README.md"
   }

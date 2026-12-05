@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U269-WB-01,U269,CssField.has_changed,test_common_forms_fields_units.py,test_css_field_has_changed_branches[False-None-data1-True],L239→L241 (Sai),"disabled=False; initial=None; data=[<SimpleUploadedFile: a.css (text/plain)>, '']","expected=True | assert field.has_changed(initial, data) is expected",Pass
-U269-WB-02,U269,CssField.has_changed,test_common_forms_fields_units.py,test_css_field_has_changed_branches[True-None-data0-False],L239→L240 (Đúng),"disabled=True; initial=None; data=[None, 'changed {}']","expected=False | assert field.has_changed(initial, data) is expected",Pass

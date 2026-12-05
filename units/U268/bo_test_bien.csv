@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U268-BB-03,U268,PretalxAdminEmailHandler.emit,src/pretalx/common/exceptions.py,Biên,request.path: P2 / path='/500',mock super().emit,record.request.path='/500',Trả về None; super().emit không được gọi,Đúng như kết quả mong đợi,Pass

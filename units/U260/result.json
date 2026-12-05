@@ -6,48 +6,58 @@
   "line_end": 146,
   "cc": 3,
   "batch": "api_schedule",
-  "blackbox": {
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U260_QuestionViewSet_icon.py",
     "total": 5,
     "passed": 5,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_question.py"
-    ],
     "cases": [
       {
         "ma_tc": "U260-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U260-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U260-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U260-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U260-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_can_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U260_QuestionViewSet_icon.py",
     "nodes": 5,
     "edges": 5,
     "vg": 2,
@@ -56,9 +66,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 2,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U260_QuestionViewSet.icon/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U260_QuestionViewSet.icon/README.md"
   }

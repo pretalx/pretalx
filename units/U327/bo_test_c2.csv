@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U327-WB-01,U327,get_thumbnail_field_name,test_U052_process_image.py,test_process_image_deletes_unidentified_image_and_thumbnails,L189→L190 (Đúng); L189→L191 (Sai),Kịch bản dựng trong test: process image deletes unidentified image and thumbnails,"assert deleted == [""avatar"", ""default""]; assert saved == [[""avatar"", ""avatar_thumbnail""]]",Pass

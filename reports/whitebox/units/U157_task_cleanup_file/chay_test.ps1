@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_deletes_existing_unreferenced_file[True]' `
-    'Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_skips_missing_and_logs_delete_error' `
-    'Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_keeps_file_still_referenced' `
-    'Unit/whitebox/test_common_tasks_units.py::test_task_cleanup_file_returns_for_unknown_model'
+    'Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_deletes_existing_unreferenced_file[True]' `
+    'Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_skips_missing_and_logs_delete_error' `
+    'Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_keeps_file_still_referenced' `
+    'Unit/bo_test_c2/test_U157_task_cleanup_file.py::test_task_cleanup_file_returns_for_unknown_model'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U157 $data
 } finally {
     Pop-Location

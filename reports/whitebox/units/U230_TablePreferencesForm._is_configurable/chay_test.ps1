@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_forms_tables_units.py::test_table_preferences_form_is_configurable_branches'
+    'Unit/bo_test_c2/test_U230_TablePreferencesForm__is_configurable.py::test_table_preferences_form_is_configurable_branches'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U230 $data
 } finally {
     Pop-Location

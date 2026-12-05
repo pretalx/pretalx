@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_mail_forms_config_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_forms_config_units.py) |
+| File test | [`test_U285_MailSettingsForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U285_MailSettingsForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -55,8 +55,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U285-WB-01: `Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_init_masks_stored_password[--]`
-- U285-WB-02: `Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_init_masks_stored_password[secret-secret-************************]`
+- U285-WB-01: `Unit/bo_test_c2/test_U285_MailSettingsForm___init.py::test_mail_settings_form_init_masks_stored_password[--]`
+- U285-WB-02: `Unit/bo_test_c2/test_U285_MailSettingsForm___init.py::test_mail_settings_form_init_masks_stored_password[secret-secret-************************]`
 
 ## 5. Chạy lại
 

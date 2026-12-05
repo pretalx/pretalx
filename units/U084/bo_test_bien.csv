@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U084-BB-05,U084,ReviewScoreCategoryForm.clean,src/pretalx/submission/interfaces/forms/review.py,Biên,value_*: số trường trùng = 2 (P3),"score cũ 1,2","value_1=2, value_2=2","Lỗi 'A score cannot be used twice in the same review category.' trên value_1, value_2 và non-field; is_valid()=False",Đúng như kết quả mong đợi,Pass

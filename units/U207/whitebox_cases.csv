@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U207-WB-01,U207,filters_to_querydict,test_common_tables_export_units.py,test_filters_to_querydict,L368→L369 (lặp); L368→L373 (thoát vòng lặp); L369→L370 (Đúng); L369→L372 (Sai),Dựng trong test_filters_to_querydict(),"assert dict(empty) == {}; assert qd.getlist(""state"") == [""accepted"", ""confirmed""]; assert qd[""q""] == ""123""",Pass

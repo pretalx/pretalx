@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U143-WB-01,U143,CfPEditorMixin._get_ordered_field_keys,test_orga_views_cfp_units.py,test_cfp_editor_mixin_get_ordered_field_keys,L963→L964 (Đúng); L963→L972 (Sai); L965→L966 (lặp); L965→L973 (thoát vòng lặp); L966→L965 (Sai); L966→L967 (Đúng); L967→L968 (Đúng); L967→L970 (Sai),Kịch bản dựng trong test: cfp editor mixin get ordered field keys,"assert mixin._get_ordered_field_keys([], [""a"", ""b""]) == [""a"", ""b""]; assert ordered == [""a"", ""b"", ""c""]",Pass

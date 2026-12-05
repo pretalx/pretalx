@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_cfp_forms_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py) |
+| File test | [`test_U182_RequestRequire_get_help_text.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U182_RequestRequire_get_help_text.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -74,8 +74,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U182-WB-01: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_get_help_text[-5-10-chars-Please write between 5 and 10 characters.]`
-- U182-WB-02: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_get_help_text[Base-None-None-chars-Base]`
+- U182-WB-01: `Unit/bo_test_c2/test_U182_RequestRequire_get_help_text.py::test_request_require_get_help_text[-5-10-chars-Please write between 5 and 10 characters.]`
+- U182-WB-02: `Unit/bo_test_c2/test_U182_RequestRequire_get_help_text.py::test_request_require_get_help_text[Base-None-None-chars-Base]`
 
 ## 5. Chạy lại
 

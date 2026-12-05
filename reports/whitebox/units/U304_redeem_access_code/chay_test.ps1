@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_domain_access_code_units.py::test_redeem_access_code_increments_and_refreshes_when_valid' `
-    'Unit/whitebox/test_submission_domain_access_code_units.py::test_redeem_access_code_raises_when_locked_missing'
+    'Unit/bo_test_c2/test_U304_redeem_access_code.py::test_redeem_access_code_increments_and_refreshes_when_valid' `
+    'Unit/bo_test_c2/test_U304_redeem_access_code.py::test_redeem_access_code_raises_when_locked_missing'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U304 $data
 } finally {
     Pop-Location

@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U166-BB-06,U166,ReviewAssignmentForm.__init__,src/pretalx/orga/forms/review.py,Cận biên,reviewers: 1 phần tử,"event có 2 reviewer u1,u2","ReviewAssignmentForm(event=demo, reviewers=User.objects.filter(pk=u1.pk))",list(form.reviewers)==[u1],Đúng như kết quả mong đợi,Pass
+U166-BB-07,U166,ReviewAssignmentForm.__init__,src/pretalx/orga/forms/review.py,Cận biên,số team: 2 trùng track,team A {u1} limit Track1; team B {u2} limit Track1,ReviewAssignmentForm(event=demo),"reviewers_by_track[Track1]=={u1,u2} (hợp tập)",Đúng như kết quả mong đợi,Pass

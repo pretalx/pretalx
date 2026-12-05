@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U290-BB-06,U290,TeamMemberDelete.post,src/pretalx/orga/views/organiser.py,Cận biên,warnings: 2,"trả [('c1','w1'),('c2','w2')]",POST xóa m,"2 messages.warning 'w1','w2' theo thứ tự",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U332-WB-01,U332,ColourColumn.value,test_U332_ColourColumn_value.py,test_colour_column_value_with_and_without_color_attr,L146→L147 (Đúng); L146→L148 (Sai),Kịch bản dựng trong test: colour column value with and without color attr,"assert col.value(_Colored()) == ""Red""; assert col.value(""plain"") == ""plain""",Pass

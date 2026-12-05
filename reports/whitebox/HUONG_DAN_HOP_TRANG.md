@@ -71,7 +71,7 @@ Chạy từ thư mục gốc `pretalx` (PowerShell):
 ```
 
 ```powershell
-cd kiemthu_tests; $env:COVERAGE_FILE="../.wb_cache/.coverage"; $env:PYTHONPATH="../tools/whitebox"; ..\.venv\Scripts\python.exe -m pytest Unit/whitebox -p wb_probe --wb-probe=../reports/whitebox/data/probe_wb.json --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-context=test --cov-report= -q; cd ..
+cd kiemthu_tests; $env:COVERAGE_FILE="../.wb_cache/.coverage"; $env:PYTHONPATH="../tools/whitebox"; ..\.venv\Scripts\python.exe -m pytest Unit/bo_test_c2 -p wb_probe --wb-probe=../reports/whitebox/data/probe_wb.json --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-context=test --cov-report= -q; cd ..
 ```
 
 ```powershell

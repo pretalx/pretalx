@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_common_models_exports_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_models_exports_units.py) |
+| File test | [`test_U205_TableExport_config.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U205_TableExport_config.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,8 +61,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U205-WB-01: `Unit/whitebox/test_common_models_exports_units.py::test_table_export_config_defaults_falsy_collections`
-- U205-WB-02: `Unit/whitebox/test_common_models_exports_units.py::test_table_export_config_returns_copied_populated_fields`
+- U205-WB-01: `Unit/bo_test_c2/test_U205_TableExport_config.py::test_table_export_config_defaults_falsy_collections`
+- U205-WB-02: `Unit/bo_test_c2/test_U205_TableExport_config.py::test_table_export_config_returns_copied_populated_fields`
 
 ## 5. Chạy lại
 

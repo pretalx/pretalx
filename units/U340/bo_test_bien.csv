@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U340-BB-06,U340,title_segment,src/pretalx/common/templatetags/page_title.py,Biên,"value (sau strip, bỏ hậu tố '::'): độ dài sau xử lý 0",-,value='' ; value='   ' ; value='::',Trả về '' cho cả ba,Đúng như kết quả mong đợi,Pass

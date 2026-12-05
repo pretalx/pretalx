@@ -41,11 +41,11 @@
   "environment_dependencies": [
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_question.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U260_QuestionViewSet_icon.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U260_QuestionViewSet_icon.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U260_QuestionViewSet.icon"
 }

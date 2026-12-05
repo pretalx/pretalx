@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 23 − 17 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 5 |
-| File test | [`test_common_views_cache_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_cache_units.py) |
+| File test | [`test_U034_etag_cache_page.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U034_etag_cache_page.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -122,15 +122,15 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L101→L102 (Đúng) | U034-WB-03 |
-| 2 | L101→L104 (Sai) | U034-WB-02, U034-WB-01, U034-WB-04, U034-WB-05 |
+| 2 | L101→L104 (Sai) | U034-WB-01, U034-WB-02, U034-WB-05, U034-WB-04 |
 | 3 | L109→L110 (Đúng) | U034-WB-04 |
-| 4 | L109→L111 (Sai) | U034-WB-02, U034-WB-01, U034-WB-05, U034-WB-03 |
+| 4 | L109→L111 (Sai) | U034-WB-01, U034-WB-02, U034-WB-05, U034-WB-03 |
 | 5 | L111→L112 (Đúng) | U034-WB-03 |
-| 6 | L111→L114 (Sai) | U034-WB-02, U034-WB-01, U034-WB-05 |
+| 6 | L111→L114 (Sai) | U034-WB-01, U034-WB-02, U034-WB-05 |
 | 7 | L114→L115 (Đúng) | U034-WB-04 |
-| 8 | L114→L117 (Sai) | U034-WB-02, U034-WB-01, U034-WB-05 |
+| 8 | L114→L117 (Sai) | U034-WB-01, U034-WB-02, U034-WB-05 |
 | 9 | L120→L121 (Đúng) | U034-WB-05 |
-| 10 | L120→L123 (Sai) | U034-WB-02, U034-WB-01 |
+| 10 | L120→L123 (Sai) | U034-WB-01, U034-WB-02 |
 | 11 | L127→L128 (Đúng) | U034-WB-02 |
 | 12 | L127→L133 (Sai) | U034-WB-01 |
 | 13 | L133→L134 (Đúng) | U034-WB-02 |
@@ -148,11 +148,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U034-WB-01: `Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_keeps_existing_etag_and_sets_header`
-- U034-WB-02: `Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_recomputes_etag_and_returns_304_when_matches_request`
-- U034-WB-03: `Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_returns_304_on_matching_cached_etag`
-- U034-WB-04: `Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_returns_cached_response_when_no_etag_match`
-- U034-WB-05: `Unit/whitebox/test_common_views_cache_units.py::test_etag_cache_page_skips_caching_when_should_cache_false`
+- U034-WB-01: `Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_keeps_existing_etag_and_sets_header`
+- U034-WB-02: `Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_recomputes_etag_and_returns_304_when_matches_request`
+- U034-WB-03: `Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_returns_304_on_matching_cached_etag`
+- U034-WB-04: `Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_returns_cached_response_when_no_etag_match`
+- U034-WB-05: `Unit/bo_test_c2/test_U034_etag_cache_page.py::test_etag_cache_page_skips_caching_when_should_cache_false`
 
 ## 5. Chạy lại
 

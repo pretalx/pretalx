@@ -1,5 +1,5 @@
 ﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U236-WB-01,U236,times,test_common_tt_times_units.py,test_times[0-0 times],L13→L15 (Sai); L16→L18 (Sai); L18→L20 (Sai),value='0',expected='0 times' | assert str(times(value)) == expected,Pass
-U236-WB-02,U236,times,test_common_tt_times_units.py,test_times[1-once0],L13→L15 (Sai); L16→L17 (Đúng),value=1,expected='once' | assert str(times(value)) == expected,Pass
-U236-WB-03,U236,times,test_common_tt_times_units.py,test_times[2-twice0],L13→L15 (Sai); L16→L18 (Sai); L18→L19 (Đúng),value=2,expected='twice' | assert str(times(value)) == expected,Pass
-U236-WB-04,U236,times,test_common_tt_times_units.py,test_times[None-],L13→L14 (Đúng),value=None,expected='' | assert str(times(value)) == expected,Pass
+U236-WB-01,U236,times,test_U236_times.py,test_times[0-0 times],L13→L15 (Sai); L16→L18 (Sai); L18→L20 (Sai),value='0',expected='0 times' | assert str(times(value)) == expected,Pass
+U236-WB-02,U236,times,test_U236_times.py,test_times[1-once0],L13→L15 (Sai); L16→L17 (Đúng),value=1,expected='once' | assert str(times(value)) == expected,Pass
+U236-WB-03,U236,times,test_U236_times.py,test_times[2-twice0],L13→L15 (Sai); L16→L18 (Sai); L18→L19 (Đúng),value=2,expected='twice' | assert str(times(value)) == expected,Pass
+U236-WB-04,U236,times,test_U236_times.py,test_times[None-],L13→L14 (Đúng),value=None,expected='' | assert str(times(value)) == expected,Pass

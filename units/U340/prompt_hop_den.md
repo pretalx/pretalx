@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `title_segment`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/templatetags/page_title.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_page_title.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U340_title_segment.py, kiemthu_tests/Unit/bo_test_bien/test_U340_title_segment.py, kiemthu_tests/Unit/bo_test_can_bien/test_U340_title_segment.py`
 
 ```markdown
 ### U340 `title_segment`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U340-BB-01` | `title_segment` | `src/pretalx/common/templatetags/page_title.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_misc/test_common_templatetags_page_title.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U340_title_segment.py, kiemthu_tests/Unit/bo_test_bien/test_U340_title_segment.py, kiemthu_tests/Unit/bo_test_can_bien/test_U340_title_segment.py`.
 
 ---
 

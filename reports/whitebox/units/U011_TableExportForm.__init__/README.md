@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 23 − 17 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 2 |
-| File test | [`test_common_forms_exports_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_exports_units.py) |
+| File test | [`test_U011_TableExportForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U011_TableExportForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -151,14 +151,14 @@ flowchart TD
 |---:|---|---|
 | 1 | L43→L44 (Đúng) | U011-WB-02 |
 | 2 | L43→L51 (Sai) | U011-WB-01 |
-| 3 | L73→L74 (lặp) | U011-WB-01, U011-WB-02 |
-| 4 | L73→L86 (thoát vòng lặp) | U011-WB-01, U011-WB-02 |
-| 5 | L74→L73 (thoát vòng lặp) | U011-WB-01, U011-WB-02 |
-| 6 | L74→L75 (lặp) | U011-WB-01, U011-WB-02 |
-| 7 | L76→L79 (Đúng) | U011-WB-01, U011-WB-02 |
-| 8 | L76→L80 (Sai) | U011-WB-01, U011-WB-02 |
+| 3 | L73→L74 (lặp) | U011-WB-02, U011-WB-01 |
+| 4 | L73→L86 (thoát vòng lặp) | U011-WB-02, U011-WB-01 |
+| 5 | L74→L73 (thoát vòng lặp) | U011-WB-02, U011-WB-01 |
+| 6 | L74→L75 (lặp) | U011-WB-02, U011-WB-01 |
+| 7 | L76→L79 (Đúng) | U011-WB-02, U011-WB-01 |
+| 8 | L76→L80 (Sai) | U011-WB-02, U011-WB-01 |
 | 9 | L80→L81 (Đúng) | U011-WB-01 |
-| 10 | L80→L82 (Sai) | U011-WB-01, U011-WB-02 |
+| 10 | L80→L82 (Sai) | U011-WB-02, U011-WB-01 |
 | 11 | L94→L95 (Đúng) | U011-WB-01 |
 | 12 | L94→L98 (Sai) | U011-WB-02 |
 | 13 | L98→L101 (Sai) | U011-WB-02 |
@@ -173,8 +173,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U011-WB-01: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_init_bound_with_built_table_and_filterset`
-- U011-WB-02: `Unit/whitebox/test_common_forms_exports_units.py::test_table_export_form_init_unbound_with_live_table_skips_filterset`
+- U011-WB-01: `Unit/bo_test_c2/test_U011_TableExportForm___init.py::test_table_export_form_init_bound_with_built_table_and_filterset`
+- U011-WB-02: `Unit/bo_test_c2/test_U011_TableExportForm___init.py::test_table_export_form_init_unbound_with_live_table_skips_filterset`
 
 ## 5. Chạy lại
 

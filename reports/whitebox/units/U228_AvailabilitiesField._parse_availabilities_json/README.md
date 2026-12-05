@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 9 − 8 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_common_forms_fields_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py) |
+| File test | [`test_U228_AvailabilitiesField__parse_availabilities_json.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U228_AvailabilitiesField__parse_availabilities_json.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -87,9 +87,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U228-WB-01: `Unit/whitebox/test_common_forms_fields_units.py::test_availabilities_field_parse_availabilities_json_errors[{"availabilities": "not-a-list"}-invalid_format]`
-- U228-WB-02: `Unit/whitebox/test_common_forms_fields_units.py::test_availabilities_field_parse_availabilities_json_errors[[1, 2, 3]-invalid_format]`
-- U228-WB-03: `Unit/whitebox/test_common_forms_fields_units.py::test_availabilities_field_parse_availabilities_json_valid`
+- U228-WB-01: `Unit/bo_test_c2/test_U228_AvailabilitiesField__parse_availabilities_json.py::test_availabilities_field_parse_availabilities_json_errors[{"availabilities": "not-a-list"}-invalid_format]`
+- U228-WB-02: `Unit/bo_test_c2/test_U228_AvailabilitiesField__parse_availabilities_json.py::test_availabilities_field_parse_availabilities_json_errors[[1, 2, 3]-invalid_format]`
+- U228-WB-03: `Unit/bo_test_c2/test_U228_AvailabilitiesField__parse_availabilities_json.py::test_availabilities_field_parse_availabilities_json_valid`
 
 ## 5. Chạy lại
 

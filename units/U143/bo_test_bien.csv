@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U143-BB-05,U143,CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,Biên,fields_config: 0 phần tử,-,"_get_ordered_field_keys([], ['a','b'])","['a','b']",Đúng như kết quả mong đợi,Pass

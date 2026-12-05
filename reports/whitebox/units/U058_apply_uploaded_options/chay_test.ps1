@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_domain_question_units.py::test_apply_uploaded_options_merges_multilingual_i18n_options' `
-    'Unit/whitebox/test_submission_domain_question_units.py::test_apply_uploaded_options_replaces_answers_and_options' `
-    'Unit/whitebox/test_submission_domain_question_units.py::test_apply_uploaded_options_monolingual_with_only_existing_options_in_place' `
-    'Unit/whitebox/test_submission_domain_question_units.py::test_apply_uploaded_options_returns_early_for_empty_options'
+    'Unit/bo_test_c2/test_U058_apply_uploaded_options.py::test_apply_uploaded_options_merges_multilingual_i18n_options' `
+    'Unit/bo_test_c2/test_U058_apply_uploaded_options.py::test_apply_uploaded_options_replaces_answers_and_options' `
+    'Unit/bo_test_c2/test_U058_apply_uploaded_options.py::test_apply_uploaded_options_monolingual_with_only_existing_options_in_place' `
+    'Unit/bo_test_c2/test_U058_apply_uploaded_options.py::test_apply_uploaded_options_returns_early_for_empty_options'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U058 $data
 } finally {
     Pop-Location

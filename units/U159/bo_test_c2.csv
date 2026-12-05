@@ -1,0 +1,5 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U159-WB-01,U159,daterange_es,test_U159_daterange_es.py,test_daterange_es_different_year,L38→L44 (Sai); L44→L51 (Sai); L51→L59 (Sai),Kịch bản dựng trong test: different year,"assert daterange_es(date(2025, 12, 31), date(2026, 1, 2)) == """"",Pass
+U159-WB-02,U159,daterange_es,test_U159_daterange_es.py,test_daterange_es_same_day,L38→L43 (Đúng),Kịch bản dựng trong test: same day,"assert result == ""2025-05-10:DATE_FORMAT""",Pass
+U159-WB-03,U159,daterange_es,test_U159_daterange_es.py,test_daterange_es_same_month,L38→L44 (Sai); L44→L45 (Đúng),Kịch bản dựng trong test: same month,"assert result == ""10 - 12 de May de 2025""",Pass
+U159-WB-04,U159,daterange_es,test_U159_daterange_es.py,test_daterange_es_same_year_different_month,L38→L44 (Sai); L44→L51 (Sai); L51→L52 (Đúng),Kịch bản dựng trong test: same year different month,"assert result == ""30 de May - 2 de June de 2025""",Pass

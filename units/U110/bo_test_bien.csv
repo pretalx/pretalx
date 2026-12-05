@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U110-BB-09,U110,QuestionOrgaForm.clean_options,src/pretalx/submission/interfaces/forms/question.py,Biên,dòng văn bản: 0 dòng không rỗng,-,file '\n  \n',Trả về [],Đúng như kết quả mong đợi,Pass

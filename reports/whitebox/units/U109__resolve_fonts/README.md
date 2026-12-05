@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 20 − 14 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 5 |
-| File test | [`test_submission_cards_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_cards_units.py) |
+| File test | [`test_U109_resolve_fonts.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U109_resolve_fonts.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -102,16 +102,16 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L176→L177 (Đúng) | U109-WB-05 |
-| 2 | L176→L179 (Sai) | U109-WB-03, U109-WB-02, U109-WB-04, U109-WB-01 |
-| 3 | L183→L184 (Đúng) | U109-WB-03, U109-WB-02, U109-WB-01 |
+| 2 | L176→L179 (Sai) | U109-WB-01, U109-WB-03, U109-WB-02, U109-WB-04 |
+| 3 | L183→L184 (Đúng) | U109-WB-01, U109-WB-03, U109-WB-02 |
 | 4 | L183→L192 (Sai) | U109-WB-04 |
-| 5 | L187→L188 (Đúng) | U109-WB-02, U109-WB-01 |
+| 5 | L187→L188 (Đúng) | U109-WB-01, U109-WB-02 |
 | 6 | L187→L192 (Sai) | U109-WB-03 |
 | 7 | L189→L190 (Đúng) | U109-WB-01 |
 | 8 | L189→L192 (Sai) | U109-WB-02 |
-| 9 | L192→L193 (Đúng) | U109-WB-03, U109-WB-02, U109-WB-01 |
+| 9 | L192→L193 (Đúng) | U109-WB-01, U109-WB-03, U109-WB-02 |
 | 10 | L192→L201 (Sai) | U109-WB-04 |
-| 11 | L194→L195 (Đúng) | U109-WB-02, U109-WB-01 |
+| 11 | L194→L195 (Đúng) | U109-WB-01, U109-WB-02 |
 | 12 | L194→L201 (Sai) | U109-WB-03 |
 | 13 | L196→L197 (Đúng) | U109-WB-01 |
 | 14 | L196→L199 (Sai) | U109-WB-02 |
@@ -128,11 +128,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U109-WB-01: `Unit/whitebox/test_submission_cards_units.py::test_resolve_fonts_uses_registered_variants[variants_by_font0-expected0]`
-- U109-WB-02: `Unit/whitebox/test_submission_cards_units.py::test_resolve_fonts_uses_registered_variants[variants_by_font1-expected1]`
-- U109-WB-03: `Unit/whitebox/test_submission_cards_units.py::test_resolve_fonts_when_plugin_fonts_lack_regular_variant`
-- U109-WB-04: `Unit/whitebox/test_submission_cards_units.py::test_resolve_fonts_without_matching_settings_returns_defaults`
-- U109-WB-05: `Unit/whitebox/test_submission_cards_units.py::test_resolve_fonts_without_event_returns_defaults`
+- U109-WB-01: `Unit/bo_test_c2/test_U109_resolve_fonts.py::test_resolve_fonts_uses_registered_variants[variants_by_font0-expected0]`
+- U109-WB-02: `Unit/bo_test_c2/test_U109_resolve_fonts.py::test_resolve_fonts_uses_registered_variants[variants_by_font1-expected1]`
+- U109-WB-03: `Unit/bo_test_c2/test_U109_resolve_fonts.py::test_resolve_fonts_when_plugin_fonts_lack_regular_variant`
+- U109-WB-04: `Unit/bo_test_c2/test_U109_resolve_fonts.py::test_resolve_fonts_without_matching_settings_returns_defaults`
+- U109-WB-05: `Unit/bo_test_c2/test_U109_resolve_fonts.py::test_resolve_fonts_without_event_returns_defaults`
 
 ## 5. Chạy lại
 

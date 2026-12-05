@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U141-BB-07,U141,EventWizardPluginForm.__init__,src/pretalx/event/interfaces/forms/event.py,Cận biên,plugin: 2 (2 nhóm),nhóm 1: pretalx_a; nhóm 2: pretalx_b,EventWizardPluginForm(),"choices có 2 nhóm theo thứ tự; widget PluginSelectWidget có plugins=[a,b]",Đúng như kết quả mong đợi,Pass

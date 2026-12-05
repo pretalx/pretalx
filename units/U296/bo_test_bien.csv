@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U296-BB-04,U296,SubmissionDelete.action_text,src/pretalx/orga/views/submission.py,Biên,current_schedule: C1; số slot: N=0 (min-1),user orga; submission ABC; schedule đã release nhưng ABC không có slot visible,view.action_text,phrases.base.delete_warning,Đúng như kết quả mong đợi,Pass

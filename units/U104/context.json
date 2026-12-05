@@ -62,11 +62,11 @@
   "environment_dependencies": [
     "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_init.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_cmd_init_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U104_Command_handle.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U104_Command_handle.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U104_Command.handle"
 }

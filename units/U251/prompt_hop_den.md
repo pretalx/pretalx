@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `is_only_reviewer`
 - Lô phân hệ: `cfp_agenda_person`
 - Tệp nguồn: `src/pretalx/person/rules.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_rules.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U251_is_only_reviewer.py`
 
 ```markdown
 ### U251 `is_only_reviewer`
@@ -110,7 +110,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U251-BB-01` | `is_only_reviewer` | `src/pretalx/person/rules.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_rules.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U251_is_only_reviewer.py`.
 
 ---
 

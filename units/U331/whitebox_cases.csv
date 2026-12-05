@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U331-WB-01,U331,ActivityLog.json_data,test_common_models_log_units.py,test_activity_log_json_data_returns_data_when_truthy,self.data = Đúng,Kịch bản dựng trong test: activity log json data returns data when truthy,"assert ActivityLog.json_data.func(instance) == {""action"": ""update""}",Pass
-U331-WB-02,U331,ActivityLog.json_data,test_common_models_log_units.py,test_activity_log_json_data_returns_empty_dict_when_falsy[None],self.data = Sai,raw_data=None,assert ActivityLog.json_data.func(instance) == {},Pass

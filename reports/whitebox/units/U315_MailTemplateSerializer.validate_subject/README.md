@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_api_serializers_mail_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_mail_units.py) |
+| File test | [`test_U315_MailTemplateSerializer_validate_subject.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U315_MailTemplateSerializer_validate_subject.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -52,8 +52,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U315-WB-01: `Unit/whitebox/test_api_serializers_mail_units.py::test_mail_template_serializer_validate_subject_creates_temp_template_without_instance`
-- U315-WB-02: `Unit/whitebox/test_api_serializers_mail_units.py::test_mail_template_serializer_validate_subject_uses_existing_instance`
+- U315-WB-01: `Unit/bo_test_c2/test_U315_MailTemplateSerializer_validate_subject.py::test_mail_template_serializer_validate_subject_creates_temp_template_without_instance`
+- U315-WB-02: `Unit/bo_test_c2/test_U315_MailTemplateSerializer_validate_subject.py::test_mail_template_serializer_validate_subject_uses_existing_instance`
 
 ## 5. Chạy lại
 

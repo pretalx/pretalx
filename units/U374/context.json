@@ -36,11 +36,11 @@
     "TablePickerForm"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_exports.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_views_exports_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U374_TableExportView_table_picker_form.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U374_TableExportView_table_picker_form.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U374_TableExportView_table_picker_form.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U374_TableExportView_table_picker_form.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U374_TableExportView.table_picker_form"
 }

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `get_field_label`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/cfp.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U248_get_field_label.py`
 
 ```markdown
 ### U248 `get_field_label`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U248-BB-01` | `get_field_label` | `src/pretalx/orga/views/cfp.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U248_get_field_label.py`.
 
 ---
 

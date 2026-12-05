@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U284-BB-05,U284,render_to_mail,src/pretalx/mail/domain/render.py,Cận biên,len subject 199,-,subject_template='a'*199,subject=='a'*199,Đúng như kết quả mong đợi,Pass
+U284-BB-06,U284,render_to_mail,src/pretalx/mail/domain/render.py,Cận biên,len subject 201,-,subject_template='a'*201,subject=='a'*198+'…' (len 199),Đúng như kết quả mong đợi,Pass

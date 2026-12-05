@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 12 − 10 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 1 |
-| File test | [`test_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_speaker_units.py) |
+| File test | [`test_U148_SpeakerView_get_context_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U148_SpeakerView_get_context_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -94,7 +94,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U148-WB-01: `Unit/whitebox/test_speaker_units.py::test_speaker_view_get_context_data_classifies_answers_and_sets_avatar`
+- U148-WB-01: `Unit/bo_test_c2/test_U148_SpeakerView_get_context_data.py::test_speaker_view_get_context_data_classifies_answers_and_sets_avatar`
 
 ## 5. Chạy lại
 

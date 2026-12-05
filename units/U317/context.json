@@ -31,11 +31,11 @@
   ],
   "calls_made": [],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/api_schedule/test_api_views_question.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_api_views_question_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U317_AnswerOptionViewSet.get_unversioned_serializer_class"
 }

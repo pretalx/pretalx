@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U064-BB-07,U064,QuestionView.form_valid,src/pretalx/orga/views/cfp.py,Cận biên,changed: 0 (chỉ form mới đánh DELETE),variant 'multiple_choice'; formset chỉ có form mới đã điền nhưng đánh DELETE,POST kèm file options,Không lỗi; câu hỏi lưu; save_related_formset không được gọi,Đúng như kết quả mong đợi,Pass

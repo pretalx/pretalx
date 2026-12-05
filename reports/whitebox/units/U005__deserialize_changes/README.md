@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 20 + 1 = 21 (= E − N + 2 = 60 − 41 + 2) |
 | Nhánh C2 | 40/40 |
 | Số test case | 2 |
-| File test | [`test_schedule_domain_changes_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py) |
+| File test | [`test_U005_deserialize_changes.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U005_deserialize_changes.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -233,11 +233,11 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L68→L69 (lặp) | U005-WB-01 |
-| 2 | L68→L73 (thoát vòng lặp) | U005-WB-01, U005-WB-02 |
+| 2 | L68→L73 (thoát vòng lặp) | U005-WB-02, U005-WB-01 |
 | 3 | L69→L70 (Đúng) | U005-WB-01 |
 | 4 | L69→L71 (Sai) | U005-WB-01 |
 | 5 | L73→L74 (lặp) | U005-WB-01 |
-| 6 | L73→L83 (thoát vòng lặp) | U005-WB-01, U005-WB-02 |
+| 6 | L73→L83 (thoát vòng lặp) | U005-WB-02, U005-WB-01 |
 | 7 | L74→L75 (Đúng) | U005-WB-01 |
 | 8 | L74→L76 (Sai) | U005-WB-01 |
 | 9 | L76→L77 (Đúng) | U005-WB-01 |
@@ -253,19 +253,19 @@ flowchart TD
 | 19 | L102→L103 (Đúng) | U005-WB-01 |
 | 20 | L102→L107 (Sai) | U005-WB-02 |
 | 21 | L115→L116 (lặp) | U005-WB-01 |
-| 22 | L115→L123 (thoát vòng lặp) | U005-WB-01, U005-WB-02 |
+| 22 | L115→L123 (thoát vòng lặp) | U005-WB-02, U005-WB-01 |
 | 23 | L117→L115 (Sai) | U005-WB-01 |
 | 24 | L117→L118 (Đúng) | U005-WB-01 |
 | 25 | L119→L120 (Đúng) | U005-WB-01 |
 | 26 | L119→L121 (Sai) | U005-WB-01 |
 | 27 | L123→L124 (lặp) | U005-WB-01 |
-| 28 | L123→L131 (thoát vòng lặp) | U005-WB-01, U005-WB-02 |
+| 28 | L123→L131 (thoát vòng lặp) | U005-WB-02, U005-WB-01 |
 | 29 | L125→L123 (Sai) | U005-WB-01 |
 | 30 | L125→L126 (Đúng) | U005-WB-01 |
 | 31 | L127→L128 (Đúng) | U005-WB-01 |
 | 32 | L127→L129 (Sai) | U005-WB-01 |
 | 33 | L131→L132 (lặp) | U005-WB-01 |
-| 34 | L131→L163 (thoát vòng lặp) | U005-WB-01, U005-WB-02 |
+| 34 | L131→L163 (thoát vòng lặp) | U005-WB-02, U005-WB-01 |
 | 35 | L139→L131 (Sai) | U005-WB-01 |
 | 36 | L139→L140 (Đúng) | U005-WB-01 |
 | 37 | L142→L143 (Đúng) | U005-WB-01 |
@@ -282,8 +282,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U005-WB-01: `Unit/whitebox/test_schedule_domain_changes_units.py::test_deserialize_changes_hydrates_and_skips_missing_records`
-- U005-WB-02: `Unit/whitebox/test_schedule_domain_changes_units.py::test_deserialize_changes_empty_payload`
+- U005-WB-01: `Unit/bo_test_c2/test_U005_deserialize_changes.py::test_deserialize_changes_hydrates_and_skips_missing_records`
+- U005-WB-02: `Unit/bo_test_c2/test_U005_deserialize_changes.py::test_deserialize_changes_empty_payload`
 
 ## 5. Chạy lại
 

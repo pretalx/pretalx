@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `parse_attributes`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/components.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_misc/test_common_components.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U131_parse_attributes.py, kiemthu_tests/Unit/bo_test_bien/test_U131_parse_attributes.py, kiemthu_tests/Unit/bo_test_can_bien/test_U131_parse_attributes.py`
 
 ```markdown
 ### U131 `parse_attributes`
@@ -113,7 +113,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U131-BB-01` | `parse_attributes` | `src/pretalx/common/components.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_misc/test_common_components.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U131_parse_attributes.py, kiemthu_tests/Unit/bo_test_bien/test_U131_parse_attributes.py, kiemthu_tests/Unit/bo_test_can_bien/test_U131_parse_attributes.py`.
 
 ---
 

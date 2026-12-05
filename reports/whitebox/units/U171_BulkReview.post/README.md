@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 21 − 16 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 6 |
-| File test | [`test_orga_views_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py) |
+| File test | [`test_U171_BulkReview_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U171_BulkReview_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -102,16 +102,16 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L345→L346 (Đúng) | U171-WB-03, U171-WB-04 |
-| 2 | L345→L351 (Sai) | U171-WB-05, U171-WB-01, U171-WB-06, U171-WB-02 |
+| 1 | L345→L346 (Đúng) | U171-WB-04, U171-WB-03 |
+| 2 | L345→L351 (Sai) | U171-WB-06, U171-WB-01, U171-WB-02, U171-WB-05 |
 | 3 | L346→L347 (Đúng) | U171-WB-03 |
 | 4 | L346→L348 (Sai) | U171-WB-04 |
-| 5 | L358→L359 (Đúng) | U171-WB-05, U171-WB-06, U171-WB-02 |
+| 5 | L358→L359 (Đúng) | U171-WB-06, U171-WB-02, U171-WB-05 |
 | 6 | L358→L366 (Sai) | U171-WB-01 |
 | 7 | L359→L360 (Đúng) | U171-WB-05 |
 | 8 | L359→L361 (Sai) | U171-WB-06, U171-WB-02 |
 | 9 | L361→L362 (Đúng) | U171-WB-06 |
-| 10 | L361→L364 (Sai) | U171-WB-05, U171-WB-02 |
+| 10 | L361→L364 (Sai) | U171-WB-02, U171-WB-05 |
 | 11 | L366→L367 (Đúng) | U171-WB-01 |
 | 12 | L366→L369 (Sai) | U171-WB-01 |
 
@@ -128,12 +128,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U171-WB-01: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_invalid_htmx_and_non_htmx`
-- U171-WB-02: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_valid_htmx[False]`
-- U171-WB-03: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_missing_submission_htmx`
-- U171-WB-04: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_missing_submission_non_htmx`
-- U171-WB-05: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_valid_htmx[True]`
-- U171-WB-06: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_post_valid_non_htmx`
+- U171-WB-01: `Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_invalid_htmx_and_non_htmx`
+- U171-WB-02: `Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_valid_htmx[False]`
+- U171-WB-03: `Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_missing_submission_htmx`
+- U171-WB-04: `Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_missing_submission_non_htmx`
+- U171-WB-05: `Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_valid_htmx[True]`
+- U171-WB-06: `Unit/bo_test_c2/test_U171_BulkReview_post.py::test_bulk_review_post_valid_non_htmx`
 
 ## 5. Chạy lại
 

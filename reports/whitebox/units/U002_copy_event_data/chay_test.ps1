@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_domain_event_units.py::test_copy_event_data_copies_all_relations_and_skips_attributes' `
-    'Unit/whitebox/test_event_domain_event_units.py::test_copy_event_data_without_skip_attributes_and_with_existing_rooms'
+    'Unit/bo_test_c2/test_U002_copy_event_data.py::test_copy_event_data_copies_all_relations_and_skips_attributes' `
+    'Unit/bo_test_c2/test_U002_copy_event_data.py::test_copy_event_data_without_skip_attributes_and_with_existing_rooms'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U002 $data
 } finally {
     Pop-Location

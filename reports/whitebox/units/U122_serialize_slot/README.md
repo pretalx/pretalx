@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py) |
+| File test | [`test_U122_serialize_slot.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U122_serialize_slot.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -87,8 +87,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U122-WB-01: `Unit/whitebox/test_orga_views_schedule_units.py::test_serialize_slot_with_submission_full_fields`
-- U122-WB-02: `Unit/whitebox/test_orga_views_schedule_units.py::test_serialize_slot_without_submission`
+- U122-WB-01: `Unit/bo_test_c2/test_U122_serialize_slot.py::test_serialize_slot_with_submission_full_fields`
+- U122-WB-02: `Unit/bo_test_c2/test_U122_serialize_slot.py::test_serialize_slot_without_submission`
 
 ## 5. Chạy lại
 

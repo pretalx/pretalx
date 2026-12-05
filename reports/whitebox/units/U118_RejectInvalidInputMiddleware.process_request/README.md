@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 7 − 6 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_common_middleware_security_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_middleware_security_units.py) |
+| File test | [`test_U118_RejectInvalidInputMiddleware_process_request.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -80,9 +80,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U118-WB-01: `Unit/whitebox/test_common_middleware_security_units.py::test_reject_invalid_input_allows_clean_get_and_post`
-- U118-WB-02: `Unit/whitebox/test_common_middleware_security_units.py::test_reject_invalid_input_blocks_null_bytes_in_form_post`
-- U118-WB-03: `Unit/whitebox/test_common_middleware_security_units.py::test_reject_invalid_input_blocks_null_bytes_in_path_or_query[/hello-a=1%002]`
+- U118-WB-01: `Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py::test_reject_invalid_input_allows_clean_get_and_post`
+- U118-WB-02: `Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py::test_reject_invalid_input_blocks_null_bytes_in_form_post`
+- U118-WB-03: `Unit/bo_test_c2/test_U118_RejectInvalidInputMiddleware_process_request.py::test_reject_invalid_input_blocks_null_bytes_in_path_or_query[/hello-a=1%002]`
 
 ## 5. Chạy lại
 

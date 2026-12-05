@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `SubmitterAccessCodeTable.value_submission_types`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/tables/cfp.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U362_SubmitterAccessCodeTable_value_submission_types.py, kiemthu_tests/Unit/bo_test_bien/test_U362_SubmitterAccessCodeTable_value_submission_types.py, kiemthu_tests/Unit/bo_test_can_bien/test_U362_SubmitterAccessCodeTable_value_submission_types.py`
 
 ```markdown
 ### U362 `SubmitterAccessCodeTable.value_submission_types`
@@ -107,7 +107,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U362-BB-01` | `SubmitterAccessCodeTable.value_submission_types` | `src/pretalx/orga/tables/cfp.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U362_SubmitterAccessCodeTable_value_submission_types.py, kiemthu_tests/Unit/bo_test_bien/test_U362_SubmitterAccessCodeTable_value_submission_types.py, kiemthu_tests/Unit/bo_test_can_bien/test_U362_SubmitterAccessCodeTable_value_submission_types.py`.
 
 ---
 

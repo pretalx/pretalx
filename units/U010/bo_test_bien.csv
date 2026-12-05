@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U010-BB-09,U010,change_row,src/pretalx/common/templatetags/history.py,Biên,nhánh hiển thị: P9; số ngôn ngữ (P6): P2 / 0 ngôn ngữ,request.event=E,"field='title', change={'old':{},'new':{}}",Mong đợi trả row rỗng hoặc row thường; thực tế IndexError tại rows[0] [NGHI LỖI: không xử lý dict rỗng hai phía],XFAIL (NGHI LỖI: change_row IndexError khi old/new đều là dict rỗng),XFAIL

@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_forms_fields_units.py::test_datetime_field_to_python_branches'
+    'Unit/bo_test_c2/test_U270_DateTimeField_to_python.py::test_datetime_field_to_python_branches'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U270 $data
 } finally {
     Pop-Location

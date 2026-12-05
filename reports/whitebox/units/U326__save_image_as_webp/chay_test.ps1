@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_image_units.py::test_save_image_as_webp_commits_or_discards[newer.png-False-True]' `
-    'Unit/whitebox/test_common_image_units.py::test_save_image_as_webp_commits_or_discards[orig.png-True-False]'
+    'Unit/bo_test_c2/test_U326_save_image_as_webp.py::test_save_image_as_webp_commits_or_discards[newer.png-False-True]' `
+    'Unit/bo_test_c2/test_U326_save_image_as_webp.py::test_save_image_as_webp_commits_or_discards[orig.png-True-False]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U326 $data
 } finally {
     Pop-Location

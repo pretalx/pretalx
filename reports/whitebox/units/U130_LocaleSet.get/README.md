@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 10 − 8 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_cfp_views_locale_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_locale_units.py) |
+| File test | [`test_U130_LocaleSet_get.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U130_LocaleSet_get.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -74,7 +74,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L21→L22 (Đúng) | U130-WB-01, U130-WB-04, U130-WB-03 |
+| 1 | L21→L22 (Đúng) | U130-WB-01, U130-WB-03, U130-WB-04 |
 | 2 | L21→L42 (Sai) | U130-WB-02 |
 | 3 | L22→L23 (Đúng) | U130-WB-01, U130-WB-04 |
 | 4 | L22→L30 (Sai) | U130-WB-03 |
@@ -92,10 +92,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U130-WB-01: `Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_updates_authenticated_user_without_event`
-- U130-WB-02: `Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_ignores_invalid_locale`
-- U130-WB-03: `Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_sets_cookie_for_anonymous_user`
-- U130-WB-04: `Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_updates_speaker_profile_and_uses_fallback_utc`
+- U130-WB-01: `Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_updates_authenticated_user_without_event`
+- U130-WB-02: `Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_ignores_invalid_locale`
+- U130-WB-03: `Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_sets_cookie_for_anonymous_user`
+- U130-WB-04: `Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_updates_speaker_profile_and_uses_fallback_utc`
 
 ## 5. Chạy lại
 

@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_rules_unit.py::test_can_be_removed_branches[obj1-True]' `
-    'Unit/whitebox/test_submission_rules_unit.py::test_can_be_removed_branches[None-None]' `
-    'Unit/whitebox/test_submission_rules_unit.py::test_can_be_removed_branches[obj2-False]'
+    'Unit/bo_test_c2/test_U399_can_be_removed.py::test_can_be_removed_branches[obj1-True]' `
+    'Unit/bo_test_c2/test_U399_can_be_removed.py::test_can_be_removed_branches[None-None]' `
+    'Unit/bo_test_c2/test_U399_can_be_removed.py::test_can_be_removed_branches[obj2-False]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U399 $data
 } finally {
     Pop-Location

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 23 − 16 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 3 |
-| File test | [`test_mail_domain_preview_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_preview_units.py) |
+| File test | [`test_U095_scan_markdown_state.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U095_scan_markdown_state.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -84,19 +84,19 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L28→L29 (lặp) | U095-WB-03, U095-WB-02, U095-WB-01 |
-| 2 | L28→L41 (thoát vòng lặp) | U095-WB-03, U095-WB-02, U095-WB-01 |
+| 1 | L28→L29 (lặp) | U095-WB-02, U095-WB-01, U095-WB-03 |
+| 2 | L28→L41 (thoát vòng lặp) | U095-WB-02, U095-WB-01, U095-WB-03 |
 | 3 | L29→L30 (Đúng) | U095-WB-02 |
-| 4 | L29→L31 (Sai) | U095-WB-03, U095-WB-02, U095-WB-01 |
-| 5 | L31→L32 (Đúng) | U095-WB-03, U095-WB-02 |
-| 6 | L31→L34 (Sai) | U095-WB-03, U095-WB-02, U095-WB-01 |
-| 7 | L32→L28 (Sai) | U095-WB-03, U095-WB-02 |
+| 4 | L29→L31 (Sai) | U095-WB-02, U095-WB-01, U095-WB-03 |
+| 5 | L31→L32 (Đúng) | U095-WB-02, U095-WB-03 |
+| 6 | L31→L34 (Sai) | U095-WB-02, U095-WB-01, U095-WB-03 |
+| 7 | L32→L28 (Sai) | U095-WB-02, U095-WB-03 |
 | 8 | L32→L33 (Đúng) | U095-WB-03 |
 | 9 | L34→L35 (Đúng) | U095-WB-01 |
-| 10 | L34→L37 (Sai) | U095-WB-03, U095-WB-02, U095-WB-01 |
+| 10 | L34→L37 (Sai) | U095-WB-02, U095-WB-01, U095-WB-03 |
 | 11 | L35→L28 (Sai) | U095-WB-01 |
 | 12 | L35→L36 (Đúng) | U095-WB-01 |
-| 13 | L37→L38 (Đúng) | U095-WB-03, U095-WB-02 |
+| 13 | L37→L38 (Đúng) | U095-WB-02, U095-WB-03 |
 | 14 | L37→L39 (Sai) | U095-WB-02, U095-WB-01 |
 | 15 | L39→L28 (Sai) | U095-WB-02, U095-WB-01 |
 | 16 | L39→L40 (Đúng) | U095-WB-01 |
@@ -111,9 +111,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U095-WB-01: `Unit/whitebox/test_mail_domain_preview_units.py::test_scan_markdown_state[[label](https://example.com)-0-0]`
-- U095-WB-02: `Unit/whitebox/test_mail_domain_preview_units.py::test_scan_markdown_state[`code\nnext line-0-0]`
-- U095-WB-03: `Unit/whitebox/test_mail_domain_preview_units.py::test_scan_markdown_state[`code`-0-0]`
+- U095-WB-01: `Unit/bo_test_c2/test_U095_scan_markdown_state.py::test_scan_markdown_state[[label](https://example.com)-0-0]`
+- U095-WB-02: `Unit/bo_test_c2/test_U095_scan_markdown_state.py::test_scan_markdown_state[`code\nnext line-0-0]`
+- U095-WB-03: `Unit/bo_test_c2/test_U095_scan_markdown_state.py::test_scan_markdown_state[`code`-0-0]`
 
 ## 5. Chạy lại
 

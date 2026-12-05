@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U245-BB-05,U245,task_create_mails_for_template,src/pretalx/mail/tasks.py,Biên,recipients: 0,template T tồn tại,"template_id=T.pk, recipients=[]","{'count':0,'render_failures':0,'skip_queue':False}",Đúng như kết quả mong đợi,Pass

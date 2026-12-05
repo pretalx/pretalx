@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `SubmissionOrgaForm._configure_attendee_signup_required`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/interfaces/forms/submission.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_submission.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U067_SubmissionOrgaForm__configure_attendee_signup_required.py`
 
 ```markdown
 ### U067 `SubmissionOrgaForm._configure_attendee_signup_required`
@@ -116,7 +116,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U067-BB-01` | `SubmissionOrgaForm._configure_attendee_signup_required` | `src/pretalx/submission/interfaces/forms/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_submission.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U067_SubmissionOrgaForm__configure_attendee_signup_required.py`.
 
 ---
 

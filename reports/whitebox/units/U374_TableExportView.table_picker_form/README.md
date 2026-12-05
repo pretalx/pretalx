@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_exports_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_exports_units.py) |
+| File test | [`test_U374_TableExportView_table_picker_form.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U374_TableExportView_table_picker_form.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U374-WB-01: `Unit/whitebox/test_orga_views_exports_units.py::test_table_export_view_table_picker_form_returns_form_when_no_table`
-- U374-WB-02: `Unit/whitebox/test_orga_views_exports_units.py::test_table_export_view_table_picker_form_returns_none_when_table_selected`
+- U374-WB-01: `Unit/bo_test_c2/test_U374_TableExportView_table_picker_form.py::test_table_export_view_table_picker_form_returns_form_when_no_table`
+- U374-WB-02: `Unit/bo_test_c2/test_U374_TableExportView_table_picker_form.py::test_table_export_view_table_picker_form_returns_none_when_table_selected`
 
 ## 5. Chạy lại
 

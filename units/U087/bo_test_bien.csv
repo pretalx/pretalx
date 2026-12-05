@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U087-BB-09,U087,check_system_email,src/pretalx/common/checks.py,Biên,mail.port: min=0 (P2),"OPTIONS host='smtp.example.org', port=0, MAIL_FROM hợp lệ",app_configs=None,Trả về [W003 msg='Missing email configuration: mail.port'],Đúng như kết quả mong đợi,Pass

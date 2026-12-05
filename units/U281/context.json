@@ -26,11 +26,11 @@
   "environment_dependencies": [
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_redirect.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_views_redirect_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U281_is_samesite_referer.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U281_is_samesite_referer.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U281__is_samesite_referer"
 }

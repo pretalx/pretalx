@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U216-BB-07,U216,ReviewSubmission.post,src/pretalx/orga/views/review.py,Biên,review_submit: A2; ignored_reviews: I1 / 0 phần tử (min),event slug 'conf'; reviewer U; submission ABC (pk=10) và DEF (pk=11) chưa review,"POST review_submit=skip_for_now trên ABC, session trống",session['conf_ignored_reviews']=[10]; 302 tới DEF.orga_urls.reviews,Đúng như kết quả mong đợi,Pass

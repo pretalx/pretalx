@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U266-BB-02,U266,check_admin_email,src/pretalx/common/checks.py,Biên,app_configs: P1; settings.ADMINS (số phần tử): P1 / min (0),settings.ADMINS=[],app_configs=None,"Trả về list 1 CheckMessage level=INFO, id='pretalx.I002'",Đúng như kết quả mong đợi,Pass

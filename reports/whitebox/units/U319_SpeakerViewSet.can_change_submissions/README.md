@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_api_views_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_speaker_units.py) |
+| File test | [`test_U319_SpeakerViewSet_can_change_submissions.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U319_SpeakerViewSet_can_change_submissions.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -53,8 +53,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U319-WB-01: `Unit/whitebox/test_api_views_speaker_units.py::test_speaker_can_change_submissions[False-True-None]`
-- U319-WB-02: `Unit/whitebox/test_api_views_speaker_units.py::test_speaker_can_change_submissions[True-False-False]`
+- U319-WB-01: `Unit/bo_test_c2/test_U319_SpeakerViewSet_can_change_submissions.py::test_speaker_can_change_submissions[False-True-None]`
+- U319-WB-02: `Unit/bo_test_c2/test_U319_SpeakerViewSet_can_change_submissions.py::test_speaker_can_change_submissions[True-False-False]`
 
 ## 5. Chạy lại
 

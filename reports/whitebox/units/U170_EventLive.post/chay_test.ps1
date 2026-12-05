@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_activate_success_with_extra_messages' `
-    'Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_deactivate_already_hidden' `
-    'Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_activate_already_public' `
-    'Unit/whitebox/test_orga_views_event_units.py::test_event_live_post_deactivate_public_event'
+    'Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_activate_success_with_extra_messages' `
+    'Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_deactivate_already_hidden' `
+    'Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_activate_already_public' `
+    'Unit/bo_test_c2/test_U170_EventLive_post.py::test_event_live_post_deactivate_public_event'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U170 $data
 } finally {
     Pop-Location

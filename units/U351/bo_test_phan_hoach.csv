@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U351-BB-01,U351,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P1; _args: P2,"ph=TrustedPlainMailTextPlaceholder('name',['event'], func=lambda event: event.name)","render({'event':E(name='Conf'),'user':u})",'Conf' (chỉ truyền khoá 'event' cho func),Đúng như kết quả mong đợi,Pass
+U351-BB-02,U351,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P1; _args: P1,"ph với args=[], func=lambda: 'x'",render({'event':E}),'x' (func gọi không tham số),Đúng như kết quả mong đợi,Pass
+U351-BB-03,U351,TrustedPlainMailTextPlaceholder.render,src/pretalx/mail/domain/placeholders.py,Phân hoạch,context: P2; _args: P2,ph args=['event'],render({}),KeyError 'event',Đúng như kết quả mong đợi,Pass

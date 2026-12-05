@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U365-BB-04,U365,SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,Biên,count: 1,"accepted_submission_count=1, has_arrived=True",value_has_arrived(record),True,Đúng như kết quả mong đợi,Pass

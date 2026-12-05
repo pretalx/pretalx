@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U377-WB-01,U377,BulkReview._build_row,test_U377_BulkReview__build_row.py,test_bulk_review_build_row,for category in self.categories = lặp; for category in self.categories = thoát,Kịch bản dựng trong test: bulk review build row,"assert row == { ""submission"": submission, ""form"": form, ""score_fields"": [""field-c1"", ""field-c2""], ""state"": ""saved"", }",Pass

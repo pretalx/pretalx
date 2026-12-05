@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 17 − 13 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_common_checks_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_checks_units.py) |
+| File test | [`test_U087_check_system_email.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U087_check_system_email.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -122,9 +122,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U087-WB-01: `Unit/whitebox/test_common_checks_units.py::test_check_system_email_missing_fields_and_both_tls_ssl`
-- U087-WB-02: `Unit/whitebox/test_common_checks_units.py::test_check_system_email_missing_options_and_invalid_from`
-- U087-WB-03: `Unit/whitebox/test_common_checks_units.py::test_check_system_email_skips_when_app_configs_given`
+- U087-WB-01: `Unit/bo_test_c2/test_U087_check_system_email.py::test_check_system_email_missing_fields_and_both_tls_ssl`
+- U087-WB-02: `Unit/bo_test_c2/test_U087_check_system_email.py::test_check_system_email_missing_options_and_invalid_from`
+- U087-WB-03: `Unit/bo_test_c2/test_U087_check_system_email.py::test_check_system_email_skips_when_app_configs_given`
 
 ## 5. Chạy lại
 

@@ -1,6 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U387-BB-01,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Phân hoạch,published: P1; others: P1,"v1 (t1), v2 (t2>t1), WIP",wip.previous_schedule,v2,Đúng như kết quả mong đợi,Pass
-U387-BB-02,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Phân hoạch,published: P2; others: P2,v1 là bản đầu tiên (chỉ có thêm WIP),v1.previous_schedule,None,Đúng như kết quả mong đợi,Pass
-U387-BB-03,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Biên,published khác = self,v1.published == v2.published,v2.previous_schedule,None (published__lt nghiêm ngặt),Đúng như kết quả mong đợi,Pass
-U387-BB-04,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Cận biên,published khác = self-1s,v1.published = v2.published - 1s,v2.previous_schedule,v1,Đúng như kết quả mong đợi,Pass
-U387-BB-05,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Cận biên,published khác = self+1s,v1.published = v2.published + 1s (không bản nào khác),v2.previous_schedule,None,Đúng như kết quả mong đợi,Pass

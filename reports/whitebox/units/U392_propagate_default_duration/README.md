@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_submission_domain_submission_type_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_submission_type_units.py) |
+| File test | [`test_U392_propagate_default_duration.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U392_propagate_default_duration.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -54,7 +54,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U392-WB-01: `Unit/whitebox/test_submission_domain_submission_type_units.py::test_propagate_default_duration_updates_matching_submissions`
+- U392-WB-01: `Unit/bo_test_c2/test_U392_propagate_default_duration.py::test_propagate_default_duration_updates_matching_submissions`
 
 ## 5. Chạy lại
 

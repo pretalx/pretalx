@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 9 − 8 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_orga_views_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py) |
+| File test | [`test_U250_Anonymise_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U250_Anonymise_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -71,8 +71,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U250-WB-01: `Unit/whitebox/test_orga_views_submission_units.py::test_anonymise_form_valid_marks_anonymised_and_redirects_to_self`
-- U250-WB-02: `Unit/whitebox/test_orga_views_submission_units.py::test_anonymise_form_valid_updates_and_redirects_to_next`
+- U250-WB-01: `Unit/bo_test_c2/test_U250_Anonymise_form_valid.py::test_anonymise_form_valid_marks_anonymised_and_redirects_to_self`
+- U250-WB-02: `Unit/bo_test_c2/test_U250_Anonymise_form_valid.py::test_anonymise_form_valid_updates_and_redirects_to_next`
 
 ## 5. Chạy lại
 

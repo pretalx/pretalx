@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 8 − 8 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_common_cmd_create_test_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_cmd_create_test_event_units.py) |
+| File test | [`test_U088_Command_build_cfp_stage.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U088_Command_build_cfp_stage.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -119,7 +119,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U088-WB-01: `Unit/whitebox/test_common_cmd_create_test_event_units.py::test_build_cfp_stage_creates_submissions_and_adds_extra_speakers`
+- U088-WB-01: `Unit/bo_test_c2/test_U088_Command_build_cfp_stage.py::test_build_cfp_stage_creates_submissions_and_adds_extra_speakers`
 
 ## 5. Chạy lại
 

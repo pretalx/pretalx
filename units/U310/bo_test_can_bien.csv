@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U310-BB-07,U310,validate_speakers_within_limit,src/pretalx/submission/validators/speaker.py,Cận biên,tổng: max-1 (P1),cfp.max_speakers=3,"current=1, pending=0, additional=1",Không lỗi,Đúng như kết quả mong đợi,Pass
+U310-BB-08,U310,validate_speakers_within_limit,src/pretalx/submission/validators/speaker.py,Cận biên,tổng: max+1 (P2),max_speakers=3,"current=2, pending=1, additional=1",ValidationError 'This would exceed the maximum of 3 speakers per proposal. Currently: 2 speaker(s) and 1 pending invitation(s).',Đúng như kết quả mong đợi,Pass
+U310-BB-09,U310,validate_speakers_within_limit,src/pretalx/submission/validators/speaker.py,Cận biên,max_speakers: P1; tổng: 51 (P2),max_speakers=None,"current=1, pending=0, additional=50",ValidationError '...maximum of 50 speakers...',Đúng như kết quả mong đợi,Pass

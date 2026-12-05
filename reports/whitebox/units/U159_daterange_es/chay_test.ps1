@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_different_year' `
-    'Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_same_day' `
-    'Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_same_month' `
-    'Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_same_year_different_month'
+    'Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_different_year' `
+    'Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_same_day' `
+    'Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_same_month' `
+    'Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_same_year_different_month'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U159 $data
 } finally {
     Pop-Location

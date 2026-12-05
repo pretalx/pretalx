@@ -26,11 +26,11 @@
     "str"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_export.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U207_filters_to_querydict.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U207_filters_to_querydict.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U207_filters_to_querydict.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U207_filters_to_querydict.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U207_filters_to_querydict"
 }

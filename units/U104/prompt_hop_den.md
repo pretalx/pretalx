@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `Command.handle`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/management/commands/init.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_init.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U104_Command_handle.py`
 
 ```markdown
 ### U104 `Command.handle` (lệnh `init`)
@@ -118,7 +118,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U104-BB-01` | `Command.handle` | `src/pretalx/common/management/commands/init.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_misc/test_common_management_commands_init.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U104_Command_handle.py`.
 
 ---
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 6 − 6 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_common_log_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_log_units.py) |
+| File test | [`test_U231_settings_keys.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U231_settings_keys.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -64,7 +64,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U231-WB-01: `Unit/whitebox/test_common_log_units.py::test_settings_keys_extracts_json_and_hierarkey_fields`
+- U231-WB-01: `Unit/bo_test_c2/test_U231_settings_keys.py::test_settings_keys_extracts_json_and_hierarkey_fields`
 
 ## 5. Chạy lại
 

@@ -29,11 +29,11 @@
   "environment_dependencies": [
     "Ngôn ngữ / chuỗi dịch (translation)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_models_user.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_person_models_user_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U384_validate_username.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U384_validate_username.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U384_validate_username"
 }

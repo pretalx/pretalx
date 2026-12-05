@@ -6,72 +6,80 @@
   "line_end": 85,
   "cc": 7,
   "batch": "common_tables_forms",
-  "blackbox": {
-    "total": 9,
-    "passed": 8,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U152_FunctionOrderMixin___init.py",
+    "total": 7,
+    "passed": 6,
     "xfail_nghi_loi": 1,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py"
-    ],
     "cases": [
       {
         "ma_tc": "U152-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U152-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U152-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U152-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U152-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U152-BB-06",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U152-BB-07",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: F('title') gây AttributeError (không có source_expressions))"
-      },
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U152_FunctionOrderMixin___init.py",
+    "total": 1,
+    "passed": 1,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
       {
         "ma_tc": "U152-BB-08",
-        "ky_thuat": "Biên",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U152-BB-09",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U152_FunctionOrderMixin___init.py",
+    "total": 1,
+    "passed": 1,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "ma_tc": "U152-BB-09",
+        "pass_fail": "Pass",
+        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
+      }
+    ]
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U152_FunctionOrderMixin___init.py",
     "nodes": 17,
     "edges": 22,
     "vg": 7,
@@ -80,9 +88,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 3,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U152_FunctionOrderMixin.__init__/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U152_FunctionOrderMixin.__init__/README.md"
   }

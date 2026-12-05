@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 6 − 5 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_cfp_flow_steps_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py) |
+| File test | [`test_U202_ProfileStep_set_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U202_ProfileStep_set_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -68,9 +68,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U202-WB-01: `Unit/whitebox/test_cfp_flow_steps_units.py::test_profile_step_set_data_persists_non_keep_avatar_action[request_obj2-None]`
-- U202-WB-02: `Unit/whitebox/test_cfp_flow_steps_units.py::test_profile_step_set_data_persists_non_keep_avatar_action[None-None]`
-- U202-WB-03: `Unit/whitebox/test_cfp_flow_steps_units.py::test_profile_step_set_data_persists_non_keep_avatar_action[request_obj4-upload]`
+- U202-WB-01: `Unit/bo_test_c2/test_U202_ProfileStep_set_data.py::test_profile_step_set_data_persists_non_keep_avatar_action[request_obj2-None]`
+- U202-WB-02: `Unit/bo_test_c2/test_U202_ProfileStep_set_data.py::test_profile_step_set_data_persists_non_keep_avatar_action[None-None]`
+- U202-WB-03: `Unit/bo_test_c2/test_U202_ProfileStep_set_data.py::test_profile_step_set_data_persists_non_keep_avatar_action[request_obj4-upload]`
 
 ## 5. Chạy lại
 

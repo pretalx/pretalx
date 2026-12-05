@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `copy_event_data`
 - Lô phân hệ: `mail_event`
 - Tệp nguồn: `src/pretalx/event/domain/event.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U002_copy_event_data.py, kiemthu_tests/Unit/bo_test_bien/test_U002_copy_event_data.py, kiemthu_tests/Unit/bo_test_can_bien/test_U002_copy_event_data.py`
 
 ```markdown
 ### U002 `copy_event_data`
@@ -121,7 +121,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U002-BB-01` | `copy_event_data` | `src/pretalx/event/domain/event.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U002_copy_event_data.py, kiemthu_tests/Unit/bo_test_bien/test_U002_copy_event_data.py, kiemthu_tests/Unit/bo_test_can_bien/test_U002_copy_event_data.py`.
 
 ---
 

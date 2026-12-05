@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_tables_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py) |
+| File test | [`test_U247_ReviewTable_get_can_see_all_reviews.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U247_ReviewTable_get_can_see_all_reviews.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -53,12 +53,12 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U247-WB-01 | event=None; user=namespace(pk=1) | expected=False ¦ assert ReviewTable.get_can_see_all_reviews(event, user) is expected | L713→L714 (Đúng) | Pass |
-| U247-WB-02 | event=namespace(pk=1); user=namespace(pk=2, has_perm=<function <lambda> at 0x000001898A7BECA0>) | expected=True ¦ assert ReviewTable.get_can_see_all_reviews(event, user) is expected | L713→L715 (Sai) | Pass |
+| U247-WB-02 | event=namespace(pk=1); user=namespace(pk=2, has_perm=<function <lambda> at 0x0000025930B95EE0>) | expected=True ¦ assert ReviewTable.get_can_see_all_reviews(event, user) is expected | L713→L715 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U247-WB-01: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_get_can_see_all_reviews[None-user0-False]`
-- U247-WB-02: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_get_can_see_all_reviews[event3-user3-True]`
+- U247-WB-01: `Unit/bo_test_c2/test_U247_ReviewTable_get_can_see_all_reviews.py::test_review_table_get_can_see_all_reviews[None-user0-False]`
+- U247-WB-02: `Unit/bo_test_c2/test_U247_ReviewTable_get_can_see_all_reviews.py::test_review_table_get_can_see_all_reviews[event3-user3-True]`
 
 ## 5. Chạy lại
 

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `render_template_to_mail`
 - Lô phân hệ: `mail_event`
 - Tệp nguồn: `src/pretalx/mail/domain/render.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_render.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U353_render_template_to_mail.py`
 
 ```markdown
 ### U353 `render_template_to_mail`
@@ -107,7 +107,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U353-BB-01` | `render_template_to_mail` | `src/pretalx/mail/domain/render.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_render.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U353_render_template_to_mail.py`.
 
 ---
 

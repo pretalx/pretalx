@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 27 − 19 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 10 |
-| File test | [`test_orga_views_person_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_person_units.py) |
+| File test | [`test_U054_UserSettings_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U054_UserSettings_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -126,17 +126,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L82→L83 (Đúng) | U054-WB-04 |
-| 2 | L82→L85 (Sai) | U054-WB-05, U054-WB-07, U054-WB-02, U054-WB-10, U054-WB-03, U054-WB-09, U054-WB-01, U054-WB-08, U054-WB-06 |
-| 3 | L85→L86 (Đúng) | U054-WB-02, U054-WB-06 |
-| 4 | L85→L94 (Sai) | U054-WB-05, U054-WB-07, U054-WB-10, U054-WB-03, U054-WB-09, U054-WB-01, U054-WB-08 |
+| 2 | L82→L85 (Sai) | U054-WB-07, U054-WB-09, U054-WB-08, U054-WB-06, U054-WB-02, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10 |
+| 3 | L85→L86 (Đúng) | U054-WB-06, U054-WB-02 |
+| 4 | L85→L94 (Sai) | U054-WB-07, U054-WB-09, U054-WB-08, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10 |
 | 5 | L88→L128 (Sai) | U054-WB-02 |
 | 6 | L88→L89 (Đúng) | U054-WB-06 |
 | 7 | L94→L95 (Đúng) | U054-WB-07 |
-| 8 | L94→L98 (Sai) | U054-WB-05, U054-WB-10, U054-WB-03, U054-WB-09, U054-WB-01, U054-WB-08 |
+| 8 | L94→L98 (Sai) | U054-WB-09, U054-WB-08, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10 |
 | 9 | L98→L103 (Đúng) | U054-WB-08 |
-| 10 | L98→L114 (Sai) | U054-WB-05, U054-WB-10, U054-WB-03, U054-WB-09, U054-WB-01 |
-| 11 | L114→L115 (Đúng) | U054-WB-10, U054-WB-03 |
-| 12 | L114→L119 (Sai) | U054-WB-05, U054-WB-09, U054-WB-01 |
+| 10 | L98→L114 (Sai) | U054-WB-09, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10 |
+| 11 | L114→L115 (Đúng) | U054-WB-03, U054-WB-10 |
+| 12 | L114→L119 (Sai) | U054-WB-09, U054-WB-05, U054-WB-01 |
 | 13 | L116→L117 (Đúng) | U054-WB-10 |
 | 14 | L116→L128 (Sai) | U054-WB-03 |
 | 15 | L119→L120 (Đúng) | U054-WB-09, U054-WB-01 |
@@ -161,16 +161,16 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U054-WB-01: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_token_revoke[False]`
-- U054-WB-02: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_login_form[False]`
-- U054-WB-03: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_token_upgrade[False]`
-- U054-WB-04: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_cancel_email_change`
-- U054-WB-05: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_invalid_falls_back_to_get`
-- U054-WB-06: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_login_form[True]`
-- U054-WB-07: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_profile_form`
-- U054-WB-08: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_token_form`
-- U054-WB-09: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_token_revoke[True]`
-- U054-WB-10: `Unit/whitebox/test_orga_views_person_units.py::test_user_settings_post_token_upgrade[True]`
+- U054-WB-01: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_token_revoke[False]`
+- U054-WB-02: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_login_form[False]`
+- U054-WB-03: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_token_upgrade[False]`
+- U054-WB-04: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_cancel_email_change`
+- U054-WB-05: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_invalid_falls_back_to_get`
+- U054-WB-06: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_login_form[True]`
+- U054-WB-07: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_profile_form`
+- U054-WB-08: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_token_form`
+- U054-WB-09: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_token_revoke[True]`
+- U054-WB-10: `Unit/bo_test_c2/test_U054_UserSettings_post.py::test_user_settings_post_token_upgrade[True]`
 
 ## 5. Chạy lại
 

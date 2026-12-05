@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U017-BB-08,U017,render_diff,src/pretalx/common/text/diff.py,Biên,threshold: len = threshold (P2),-,"render_diff('a'*10, 'b'*9, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass

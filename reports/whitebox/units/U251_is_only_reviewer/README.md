@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_rules_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_rules_units.py) |
+| File test | [`test_U251_is_only_reviewer.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U251_is_only_reviewer.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -60,8 +60,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U251-WB-01: `Unit/whitebox/test_person_rules_units.py::test_is_only_reviewer_branches[None-False]`
-- U251-WB-02: `Unit/whitebox/test_person_rules_units.py::test_is_only_reviewer_branches[user2-True]`
+- U251-WB-01: `Unit/bo_test_c2/test_U251_is_only_reviewer.py::test_is_only_reviewer_branches[None-False]`
+- U251-WB-02: `Unit/bo_test_c2/test_U251_is_only_reviewer.py::test_is_only_reviewer_branches[user2-True]`
 
 ## 5. Chạy lại
 

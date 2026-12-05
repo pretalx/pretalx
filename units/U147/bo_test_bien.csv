@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U147-BB-05,U147,get_option_count_help_text,src/pretalx/submission/validators/question.py,Biên,max_number: =min (P2),-,"text='', min=2, max=2",'Please select exactly 2 options.',Đúng như kết quả mong đợi,Pass

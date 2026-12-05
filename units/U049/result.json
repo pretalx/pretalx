@@ -6,84 +6,88 @@
   "line_end": 265,
   "cc": 15,
   "batch": "submission",
-  "blackbox": {
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U049_set_submission_state.py",
     "total": 11,
     "passed": 9,
     "xfail_nghi_loi": 2,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/submission/test_submission_domain_submission.py"
-    ],
     "cases": [
       {
         "ma_tc": "U049-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-06",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-07",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-08",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-09",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U049-BB-10",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: KeyError 'draft' trong log_actions, state đã lưu trước khi lỗi)"
       },
       {
         "ma_tc": "U049-BB-11",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không kiểm tra new_state hợp lệ, state rác được lưu rồi KeyError)"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_can_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U049_set_submission_state.py",
     "nodes": 15,
     "edges": 21,
     "vg": 8,
@@ -92,9 +96,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 5,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U049_set_submission_state/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U049_set_submission_state/README.md"
   }

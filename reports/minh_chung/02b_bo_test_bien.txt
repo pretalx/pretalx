@@ -1,0 +1,30 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.1.4, settings: tests.settings (from ini)
+rootdir: E:\Code\kiemthu\pretalx\kiemthu_tests
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-40.69.0, cov-7.1.0, django-4.14.0, mock-3.17.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [313 items]
+
+................................................................x....... [ 23%]
+...................x...............x.................................... [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 92%]
+...............x.......x.                                                [100%]
+============================== warnings summary ===============================
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+  E:\Code\kiemthu\pretalx\src\pretalx\orga\views\admin.py:66: PytestCollectionWarning: cannot collect test class 'TestMailView' because it has a __init__ constructor (from: Unit/bo_test_bien/test_U287_TestMailView_post.py)
+    class TestMailView(PermissionRequired, View):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL Unit/bo_test_bien/test_U015_nav_typeahead.py::test_U015_BB_12 - NGHI LỖI: page<1 không được kiểm tra -> slicing âm
+XFAIL Unit/bo_test_bien/test_U015_nav_typeahead.py::test_pagination_more[U015-BB-13] - NGHI LỖI: off-by-one total >= 20
+XFAIL Unit/bo_test_bien/test_U014_ScheduleData_data.py::test_schedule_data_day_assignment[U014-BB-09] - NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau
+XFAIL Unit/bo_test_bien/test_U010_change_row.py::test_U010_BB_09 - NGHI LỖI: change_row IndexError khi old/new đều là dict rỗng
+XFAIL Unit/bo_test_bien/test_U309_Submission_integer_uuid.py::test_U309_BB_07 - NGHI LỖI: không duy nhất với code rỗng/khác độ dài
+================= 308 passed, 5 xfailed, 4 warnings in 16.60s =================

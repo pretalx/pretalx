@@ -6,28 +6,43 @@
   "line_end": 94,
   "cc": 2,
   "batch": "common_views_mw",
-  "blackbox": {
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U348_Filterable_filterset.py",
     "total": 2,
     "passed": 2,
     "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [],
     "cases": [
       {
         "ma_tc": "U348-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U348-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_can_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U348_Filterable_filterset.py",
     "nodes": 5,
     "edges": 5,
     "vg": 2,
@@ -36,9 +51,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 2,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U348_Filterable.filterset/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U348_Filterable.filterset/README.md"
   }

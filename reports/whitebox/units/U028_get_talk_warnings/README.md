@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 11 + 1 = 12 (= E − N + 2 = 34 − 24 + 2) |
 | Nhánh C2 | 22/22 |
 | Số test case | 4 |
-| File test | [`test_schedule_domain_warnings_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py) |
+| File test | [`test_U028_get_talk_warnings.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U028_get_talk_warnings.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -205,27 +205,27 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L37→L38 (Đúng) | U028-WB-04 |
-| 2 | L37→L39 (Sai) | U028-WB-03, U028-WB-02, U028-WB-01 |
-| 3 | L43→L44 (Đúng) | U028-WB-02, U028-WB-01 |
+| 2 | L37→L39 (Sai) | U028-WB-01, U028-WB-02, U028-WB-03 |
+| 3 | L43→L44 (Đúng) | U028-WB-01, U028-WB-02 |
 | 4 | L43→L61 (Sai) | U028-WB-03 |
 | 5 | L44→L45 (Đúng) | U028-WB-01 |
 | 6 | L44→L46 (Sai) | U028-WB-02 |
 | 7 | L46→L50 (Đúng) | U028-WB-01 |
 | 8 | L46→L61 (Sai) | U028-WB-02 |
 | 9 | L61→L62 (Đúng) | U028-WB-01 |
-| 10 | L61→L64 (Sai) | U028-WB-03, U028-WB-02 |
-| 11 | L74→L75 (Đúng) | U028-WB-03, U028-WB-01 |
+| 10 | L61→L64 (Sai) | U028-WB-02, U028-WB-03 |
+| 11 | L74→L75 (Đúng) | U028-WB-01, U028-WB-03 |
 | 12 | L74→L85 (Sai) | U028-WB-02 |
-| 13 | L85→L135 (thoát vòng lặp) | U028-WB-03, U028-WB-02, U028-WB-01 |
-| 14 | L85→L86 (lặp) | U028-WB-03, U028-WB-02, U028-WB-01 |
+| 13 | L85→L135 (thoát vòng lặp) | U028-WB-01, U028-WB-02, U028-WB-03 |
+| 14 | L85→L86 (lặp) | U028-WB-01, U028-WB-02, U028-WB-03 |
 | 15 | L86→L105 (Sai) | U028-WB-03 |
-| 16 | L86→L87 (Đúng) | U028-WB-02, U028-WB-01 |
-| 17 | L88→L105 (Sai) | U028-WB-02, U028-WB-01 |
+| 16 | L86→L87 (Đúng) | U028-WB-01, U028-WB-02 |
+| 17 | L88→L105 (Sai) | U028-WB-01, U028-WB-02 |
 | 18 | L88→L92 (Đúng) | U028-WB-01 |
 | 19 | L105→L106 (Đúng) | U028-WB-01 |
-| 20 | L105→L108 (Sai) | U028-WB-03, U028-WB-02 |
-| 21 | L118→L119 (Đúng) | U028-WB-03, U028-WB-01 |
-| 22 | L118→L85 (Sai) | U028-WB-02, U028-WB-01 |
+| 20 | L105→L108 (Sai) | U028-WB-02, U028-WB-03 |
+| 21 | L118→L119 (Đúng) | U028-WB-01, U028-WB-03 |
+| 22 | L118→L85 (Sai) | U028-WB-01, U028-WB-02 |
 
 ## 4. Test case
 
@@ -238,10 +238,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U028-WB-01: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_room_and_speaker_paths_with_bulk_maps`
-- U028-WB-02: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_no_warnings_when_available_and_no_overlaps`
-- U028-WB-03: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_uses_db_overlap_queries_when_maps_not_provided`
-- U028-WB-04: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_talk_warnings_returns_empty_for_incomplete_talk[overrides0]`
+- U028-WB-01: `Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_room_and_speaker_paths_with_bulk_maps`
+- U028-WB-02: `Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_no_warnings_when_available_and_no_overlaps`
+- U028-WB-03: `Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_uses_db_overlap_queries_when_maps_not_provided`
+- U028-WB-04: `Unit/bo_test_c2/test_U028_get_talk_warnings.py::test_get_talk_warnings_returns_empty_for_incomplete_talk[overrides0]`
 
 ## 5. Chạy lại
 

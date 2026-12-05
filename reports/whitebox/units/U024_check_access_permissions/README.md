@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 22 − 16 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 4 |
-| File test | [`test_event_validators_organiser_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_validators_organiser_units.py) |
+| File test | [`test_U024_check_access_permissions.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U024_check_access_permissions.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -135,14 +135,14 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L25→L26 (Đúng) | U024-WB-03 |
-| 2 | L25→L27 (Sai) | U024-WB-04, U024-WB-01, U024-WB-02 |
+| 2 | L25→L27 (Sai) | U024-WB-01, U024-WB-04, U024-WB-02 |
 | 3 | L28→L29 (Đúng) | U024-WB-03 |
-| 4 | L28→L34 (Sai) | U024-WB-04, U024-WB-01, U024-WB-02 |
-| 5 | L34→L35 (Đúng) | U024-WB-04, U024-WB-01 |
+| 4 | L28→L34 (Sai) | U024-WB-01, U024-WB-04, U024-WB-02 |
+| 5 | L34→L35 (Đúng) | U024-WB-01, U024-WB-04 |
 | 6 | L34→L41 (Sai) | U024-WB-02 |
-| 7 | L41→L42 (Đúng) | U024-WB-04, U024-WB-01 |
+| 7 | L41→L42 (Đúng) | U024-WB-01, U024-WB-04 |
 | 8 | L41→L51 (Sai) | U024-WB-02 |
-| 9 | L51→L52 (lặp) | U024-WB-04, U024-WB-01, U024-WB-02 |
+| 9 | L51→L52 (lặp) | U024-WB-01, U024-WB-04, U024-WB-02 |
 | 10 | L51→L74 (thoát vòng lặp) | U024-WB-01, U024-WB-02 |
 | 11 | L55→L56 (Đúng) | U024-WB-04 |
 | 12 | L55→L63 (Sai) | U024-WB-01, U024-WB-02 |
@@ -160,10 +160,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U024-WB-01: `Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_collects_soft_warnings`
-- U024-WB-02: `Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_returns_empty_warnings_when_fully_covered`
-- U024-WB-03: `Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_raises_when_no_team_can_change_teams`
-- U024-WB-04: `Unit/whitebox/test_event_validators_organiser_units.py::test_check_access_permissions_raises_when_event_has_no_covering_team`
+- U024-WB-01: `Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_collects_soft_warnings`
+- U024-WB-02: `Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_returns_empty_warnings_when_fully_covered`
+- U024-WB-03: `Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_raises_when_no_team_can_change_teams`
+- U024-WB-04: `Unit/bo_test_c2/test_U024_check_access_permissions.py::test_check_access_permissions_raises_when_event_has_no_covering_team`
 
 ## 5. Chạy lại
 

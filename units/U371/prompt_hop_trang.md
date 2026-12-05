@@ -74,7 +74,7 @@ Danh sách nhánh C2 cần phủ:
 
 
 ## 3.3. Cách gọi unit và chuẩn bị dữ liệu trong file test
-- File test đích: `kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py`
 - Môi trường `kiemthu_tests/conftest.py` tự động tắt kiểm tra phạm vi sự kiện (`scopes_disabled`), xóa bộ nhớ đệm (`cache`) sau mỗi test và tạo file JS giả cho widget.
 
 - Đường dẫn import: `pretalx.orga.views.cfp`
@@ -122,7 +122,7 @@ Danh sách nhánh C2 cần phủ:
 
 **C. Nhánh không test** (nếu có): nhánh nào, vì sao. Kèm 1 dòng: `C2 dự kiến = <số nhánh có test> / <tổng số nhánh>` (hoặc số điều kiện con đã phủ nếu `C2 = N/A`).
 
-**D. File test**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho phần code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py`. Ngay trên mỗi hàm test (hoặc khối `@pytest.mark.parametrize`) có 1 dòng chú thích ghi path/nhánh tương ứng.
+**D. File test**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho phần code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py`. Ngay trên mỗi hàm test (hoặc khối `@pytest.mark.parametrize`) có 1 dòng chú thích ghi path/nhánh tương ứng.
 
 ---
 

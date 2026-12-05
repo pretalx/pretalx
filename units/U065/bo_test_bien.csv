@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U065-BB-06,U065,EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Biên,ngày: 06-10 (from),event 06-10..06-12; mock now=2026-06-10,GET dashboard event,Không có tile đếm ngược; running_day==1; running_day_total==3,Đúng như kết quả mong đợi,Pass
+U065-BB-07,U065,EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Biên,ngày: 06-12 (to),mock now=2026-06-12,GET dashboard event,running_day==3; không có tile 'since end',Đúng như kết quả mong đợi,Pass
+U065-BB-08,U065,EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Biên,talk: P3; submission: 0; speaker: 0,event không có submission nào; 0 mail đã gửi,GET dashboard event,"Không có tile sessions/proposals; có tile submitters (large 0, priority 60) và tile 'sent emails' large 0 priority 80",Đúng như kết quả mong đợi,Pass

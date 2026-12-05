@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 1 |
-| File test | [`test_mail_domain_smtp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_smtp_units.py) |
+| File test | [`test_U121_filter_recipients.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U121_filter_recipients.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -79,7 +79,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U121-WB-01: `Unit/whitebox/test_mail_domain_smtp_units.py::test_filter_recipients_handles_str_empties_and_debug_modes`
+- U121-WB-01: `Unit/bo_test_c2/test_U121_filter_recipients.py::test_filter_recipients_handles_str_empties_and_debug_modes`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 11 + 1 = 12 (= E − N + 2 = 37 − 27 + 2) |
 | Nhánh C2 | 22/22 |
 | Số test case | 7 |
-| File test | [`test_orga_views_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_submission_units.py) |
+| File test | [`test_U008_SubmissionContent_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -168,27 +168,27 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L678→L679 (Đúng) | U008-WB-06 |
-| 2 | L678→L680 (Sai) | U008-WB-02, U008-WB-01, U008-WB-03, U008-WB-07, U008-WB-05, U008-WB-04 |
+| 2 | L678→L680 (Sai) | U008-WB-01, U008-WB-04, U008-WB-07, U008-WB-05, U008-WB-03, U008-WB-02 |
 | 3 | L680→L681 (Đúng) | U008-WB-05 |
-| 4 | L680→L683 (Sai) | U008-WB-02, U008-WB-01, U008-WB-03, U008-WB-07, U008-WB-04 |
+| 4 | L680→L683 (Sai) | U008-WB-01, U008-WB-04, U008-WB-07, U008-WB-03, U008-WB-02 |
 | 5 | L683→L684 (Đúng) | U008-WB-04 |
-| 6 | L683→L686 (Sai) | U008-WB-02, U008-WB-01, U008-WB-03, U008-WB-07 |
-| 7 | L690→L691 (Đúng) | U008-WB-02, U008-WB-07 |
+| 6 | L683→L686 (Sai) | U008-WB-01, U008-WB-07, U008-WB-03, U008-WB-02 |
+| 7 | L690→L691 (Đúng) | U008-WB-07, U008-WB-02 |
 | 8 | L690→L695 (Sai) | U008-WB-01, U008-WB-03 |
 | 9 | L697→L698 (Đúng) | U008-WB-01, U008-WB-03 |
-| 10 | L697→L712 (Sai) | U008-WB-02, U008-WB-07 |
+| 10 | L697→L712 (Sai) | U008-WB-07, U008-WB-02 |
 | 11 | L714→L715 (Đúng) | U008-WB-01 |
-| 12 | L714→L716 (Sai) | U008-WB-02, U008-WB-03, U008-WB-07 |
+| 12 | L714→L716 (Sai) | U008-WB-07, U008-WB-03, U008-WB-02 |
 | 13 | L718→L719 (Đúng) | U008-WB-01, U008-WB-03 |
-| 14 | L718→L724 (Sai) | U008-WB-02, U008-WB-07 |
+| 14 | L718→L724 (Sai) | U008-WB-07, U008-WB-02 |
 | 15 | L719→L720 (Đúng) | U008-WB-01 |
 | 16 | L719→L729 (Sai) | U008-WB-03 |
 | 17 | L724→L725 (Đúng) | U008-WB-02 |
 | 18 | L724→L729 (Sai) | U008-WB-07 |
-| 19 | L729→L730 (Đúng) | U008-WB-02, U008-WB-01, U008-WB-07 |
+| 19 | L729→L730 (Đúng) | U008-WB-01, U008-WB-07, U008-WB-02 |
 | 20 | L729→L732 (Sai) | U008-WB-03 |
 | 21 | L732→L737 (Đúng) | U008-WB-02 |
-| 22 | L732→L746 (Sai) | U008-WB-01, U008-WB-03, U008-WB-07 |
+| 22 | L732→L746 (Sai) | U008-WB-01, U008-WB-07, U008-WB-03 |
 
 ## 4. Test case
 
@@ -204,13 +204,13 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U008-WB-01: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_create_with_scheduling_and_speaker_mail_error`
-- U008-WB-02: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_update_with_formset_and_change_logging`
-- U008-WB-03: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_create_without_speaker_data`
-- U008-WB-04: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_invalid_formset_on_update`
-- U008-WB-05: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_invalid_questions_form`
-- U008-WB-06: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_invalid_speaker_form`
-- U008-WB-07: `Unit/whitebox/test_orga_views_submission_units.py::test_submission_content_form_valid_update_without_formset_or_changes`
+- U008-WB-01: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_create_with_scheduling_and_speaker_mail_error`
+- U008-WB-02: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_update_with_formset_and_change_logging`
+- U008-WB-03: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_create_without_speaker_data`
+- U008-WB-04: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_invalid_formset_on_update`
+- U008-WB-05: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_invalid_questions_form`
+- U008-WB-06: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_invalid_speaker_form`
+- U008-WB-07: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_update_without_formset_or_changes`
 
 ## 5. Chạy lại
 

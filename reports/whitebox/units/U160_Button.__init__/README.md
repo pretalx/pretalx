@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_common_ui_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_ui_units.py) |
+| File test | [`test_U160_Button___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U160_Button___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -70,12 +70,12 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `label` (L36) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
-| 2 | `color` (L39) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
-| 3 | `size` (L40) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
-| 4 | `icon` (L41) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
+| 1 | `label` (L36) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
+| 2 | `color` (L39) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
+| 3 | `size` (L40) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
+| 4 | `icon` (L41) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
 | 5 | `icon is not None` (L41) | biểu thức ba ngôi | Đúng: U160-WB-02 | Sai: U160-WB-01 |
-| 6 | `_type` (L43) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
+| 6 | `_type` (L43) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
 
 ## 4. Test case
 
@@ -86,8 +86,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U160-WB-01: `Unit/whitebox/test_common_ui_units.py::test_button_init_with_custom_arguments_and_none_icon`
-- U160-WB-02: `Unit/whitebox/test_common_ui_units.py::test_button_init_uses_defaults`
+- U160-WB-01: `Unit/bo_test_c2/test_U160_Button___init.py::test_button_init_with_custom_arguments_and_none_icon`
+- U160-WB-02: `Unit/bo_test_c2/test_U160_Button___init.py::test_button_init_uses_defaults`
 
 ## 5. Chạy lại
 

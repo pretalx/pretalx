@@ -24,11 +24,11 @@
     "forms.CheckboxInput"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_question.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U307_build_boolean.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U307_build_boolean.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U307__build_boolean"
 }

@@ -7,14 +7,14 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_creates_log_with_changes_when_data_is_none' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_merges_changes_into_existing_data_and_masks_sensitive_keys' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_raises_type_error_for_non_dict_data' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_returns_early_for_relative_action_without_prefix' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_returns_early_when_diff_has_no_changes_and_no_data' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_returns_early_when_unsaved_or_non_int_pk[False-None]' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_with_empty_changes_and_truthy_data_skips_changes_key' `
-    'Unit/whitebox/test_common_models_mixins_units.py::test_log_action_without_data_or_diff_creates_log_with_none_data'
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_creates_log_with_changes_when_data_is_none' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_merges_changes_into_existing_data_and_masks_sensitive_keys' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_raises_type_error_for_non_dict_data' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_returns_early_for_relative_action_without_prefix' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_returns_early_when_diff_has_no_changes_and_no_data' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_returns_early_when_unsaved_or_non_int_pk[False-None]' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_with_empty_changes_and_truthy_data_skips_changes_key' `
+    'Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_without_data_or_diff_creates_log_with_none_data'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U032 $data
 } finally {
     Pop-Location

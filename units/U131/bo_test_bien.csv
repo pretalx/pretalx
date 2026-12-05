@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U131-BB-07,U131,parse_attributes,src/pretalx/common/components.py,Biên,token.split_contents() (số bit thuộc tính): P1 / số thuộc tính: 0; slots: P1,"parser mock compile_filter; props={'label','color'}, slots=()",token '{% button %}',Trả về {},Đúng như kết quả mong đợi,Pass

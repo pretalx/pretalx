@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `AsyncTaskProgressMixin._check_task_progress`
 - Lô phân hệ: `common_views_mw`
 - Tệp nguồn: `src/pretalx/common/views/mixins.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U164_AsyncTaskProgressMixin__check_task_progress.py`
 
 ```markdown
 ### U164 `AsyncTaskProgressMixin._check_task_progress`
@@ -115,7 +115,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U164-BB-01` | `AsyncTaskProgressMixin._check_task_progress` | `src/pretalx/common/views/mixins.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_views_mw/test_common_views_mixins.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U164_AsyncTaskProgressMixin__check_task_progress.py`.
 
 ---
 

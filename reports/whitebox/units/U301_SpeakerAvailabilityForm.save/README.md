@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_forms_profile_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py) |
+| File test | [`test_U301_SpeakerAvailabilityForm_save.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U301_SpeakerAvailabilityForm_save.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -62,8 +62,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U301-WB-01: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_availability_form_save_persists_availabilities`
-- U301-WB-02: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_availability_form_save_returns_none_when_uncleaned_or_missing_field`
+- U301-WB-01: `Unit/bo_test_c2/test_U301_SpeakerAvailabilityForm_save.py::test_speaker_availability_form_save_persists_availabilities`
+- U301-WB-02: `Unit/bo_test_c2/test_U301_SpeakerAvailabilityForm_save.py::test_speaker_availability_form_save_returns_none_when_uncleaned_or_missing_field`
 
 ## 5. Chạy lại
 

@@ -1,0 +1,4 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U399-WB-01,U399,can_be_removed,test_U399_can_be_removed.py,test_can_be_removed_branches[obj1-True],L86→L88 (Sai); L88→L89 (Đúng),obj=namespace(state=SubmissionStates.SUBMITTED),"expected=True | assert can_be_removed(None, obj) is expected",Pass
+U399-WB-02,U399,can_be_removed,test_U399_can_be_removed.py,test_can_be_removed_branches[None-None],L86→L87 (Đúng),obj=None,"expected=None | assert can_be_removed(None, obj) is expected",Pass
+U399-WB-03,U399,can_be_removed,test_U399_can_be_removed.py,test_can_be_removed_branches[obj2-False],L86→L88 (Sai); L88→L90 (Sai),obj=namespace(state=SubmissionStates.DRAFT),"expected=False | assert can_be_removed(None, obj) is expected",Pass

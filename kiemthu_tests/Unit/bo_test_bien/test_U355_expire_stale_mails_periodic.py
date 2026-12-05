@@ -1,0 +1,50 @@
+# U355 (expire_stale_mails_periodic) — Bộ test Biên
+import datetime as dt
+import pytest
+from django.utils.timezone import now
+from freezegun import freeze_time
+from pretalx.mail import receivers
+from pretalx.mail.enums import QueuedMailStates
+from pretalx.mail.models import QueuedMail
+from tests.factories import QueuedMailFactory
+from tests.factories import EventFactory, OrganiserFactory, UserFactory
+
+
+@pytest.fixture
+def organiser(db):
+    return OrganiserFactory()
+
+@pytest.fixture
+def event(organiser):
+    return EventFactory(organiser=organiser, name="Conf")
+
+@pytest.fixture
+def user(db):
+    return UserFactory()
+
+
+pytestmark = pytest.mark.django_db
+
+@pytest.fixture
+def warning(mocker):
+    return mocker.patch.object(receivers.logger, "warning")
+
+def sending_mail(age):
+    mail = QueuedMailFactory(state=QueuedMailStates.SENDING)
+    QueuedMail.objects.filter(pk=mail.pk).update(updated=now() - age)
+    return mail
+
+
+def test_U355_BB_03(warning):
+    receivers.expire_stale_mails_periodic(sender=None)
+    warning.assert_not_called()
+
+
+@freeze_time("2026-12-01 12:00:00")
+def test_U355_BB_04(warning):
+    mail = sending_mail(dt.timedelta(hours=1, seconds=1))
+    receivers.expire_stale_mails_periodic(sender=None)
+    warning.assert_called_once_with("Expired %d stale queued mails", 1)
+    mail.refresh_from_db()
+    assert mail.state == QueuedMailStates.DRAFT
+    assert mail.error_data["type"] == "TimeoutError"

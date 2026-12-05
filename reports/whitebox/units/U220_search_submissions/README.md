@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 15 − 12 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_submission_domain_queries_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_queries_submission_units.py) |
+| File test | [`test_U220_search_submissions.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U220_search_submissions.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -84,7 +84,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L99→L100 (Đúng) | U220-WB-03 |
-| 2 | L99→L101 (Sai) | U220-WB-01, U220-WB-02 |
+| 2 | L99→L101 (Sai) | U220-WB-02, U220-WB-01 |
 | 3 | L102→L103 (Đúng) | U220-WB-02 |
 | 4 | L102→L109 (Sai) | U220-WB-01 |
 | 5 | L109→L110 (Đúng) | U220-WB-02 |
@@ -102,9 +102,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U220-WB-01: `Unit/whitebox/test_submission_domain_queries_submission_units.py::test_search_submissions_delegates_to_search_speakers_when_allowed`
-- U220-WB-02: `Unit/whitebox/test_submission_domain_queries_submission_units.py::test_search_submissions_uses_anonymised_search_when_cannot_view_speakers`
-- U220-WB-03: `Unit/whitebox/test_submission_domain_queries_submission_units.py::test_search_submissions_returns_qs_when_query_empty`
+- U220-WB-01: `Unit/bo_test_c2/test_U220_search_submissions.py::test_search_submissions_delegates_to_search_speakers_when_allowed`
+- U220-WB-02: `Unit/bo_test_c2/test_U220_search_submissions.py::test_search_submissions_uses_anonymised_search_when_cannot_view_speakers`
+- U220-WB-03: `Unit/bo_test_c2/test_U220_search_submissions.py::test_search_submissions_returns_qs_when_query_empty`
 
 ## 5. Chạy lại
 

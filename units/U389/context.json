@@ -44,11 +44,11 @@
     "unicodedata.normalize('NFD', title).encode('ASCII', 'ignore…"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_models_slot.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U389_TalkSlot_frab_slug.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U389_TalkSlot_frab_slug.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U389_TalkSlot_frab_slug.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U389_TalkSlot_frab_slug.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U389_TalkSlot.frab_slug"
 }

@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U345-WB-01,U345,CRUDView.get_back_button,test_common_views_generic_units.py,test_crud_view_get_back_button[/back-here/-/back-here/],self.next_url = Đúng,next_url='/back-here/',"expected_url='/back-here/' | assert view.get_back_button() == f""btn:{expected_url}""",Pass
-U345-WB-02,U345,CRUDView.get_back_button,test_common_views_generic_units.py,test_crud_view_get_back_button[None-/list-url/],self.next_url = Sai,next_url=None,"expected_url='/list-url/' | assert view.get_back_button() == f""btn:{expected_url}""",Pass

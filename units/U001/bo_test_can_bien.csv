@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U001-BB-06,U001,SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,Cận biên,is_orga & số named_locales: P2 (cận biên số locale=1),event chỉ 1 locale; profile có user,"SpeakerProfileForm(instance=p, event=E, is_orga=True)",'locale' bị bỏ,Đúng như kết quả mong đợi,Pass

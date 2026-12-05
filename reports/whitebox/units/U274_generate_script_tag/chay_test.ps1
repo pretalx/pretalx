@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tt_vite_units.py::test_generate_script_tag_dev_mode' `
-    'Unit/whitebox/test_common_tt_vite_units.py::test_generate_script_tag_static_mode'
+    'Unit/bo_test_c2/test_U274_generate_script_tag.py::test_generate_script_tag_dev_mode' `
+    'Unit/bo_test_c2/test_U274_generate_script_tag.py::test_generate_script_tag_static_mode'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U274 $data
 } finally {
     Pop-Location

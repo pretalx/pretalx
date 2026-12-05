@@ -6,84 +6,90 @@
   "line_end": 158,
   "cc": 11,
   "batch": "common_misc",
-  "blackbox": {
-    "total": 11,
-    "passed": 10,
-    "xfail_nghi_loi": 1,
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U087_check_system_email.py",
+    "total": 8,
+    "passed": 8,
+    "xfail_nghi_loi": 0,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/common_misc/test_common_checks.py"
-    ],
     "cases": [
       {
         "ma_tc": "U087-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-06",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-07",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-08",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
+      }
+    ]
+  },
+  "bo_test_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U087_check_system_email.py",
+    "total": 1,
+    "passed": 1,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": [
       {
         "ma_tc": "U087-BB-09",
-        "ky_thuat": "Biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
+      }
+    ]
+  },
+  "bo_test_can_bien": {
+    "test_file": "kiemthu_tests/Unit/bo_test_can_bien/test_U087_check_system_email.py",
+    "total": 2,
+    "passed": 1,
+    "xfail_nghi_loi": 1,
+    "failed": 0,
+    "cases": [
       {
         "ma_tc": "U087-BB-10",
-        "ky_thuat": "Cận biên",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U087-BB-11",
-        "ky_thuat": "Cận biên",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không kiểm tra miền cổng 1..65535)"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U087_check_system_email.py",
     "nodes": 13,
     "edges": 17,
     "vg": 6,
@@ -92,9 +98,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 3,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_common_checks_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U087_check_system_email/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U087_check_system_email/README.md"
   }

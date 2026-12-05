@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `QuestionColumn.apply_custom_ordering`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/tables/columns.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U333_QuestionColumn_apply_custom_ordering.py`
 
 ```markdown
 ### U333 `QuestionColumn.apply_custom_ordering`
@@ -112,7 +112,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U333-BB-01` | `QuestionColumn.apply_custom_ordering` | `src/pretalx/common/tables/columns.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_columns.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U333_QuestionColumn_apply_custom_ordering.py`.
 
 ---
 

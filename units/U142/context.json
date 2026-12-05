@@ -28,9 +28,11 @@
     "text.values"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_mail_domain_placeholders_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U142_get_used_placeholders.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U142_get_used_placeholders.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U142_get_used_placeholders.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U142_get_used_placeholders.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U142_get_used_placeholders"
 }

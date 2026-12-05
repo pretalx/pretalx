@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U273-BB-05,U273,_score_prefix,src/pretalx/common/receivers.py,Cận biên,name: độ dài 5 'score',-,name='score',Trả về None,Đúng như kết quả mong đợi,Pass
+U273-BB-06,U273,_score_prefix,src/pretalx/common/receivers.py,Cận biên,name: độ dài 7 'score_1',-,name='score_1',Trả về 'score_',Đúng như kết quả mong đợi,Pass

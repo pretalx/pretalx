@@ -1,0 +1,48 @@
+# U231 (settings_keys) — Bộ test Biên
+from types import SimpleNamespace
+import pytest
+from django.core.files import File
+from django.core.files.base import ContentFile
+from django.db.models import ManyToManyField
+from django.utils.html import escape
+from i18nfield.strings import LazyI18nString
+from pretalx.common.language import get_locale_name
+from pretalx.common.log import (
+    activitylog_object_parts,
+    resolve_log_changes,
+    settings_form_fields,
+    settings_keys,
+    settings_snapshot,
+)
+from pretalx.common.models import ActivityLog
+from pretalx.event.models import Event
+from pretalx.person.models import SpeakerProfile
+from tests.factories import (
+    AnswerFactory,
+    AnswerOptionFactory,
+    EventFactory,
+    MailTemplateFactory,
+    QuestionFactory,
+    QueuedMailFactory,
+    ReviewFactory,
+    RoomFactory,
+    SubmissionCommentFactory,
+    SubmissionFactory,
+    TagFactory,
+    TrackFactory,
+    UserFactory,
+)
+
+
+def _make_form(json_fields=None, hierarkey_fields=None):
+    attrs = {}
+    if json_fields is not None:
+        attrs["json_fields"] = json_fields
+    if hierarkey_fields is not None:
+        attrs["hierarkey_fields"] = hierarkey_fields
+    return type("DynForm", (), {"Meta": type("Meta", (), attrs)})
+
+
+@pytest.mark.parametrize('forms, expected', [([], [])], ids=['U231-BB-04'])
+def test_settings_keys(forms, expected):
+    assert settings_keys(*forms) == expected

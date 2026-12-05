@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_common_views_generic_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py) |
+| File test | [`test_U161_OrgaTableMixin_get_paginate_by.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U161_OrgaTableMixin_get_paginate_by.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,7 +61,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L677→L678 (Đúng) | U161-WB-03 |
-| 2 | L677→L679 (Sai) | U161-WB-02, U161-WB-01 |
+| 2 | L677→L679 (Sai) | U161-WB-01, U161-WB-02 |
 | 3 | L679→L680 (Đúng) | U161-WB-02 |
 | 4 | L679→L681 (Sai) | U161-WB-01 |
 
@@ -75,9 +75,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U161-WB-01: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_paginate_by_falls_back_to_paginate_by_and_default`
-- U161-WB-02: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_paginate_by_prefers_requested_size_over_saved`
-- U161-WB-03: `Unit/whitebox/test_common_views_generic_units.py::test_orga_table_mixin_get_paginate_by_returns_none_when_table_class_without_saved_size`
+- U161-WB-01: `Unit/bo_test_c2/test_U161_OrgaTableMixin_get_paginate_by.py::test_orga_table_mixin_get_paginate_by_falls_back_to_paginate_by_and_default`
+- U161-WB-02: `Unit/bo_test_c2/test_U161_OrgaTableMixin_get_paginate_by.py::test_orga_table_mixin_get_paginate_by_prefers_requested_size_over_saved`
+- U161-WB-03: `Unit/bo_test_c2/test_U161_OrgaTableMixin_get_paginate_by.py::test_orga_table_mixin_get_paginate_by_returns_none_when_table_class_without_saved_size`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 25 − 19 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 3 |
-| File test | [`test_common_forms_tables_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_tables_units.py) |
+| File test | [`test_U016_TablePreferencesForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U016_TablePreferencesForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -141,15 +141,15 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L28→L29 (Đúng) | U016-WB-03 |
-| 2 | L28→L31 (Sai) | U016-WB-02, U016-WB-01 |
-| 3 | L44→L45 (lặp) | U016-WB-02, U016-WB-01 |
-| 4 | L44→L61 (thoát vòng lặp) | U016-WB-02, U016-WB-01 |
+| 2 | L28→L31 (Sai) | U016-WB-01, U016-WB-02 |
+| 3 | L44→L45 (lặp) | U016-WB-01, U016-WB-02 |
+| 4 | L44→L61 (thoát vòng lặp) | U016-WB-01, U016-WB-02 |
 | 5 | L45→L46 (Đúng) | U016-WB-01 |
-| 6 | L45→L47 (Sai) | U016-WB-02, U016-WB-01 |
-| 7 | L53→L54 (Đúng) | U016-WB-02, U016-WB-01 |
-| 8 | L53→L56 (Sai) | U016-WB-02, U016-WB-01 |
-| 9 | L57→L44 (Sai) | U016-WB-02, U016-WB-01 |
-| 10 | L57→L58 (Đúng) | U016-WB-02, U016-WB-01 |
+| 6 | L45→L47 (Sai) | U016-WB-01, U016-WB-02 |
+| 7 | L53→L54 (Đúng) | U016-WB-01, U016-WB-02 |
+| 8 | L53→L56 (Sai) | U016-WB-01, U016-WB-02 |
+| 9 | L57→L44 (Sai) | U016-WB-01, U016-WB-02 |
+| 10 | L57→L58 (Đúng) | U016-WB-01, U016-WB-02 |
 | 11 | L61→L62 (Đúng) | U016-WB-01 |
 | 12 | L61→L64 (Sai) | U016-WB-02 |
 | 13 | L66→L67 (Đúng) | U016-WB-02 |
@@ -165,9 +165,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U016-WB-01: `Unit/whitebox/test_common_forms_tables_units.py::test_table_preferences_form_init_with_selected_ordering_and_meta_defaults`
-- U016-WB-02: `Unit/whitebox/test_common_forms_tables_units.py::test_table_preferences_form_init_without_selected_or_ordering_falls_back`
-- U016-WB-03: `Unit/whitebox/test_common_forms_tables_units.py::test_table_preferences_form_requires_table`
+- U016-WB-01: `Unit/bo_test_c2/test_U016_TablePreferencesForm___init.py::test_table_preferences_form_init_with_selected_ordering_and_meta_defaults`
+- U016-WB-02: `Unit/bo_test_c2/test_U016_TablePreferencesForm___init.py::test_table_preferences_form_init_without_selected_or_ordering_falls_back`
+- U016-WB-03: `Unit/bo_test_c2/test_U016_TablePreferencesForm___init.py::test_table_preferences_form_requires_table`
 
 ## 5. Chạy lại
 

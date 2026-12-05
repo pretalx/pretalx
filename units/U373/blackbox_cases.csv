@@ -1,6 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U373-BB-01,U373,TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Phân hoạch,bảng export user dùng được: P1; event của TableExport: P1,"event demo có export E1, E3 table='SubmissionTable' (user được phép)",view.get_queryset(),Chứa E1 và E3,Đúng như kết quả mong đợi,Pass
-U373-BB-02,U373,TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Phân hoạch,bảng export user dùng được: P2,event demo có export E2 table='SpeakerTable' (user không có quyền) và E1 SubmissionTable,view.get_queryset(),"Chỉ chứa E1, không chứa E2",Đúng như kết quả mong đợi,Pass
-U373-BB-03,U373,TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Phân hoạch,event của TableExport: P2,event khác có export SubmissionTable E9; demo có E1,view.get_queryset(),"Chỉ chứa E1, không chứa E9",Đúng như kết quả mong đợi,Pass
-U373-BB-04,U373,TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Biên,số export: 0,user không có quyền export bảng nào,view.get_queryset(),QuerySet rỗng,Đúng như kết quả mong đợi,Pass
-U373-BB-05,U373,TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Cận biên,số export: 1,demo có đúng 1 export hợp lệ E1,view.get_queryset(),QuerySet chỉ có E1,Đúng như kết quả mong đợi,Pass

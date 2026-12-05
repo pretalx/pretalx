@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_views_room_units.py::test_room_get_unversioned_serializer_class[GET-False-RoomSerializer]' `
-    'Unit/whitebox/test_api_views_room_units.py::test_room_get_unversioned_serializer_class[GET-True-RoomOrgaSerializer]'
+    'Unit/bo_test_c2/test_U261_RoomViewSet_get_unversioned_serializer_class.py::test_room_get_unversioned_serializer_class[GET-False-RoomSerializer]' `
+    'Unit/bo_test_c2/test_U261_RoomViewSet_get_unversioned_serializer_class.py::test_room_get_unversioned_serializer_class[GET-True-RoomOrgaSerializer]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U261 $data
 } finally {
     Pop-Location

@@ -1,0 +1,1634 @@
+﻿........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+.................................................................
+ERROR: Coverage failure: total of 56 is less than fail-under=100
+                                                                         [100%]
+============================== warnings summary ===============================
+Unit\bo_test_c2\test_U001_SpeakerProfileForm___init.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U001_SpeakerProfileForm___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U002_copy_event_data.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U002_copy_event_data.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U003_SubmissionOrgaForm___init.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U003_SubmissionOrgaForm___init.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U004_build_widget_data.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U004_build_widget_data.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U005_deserialize_changes.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U005_deserialize_changes.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U006_ReviewTable___init.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U006_ReviewTable___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U007_form_media.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U007_form_media.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U008_SubmissionContent_form_valid.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U008_SubmissionContent_form_valid.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U009_SubmitWizard_dispatch.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U009_SubmitWizard_dispatch.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U010_change_row.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U010_change_row.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U011_TableExportForm___init.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U011_TableExportForm___init.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U012_bulk_create_drafts.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U012_bulk_create_drafts.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U013_WriteSessionMailForm_clean.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U013_WriteSessionMailForm_clean.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U014_ScheduleData_data.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U014_ScheduleData_data.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U015_nav_typeahead.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U015_nav_typeahead.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U016_TablePreferencesForm___init.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U016_TablePreferencesForm___init.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U017_render_diff.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U017_render_diff.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U017_render_diff.py:49
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U017_render_diff.py:49: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U018_get_mail_context.py:19
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U018_get_mail_context.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U019_merge_speaker_profiles.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U019_merge_speaker_profiles.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U020_draw_grid_for_day.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U020_draw_grid_for_day.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U021_ApiPermission__has_permission.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U021_ApiPermission__has_permission.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U022_resolve_log_changes.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U022_resolve_log_changes.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U023_XLSXSerializer_render.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U023_XLSXSerializer_render.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U024_check_access_permissions.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U024_check_access_permissions.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U025_missing_questions_for_speaker.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U025_missing_questions_for_speaker.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U026_InfoStep_done.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U026_InfoStep_done.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U027_QuestionColumn_value.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U027_QuestionColumn_value.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U028_get_talk_warnings.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U028_get_talk_warnings.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U029_SubmissionsEditView_form_valid.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U029_SubmissionsEditView_form_valid.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U030_TableExportForm__get_columns.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U030_TableExportForm__get_columns.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U031_EventMiddleware___call.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U031_EventMiddleware___call.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U032_LogMixin_log_action.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U032_LogMixin_log_action.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U033_PretalxTable__apply_ordering.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U033_PretalxTable__apply_ordering.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U034_etag_cache_page.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U034_etag_cache_page.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U035_orga_events.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U035_orga_events.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U036_ReviewTable__load_all_scores.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U036_ReviewTable__load_all_scores.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U037_SpeakerMergeForm___init.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U037_SpeakerMergeForm___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U038_Submission_editable.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U038_Submission_editable.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U039_talk_card.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U039_talk_card.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U040_SubmitWizard_done.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U040_SubmitWizard_done.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U041_ProfilePictureField_clean.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U041_ProfilePictureField_clean.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U042_CfPEditorMixin__build_field_data.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U042_CfPEditorMixin__build_field_data.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U043_FrabJsonExporter__get_data.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U043_FrabJsonExporter__get_data.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U044_ProfilePictureWidget_get_context.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U044_ProfilePictureWidget_get_context.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U045_activitylog_object_parts.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U045_activitylog_object_parts.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U046_Command_handle.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U046_Command_handle.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U047_ActionsColumn_render.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U047_ActionsColumn_render.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U048_build_changelog.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U048_build_changelog.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U049_set_submission_state.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U049_set_submission_state.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U050_TalkSlotViewSet_get_queryset.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U050_TalkSlotViewSet_get_queryset.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U051_get_font_css.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U051_get_font_css.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U052_process_image.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U052_process_image.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U053_EventDashboardView_get_attention_items.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U053_EventDashboardView_get_attention_items.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U054_UserSettings_post.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U054_UserSettings_post.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U055_ReviewDashboard_post.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U055_ReviewDashboard_post.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U056_calculate_schedule_changes.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U056_calculate_schedule_changes.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U057_handle_submission_move.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U057_handle_submission_move.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U058_apply_uploaded_options.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U058_apply_uploaded_options.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U059_draw_dt_line.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U059_draw_dt_line.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U060_AnswerViewSet_perform_create.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U060_AnswerViewSet_perform_create.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U061_RequestRequire___init.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U061_RequestRequire___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U062_FormLoggingMixin_form_valid.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U062_FormLoggingMixin_form_valid.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U063_AsyncFileDownloadMixin__check_task_status.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U063_AsyncFileDownloadMixin__check_task_status.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U064_QuestionView_form_valid.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U064_QuestionView_form_valid.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U065_EventDashboardView_get_context_data.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U065_EventDashboardView_get_context_data.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U066_create_submission.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U066_create_submission.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U067_SubmissionOrgaForm__configure_attendee_signup_required.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U067_SubmissionOrgaForm__configure_attendee_signup_required.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U068_Answer_answer_string.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U068_Answer_answer_string.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U069_ProfileView_post.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U069_ProfileView_post.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U070_HierarkeyMixin_save.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U070_HierarkeyMixin_save.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U071_ProfilePictureWidget_picture_options.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U071_ProfilePictureWidget_picture_options.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U072_SessionMiddleware_process_response.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U072_SessionMiddleware_process_response.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U073_LogMixin_get_instance_data.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U073_LogMixin_get_instance_data.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U074_XLSXSerializer_format_value.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U074_XLSXSerializer_format_value.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U075_log_initial.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U075_log_initial.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U076_update_check.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U076_update_check.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U077_save_draft.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U077_save_draft.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U078_resolve_envelope.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U078_resolve_envelope.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U079_MailSettingsForm_clean.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U079_MailSettingsForm_clean.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U080_User_get_permissions_for_event.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U080_User_get_permissions_for_event.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U081_serialize_changes.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U081_serialize_changes.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U082_overlapping_pks.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U082_overlapping_pks.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U083_available_submission_types_for_submitter.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U083_available_submission_types_for_submitter.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U084_ReviewScoreCategoryForm_clean.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U084_ReviewScoreCategoryForm_clean.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U085_widget_data.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U085_widget_data.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U086_ReviewViewSet_get_queryset.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U086_ReviewViewSet_get_queryset.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U087_check_system_email.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U087_check_system_email.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U088_Command_build_cfp_stage.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U088_Command_build_cfp_stage.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U089_EventMiddleware__handle_domain.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U089_EventMiddleware__handle_domain.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U090_PretalxTable_order_by.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U090_PretalxTable_order_by.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U091_PretalxTable__set_columns.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U091_PretalxTable__set_columns.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U092_PretalxTable__merge_ordering.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U092_PretalxTable__merge_ordering.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U093_PretalxTable_configure.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U093_PretalxTable_configure.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U094_shortlink_view.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U094_shortlink_view.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U095_scan_markdown_state.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U095_scan_markdown_state.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U096_send_draft.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U096_send_draft.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U097_MailDetailForm_save.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U097_MailDetailForm_save.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U098_QuestionView_base_search_url.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U098_QuestionView_base_search_url.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U099_BulkTagging_post.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U099_BulkTagging_post.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U100_get_all_talk_warnings.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U100_get_all_talk_warnings.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U101_get_line_parts.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U101_get_line_parts.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U102_ScheduleView_get.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U102_ScheduleView_get.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U103_get_font_definitions.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U103_get_font_definitions.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U104_Command_handle.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U104_Command_handle.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U105_EventPluginSignal__is_active.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U105_EventPluginSignal__is_active.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U106_EventForm___init.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U106_EventForm___init.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U107_PreferencesView_post.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U107_PreferencesView_post.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U108_questions_for_user.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U108_questions_for_user.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U109_resolve_fonts.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U109_resolve_fonts.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U110_QuestionOrgaForm_clean_options.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U110_QuestionOrgaForm_clean_options.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U111_SubmissionInfoForm__prefill_initial.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U111_SubmissionInfoForm__prefill_initial.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U112_AnswerSerializer_validate.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U112_AnswerSerializer_validate.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U113_SubmissionSerializer_get_resources.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U113_SubmissionSerializer_get_resources.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U114_generic_event_prefetch.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U114_generic_event_prefetch.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U115_EnhancedSelectMixin_create_option.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U115_EnhancedSelectMixin_create_option.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U116_settings_snapshot.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U116_settings_snapshot.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U117_EventMiddleware__select_locale.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U117_EventMiddleware__select_locale.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U118_RejectInvalidInputMiddleware_process_request.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U118_RejectInvalidInputMiddleware_process_request.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U119_form_errors.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U119_form_errors.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U120_Event_clean.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U120_Event_clean.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U121_filter_recipients.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U121_filter_recipients.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U122_serialize_slot.py:18
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U122_serialize_slot.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U123_QuestionAnswerFilter_filter.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U123_QuestionAnswerFilter_filter.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U124_QuestionOrgaForm__get_pending_option_count.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U124_QuestionOrgaForm__get_pending_option_count.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U125_ReviewScoreCategoryForm_save.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U125_ReviewScoreCategoryForm_save.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U126_SpeakerSerializer_get_answers.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U126_SpeakerSerializer_get_answers.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U127_SubmissionViewSet_get_queryset.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U127_SubmissionViewSet_get_queryset.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U128_CfPFlow___init.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U128_CfPFlow___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U129_CfPFlow_update_field_config.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U129_CfPFlow_update_field_config.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U130_LocaleSet_get.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U130_LocaleSet_get.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U131_parse_attributes.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U131_parse_attributes.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U132_get_language_from_query.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U132_get_language_from_query.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U133_remap_filter.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U133_remap_filter.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U134_EventPluginSignal_send.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U134_EventPluginSignal_send.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U135_CSVSerializer_format_value.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U135_CSVSerializer_format_value.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U136_QuestionColumnMixin__load_all_answers.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U136_QuestionColumnMixin__load_all_answers.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U137_PretalxTable_has_event_permission.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U137_PretalxTable_has_event_permission.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U138_PretalxTable_as_values.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U138_PretalxTable_as_values.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U139_CRUDView_get_url_pattern.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U139_CRUDView_get_url_pattern.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U139_CRUDView_get_url_pattern.py:52
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U139_CRUDView_get_url_pattern.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U140_post_create_event.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U140_post_create_event.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U141_EventWizardPluginForm___init.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U141_EventWizardPluginForm___init.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U142_get_used_placeholders.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U142_get_used_placeholders.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U143_CfPEditorMixin__get_ordered_field_keys.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U143_CfPEditorMixin__get_ordered_field_keys.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U144_TalkUpdate_patch.py:18
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U144_TalkUpdate_patch.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U145_signup_capacity_warnings.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U145_signup_capacity_warnings.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U146_reorder_speakers.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U146_reorder_speakers.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U147_get_option_count_help_text.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U147_get_option_count_help_text.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U148_SpeakerView_get_context_data.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U148_SpeakerView_get_context_data.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U149_CfPFormMixin__update_cfp_texts.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U149_CfPFormMixin__update_cfp_texts.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U151_JsonSubfieldMixin___init.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U151_JsonSubfieldMixin___init.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U152_FunctionOrderMixin___init.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U152_FunctionOrderMixin___init.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U153_TemplateColumn_render.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U153_TemplateColumn_render.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U154_ActionsColumn__render_button.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U154_ActionsColumn__render_button.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U155_ChoiceFilter__grouped_choices.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U155_ChoiceFilter__grouped_choices.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U156_TableFilterSet_values.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U156_TableFilterSet_values.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U157_task_cleanup_file.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U157_task_cleanup_file.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U158_datetimerange.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U158_datetimerange.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U159_daterange_es.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U159_daterange_es.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U160_Button___init.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U160_Button___init.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U161_OrgaTableMixin_get_paginate_by.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U161_OrgaTableMixin_get_paginate_by.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U162_OrgaTableMixin_get_table_pagination.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U162_OrgaTableMixin_get_table_pagination.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U163_AsyncFileDownloadMixin_handle_async_download.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U163_AsyncFileDownloadMixin_handle_async_download.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U164_AsyncTaskProgressMixin__check_task_progress.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U164_AsyncTaskProgressMixin__check_task_progress.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U165_custom_domain_points_to_site.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U165_custom_domain_points_to_site.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U166_ReviewAssignmentForm___init.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U166_ReviewAssignmentForm___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U167_AddSpeakerForm___init.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U167_AddSpeakerForm___init.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U168_AddSpeakerForm__resolve_speaker.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U168_AddSpeakerForm__resolve_speaker.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U169_QuestionView_get_context_data.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U169_QuestionView_get_context_data.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U170_EventLive_post.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U170_EventLive_post.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U171_BulkReview_post.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U171_BulkReview_post.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U172_TalkList_post.py:18
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U172_TalkList_post.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U173_UserEventPreferences__retrieve_parent.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U173_UserEventPreferences__retrieve_parent.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U174_merged_speaker_availabilities.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U174_merged_speaker_availabilities.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U175_build_slot_vevent.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U175_build_slot_vevent.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U176_TalkSlot_clean.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U176_TalkSlot_clean.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U177_validate_slot_within_event.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U177_validate_slot_within_event.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U178_InfoForm_clean_additional_speaker.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U178_InfoForm_clean_additional_speaker.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U179_SpeakerOrgaSerializer___init.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U179_SpeakerOrgaSerializer___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U180_SubmissionSerializer_get_tags.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U180_SubmissionSerializer_get_tags.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U181_FeedbackViewSet_get_queryset.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U181_FeedbackViewSet_get_queryset.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U182_RequestRequire_get_help_text.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U182_RequestRequire_get_help_text.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U183_RequestRequire_validate_tag_count.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U183_RequestRequire_validate_tag_count.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U184_TableExportForm__get_ordering.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U184_TableExportForm__get_ordering.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U185_LogMixin_delete.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U185_LogMixin_delete.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U186_PretalxTable__validate_ordering.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U186_PretalxTable__validate_ordering.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U187_validate_key.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U187_validate_key.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U188_validate_attendee_signup_settings.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U188_validate_attendee_signup_settings.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U189_assert_rendered.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U189_assert_rendered.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U190_HtmlExportDownloadView_get.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U190_HtmlExportDownloadView_get.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U191_create_speaker_profile.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U191_create_speaker_profile.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U192_shred_user.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U192_shred_user.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U193_get_client_ip.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U193_get_client_ip.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U194_update_review_phase.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U194_update_review_phase.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U195_QuestionsForm_save.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U195_QuestionsForm_save.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U196_SubmissionInfoForm__configure_submission_types.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U196_SubmissionInfoForm__configure_submission_types.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U197_SubmissionOrgaForm_clean.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U197_SubmissionOrgaForm_clean.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U198_Submission_active_resources.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U198_Submission_active_resources.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U199_Submission_requires_signup.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U199_Submission_requires_signup.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U200_validate_option_count.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U200_validate_option_count.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U201_event_talk_urls.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U201_event_talk_urls.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U202_ProfileStep_set_data.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U202_ProfileStep_set_data.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U203_RequestRequire_validate_field_length.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U203_RequestRequire_validate_field_length.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U204_I18nLabelMixin_id_for_label.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U204_I18nLabelMixin_id_for_label.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U205_TableExport_config.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U205_TableExport_config.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U206_StaleTolerantGenericForeignKeyDescriptor___get.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U206_StaleTolerantGenericForeignKeyDescriptor___get.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U207_filters_to_querydict.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U207_filters_to_querydict.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U208_PretalxTable__reflect_data_ordering.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U208_PretalxTable__reflect_data_ordering.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U209_PretalxTable__is_model_field.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U209_PretalxTable__is_model_field.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U210_task_process_image.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U210_task_process_image.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U211_apply_date_edit.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U211_apply_date_edit.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U212_user_teams_in_organiser.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U212_user_teams_in_organiser.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U213_can_view_speaker_names.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U213_can_view_speaker_names.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U214_QuestionView_order_handler.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U214_QuestionView_order_handler.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U215_ReviewSubmission_form_valid.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U215_ReviewSubmission_form_valid.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U216_ReviewSubmission_post.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U216_ReviewSubmission_post.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U217_ScheduleAvailabilities_get.py:18
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U217_ScheduleAvailabilities_get.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U218_SubmissionContent__formset.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U218_SubmissionContent__formset.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U219_SpeakerLoginInfoForm_clean.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U219_SpeakerLoginInfoForm_clean.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U220_search_submissions.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U220_search_submissions.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U221_ReviewForm_clean.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U221_ReviewForm_clean.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U222_validate_resource_link_xor_file.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U222_validate_resource_link_xor_file.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U223_validate_unique_track_name.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U223_validate_unique_track_name.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U224_is_agenda_visible.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U224_is_agenda_visible.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = [pytest.mark.unit, pytest.mark.django_db]
+
+Unit\bo_test_c2\test_U225_ScheduleMixin_get_object.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U225_ScheduleMixin_get_object.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U226_TiebreakerOrderingFilter_get_ordering.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U226_TiebreakerOrderingFilter_get_ordering.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U227_InfoStep_get_form_initial.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U227_InfoStep_get_form_initial.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U228_AvailabilitiesField__parse_availabilities_json.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U228_AvailabilitiesField__parse_availabilities_json.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U229_JsonSubfieldMixin__apply_json_subfields.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U229_JsonSubfieldMixin__apply_json_subfields.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U230_TablePreferencesForm__is_configurable.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U230_TablePreferencesForm__is_configurable.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U231_settings_keys.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U231_settings_keys.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U232_drop_sensitive_keys.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U232_drop_sensitive_keys.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U233_PretalxTable_export_columns.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U233_PretalxTable_export_columns.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U234_PretalxTable_current_ordering.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U234_PretalxTable_current_ordering.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U235_task_generate_thumbnails.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U235_task_generate_thumbnails.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U236_times.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U236_times.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U237_detect_markdown.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U237_detect_markdown.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U238_CRUDView_get_success_url.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U238_CRUDView_get_success_url.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U239_GenericVerifyView_render_result.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U239_GenericVerifyView_render_result.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U240_build_session_mail_task_data.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U240_build_session_mail_task_data.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U241_MailContext_render_placeholder.py:19
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U241_MailContext_render_placeholder.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U242_validate_safe_extra_context.py:19
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U242_validate_safe_extra_context.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U243_mail_backend_for_event.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U243_mail_backend_for_event.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U244_MailTemplateForm___init.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U244_MailTemplateForm___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U245_task_create_mails_for_template.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U245_task_create_mails_for_template.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U246_SubmissionValuesMixin_get_filter_options.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U246_SubmissionValuesMixin_get_filter_options.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U247_ReviewTable_get_can_see_all_reviews.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U247_ReviewTable_get_can_see_all_reviews.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U248_get_field_label.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U248_get_field_label.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U249_MailDetail_form_valid.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U249_MailDetail_form_valid.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U250_Anonymise_form_valid.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U250_Anonymise_form_valid.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U251_is_only_reviewer.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U251_is_only_reviewer.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U252_is_deletable_speaker_profile.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U252_is_deletable_speaker_profile.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U253_Availability_union.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U253_Availability_union.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U254_set_pending_state.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U254_set_pending_state.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U255_SubmissionCard_draw.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U255_SubmissionCard_draw.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U256_build_datetime.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U256_build_datetime.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U257_version_prefix.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U257_version_prefix.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U258_AnswerCreateSerializer___init.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U258_AnswerCreateSerializer___init.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U259_TalkSlotOrgaSerializer_validate_description.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U259_TalkSlotOrgaSerializer_validate_description.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U260_QuestionViewSet_icon.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U260_QuestionViewSet_icon.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U261_RoomViewSet_get_unversioned_serializer_class.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U261_RoomViewSet_get_unversioned_serializer_class.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U262_TemplateFlowStep_get_context_data.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U262_TemplateFlowStep_get_context_data.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U263_ProfileView_profile_form.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U263_ProfileView_profile_form.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U264_SubmissionConfirmView_dispatch.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U264_SubmissionConfirmView_dispatch.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U265_SubmissionsEditView_signup_enabled.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U265_SubmissionsEditView_signup_enabled.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U266_check_admin_email.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U266_check_admin_email.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U267_check_pillow_webp.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U267_check_pillow_webp.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U268_PretalxAdminEmailHandler_emit.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U268_PretalxAdminEmailHandler_emit.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U269_CssField_has_changed.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U269_CssField_has_changed.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U270_DateTimeField_to_python.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U270_DateTimeField_to_python.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U271_add_attribute.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U271_add_attribute.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U272_Command_build_room.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U272_Command_build_room.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U273_score_prefix.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U273_score_prefix.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U274_generate_script_tag.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U274_generate_script_tag.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U275_get_database_info.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U275_get_database_info.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U276_error_view.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U276_error_view.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U277_OrgaTableMixin_get_queryset.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U277_OrgaTableMixin_get_queryset.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U278_ActionConfirmMixin_action_back_url.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U278_ActionConfirmMixin_action_back_url.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U279_ActionConfirmMixin_get_context_data.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U279_ActionConfirmMixin_get_context_data.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U280_LargeResultSetPaginator_page.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U280_LargeResultSetPaginator_page.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U281_is_samesite_referer.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U281_is_samesite_referer.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U282_EventWizardOrganiserForm_submitted_organiser.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U282_EventWizardOrganiserForm_submitted_organiser.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U283_can_change_any_organiser_settings.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U283_can_change_any_organiser_settings.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U284_render_to_mail.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U284_render_to_mail.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U285_MailSettingsForm___init.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U285_MailSettingsForm___init.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U286_SubmissionValuesMixin__anonymisable.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U286_SubmissionValuesMixin__anonymisable.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U287_TestMailView_post.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U287_TestMailView_post.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U288_VerifyView_get_success_url.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U288_VerifyView_get_success_url.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U289_QuestionView_get_generic_title.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U289_QuestionView_get_generic_title.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U290_TeamMemberDelete_post.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U290_TeamMemberDelete_post.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U291_OrganiserDetail_get_context_data.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U291_OrganiserDetail_get_context_data.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U292_ReviewSubmission_qform.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U292_ReviewSubmission_qform.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U293_ReviewAssignment_form_type.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U293_ReviewAssignment_form_type.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U294_RoomHide_perform_action.py:18
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U294_RoomHide_perform_action.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U295_SpeakerCreate_form_valid.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U295_SpeakerCreate_form_valid.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U296_SubmissionDelete_action_text.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U296_SubmissionDelete_action_text.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U297_SubmissionSpeakersReorder_post.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U297_SubmissionSpeakersReorder_post.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U298_set_verification_state.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U298_set_verification_state.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U299_UserForm__increment_rate_limit.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U299_UserForm__increment_rate_limit.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U300_UserForm__clean_register.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U300_UserForm__clean_register.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U301_SpeakerAvailabilityForm_save.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U301_SpeakerAvailabilityForm_save.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U302_get_full_notifications.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U302_get_full_notifications.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U303_TalkSlot_signup_status.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U303_TalkSlot_signup_status.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U304_redeem_access_code.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U304_redeem_access_code.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U305_submission_state_facets.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U305_submission_state_facets.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U306_SubmitterAccessCodeForm___init.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U306_SubmitterAccessCodeForm___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U307_build_boolean.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U307_build_boolean.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U308_ReviewScoreCategory_clean.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U308_ReviewScoreCategory_clean.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U309_Submission_integer_uuid.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U309_Submission_integer_uuid.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U310_validate_speakers_within_limit.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U310_validate_speakers_within_limit.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U311_event_uses_feedback.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U311_event_uses_feedback.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = [pytest.mark.unit, pytest.mark.django_db]
+
+Unit\bo_test_c2\test_U312_draw_ascii_schedule.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U312_draw_ascii_schedule.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U313_SignupMixin_dispatch.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U313_SignupMixin_dispatch.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U314_FeedbackWriteSerializer___init.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U314_FeedbackWriteSerializer___init.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U315_MailTemplateSerializer_validate_subject.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U315_MailTemplateSerializer_validate_subject.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U316_AnswerOptionViewSet_get_queryset.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U316_AnswerOptionViewSet_get_queryset.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U317_AnswerOptionViewSet_get_unversioned_serializer_class.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U318_ScheduleViewSet_release.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U318_ScheduleViewSet_release.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U319_SpeakerViewSet_can_change_submissions.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U319_SpeakerViewSet_can_change_submissions.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U320_SpeakerViewSet_get_serializer_context.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U320_SpeakerViewSet_get_serializer_context.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U321_TeamViewSet_invite.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U321_TeamViewSet_invite.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U322_EventStartpage_access_code.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U322_EventStartpage_access_code.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U323_DeleteAccountView_post.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U323_DeleteAccountView_post.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U324_ImageField_validate.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U324_ImageField_validate.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U325_CssField_clean.py:17
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U325_CssField_clean.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U326_save_image_as_webp.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U326_save_image_as_webp.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U327_get_thumbnail_field_name.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U327_get_thumbnail_field_name.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U328_SessionValidityMiddleware___call.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U328_SessionValidityMiddleware___call.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U329_SessionValidityMiddleware_login_url.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U329_SessionValidityMiddleware_login_url.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U330_CachedFile_session_key_for_request.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U330_CachedFile_session_key_for_request.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U331_ActivityLog_json_data.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U331_ActivityLog_json_data.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U332_ColourColumn_value.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U332_ColourColumn_value.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U333_QuestionColumn_apply_custom_ordering.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U333_QuestionColumn_apply_custom_ordering.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U334_TableSerializer___init.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U334_TableSerializer___init.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U335_render_export.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U335_render_export.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U336_TableFilter_field.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U336_TableFilter_field.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U337_TableFilter_template_name.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U337_TableFilter_template_name.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U338_BooleanFilter_get_pills.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U338_BooleanFilter_get_pills.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U339_TableFilterSet_filtered_count.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U339_TableFilterSet_filtered_count.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U340_title_segment.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U340_title_segment.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U341_render_markdown_plaintext.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U341_render_markdown_plaintext.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U342_channel_luminance.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U342_channel_luminance.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U343_CreateOrUpdateView_get_log_action.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U343_CreateOrUpdateView_get_log_action.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U344_CRUDView_permission_object.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U344_CRUDView_permission_object.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U345_CRUDView_get_back_button.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U345_CRUDView_get_back_button.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U346_OrgaTableMixin__clamp_page_size.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U346_OrgaTableMixin__clamp_page_size.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U347_OrgaTableMixin_get_table_kwargs.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U347_OrgaTableMixin_get_table_kwargs.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U348_Filterable_filterset.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U348_Filterable_filterset.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U349_EventForm__init_attendee_signup_fields.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U349_EventForm__init_attendee_signup_fields.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U350_BaseEventExtraLinkFormSet_save_new.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U350_BaseEventExtraLinkFormSet_save_new.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U351_TrustedPlainMailTextPlaceholder_render.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U351_TrustedPlainMailTextPlaceholder_render.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U352_BaseRichMailTextPlaceholder_explanation.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U352_BaseRichMailTextPlaceholder_explanation.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U353_render_template_to_mail.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U353_render_template_to_mail.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U354_deliver_payload.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U354_deliver_payload.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U355_expire_stale_mails_periodic.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U355_expire_stale_mails_periodic.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U356_task_send_outbox_mails.py:13
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U356_task_send_outbox_mails.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U357_ReviewAssignImportForm_clean_import_file.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U357_ReviewAssignImportForm_clean_import_file.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U358_RemoveSpeakerForm___init.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U358_RemoveSpeakerForm___init.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U359_AddSpeakerForm__render_invite.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U359_AddSpeakerForm__render_invite.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U360_add_html_below_session_pages.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U360_add_html_below_session_pages.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U361_SubmitterAccessCodeTable_render_maximum_uses.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U361_SubmitterAccessCodeTable_render_maximum_uses.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U362_SubmitterAccessCodeTable_value_submission_types.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U362_SubmitterAccessCodeTable_value_submission_types.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U363_TrackTable___init.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U363_TrackTable___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U364_SpeakerInformationTable___init.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U364_SpeakerInformationTable___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U365_SpeakerTable_value_has_arrived.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U365_SpeakerTable_value_has_arrived.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U366_SpeakerTable_render_speaker_type.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U366_SpeakerTable_render_speaker_type.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U367_ReviewTable__raw_score.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U367_ReviewTable__raw_score.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U368_RecoverView_dispatch.py:11
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U368_RecoverView_dispatch.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U369_CfPTextDetail_form_valid.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U369_CfPTextDetail_form_valid.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U370_QuestionView_target_tables.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U370_QuestionView_target_tables.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U371_AccessCodeView_get_context_data.py:21
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U371_AccessCodeView_get_context_data.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U372_EventReviewSettings_scores_formset.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U372_EventReviewSettings_scores_formset.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U373_TableExportView_get_queryset.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U373_TableExportView_get_queryset.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U374_TableExportView_table_picker_form.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U374_TableExportView_table_picker_form.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U375_ExportDownloadMixin_get_async_download_filename.py:14
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U375_ExportDownloadMixin_get_async_download_filename.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U376_ReviewDashboard_can_accept_submissions.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U376_ReviewDashboard_can_accept_submissions.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U377_BulkReview__build_row.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U377_BulkReview__build_row.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U378_SpeakerDetail_mails.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U378_SpeakerDetail_mails.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U379_SpeakerInvite_get_object.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U379_SpeakerInvite_get_object.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U380_SubmissionDelete_action_object_name.py:15
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U380_SubmissionDelete_action_object_name.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U381_UserForm___init.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U381_UserForm___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U382_SpeakerProfileForm_clean_locale.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U382_SpeakerProfileForm_clean_locale.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U383_ProfilePictureMixin_avatar_url.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U383_ProfilePictureMixin_avatar_url.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U384_validate_username.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U384_validate_username.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U385_User_get_initials.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U385_User_get_initials.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U386_active_schedule_pks.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U386_active_schedule_pks.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U387_Schedule_previous_schedule.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U387_Schedule_previous_schedule.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U388_TalkSlot_event.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U388_TalkSlot_event.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U389_TalkSlot_frab_slug.py:10
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U389_TalkSlot_frab_slug.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U390_talks_for_event.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U390_talks_for_event.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U391_recalculate_event_scores.py:8
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U391_recalculate_event_scores.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U392_propagate_default_duration.py:7
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U392_propagate_default_duration.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U393_question_scope_filters.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U393_question_scope_filters.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U394_ResourcesFilter_filter.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U394_ResourcesFilter_filter.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U395_locale_choices.py:9
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U395_locale_choices.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U396_CfP_tag_limits.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U396_CfP_tag_limits.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U397_SubmissionType_default_duration_display.py:6
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U397_SubmissionType_default_duration_display.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U398_reviewer_can_create_tags.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U398_reviewer_can_create_tags.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U399_can_be_removed.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U399_can_be_removed.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit\bo_test_c2\test_U400_can_view_reviewer_names.py:12
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit\bo_test_c2\test_U400_can_view_reviewer_names.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.13-final-0 _______________
+
+FAIL Required test coverage of 100.0% not reached. Total coverage: 56.33%
+1217 passed, 402 warnings in 28.31s

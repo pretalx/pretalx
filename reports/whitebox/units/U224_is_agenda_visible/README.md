@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 4 |
-| File test | [`test_agenda_rules_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_agenda_rules_units.py) |
+| File test | [`test_U224_is_agenda_visible.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U224_is_agenda_visible.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -46,7 +46,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `event` (L42) | toán hạng and | Đúng: U224-WB-01, U224-WB-03, U224-WB-02 | Sai: U224-WB-04 |
+| 1 | `event` (L42) | toán hạng and | Đúng: U224-WB-02, U224-WB-01, U224-WB-03 | Sai: U224-WB-04 |
 | 2 | `event.is_public` (L43) | toán hạng and | Đúng: U224-WB-01, U224-WB-03 | Sai: U224-WB-02 |
 | 3 | `event.get_feature_flag("show_schedule")` (L44) | toán hạng and | Đúng: U224-WB-03 | Sai: U224-WB-01 |
 
@@ -61,10 +61,10 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U224-WB-01: `Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_branches[True-False-True-False]`
-- U224-WB-02: `Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_branches[False-True-True-False]`
-- U224-WB-03: `Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_branches[True-True-False-False]`
-- U224-WB-04: `Unit/whitebox/test_agenda_rules_units.py::test_is_agenda_visible_when_wrapped_object_has_no_event`
+- U224-WB-01: `Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_branches[True-False-True-False]`
+- U224-WB-02: `Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_branches[False-True-True-False]`
+- U224-WB-03: `Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_branches[True-True-False-False]`
+- U224-WB-04: `Unit/bo_test_c2/test_U224_is_agenda_visible.py::test_is_agenda_visible_when_wrapped_object_has_no_event`
 
 ## 5. Chạy lại
 

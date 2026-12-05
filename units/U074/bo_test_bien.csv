@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U074-BB-09,U074,XLSXSerializer.format_value,src/pretalx/common/tables/export.py,Biên,năm: 1900,-,"date(1900,1,1)","date(1900,1,1) (giữ nguyên kiểu date)",Đúng như kết quả mong đợi,Pass

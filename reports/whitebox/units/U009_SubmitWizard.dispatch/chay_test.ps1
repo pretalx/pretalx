@@ -7,13 +7,13 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_post_draft_valid_calls_done_with_subset' `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_blocked_by_submission_limit' `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_raises_404_when_step_not_found_after_prior' `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_closed_without_valid_access_code' `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_get_sets_csp_update' `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_post_draft_invalid_step_returns_result' `
-    'Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_dispatch_post_final_step_calls_done'
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_post_draft_valid_calls_done_with_subset' `
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_blocked_by_submission_limit' `
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_raises_404_when_step_not_found_after_prior' `
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_closed_without_valid_access_code' `
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_get_sets_csp_update' `
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_post_draft_invalid_step_returns_result' `
+    'Unit/bo_test_c2/test_U009_SubmitWizard_dispatch.py::test_submit_wizard_dispatch_post_final_step_calls_done'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U009 $data
 } finally {
     Pop-Location

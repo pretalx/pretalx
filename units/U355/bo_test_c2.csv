@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U355-WB-01,U355,expire_stale_mails_periodic,test_U355_expire_stale_mails_periodic.py,test_expire_stale_mails_periodic_logs_only_when_nonzero[0],L19→thoát hàm (Sai),expired_count=0,"assert warnings == [(""Expired %d stale queued mails"", expired_count)]; assert warnings == []",Pass
+U355-WB-02,U355,expire_stale_mails_periodic,test_U355_expire_stale_mails_periodic.py,test_expire_stale_mails_periodic_logs_only_when_nonzero[3],L19→L20 (Đúng),expired_count=3,"assert warnings == [(""Expired %d stale queued mails"", expired_count)]; assert warnings == []",Pass

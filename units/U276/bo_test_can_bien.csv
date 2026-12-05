@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U276-BB-10,U276,error_view,src/pretalx/common/views/errors.py,Cận biên,"status_code: 4030, 4032",-,"error_view(4030), error_view(4032)",Ném KeyError [NGHI LỖI: mã không hỗ trợ ném KeyError thô thay vì lỗi có thông điệp rõ],Đúng như kết quả mong đợi,Pass
+U276-BB-11,U276,error_view,src/pretalx/common/views/errors.py,Cận biên,"status_code: 499, 501",-,"error_view(499), error_view(501)",Ném KeyError,Đúng như kết quả mong đợi,Pass
+U276-BB-12,U276,error_view,src/pretalx/common/views/errors.py,Cận biên,"status_code: 399, 401, 402, 405",-,"error_view(399), error_view(401), error_view(402), error_view(405)",Ném KeyError,Đúng như kết quả mong đợi,Pass

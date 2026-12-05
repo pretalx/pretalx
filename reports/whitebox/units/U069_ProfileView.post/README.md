@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 24 − 17 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 8 |
-| File test | [`test_cfp_views_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py) |
+| File test | [`test_U069_ProfileView_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U069_ProfileView_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -132,18 +132,18 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L142→L143 (Đúng) | U069-WB-05 |
-| 2 | L142→L146 (Sai) | U069-WB-07, U069-WB-08, U069-WB-01, U069-WB-03, U069-WB-04, U069-WB-02, U069-WB-06 |
-| 3 | L146→L147 (Đúng) | U069-WB-03, U069-WB-02 |
-| 4 | L146→L167 (Sai) | U069-WB-07, U069-WB-08, U069-WB-01, U069-WB-04, U069-WB-06 |
+| 2 | L142→L146 (Sai) | U069-WB-07, U069-WB-04, U069-WB-02, U069-WB-03, U069-WB-01, U069-WB-08, U069-WB-06 |
+| 3 | L146→L147 (Đúng) | U069-WB-02, U069-WB-03 |
+| 4 | L146→L167 (Sai) | U069-WB-07, U069-WB-04, U069-WB-01, U069-WB-08, U069-WB-06 |
 | 5 | L154→L155 (Đúng) | U069-WB-03 |
 | 6 | L154→L160 (Sai) | U069-WB-02 |
 | 7 | L160→L161 (Đúng) | U069-WB-03 |
 | 8 | L160→L198 (Sai) | U069-WB-02 |
 | 9 | L167→L168 (Đúng) | U069-WB-07, U069-WB-04 |
-| 10 | L167→L183 (Sai) | U069-WB-08, U069-WB-01, U069-WB-06 |
+| 10 | L167→L183 (Sai) | U069-WB-01, U069-WB-08, U069-WB-06 |
 | 11 | L175→L176 (Đúng) | U069-WB-07 |
 | 12 | L175→L198 (Sai) | U069-WB-04 |
-| 13 | L183→L184 (Đúng) | U069-WB-08, U069-WB-01 |
+| 13 | L183→L184 (Đúng) | U069-WB-01, U069-WB-08 |
 | 14 | L183→L196 (Sai) | U069-WB-06 |
 | 15 | L187→L188 (Đúng) | U069-WB-08 |
 | 16 | L187→L198 (Sai) | U069-WB-01 |
@@ -163,14 +163,14 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U069-WB-01: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_questions_form[False]`
-- U069-WB-02: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_login_form[False-changed_data1]`
-- U069-WB-03: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_login_form[True-changed_data0]`
-- U069-WB-04: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_profile_form[False]`
-- U069-WB-05: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_cancel_email_change`
-- U069-WB-06: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_falls_back_to_super_get`
-- U069-WB-07: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_profile_form[True]`
-- U069-WB-08: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_post_questions_form[True]`
+- U069-WB-01: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_questions_form[False]`
+- U069-WB-02: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_login_form[False-changed_data1]`
+- U069-WB-03: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_login_form[True-changed_data0]`
+- U069-WB-04: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_profile_form[False]`
+- U069-WB-05: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_cancel_email_change`
+- U069-WB-06: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_falls_back_to_super_get`
+- U069-WB-07: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_profile_form[True]`
+- U069-WB-08: `Unit/bo_test_c2/test_U069_ProfileView_post.py::test_profile_view_post_questions_form[True]`
 
 ## 5. Chạy lại
 

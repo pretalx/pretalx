@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 3 |
-| File test | [`test_api_serializers_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_question_units.py) |
+| File test | [`test_U112_AnswerSerializer_validate.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U112_AnswerSerializer_validate.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -75,8 +75,8 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L277→L278 (Đúng) | U112-WB-02 |
-| 2 | L277→L284 (Sai) | U112-WB-03, U112-WB-01 |
-| 3 | L284→L285 (Đúng) | U112-WB-03, U112-WB-01 |
+| 2 | L277→L284 (Sai) | U112-WB-01, U112-WB-03 |
+| 3 | L284→L285 (Đúng) | U112-WB-01, U112-WB-03 |
 | 4 | L284→L297 (Sai) | U112-WB-02 |
 | 5 | L290→L291 (Đúng) | U112-WB-03 |
 | 6 | L290→L297 (Sai) | U112-WB-01 |
@@ -91,9 +91,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U112-WB-01: `Unit/whitebox/test_api_serializers_question_units.py::test_answer_serializer_validate_file_allowed_extension`
-- U112-WB-02: `Unit/whitebox/test_api_serializers_question_units.py::test_answer_serializer_validate_multiple_valid_options`
-- U112-WB-03: `Unit/whitebox/test_api_serializers_question_units.py::test_answer_serializer_validate_file_disallowed_extension_raises`
+- U112-WB-01: `Unit/bo_test_c2/test_U112_AnswerSerializer_validate.py::test_answer_serializer_validate_file_allowed_extension`
+- U112-WB-02: `Unit/bo_test_c2/test_U112_AnswerSerializer_validate.py::test_answer_serializer_validate_multiple_valid_options`
+- U112-WB-03: `Unit/bo_test_c2/test_U112_AnswerSerializer_validate.py::test_answer_serializer_validate_file_disallowed_extension_raises`
 
 ## 5. Chạy lại
 

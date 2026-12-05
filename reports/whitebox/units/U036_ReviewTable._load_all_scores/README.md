@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 23 − 16 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 3 |
-| File test | [`test_orga_tables_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py) |
+| File test | [`test_U036_ReviewTable__load_all_scores.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U036_ReviewTable__load_all_scores.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -144,9 +144,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U036-WB-01: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_load_all_scores_can_see_all_reviews[mean-3.0]`
-- U036-WB-02: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_load_all_scores_only_own_reviews`
-- U036-WB-03: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_load_all_scores_empty_rows`
+- U036-WB-01: `Unit/bo_test_c2/test_U036_ReviewTable__load_all_scores.py::test_review_table_load_all_scores_can_see_all_reviews[mean-3.0]`
+- U036-WB-02: `Unit/bo_test_c2/test_U036_ReviewTable__load_all_scores.py::test_review_table_load_all_scores_only_own_reviews`
+- U036-WB-03: `Unit/bo_test_c2/test_U036_ReviewTable__load_all_scores.py::test_review_table_load_all_scores_empty_rows`
 
 ## 5. Chạy lại
 

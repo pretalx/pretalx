@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 22 − 16 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 3 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U042_CfPEditorMixin__build_field_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U042_CfPEditorMixin__build_field_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -128,7 +128,7 @@ flowchart TD
 | 6 | L992→L994 (Sai) | U042-WB-01 |
 | 7 | L994→L995 (Đúng) | U042-WB-02 |
 | 8 | L994→L997 (Sai) | U042-WB-01 |
-| 9 | L1004→L1005 (Đúng) | U042-WB-01, U042-WB-02 |
+| 9 | L1004→L1005 (Đúng) | U042-WB-02, U042-WB-01 |
 | 10 | L1004→L1011 (Sai) | U042-WB-01 |
 | 11 | L1006→L1007 (Đúng) | U042-WB-02 |
 | 12 | L1006→L1008 (Sai) | U042-WB-01 |
@@ -145,9 +145,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U042-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_cfp_editor_mixin_build_field_data_auto_hidden_and_plain_form`
-- U042-WB-02: `Unit/whitebox/test_orga_views_cfp_units.py::test_cfp_editor_mixin_build_field_data_auto_required_and_dict_labels`
-- U042-WB-03: `Unit/whitebox/test_orga_views_cfp_units.py::test_cfp_editor_mixin_build_field_data_hidden_returns_none`
+- U042-WB-01: `Unit/bo_test_c2/test_U042_CfPEditorMixin__build_field_data.py::test_cfp_editor_mixin_build_field_data_auto_hidden_and_plain_form`
+- U042-WB-02: `Unit/bo_test_c2/test_U042_CfPEditorMixin__build_field_data.py::test_cfp_editor_mixin_build_field_data_auto_required_and_dict_labels`
+- U042-WB-03: `Unit/bo_test_c2/test_U042_CfPEditorMixin__build_field_data.py::test_cfp_editor_mixin_build_field_data_hidden_returns_none`
 
 ## 5. Chạy lại
 

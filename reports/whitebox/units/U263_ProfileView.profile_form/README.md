@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_cfp_views_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py) |
+| File test | [`test_U263_ProfileView_profile_form.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U263_ProfileView_profile_form.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -64,8 +64,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U263-WB-01: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_profile_form_passes_expected_kwargs[False-False]`
-- U263-WB-02: `Unit/whitebox/test_cfp_views_user_units.py::test_profile_view_profile_form_passes_expected_kwargs[True-True]`
+- U263-WB-01: `Unit/bo_test_c2/test_U263_ProfileView_profile_form.py::test_profile_view_profile_form_passes_expected_kwargs[False-False]`
+- U263-WB-02: `Unit/bo_test_c2/test_U263_ProfileView_profile_form.py::test_profile_view_profile_form_passes_expected_kwargs[True-True]`
 
 ## 5. Chạy lại
 

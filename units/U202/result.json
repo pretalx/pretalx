@@ -6,48 +6,58 @@
   "line_end": 438,
   "cc": 5,
   "batch": "cfp_agenda_person",
-  "blackbox": {
+  "bo_test_phan_hoach": {
+    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U202_ProfileStep_set_data.py",
     "total": 5,
     "passed": 4,
     "xfail_nghi_loi": 1,
     "failed": 0,
-    "test_files": [
-      "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_cfp_flow_steps.py"
-    ],
     "cases": [
       {
         "ma_tc": "U202-BB-01",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U202-BB-02",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U202-BB-03",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U202-BB-04",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "Pass",
         "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
       },
       {
         "ma_tc": "U202-BB-05",
-        "ky_thuat": "Phân hoạch",
         "pass_fail": "XFAIL",
         "ket_qua_thuc_te": "XFAIL (NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; self.request.method ném AttributeError khi step chưa gán request)"
       }
     ]
   },
-  "whitebox": {
+  "bo_test_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_can_bien": {
+    "test_file": null,
+    "total": 0,
+    "passed": 0,
+    "xfail_nghi_loi": 0,
+    "failed": 0,
+    "cases": []
+  },
+  "bo_test_c2": {
+    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U202_ProfileStep_set_data.py",
     "nodes": 5,
     "edges": 6,
     "vg": 3,
@@ -56,9 +66,6 @@
     "c2_percent": "100.0%",
     "na_conditions": "",
     "wb_test_cases_selected": 3,
-    "test_files": [
-      "kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py"
-    ],
     "chay_test_ps1": "reports/whitebox/units/U202_ProfileStep.set_data/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U202_ProfileStep.set_data/README.md"
   }

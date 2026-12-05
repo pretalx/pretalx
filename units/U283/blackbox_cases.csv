@@ -1,6 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U283-BB-01,U283,can_change_any_organiser_settings,src/pretalx/event/rules.py,Phân hoạch,user.is_administrator: P1; user.cached_teams: P1,"user.is_administrator=True, không team","user, obj=None",True,Đúng như kết quả mong đợi,Pass
-U283-BB-02,U283,can_change_any_organiser_settings,src/pretalx/event/rules.py,Phân hoạch,user.is_administrator: P2; user.cached_teams: P2,"admin=False; team A(can_change_organiser_settings=False), B(=True)","user, obj",True,Đúng như kết quả mong đợi,Pass
-U283-BB-03,U283,can_change_any_organiser_settings,src/pretalx/event/rules.py,Phân hoạch,user.is_administrator: P2; user.cached_teams: P3,admin=False; chỉ team A(can_change_organiser_settings=False),"user, obj",False,Đúng như kết quả mong đợi,Pass
-U283-BB-04,U283,can_change_any_organiser_settings,src/pretalx/event/rules.py,Biên,teams: 0,admin=False; không team,"user, obj",False,Đúng như kết quả mong đợi,Pass
-U283-BB-05,U283,can_change_any_organiser_settings,src/pretalx/event/rules.py,Cận biên,teams có quyền: 1,admin=False; đúng 1 team B(can_change_organiser_settings=True),"user, obj",True,Đúng như kết quả mong đợi,Pass

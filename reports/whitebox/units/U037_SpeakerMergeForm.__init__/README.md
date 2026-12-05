@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 21 − 16 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 2 |
-| File test | [`test_person_forms_profile_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py) |
+| File test | [`test_U037_SpeakerMergeForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U037_SpeakerMergeForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -134,16 +134,16 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L257→L258 (lặp) | U037-WB-01, U037-WB-02 |
-| 2 | L257→L274 (thoát vòng lặp) | U037-WB-01, U037-WB-02 |
-| 3 | L260→L261 (Đúng) | U037-WB-01, U037-WB-02 |
-| 4 | L260→L263 (Sai) | U037-WB-01, U037-WB-02 |
+| 1 | L257→L258 (lặp) | U037-WB-02, U037-WB-01 |
+| 2 | L257→L274 (thoát vòng lặp) | U037-WB-02, U037-WB-01 |
+| 3 | L260→L261 (Đúng) | U037-WB-02, U037-WB-01 |
+| 4 | L260→L263 (Sai) | U037-WB-02, U037-WB-01 |
 | 5 | L274→L275 (Đúng) | U037-WB-01 |
 | 6 | L274→L282 (Sai) | U037-WB-02 |
 | 7 | L284→L285 (Đúng) | U037-WB-01 |
 | 8 | L284→L292 (Sai) | U037-WB-02 |
 | 9 | L305→L306 (lặp) | U037-WB-01 |
-| 10 | L305→thoát hàm (thoát vòng lặp) | U037-WB-01, U037-WB-02 |
+| 10 | L305→thoát hàm (thoát vòng lặp) | U037-WB-02, U037-WB-01 |
 | 11 | L308→L309 (Đúng) | U037-WB-01 |
 | 12 | L308→L310 (Sai) | U037-WB-01 |
 
@@ -156,8 +156,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U037-WB-01: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_merge_form_init_populates_diff_items`
-- U037-WB-02: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_merge_form_init_omits_picture_and_availability_when_empty`
+- U037-WB-01: `Unit/bo_test_c2/test_U037_SpeakerMergeForm___init.py::test_speaker_merge_form_init_populates_diff_items`
+- U037-WB-02: `Unit/bo_test_c2/test_U037_SpeakerMergeForm___init.py::test_speaker_merge_form_init_omits_picture_and_availability_when_empty`
 
 ## 5. Chạy lại
 

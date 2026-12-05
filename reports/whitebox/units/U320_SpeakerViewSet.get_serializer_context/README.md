@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_api_views_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_speaker_units.py) |
+| File test | [`test_U320_SpeakerViewSet_get_serializer_context.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U320_SpeakerViewSet_get_serializer_context.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -66,8 +66,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U320-WB-01: `Unit/whitebox/test_api_views_speaker_units.py::test_speaker_get_serializer_context_with_event[False]`
-- U320-WB-02: `Unit/whitebox/test_api_views_speaker_units.py::test_speaker_get_serializer_context_without_event`
+- U320-WB-01: `Unit/bo_test_c2/test_U320_SpeakerViewSet_get_serializer_context.py::test_speaker_get_serializer_context_with_event[False]`
+- U320-WB-02: `Unit/bo_test_c2/test_U320_SpeakerViewSet_get_serializer_context.py::test_speaker_get_serializer_context_without_event`
 
 ## 5. Chạy lại
 

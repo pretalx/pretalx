@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U342-BB-01,U342,_channel_luminance,src/pretalx/common/ui.py,Phân hoạch,c (kênh màu chuẩn hoá 0..1): P1,-,c=0.02,≈ 0.0015480 (c/12.92),Đúng như kết quả mong đợi,Pass
+U342-BB-02,U342,_channel_luminance,src/pretalx/common/ui.py,Phân hoạch,c (kênh màu chuẩn hoá 0..1): P2,-,c=0.5,≈ 0.2140411,Đúng như kết quả mong đợi,Pass

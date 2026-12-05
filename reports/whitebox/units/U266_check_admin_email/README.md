@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_common_checks_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_checks_units.py) |
+| File test | [`test_U266_check_admin_email.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U266_check_admin_email.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -74,9 +74,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U266-WB-01: `Unit/whitebox/test_common_checks_units.py::test_check_admin_email_ok_when_admins_configured`
-- U266-WB-02: `Unit/whitebox/test_common_checks_units.py::test_check_admin_email_skips_when_app_configs_given`
-- U266-WB-03: `Unit/whitebox/test_common_checks_units.py::test_check_admin_email_warns_when_admins_empty`
+- U266-WB-01: `Unit/bo_test_c2/test_U266_check_admin_email.py::test_check_admin_email_ok_when_admins_configured`
+- U266-WB-02: `Unit/bo_test_c2/test_U266_check_admin_email.py::test_check_admin_email_skips_when_app_configs_given`
+- U266-WB-03: `Unit/bo_test_c2/test_U266_check_admin_email.py::test_check_admin_email_warns_when_admins_empty`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_common_forms_fields_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py) |
+| File test | [`test_U325_CssField_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U325_CssField_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,7 +58,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U325-WB-01: `Unit/whitebox/test_common_forms_fields_units.py::test_css_field_clean_runs_tail_validation_only_when_empty`
+- U325-WB-01: `Unit/bo_test_c2/test_U325_CssField_clean.py::test_css_field_clean_runs_tail_validation_only_when_empty`
 
 ## 5. Chạy lại
 

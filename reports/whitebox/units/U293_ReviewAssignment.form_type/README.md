@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py) |
+| File test | [`test_U293_ReviewAssignment_form_type.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U293_ReviewAssignment_form_type.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U293-WB-01: `Unit/whitebox/test_orga_views_review_units.py::test_review_assignment_form_type[None-reviewer]`
-- U293-WB-02: `Unit/whitebox/test_orga_views_review_units.py::test_review_assignment_form_type[reviewer-reviewer]`
+- U293-WB-01: `Unit/bo_test_c2/test_U293_ReviewAssignment_form_type.py::test_review_assignment_form_type[None-reviewer]`
+- U293-WB-02: `Unit/bo_test_c2/test_U293_ReviewAssignment_form_type.py::test_review_assignment_form_type[reviewer-reviewer]`
 
 ## 5. Chạy lại
 

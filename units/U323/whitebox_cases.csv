@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U323-WB-01,U323,DeleteAccountView.post,test_cfp_views_user_units.py,test_delete_account_view_post_confirmed,L636→L637 (Đúng),Kịch bản dựng trong test: delete account view post confirmed,"assert resp.status_code == 302; assert resp.content == b""/ev/""; assert deactivated == [request.user]; … (+2 assert)",Pass
-U323-WB-02,U323,DeleteAccountView.post,test_cfp_views_user_units.py,test_delete_account_view_post_unconfirmed,L636→L641 (Sai),Kịch bản dựng trong test: delete account view post unconfirmed,"assert resp.status_code == 302; assert resp.content == b""/ev/me/?really""; assert msgs[0][0] == ""error""",Pass

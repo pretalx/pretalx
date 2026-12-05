@@ -27,11 +27,11 @@
     "token.split_contents"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_misc/test_common_components.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_components_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U131_parse_attributes.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U131_parse_attributes.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U131_parse_attributes.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U131_parse_attributes.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U131_parse_attributes"
 }

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (đồ thị có P = 1 thành phần rời: E − N + 2P = 5) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_common_text_diff_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_text_diff_units.py), [`test_common_tt_history_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_history_units.py) |
+| File test | [`test_U010_change_row.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U010_change_row.py), [`test_U017_render_diff.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U017_render_diff.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -129,15 +129,15 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L111→L112 (Đúng) | U017-WB-03, U017-WB-01 |
-| 2 | L111→L122 (Sai) | U017-WB-02, U017-WB-01 |
+| 1 | L111→L112 (Đúng) | U017-WB-01, U017-WB-03 |
+| 2 | L111→L122 (Sai) | U017-WB-01, U017-WB-02 |
 | 3 | L113→L114 (Đúng) | U017-WB-03 |
 | 4 | L113→L115 (Sai) | U017-WB-01 |
-| 5 | L131→L132 (lặp) | U017-WB-02, U017-WB-01 |
-| 6 | L131→L145 (thoát vòng lặp) | U017-WB-02, U017-WB-01 |
-| 7 | L134→L135 (khớp) | U017-WB-02, U017-WB-01 |
-| 8 | L134→L137 (không khớp) | U017-WB-02, U017-WB-01 |
-| 9 | L137→L138 (khớp) | U017-WB-02, U017-WB-01 |
+| 5 | L131→L132 (lặp) | U017-WB-01, U017-WB-02 |
+| 6 | L131→L145 (thoát vòng lặp) | U017-WB-01, U017-WB-02 |
+| 7 | L134→L135 (khớp) | U017-WB-01, U017-WB-02 |
+| 8 | L134→L137 (không khớp) | U017-WB-01, U017-WB-02 |
+| 9 | L137→L138 (khớp) | U017-WB-01, U017-WB-02 |
 | 10 | L137→L140 (không khớp) | U017-WB-02 |
 
 ## 4. Test case
@@ -150,9 +150,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U017-WB-01: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_localized_dict_diffs`
-- U017-WB-02: `Unit/whitebox/test_common_text_diff_units.py::test_render_diff_markdown_diff_invokes_render_markdown`
-- U017-WB-03: `Unit/whitebox/test_common_text_diff_units.py::test_render_diff_non_diff_without_markdown`
+- U017-WB-01: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_localized_dict_diffs`
+- U017-WB-02: `Unit/bo_test_c2/test_U017_render_diff.py::test_render_diff_markdown_diff_invokes_render_markdown`
+- U017-WB-03: `Unit/bo_test_c2/test_U017_render_diff.py::test_render_diff_non_diff_without_markdown`
 
 ## 5. Chạy lại
 

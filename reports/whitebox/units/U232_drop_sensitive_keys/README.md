@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_common_models_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py) |
+| File test | [`test_U232_drop_sensitive_keys.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U232_drop_sensitive_keys.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -59,7 +59,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U232-WB-01: `Unit/whitebox/test_common_models_mixins_units.py::test_drop_sensitive_keys_recursively_strips_sensitive_dict_keys`
+- U232-WB-01: `Unit/bo_test_c2/test_U232_drop_sensitive_keys.py::test_drop_sensitive_keys_recursively_strips_sensitive_dict_keys`
 
 ## 5. Chạy lại
 

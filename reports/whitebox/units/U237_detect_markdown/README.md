@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_common_tt_history_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_history_units.py) |
+| File test | [`test_U010_change_row.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U010_change_row.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -56,7 +56,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U237-WB-01: `Unit/whitebox/test_common_tt_history_units.py::test_change_row_localized_dict_diffs`
+- U237-WB-01: `Unit/bo_test_c2/test_U010_change_row.py::test_change_row_localized_dict_diffs`
 
 ## 5. Chạy lại
 

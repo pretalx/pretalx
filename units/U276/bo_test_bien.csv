@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U276-BB-05,U276,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 4031,-,error_view(4031),Trả đúng đối tượng hàm handle_csrf_failure,Đúng như kết quả mong đợi,Pass
+U276-BB-06,U276,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 500,-,error_view(500),Trả đúng hàm handle_500,Đúng như kết quả mong đợi,Pass
+U276-BB-07,U276,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 400,-,error_view(400)(request),Hàm trả về gọi handle_400 với exception SuspiciousOperation; response status 400,Đúng như kết quả mong đợi,Pass
+U276-BB-08,U276,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 403,-,error_view(403)(request),"Gọi handle_403(request, exception=PermissionDenied()); response status 403",Đúng như kết quả mong đợi,Pass
+U276-BB-09,U276,error_view,src/pretalx/common/views/errors.py,Biên,status_code: 404,-,"error_view(404)(request, 'x', a=1)",Gọi handle_404 với Http404 (args/kwargs bị bỏ qua); response status 404,Đúng như kết quả mong đợi,Pass

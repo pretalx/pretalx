@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U011-BB-09,U011,TableExportForm.__init__,src/pretalx/common/forms/exports.py,Cận biên,len(event.locales): min+1=2,"event.locales=['en','de']",unbound,"có thêm 'xlsx_locale','json_locale','csv_locale'; json_locale.initial='__all__'; csv_locale.initial=event.locale",Đúng như kết quả mong đợi,Pass

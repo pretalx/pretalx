@@ -1,0 +1,127 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.1.4, settings: tests.settings (from ini)
+rootdir: E:\Code\kiemthu\pretalx\kiemthu_tests
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-40.69.0, cov-7.1.0, django-4.14.0, mock-3.17.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [1910 items]
+
+................................................................x....... [  3%]
+...x....x................x....x.........x............x............x..... [  7%]
+..............................x......................................... [ 11%]
+............x.................x......................................... [ 15%]
+.x.......................................x...x.......xx................. [ 18%]
+..............................................................x......... [ 22%]
+..................x.....................................x............... [ 26%]
+........................................................................ [ 30%]
+..xx..............................x..........x.......................... [ 33%]
+x........x........................................x.....x...xx..x....... [ 37%]
+..x.....x...x.......x............xx..................................... [ 41%]
+...x.............................x....................................x. [ 45%]
+.........x...........................................................x.. [ 49%]
+......................................x................................. [ 52%]
+.........................................................x.............. [ 56%]
+..............x.................xx...................................... [ 60%]
+...........x............................................................ [ 64%]
+.....................x..........................x...................x... [ 67%]
+.....................x.xx..x...........x................................ [ 71%]
+......x......................x.x..xx...x...............x...x............ [ 75%]
+.......x..................x......................x............x......... [ 79%]
+................x....................................................... [ 82%]
+...........x..............x...............................x.........x... [ 86%]
+........................................................................ [ 90%]
+..............xx.x..........x........................................... [ 94%]
+.......................x......................................x.....x... [ 98%]
+........................x.............                                   [100%]
+============================== warnings summary ===============================
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+  E:\Code\kiemthu\pretalx\src\pretalx\orga\views\admin.py:66: PytestCollectionWarning: cannot collect test class 'TestMailView' because it has a __init__ constructor (from: Unit/bo_test_phan_hoach/test_U287_TestMailView_post.py)
+    class TestMailView(PermissionRequired, View):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL Unit/bo_test_phan_hoach/test_U022_resolve_log_changes.py::test_U022_BB_16 - NGHI LỖI: pk không phải số không được xử lý
+XFAIL Unit/bo_test_phan_hoach/test_U068_Answer_answer_string.py::test_U068_BB_12 - NGHI LỖI: answer_string trả None, không phải chuỗi
+XFAIL Unit/bo_test_phan_hoach/test_U003_SubmissionOrgaForm___init.py::test_U003_BB_07 - NGHI LỖI: anonymise=True không kiểm tra instance None (AttributeError)
+XFAIL Unit/bo_test_phan_hoach/test_U049_set_submission_state.py::test_U049_BB_10 - NGHI LỖI: KeyError 'draft' trong log_actions, state đã lưu trước khi lỗi
+XFAIL Unit/bo_test_phan_hoach/test_U049_set_submission_state.py::test_U049_BB_11 - NGHI LỖI: không kiểm tra new_state hợp lệ, state rác được lưu rồi KeyError
+XFAIL Unit/bo_test_phan_hoach/test_U005_deserialize_changes.py::test_U005_BB_07 - NGHI LỖI: dùng item['new_info'] trong khi old_room/new_room dùng .get – không nhất quán với dữ liệu thiếu khóa
+XFAIL Unit/bo_test_phan_hoach/test_U005_deserialize_changes.py::test_U005_BB_10 - NGHI LỖI: TalkSlot.objects.filter(id__in=...) không giới hạn event
+XFAIL Unit/bo_test_phan_hoach/test_U071_ProfilePictureWidget_picture_options.py::test_U071_BB_05 - NGHI LỖI: is_current trả None thay vì False khi current_picture=None
+XFAIL Unit/bo_test_phan_hoach/test_U076_update_check.py::test_U076_BB_08 - NGHI LỖI: update_check không kiểm tra cấu trúc phản hồi (KeyError 'plugins')
+XFAIL Unit/bo_test_phan_hoach/test_U032_LogMixin_log_action.py::test_U032_BB_03 - NGHI LỖI: thay đổi đối số đầu vào của caller
+XFAIL Unit/bo_test_phan_hoach/test_U009_SubmitWizard_dispatch.py::test_U009_BB_12 - NGHI LỖI: step cuối không áp dụng giữ trong biến step (không is_before) nên không 404
+XFAIL Unit/bo_test_phan_hoach/test_U054_UserSettings_post.py::test_U054_BB_12 - NGHI LỖI: pk không phải số không được kiểm tra trước khi lọc (ValueError)
+XFAIL Unit/bo_test_phan_hoach/test_U012_bulk_create_drafts.py::test_U012_BB_08 - NGHI LỖI: entry thiếu speaker_id và user_id gây KeyError
+XFAIL Unit/bo_test_phan_hoach/test_U012_bulk_create_drafts.py::test_U012_BB_09 - NGHI LỖI: speaker_id=0 (falsy) bị xử lý như thiếu -> KeyError 'user_id'
+XFAIL Unit/bo_test_phan_hoach/test_U038_Submission_editable.py::test_U038_BB_14 - NGHI LỖI: trả về None thay vì bool False trái chú thích -> bool
+XFAIL Unit/bo_test_phan_hoach/test_U088_Command_build_cfp_stage.py::test_U088_BB_03 - NGHI LỖI: không xử lý cfp không có deadline
+XFAIL Unit/bo_test_phan_hoach/test_U015_nav_typeahead.py::test_U015_BB_08 - NGHI LỖI: query non-ASCII bị json.dumps escape trước khi tìm
+XFAIL Unit/bo_test_phan_hoach/test_U015_nav_typeahead.py::test_U015_BB_09 - NGHI LỖI: organiser không được ép kiểu/validate -> ValueError
+XFAIL Unit/bo_test_phan_hoach/test_U065_EventDashboardView_get_context_data.py::test_U065_BB_05 - NGHI LỖI: priority 0 bị coi là 100
+XFAIL Unit/bo_test_phan_hoach/test_U098_QuestionView_base_search_url.py::test_U098_BB_07 - NGHI LỖI: không encode tham số GET khi ghép URL
+XFAIL Unit/bo_test_phan_hoach/test_U166_ReviewAssignmentForm___init.py::test_U166_BB_04 - NGHI LỖI: event=None không được kiểm tra, ném AttributeError thay vì lỗi rõ ràng
+XFAIL Unit/bo_test_phan_hoach/test_U128_CfPFlow___init.py::test_U128_BB_05 - NGHI LỖI: steps_dict ghi đè 'info' nhưng danh sách liên kết vẫn chứa cả 2 step
+XFAIL Unit/bo_test_phan_hoach/test_U129_CfPFlow_update_field_config.py::test_U129_BB_03 - NGHI LỖI: config.copy() là shallow copy nên self.config không được cập nhật khi chưa có khóa 'steps'
+XFAIL Unit/bo_test_phan_hoach/test_U170_EventLive_post.py::test_U170_BB_04 - NGHI LỖI: thiếu action vẫn ẩn sự kiện
+XFAIL Unit/bo_test_phan_hoach/test_U104_Command_handle.py::test_U104_BB_07 - NGHI LỖI: required_env_vars lặp 'DJANGO_SUPERUSER_EMAIL' hai lần, thiếu DJANGO_SUPERUSER_PASSWORD
+XFAIL Unit/bo_test_phan_hoach/test_U172_TalkList_post.py::test_talklist_bad_input[U172-BB-03] - NGHI LỖI: đầu vào không được validate -> ValueError/500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U172_TalkList_post.py::test_talklist_bad_input[U172-BB-04] - NGHI LỖI: đầu vào không được validate -> ValueError/500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U172_TalkList_post.py::test_talklist_bad_input[U172-BB-05] - NGHI LỖI: đầu vào không được validate -> ValueError/500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U107_PreferencesView_post.py::test_U107_BB_06 - NGHI LỖI: thiếu kiểm tra kiểu object -> trả 500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U172_TalkList_post.py::test_talklist_bad_input[U172-BB-06] - NGHI LỖI: đầu vào không được validate -> ValueError/500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U144_TalkUpdate_patch.py::test_U144_BB_05 - NGHI LỖI: không kiểm tra talk None -> AttributeError
+XFAIL Unit/bo_test_phan_hoach/test_U144_TalkUpdate_patch.py::test_talkupdate_bad_input[U144-BB-06] - NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U144_TalkUpdate_patch.py::test_talkupdate_bad_input[U144-BB-09] - NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400
+XFAIL Unit/bo_test_phan_hoach/test_U190_HtmlExportDownloadView_get.py::test_U190_BB_05 - NGHI LỖI: 'not-a-uuid' gây ValidationError thay vì xoá cache
+XFAIL Unit/bo_test_phan_hoach/test_U202_ProfileStep_set_data.py::test_U202_BB_05 - NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; self.request.method ném AttributeError khi step chưa gán request
+XFAIL Unit/bo_test_phan_hoach/test_U175_build_slot_vevent.py::test_build_slot_vevent_incomplete[U175-BB-04] - NGHI LỖI: real_end gây TypeError khi end=None và duration=None thay vì trả None
+XFAIL Unit/bo_test_phan_hoach/test_U111_SubmissionInfoForm__prefill_initial.py::test_U111_BB_04 - NGHI LỖI: instance chưa có submission_type -> truy cập FK không null ném RelatedObjectDoesNotExist thay vì lấy type từ access code
+XFAIL Unit/bo_test_phan_hoach/test_U112_AnswerSerializer_validate.py::test_U112_BB_07 - NGHI LỖI: token lạ trong allowed_file_types gây KeyError không được bắt
+XFAIL Unit/bo_test_phan_hoach/test_U250_Anonymise_form_valid.py::test_anonymise[U250-BB-04] - NGHI LỖI: next_unanonymised lọc anonymised__isnull khác is_anonymised
+XFAIL Unit/bo_test_phan_hoach/test_U216_ReviewSubmission_post.py::test_U216_BB_06 - NGHI LỖI: không loại trùng pk trong ignore list
+XFAIL Unit/bo_test_phan_hoach/test_U255_SubmissionCard_draw.py::test_U255_BB_05 - NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML
+XFAIL Unit/bo_test_phan_hoach/test_U290_TeamMemberDelete_post.py::test_U290_BB_03 - NGHI LỖI: success message không rollback; thông điệp lỗi bị bọc dạng list
+XFAIL Unit/bo_test_phan_hoach/test_U296_SubmissionDelete_action_text.py::test_U296_BB_02 - NGHI LỖI: current_slots trả list nhưng action_text gọi .exists()
+XFAIL Unit/bo_test_phan_hoach/test_U016_TablePreferencesForm___init.py::test_U016_BB_06 - NGHI LỖI: KeyError khi cột không có trong canonical_column_names
+XFAIL Unit/bo_test_phan_hoach/test_U020_draw_grid_for_day.py::test_U020_BB_04 - NGHI LỖI: KeyError 'talks' vì dòng talks_by_room dùng r['talks'] trong khi talk_list dùng room.get('talks', [])
+XFAIL Unit/bo_test_phan_hoach/test_U020_draw_grid_for_day.py::test_U020_BB_05 - NGHI LỖI: talks_by_room ghi đè theo tên, talk của phòng đầu bị mất khỏi lưới
+XFAIL Unit/bo_test_phan_hoach/test_U047_ActionsColumn_render.py::test_U047_BB_10 - NGHI LỖI: table.context=None gây AttributeError
+XFAIL Unit/bo_test_phan_hoach/test_U027_QuestionColumn_value.py::test_U027_BB_14 - NGHI LỖI: Decimal(None) gây TypeError (chỉ bắt InvalidOperation)
+XFAIL Unit/bo_test_phan_hoach/test_U034_etag_cache_page.py::test_U034_BB_04 - NGHI LỖI: etag_cache_page truyền chuỗi alias vào get_cache_key(cache=...) vốn cần đối tượng cache -> AttributeError khi cache_alias khác None
+XFAIL Unit/bo_test_phan_hoach/test_U115_EnhancedSelectMixin_create_option.py::test_U115_BB_05 - NGHI LỖI: color_field là callable gây TypeError khi value có instance
+XFAIL Unit/bo_test_phan_hoach/test_U041_ProfilePictureField_clean.py::test_U041_BB_08 - NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)
+XFAIL Unit/bo_test_phan_hoach/test_U121_filter_recipients.py::test_U121_BB_04 - NGHI LỖI: to=None không được chuẩn hoá (TypeError)
+XFAIL Unit/bo_test_phan_hoach/test_U041_ProfilePictureField_clean.py::test_U041_BB_09 - NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None
+XFAIL Unit/bo_test_phan_hoach/test_U121_filter_recipients.py::test_U121_BB_05 - NGHI LỖI: endswith('example.com') loại cả myexample.com
+XFAIL Unit/bo_test_phan_hoach/test_U360_add_html_below_session_pages.py::test_U360_BB_04 - NGHI LỖI: không xử lý texts=None (AttributeError)
+XFAIL Unit/bo_test_phan_hoach/test_U142_get_used_placeholders.py::test_get_used_placeholders[U142-BB-07] - NGHI LỖI: chuỗi template lỗi cú pháp gây ValueError không được xử lý
+XFAIL Unit/bo_test_phan_hoach/test_U155_ChoiceFilter__grouped_choices.py::test_U155_BB_03 - NGHI LỖI: nhóm trùng tên khi choices không sắp theo group
+XFAIL Unit/bo_test_phan_hoach/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py::test_U150_BB_04 - NGHI LỖI: tham số task kiểu int (pk) làm hỏng báo cáo lỗi
+XFAIL Unit/bo_test_phan_hoach/test_U150_PretalxCeleryExceptionReporter_get_extra_intro.py::test_U150_BB_05 - NGHI LỖI: chuỗi bị coi là iterable
+XFAIL Unit/bo_test_phan_hoach/test_U156_TableFilterSet_values.py::test_U156_BB_04 - NGHI LỖI: _apply_initials ghi str(True)='True', BooleanFilter.parse không nhận -> None
+XFAIL Unit/bo_test_phan_hoach/test_U151_JsonSubfieldMixin___init.py::test_U151_BB_04 - NGHI LỖI: không báo lỗi cấu hình rõ ràng khi thiếu instance/obj
+XFAIL Unit/bo_test_phan_hoach/test_U152_FunctionOrderMixin___init.py::test_U152_BB_07 - NGHI LỖI: F('title') gây AttributeError (không có source_expressions)
+XFAIL Unit/bo_test_phan_hoach/test_U158_datetimerange.py::test_U158_BB_05 - NGHI LỖI: datetimerange không xử lý start=None
+XFAIL Unit/bo_test_phan_hoach/test_U154_ActionsColumn__render_button.py::test_U154_BB_04 - NGHI LỖI: thiếu 'color' gây KeyError khi có label
+XFAIL Unit/bo_test_phan_hoach/test_U182_RequestRequire_get_help_text.py::test_U182_BB_04 - NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp
+XFAIL Unit/bo_test_phan_hoach/test_U165_custom_domain_points_to_site.py::test_U165_BB_06 - NGHI LỖI: value[len('https://'):] giả định scheme https, với 'http://' host bị sai
+XFAIL Unit/bo_test_phan_hoach/test_U187_validate_key.py::test_U187_BB_05 - NGHI LỖI: regex mã màu chỉ nhận [0-9a-f], không nhận chữ hoa
+XFAIL Unit/bo_test_phan_hoach/test_U203_RequestRequire_validate_field_length.py::test_U203_BB_06 - NGHI LỖI: KeyError khi tra texts/errors với count_in lạ
+XFAIL Unit/bo_test_phan_hoach/test_U228_AvailabilitiesField__parse_availabilities_json.py::test_U228_BB_06 - NGHI LỖI: json.loads(None) gây TypeError, không được bắt
+XFAIL Unit/bo_test_phan_hoach/test_U232_drop_sensitive_keys.py::test_U232_BB_04 - NGHI LỖI: không đệ quy vào list
+XFAIL Unit/bo_test_phan_hoach/test_U242_validate_safe_extra_context.py::test_validate_safe_extra_context_raises[U242-BB-04] - NGHI LỖI: bool lọt qua kiểm tra numeric (bool là lớp con int)
+XFAIL Unit/bo_test_phan_hoach/test_U256_build_datetime.py::test_U256_BB_03 - NGHI LỖI: chuỗi naive bị diễn giải theo timezone hệ thống
+XFAIL Unit/bo_test_phan_hoach/test_U309_Submission_integer_uuid.py::test_U309_BB_03 - NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)
+XFAIL Unit/bo_test_phan_hoach/test_U311_event_uses_feedback.py::test_U311_BB_03 - NGHI LỖI: trả None thay vì False, không phải kiểu bool
+XFAIL Unit/bo_test_phan_hoach/test_U309_Submission_integer_uuid.py::test_integer_uuid_overflow_8[U309-BB-04] - NGHI LỖI: vượt giới hạn int32 Engelsystem
+XFAIL Unit/bo_test_phan_hoach/test_U310_validate_speakers_within_limit.py::test_U310_BB_04 - NGHI LỖI: chặn cả khi additional=0 nếu đã vượt giới hạn
+XFAIL Unit/bo_test_phan_hoach/test_U338_BooleanFilter_get_pills.py::test_U338_BB_03 - NGHI LỖI: None bị coi là False
+XFAIL Unit/bo_test_phan_hoach/test_U078_resolve_envelope.py::test_U078_BB_05 - NGHI LỖI: event.email rỗng tạo Reply-To 'Conf <>'
+XFAIL Unit/bo_test_phan_hoach/test_U078_resolve_envelope.py::test_U078_BB_06 - NGHI LỖI: reply_to rỗng được bọc thành ['Conf <>']
+XFAIL Unit/bo_test_phan_hoach/test_U384_validate_username.py::test_validate_username_markup[U384-BB-04] - NGHI LỖI: render_markdown giữ nguyên thẻ <b> (được phép) nên validate_username không chặn HTML như thông điệp mô tả
+================ 1830 passed, 80 xfailed, 4 warnings in 31.41s ================

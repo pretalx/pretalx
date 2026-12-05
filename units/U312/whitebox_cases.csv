@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U312-WB-01,U312,draw_ascii_schedule,test_ascii_units.py,test_draw_ascii_schedule_selects_output_renderer[list-list output],L250→L251 (Đúng),output_format='list',"expected='list output' | assert result == expected; assert calls == [(""list"", [])]; assert calls == [(""grid"", [], 20)]",Pass
-U312-WB-02,U312,draw_ascii_schedule,test_ascii_units.py,test_draw_ascii_schedule_selects_output_renderer[table-grid output],L250→L252 (Sai),output_format='table',"expected='grid output' | assert result == expected; assert calls == [(""list"", [])]; assert calls == [(""grid"", [], 20)]",Pass

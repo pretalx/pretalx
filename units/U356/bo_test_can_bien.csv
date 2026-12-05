@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U356-BB-06,U356,task_send_outbox_mails,src/pretalx/mail/tasks.py,Cận biên,mail_pks: 1,event E; mock send_outbox_mails trả 1,"event_id=E.pk, mail_pks=[7]",send_outbox_mails gọi với mail_pks=[7]; trả 1,Đúng như kết quả mong đợi,Pass

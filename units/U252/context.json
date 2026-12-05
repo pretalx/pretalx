@@ -26,11 +26,11 @@
     "obj.submissions.exists"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_rules.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_person_rules_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U252_is_deletable_speaker_profile.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U252_is_deletable_speaker_profile.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U252_is_deletable_speaker_profile.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U252_is_deletable_speaker_profile.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U252_is_deletable_speaker_profile"
 }

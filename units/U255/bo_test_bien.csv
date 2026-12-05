@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U255-BB-06,U255,SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,Biên,title: len=200 (P1),title='a'*200,card.draw(),Paragraph title text = 'a'*200 không cắt,Đúng như kết quả mong đợi,Pass
+U255-BB-07,U255,SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,Biên,abstract: len=140 (P2),abstract='b'*140,card.draw(),Không cắt,Đúng như kết quả mong đợi,Pass

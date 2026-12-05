@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_common_text_daterange_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_text_daterange_units.py) |
+| File test | [`test_U159_daterange_es.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U159_daterange_es.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -74,9 +74,9 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L38→L43 (Đúng) | U159-WB-02 |
-| 2 | L38→L44 (Sai) | U159-WB-04, U159-WB-01, U159-WB-03 |
+| 2 | L38→L44 (Sai) | U159-WB-01, U159-WB-04, U159-WB-03 |
 | 3 | L44→L45 (Đúng) | U159-WB-03 |
-| 4 | L44→L51 (Sai) | U159-WB-04, U159-WB-01 |
+| 4 | L44→L51 (Sai) | U159-WB-01, U159-WB-04 |
 | 5 | L51→L52 (Đúng) | U159-WB-04 |
 | 6 | L51→L59 (Sai) | U159-WB-01 |
 
@@ -91,10 +91,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U159-WB-01: `Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_different_year`
-- U159-WB-02: `Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_same_day`
-- U159-WB-03: `Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_same_month`
-- U159-WB-04: `Unit/whitebox/test_common_text_daterange_units.py::test_daterange_es_same_year_different_month`
+- U159-WB-01: `Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_different_year`
+- U159-WB-02: `Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_same_day`
+- U159-WB-03: `Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_same_month`
+- U159-WB-04: `Unit/bo_test_c2/test_U159_daterange_es.py::test_daterange_es_same_year_different_month`
 
 ## 5. Chạy lại
 

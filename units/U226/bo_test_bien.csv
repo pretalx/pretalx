@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U226-BB-05,U226,TiebreakerOrderingFilter.get_ordering,src/pretalx/api/filters/ordering.py,Biên,ordering: P1 / số phần tử=0,view.ordering=None; request GET không có ?ordering,queryset=Submission.objects.all(),Trả về ['pk'],Đúng như kết quả mong đợi,Pass

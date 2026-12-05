@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_schedule_models_availability_units.py::test_availability_union_merges_overlapping_and_keeps_disjoint' `
-    'Unit/whitebox/test_schedule_models_availability_units.py::test_availability_union_empty_list'
+    'Unit/bo_test_c2/test_U253_Availability_union.py::test_availability_union_merges_overlapping_and_keeps_disjoint' `
+    'Unit/bo_test_c2/test_U253_Availability_union.py::test_availability_union_empty_list'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U253 $data
 } finally {
     Pop-Location

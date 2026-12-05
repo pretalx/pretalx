@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `OrgaTableMixin.get_table_kwargs`
 - Lô phân hệ: `common_views_mw`
 - Tệp nguồn: `src/pretalx/common/views/generic.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U347_OrgaTableMixin_get_table_kwargs.py`
 
 ```markdown
 ### U347 `OrgaTableMixin.get_table_kwargs`
@@ -109,7 +109,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U347-BB-01` | `OrgaTableMixin.get_table_kwargs` | `src/pretalx/common/views/generic.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U347_OrgaTableMixin_get_table_kwargs.py`.
 
 ---
 

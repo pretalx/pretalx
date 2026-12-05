@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_api_serializers_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_speaker_units.py) |
+| File test | [`test_U126_SpeakerSerializer_get_answers.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U126_SpeakerSerializer_get_answers.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -60,7 +60,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L69→L70 (Đúng) | U126-WB-02 |
-| 2 | L69→L71 (Sai) | U126-WB-01, U126-WB-03 |
+| 2 | L69→L71 (Sai) | U126-WB-03, U126-WB-01 |
 | 3 | L77→L78 (Đúng) | U126-WB-03 |
 | 4 | L77→L79 (Sai) | U126-WB-01 |
 
@@ -74,9 +74,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U126-WB-01: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_serializer_get_answers_filters_sorts_and_returns_pks`
-- U126-WB-02: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_serializer_get_answers_returns_empty_without_questions`
-- U126-WB-03: `Unit/whitebox/test_api_serializers_speaker_units.py::test_speaker_serializer_get_answers_uses_expanded_serializer`
+- U126-WB-01: `Unit/bo_test_c2/test_U126_SpeakerSerializer_get_answers.py::test_speaker_serializer_get_answers_filters_sorts_and_returns_pks`
+- U126-WB-02: `Unit/bo_test_c2/test_U126_SpeakerSerializer_get_answers.py::test_speaker_serializer_get_answers_returns_empty_without_questions`
+- U126-WB-03: `Unit/bo_test_c2/test_U126_SpeakerSerializer_get_answers.py::test_speaker_serializer_get_answers_uses_expanded_serializer`
 
 ## 5. Chạy lại
 

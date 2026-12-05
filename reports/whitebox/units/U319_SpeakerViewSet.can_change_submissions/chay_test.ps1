@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_views_speaker_units.py::test_speaker_can_change_submissions[False-True-None]' `
-    'Unit/whitebox/test_api_views_speaker_units.py::test_speaker_can_change_submissions[True-False-False]'
+    'Unit/bo_test_c2/test_U319_SpeakerViewSet_can_change_submissions.py::test_speaker_can_change_submissions[False-True-None]' `
+    'Unit/bo_test_c2/test_U319_SpeakerViewSet_can_change_submissions.py::test_speaker_can_change_submissions[True-False-False]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U319 $data
 } finally {
     Pop-Location

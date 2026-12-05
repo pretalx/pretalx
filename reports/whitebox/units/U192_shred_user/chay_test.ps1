@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_person_domain_user_units.py::test_shred_user_deletes_actions_files_review_answers_feedback_and_user' `
-    'Unit/whitebox/test_person_domain_user_units.py::test_shred_user_raises_when_user_has_linked_records[False-False-False-True]'
+    'Unit/bo_test_c2/test_U192_shred_user.py::test_shred_user_deletes_actions_files_review_answers_feedback_and_user' `
+    'Unit/bo_test_c2/test_U192_shred_user.py::test_shred_user_raises_when_user_has_linked_records[False-False-False-True]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U192 $data
 } finally {
     Pop-Location

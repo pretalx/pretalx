@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U095-BB-06,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Biên,len 0,-,"text='', state=2",2 (giữ nguyên),Đúng như kết quả mong đợi,Pass
+U095-BB-07,U095,_scan_markdown_state,src/pretalx/mail/domain/preview.py,Biên,len 1: '`' từ TEXT,-,"text='`', state=0",2 (CODE),Đúng như kết quả mong đợi,Pass

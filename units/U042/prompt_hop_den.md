@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `CfPEditorMixin._build_field_data`
 - Lô phân hệ: `orga_b`
 - Tệp nguồn: `src/pretalx/orga/views/cfp.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U042_CfPEditorMixin__build_field_data.py`
 
 ```markdown
 ### U042 `CfPEditorMixin._build_field_data`
@@ -119,7 +119,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U042-BB-01` | `CfPEditorMixin._build_field_data` | `src/pretalx/orga/views/cfp.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_b/test_orga_views_cfp.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U042_CfPEditorMixin__build_field_data.py`.
 
 ---
 

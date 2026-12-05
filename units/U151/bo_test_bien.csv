@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U151-BB-05,U151,JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,Biên,Meta.json_fields: P2 – 0 cặp,Meta.json_fields={},Form(instance=event),không thay đổi initial nào,Đúng như kết quả mong đợi,Pass

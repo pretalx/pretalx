@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U324-WB-01,U324,ImageField.validate,test_common_forms_fields_units.py,test_image_field_validate_calls_validate_image_only_for_uploaded_file,L184→L185 (Đúng); L184→thoát hàm (Sai),Kịch bản dựng trong test: image field validate calls validate image only for uploaded file,assert calls == []; assert calls == [uploaded],Pass

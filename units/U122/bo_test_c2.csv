@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U122-WB-01,U122,serialize_slot,test_U122_serialize_slot.py,test_serialize_slot_with_submission_full_fields,L245→L246 (Đúng),Kịch bản dựng trong test: with submission full fields,"assert result[""base""] is True; assert result[""id""] == 11; assert result[""speakers""] == [{""name"": ""Ada""}]; … (+6 assert)",Pass
+U122-WB-02,U122,serialize_slot,test_U122_serialize_slot.py,test_serialize_slot_without_submission,L245→L277 (Sai),Kịch bản dựng trong test: without submission,"assert result == {""id"": 5, ""break"": True}",Pass

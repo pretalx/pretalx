@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_init_with_existing_instance_and_no_obj' `
-    'Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_init_with_obj_kwarg_and_mixed_initial' `
-    'Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_init_with_self_obj_and_none_payload'
+    'Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py::test_json_subfield_mixin_init_with_existing_instance_and_no_obj' `
+    'Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py::test_json_subfield_mixin_init_with_obj_kwarg_and_mixed_initial' `
+    'Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py::test_json_subfield_mixin_init_with_self_obj_and_none_payload'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U151 $data
 } finally {
     Pop-Location

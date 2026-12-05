@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 20 − 15 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 5 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U098_QuestionView_base_search_url.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -87,7 +87,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L363→L364 (Đúng) | U098-WB-03 |
-| 2 | L363→L365 (Sai) | U098-WB-05, U098-WB-04, U098-WB-02, U098-WB-01 |
+| 2 | L363→L365 (Sai) | U098-WB-04, U098-WB-02, U098-WB-05, U098-WB-01 |
 | 3 | L368→L369 (Đúng) | U098-WB-04, U098-WB-02, U098-WB-01 |
 | 4 | L368→L380 (Sai) | U098-WB-05 |
 | 5 | L371→L372 (khớp) | U098-WB-02 |
@@ -111,11 +111,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U098-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj3-query3-/orga/subs/?state=confirmed&question_5=]`
-- U098-WB-02: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj2-query2-/orga/subs/?state=accepted&state=confirmed&track=2&submission_type=3&question_5=]`
-- U098-WB-03: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[None-query0-None]`
-- U098-WB-04: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj4-query4-/orga/subs/?question_5=]`
-- U098-WB-05: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_base_search_url[obj5-query5-/orga/speakers/?question_7=]`
+- U098-WB-01: `Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj3-query3-/orga/subs/?state=confirmed&question_5=]`
+- U098-WB-02: `Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj2-query2-/orga/subs/?state=accepted&state=confirmed&track=2&submission_type=3&question_5=]`
+- U098-WB-03: `Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[None-query0-None]`
+- U098-WB-04: `Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj4-query4-/orga/subs/?question_5=]`
+- U098-WB-05: `Unit/bo_test_c2/test_U098_QuestionView_base_search_url.py::test_question_view_base_search_url[obj5-query5-/orga/speakers/?question_7=]`
 
 ## 5. Chạy lại
 

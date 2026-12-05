@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U216-BB-08,U216,ReviewSubmission.post,src/pretalx/orga/views/review.py,Cận biên,review_submit: A2; ignored_reviews: I2 / 1 phần tử (min+1),event slug 'conf'; reviewer U; submission ABC (pk=10) và DEF (pk=11) chưa review; session['conf_ignored_reviews']=[11]; thêm GHI (pk=12) chưa review,POST skip_for_now trên ABC,"Danh sách gồm [11, 10]; 302 tới GHI.orga_urls.reviews",Đúng như kết quả mong đợi,Pass

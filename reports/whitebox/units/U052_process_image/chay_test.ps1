@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_image_units.py::test_process_image_deletes_unidentified_image_and_thumbnails' `
-    'Unit/whitebox/test_common_image_units.py::test_process_image_rotates_exif_saves_webp_unlinks_and_creates_thumbnails' `
-    'Unit/whitebox/test_common_image_units.py::test_process_image_returns_early_when_save_fails_and_skips_unlink_for_webp' `
-    'Unit/whitebox/test_common_image_units.py::test_process_image_returns_when_unidentified_and_not_image_field'
+    'Unit/bo_test_c2/test_U052_process_image.py::test_process_image_deletes_unidentified_image_and_thumbnails' `
+    'Unit/bo_test_c2/test_U052_process_image.py::test_process_image_rotates_exif_saves_webp_unlinks_and_creates_thumbnails' `
+    'Unit/bo_test_c2/test_U052_process_image.py::test_process_image_returns_early_when_save_fails_and_skips_unlink_for_webp' `
+    'Unit/bo_test_c2/test_U052_process_image.py::test_process_image_returns_when_unidentified_and_not_image_field'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U052 $data
 } finally {
     Pop-Location

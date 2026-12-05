@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_fonts_units.py::test_get_font_css_text_and_both_fonts_with_font_face' `
-    'Unit/whitebox/test_common_fonts_units.py::test_get_font_css_heading_only_without_font_face' `
-    'Unit/whitebox/test_common_fonts_units.py::test_get_font_css_returns_empty_when_no_registered_or_matching_fonts' `
-    'Unit/whitebox/test_common_fonts_units.py::test_get_font_css_returns_empty_when_no_fonts_configured'
+    'Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_text_and_both_fonts_with_font_face' `
+    'Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_heading_only_without_font_face' `
+    'Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_returns_empty_when_no_registered_or_matching_fonts' `
+    'Unit/bo_test_c2/test_U051_get_font_css.py::test_get_font_css_returns_empty_when_no_fonts_configured'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U051 $data
 } finally {
     Pop-Location

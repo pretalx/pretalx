@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 15 − 11 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_common_forms_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py) |
+| File test | [`test_U151_JsonSubfieldMixin___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -71,16 +71,16 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L45→L46 (Đúng) | U151-WB-03, U151-WB-01, U151-WB-02 |
+| 1 | L45→L46 (Đúng) | U151-WB-01, U151-WB-02, U151-WB-03 |
 | 2 | L45→L50 (Sai) | U151-WB-01 |
 | 3 | L46→L47 (Đúng) | U151-WB-02 |
-| 4 | L46→L48 (Sai) | U151-WB-03, U151-WB-01 |
+| 4 | L46→L48 (Sai) | U151-WB-01, U151-WB-03 |
 | 5 | L48→L49 (Đúng) | U151-WB-03 |
 | 6 | L48→L50 (Sai) | U151-WB-01 |
-| 7 | L50→L51 (lặp) | U151-WB-03, U151-WB-01, U151-WB-02 |
-| 8 | L50→thoát hàm (thoát vòng lặp) | U151-WB-03, U151-WB-01, U151-WB-02 |
+| 7 | L50→L51 (lặp) | U151-WB-01, U151-WB-02, U151-WB-03 |
+| 8 | L50→thoát hàm (thoát vòng lặp) | U151-WB-01, U151-WB-02, U151-WB-03 |
 | 9 | L52→L53 (Đúng) | U151-WB-01, U151-WB-02 |
-| 10 | L52→L55 (Sai) | U151-WB-03, U151-WB-02 |
+| 10 | L52→L55 (Sai) | U151-WB-02, U151-WB-03 |
 
 ## 4. Test case
 
@@ -92,9 +92,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U151-WB-01: `Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_init_with_existing_instance_and_no_obj`
-- U151-WB-02: `Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_init_with_obj_kwarg_and_mixed_initial`
-- U151-WB-03: `Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_init_with_self_obj_and_none_payload`
+- U151-WB-01: `Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py::test_json_subfield_mixin_init_with_existing_instance_and_no_obj`
+- U151-WB-02: `Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py::test_json_subfield_mixin_init_with_obj_kwarg_and_mixed_initial`
+- U151-WB-03: `Unit/bo_test_c2/test_U151_JsonSubfieldMixin___init.py::test_json_subfield_mixin_init_with_self_obj_and_none_payload`
 
 ## 5. Chạy lại
 

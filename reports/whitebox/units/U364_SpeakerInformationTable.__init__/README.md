@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_tables_speaker_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_tables_speaker_units.py) |
+| File test | [`test_U364_SpeakerInformationTable___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U364_SpeakerInformationTable___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -55,8 +55,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U364-WB-01: `Unit/whitebox/test_orga_tables_speaker_units.py::test_speaker_information_table_init_limit_tracks_exclude[False-expected_excluded1]`
-- U364-WB-02: `Unit/whitebox/test_orga_tables_speaker_units.py::test_speaker_information_table_init_limit_tracks_exclude[True-expected_excluded0]`
+- U364-WB-01: `Unit/bo_test_c2/test_U364_SpeakerInformationTable___init.py::test_speaker_information_table_init_limit_tracks_exclude[False-expected_excluded1]`
+- U364-WB-02: `Unit/bo_test_c2/test_U364_SpeakerInformationTable___init.py::test_speaker_information_table_init_limit_tracks_exclude[True-expected_excluded0]`
 
 ## 5. Chạy lại
 

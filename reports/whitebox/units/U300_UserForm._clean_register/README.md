@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 7 − 7 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_forms_auth_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py) |
+| File test | [`test_U300_UserForm__clean_register.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U300_UserForm__clean_register.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -77,8 +77,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U300-WB-01: `Unit/whitebox/test_person_forms_auth_units.py::test_user_form_clean_register_mismatched_passwords_and_duplicate_email`
-- U300-WB-02: `Unit/whitebox/test_person_forms_auth_units.py::test_user_form_clean_register_valid_passwords_and_unique_email`
+- U300-WB-01: `Unit/bo_test_c2/test_U300_UserForm__clean_register.py::test_user_form_clean_register_mismatched_passwords_and_duplicate_email`
+- U300-WB-02: `Unit/bo_test_c2/test_U300_UserForm__clean_register.py::test_user_form_clean_register_valid_passwords_and_unique_email`
 
 ## 5. Chạy lại
 

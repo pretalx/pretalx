@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 7 − 6 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_submission_cards_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_cards_units.py) |
+| File test | [`test_U255_SubmissionCard_draw.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U255_SubmissionCard_draw.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -109,12 +109,12 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U255-WB-01 | abstract=''; notes=''; speakers=[] | expected_paragraphs=3 ¦ assert card.text_location == 0; assert len(pdf_draws) == 1; assert len(rendered_paragraphs) == expected_paragraphs; … (+2 assert) | L152→L159 (Sai); L159→thoát hàm (Sai) | Pass |
-| U255-WB-02 | abstract='An abstract'; notes='Internal notes'; speakers=[namespace(get_display_name=<function <lambda> at 0x000001898AE98540>)] | expected_paragraphs=5 ¦ assert card.text_location == 0; assert len(pdf_draws) == 1; assert len(rendered_paragraphs) == expected_paragraphs; … (+2 assert) | L152→L153 (Đúng); L159→L160 (Đúng) | Pass |
+| U255-WB-02 | abstract='An abstract'; notes='Internal notes'; speakers=[namespace(get_display_name=<function <lambda> at 0x0000025930BD3CE0>)] | expected_paragraphs=5 ¦ assert card.text_location == 0; assert len(pdf_draws) == 1; assert len(rendered_paragraphs) == expected_paragraphs; … (+2 assert) | L152→L153 (Đúng); L159→L160 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 
-- U255-WB-01: `Unit/whitebox/test_submission_cards_units.py::test_submission_card_draw_renders_optional_sections[--speakers1-3]`
-- U255-WB-02: `Unit/whitebox/test_submission_cards_units.py::test_submission_card_draw_renders_optional_sections[An abstract-Internal notes-speakers0-5]`
+- U255-WB-01: `Unit/bo_test_c2/test_U255_SubmissionCard_draw.py::test_submission_card_draw_renders_optional_sections[--speakers1-3]`
+- U255-WB-02: `Unit/bo_test_c2/test_U255_SubmissionCard_draw.py::test_submission_card_draw_renders_optional_sections[An abstract-Internal notes-speakers0-5]`
 
 ## 5. Chạy lại
 

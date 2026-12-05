@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U035-BB-12,U035,orga_events,src/pretalx/orga/context_processors.py,Cận biên,request.path: '/orga' (thiếu '/'),"user đã đăng nhập, có event",orga_events(request) với request.path='/orga',Trả về {} – không coi là trang orga,Đúng như kết quả mong đợi,Pass

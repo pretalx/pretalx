@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U056-BB-06,U056,calculate_schedule_changes,src/pretalx/schedule/domain/changes.py,Biên,relation: P1 / count=0,v1 và v2 giống hệt (A@R1 10:00),calculate_schedule_changes(v2),"action 'update', count 0, các list rỗng",Đúng như kết quả mong đợi,Pass

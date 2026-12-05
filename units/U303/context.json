@@ -34,9 +34,11 @@
     "hasattr"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_schedule_models_slot_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U303_TalkSlot_signup_status.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U303_TalkSlot_signup_status.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U303_TalkSlot.signup_status"
 }

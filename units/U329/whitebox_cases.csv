@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U329-WB-01,U329,SessionValidityMiddleware.login_url,test_common_middleware_security_units.py,test_session_validity_middleware_login_url,event = Sai; event = Đúng,Kịch bản dựng trong test: session validity middleware login url,"assert ( security_mod.SessionValidityMiddleware.login_url(req_without_event) == ""/orga/login/"" ); assert ( security_mod.SessionValidityMiddleware.login_url(req_with_event) == ""/orga/event/e1/login/"" )",Pass

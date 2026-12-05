@@ -38,11 +38,11 @@
     "getattr"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/submission/test_submission_models_submission.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_models_submission_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U199_Submission_requires_signup.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U199_Submission_requires_signup.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U199_Submission.requires_signup"
 }

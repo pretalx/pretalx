@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U183-WB-01,U183,RequestRequire.validate_tag_count,test_cfp_forms_units.py,test_request_require_validate_tag_count_accepts_and_rejects,L220→L221 (Đúng); L220→thoát hàm (Sai),Kịch bản dựng trong test: request require validate tag count accepts and rejects,ném forms.ValidationError,Pass

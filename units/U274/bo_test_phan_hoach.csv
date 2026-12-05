@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U274-BB-01,U274,generate_script_tag,src/pretalx/common/templatetags/vite.py,Phân hoạch,settings.VITE_DEV_MODE: P1; attrs: P1; path: P1,"VITE_DEV_MODE=True, VITE_DEV_SERVER='http://localhost:8080'","path='js/app.js', attrs={}","'<script  src=""http://localhost:8080/js/app.js""></script>' (2 khoảng trắng)",Đúng như kết quả mong đợi,Pass
+U274-BB-02,U274,generate_script_tag,src/pretalx/common/templatetags/vite.py,Phân hoạch,settings.VITE_DEV_MODE: P2; attrs: P2; path: P2,"VITE_DEV_MODE=False, STATIC_URL='/static/'","path='/js/app.js', attrs={'type':'module'}","src=""/js/app.js"" (urljoin thay thế đường dẫn)",Đúng như kết quả mong đợi,Pass

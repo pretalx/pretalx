@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 3 − 4 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_orga_views_auth_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_auth_units.py) |
+| File test | [`test_U368_RecoverView_dispatch.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U368_RecoverView_dispatch.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -55,7 +55,7 @@ Lý do không có nhánh: quyết định duy nhất là khớp `except`; covera
 
 Test tương ứng (pytest node id):
 
-- U368-WB-01: `Unit/whitebox/test_orga_views_auth_units.py::test_recover_view_dispatch_handles_missing_user`
+- U368-WB-01: `Unit/bo_test_c2/test_U368_RecoverView_dispatch.py::test_recover_view_dispatch_handles_missing_user`
 
 ## 5. Chạy lại
 

@@ -31,9 +31,11 @@
     "self.widget.decompress"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U269_CssField_has_changed.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U269_CssField_has_changed.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U269_CssField.has_changed"
 }

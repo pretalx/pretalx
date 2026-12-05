@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U390-WB-01,U390,talks_for_event,test_U390_talks_for_event.py,test_talks_for_event_with_schedule,L183→L184 (Đúng),Kịch bản dựng trong test: with schedule,"assert submission_queries.talks_for_event(event) == ""sorted-talks""",Pass
+U390-WB-02,U390,talks_for_event,test_U390_talks_for_event.py,test_talks_for_event_without_schedule,L183→L185 (Sai),Kịch bản dựng trong test: without schedule,"assert submission_queries.talks_for_event(event) == ""empty""",Pass

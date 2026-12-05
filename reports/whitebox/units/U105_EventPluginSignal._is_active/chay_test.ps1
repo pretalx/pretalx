@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_signals_units.py::test_is_active_resolves_plugin_from_app_cache_by_parent_module' `
-    'Unit/whitebox/test_common_signals_units.py::test_is_active_returns_false_when_sender_has_no_plugins_or_is_none' `
-    'Unit/whitebox/test_common_signals_units.py::test_is_active_returns_true_for_core_module'
+    'Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py::test_is_active_resolves_plugin_from_app_cache_by_parent_module' `
+    'Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py::test_is_active_returns_false_when_sender_has_no_plugins_or_is_none' `
+    'Unit/bo_test_c2/test_U105_EventPluginSignal__is_active.py::test_is_active_returns_true_for_core_module'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U105 $data
 } finally {
     Pop-Location

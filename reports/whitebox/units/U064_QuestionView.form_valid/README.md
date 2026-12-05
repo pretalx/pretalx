@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 23 − 17 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 5 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U064_QuestionView_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U064_QuestionView_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -118,19 +118,19 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L419→L420 (Đúng) | U064-WB-02, U064-WB-05, U064-WB-01, U064-WB-04 |
+| 1 | L419→L420 (Đúng) | U064-WB-04, U064-WB-02, U064-WB-05, U064-WB-01 |
 | 2 | L419→L439 (Sai) | U064-WB-03 |
 | 3 | L426→L427 (Đúng) | U064-WB-05 |
-| 4 | L426→L434 (Sai) | U064-WB-02, U064-WB-01, U064-WB-04 |
-| 5 | L434→L435 (Đúng) | U064-WB-01, U064-WB-04 |
+| 4 | L426→L434 (Sai) | U064-WB-04, U064-WB-02, U064-WB-01 |
+| 5 | L434→L435 (Đúng) | U064-WB-04, U064-WB-01 |
 | 6 | L434→L439 (Sai) | U064-WB-02 |
 | 7 | L435→L436 (Đúng) | U064-WB-04 |
 | 8 | L435→L437 (Sai) | U064-WB-01 |
 | 9 | L440→L441 (Đúng) | U064-WB-02 |
-| 10 | L440→L446 (Sai) | U064-WB-01, U064-WB-03 |
+| 10 | L440→L446 (Sai) | U064-WB-03, U064-WB-01 |
 | 11 | L448→L449 (Đúng) | U064-WB-01 |
 | 12 | L448→L451 (Sai) | U064-WB-02, U064-WB-03 |
-| 13 | L451→L452 (Đúng) | U064-WB-01, U064-WB-03 |
+| 13 | L451→L452 (Đúng) | U064-WB-03, U064-WB-01 |
 | 14 | L451→L454 (Sai) | U064-WB-02 |
 
 ## 4. Test case
@@ -145,11 +145,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U064-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_form_valid_creates_and_saves_options`
-- U064-WB-02: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_form_valid_updates_without_saving_options`
-- U064-WB-03: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_form_valid_non_choice_variant`
-- U064-WB-04: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_form_valid_rejects_invalid_formset`
-- U064-WB-05: `Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_form_valid_rejects_options_file_and_changed_formset`
+- U064-WB-01: `Unit/bo_test_c2/test_U064_QuestionView_form_valid.py::test_question_view_form_valid_creates_and_saves_options`
+- U064-WB-02: `Unit/bo_test_c2/test_U064_QuestionView_form_valid.py::test_question_view_form_valid_updates_without_saving_options`
+- U064-WB-03: `Unit/bo_test_c2/test_U064_QuestionView_form_valid.py::test_question_view_form_valid_non_choice_variant`
+- U064-WB-04: `Unit/bo_test_c2/test_U064_QuestionView_form_valid.py::test_question_view_form_valid_rejects_invalid_formset`
+- U064-WB-05: `Unit/bo_test_c2/test_U064_QuestionView_form_valid.py::test_question_view_form_valid_rejects_options_file_and_changed_formset`
 
 ## 5. Chạy lại
 

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U339-BB-03,U339,TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,Biên,count: 0,filter() trả qs rỗng,filterset.filtered_count,0,Đúng như kết quả mong đợi,Pass

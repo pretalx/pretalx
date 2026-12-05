@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U385-WB-01,U385,User.get_initials,test_person_models_user_units.py,test_user_get_initials[Ada Byron Lovelace-AB],for part in self.get_display_name().split()[:2] = lặp; for part in self.get_display_name().split()[:2] = thoát,name='Ada Byron Lovelace',expected='AB' | assert user.get_initials() == expected,Pass

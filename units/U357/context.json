@@ -33,11 +33,11 @@
     "json.load"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/orga_b/test_orga_forms_review.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_orga_forms_review_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U357_ReviewAssignImportForm_clean_import_file.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U357_ReviewAssignImportForm_clean_import_file.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U357_ReviewAssignImportForm_clean_import_file.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U357_ReviewAssignImportForm_clean_import_file.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U357_ReviewAssignImportForm.clean_import_file"
 }

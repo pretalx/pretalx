@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U101-BB-01,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Phân hoạch,run1 & (start2 or end2): P1,-,"start2=talk, run1=talk, các tham số khác None, fill_char='-'",Trả về ['├'],Đúng như kết quả mong đợi,Pass
+U101-BB-02,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Phân hoạch,run2 & (start1 or end1): P1,-,"end1=talk, run2=talk, các tham số khác None, fill_char='-'",Trả về ['┤'],Đúng như kết quả mong đợi,Pass
+U101-BB-03,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Phân hoạch,any(start/end): P1,-,"start2=talk, start1=talk, run1=run2=None, end1=end2=None, fill_char='-'","Trả về ['┬'] (get_separator(False,True,True,False))",Đúng như kết quả mong đợi,Pass
+U101-BB-04,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Phân hoạch,run1 or run2 (không start/end): P1,-,"run1=talk, các tham số khác None, fill_char='-'",Trả về ['│'],Đúng như kết quả mong đợi,Pass
+U101-BB-05,U101,get_line_parts,src/pretalx/agenda/views/ascii.py,Phân hoạch,không gì cả: P1,-,"tất cả None, fill_char=' '",Trả về [' '],Đúng như kết quả mong đợi,Pass

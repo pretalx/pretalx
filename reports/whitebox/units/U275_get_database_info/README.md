@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_common_update_check_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_update_check_units.py) |
+| File test | [`test_U275_get_database_info.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U275_get_database_info.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,8 +61,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U275-WB-01: `Unit/whitebox/test_common_update_check_units.py::test_get_database_info_success`
-- U275-WB-02: `Unit/whitebox/test_common_update_check_units.py::test_get_database_info_falls_back_on_exception`
+- U275-WB-01: `Unit/bo_test_c2/test_U275_get_database_info.py::test_get_database_info_success`
+- U275-WB-02: `Unit/bo_test_c2/test_U275_get_database_info.py::test_get_database_info_falls_back_on_exception`
 
 ## 5. Chạy lại
 

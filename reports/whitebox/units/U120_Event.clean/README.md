@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 10 − 8 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 3 |
-| File test | [`test_event_models_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_models_event_units.py) |
+| File test | [`test_U120_Event_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U120_Event_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -65,7 +65,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L467→L468 (Đúng) | U120-WB-03, U120-WB-02, U120-WB-01 |
+| 1 | L467→L468 (Đúng) | U120-WB-02, U120-WB-03, U120-WB-01 |
 | 2 | L467→L469 (Sai) | U120-WB-01 |
 | 3 | L472→L473 (Đúng) | U120-WB-02 |
 | 4 | L472→L474 (Sai) | U120-WB-03, U120-WB-01 |
@@ -82,9 +82,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U120-WB-01: `Unit/whitebox/test_event_models_event_units.py::test_event_clean_normalises_slug_and_validates_uniqueness`
-- U120-WB-02: `Unit/whitebox/test_event_models_event_units.py::test_event_clean_rejects_date_from_after_date_to`
-- U120-WB-03: `Unit/whitebox/test_event_models_event_units.py::test_event_clean_rejects_locale_not_in_locales`
+- U120-WB-01: `Unit/bo_test_c2/test_U120_Event_clean.py::test_event_clean_normalises_slug_and_validates_uniqueness`
+- U120-WB-02: `Unit/bo_test_c2/test_U120_Event_clean.py::test_event_clean_rejects_date_from_after_date_to`
+- U120-WB-03: `Unit/bo_test_c2/test_U120_Event_clean.py::test_event_clean_rejects_locale_not_in_locales`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 3 − 4 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_orga_forms_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_forms_review_units.py) |
+| File test | [`test_U357_ReviewAssignImportForm_clean_import_file.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U357_ReviewAssignImportForm_clean_import_file.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -52,11 +52,11 @@ Lý do không có nhánh: quyết định duy nhất là khớp `except`; covera
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Điều kiện phủ | Thực tế |
 |---|---|---|---|---|
-| U357-WB-01 | bad_file=<_io.StringIO object at 0x000001898A788B80> | ném forms.ValidationError | except (ValueError, UnicodeDecodeError) = khớp | Pass |
+| U357-WB-01 | bad_file=<_io.StringIO object at 0x0000025930E64640> | ném forms.ValidationError | except (ValueError, UnicodeDecodeError) = khớp | Pass |
 
 Test tương ứng (pytest node id):
 
-- U357-WB-01: `Unit/whitebox/test_orga_forms_review_units.py::test_review_assign_import_form_clean_import_file_rejects_invalid_json[bad_file0]`
+- U357-WB-01: `Unit/bo_test_c2/test_U357_ReviewAssignImportForm_clean_import_file.py::test_review_assign_import_form_clean_import_file_rejects_invalid_json[bad_file0]`
 
 ## 5. Chạy lại
 

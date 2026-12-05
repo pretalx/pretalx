@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U356-WB-01,U356,task_send_outbox_mails,test_U356_task_send_outbox_mails.py,test_task_send_outbox_mails_resolves_optional_requestor[99],requestor_id = Đúng,requestor_id=99,"assert result == {""sent"": 2}; assert calls[0][""event""] is event; assert calls[0][""mail_pks""] == [1, 2]; … (+1 assert)",Pass
+U356-WB-02,U356,task_send_outbox_mails,test_U356_task_send_outbox_mails.py,test_task_send_outbox_mails_resolves_optional_requestor[None],requestor_id = Sai,requestor_id=None,"assert result == {""sent"": 2}; assert calls[0][""event""] is event; assert calls[0][""mail_pks""] == [1, 2]; … (+1 assert)",Pass

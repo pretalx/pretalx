@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 20 − 16 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 3 |
-| File test | [`test_common_cmd_init_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_cmd_init_units.py) |
+| File test | [`test_U104_Command_handle.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U104_Command_handle.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -141,8 +141,8 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L63→L64 (Đúng) | U104-WB-02 |
-| 2 | L63→L68 (Sai) | U104-WB-01, U104-WB-03 |
-| 3 | L74→L75 (lặp) | U104-WB-01, U104-WB-03 |
+| 2 | L63→L68 (Sai) | U104-WB-03, U104-WB-01 |
+| 3 | L74→L75 (lặp) | U104-WB-03, U104-WB-01 |
 | 4 | L74→L85 (thoát vòng lặp) | U104-WB-01 |
 | 5 | L75→L74 (Sai) | U104-WB-01 |
 | 6 | L75→L76 (Đúng) | U104-WB-03 |
@@ -161,9 +161,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U104-WB-01: `Unit/whitebox/test_common_cmd_init_units.py::test_handle_non_interactive_validation_error_exits`
-- U104-WB-02: `Unit/whitebox/test_common_cmd_init_units.py::test_handle_interactive_retries_validation_error_and_succeeds`
-- U104-WB-03: `Unit/whitebox/test_common_cmd_init_units.py::test_handle_non_interactive_missing_env_var_exits`
+- U104-WB-01: `Unit/bo_test_c2/test_U104_Command_handle.py::test_handle_non_interactive_validation_error_exits`
+- U104-WB-02: `Unit/bo_test_c2/test_U104_Command_handle.py::test_handle_interactive_retries_validation_error_and_succeeds`
+- U104-WB-03: `Unit/bo_test_c2/test_U104_Command_handle.py::test_handle_non_interactive_missing_env_var_exits`
 
 ## 5. Chạy lại
 

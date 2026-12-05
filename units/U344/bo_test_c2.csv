@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U344-WB-01,U344,CRUDView.permission_object,test_U344_CRUDView_permission_object.py,test_crud_view_permission_object[False-instance-perm-obj],L521→L523 (Sai),is_generic=False,expected='instance-perm-obj' | assert view.permission_object == expected,Pass
+U344-WB-02,U344,CRUDView.permission_object,test_U344_CRUDView_permission_object.py,test_crud_view_permission_object[True-generic-perm-obj],L521→L522 (Đúng),is_generic=True,expected='generic-perm-obj' | assert view.permission_object == expected,Pass

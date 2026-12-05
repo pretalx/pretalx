@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 21 − 16 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 1 |
-| File test | [`test_common_tables_table_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_table_units.py) |
+| File test | [`test_U093_PretalxTable_configure.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U093_PretalxTable_configure.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -137,7 +137,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U093-WB-01: `Unit/whitebox/test_common_tables_table_units.py::test_pretalx_table_configure_branches`
+- U093-WB-01: `Unit/bo_test_c2/test_U093_PretalxTable_configure.py::test_pretalx_table_configure_branches`
 
 ## 5. Chạy lại
 

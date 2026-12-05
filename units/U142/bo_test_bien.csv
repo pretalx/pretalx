@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U142-BB-08,U142,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Biên,số placeholder: 0,-,'Hello',set(),Đúng như kết quả mong đợi,Pass
+U142-BB-09,U142,get_used_placeholders,src/pretalx/mail/domain/placeholders.py,Biên,số placeholder: 1,-,'Hi {name}',{'name'},Đúng như kết quả mong đợi,Pass

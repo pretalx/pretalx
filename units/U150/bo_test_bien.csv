@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U150-BB-06,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Biên,self.celery_args: P1 / len=2; cargs: P1; ckwargs: P1,"celery_args=(['a','b'], {'x': 1})",get_extra_intro(),"Trả về '\nTask args: a, b\nTask kwargs: {'x': 1}'",Đúng như kết quả mong đợi,Pass

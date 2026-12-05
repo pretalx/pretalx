@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_views_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py) |
+| File test | [`test_U348_Filterable_filterset.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U348_Filterable_filterset.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -65,8 +65,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U348-WB-01: `Unit/whitebox/test_common_views_mixins_units.py::test_filterable_filterset_builds_table_filterset`
-- U348-WB-02: `Unit/whitebox/test_common_views_mixins_units.py::test_filterable_filterset_returns_none_when_no_filters`
+- U348-WB-01: `Unit/bo_test_c2/test_U348_Filterable_filterset.py::test_filterable_filterset_builds_table_filterset`
+- U348-WB-02: `Unit/bo_test_c2/test_U348_Filterable_filterset.py::test_filterable_filterset_returns_none_when_no_filters`
 
 ## 5. Chạy lại
 

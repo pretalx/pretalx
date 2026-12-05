@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 12 − 10 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 3 |
-| File test | [`test_orga_views_mails_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_mails_units.py) |
+| File test | [`test_U249_MailDetail_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U249_MailDetail_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -72,7 +72,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L333→L334 (Đúng) | U249-WB-03, U249-WB-01 |
+| 1 | L333→L334 (Đúng) | U249-WB-01, U249-WB-03 |
 | 2 | L333→L342 (Sai) | U249-WB-02 |
 | 3 | L335→L336 (Đúng) | U249-WB-01 |
 | 4 | L335→L339 (Sai) | U249-WB-03 |
@@ -89,9 +89,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U249-WB-01: `Unit/whitebox/test_orga_views_mails_units.py::test_mail_detail_form_valid_send_action_with_errors`
-- U249-WB-02: `Unit/whitebox/test_orga_views_mails_units.py::test_mail_detail_form_valid_save_action`
-- U249-WB-03: `Unit/whitebox/test_orga_views_mails_units.py::test_mail_detail_form_valid_send_action_success`
+- U249-WB-01: `Unit/bo_test_c2/test_U249_MailDetail_form_valid.py::test_mail_detail_form_valid_send_action_with_errors`
+- U249-WB-02: `Unit/bo_test_c2/test_U249_MailDetail_form_valid.py::test_mail_detail_form_valid_save_action`
+- U249-WB-03: `Unit/bo_test_c2/test_U249_MailDetail_form_valid.py::test_mail_detail_form_valid_send_action_success`
 
 ## 5. Chạy lại
 

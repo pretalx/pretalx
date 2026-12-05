@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 5 |
-| File test | [`test_common_update_check_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_update_check_units.py) |
+| File test | [`test_U076_update_check.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U076_update_check.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -119,13 +119,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L68→L69 (Đúng) | U076-WB-05 |
-| 2 | L68→L71 (Sai) | U076-WB-04, U076-WB-03, U076-WB-01, U076-WB-02 |
+| 2 | L68→L71 (Sai) | U076-WB-02, U076-WB-04, U076-WB-01, U076-WB-03 |
 | 3 | L71→L72 (Đúng) | U076-WB-02 |
-| 4 | L71→L74 (Sai) | U076-WB-04, U076-WB-03, U076-WB-01 |
+| 4 | L71→L74 (Sai) | U076-WB-04, U076-WB-01, U076-WB-03 |
 | 5 | L74→L75 (Đúng) | U076-WB-02 |
-| 6 | L74→L79 (Sai) | U076-WB-04, U076-WB-03, U076-WB-01 |
+| 6 | L74→L79 (Sai) | U076-WB-04, U076-WB-01, U076-WB-03 |
 | 7 | L107→L108 (Đúng) | U076-WB-04 |
-| 8 | L107→L111 (Sai) | U076-WB-03, U076-WB-01 |
+| 8 | L107→L111 (Sai) | U076-WB-01, U076-WB-03 |
 | 9 | L116→L117 (Đúng) | U076-WB-01 |
 | 10 | L116→L118 (Sai) | U076-WB-03 |
 
@@ -141,11 +141,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U076-WB-01: `Unit/whitebox/test_common_update_check_units.py::test_update_check_200_response_branches[rdata0-None-True-True]`
-- U076-WB-02: `Unit/whitebox/test_common_update_check_units.py::test_update_check_sets_id_and_stops_in_devserver`
-- U076-WB-03: `Unit/whitebox/test_common_update_check_units.py::test_update_check_200_response_branches[rdata1-previous_result1-False-True]`
-- U076-WB-04: `Unit/whitebox/test_common_update_check_units.py::test_update_check_handles_non_200_response`
-- U076-WB-05: `Unit/whitebox/test_common_update_check_units.py::test_update_check_returns_early_when_disabled`
+- U076-WB-01: `Unit/bo_test_c2/test_U076_update_check.py::test_update_check_200_response_branches[rdata0-None-True-True]`
+- U076-WB-02: `Unit/bo_test_c2/test_U076_update_check.py::test_update_check_sets_id_and_stops_in_devserver`
+- U076-WB-03: `Unit/bo_test_c2/test_U076_update_check.py::test_update_check_200_response_branches[rdata1-previous_result1-False-True]`
+- U076-WB-04: `Unit/bo_test_c2/test_U076_update_check.py::test_update_check_handles_non_200_response`
+- U076-WB-05: `Unit/bo_test_c2/test_U076_update_check.py::test_update_check_returns_early_when_disabled`
 
 ## 5. Chạy lại
 

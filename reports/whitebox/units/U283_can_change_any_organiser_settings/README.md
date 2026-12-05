@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_event_rules_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_rules_units.py) |
+| File test | [`test_U283_can_change_any_organiser_settings.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U283_can_change_any_organiser_settings.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -54,8 +54,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U283-WB-01: `Unit/whitebox/test_event_rules_units.py::test_can_change_any_organiser_settings[False-teams2-False]`
-- U283-WB-02: `Unit/whitebox/test_event_rules_units.py::test_can_change_any_organiser_settings[True-teams0-True]`
+- U283-WB-01: `Unit/bo_test_c2/test_U283_can_change_any_organiser_settings.py::test_can_change_any_organiser_settings[False-teams2-False]`
+- U283-WB-02: `Unit/bo_test_c2/test_U283_can_change_any_organiser_settings.py::test_can_change_any_organiser_settings[True-teams0-True]`
 
 ## 5. Chạy lại
 

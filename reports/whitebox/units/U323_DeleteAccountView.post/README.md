@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_cfp_views_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py) |
+| File test | [`test_U323_DeleteAccountView_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U323_DeleteAccountView_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,8 +61,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U323-WB-01: `Unit/whitebox/test_cfp_views_user_units.py::test_delete_account_view_post_confirmed`
-- U323-WB-02: `Unit/whitebox/test_cfp_views_user_units.py::test_delete_account_view_post_unconfirmed`
+- U323-WB-01: `Unit/bo_test_c2/test_U323_DeleteAccountView_post.py::test_delete_account_view_post_confirmed`
+- U323-WB-02: `Unit/bo_test_c2/test_U323_DeleteAccountView_post.py::test_delete_account_view_post_unconfirmed`
 
 ## 5. Chạy lại
 

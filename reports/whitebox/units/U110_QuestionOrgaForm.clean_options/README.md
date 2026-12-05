@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 7 − 7 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_submission_forms_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_forms_question_units.py) |
+| File test | [`test_U110_QuestionOrgaForm_clean_options.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U110_QuestionOrgaForm_clean_options.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -76,8 +76,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U110-WB-01: `Unit/whitebox/test_submission_forms_question_units.py::test_question_orga_form_clean_options_falls_back_to_lines[First\n\n  Second  \n-expected2]`
-- U110-WB-02: `Unit/whitebox/test_submission_forms_question_units.py::test_question_orga_form_clean_options_none`
+- U110-WB-01: `Unit/bo_test_c2/test_U110_QuestionOrgaForm_clean_options.py::test_question_orga_form_clean_options_falls_back_to_lines[First\n\n  Second  \n-expected2]`
+- U110-WB-02: `Unit/bo_test_c2/test_U110_QuestionOrgaForm_clean_options.py::test_question_orga_form_clean_options_none`
 
 ## 5. Chạy lại
 

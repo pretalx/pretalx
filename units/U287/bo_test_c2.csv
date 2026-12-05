@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U287-WB-01,U287,TestMailView.post,test_U287_TestMailView_post.py,test_test_mail_view_post_logs_error_when_send_fails[exc0],L70→L80 (Sai),exc=OSError('network down'),"assert response.status_code == 302; assert response.url == reverse(""orga:admin.dashboard""); assert recorded[""success""] == []; … (+2 assert)",Pass
+U287-WB-02,U287,TestMailView.post,test_U287_TestMailView_post.py,test_test_mail_view_post_without_admins_shows_error,L70→L71 (Đúng),Kịch bản dựng trong test: test mail view post without admins shows error,"assert response.status_code == 302; assert response.url == reverse(""orga:admin.dashboard""); assert len(recorded[""error""]) == 1; … (+2 assert)",Pass

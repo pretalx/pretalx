@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 22 − 17 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 2 |
-| File test | [`test_schedule_domain_warnings_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py) |
+| File test | [`test_U100_get_all_talk_warnings.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U100_get_all_talk_warnings.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -138,13 +138,13 @@ flowchart TD
 | 1 | L188→L189 (Đúng) | U100-WB-01 |
 | 2 | L188→L190 (Sai) | U100-WB-02 |
 | 3 | L190→L191 (Đúng) | U100-WB-01 |
-| 4 | L190→L192 (Sai) | U100-WB-02, U100-WB-01 |
+| 4 | L190→L192 (Sai) | U100-WB-01, U100-WB-02 |
 | 5 | L203→L204 (Đúng) | U100-WB-01 |
 | 6 | L203→L223 (Sai) | U100-WB-02 |
 | 7 | L214→L215 (Đúng) | U100-WB-01 |
 | 8 | L214→L217 (Sai) | U100-WB-01 |
 | 9 | L225→L226 (lặp) | U100-WB-01 |
-| 10 | L225→L236 (thoát vòng lặp) | U100-WB-02, U100-WB-01 |
+| 10 | L225→L236 (thoát vòng lặp) | U100-WB-01, U100-WB-02 |
 | 11 | L234→L225 (Sai) | U100-WB-01 |
 | 12 | L234→L235 (Đúng) | U100-WB-01 |
 
@@ -157,8 +157,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U100-WB-01: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_all_talk_warnings_full_scan_and_filtered_scan`
-- U100-WB-02: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_get_all_talk_warnings_empty_talks`
+- U100-WB-01: `Unit/bo_test_c2/test_U100_get_all_talk_warnings.py::test_get_all_talk_warnings_full_scan_and_filtered_scan`
+- U100-WB-02: `Unit/bo_test_c2/test_U100_get_all_talk_warnings.py::test_get_all_talk_warnings_empty_talks`
 
 ## 5. Chạy lại
 

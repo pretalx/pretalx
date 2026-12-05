@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 6 − 6 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U248_get_field_label.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U248_get_field_label.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -62,7 +62,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U248-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_get_field_label_branches`
+- U248-WB-01: `Unit/bo_test_c2/test_U248_get_field_label.py::test_get_field_label_branches`
 
 ## 5. Chạy lại
 

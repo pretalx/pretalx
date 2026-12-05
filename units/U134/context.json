@@ -45,9 +45,11 @@
     "sorted"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_signals_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U134_EventPluginSignal_send.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U134_EventPluginSignal_send.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U134_EventPluginSignal_send.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U134_EventPluginSignal_send.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U134_EventPluginSignal.send"
 }

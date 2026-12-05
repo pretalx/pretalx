@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_cfp_forms_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_forms_units.py) |
+| File test | [`test_U203_RequestRequire_validate_field_length.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U203_RequestRequire_validate_field_length.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -63,8 +63,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U203-WB-01: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_validate_field_length_accepts_valid_values[hello-3-10-chars]`
-- U203-WB-02: `Unit/whitebox/test_cfp_forms_units.py::test_request_require_validate_field_length_rejects_out_of_bounds[hi-5-10-chars-You wrote 2 characters.]`
+- U203-WB-01: `Unit/bo_test_c2/test_U203_RequestRequire_validate_field_length.py::test_request_require_validate_field_length_accepts_valid_values[hello-3-10-chars]`
+- U203-WB-02: `Unit/bo_test_c2/test_U203_RequestRequire_validate_field_length.py::test_request_require_validate_field_length_rejects_out_of_bounds[hi-5-10-chars-You wrote 2 characters.]`
 
 ## 5. Chạy lại
 

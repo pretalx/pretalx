@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U276-WB-01,U276,error_view,test_agenda_talk_units.py,test_signup_mixin_dispatch_redirects_anonymous_user,L109→L110 (Đúng); L109→L111 (Sai); L111→L112 (Đúng); L111→L113 (Sai),Kịch bản dựng trong test: signup mixin dispatch redirects anonymous user,"assert response.status_code == 302; assert response[""Location""] == ""/login/?next=/event/talk/ABC/#signup""; assert calls == [(event, ""/event/talk/ABC/"", ""signup"")]",Pass

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U124-BB-10,U124,QuestionOrgaForm._get_pending_option_count,src/pretalx/submission/interfaces/forms/question.py,Cận biên,uploaded: len=1 (P1),instance có 3 options,"options=['a'], options_replace=False",Trả về 4,Đúng như kết quả mong đợi,Pass

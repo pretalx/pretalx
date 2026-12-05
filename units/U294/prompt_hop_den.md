@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `RoomHide.perform_action`
 - Lô phân hệ: `orga_a`
 - Tệp nguồn: `src/pretalx/orga/views/schedule.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_schedule.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U294_RoomHide_perform_action.py`
 
 ```markdown
 ### U294 `RoomHide.perform_action`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U294-BB-01` | `RoomHide.perform_action` | `src/pretalx/orga/views/schedule.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_schedule.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U294_RoomHide_perform_action.py`.
 
 ---
 

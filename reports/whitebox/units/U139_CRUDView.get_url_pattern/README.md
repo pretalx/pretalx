@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (đồ thị có P = 2 thành phần rời: E − N + 2P = 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_agenda_talk_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_agenda_talk_units.py), [`test_common_views_generic_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py) |
+| File test | [`test_U008_SubmissionContent_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py), [`test_U139_CRUDView_get_url_pattern.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U139_CRUDView_get_url_pattern.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,13 +61,13 @@ Lý do không có nhánh: cấu hình coverage của dự án loại trừ các 
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Điều kiện phủ | Thực tế |
 |---|---|---|---|---|
-| U139-WB-01 | Kịch bản dựng trong test: signup mixin dispatch redirects anonymous user | assert response.status_code == 302; assert response["Location"] == "/login/?next=/event/talk/ABC/#signup"; assert calls == [(event, "/event/talk/ABC/", "signup")] | action == "list" = Sai; action == "list" = Đúng; action == "create" = Sai; action == "create" = Đúng; action == "detail" = Sai; action == "detail" = Đúng; action == "update" = Sai; action == "update" = Đúng; cls.detail_is_update = Sai; cls.detail_is_update = Đúng; action == "update" = Sai; action == "update" = Đúng; action == "delete" = Đúng | Pass |
+| U139-WB-01 | Kịch bản dựng trong test: submission content form valid create with scheduling and speaker mail error | assert response.status_code == 302; assert response.url == "/orga/submissions/SUB1/"; assert wip_calls == [(form.instance, {"room": 1})]; … (+2 assert) | action == "list" = Sai; action == "list" = Đúng; action == "create" = Sai; action == "create" = Đúng; action == "detail" = Sai; action == "detail" = Đúng; action == "update" = Sai; action == "update" = Đúng; cls.detail_is_update = Sai; cls.detail_is_update = Đúng; action == "update" = Sai; action == "update" = Đúng; action == "delete" = Đúng | Pass |
 | U139-WB-02 | detail_is_update=False; action='unknown' | expected=None ¦ assert CustomCRUD.get_url_pattern("items", action) == expected | action == "list" = Sai; action == "create" = Sai; action == "detail" = Sai; action == "update" = Sai; action == "update" = Sai; action == "delete" = Sai | Pass |
 
 Test tương ứng (pytest node id):
 
-- U139-WB-01: `Unit/whitebox/test_agenda_talk_units.py::test_signup_mixin_dispatch_redirects_anonymous_user`
-- U139-WB-02: `Unit/whitebox/test_common_views_generic_units.py::test_crud_view_get_url_pattern[False-unknown-None]`
+- U139-WB-01: `Unit/bo_test_c2/test_U008_SubmissionContent_form_valid.py::test_submission_content_form_valid_create_with_scheduling_and_speaker_mail_error`
+- U139-WB-02: `Unit/bo_test_c2/test_U139_CRUDView_get_url_pattern.py::test_crud_view_get_url_pattern[False-unknown-None]`
 
 ## 5. Chạy lại
 

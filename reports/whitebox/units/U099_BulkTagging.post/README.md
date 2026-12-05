@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 25 − 19 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 5 |
-| File test | [`test_orga_views_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py) |
+| File test | [`test_U099_BulkTagging_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U099_BulkTagging_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -118,11 +118,11 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L410→L411 (Đúng) | U099-WB-03 |
-| 2 | L410→L414 (Sai) | U099-WB-02, U099-WB-01, U099-WB-05, U099-WB-04 |
+| 2 | L410→L414 (Sai) | U099-WB-05, U099-WB-02, U099-WB-01, U099-WB-04 |
 | 3 | L422→L423 (Đúng) | U099-WB-04 |
-| 4 | L422→L426 (Sai) | U099-WB-02, U099-WB-01, U099-WB-05 |
+| 4 | L422→L426 (Sai) | U099-WB-05, U099-WB-02, U099-WB-01 |
 | 5 | L428→L429 (lặp) | U099-WB-02, U099-WB-01 |
-| 6 | L428→L435 (thoát vòng lặp) | U099-WB-02, U099-WB-01, U099-WB-05 |
+| 6 | L428→L435 (thoát vòng lặp) | U099-WB-05, U099-WB-02, U099-WB-01 |
 | 7 | L429→L430 (Đúng) | U099-WB-01 |
 | 8 | L429→L432 (Sai) | U099-WB-02 |
 | 9 | L435→L436 (Đúng) | U099-WB-02, U099-WB-01 |
@@ -130,7 +130,7 @@ flowchart TD
 | 11 | L436→L437 (Đúng) | U099-WB-01 |
 | 12 | L436→L441 (Sai) | U099-WB-02 |
 | 13 | L448→L449 (Đúng) | U099-WB-01 |
-| 14 | L448→L450 (Sai) | U099-WB-02, U099-WB-05 |
+| 14 | L448→L450 (Sai) | U099-WB-05, U099-WB-02 |
 
 ## 4. Test case
 
@@ -144,11 +144,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U099-WB-01: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[add]`
-- U099-WB-02: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[remove]`
-- U099-WB-03: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_invalid_form`
-- U099-WB-04: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_no_submissions_selected`
-- U099-WB-05: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_tagging_post_zero_matching_submissions`
+- U099-WB-01: `Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[add]`
+- U099-WB-02: `Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_applies_tags_and_redirects_or_renders[remove]`
+- U099-WB-03: `Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_invalid_form`
+- U099-WB-04: `Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_no_submissions_selected`
+- U099-WB-05: `Unit/bo_test_c2/test_U099_BulkTagging_post.py::test_bulk_tagging_post_zero_matching_submissions`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 15 − 13 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 1 |
-| File test | [`test_cfp_flow_flow_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_flow_flow_units.py) |
+| File test | [`test_U128_CfPFlow___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U128_CfPFlow___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -94,7 +94,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U128-WB-01: `Unit/whitebox/test_cfp_flow_flow_units.py::test_cfp_flow_init_links_default_and_signal_steps_and_logs_errors`
+- U128-WB-01: `Unit/bo_test_c2/test_U128_CfPFlow___init.py::test_cfp_flow_init_links_default_and_signal_steps_and_logs_errors`
 
 ## 5. Chạy lại
 

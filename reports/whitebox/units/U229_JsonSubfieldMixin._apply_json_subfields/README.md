@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 9 − 8 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 1 |
-| File test | [`test_common_forms_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_mixins_units.py) |
+| File test | [`test_U229_JsonSubfieldMixin__apply_json_subfields.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U229_JsonSubfieldMixin__apply_json_subfields.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -70,7 +70,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U229-WB-01: `Unit/whitebox/test_common_forms_mixins_units.py::test_json_subfield_mixin_apply_json_subfields`
+- U229-WB-01: `Unit/bo_test_c2/test_U229_JsonSubfieldMixin__apply_json_subfields.py::test_json_subfield_mixin_apply_json_subfields`
 
 ## 5. Chạy lại
 

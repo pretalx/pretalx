@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 2 |
-| File test | [`test_common_tables_columns_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py) |
+| File test | [`test_U153_TemplateColumn_render.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U153_TemplateColumn_render.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -108,7 +108,7 @@ flowchart TD
 | 1 | L181→L182 (Đúng) | U153-WB-01 |
 | 2 | L181→L183 (Sai) | U153-WB-02 |
 | 3 | L183→L184 (lặp) | U153-WB-01 |
-| 4 | L183→L188 (thoát vòng lặp) | U153-WB-02, U153-WB-01 |
+| 4 | L183→L188 (thoát vòng lặp) | U153-WB-01, U153-WB-02 |
 | 5 | L184→L185 (Đúng) | U153-WB-01 |
 | 6 | L184→L187 (Sai) | U153-WB-01 |
 | 7 | L203→L204 (Đúng) | U153-WB-01 |
@@ -125,8 +125,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U153-WB-01: `Unit/whitebox/test_common_tables_columns_units.py::test_template_column_render_inline_template_with_dict_context_and_callable`
-- U153-WB-02: `Unit/whitebox/test_common_tables_columns_units.py::test_template_column_render_cached_template_and_empty_placeholder`
+- U153-WB-01: `Unit/bo_test_c2/test_U153_TemplateColumn_render.py::test_template_column_render_inline_template_with_dict_context_and_callable`
+- U153-WB-02: `Unit/bo_test_c2/test_U153_TemplateColumn_render.py::test_template_column_render_cached_template_and_empty_placeholder`
 
 ## 5. Chạy lại
 

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U207-BB-05,U207,filters_to_querydict,src/pretalx/common/tables/export.py,Biên,list: 0,-,{'state':[]},'state' trong QueryDict với getlist=[],Đúng như kết quả mong đợi,Pass

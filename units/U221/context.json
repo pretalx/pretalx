@@ -39,11 +39,11 @@
     "validate_review_scores_present"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/submission/test_submission_interfaces_forms_review.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_submission_forms_review_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U221_ReviewForm_clean.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U221_ReviewForm_clean.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U221_ReviewForm_clean.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U221_ReviewForm_clean.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U221_ReviewForm.clean"
 }

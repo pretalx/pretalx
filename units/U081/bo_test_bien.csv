@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U081-BB-04,U081,_serialize_changes,src/pretalx/schedule/domain/changes.py,Biên,new_canceled: số phần tử=0,,"{'count':0,'action':'create','new_talks':[],'canceled_talks':[],'moved_talks':[]}","{'count':0,'action':'create','new_talks':[],'canceled_talks':[],'moved_talks':[]}",Đúng như kết quả mong đợi,Pass

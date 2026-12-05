@@ -1,8 +1,0 @@
-﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
-U212-BB-01,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P1,"user có team T1 (organiser O), T2 (organiser O2)",organiser=O,[T1],Đúng như kết quả mong đợi,Pass
-U212-BB-02,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P2,"T1(O, can_change_teams=True), T3(O, can_change_teams=False)","organiser=O, can_change_teams=True",[T1],Đúng như kết quả mong đợi,Pass
-U212-BB-03,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P3; filters (**kwargs): P3,"user chỉ có T2(O2, can_change_teams=False)","organiser=O, can_change_teams=True",[],Đúng như kết quả mong đợi,Pass
-U212-BB-04,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P1; filters (**kwargs): P2,user không thuộc team nào,"organiser=O, can_change_teams=True",[],Đúng như kết quả mong đợi,Pass
-U212-BB-05,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Phân hoạch,user.cached_teams: P2; filters (**kwargs): P4,T1 thuộc O,"organiser=O, khong_co=True",AttributeError (Team không có thuộc tính 'khong_co'),Đúng như kết quả mong đợi,Pass
-U212-BB-06,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Biên,cached_teams: 0,user không thuộc team nào,organiser=O,[] (list rỗng),Đúng như kết quả mong đợi,Pass
-U212-BB-07,U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,Cận biên,cached_teams: 1,user có đúng 1 team T1 thuộc O,organiser=O,[T1],Đúng như kết quả mong đợi,Pass

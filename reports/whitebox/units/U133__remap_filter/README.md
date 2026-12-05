@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 20 − 15 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 7 |
-| File test | [`test_common_receivers_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_receivers_units.py) |
+| File test | [`test_U133_remap_filter.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U133_remap_filter.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -85,12 +85,12 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L69→L70 (Đúng) | U133-WB-06 |
-| 2 | L69→L71 (Sai) | U133-WB-05, U133-WB-01, U133-WB-03, U133-WB-02, U133-WB-07, U133-WB-04 |
+| 2 | L69→L71 (Sai) | U133-WB-05, U133-WB-04, U133-WB-03, U133-WB-01, U133-WB-07, U133-WB-02 |
 | 3 | L71→L72 (Đúng) | U133-WB-04 |
-| 4 | L71→L73 (Sai) | U133-WB-05, U133-WB-01, U133-WB-03, U133-WB-02, U133-WB-07 |
+| 4 | L71→L73 (Sai) | U133-WB-05, U133-WB-03, U133-WB-01, U133-WB-07, U133-WB-02 |
 | 5 | L73→L74 (Đúng) | U133-WB-05 |
-| 6 | L73→L75 (Sai) | U133-WB-01, U133-WB-03, U133-WB-02, U133-WB-07 |
-| 7 | L75→L76 (Đúng) | U133-WB-01, U133-WB-02, U133-WB-07 |
+| 6 | L73→L75 (Sai) | U133-WB-03, U133-WB-01, U133-WB-07, U133-WB-02 |
+| 7 | L75→L76 (Đúng) | U133-WB-01, U133-WB-07, U133-WB-02 |
 | 8 | L75→L83 (Sai) | U133-WB-03 |
 | 9 | L77→L78 (Đúng) | U133-WB-02 |
 | 10 | L77→L79 (Sai) | U133-WB-01, U133-WB-07 |
@@ -111,13 +111,13 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U133-WB-01: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_handles_all_filter_types[question_4-values4-expected4]`
-- U133-WB-02: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_handles_all_filter_types[question_999-values3-expected3]`
-- U133-WB-03: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_handles_all_filter_types[state-values5-expected5]`
-- U133-WB-04: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_handles_all_filter_types[submission_type-values1-expected1]`
-- U133-WB-05: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_handles_all_filter_types[tags-values2-expected2]`
-- U133-WB-06: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_handles_all_filter_types[track-values0-expected0]`
-- U133-WB-07: `Unit/whitebox/test_common_receivers_units.py::test_remap_filter_question_without_options_returns_raw_values`
+- U133-WB-01: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_handles_all_filter_types[question_4-values4-expected4]`
+- U133-WB-02: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_handles_all_filter_types[question_999-values3-expected3]`
+- U133-WB-03: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_handles_all_filter_types[state-values5-expected5]`
+- U133-WB-04: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_handles_all_filter_types[submission_type-values1-expected1]`
+- U133-WB-05: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_handles_all_filter_types[tags-values2-expected2]`
+- U133-WB-06: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_handles_all_filter_types[track-values0-expected0]`
+- U133-WB-07: `Unit/bo_test_c2/test_U133_remap_filter.py::test_remap_filter_question_without_options_returns_raw_values`
 
 ## 5. Chạy lại
 

@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_domain_event_units.py::test_apply_date_edit_extends_without_moving_or_deleting' `
-    'Unit/whitebox/test_event_domain_event_units.py::test_apply_date_edit_moves_slots_and_deschedules_when_shortened' `
-    'Unit/whitebox/test_event_domain_event_units.py::test_apply_date_edit_returns_early_when_no_scheduled_talks'
+    'Unit/bo_test_c2/test_U211_apply_date_edit.py::test_apply_date_edit_extends_without_moving_or_deleting' `
+    'Unit/bo_test_c2/test_U211_apply_date_edit.py::test_apply_date_edit_moves_slots_and_deschedules_when_shortened' `
+    'Unit/bo_test_c2/test_U211_apply_date_edit.py::test_apply_date_edit_returns_early_when_no_scheduled_talks'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U211 $data
 } finally {
     Pop-Location

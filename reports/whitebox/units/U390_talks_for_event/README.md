@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_submission_domain_queries_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_queries_submission_units.py) |
+| File test | [`test_U390_talks_for_event.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U390_talks_for_event.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -60,8 +60,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U390-WB-01: `Unit/whitebox/test_submission_domain_queries_submission_units.py::test_talks_for_event_with_schedule`
-- U390-WB-02: `Unit/whitebox/test_submission_domain_queries_submission_units.py::test_talks_for_event_without_schedule`
+- U390-WB-01: `Unit/bo_test_c2/test_U390_talks_for_event.py::test_talks_for_event_with_schedule`
+- U390-WB-02: `Unit/bo_test_c2/test_U390_talks_for_event.py::test_talks_for_event_without_schedule`
 
 ## 5. Chạy lại
 

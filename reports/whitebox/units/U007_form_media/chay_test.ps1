@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_collects_formsets_forms_media_and_lists' `
-    'Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_table_media_with_filterset_config_export_and_extras' `
-    'Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_table_media_without_table_or_optional_features' `
-    'Unit/whitebox/test_common_tt_form_media_units.py::test_form_media_is_noop_when_already_rendered'
+    'Unit/bo_test_c2/test_U007_form_media.py::test_form_media_collects_formsets_forms_media_and_lists' `
+    'Unit/bo_test_c2/test_U007_form_media.py::test_form_media_table_media_with_filterset_config_export_and_extras' `
+    'Unit/bo_test_c2/test_U007_form_media.py::test_form_media_table_media_without_table_or_optional_features' `
+    'Unit/bo_test_c2/test_U007_form_media.py::test_form_media_is_noop_when_already_rendered'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U007 $data
 } finally {
     Pop-Location

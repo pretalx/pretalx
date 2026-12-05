@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `ActivityLog.json_data`
 - Lô phân hệ: `common_misc`
 - Tệp nguồn: `src/pretalx/common/models/log.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_misc/test_common_models_log.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U331_ActivityLog_json_data.py`
 
 ```markdown
 ### U331 `ActivityLog.json_data`
@@ -108,7 +108,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U331-BB-01` | `ActivityLog.json_data` | `src/pretalx/common/models/log.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_misc/test_common_models_log.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U331_ActivityLog_json_data.py`.
 
 ---
 

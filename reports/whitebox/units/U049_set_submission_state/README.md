@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 21 − 15 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 5 |
-| File test | [`test_submission_domain_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_domain_submission_units.py) |
+| File test | [`test_U049_set_submission_state.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U049_set_submission_state.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -143,16 +143,16 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L208→L209 (Đúng) | U049-WB-03 |
-| 2 | L208→L212 (Sai) | U049-WB-02, U049-WB-01, U049-WB-05, U049-WB-04 |
-| 3 | L216→L217 (Đúng) | U049-WB-01, U049-WB-05, U049-WB-04 |
+| 2 | L208→L212 (Sai) | U049-WB-05, U049-WB-04, U049-WB-01, U049-WB-02 |
+| 3 | L216→L217 (Đúng) | U049-WB-05, U049-WB-04, U049-WB-01 |
 | 4 | L216→L224 (Sai) | U049-WB-02 |
 | 5 | L221→L222 (Đúng) | U049-WB-04 |
-| 6 | L221→L224 (Sai) | U049-WB-01, U049-WB-05 |
+| 6 | L221→L224 (Sai) | U049-WB-05, U049-WB-01 |
 | 7 | L227→L232 (Đúng) | U049-WB-01 |
-| 8 | L227→L235 (Sai) | U049-WB-02, U049-WB-05 |
-| 9 | L237→L241 (Đúng) | U049-WB-01, U049-WB-05 |
+| 8 | L227→L235 (Sai) | U049-WB-05, U049-WB-02 |
+| 9 | L237→L241 (Đúng) | U049-WB-05, U049-WB-01 |
 | 10 | L237→L245 (Sai) | U049-WB-02 |
-| 11 | L245→L246 (Đúng) | U049-WB-01, U049-WB-05 |
+| 11 | L245→L246 (Đúng) | U049-WB-05, U049-WB-01 |
 | 12 | L245→L260 (Sai) | U049-WB-02 |
 | 13 | L254→L258 (Đúng) | U049-WB-01 |
 | 14 | L254→L260 (Sai) | U049-WB-05 |
@@ -169,11 +169,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U049-WB-01: `Unit/whitebox/test_submission_domain_submission_units.py::test_set_submission_state_transitions[accepted-rejected-True-True-True-True]`
-- U049-WB-02: `Unit/whitebox/test_submission_domain_submission_units.py::test_set_submission_state_transitions[draft-submitted-False-False-False-False]`
-- U049-WB-03: `Unit/whitebox/test_submission_domain_submission_units.py::test_set_submission_state_noop_when_same_state`
-- U049-WB-04: `Unit/whitebox/test_submission_domain_submission_units.py::test_set_submission_state_raises_on_veto`
-- U049-WB-05: `Unit/whitebox/test_submission_domain_submission_units.py::test_set_submission_state_transitions[confirmed-accepted-False-True-False-True]`
+- U049-WB-01: `Unit/bo_test_c2/test_U049_set_submission_state.py::test_set_submission_state_transitions[accepted-rejected-True-True-True-True]`
+- U049-WB-02: `Unit/bo_test_c2/test_U049_set_submission_state.py::test_set_submission_state_transitions[draft-submitted-False-False-False-False]`
+- U049-WB-03: `Unit/bo_test_c2/test_U049_set_submission_state.py::test_set_submission_state_noop_when_same_state`
+- U049-WB-04: `Unit/bo_test_c2/test_U049_set_submission_state.py::test_set_submission_state_raises_on_veto`
+- U049-WB-05: `Unit/bo_test_c2/test_U049_set_submission_state.py::test_set_submission_state_transitions[confirmed-accepted-False-True-False-True]`
 
 ## 5. Chạy lại
 

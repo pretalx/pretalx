@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U177-BB-04,U177,validate_slot_within_event,src/pretalx/schedule/validators/slot.py,Biên,value: P2 / from,"Event tz Europe/Berlin, date_from=2026-06-10, date_to=2026-06-12",value=2026-06-10 00:00:00+02:00,Không ném lỗi,Đúng như kết quả mong đợi,Pass
+U177-BB-05,U177,validate_slot_within_event,src/pretalx/schedule/validators/slot.py,Biên,value: P2 / to,"Event tz Europe/Berlin, date_from=2026-06-10, date_to=2026-06-12",value=2026-06-12 23:59:59+02:00,Không ném lỗi,Đúng như kết quả mong đợi,Pass

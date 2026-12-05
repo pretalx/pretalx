@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 7 − 6 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_common_receivers_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_receivers_units.py) |
+| File test | [`test_U273_score_prefix.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U273_score_prefix.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -48,9 +48,9 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L30→L31 (lặp) | U273-WB-02, U273-WB-01 |
+| 1 | L30→L31 (lặp) | U273-WB-01, U273-WB-02 |
 | 2 | L30→L33 (thoát vòng lặp) | U273-WB-02 |
-| 3 | L31→L30 (Sai) | U273-WB-02, U273-WB-01 |
+| 3 | L31→L30 (Sai) | U273-WB-01, U273-WB-02 |
 | 4 | L31→L32 (Đúng) | U273-WB-01 |
 
 ## 4. Test case
@@ -62,8 +62,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U273-WB-01: `Unit/whitebox/test_common_receivers_units.py::test_score_prefix_matches_known_prefixes[independent_score_7-independent_score_]`
-- U273-WB-02: `Unit/whitebox/test_common_receivers_units.py::test_score_prefix_matches_known_prefixes[other-None]`
+- U273-WB-01: `Unit/bo_test_c2/test_U273_score_prefix.py::test_score_prefix_matches_known_prefixes[independent_score_7-independent_score_]`
+- U273-WB-02: `Unit/bo_test_c2/test_U273_score_prefix.py::test_score_prefix_matches_known_prefixes[other-None]`
 
 ## 5. Chạy lại
 

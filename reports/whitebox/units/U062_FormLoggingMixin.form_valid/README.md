@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 23 − 17 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 5 |
-| File test | [`test_common_views_generic_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_generic_units.py) |
+| File test | [`test_U062_FormLoggingMixin_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U062_FormLoggingMixin_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -132,11 +132,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U062-WB-01: `Unit/whitebox/test_common_views_generic_units.py::test_form_logging_mixin_form_valid_logs_old_and_new_data_with_super`
-- U062-WB-02: `Unit/whitebox/test_common_views_generic_units.py::test_form_logging_mixin_form_valid_logs_without_instance_data`
-- U062-WB-03: `Unit/whitebox/test_common_views_generic_units.py::test_form_logging_mixin_form_valid_skip_logging_with_super`
-- U062-WB-04: `Unit/whitebox/test_common_views_generic_units.py::test_form_logging_mixin_form_valid_without_super_without_message_and_no_log`
-- U062-WB-05: `Unit/whitebox/test_common_views_generic_units.py::test_form_logging_mixin_form_valid_skip_logging_without_super`
+- U062-WB-01: `Unit/bo_test_c2/test_U062_FormLoggingMixin_form_valid.py::test_form_logging_mixin_form_valid_logs_old_and_new_data_with_super`
+- U062-WB-02: `Unit/bo_test_c2/test_U062_FormLoggingMixin_form_valid.py::test_form_logging_mixin_form_valid_logs_without_instance_data`
+- U062-WB-03: `Unit/bo_test_c2/test_U062_FormLoggingMixin_form_valid.py::test_form_logging_mixin_form_valid_skip_logging_with_super`
+- U062-WB-04: `Unit/bo_test_c2/test_U062_FormLoggingMixin_form_valid.py::test_form_logging_mixin_form_valid_without_super_without_message_and_no_log`
+- U062-WB-05: `Unit/bo_test_c2/test_U062_FormLoggingMixin_form_valid.py::test_form_logging_mixin_form_valid_skip_logging_without_super`
 
 ## 5. Chạy lại
 

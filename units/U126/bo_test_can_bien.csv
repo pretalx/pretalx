@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U126-BB-07,U126,SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,Cận biên,questions: 1; answers: 1,questions=[qA SPEAKER pos=1]; speaker có aA,obj=speaker,Trả về [aA.pk],Đúng như kết quả mong đợi,Pass

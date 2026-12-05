@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_submission_rules_unit.py::test_can_view_reviewer_names_branches[phase1-True]' `
-    'Unit/whitebox/test_submission_rules_unit.py::test_can_view_reviewer_names_branches[None-False]' `
-    'Unit/whitebox/test_submission_rules_unit.py::test_can_view_reviewer_names_branches[phase2-False]'
+    'Unit/bo_test_c2/test_U400_can_view_reviewer_names.py::test_can_view_reviewer_names_branches[phase1-True]' `
+    'Unit/bo_test_c2/test_U400_can_view_reviewer_names.py::test_can_view_reviewer_names_branches[None-False]' `
+    'Unit/bo_test_c2/test_U400_can_view_reviewer_names.py::test_can_view_reviewer_names_branches[phase2-False]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U400 $data
 } finally {
     Pop-Location

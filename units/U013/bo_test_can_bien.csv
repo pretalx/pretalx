@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U013-BB-08,U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,Cận biên,schedule P2: 2 slot,"A có 2 slot visible X,Y; speaker S1",has_filters=True,"2 entry: (A,X,S1), (A,Y,S1)",Đúng như kết quả mong đợi,Pass

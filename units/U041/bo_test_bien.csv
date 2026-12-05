@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U041-BB-15,U041,ProfilePictureField.clean,src/pretalx/common/forms/fields.py,Biên,size: max,size=10485760,"{'action':'upload','file':f}",trả f,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U053-BB-05,U053,EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,Biên,outbox: 0,event public; cfp đóng; có quyền mail; outbox rỗng,"get_attention_items(True, {'pending':0,'accepted':0})",[],Đúng như kết quả mong đợi,Pass

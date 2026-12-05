@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_orga_views_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py) |
+| File test | [`test_U377_BulkReview__build_row.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U377_BulkReview__build_row.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -56,7 +56,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U377-WB-01: `Unit/whitebox/test_orga_views_review_units.py::test_bulk_review_build_row`
+- U377-WB-01: `Unit/bo_test_c2/test_U377_BulkReview__build_row.py::test_bulk_review_build_row`
 
 ## 5. Chạy lại
 

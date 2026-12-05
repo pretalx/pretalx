@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U397-WB-01,U397,SubmissionType.default_duration_display,test_submission_models_type_units.py,test_submission_type_default_duration_display_empty_when_zero,L88→L89 (Đúng),Kịch bản dựng trong test: submission type default duration display empty when zero,"assert sub_type.default_duration_display == """"",Pass
-U397-WB-02,U397,SubmissionType.default_duration_display,test_submission_models_type_units.py,test_submission_type_default_duration_display_formats_duration,L88→L90 (Sai),Kịch bản dựng trong test: submission type default duration display formats duration,"assert result.endswith(humanize_duration(30)); assert "":"" in result",Pass

@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U209-WB-01,U209,PretalxTable._is_model_field,test_common_tables_table_units.py,test_pretalx_table_is_model_field_branches,L505→L506 (Đúng); L505→L507 (Sai),Kịch bản dựng trong test: pretalx table is model field branches,"assert table._is_model_field(""title"") is False; assert table._is_model_field(""title"") is True; assert table._is_model_field(""unknown"") is False",Pass

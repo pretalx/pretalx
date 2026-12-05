@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 13 + 1 = 14 (đồ thị có P = 1 thành phần rời: E − N + 2P = 13) |
 | Nhánh C2 | 26/26 |
 | Số test case | 2 |
-| File test | [`test_orga_tables_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_tables_submission_units.py) |
+| File test | [`test_U006_ReviewTable___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U006_ReviewTable___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -241,8 +241,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U006-WB-01: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_init_explicit_flags_and_tags_exclude_branches`
-- U006-WB-02: `Unit/whitebox/test_orga_tables_submission_units.py::test_review_table_init_resolves_from_event_and_user`
+- U006-WB-01: `Unit/bo_test_c2/test_U006_ReviewTable___init.py::test_review_table_init_explicit_flags_and_tags_exclude_branches`
+- U006-WB-02: `Unit/bo_test_c2/test_U006_ReviewTable___init.py::test_review_table_init_resolves_from_event_and_user`
 
 ## 5. Chạy lại
 

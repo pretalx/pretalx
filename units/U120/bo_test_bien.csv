@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U120-BB-07,U120,Event.clean,src/pretalx/event/models/event.py,Biên,date: date_from == date_to,-,date_from=date_to=2026-06-12,Không lỗi,Đúng như kết quả mong đợi,Pass

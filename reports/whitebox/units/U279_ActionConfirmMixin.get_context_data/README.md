@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 6 − 6 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 1 |
-| File test | [`test_common_views_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_mixins_units.py) |
+| File test | [`test_U279_ActionConfirmMixin_get_context_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U279_ActionConfirmMixin_get_context_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -63,7 +63,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U279-WB-01: `Unit/whitebox/test_common_views_mixins_units.py::test_action_confirm_mixin_get_context_data_handles_callable_and_static_values`
+- U279-WB-01: `Unit/bo_test_c2/test_U279_ActionConfirmMixin_get_context_data.py::test_action_confirm_mixin_get_context_data_handles_callable_and_static_values`
 
 ## 5. Chạy lại
 

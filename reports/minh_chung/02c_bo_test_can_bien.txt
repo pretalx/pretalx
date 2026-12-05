@@ -1,0 +1,38 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.1.4, settings: tests.settings (from ini)
+rootdir: E:\Code\kiemthu\pretalx\kiemthu_tests
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-40.69.0, cov-7.1.0, django-4.14.0, mock-3.17.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [404 items]
+
+........................................................................ [ 17%]
+...........x.................x.x......x................................. [ 35%]
+......................................................................x. [ 53%]
+.......x..................x.x........................................... [ 71%]
+.................................x.................................x.... [ 89%]
+................................x......x....                             [100%]
+============================== warnings summary ===============================
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+..\src\pretalx\orga\views\admin.py:66
+  E:\Code\kiemthu\pretalx\src\pretalx\orga\views\admin.py:66: PytestCollectionWarning: cannot collect test class 'TestMailView' because it has a __init__ constructor (from: Unit/bo_test_can_bien/test_U287_TestMailView_post.py)
+    class TestMailView(PermissionRequired, View):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL Unit/bo_test_can_bien/test_U060_AnswerViewSet_perform_create.py::test_U060_BB_08 - NGHI LỖI: CHOICES nhận nhiều option nhưng bỏ qua im lặng thay vì báo lỗi
+XFAIL Unit/bo_test_can_bien/test_U065_EventDashboardView_get_context_data.py::test_U065_BB_13 - NGHI LỖI: số ít/nhiều theo talk_count chứ không theo large
+XFAIL Unit/bo_test_can_bien/test_U014_ScheduleData_data.py::test_schedule_data_day_assignment[U014-BB-14] - NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau
+XFAIL Unit/bo_test_can_bien/test_U048_build_changelog.py::test_U048_BB_13 - NGHI LỖI: limit=0 bị coi như không giới hạn
+XFAIL Unit/bo_test_can_bien/test_U087_check_system_email.py::test_U087_BB_11 - NGHI LỖI: không kiểm tra miền cổng 1..65535
+XFAIL Unit/bo_test_can_bien/test_U092_PretalxTable__merge_ordering.py::test_U092_BB_11 - NGHI LỖI: nhánh saved rỗng không áp MAX_SORT_LEVELS
+XFAIL Unit/bo_test_can_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py::test_ordered_field_keys[U143-BB-07] - NGHI LỖI: thứ tự field bắt buộc bị đảo do insert(0)
+XFAIL Unit/bo_test_can_bien/test_U147_get_option_count_help_text.py::test_U147_BB_07 - NGHI LỖI: không kiểm tra min>max
+XFAIL Unit/bo_test_can_bien/test_U075_log_initial.py::test_U075_BB_08 - NGHI LỖI: hình logo cao 7 dòng nhưng chỉ có 6 dòng thông tin, dòng cuối hình bị cắt
+XFAIL Unit/bo_test_can_bien/test_U309_Submission_integer_uuid.py::test_U309_BB_10 - NGHI LỖI: vượt giới hạn int32 Engelsystem
+XFAIL Unit/bo_test_can_bien/test_U034_etag_cache_page.py::test_etag_cache_page_timeout_boundaries[U034-BB-10] - NGHI LỖI: cache_page(server_timeout) đặt max-age=1 trước, patch_response_headers giữ giá trị nhỏ hơn nên client nhận max-age=1 thay vì timeout=60 như docstring mô tả
+XFAIL Unit/bo_test_can_bien/test_U184_TableExportForm__get_ordering.py::test_U184_BB_12 - NGHI LỖI: không giới hạn MAX_SORT_LEVELS khi không có saved ordering
+================ 392 passed, 12 xfailed, 4 warnings in 18.18s =================

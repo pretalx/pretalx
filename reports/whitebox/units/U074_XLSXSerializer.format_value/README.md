@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 1 |
-| File test | [`test_common_tables_export_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_export_units.py) |
+| File test | [`test_U074_XLSXSerializer_format_value.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U074_XLSXSerializer_format_value.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -94,7 +94,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U074-WB-01: `Unit/whitebox/test_common_tables_export_units.py::test_xlsx_serializer_format_value_branches`
+- U074-WB-01: `Unit/bo_test_c2/test_U074_XLSXSerializer_format_value.py::test_xlsx_serializer_format_value_branches`
 
 ## 5. Chạy lại
 

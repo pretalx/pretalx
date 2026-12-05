@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U052-BB-08,U052,process_image,src/pretalx/common/image.py,Biên,kích thước ảnh so với IMAGE_DEFAULT_MAX (1920x1080): P1 / width 1920,"ảnh 1920x500, không EXIF",process_image(image=event.logo),Kích thước giữ 1920x500,Đúng như kết quả mong đợi,Pass
+U052-BB-09,U052,process_image,src/pretalx/common/image.py,Biên,EXIF Orientation: P1 / Orientation 4,"ảnh 3000x2000, EXIF Orientation=4",process_image(image=event.logo),Kết quả <= 1920x1080 (max không đảo),Đúng như kết quả mong đợi,Pass

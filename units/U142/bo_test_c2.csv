@@ -1,0 +1,4 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U142-WB-01,U142,get_used_placeholders,test_U142_get_used_placeholders.py,test_get_used_placeholders[text5-expected5],L373→L375 (Sai); L375→L376 (Đúng); L375→L377 (Sai); L377→L378 (Đúng); L377→L379 (Sai); L379→L380 (Đúng); L381→L382 (lặp); L381→L383 (thoát vòng lặp),"text=namespace(data={'en': 'Hi {a}', 'de': 'Hallo {b}'})","expected={'b', 'a'} | assert get_used_placeholders(text) == expected",Pass
+U142-WB-02,U142,get_used_placeholders,test_U142_get_used_placeholders.py,test_get_used_placeholders[-expected1],L373→L374 (Đúng),text='',expected=set() | assert get_used_placeholders(text) == expected,Pass
+U142-WB-03,U142,get_used_placeholders,test_U142_get_used_placeholders.py,test_get_used_placeholders[12345-expected7],L373→L375 (Sai); L375→L377 (Sai); L377→L379 (Sai); L379→L384 (Sai),text=12345,expected=set() | assert get_used_placeholders(text) == expected,Pass

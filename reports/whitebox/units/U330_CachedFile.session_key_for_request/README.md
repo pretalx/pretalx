@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 4 − 4 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_models_file_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_models_file_units.py) |
+| File test | [`test_U330_CachedFile_session_key_for_request.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U330_CachedFile_session_key_for_request.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -54,8 +54,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U330-WB-01: `Unit/whitebox/test_common_models_file_units.py::test_session_key_for_request_returns_none_when_session_key_missing[None]`
-- U330-WB-02: `Unit/whitebox/test_common_models_file_units.py::test_session_key_for_request_returns_salted_key_when_present`
+- U330-WB-01: `Unit/bo_test_c2/test_U330_CachedFile_session_key_for_request.py::test_session_key_for_request_returns_none_when_session_key_missing[None]`
+- U330-WB-02: `Unit/bo_test_c2/test_U330_CachedFile_session_key_for_request.py::test_session_key_for_request_returns_salted_key_when_present`
 
 ## 5. Chạy lại
 

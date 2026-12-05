@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `PretalxTable.configure`
 - Lô phân hệ: `common_tables_forms`
 - Tệp nguồn: `src/pretalx/common/tables/table.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U093_PretalxTable_configure.py`
 
 ```markdown
 ### U093 `PretalxTable.configure`
@@ -119,7 +119,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U093-BB-01` | `PretalxTable.configure` | `src/pretalx/common/tables/table.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/common_tables_forms/test_common_tables_table.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U093_PretalxTable_configure.py`.
 
 ---
 

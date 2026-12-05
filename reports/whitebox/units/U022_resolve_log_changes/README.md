@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 14 + 1 = 15 (= E − N + 2 = 45 − 32 + 2) |
 | Nhánh C2 | 28/28 |
 | Số test case | 2 |
-| File test | [`test_common_log_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_log_units.py) |
+| File test | [`test_U022_resolve_log_changes.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U022_resolve_log_changes.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -167,9 +167,9 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L194→L195 (Đúng) | U022-WB-02 |
-| 2 | L194→L196 (Sai) | U022-WB-02, U022-WB-01 |
+| 2 | L194→L196 (Sai) | U022-WB-01, U022-WB-02 |
 | 3 | L197→L198 (Đúng) | U022-WB-02 |
-| 4 | L197→L199 (Sai) | U022-WB-02, U022-WB-01 |
+| 4 | L197→L199 (Sai) | U022-WB-01, U022-WB-02 |
 | 5 | L200→L201 (Đúng) | U022-WB-02 |
 | 6 | L200→L202 (Sai) | U022-WB-01 |
 | 7 | L203→L204 (lặp) | U022-WB-01 |
@@ -204,8 +204,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U022-WB-01: `Unit/whitebox/test_common_log_units.py::test_resolve_log_changes_covers_all_key_and_field_branches`
-- U022-WB-02: `Unit/whitebox/test_common_log_units.py::test_resolve_log_changes_returns_none_for_missing_data_changes_or_object`
+- U022-WB-01: `Unit/bo_test_c2/test_U022_resolve_log_changes.py::test_resolve_log_changes_covers_all_key_and_field_branches`
+- U022-WB-02: `Unit/bo_test_c2/test_U022_resolve_log_changes.py::test_resolve_log_changes_returns_none_for_missing_data_changes_or_object`
 
 ## 5. Chạy lại
 

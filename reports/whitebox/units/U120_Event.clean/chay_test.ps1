@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_models_event_units.py::test_event_clean_normalises_slug_and_validates_uniqueness' `
-    'Unit/whitebox/test_event_models_event_units.py::test_event_clean_rejects_date_from_after_date_to' `
-    'Unit/whitebox/test_event_models_event_units.py::test_event_clean_rejects_locale_not_in_locales'
+    'Unit/bo_test_c2/test_U120_Event_clean.py::test_event_clean_normalises_slug_and_validates_uniqueness' `
+    'Unit/bo_test_c2/test_U120_Event_clean.py::test_event_clean_rejects_date_from_after_date_to' `
+    'Unit/bo_test_c2/test_U120_Event_clean.py::test_event_clean_rejects_locale_not_in_locales'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U120 $data
 } finally {
     Pop-Location

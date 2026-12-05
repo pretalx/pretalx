@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U351-WB-01,U351,TrustedPlainMailTextPlaceholder.render,test_mail_domain_placeholders_units.py,test_trusted_plain_mail_text_placeholder_render,for key in self._args = lặp; for key in self._args = thoát,Kịch bản dựng trong test: trusted plain mail text placeholder render,"assert result == ""Ada @ Conf""",Pass

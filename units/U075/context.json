@@ -47,11 +47,11 @@
     "textwrap.wrap"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/common_misc/test_common_text_console.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_common_text_console_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U075_log_initial.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U075_log_initial.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U075_log_initial.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U075_log_initial.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U075_log_initial"
 }

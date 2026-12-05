@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_event_validators_event_units.py::test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution0-site_resolution0-True]' `
-    'Unit/whitebox/test_event_validators_event_units.py::test_custom_domain_points_to_site_short_circuits' `
-    'Unit/whitebox/test_event_validators_event_units.py::test_custom_domain_points_to_site_handles_unresolvable_custom_host'
+    'Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py::test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution0-site_resolution0-True]' `
+    'Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py::test_custom_domain_points_to_site_short_circuits' `
+    'Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py::test_custom_domain_points_to_site_handles_unresolvable_custom_host'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U165 $data
 } finally {
     Pop-Location

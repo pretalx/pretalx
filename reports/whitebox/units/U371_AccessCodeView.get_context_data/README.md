@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_cfp_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_cfp_units.py) |
+| File test | [`test_U371_AccessCodeView_get_context_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -61,8 +61,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U371-WB-01: `Unit/whitebox/test_orga_views_cfp_units.py::test_access_code_view_get_context_data[detail]`
-- U371-WB-02: `Unit/whitebox/test_orga_views_cfp_units.py::test_access_code_view_get_context_data[list]`
+- U371-WB-01: `Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py::test_access_code_view_get_context_data[detail]`
+- U371-WB-02: `Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py::test_access_code_view_get_context_data[list]`
 
 ## 5. Chạy lại
 

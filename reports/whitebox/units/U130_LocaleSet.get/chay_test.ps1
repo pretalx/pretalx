@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_updates_authenticated_user_without_event' `
-    'Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_ignores_invalid_locale' `
-    'Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_sets_cookie_for_anonymous_user' `
-    'Unit/whitebox/test_cfp_views_locale_units.py::test_locale_set_get_updates_speaker_profile_and_uses_fallback_utc'
+    'Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_updates_authenticated_user_without_event' `
+    'Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_ignores_invalid_locale' `
+    'Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_sets_cookie_for_anonymous_user' `
+    'Unit/bo_test_c2/test_U130_LocaleSet_get.py::test_locale_set_get_updates_speaker_profile_and_uses_fallback_utc'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U130 $data
 } finally {
     Pop-Location

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 2 |
-| File test | [`test_orga_views_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py) |
+| File test | [`test_U172_TalkList_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U172_TalkList_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -87,8 +87,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U172-WB-01: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_list_post_creates_slot_with_dict_room_and_explicit_times`
-- U172-WB-02: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_list_post_returns_400_when_room_unavailable[payload0]`
+- U172-WB-01: `Unit/bo_test_c2/test_U172_TalkList_post.py::test_talk_list_post_creates_slot_with_dict_room_and_explicit_times`
+- U172-WB-02: `Unit/bo_test_c2/test_U172_TalkList_post.py::test_talk_list_post_returns_400_when_room_unavailable[payload0]`
 
 ## 5. Chạy lại
 

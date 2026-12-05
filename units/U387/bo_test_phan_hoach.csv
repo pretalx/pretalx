@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U387-BB-01,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Phân hoạch,published: P1; others: P1,"v1 (t1), v2 (t2>t1), WIP",wip.previous_schedule,v2,Đúng như kết quả mong đợi,Pass
+U387-BB-02,U387,Schedule.previous_schedule,src/pretalx/schedule/models/schedule.py,Phân hoạch,published: P2; others: P2,v1 là bản đầu tiên (chỉ có thêm WIP),v1.previous_schedule,None,Đúng như kết quả mong đợi,Pass

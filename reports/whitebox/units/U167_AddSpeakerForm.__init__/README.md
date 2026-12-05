@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 2 |
-| File test | [`test_orga_forms_submission_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_forms_submission_units.py) |
+| File test | [`test_U167_AddSpeakerForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U167_AddSpeakerForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -104,8 +104,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U167-WB-01: `Unit/whitebox/test_orga_forms_submission_units.py::test_add_speaker_form_init_bound_skips_invite_initial`
-- U167-WB-02: `Unit/whitebox/test_orga_forms_submission_units.py::test_add_speaker_form_init_standalone_multi_locale_renders_missing_variant`
+- U167-WB-01: `Unit/bo_test_c2/test_U167_AddSpeakerForm___init.py::test_add_speaker_form_init_bound_skips_invite_initial`
+- U167-WB-02: `Unit/bo_test_c2/test_U167_AddSpeakerForm___init.py::test_add_speaker_form_init_standalone_multi_locale_renders_missing_variant`
 
 ## 5. Chạy lại
 

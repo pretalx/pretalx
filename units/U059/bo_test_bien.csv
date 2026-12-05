@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U059-BB-07,U059,draw_dt_line,src/pretalx/agenda/views/ascii.py,Biên,số phòng len(rooms): P1 (biên số phòng=1),"dt=10:00, rooms=['A'], mọi dict {A: None}","is_tick=False, col_width=4",Trả về ' '*8 + ' '*5 + ' ' (14 dấu cách),Đúng như kết quả mong đợi,Pass

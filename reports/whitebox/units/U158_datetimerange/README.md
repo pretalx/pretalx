@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 12 − 10 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_common_tt_datetimerange_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_datetimerange_units.py) |
+| File test | [`test_U158_datetimerange.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U158_datetimerange.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -80,9 +80,9 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L50→L51 (Đúng) | U158-WB-03 |
-| 2 | L50→L52 (Sai) | U158-WB-02, U158-WB-01, U158-WB-04 |
+| 2 | L50→L52 (Sai) | U158-WB-02, U158-WB-04, U158-WB-01 |
 | 3 | L52→L53 (Đúng) | U158-WB-02 |
-| 4 | L52→L54 (Sai) | U158-WB-01, U158-WB-04 |
+| 4 | L52→L54 (Sai) | U158-WB-04, U158-WB-01 |
 | 5 | L57→L58 (Đúng) | U158-WB-04 |
 | 6 | L57→L66 (Sai) | U158-WB-01 |
 
@@ -97,10 +97,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U158-WB-01: `Unit/whitebox/test_common_tt_datetimerange_units.py::test_datetimerange_different_day_uses_spaced_en_dash[end0]`
-- U158-WB-02: `Unit/whitebox/test_common_tt_datetimerange_units.py::test_datetimerange_renders_single_time_when_end_missing`
-- U158-WB-03: `Unit/whitebox/test_common_tt_datetimerange_units.py::test_datetimerange_returns_empty_when_both_missing`
-- U158-WB-04: `Unit/whitebox/test_common_tt_datetimerange_units.py::test_datetimerange_same_day_uses_en_dash_without_spaces`
+- U158-WB-01: `Unit/bo_test_c2/test_U158_datetimerange.py::test_datetimerange_different_day_uses_spaced_en_dash[end0]`
+- U158-WB-02: `Unit/bo_test_c2/test_U158_datetimerange.py::test_datetimerange_renders_single_time_when_end_missing`
+- U158-WB-03: `Unit/bo_test_c2/test_U158_datetimerange.py::test_datetimerange_returns_empty_when_both_missing`
+- U158-WB-04: `Unit/bo_test_c2/test_U158_datetimerange.py::test_datetimerange_same_day_uses_en_dash_without_spaces`
 
 ## 5. Chạy lại
 

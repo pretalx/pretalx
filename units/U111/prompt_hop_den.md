@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `SubmissionInfoForm._prefill_initial`
 - Lô phân hệ: `submission`
 - Tệp nguồn: `src/pretalx/submission/interfaces/forms/submission.py`
-- File test đích: `(chưa gán file test)`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U111_SubmissionInfoForm__prefill_initial.py`
 
 ```markdown
 ### U111 `SubmissionInfoForm._prefill_initial`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U111-BB-01` | `SubmissionInfoForm._prefill_initial` | `src/pretalx/submission/interfaces/forms/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: (chưa gán file test)`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U111_SubmissionInfoForm__prefill_initial.py`.
 
 ---
 

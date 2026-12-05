@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_person_forms_auth_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_auth_units.py) |
+| File test | [`test_U299_UserForm__increment_rate_limit.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U299_UserForm__increment_rate_limit.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -58,8 +58,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U299-WB-01: `Unit/whitebox/test_person_forms_auth_units.py::test_user_form_increment_rate_limit_increments_existing_key`
-- U299-WB-02: `Unit/whitebox/test_person_forms_auth_units.py::test_user_form_increment_rate_limit_without_key`
+- U299-WB-01: `Unit/bo_test_c2/test_U299_UserForm__increment_rate_limit.py::test_user_form_increment_rate_limit_increments_existing_key`
+- U299-WB-02: `Unit/bo_test_c2/test_U299_UserForm__increment_rate_limit.py::test_user_form_increment_rate_limit_without_key`
 
 ## 5. Chạy lại
 

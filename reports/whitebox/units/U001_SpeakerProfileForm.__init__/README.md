@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 15 + 1 = 16 (= E − N + 2 = 45 − 31 + 2) |
 | Nhánh C2 | 30/30 |
 | Số test case | 5 |
-| File test | [`test_person_forms_profile_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py) |
+| File test | [`test_U001_SpeakerProfileForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -226,33 +226,33 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L56→L57 (Đúng) | U001-WB-03, U001-WB-02, U001-WB-01, U001-WB-05 |
+| 1 | L56→L57 (Đúng) | U001-WB-03, U001-WB-02, U001-WB-05, U001-WB-01 |
 | 2 | L56→L62 (Sai) | U001-WB-04 |
 | 3 | L62→L63 (Đúng) | U001-WB-02 |
-| 4 | L62→L65 (Sai) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
+| 4 | L62→L65 (Sai) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
 | 5 | L74→L75 (Đúng) | U001-WB-02, U001-WB-01 |
-| 6 | L74→L84 (Sai) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
+| 6 | L74→L84 (Sai) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
 | 7 | L77→L78 (Đúng) | U001-WB-02, U001-WB-01 |
 | 8 | L77→L86 (Sai) | U001-WB-01 |
 | 9 | L79→L80 (Đúng) | U001-WB-02 |
 | 10 | L79→L86 (Sai) | U001-WB-01 |
-| 11 | L86→L102 (Sai) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
+| 11 | L86→L102 (Sai) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
 | 12 | L86→L87 (Đúng) | U001-WB-02, U001-WB-01 |
 | 13 | L90→L91 (Đúng) | U001-WB-02 |
 | 14 | L90→L92 (Sai) | U001-WB-01 |
-| 15 | L104→L105 (Đúng) | U001-WB-03, U001-WB-02, U001-WB-01, U001-WB-05 |
+| 15 | L104→L105 (Đúng) | U001-WB-03, U001-WB-02, U001-WB-05, U001-WB-01 |
 | 16 | L104→L115 (Sai) | U001-WB-04 |
 | 17 | L115→L116 (Đúng) | U001-WB-02 |
-| 18 | L115→L121 (Sai) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
-| 19 | L121→L122 (lặp) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
-| 20 | L121→L125 (thoát vòng lặp) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
-| 21 | L122→L121 (Sai) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
+| 18 | L115→L121 (Sai) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
+| 19 | L121→L122 (lặp) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
+| 20 | L121→L125 (thoát vòng lặp) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
+| 21 | L122→L121 (Sai) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
 | 22 | L122→L123 (Đúng) | U001-WB-03 |
 | 23 | L125→L132 (Đúng) | U001-WB-03, U001-WB-01 |
-| 24 | L125→L145 (Sai) | U001-WB-02, U001-WB-04, U001-WB-01, U001-WB-05 |
+| 24 | L125→L145 (Sai) | U001-WB-02, U001-WB-04, U001-WB-05, U001-WB-01 |
 | 25 | L137→L138 (Đúng) | U001-WB-03 |
 | 26 | L137→L145 (Sai) | U001-WB-01 |
-| 27 | L145→L146 (Đúng) | U001-WB-03, U001-WB-04, U001-WB-01, U001-WB-05 |
+| 27 | L145→L146 (Đúng) | U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01 |
 | 28 | L145→L148 (Sai) | U001-WB-02, U001-WB-01 |
 | 29 | L148→L149 (Đúng) | U001-WB-05 |
 | 30 | L148→thoát hàm (Sai) | U001-WB-03, U001-WB-02, U001-WB-04, U001-WB-01 |
@@ -269,11 +269,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U001-WB-01: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_init_orga_locale_fallback_and_empty_suggestions`
-- U001-WB-02: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_init_orga_with_locale_email_and_field_configuration`
-- U001-WB-03: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_init_without_email_or_locale_and_with_suggestions`
-- U001-WB-04: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_init_without_instance_or_event_and_with_existing_email_help`
-- U001-WB-05: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_init_resets_invalid_availabilities_on_bound_form`
+- U001-WB-01: `Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py::test_speaker_profile_form_init_orga_locale_fallback_and_empty_suggestions`
+- U001-WB-02: `Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py::test_speaker_profile_form_init_orga_with_locale_email_and_field_configuration`
+- U001-WB-03: `Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py::test_speaker_profile_form_init_without_email_or_locale_and_with_suggestions`
+- U001-WB-04: `Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py::test_speaker_profile_form_init_without_instance_or_event_and_with_existing_email_help`
+- U001-WB-05: `Unit/bo_test_c2/test_U001_SpeakerProfileForm___init.py::test_speaker_profile_form_init_resets_invalid_availabilities_on_bound_form`
 
 ## 5. Chạy lại
 

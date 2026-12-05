@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 8 + 1 = 9 (= E − N + 2 = 26 − 19 + 2) |
 | Nhánh C2 | 16/16 |
 | Số test case | 5 |
-| File test | [`test_cfp_views_wizard_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_wizard_units.py) |
+| File test | [`test_U040_SubmitWizard_done.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U040_SubmitWizard_done.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -124,21 +124,21 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L116→L126 (Đúng) | U040-WB-04 |
-| 2 | L116→L129 (Sai) | U040-WB-05, U040-WB-03, U040-WB-02, U040-WB-01 |
-| 3 | L131→L132 (lặp) | U040-WB-05, U040-WB-03, U040-WB-02, U040-WB-01 |
-| 4 | L131→L139 (thoát vòng lặp) | U040-WB-05, U040-WB-03, U040-WB-01 |
+| 2 | L116→L129 (Sai) | U040-WB-02, U040-WB-01, U040-WB-05, U040-WB-03 |
+| 3 | L131→L132 (lặp) | U040-WB-02, U040-WB-01, U040-WB-05, U040-WB-03 |
+| 4 | L131→L139 (thoát vòng lặp) | U040-WB-01, U040-WB-05, U040-WB-03 |
 | 5 | L132→L131 (Sai) | U040-WB-02 |
-| 6 | L132→L133 (Đúng) | U040-WB-05, U040-WB-03, U040-WB-02, U040-WB-01 |
+| 6 | L132→L133 (Đúng) | U040-WB-02, U040-WB-01, U040-WB-05, U040-WB-03 |
 | 7 | L133→L134 (Đúng) | U040-WB-02 |
-| 8 | L133→L136 (Sai) | U040-WB-05, U040-WB-03, U040-WB-01 |
+| 8 | L133→L136 (Sai) | U040-WB-01, U040-WB-05, U040-WB-03 |
 | 9 | L141→L142 (Đúng) | U040-WB-05 |
-| 10 | L141→L145 (Sai) | U040-WB-03, U040-WB-01 |
+| 10 | L141→L145 (Sai) | U040-WB-01, U040-WB-03 |
 | 11 | L147→L150 (Đúng) | U040-WB-01 |
 | 12 | L147→L153 (Sai) | U040-WB-03 |
-| 13 | L153→L154 (lặp) | U040-WB-03, U040-WB-01 |
+| 13 | L153→L154 (lặp) | U040-WB-01, U040-WB-03 |
 | 14 | L153→L159 (thoát vòng lặp) | U040-WB-01 |
-| 15 | L154→L153 (Sai) | U040-WB-03, U040-WB-01 |
-| 16 | L154→L155 (Đúng) | U040-WB-03, U040-WB-01 |
+| 15 | L154→L153 (Sai) | U040-WB-01, U040-WB-03 |
+| 16 | L154→L155 (Đúng) | U040-WB-01, U040-WB-03 |
 
 ## 4. Test case
 
@@ -152,11 +152,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U040-WB-01: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_done_converts_to_draft_when_limit_reached`
-- U040-WB-02: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_done_redirects_to_incomplete_step`
-- U040-WB-03: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_done_clears_lock_and_reraises_on_exception`
-- U040-WB-04: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_done_redirects_on_existing_non_draft_submission`
-- U040-WB-05: `Unit/whitebox/test_cfp_views_wizard_units.py::test_submit_wizard_done_redirects_when_lock_already_held`
+- U040-WB-01: `Unit/bo_test_c2/test_U040_SubmitWizard_done.py::test_submit_wizard_done_converts_to_draft_when_limit_reached`
+- U040-WB-02: `Unit/bo_test_c2/test_U040_SubmitWizard_done.py::test_submit_wizard_done_redirects_to_incomplete_step`
+- U040-WB-03: `Unit/bo_test_c2/test_U040_SubmitWizard_done.py::test_submit_wizard_done_clears_lock_and_reraises_on_exception`
+- U040-WB-04: `Unit/bo_test_c2/test_U040_SubmitWizard_done.py::test_submit_wizard_done_redirects_on_existing_non_draft_submission`
+- U040-WB-05: `Unit/bo_test_c2/test_U040_SubmitWizard_done.py::test_submit_wizard_done_redirects_when_lock_already_held`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 12 + 1 = 13 (= E − N + 2 = 35 − 24 + 2) |
 | Nhánh C2 | 24/24 |
 | Số test case | 6 |
-| File test | [`test_cfp_flow_steps_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_flow_steps_units.py) |
+| File test | [`test_U026_InfoStep_done.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U026_InfoStep_done.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -160,13 +160,13 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L223→L226 (Đúng) | U026-WB-02 |
-| 2 | L223→L228 (Sai) | U026-WB-01, U026-WB-06, U026-WB-04, U026-WB-05, U026-WB-03 |
-| 3 | L228→L230 (Đúng) | U026-WB-04, U026-WB-03, U026-WB-02 |
-| 4 | L228→L244 (Sai) | U026-WB-01, U026-WB-06, U026-WB-05 |
+| 2 | L223→L228 (Sai) | U026-WB-03, U026-WB-06, U026-WB-05, U026-WB-04, U026-WB-01 |
+| 3 | L228→L230 (Đúng) | U026-WB-03, U026-WB-02, U026-WB-04 |
+| 4 | L228→L244 (Sai) | U026-WB-06, U026-WB-05, U026-WB-01 |
 | 5 | L246→L247 (Đúng) | U026-WB-06 |
-| 6 | L246→L249 (Sai) | U026-WB-01, U026-WB-05 |
-| 7 | L251→L252 (Đúng) | U026-WB-01, U026-WB-05 |
-| 8 | L251→L268 (Sai) | U026-WB-06, U026-WB-04, U026-WB-03, U026-WB-02 |
+| 6 | L246→L249 (Sai) | U026-WB-05, U026-WB-01 |
+| 7 | L251→L252 (Đúng) | U026-WB-05, U026-WB-01 |
+| 8 | L251→L268 (Sai) | U026-WB-03, U026-WB-06, U026-WB-02, U026-WB-04 |
 | 9 | L255→L256 (Đúng) | U026-WB-01 |
 | 10 | L255→L268 (Sai) | U026-WB-05 |
 | 11 | L256→L257 (lặp) | U026-WB-01 |
@@ -178,11 +178,11 @@ flowchart TD
 | 17 | L260→L256 (Sai) | U026-WB-01 |
 | 18 | L260→L264 (Đúng) | U026-WB-01 |
 | 19 | L272→L273 (Đúng) | U026-WB-03, U026-WB-02 |
-| 20 | L272→L281 (Sai) | U026-WB-01, U026-WB-06, U026-WB-04, U026-WB-05 |
+| 20 | L272→L281 (Sai) | U026-WB-06, U026-WB-05, U026-WB-04, U026-WB-01 |
 | 21 | L273→L274 (Đúng) | U026-WB-02 |
 | 22 | L273→L278 (Sai) | U026-WB-03 |
 | 23 | L281→L282 (Đúng) | U026-WB-04 |
-| 24 | L281→L285 (Sai) | U026-WB-01, U026-WB-06, U026-WB-05 |
+| 24 | L281→L285 (Sai) | U026-WB-06, U026-WB-05, U026-WB-01 |
 
 ## 4. Test case
 
@@ -197,12 +197,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U026-WB-01: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_done_handles_resource_formset_branches`
-- U026-WB-02: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_done_creating_new_submission_branches[True-False-CODE1-draft-Confirm your email]`
-- U026-WB-03: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_done_creating_new_submission_branches[False-False-None-submitted-Confirm your email]`
-- U026-WB-04: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_done_creating_new_submission_branches[True-True-None-draft-draft was saved]`
-- U026-WB-05: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_done_skips_invalid_resource_formset`
-- U026-WB-06: `Unit/whitebox/test_cfp_flow_steps_units.py::test_info_step_done_updating_existing_submission_branches[False-draft-True]`
+- U026-WB-01: `Unit/bo_test_c2/test_U026_InfoStep_done.py::test_info_step_done_handles_resource_formset_branches`
+- U026-WB-02: `Unit/bo_test_c2/test_U026_InfoStep_done.py::test_info_step_done_creating_new_submission_branches[True-False-CODE1-draft-Confirm your email]`
+- U026-WB-03: `Unit/bo_test_c2/test_U026_InfoStep_done.py::test_info_step_done_creating_new_submission_branches[False-False-None-submitted-Confirm your email]`
+- U026-WB-04: `Unit/bo_test_c2/test_U026_InfoStep_done.py::test_info_step_done_creating_new_submission_branches[True-True-None-draft-draft was saved]`
+- U026-WB-05: `Unit/bo_test_c2/test_U026_InfoStep_done.py::test_info_step_done_skips_invalid_resource_formset`
+- U026-WB-06: `Unit/bo_test_c2/test_U026_InfoStep_done.py::test_info_step_done_updating_existing_submission_branches[False-draft-True]`
 
 ## 5. Chạy lại
 

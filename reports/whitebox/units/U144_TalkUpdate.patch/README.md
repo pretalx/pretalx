@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 5 |
-| File test | [`test_orga_views_schedule_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_schedule_units.py) |
+| File test | [`test_U144_TalkUpdate_patch.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U144_TalkUpdate_patch.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -86,11 +86,11 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L388→L389 (Đúng) | U144-WB-04, U144-WB-03, U144-WB-02, U144-WB-01 |
+| 1 | L388→L389 (Đúng) | U144-WB-03, U144-WB-01, U144-WB-04, U144-WB-02 |
 | 2 | L388→L407 (Sai) | U144-WB-05 |
 | 3 | L391→L392 (Đúng) | U144-WB-04 |
-| 4 | L391→L393 (Sai) | U144-WB-03, U144-WB-02, U144-WB-01 |
-| 5 | L400→L401 (Đúng) | U144-WB-02, U144-WB-01 |
+| 4 | L391→L393 (Sai) | U144-WB-03, U144-WB-01, U144-WB-02 |
+| 5 | L400→L401 (Đúng) | U144-WB-01, U144-WB-02 |
 | 6 | L400→L405 (Sai) | U144-WB-03 |
 | 7 | L402→L403 (Đúng) | U144-WB-02 |
 | 8 | L402→L405 (Sai) | U144-WB-01 |
@@ -107,11 +107,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U144-WB-01: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_update_patch_moves_break_skips_empty_description`
-- U144-WB-02: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_update_patch_moves_break_updates_nonempty_description`
-- U144-WB-03: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_update_patch_moves_submission_without_touching_description`
-- U144-WB-04: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_update_patch_returns_400_when_room_missing`
-- U144-WB-05: `Unit/whitebox/test_orga_views_schedule_units.py::test_talk_update_patch_unschedules_when_start_missing`
+- U144-WB-01: `Unit/bo_test_c2/test_U144_TalkUpdate_patch.py::test_talk_update_patch_moves_break_skips_empty_description`
+- U144-WB-02: `Unit/bo_test_c2/test_U144_TalkUpdate_patch.py::test_talk_update_patch_moves_break_updates_nonempty_description`
+- U144-WB-03: `Unit/bo_test_c2/test_U144_TalkUpdate_patch.py::test_talk_update_patch_moves_submission_without_touching_description`
+- U144-WB-04: `Unit/bo_test_c2/test_U144_TalkUpdate_patch.py::test_talk_update_patch_returns_400_when_room_missing`
+- U144-WB-05: `Unit/bo_test_c2/test_U144_TalkUpdate_patch.py::test_talk_update_patch_unschedules_when_start_missing`
 
 ## 5. Chạy lại
 

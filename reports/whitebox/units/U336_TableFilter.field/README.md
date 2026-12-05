@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_common_tables_filters_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_filters_units.py) |
+| File test | [`test_U336_TableFilter_field.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U336_TableFilter_field.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -51,8 +51,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U336-WB-01: `Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_field_prefers_explicit_field_then_name[-status]`
-- U336-WB-02: `Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_field_prefers_explicit_field_then_name[custom_field-custom_field]`
+- U336-WB-01: `Unit/bo_test_c2/test_U336_TableFilter_field.py::test_table_filter_field_prefers_explicit_field_then_name[-status]`
+- U336-WB-02: `Unit/bo_test_c2/test_U336_TableFilter_field.py::test_table_filter_field_prefers_explicit_field_then_name[custom_field-custom_field]`
 
 ## 5. Chạy lại
 

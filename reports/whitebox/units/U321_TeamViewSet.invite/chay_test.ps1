@@ -7,7 +7,7 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_views_team_units.py::test_team_invite_translates_django_validation_error'
+    'Unit/bo_test_c2/test_U321_TeamViewSet_invite.py::test_team_invite_translates_django_validation_error'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U321 $data
 } finally {
     Pop-Location

@@ -36,7 +36,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 - Tên unit: `Anonymise.form_valid`
 - Lô phân hệ: `orga_a`
 - Tệp nguồn: `src/pretalx/orga/views/submission.py`
-- File test đích: `kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py`
+- File test đích: `kiemthu_tests/Unit/bo_test_phan_hoach/test_U250_Anonymise_form_valid.py`
 
 ```markdown
 ### U250 `Anonymise.form_valid`
@@ -111,7 +111,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Dựa vào **đặc tả hành vi*
 |---|---|---|---|---|---|---|---|
 | `U250-BB-01` | `Anonymise.form_valid` | `src/pretalx/orga/views/submission.py` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến: P1; ...>` | `<dữ liệu cần dựng>` | `<tham số gọi>` | `<kết quả hoặc lỗi>` |
 
-**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/blackbox/orga_a/test_orga_views_submission.py`.
+**C. File test Pytest**: đúng **một** khối mã Python đầy đủ (không viết `...` thay cho code thiếu), dòng đầu ghi `# FILE: kiemthu_tests/Unit/bo_test_phan_hoach/test_U250_Anonymise_form_valid.py`.
 
 ---
 

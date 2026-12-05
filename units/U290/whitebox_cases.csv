@@ -1,2 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U290-WB-01,U290,TeamMemberDelete.post,test_orga_views_organiser_units.py,test_team_member_delete_post_success_with_warnings,L302→L303 (lặp); L302→L304 (thoát vòng lặp),Kịch bản dựng trong test: team member delete post success with warnings,"assert response.status_code == 302; assert response.url == ""/orga/teams/1/""; assert len(recorded[""removed""]) == 1; … (+3 assert)",Pass

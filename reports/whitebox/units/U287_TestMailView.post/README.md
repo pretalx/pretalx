@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 7 − 7 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_views_admin_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_admin_units.py) |
+| File test | [`test_U287_TestMailView_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U287_TestMailView_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -94,8 +94,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U287-WB-01: `Unit/whitebox/test_orga_views_admin_units.py::test_test_mail_view_post_logs_error_when_send_fails[exc0]`
-- U287-WB-02: `Unit/whitebox/test_orga_views_admin_units.py::test_test_mail_view_post_without_admins_shows_error`
+- U287-WB-01: `Unit/bo_test_c2/test_U287_TestMailView_post.py::test_test_mail_view_post_logs_error_when_send_fails[exc0]`
+- U287-WB-02: `Unit/bo_test_c2/test_U287_TestMailView_post.py::test_test_mail_view_post_without_admins_shows_error`
 
 ## 5. Chạy lại
 

@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U077-BB-06,U077,save_draft,src/pretalx/mail/domain/queue.py,Cận biên,speaker hợp lệ: 2 trong 3,"s1, s3 có email; s2 không","save_draft(mail, to_speakers=(s for s in [s1,s2,s3]))","Trả mail; to_speakers=={s1,s3}; s2 bị log skipped",Đúng như kết quả mong đợi,Pass

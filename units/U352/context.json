@@ -28,11 +28,11 @@
   ],
   "calls_made": [],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/mail_event/test_mail_domain_placeholders.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_mail_domain_placeholders_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U352_BaseRichMailTextPlaceholder_explanation.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U352_BaseRichMailTextPlaceholder_explanation.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U352_BaseRichMailTextPlaceholder.explanation"
 }

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 13 − 11 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 3 |
-| File test | [`test_event_validators_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_validators_event_units.py) |
+| File test | [`test_U165_custom_domain_points_to_site.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -104,9 +104,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U165-WB-01: `Unit/whitebox/test_event_validators_event_units.py::test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution0-site_resolution0-True]`
-- U165-WB-02: `Unit/whitebox/test_event_validators_event_units.py::test_custom_domain_points_to_site_short_circuits`
-- U165-WB-03: `Unit/whitebox/test_event_validators_event_units.py::test_custom_domain_points_to_site_handles_unresolvable_custom_host`
+- U165-WB-01: `Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py::test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution0-site_resolution0-True]`
+- U165-WB-02: `Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py::test_custom_domain_points_to_site_short_circuits`
+- U165-WB-03: `Unit/bo_test_c2/test_U165_custom_domain_points_to_site.py::test_custom_domain_points_to_site_handles_unresolvable_custom_host`
 
 ## 5. Chạy lại
 

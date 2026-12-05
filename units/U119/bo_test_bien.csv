@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U119-BB-04,U119,form_errors,src/pretalx/common/templatetags/form_errors.py,Biên,forms (sau _flatten): P1 / số form 0,-,form_errors(),"Trả về {'errors': [], 'field_errors': []}",Đúng như kết quả mong đợi,Pass

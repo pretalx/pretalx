@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U012-BB-12,U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,Cận biên,dedup: P2 (2 entry trùng),"S có 2 submission sub5, sub6; template không dùng placeholder submission","[{'speaker_id':1,'submission_id':5},{'speaker_id':1,'submission_id':6}]","1 mail duy nhất; mail.submissions=={sub5,sub6}",Đúng như kết quả mong đợi,Pass
+U012-BB-13,U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,Cận biên,render_failures: 1,mock render_template_to_mail ném SendMailException cho entry đầu,"[{'speaker_id':1},{'speaker_id':2}]","([mail cho speaker 2], 1)",Đúng như kết quả mong đợi,Pass

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 10 + 1 = 11 (= E − N + 2 = 32 − 23 + 2) |
 | Nhánh C2 | 20/20 |
 | Số test case | 8 |
-| File test | [`test_common_models_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py) |
+| File test | [`test_U032_LogMixin_log_action.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U032_LogMixin_log_action.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -136,24 +136,24 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L81→L82 (Đúng) | U032-WB-06 |
-| 2 | L81→L84 (Sai) | U032-WB-03, U032-WB-02, U032-WB-07, U032-WB-01, U032-WB-05, U032-WB-08, U032-WB-04 |
-| 3 | L84→L85 (Đúng) | U032-WB-01, U032-WB-05, U032-WB-04 |
-| 4 | L84→L90 (Sai) | U032-WB-03, U032-WB-02, U032-WB-07, U032-WB-08 |
+| 2 | L81→L84 (Sai) | U032-WB-01, U032-WB-07, U032-WB-02, U032-WB-03, U032-WB-04, U032-WB-08, U032-WB-05 |
+| 3 | L84→L85 (Đúng) | U032-WB-01, U032-WB-04, U032-WB-05 |
+| 4 | L84→L90 (Sai) | U032-WB-07, U032-WB-02, U032-WB-03, U032-WB-08 |
 | 5 | L85→L86 (Đúng) | U032-WB-01, U032-WB-05 |
 | 6 | L85→L88 (Sai) | U032-WB-04 |
 | 7 | L96→L97 (Đúng) | U032-WB-05 |
-| 8 | L96→L98 (Sai) | U032-WB-02, U032-WB-07, U032-WB-01 |
+| 8 | L96→L98 (Sai) | U032-WB-01, U032-WB-07, U032-WB-02 |
 | 9 | L98→L103 (Sai) | U032-WB-07 |
-| 10 | L98→L99 (Đúng) | U032-WB-02, U032-WB-01 |
+| 10 | L98→L99 (Đúng) | U032-WB-01, U032-WB-02 |
 | 11 | L99→L100 (Đúng) | U032-WB-01 |
 | 12 | L99→L101 (Sai) | U032-WB-02 |
-| 13 | L103→L104 (Đúng) | U032-WB-03, U032-WB-02, U032-WB-07, U032-WB-01 |
+| 13 | L103→L104 (Đúng) | U032-WB-01, U032-WB-07, U032-WB-02, U032-WB-03 |
 | 14 | L103→L113 (Sai) | U032-WB-08 |
 | 15 | L104→L105 (Đúng) | U032-WB-03 |
-| 16 | L104→L108 (Sai) | U032-WB-02, U032-WB-07, U032-WB-01 |
-| 17 | L108→L109 (lặp) | U032-WB-02, U032-WB-07, U032-WB-01 |
-| 18 | L108→L111 (thoát vòng lặp) | U032-WB-02, U032-WB-07, U032-WB-01 |
-| 19 | L109→L108 (Sai) | U032-WB-02, U032-WB-07, U032-WB-01 |
+| 16 | L104→L108 (Sai) | U032-WB-01, U032-WB-07, U032-WB-02 |
+| 17 | L108→L109 (lặp) | U032-WB-01, U032-WB-07, U032-WB-02 |
+| 18 | L108→L111 (thoát vòng lặp) | U032-WB-01, U032-WB-07, U032-WB-02 |
+| 19 | L109→L108 (Sai) | U032-WB-01, U032-WB-07, U032-WB-02 |
 | 20 | L109→L110 (Đúng) | U032-WB-02 |
 
 ## 4. Test case
@@ -171,14 +171,14 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U032-WB-01: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_creates_log_with_changes_when_data_is_none`
-- U032-WB-02: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_merges_changes_into_existing_data_and_masks_sensitive_keys`
-- U032-WB-03: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_raises_type_error_for_non_dict_data`
-- U032-WB-04: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_returns_early_for_relative_action_without_prefix`
-- U032-WB-05: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_returns_early_when_diff_has_no_changes_and_no_data`
-- U032-WB-06: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_returns_early_when_unsaved_or_non_int_pk[False-None]`
-- U032-WB-07: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_with_empty_changes_and_truthy_data_skips_changes_key`
-- U032-WB-08: `Unit/whitebox/test_common_models_mixins_units.py::test_log_action_without_data_or_diff_creates_log_with_none_data`
+- U032-WB-01: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_creates_log_with_changes_when_data_is_none`
+- U032-WB-02: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_merges_changes_into_existing_data_and_masks_sensitive_keys`
+- U032-WB-03: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_raises_type_error_for_non_dict_data`
+- U032-WB-04: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_returns_early_for_relative_action_without_prefix`
+- U032-WB-05: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_returns_early_when_diff_has_no_changes_and_no_data`
+- U032-WB-06: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_returns_early_when_unsaved_or_non_int_pk[False-None]`
+- U032-WB-07: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_with_empty_changes_and_truthy_data_skips_changes_key`
+- U032-WB-08: `Unit/bo_test_c2/test_U032_LogMixin_log_action.py::test_log_action_without_data_or_diff_creates_log_with_none_data`
 
 ## 5. Chạy lại
 

@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_init_masks_stored_password[--]' `
-    'Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_init_masks_stored_password[secret-secret-************************]'
+    'Unit/bo_test_c2/test_U285_MailSettingsForm___init.py::test_mail_settings_form_init_masks_stored_password[--]' `
+    'Unit/bo_test_c2/test_U285_MailSettingsForm___init.py::test_mail_settings_form_init_masks_stored_password[secret-secret-************************]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U285 $data
 } finally {
     Pop-Location

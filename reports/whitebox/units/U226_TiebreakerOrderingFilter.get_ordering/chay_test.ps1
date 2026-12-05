@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_api_filters_ordering_units.py::test_tiebreaker_ordering_filter_get_ordering[None-id-id-expected0]' `
-    'Unit/whitebox/test_api_filters_ordering_units.py::test_tiebreaker_ordering_filter_get_ordering[super_ordering2-id-id-expected2]'
+    'Unit/bo_test_c2/test_U226_TiebreakerOrderingFilter_get_ordering.py::test_tiebreaker_ordering_filter_get_ordering[None-id-id-expected0]' `
+    'Unit/bo_test_c2/test_U226_TiebreakerOrderingFilter_get_ordering.py::test_tiebreaker_ordering_filter_get_ordering[super_ordering2-id-id-expected2]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U226 $data
 } finally {
     Pop-Location

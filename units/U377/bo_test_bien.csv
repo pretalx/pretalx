@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U377-BB-04,U377,BulkReview._build_row,src/pretalx/orga/views/review.py,Biên,categories: 0 (min),BulkReview với event E; submission S; form = ReviewForm đã dựng cho S; E không có score category active,"_build_row(S, form)","{'submission': S, 'form': form, 'score_fields': [], 'state': 'initial'}",Đúng như kết quả mong đợi,Pass

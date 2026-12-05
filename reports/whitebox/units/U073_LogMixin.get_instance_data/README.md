@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 1 |
-| File test | [`test_common_models_mixins_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_models_mixins_units.py) |
+| File test | [`test_U073_LogMixin_get_instance_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U073_LogMixin_get_instance_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -123,7 +123,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U073-WB-01: `Unit/whitebox/test_common_models_mixins_units.py::test_get_instance_data_handles_exclusions_fk_file_uuid_and_scalar_fields`
+- U073-WB-01: `Unit/bo_test_c2/test_U073_LogMixin_get_instance_data.py::test_get_instance_data_handles_exclusions_fk_file_uuid_and_scalar_fields`
 
 ## 5. Chạy lại
 

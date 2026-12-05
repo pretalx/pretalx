@@ -1,0 +1,7 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U092-BB-06,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Cận biên,saved: 1,-,"new=['a'], saved=['b']",['a'],Đúng như kết quả mong đợi,Pass
+U092-BB-07,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Cận biên,"saved: 2, new: 1",-,"new=['-a'], saved=['b','c']","['-a','c']",Đúng như kết quả mong đợi,Pass
+U092-BB-08,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Cận biên,new: 2,-,"new=['a','b'], saved=['c','d']","['a','b']",Đúng như kết quả mong đợi,Pass
+U092-BB-09,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Cận biên,new 1 + saved 6,-,"new=['x'], saved=['a','b','c','d','e','f']","['x','b','c','d','e'] (cắt 5)",Đúng như kết quả mong đợi,Pass
+U092-BB-10,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Cận biên,"new 6, saved 2",-,"new=['a','b','c','d','e','f'], saved=['x','y']","['a','b','c','d','e']",Đúng như kết quả mong đợi,Pass
+U092-BB-11,U092,PretalxTable._merge_ordering,src/pretalx/common/tables/table.py,Cận biên,"new 6, saved rỗng",-,"new=['a','b','c','d','e','f'], saved=[]",kỳ vọng cắt còn 5; thực tế trả 6 phần tử [NGHI LỖI: nhánh saved rỗng không áp MAX_SORT_LEVELS],XFAIL (NGHI LỖI: nhánh saved rỗng không áp MAX_SORT_LEVELS),XFAIL

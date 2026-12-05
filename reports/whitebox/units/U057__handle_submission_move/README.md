@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 1 |
-| File test | [`test_schedule_domain_changes_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_changes_units.py) |
+| File test | [`test_U057_handle_submission_move.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U057_handle_submission_move.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -106,7 +106,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U057-WB-01: `Unit/whitebox/test_schedule_domain_changes_units.py::test_handle_submission_move_diff_positive_negative_and_zero`
+- U057-WB-01: `Unit/bo_test_c2/test_U057_handle_submission_move.py::test_handle_submission_move_diff_positive_negative_and_zero`
 
 ## 5. Chạy lại
 

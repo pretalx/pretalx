@@ -34,11 +34,11 @@
     "value.setdefault"
   ],
   "environment_dependencies": [],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/cfp_agenda_person/test_person_models_preferences.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_person_models_preferences_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U173_UserEventPreferences__retrieve_parent.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U173_UserEventPreferences__retrieve_parent.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U173_UserEventPreferences__retrieve_parent.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U173_UserEventPreferences__retrieve_parent.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U173_UserEventPreferences._retrieve_parent"
 }

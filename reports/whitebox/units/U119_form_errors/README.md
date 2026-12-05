@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 12 − 10 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 1 |
-| File test | [`test_common_tt_form_errors_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tt_form_errors_units.py) |
+| File test | [`test_U119_form_errors.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U119_form_errors.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -93,7 +93,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U119-WB-01: `Unit/whitebox/test_common_tt_form_errors_units.py::test_form_errors_collects_form_formset_hidden_and_visible_errors`
+- U119-WB-01: `Unit/bo_test_c2/test_U119_form_errors.py::test_form_errors_collects_form_formset_hidden_and_visible_errors`
 
 ## 5. Chạy lại
 

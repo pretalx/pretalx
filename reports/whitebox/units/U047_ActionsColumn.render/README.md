@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (đồ thị có P = 1 thành phần rời: E − N + 2P = 5) |
 | Nhánh C2 | 12/12 |
 | Số test case | 3 |
-| File test | [`test_common_tables_columns_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py) |
+| File test | [`test_U047_ActionsColumn_render.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U047_ActionsColumn_render.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -107,9 +107,9 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L377→L378 (Đúng) | U047-WB-02 |
-| 2 | L377→L380 (Sai) | U047-WB-03, U047-WB-01 |
+| 2 | L377→L380 (Sai) | U047-WB-01, U047-WB-03 |
 | 3 | L386→L387 (lặp) | U047-WB-01 |
-| 4 | L386→L399 (thoát vòng lặp) | U047-WB-03, U047-WB-01 |
+| 4 | L386→L399 (thoát vòng lặp) | U047-WB-01, U047-WB-03 |
 | 5 | L389→L390 (Đúng) | U047-WB-01 |
 | 6 | L389→L394 (Sai) | U047-WB-01 |
 | 7 | L394→L395 (Đúng) | U047-WB-01 |
@@ -129,9 +129,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U047-WB-01: `Unit/whitebox/test_common_tables_columns_units.py::test_actions_column_render_buttons_menu_and_divider`
-- U047-WB-02: `Unit/whitebox/test_common_tables_columns_units.py::test_actions_column_render_empty_and_no_pk`
-- U047-WB-03: `Unit/whitebox/test_common_tables_columns_units.py::test_actions_column_render_without_menu_items`
+- U047-WB-01: `Unit/bo_test_c2/test_U047_ActionsColumn_render.py::test_actions_column_render_buttons_menu_and_divider`
+- U047-WB-02: `Unit/bo_test_c2/test_U047_ActionsColumn_render.py::test_actions_column_render_empty_and_no_pk`
+- U047-WB-03: `Unit/bo_test_c2/test_U047_ActionsColumn_render.py::test_actions_column_render_without_menu_items`
 
 ## 5. Chạy lại
 

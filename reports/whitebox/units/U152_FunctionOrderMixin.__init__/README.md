@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 22 − 17 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 3 |
-| File test | [`test_common_tables_columns_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_tables_columns_units.py) |
+| File test | [`test_U152_FunctionOrderMixin___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U152_FunctionOrderMixin___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -116,9 +116,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U152-WB-01: `Unit/whitebox/test_common_tables_columns_units.py::test_function_order_mixin_init_with_single_string_and_expressions`
-- U152-WB-02: `Unit/whitebox/test_common_tables_columns_units.py::test_function_order_mixin_init_with_dict`
-- U152-WB-03: `Unit/whitebox/test_common_tables_columns_units.py::test_function_order_mixin_init_with_none`
+- U152-WB-01: `Unit/bo_test_c2/test_U152_FunctionOrderMixin___init.py::test_function_order_mixin_init_with_single_string_and_expressions`
+- U152-WB-02: `Unit/bo_test_c2/test_U152_FunctionOrderMixin___init.py::test_function_order_mixin_init_with_dict`
+- U152-WB-03: `Unit/bo_test_c2/test_U152_FunctionOrderMixin___init.py::test_function_order_mixin_init_with_none`
 
 ## 5. Chạy lại
 

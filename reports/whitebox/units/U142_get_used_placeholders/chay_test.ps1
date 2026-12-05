@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_mail_domain_placeholders_units.py::test_get_used_placeholders[text5-expected5]' `
-    'Unit/whitebox/test_mail_domain_placeholders_units.py::test_get_used_placeholders[-expected1]' `
-    'Unit/whitebox/test_mail_domain_placeholders_units.py::test_get_used_placeholders[12345-expected7]'
+    'Unit/bo_test_c2/test_U142_get_used_placeholders.py::test_get_used_placeholders[text5-expected5]' `
+    'Unit/bo_test_c2/test_U142_get_used_placeholders.py::test_get_used_placeholders[-expected1]' `
+    'Unit/bo_test_c2/test_U142_get_used_placeholders.py::test_get_used_placeholders[12345-expected7]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U142 $data
 } finally {
     Pop-Location

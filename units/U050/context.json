@@ -65,9 +65,11 @@
     "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)",
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_api_views_schedule_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U050_TalkSlotViewSet_get_queryset.py",
+    "bien": null,
+    "can_bien": null,
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U050_TalkSlotViewSet_get_queryset.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U050_TalkSlotViewSet.get_queryset"
 }

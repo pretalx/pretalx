@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 3 + 1 = 4 (= E − N + 2 = 11 − 9 + 2) |
 | Nhánh C2 | 6/6 |
 | Số test case | 4 |
-| File test | [`test_orga_views_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py) |
+| File test | [`test_U215_ReviewSubmission_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U215_ReviewSubmission_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -81,10 +81,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U215-WB-01: `Unit/whitebox/test_orga_views_review_units.py::test_review_submission_form_valid_saves_qform_and_optional_tags[False]`
-- U215-WB-02: `Unit/whitebox/test_orga_views_review_units.py::test_review_submission_form_valid_invalid_qform`
-- U215-WB-03: `Unit/whitebox/test_orga_views_review_units.py::test_review_submission_form_valid_invalid_tags_form`
-- U215-WB-04: `Unit/whitebox/test_orga_views_review_units.py::test_review_submission_form_valid_saves_qform_and_optional_tags[True]`
+- U215-WB-01: `Unit/bo_test_c2/test_U215_ReviewSubmission_form_valid.py::test_review_submission_form_valid_saves_qform_and_optional_tags[False]`
+- U215-WB-02: `Unit/bo_test_c2/test_U215_ReviewSubmission_form_valid.py::test_review_submission_form_valid_invalid_qform`
+- U215-WB-03: `Unit/bo_test_c2/test_U215_ReviewSubmission_form_valid.py::test_review_submission_form_valid_invalid_tags_form`
+- U215-WB-04: `Unit/bo_test_c2/test_U215_ReviewSubmission_form_valid.py::test_review_submission_form_valid_saves_qform_and_optional_tags[True]`
 
 ## 5. Chạy lại
 

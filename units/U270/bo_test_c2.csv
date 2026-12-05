@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U270-WB-01,U270,DateTimeField.to_python,test_U270_DateTimeField_to_python.py,test_datetime_field_to_python_branches,L379→L380 (Đúng); L379→L386 (Sai),Kịch bản dựng trong test: datetime field to python branches,"assert field.to_python(None) is None; assert field.to_python(""2025-05-01T12:00:00Z"") == valid_dt; assert exc.value.code == ""invalid""; … (+1 assert)",Pass

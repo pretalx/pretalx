@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U030-BB-13,U030,TableExportForm._get_columns,src/pretalx/common/forms/exports.py,Cận biên,data['columns']: 1 phần tử,bound,columns=['title'],['title'],Đúng như kết quả mong đợi,Pass

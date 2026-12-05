@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U178-BB-06,U178,InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Biên,tổng: =max (P1),"max_speakers=3, submission mới","emails=['a@x','b@x']",1+0+2=3 -> hợp lệ; trả về emails,Đúng như kết quả mong đợi,Pass

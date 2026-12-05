@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 24 − 16 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 1 |
-| File test | [`test_schedule_domain_warnings_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_schedule_domain_warnings_units.py) |
+| File test | [`test_U082_overlapping_pks.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U082_overlapping_pks.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -120,7 +120,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U082-WB-01: `Unit/whitebox/test_schedule_domain_warnings_units.py::test_overlapping_pks_full_scan_and_subset_scan`
+- U082-WB-01: `Unit/bo_test_c2/test_U082_overlapping_pks.py::test_overlapping_pks_full_scan_and_subset_scan`
 
 ## 5. Chạy lại
 

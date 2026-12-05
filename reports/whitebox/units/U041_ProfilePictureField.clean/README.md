@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 11 + 1 = 12 (= E − N + 2 = 36 − 26 + 2) |
 | Nhánh C2 | 22/22 |
 | Số test case | 4 |
-| File test | [`test_common_forms_fields_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_forms_fields_units.py) |
+| File test | [`test_U041_ProfilePictureField_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U041_ProfilePictureField_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -153,17 +153,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L292→L293 (Đúng) | U041-WB-04 |
-| 2 | L292→L295 (Sai) | U041-WB-04, U041-WB-02, U041-WB-03, U041-WB-01 |
+| 2 | L292→L295 (Sai) | U041-WB-02, U041-WB-01, U041-WB-04, U041-WB-03 |
 | 3 | L298→L299 (Đúng) | U041-WB-02 |
-| 4 | L298→L305 (Sai) | U041-WB-04, U041-WB-02, U041-WB-03, U041-WB-01 |
+| 4 | L298→L305 (Sai) | U041-WB-02, U041-WB-01, U041-WB-04, U041-WB-03 |
 | 5 | L299→L300 (Đúng) | U041-WB-02 |
 | 6 | L299→L303 (Sai) | U041-WB-02 |
 | 7 | L305→L306 (Đúng) | U041-WB-02 |
-| 8 | L305→L312 (Sai) | U041-WB-04, U041-WB-03, U041-WB-01 |
+| 8 | L305→L312 (Sai) | U041-WB-01, U041-WB-04, U041-WB-03 |
 | 9 | L306→L307 (Đúng) | U041-WB-02 |
 | 10 | L306→L310 (Sai) | U041-WB-02 |
 | 11 | L312→L313 (Đúng) | U041-WB-03 |
-| 12 | L312→L329 (Sai) | U041-WB-04, U041-WB-01 |
+| 12 | L312→L329 (Sai) | U041-WB-01, U041-WB-04 |
 | 13 | L313→L314 (Đúng) | U041-WB-03 |
 | 14 | L313→L315 (Sai) | U041-WB-03 |
 | 15 | L329→L330 (Đúng) | U041-WB-01 |
@@ -186,10 +186,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U041-WB-01: `Unit/whitebox/test_common_forms_fields_units.py::test_profile_picture_field_clean_upload_branches`
-- U041-WB-02: `Unit/whitebox/test_common_forms_fields_units.py::test_profile_picture_field_clean_keep_and_remove_branches`
-- U041-WB-03: `Unit/whitebox/test_common_forms_fields_units.py::test_profile_picture_field_clean_select_branches`
-- U041-WB-04: `Unit/whitebox/test_common_forms_fields_units.py::test_profile_picture_field_clean_non_dict_and_unknown_action`
+- U041-WB-01: `Unit/bo_test_c2/test_U041_ProfilePictureField_clean.py::test_profile_picture_field_clean_upload_branches`
+- U041-WB-02: `Unit/bo_test_c2/test_U041_ProfilePictureField_clean.py::test_profile_picture_field_clean_keep_and_remove_branches`
+- U041-WB-03: `Unit/bo_test_c2/test_U041_ProfilePictureField_clean.py::test_profile_picture_field_clean_select_branches`
+- U041-WB-04: `Unit/bo_test_c2/test_U041_ProfilePictureField_clean.py::test_profile_picture_field_clean_non_dict_and_unknown_action`
 
 ## 5. Chạy lại
 

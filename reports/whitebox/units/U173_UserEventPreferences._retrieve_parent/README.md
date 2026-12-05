@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 18 − 14 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 4 |
-| File test | [`test_person_models_preferences_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_models_preferences_units.py) |
+| File test | [`test_U173_UserEventPreferences__retrieve_parent.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U173_UserEventPreferences__retrieve_parent.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -88,12 +88,12 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L56→L57 (lặp) | U173-WB-04, U173-WB-02, U173-WB-01, U173-WB-03 |
+| 1 | L56→L57 (lặp) | U173-WB-03, U173-WB-01, U173-WB-04, U173-WB-02 |
 | 2 | L56→L71 (thoát vòng lặp) | U173-WB-01 |
 | 3 | L57→L58 (Đúng) | U173-WB-02 |
-| 4 | L57→L59 (Sai) | U173-WB-04, U173-WB-02, U173-WB-01, U173-WB-03 |
-| 5 | L59→L60 (Đúng) | U173-WB-02, U173-WB-03 |
-| 6 | L59→L66 (Sai) | U173-WB-04, U173-WB-01 |
+| 4 | L57→L59 (Sai) | U173-WB-03, U173-WB-01, U173-WB-04, U173-WB-02 |
+| 5 | L59→L60 (Đúng) | U173-WB-03, U173-WB-02 |
+| 6 | L59→L66 (Sai) | U173-WB-01, U173-WB-04 |
 | 7 | L60→L61 (Đúng) | U173-WB-02 |
 | 8 | L60→L65 (Sai) | U173-WB-03 |
 | 9 | L66→L67 (Đúng) | U173-WB-01 |
@@ -110,10 +110,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U173-WB-01: `Unit/whitebox/test_person_models_preferences_units.py::test_retrieve_parent_creates_missing_intermediate_dicts_when_create_true`
-- U173-WB-02: `Unit/whitebox/test_person_models_preferences_units.py::test_retrieve_parent_raises_type_error_for_leaf_node_with_create`
-- U173-WB-03: `Unit/whitebox/test_person_models_preferences_units.py::test_retrieve_parent_returns_none_for_leaf_node_without_create`
-- U173-WB-04: `Unit/whitebox/test_person_models_preferences_units.py::test_retrieve_parent_returns_none_for_missing_intermediate_without_create`
+- U173-WB-01: `Unit/bo_test_c2/test_U173_UserEventPreferences__retrieve_parent.py::test_retrieve_parent_creates_missing_intermediate_dicts_when_create_true`
+- U173-WB-02: `Unit/bo_test_c2/test_U173_UserEventPreferences__retrieve_parent.py::test_retrieve_parent_raises_type_error_for_leaf_node_with_create`
+- U173-WB-03: `Unit/bo_test_c2/test_U173_UserEventPreferences__retrieve_parent.py::test_retrieve_parent_returns_none_for_leaf_node_without_create`
+- U173-WB-04: `Unit/bo_test_c2/test_U173_UserEventPreferences__retrieve_parent.py::test_retrieve_parent_returns_none_for_missing_intermediate_without_create`
 
 ## 5. Chạy lại
 

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 20 − 15 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 6 |
-| File test | [`test_agenda_widget_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_agenda_widget_units.py) |
+| File test | [`test_U085_widget_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U085_widget_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -120,17 +120,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L102→L103 (Đúng) | U085-WB-03 |
-| 2 | L102→L107 (Sai) | U085-WB-02, U085-WB-06, U085-WB-05, U085-WB-01, U085-WB-04 |
+| 2 | L102→L107 (Sai) | U085-WB-06, U085-WB-05, U085-WB-04, U085-WB-02, U085-WB-01 |
 | 3 | L107→L108 (Đúng) | U085-WB-04 |
-| 4 | L107→L110 (Sai) | U085-WB-02, U085-WB-06, U085-WB-05, U085-WB-01 |
-| 5 | L112→L113 (Đúng) | U085-WB-02, U085-WB-05 |
+| 4 | L107→L110 (Sai) | U085-WB-06, U085-WB-05, U085-WB-02, U085-WB-01 |
+| 5 | L112→L113 (Đúng) | U085-WB-05, U085-WB-02 |
 | 6 | L112→L116 (Sai) | U085-WB-06, U085-WB-01 |
 | 7 | L113→L114 (Đúng) | U085-WB-05 |
 | 8 | L113→L115 (Sai) | U085-WB-02 |
 | 9 | L116→L117 (Đúng) | U085-WB-01 |
 | 10 | L116→L119 (Sai) | U085-WB-06 |
 | 11 | L120→L121 (Đúng) | U085-WB-01 |
-| 12 | L120→L123 (Sai) | U085-WB-02, U085-WB-06 |
+| 12 | L120→L123 (Sai) | U085-WB-06, U085-WB-02 |
 
 ## 4. Test case
 
@@ -145,12 +145,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U085-WB-01: `Unit/whitebox/test_agenda_widget_units.py::test_widget_data_raises_404_when_no_schedule_found`
-- U085-WB-02: `Unit/whitebox/test_agenda_widget_units.py::test_widget_data_wip_uses_wip_schedule_and_all_talks`
-- U085-WB-03: `Unit/whitebox/test_agenda_widget_units.py::test_widget_data_options_returns_cors_preflight`
-- U085-WB-04: `Unit/whitebox/test_agenda_widget_units.py::test_widget_data_raises_404_without_widget_permission`
-- U085-WB-05: `Unit/whitebox/test_agenda_widget_units.py::test_widget_data_wip_raises_404_without_orga_permission`
-- U085-WB-06: `Unit/whitebox/test_agenda_widget_units.py::test_widget_data_without_version_falls_back_to_current_schedule`
+- U085-WB-01: `Unit/bo_test_c2/test_U085_widget_data.py::test_widget_data_raises_404_when_no_schedule_found`
+- U085-WB-02: `Unit/bo_test_c2/test_U085_widget_data.py::test_widget_data_wip_uses_wip_schedule_and_all_talks`
+- U085-WB-03: `Unit/bo_test_c2/test_U085_widget_data.py::test_widget_data_options_returns_cors_preflight`
+- U085-WB-04: `Unit/bo_test_c2/test_U085_widget_data.py::test_widget_data_raises_404_without_widget_permission`
+- U085-WB-05: `Unit/bo_test_c2/test_U085_widget_data.py::test_widget_data_wip_raises_404_without_orga_permission`
+- U085-WB-06: `Unit/bo_test_c2/test_U085_widget_data.py::test_widget_data_without_version_falls_back_to_current_schedule`
 
 ## 5. Chạy lại
 

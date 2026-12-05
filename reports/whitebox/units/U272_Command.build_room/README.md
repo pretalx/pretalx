@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 1 |
-| File test | [`test_common_cmd_create_test_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_cmd_create_test_event_units.py) |
+| File test | [`test_U272_Command_build_room.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U272_Command_build_room.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -59,7 +59,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U272-WB-01: `Unit/whitebox/test_common_cmd_create_test_event_units.py::test_build_room_splits_camel_case_color_and_creates_room`
+- U272-WB-01: `Unit/bo_test_c2/test_U272_Command_build_room.py::test_build_room_splits_camel_case_color_and_creates_room`
 
 ## 5. Chạy lại
 

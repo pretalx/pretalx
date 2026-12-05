@@ -1,0 +1,5 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U023-BB-09,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Biên,tên sheet: 31 ký tự,export_name='A'*31,"XLSXSerializer(event).render(table, file=BytesIO())",tên sheet 'A'*31,Đúng như kết quả mong đợi,Pass
+U023-BB-10,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Biên,số dòng dữ liệu: P1 – 0 dòng,"as_values chỉ có header ['ID','Title']","XLSXSerializer(event).render(table, file=BytesIO())","chỉ có dòng header; autofilter(0,0,0,1)",Đúng như kết quả mong đợi,Pass
+U023-BB-11,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Biên,rộng: 64,mock text_width để cột 0 đạt đúng 64,"XLSXSerializer(event).render(table, file=BytesIO())",không gọi set_column_pixels cho cột 0,Đúng như kết quả mong đợi,Pass
+U023-BB-12,U023,XLSXSerializer.render,src/pretalx/common/tables/export.py,Biên,rộng: 500,text_width = 500,"XLSXSerializer(event).render(table, file=BytesIO())","set_column_pixels(0,0,500)",Đúng như kết quả mong đợi,Pass

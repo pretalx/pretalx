@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 13 + 1 = 14 (= E − N + 2 = 42 − 30 + 2) |
 | Nhánh C2 | 26/26 |
 | Số test case | 1 |
-| File test | [`test_common_log_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_log_units.py) |
+| File test | [`test_U045_activitylog_object_parts.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U045_activitylog_object_parts.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -194,7 +194,7 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U045-WB-01: `Unit/whitebox/test_common_log_units.py::test_activitylog_object_parts_covers_all_model_and_fallback_branches`
+- U045-WB-01: `Unit/bo_test_c2/test_U045_activitylog_object_parts.py::test_activitylog_object_parts_covers_all_model_and_fallback_branches`
 
 ## 5. Chạy lại
 

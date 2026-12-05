@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 7 + 1 = 8 (= E − N + 2 = 22 − 16 + 2) |
 | Nhánh C2 | 14/14 |
 | Số test case | 3 |
-| File test | [`test_mail_domain_context_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_context_units.py) |
+| File test | [`test_U018_get_mail_context.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U018_get_mail_context.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -105,20 +105,20 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L102→L103 (Đúng) | U018-WB-03, U018-WB-01 |
+| 1 | L102→L103 (Đúng) | U018-WB-01, U018-WB-03 |
 | 2 | L102→L106 (Sai) | U018-WB-02 |
 | 3 | L104→L105 (Đúng) | U018-WB-01 |
 | 4 | L104→L106 (Sai) | U018-WB-03 |
-| 5 | L109→L110 (lặp) | U018-WB-03, U018-WB-01 |
-| 6 | L109→L119 (thoát vòng lặp) | U018-WB-03, U018-WB-02, U018-WB-01 |
-| 7 | L113→L109 (thoát vòng lặp) | U018-WB-03, U018-WB-01 |
-| 8 | L113→L114 (lặp) | U018-WB-03, U018-WB-01 |
+| 5 | L109→L110 (lặp) | U018-WB-01, U018-WB-03 |
+| 6 | L109→L119 (thoát vòng lặp) | U018-WB-01, U018-WB-02, U018-WB-03 |
+| 7 | L113→L109 (thoát vòng lặp) | U018-WB-01, U018-WB-03 |
+| 8 | L113→L114 (lặp) | U018-WB-01, U018-WB-03 |
 | 9 | L114→L113 (Sai) | U018-WB-01 |
-| 10 | L114→L115 (Đúng) | U018-WB-03, U018-WB-01 |
+| 10 | L114→L115 (Đúng) | U018-WB-01, U018-WB-03 |
 | 11 | L115→L116 (Đúng) | U018-WB-01 |
-| 12 | L115→L118 (Sai) | U018-WB-03, U018-WB-01 |
+| 12 | L115→L118 (Sai) | U018-WB-01, U018-WB-03 |
 | 13 | L119→L120 (Đúng) | U018-WB-01 |
-| 14 | L119→L121 (Sai) | U018-WB-03, U018-WB-02 |
+| 14 | L119→L121 (Sai) | U018-WB-02, U018-WB-03 |
 
 ## 4. Test case
 
@@ -130,9 +130,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U018-WB-01: `Unit/whitebox/test_mail_domain_context_units.py::test_get_mail_context_resolves_placeholders_slot_and_extra_context`
-- U018-WB-02: `Unit/whitebox/test_mail_domain_context_units.py::test_get_mail_context_preserves_explicit_slot_and_handles_empty_kwargs`
-- U018-WB-03: `Unit/whitebox/test_mail_domain_context_units.py::test_get_mail_context_skips_incomplete_submission_slot_and_keeps_account_links[None-False]`
+- U018-WB-01: `Unit/bo_test_c2/test_U018_get_mail_context.py::test_get_mail_context_resolves_placeholders_slot_and_extra_context`
+- U018-WB-02: `Unit/bo_test_c2/test_U018_get_mail_context.py::test_get_mail_context_preserves_explicit_slot_and_handles_empty_kwargs`
+- U018-WB-03: `Unit/bo_test_c2/test_U018_get_mail_context.py::test_get_mail_context_skips_incomplete_submission_slot_and_keeps_account_links[None-False]`
 
 ## 5. Chạy lại
 

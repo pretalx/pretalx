@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U024-BB-09,U024,check_access_permissions,src/pretalx/event/validators/organiser.py,Cận biên,"events: 2, event thứ 2 không ai truy cập","T(all_events=False, limit_events=[E1]); E1, E2",organiser,ValidationError nhắc tên E2,Đúng như kết quả mong đợi,Pass

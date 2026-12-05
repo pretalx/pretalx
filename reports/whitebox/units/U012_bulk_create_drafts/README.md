@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 10 + 1 = 11 (= E − N + 2 = 34 − 25 + 2) |
 | Nhánh C2 | 20/20 |
 | Số test case | 2 |
-| File test | [`test_mail_domain_queue_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_domain_queue_units.py) |
+| File test | [`test_U012_bulk_create_drafts.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U012_bulk_create_drafts.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -179,24 +179,24 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L113→L114 (lặp) | U012-WB-01, U012-WB-02 |
-| 2 | L113→L146 (thoát vòng lặp) | U012-WB-01, U012-WB-02 |
+| 1 | L113→L114 (lặp) | U012-WB-02, U012-WB-01 |
+| 2 | L113→L146 (thoát vòng lặp) | U012-WB-02, U012-WB-01 |
 | 3 | L114→L115 (Đúng) | U012-WB-01 |
 | 4 | L114→L116 (Sai) | U012-WB-02 |
-| 5 | L116→L117 (Đúng) | U012-WB-01, U012-WB-02 |
+| 5 | L116→L117 (Đúng) | U012-WB-02, U012-WB-01 |
 | 6 | L116→L119 (Sai) | U012-WB-01 |
 | 7 | L120→L121 (Đúng) | U012-WB-01 |
-| 8 | L120→L123 (Sai) | U012-WB-01, U012-WB-02 |
+| 8 | L120→L123 (Sai) | U012-WB-02, U012-WB-01 |
 | 9 | L124→L125 (Đúng) | U012-WB-01 |
-| 10 | L124→L126 (Sai) | U012-WB-01, U012-WB-02 |
+| 10 | L124→L126 (Sai) | U012-WB-02, U012-WB-01 |
 | 11 | L126→L127 (Đúng) | U012-WB-01 |
-| 12 | L126→L129 (Sai) | U012-WB-01, U012-WB-02 |
+| 12 | L126→L129 (Sai) | U012-WB-02, U012-WB-01 |
 | 13 | L130→L131 (Đúng) | U012-WB-01 |
-| 14 | L130→L133 (Sai) | U012-WB-01, U012-WB-02 |
+| 14 | L130→L133 (Sai) | U012-WB-02, U012-WB-01 |
 | 15 | L143→L113 (Sai) | U012-WB-02 |
 | 16 | L143→L144 (Đúng) | U012-WB-01 |
-| 17 | L148→L149 (lặp) | U012-WB-01, U012-WB-02 |
-| 18 | L148→L151 (thoát vòng lặp) | U012-WB-01, U012-WB-02 |
+| 17 | L148→L149 (lặp) | U012-WB-02, U012-WB-01 |
+| 18 | L148→L151 (thoát vòng lặp) | U012-WB-02, U012-WB-01 |
 | 19 | L149→L148 (Sai) | U012-WB-02 |
 | 20 | L149→L150 (Đúng) | U012-WB-01 |
 
@@ -209,8 +209,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U012-WB-01: `Unit/whitebox/test_mail_domain_queue_units.py::test_bulk_create_drafts_deduplicates_tracks_failures_and_progress`
-- U012-WB-02: `Unit/whitebox/test_mail_domain_queue_units.py::test_bulk_create_drafts_without_progress_and_save_draft_returning_none`
+- U012-WB-01: `Unit/bo_test_c2/test_U012_bulk_create_drafts.py::test_bulk_create_drafts_deduplicates_tracks_failures_and_progress`
+- U012-WB-02: `Unit/bo_test_c2/test_U012_bulk_create_drafts.py::test_bulk_create_drafts_without_progress_and_save_draft_returning_none`
 
 ## 5. Chạy lại
 

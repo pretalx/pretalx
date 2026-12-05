@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U131-BB-08,U131,parse_attributes,src/pretalx/common/components.py,Cận biên,token.split_contents() (số bit thuộc tính): P2 / số thuộc tính: 1,như trên,"token ""{% button label='Save' %}""","Trả về {'label': parser.compile_filter(""'Save'"")}; compile_filter gọi 1 lần với ""'Save'""",Đúng như kết quả mong đợi,Pass
+U131-BB-09,U131,parse_attributes,src/pretalx/common/components.py,Cận biên,token.split_contents() (số bit thuộc tính): P2 / số thuộc tính: 2,như trên,"token ""{% button label='Save' color='danger' %}""","Trả về dict 2 khóa 'label','color'",Đúng như kết quả mong đợi,Pass

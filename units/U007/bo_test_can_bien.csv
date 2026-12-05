@@ -1,0 +1,4 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U007-BB-11,U007,form_media,src/pretalx/common/templatetags/form_media.py,Cận biên,phần tử trong context: kích thước list 1 (P6),context {'forms': [FormA(js 'a.js')]},form_media(context),Media chứa DEFAULT_FORM_MEDIA và 'a.js',Đúng như kết quả mong đợi,Pass
+U007-BB-12,U007,form_media,src/pretalx/common/templatetags/form_media.py,Cận biên,extra_js / extra_css: số mục 1 (extra_css),Context({}),"form_media(context, extra_css='x.css')",Media._css=={'all':['x.css']},Đúng như kết quả mong đợi,Pass
+U007-BB-13,U007,form_media,src/pretalx/common/templatetags/form_media.py,Cận biên,extra_js / extra_css: số mục 2 (extra_js),Context({}),"form_media(context, extra_js='a.js,b.js')","Media có 2 Script 'a.js','b.js' với thuộc tính defer",Đúng như kết quả mong đợi,Pass

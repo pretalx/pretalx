@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U201-WB-01,U201,event_talk_urls,test_U201_event_talk_urls.py,test_event_talk_urls_resource_branches,L84→L85 (lặp); L84→thoát hàm (thoát vòng lặp); L88→L84 (thoát vòng lặp); L88→L89 (lặp); L89→L88 (Sai); L89→L90 (Đúng),Kịch bản dựng trong test: resource branches,Không ném ngoại lệ (test không có assert: chạy hết là đạt),Pass

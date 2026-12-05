@@ -7,9 +7,9 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_generic_title[None-create-New custom field]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_generic_title[None-list-Custom fields]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_question_view_get_generic_title[instance0-detail-T-Shirt]'
+    'Unit/bo_test_c2/test_U289_QuestionView_get_generic_title.py::test_question_view_get_generic_title[None-create-New custom field]' `
+    'Unit/bo_test_c2/test_U289_QuestionView_get_generic_title.py::test_question_view_get_generic_title[None-list-Custom fields]' `
+    'Unit/bo_test_c2/test_U289_QuestionView_get_generic_title.py::test_question_view_get_generic_title[instance0-detail-T-Shirt]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U289 $data
 } finally {
     Pop-Location

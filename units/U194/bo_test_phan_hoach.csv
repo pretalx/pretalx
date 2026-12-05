@@ -1,0 +1,6 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U194-BB-01,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P2; phase.start: P2; phase.end: P2,"mock now=2026-05-10 12:00; phase A active start=05-01, end=05-20",event,Trả về A; không đổi DB,Đúng như kết quả mong đợi,Pass
+U194-BB-02,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P1; phase.start: P1; phase.end: P1; phase kế tiếp: P1,"phase C start=None end=None, không active",event,activate C; trả về C,Đúng như kết quả mong đợi,Pass
+U194-BB-03,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,active_review_phase: P3; phase kế tiếp: P2,A active end đã qua; không phase khác khớp,event,A.is_active=False; trả về None,Đúng như kết quả mong đợi,Pass
+U194-BB-04,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,phase.start: P3,"không phase nào active; B start=now+1 ngày, end=None",event,Không activate B; trả về None; DB không đổi,Đúng như kết quả mong đợi,Pass
+U194-BB-05,U194,update_review_phase,src/pretalx/submission/domain/review.py,Phân hoạch,phase.end: P3,"không phase nào active; B start=now-2 ngày, end=now-1 ngày",event,Không activate B; trả về None; DB không đổi,Đúng như kết quả mong đợi,Pass

@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_template_name_by_control[multi-common/tables/controls/widget.html]' `
-    'Unit/whitebox/test_common_tables_filters_units.py::test_table_filter_template_name_by_control[range-common/tables/controls/range.html]'
+    'Unit/bo_test_c2/test_U337_TableFilter_template_name.py::test_table_filter_template_name_by_control[multi-common/tables/controls/widget.html]' `
+    'Unit/bo_test_c2/test_U337_TableFilter_template_name.py::test_table_filter_template_name_by_control[range-common/tables/controls/range.html]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U337 $data
 } finally {
     Pop-Location

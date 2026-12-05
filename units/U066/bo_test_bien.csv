@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U066-BB-06,U066,create_submission,src/pretalx/submission/domain/submission.py,Biên,tags: 0 (P1),submission mới state=submitted,tags=(),submission.tags rỗng (tags.set không được gọi),Đúng như kết quả mong đợi,Pass
+U066-BB-07,U066,create_submission,src/pretalx/submission/domain/submission.py,Biên,speakers: 1 (P2),submission mới state=submitted; user A,speakers=[A],1 SpeakerRole (A) được tạo; không có log speakers.add riêng,Đúng như kết quả mong đợi,Pass

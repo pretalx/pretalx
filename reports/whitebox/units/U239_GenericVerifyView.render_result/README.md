@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_common_views_verification_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_common_views_verification_units.py) |
+| File test | [`test_U239_GenericVerifyView_render_result.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U239_GenericVerifyView_render_result.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -60,8 +60,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U239-WB-01: `Unit/whitebox/test_common_views_verification_units.py::test_generic_verify_view_render_result_branches[None-verify-invalid-None]`
-- U239-WB-02: `Unit/whitebox/test_common_views_verification_units.py::test_generic_verify_view_render_result_branches[user0-change-None-new@example.com]`
+- U239-WB-01: `Unit/bo_test_c2/test_U239_GenericVerifyView_render_result.py::test_generic_verify_view_render_result_branches[None-verify-invalid-None]`
+- U239-WB-02: `Unit/bo_test_c2/test_U239_GenericVerifyView_render_result.py::test_generic_verify_view_render_result_branches[user0-change-None-new@example.com]`
 
 ## 5. Chạy lại
 

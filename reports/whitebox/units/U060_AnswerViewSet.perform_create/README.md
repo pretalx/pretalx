@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 14 − 11 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 5 |
-| File test | [`test_api_views_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_views_question_units.py) |
+| File test | [`test_U060_AnswerViewSet_perform_create.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U060_AnswerViewSet_perform_create.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -96,12 +96,12 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L295→L296 (khớp) | U060-WB-03 |
-| 2 | L295→L297 (không khớp) | U060-WB-04, U060-WB-02, U060-WB-05, U060-WB-01 |
+| 2 | L295→L297 (không khớp) | U060-WB-05, U060-WB-04, U060-WB-01, U060-WB-02 |
 | 3 | L297→L298 (khớp) | U060-WB-05 |
-| 4 | L297→L299 (không khớp) | U060-WB-04, U060-WB-02, U060-WB-01 |
+| 4 | L297→L299 (không khớp) | U060-WB-04, U060-WB-01, U060-WB-02 |
 | 5 | L299→L300 (khớp) | U060-WB-04 |
-| 6 | L299→L301 (không khớp) | U060-WB-02, U060-WB-01 |
-| 7 | L315→L316 (Đúng) | U060-WB-04, U060-WB-03, U060-WB-05, U060-WB-01 |
+| 6 | L299→L301 (không khớp) | U060-WB-01, U060-WB-02 |
+| 7 | L315→L316 (Đúng) | U060-WB-03, U060-WB-05, U060-WB-04, U060-WB-01 |
 | 8 | L315→thoát hàm (Sai) | U060-WB-02 |
 
 ## 4. Test case
@@ -116,11 +116,11 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U060-WB-01: `Unit/whitebox/test_api_views_question_units.py::test_answer_perform_create_existing_answer_logging[old-str-new-str-True]`
-- U060-WB-02: `Unit/whitebox/test_api_views_question_units.py::test_answer_perform_create_existing_answer_logging[same-str-same-str-False]`
-- U060-WB-03: `Unit/whitebox/test_api_views_question_units.py::test_answer_perform_create_variants_and_new_answer_logging[choices-data_extra0-opt-1]`
-- U060-WB-04: `Unit/whitebox/test_api_views_question_units.py::test_answer_perform_create_variants_and_new_answer_logging[file-data_extra3-file-obj]`
-- U060-WB-05: `Unit/whitebox/test_api_views_question_units.py::test_answer_perform_create_variants_and_new_answer_logging[multiple_choice-data_extra2-expected_value2]`
+- U060-WB-01: `Unit/bo_test_c2/test_U060_AnswerViewSet_perform_create.py::test_answer_perform_create_existing_answer_logging[old-str-new-str-True]`
+- U060-WB-02: `Unit/bo_test_c2/test_U060_AnswerViewSet_perform_create.py::test_answer_perform_create_existing_answer_logging[same-str-same-str-False]`
+- U060-WB-03: `Unit/bo_test_c2/test_U060_AnswerViewSet_perform_create.py::test_answer_perform_create_variants_and_new_answer_logging[choices-data_extra0-opt-1]`
+- U060-WB-04: `Unit/bo_test_c2/test_U060_AnswerViewSet_perform_create.py::test_answer_perform_create_variants_and_new_answer_logging[file-data_extra3-file-obj]`
+- U060-WB-05: `Unit/bo_test_c2/test_U060_AnswerViewSet_perform_create.py::test_answer_perform_create_variants_and_new_answer_logging[multiple_choice-data_extra2-expected_value2]`
 
 ## 5. Chạy lại
 

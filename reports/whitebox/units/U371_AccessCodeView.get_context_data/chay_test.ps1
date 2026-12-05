@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_access_code_view_get_context_data[detail]' `
-    'Unit/whitebox/test_orga_views_cfp_units.py::test_access_code_view_get_context_data[list]'
+    'Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py::test_access_code_view_get_context_data[detail]' `
+    'Unit/bo_test_c2/test_U371_AccessCodeView_get_context_data.py::test_access_code_view_get_context_data[list]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U371 $data
 } finally {
     Pop-Location

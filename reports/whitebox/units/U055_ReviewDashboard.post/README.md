@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 9 + 1 = 10 (= E − N + 2 = 32 − 24 + 2) |
 | Nhánh C2 | 18/18 |
 | Số test case | 3 |
-| File test | [`test_orga_views_review_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_views_review_units.py) |
+| File test | [`test_U055_ReviewDashboard_post.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U055_ReviewDashboard_post.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -157,10 +157,10 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L151→L152 (lặp) | U055-WB-02, U055-WB-01, U055-WB-03 |
-| 2 | L151→L180 (thoát vòng lặp) | U055-WB-02, U055-WB-01, U055-WB-03 |
+| 1 | L151→L152 (lặp) | U055-WB-03, U055-WB-02, U055-WB-01 |
+| 2 | L151→L180 (thoát vòng lặp) | U055-WB-03, U055-WB-02, U055-WB-01 |
 | 3 | L152→L153 (Đúng) | U055-WB-02 |
-| 4 | L152→L154 (Sai) | U055-WB-02, U055-WB-01, U055-WB-03 |
+| 4 | L152→L154 (Sai) | U055-WB-03, U055-WB-02, U055-WB-01 |
 | 5 | L165→L168 (Đúng) | U055-WB-02 |
 | 6 | L165→L170 (Sai) | U055-WB-02, U055-WB-01 |
 | 7 | L170→L171 (Đúng) | U055-WB-02 |
@@ -170,7 +170,7 @@ flowchart TD
 | 11 | L177→L176 (Sai) | U055-WB-01 |
 | 12 | L177→L178 (Đúng) | U055-WB-01 |
 | 13 | L180→L181 (Đúng) | U055-WB-01 |
-| 14 | L180→L194 (Sai) | U055-WB-02, U055-WB-03 |
+| 14 | L180→L194 (Sai) | U055-WB-03, U055-WB-02 |
 | 15 | L194→L195 (Đúng) | U055-WB-02, U055-WB-01 |
 | 16 | L194→L206 (Sai) | U055-WB-03 |
 | 17 | L200→L201 (Đúng) | U055-WB-02 |
@@ -186,9 +186,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U055-WB-01: `Unit/whitebox/test_orga_views_review_units.py::test_review_dashboard_post_non_pending_warns_unmailed_speakers`
-- U055-WB-02: `Unit/whitebox/test_orga_views_review_units.py::test_review_dashboard_post_pending_and_error_mix`
-- U055-WB-03: `Unit/whitebox/test_orga_views_review_units.py::test_review_dashboard_post_all_failed`
+- U055-WB-01: `Unit/bo_test_c2/test_U055_ReviewDashboard_post.py::test_review_dashboard_post_non_pending_warns_unmailed_speakers`
+- U055-WB-02: `Unit/bo_test_c2/test_U055_ReviewDashboard_post.py::test_review_dashboard_post_pending_and_error_mix`
+- U055-WB-03: `Unit/bo_test_c2/test_U055_ReviewDashboard_post.py::test_review_dashboard_post_all_failed`
 
 ## 5. Chạy lại
 

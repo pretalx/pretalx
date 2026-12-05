@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 6 + 1 = 7 (= E − N + 2 = 19 − 14 + 2) |
 | Nhánh C2 | 12/12 |
 | Số test case | 4 |
-| File test | [`test_mail_forms_config_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_mail_forms_config_units.py) |
+| File test | [`test_U079_MailSettingsForm_clean.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U079_MailSettingsForm_clean.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -118,18 +118,18 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L95→L100 (Sai) | U079-WB-02, U079-WB-04, U079-WB-01 |
+| 1 | L95→L100 (Sai) | U079-WB-01, U079-WB-02, U079-WB-04 |
 | 2 | L95→L98 (Đúng) | U079-WB-03 |
 | 3 | L100→L102 (Đúng) | U079-WB-03 |
-| 4 | L100→L104 (Sai) | U079-WB-02, U079-WB-04, U079-WB-01 |
+| 4 | L100→L104 (Sai) | U079-WB-01, U079-WB-02, U079-WB-04 |
 | 5 | L104→L105 (Đúng) | U079-WB-02 |
-| 6 | L104→L111 (Sai) | U079-WB-04, U079-WB-01 |
+| 6 | L104→L111 (Sai) | U079-WB-01, U079-WB-04 |
 | 7 | L111→L112 (Đúng) | U079-WB-02 |
-| 8 | L111→L120 (Sai) | U079-WB-04, U079-WB-01 |
+| 8 | L111→L120 (Sai) | U079-WB-01, U079-WB-04 |
 | 9 | L120→L121 (Đúng) | U079-WB-02 |
-| 10 | L120→L129 (Sai) | U079-WB-04, U079-WB-01 |
+| 10 | L120→L129 (Sai) | U079-WB-01, U079-WB-04 |
 | 11 | L137→L138 (Đúng) | U079-WB-04 |
-| 12 | L137→thoát hàm (Sai) | U079-WB-02, U079-WB-01 |
+| 12 | L137→thoát hàm (Sai) | U079-WB-01, U079-WB-02 |
 
 ## 4. Test case
 
@@ -142,10 +142,10 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U079-WB-01: `Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]`
-- U079-WB-02: `Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl`
-- U079-WB-03: `Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_clean_restores_empty_password_when_username_present`
-- U079-WB-04: `Unit/whitebox/test_mail_forms_config_units.py::test_mail_settings_form_clean_requires_encryption_for_non_localhost`
+- U079-WB-01: `Unit/bo_test_c2/test_U079_MailSettingsForm_clean.py::test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]`
+- U079-WB-02: `Unit/bo_test_c2/test_U079_MailSettingsForm_clean.py::test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl`
+- U079-WB-03: `Unit/bo_test_c2/test_U079_MailSettingsForm_clean.py::test_mail_settings_form_clean_restores_empty_password_when_username_present`
+- U079-WB-04: `Unit/bo_test_c2/test_U079_MailSettingsForm_clean.py::test_mail_settings_form_clean_requires_encryption_for_non_localhost`
 
 ## 5. Chạy lại
 

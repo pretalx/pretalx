@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 4 + 1 = 5 (= E − N + 2 = 13 − 10 + 2) |
 | Nhánh C2 | 8/8 |
 | Số test case | 3 |
-| File test | [`test_event_validators_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_validators_event_units.py) |
+| File test | [`test_U188_validate_attendee_signup_settings.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U188_validate_attendee_signup_settings.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -68,7 +68,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L27→L28 (Đúng) | U188-WB-01 |
-| 2 | L27→L29 (Sai) | U188-WB-03, U188-WB-02, U188-WB-01 |
+| 2 | L27→L29 (Sai) | U188-WB-03, U188-WB-01, U188-WB-02 |
 | 3 | L29→L30 (Đúng) | U188-WB-02 |
 | 4 | L29→L33 (Sai) | U188-WB-03, U188-WB-01 |
 | 5 | L34→L35 (Đúng) | U188-WB-03 |
@@ -86,9 +86,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U188-WB-01: `Unit/whitebox/test_event_validators_event_units.py::test_validate_attendee_signup_settings_accepts_none_and_valid_domains`
-- U188-WB-02: `Unit/whitebox/test_event_validators_event_units.py::test_validate_attendee_signup_settings_rejects_invalid_types[invalid-not_dict]`
-- U188-WB-03: `Unit/whitebox/test_event_validators_event_units.py::test_validate_attendee_signup_settings_rejects_invalid_types[value1-domains_not_list]`
+- U188-WB-01: `Unit/bo_test_c2/test_U188_validate_attendee_signup_settings.py::test_validate_attendee_signup_settings_accepts_none_and_valid_domains`
+- U188-WB-02: `Unit/bo_test_c2/test_U188_validate_attendee_signup_settings.py::test_validate_attendee_signup_settings_rejects_invalid_types[invalid-not_dict]`
+- U188-WB-03: `Unit/bo_test_c2/test_U188_validate_attendee_signup_settings.py::test_validate_attendee_signup_settings_rejects_invalid_types[value1-domains_not_list]`
 
 ## 5. Chạy lại
 

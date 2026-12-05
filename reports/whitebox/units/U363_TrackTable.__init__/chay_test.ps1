@@ -7,8 +7,8 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_tables_cfp_units.py::test_track_table_init_attendee_signup_exclude[False-expected_excluded1]' `
-    'Unit/whitebox/test_orga_tables_cfp_units.py::test_track_table_init_attendee_signup_exclude[True-expected_excluded0]'
+    'Unit/bo_test_c2/test_U363_TrackTable___init.py::test_track_table_init_attendee_signup_exclude[False-expected_excluded1]' `
+    'Unit/bo_test_c2/test_U363_TrackTable___init.py::test_track_table_init_attendee_signup_exclude[True-expected_excluded0]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U363 $data
 } finally {
     Pop-Location

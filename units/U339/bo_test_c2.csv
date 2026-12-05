@@ -1,0 +1,3 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U339-WB-01,U339,TableFilterSet.filtered_count,test_U339_TableFilterSet_filtered_count.py,test_table_filter_set_filtered_count_delegates_to_queryset_count,L603→L605 (Sai),Kịch bản dựng trong test: table filter set filtered count delegates to queryset count,assert filter_set.filtered_count == 7,Pass
+U339-WB-02,U339,TableFilterSet.filtered_count,test_U339_TableFilterSet_filtered_count.py,test_table_filter_set_filtered_count_returns_zero_when_none,L603→L604 (Đúng),Kịch bản dựng trong test: table filter set filtered count returns zero when none,assert filter_set.filtered_count == 0,Pass

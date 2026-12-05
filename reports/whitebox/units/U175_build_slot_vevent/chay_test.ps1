@@ -7,12 +7,12 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_uses_defaults_and_adds_event' `
-    'Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_uses_explicit_creation_time_and_netloc' `
-    'Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides0]' `
-    'Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides1]' `
-    'Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides2]' `
-    'Unit/whitebox/test_schedule_domain_ical_units.py::test_build_slot_vevent_skips_incomplete_slot[overrides3]'
+    'Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_uses_defaults_and_adds_event' `
+    'Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_uses_explicit_creation_time_and_netloc' `
+    'Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides0]' `
+    'Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides1]' `
+    'Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides2]' `
+    'Unit/bo_test_c2/test_U175_build_slot_vevent.py::test_build_slot_vevent_skips_incomplete_slot[overrides3]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U175 $data
 } finally {
     Pop-Location

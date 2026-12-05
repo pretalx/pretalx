@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 5 + 1 = 6 (= E − N + 2 = 17 − 13 + 2) |
 | Nhánh C2 | 10/10 |
 | Số test case | 6 |
-| File test | [`test_cfp_views_user_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_cfp_views_user_units.py) |
+| File test | [`test_U029_SubmissionsEditView_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -111,10 +111,10 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L583→L584 (Đúng) | U029-WB-05 |
-| 2 | L583→L586 (Sai) | U029-WB-01, U029-WB-06, U029-WB-02, U029-WB-03, U029-WB-04 |
+| 2 | L583→L586 (Sai) | U029-WB-02, U029-WB-06, U029-WB-01, U029-WB-03, U029-WB-04 |
 | 3 | L596→L605 (Đúng) | U029-WB-04 |
-| 4 | L596→L614 (Sai) | U029-WB-01, U029-WB-06, U029-WB-02, U029-WB-03 |
-| 5 | L614→L618 (Đúng) | U029-WB-01, U029-WB-02, U029-WB-03 |
+| 4 | L596→L614 (Sai) | U029-WB-02, U029-WB-06, U029-WB-01, U029-WB-03 |
+| 5 | L614→L618 (Đúng) | U029-WB-02, U029-WB-01, U029-WB-03 |
 | 6 | L614→L629 (Sai) | U029-WB-06 |
 | 7 | L618→L619 (Đúng) | U029-WB-02 |
 | 8 | L618→L622 (Sai) | U029-WB-01, U029-WB-03 |
@@ -134,12 +134,12 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U029-WB-01: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_form_valid_dedraft_redirects_to_restart[None-/restart/ev/SUB1/]`
-- U029-WB-02: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_form_valid_dedraft_blocked_by_limit`
-- U029-WB-03: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_form_valid_dedraft_redirects_to_restart[access_code0-/restart/ev/SUB1/?access_code=VIP]`
-- U029-WB-04: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_form_valid_logs_changes_for_non_draft`
-- U029-WB-05: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_form_valid_returns_get_on_invalid_formset`
-- U029-WB-06: `Unit/whitebox/test_cfp_views_user_units.py::test_submissions_edit_view_form_valid_skips_log_when_unchanged`
+- U029-WB-01: `Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py::test_submissions_edit_view_form_valid_dedraft_redirects_to_restart[None-/restart/ev/SUB1/]`
+- U029-WB-02: `Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py::test_submissions_edit_view_form_valid_dedraft_blocked_by_limit`
+- U029-WB-03: `Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py::test_submissions_edit_view_form_valid_dedraft_redirects_to_restart[access_code0-/restart/ev/SUB1/?access_code=VIP]`
+- U029-WB-04: `Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py::test_submissions_edit_view_form_valid_logs_changes_for_non_draft`
+- U029-WB-05: `Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py::test_submissions_edit_view_form_valid_returns_get_on_invalid_formset`
+- U029-WB-06: `Unit/bo_test_c2/test_U029_SubmissionsEditView_form_valid.py::test_submissions_edit_view_form_valid_skips_log_when_unchanged`
 
 ## 5. Chạy lại
 

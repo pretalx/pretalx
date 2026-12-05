@@ -1,0 +1,4 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U266-WB-01,U266,check_admin_email,test_U266_check_admin_email.py,test_check_admin_email_ok_when_admins_configured,L104→L106 (Sai); L106→L115 (Sai),Kịch bản dựng trong test: ok when admins configured,assert checks.check_admin_email(app_configs=None) == [],Pass
+U266-WB-02,U266,check_admin_email,test_U266_check_admin_email.py,test_check_admin_email_skips_when_app_configs_given,L104→L105 (Đúng),Kịch bản dựng trong test: skips when app configs given,"assert checks.check_admin_email(app_configs=[""pretalx.common""]) == []",Pass
+U266-WB-03,U266,check_admin_email,test_U266_check_admin_email.py,test_check_admin_email_warns_when_admins_empty,L104→L106 (Sai); L106→L107 (Đúng),Kịch bản dựng trong test: warns when admins empty,"assert len(messages) == 1; assert messages[0].level == INFO; assert messages[0].id == ""pretalx.I002""",Pass

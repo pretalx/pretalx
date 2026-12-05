@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U150-BB-07,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Cận biên,self.celery_args: P3 / len=1,"celery_args=(['a'],)",get_extra_intro(),Trả về '',Đúng như kết quả mong đợi,Pass
+U150-BB-08,U150,PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Cận biên,self.celery_args: P3 / len=3,"celery_args=(['a'], {}, None)",get_extra_intro(),Trả về '',Đúng như kết quả mong đợi,Pass

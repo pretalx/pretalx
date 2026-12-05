@@ -52,11 +52,11 @@
     "Thời gian hiện tại (cố định bằng @freeze_time)",
     "Đối tượng HTTP request (có thể tạo bằng make_request)"
   ],
-  "blackbox_test_files": [
-    "kiemthu_tests/Unit/blackbox/api_schedule/test_schedule_interfaces_exporters.py"
-  ],
-  "whitebox_test_files": [
-    "kiemthu_tests/Unit/whitebox/test_schedule_exporters_units.py"
-  ],
+  "suite_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U043_FrabJsonExporter__get_data.py",
+    "bien": "kiemthu_tests/Unit/bo_test_bien/test_U043_FrabJsonExporter__get_data.py",
+    "can_bien": "kiemthu_tests/Unit/bo_test_can_bien/test_U043_FrabJsonExporter__get_data.py",
+    "c2": "kiemthu_tests/Unit/bo_test_c2/test_U043_FrabJsonExporter__get_data.py"
+  },
   "whitebox_report_dir": "reports/whitebox/units/U043_FrabJsonExporter._get_data"
 }

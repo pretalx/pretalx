@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U020-WB-01,U020,draw_grid_for_day,test_ascii_units.py,test_draw_grid_for_day_renders_talk_schedule,L190→L193 (Sai); L205→L208 (lặp); L205→L234 (thoát vòng lặp),Kịch bản dựng trong test: renders talk schedule,"assert ""Room"" in result; assert ""10:00"" in result; assert ""Talk"" in result",Pass
-U020-WB-02,U020,draw_grid_for_day,test_ascii_units.py,test_draw_grid_for_day_returns_none_without_talks,L190→L191 (Đúng),Kịch bản dựng trong test: returns none without talks,"assert ascii_schedule.draw_grid_for_day({""rooms"": [{""name"": ""Room"", ""talks"": []}]}) is None",Pass

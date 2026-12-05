@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 2 + 1 = 3 (= E − N + 2 = 8 − 7 + 2) |
 | Nhánh C2 | 4/4 |
 | Số test case | 3 |
-| File test | [`test_submission_rules_unit.py`](../../../../kiemthu_tests/Unit/whitebox/test_submission_rules_unit.py) |
+| File test | [`test_U400_can_view_reviewer_names.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U400_can_view_reviewer_names.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -69,9 +69,9 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U400-WB-01: `Unit/whitebox/test_submission_rules_unit.py::test_can_view_reviewer_names_branches[phase1-True]`
-- U400-WB-02: `Unit/whitebox/test_submission_rules_unit.py::test_can_view_reviewer_names_branches[None-False]`
-- U400-WB-03: `Unit/whitebox/test_submission_rules_unit.py::test_can_view_reviewer_names_branches[phase2-False]`
+- U400-WB-01: `Unit/bo_test_c2/test_U400_can_view_reviewer_names.py::test_can_view_reviewer_names_branches[phase1-True]`
+- U400-WB-02: `Unit/bo_test_c2/test_U400_can_view_reviewer_names.py::test_can_view_reviewer_names_branches[None-False]`
+- U400-WB-03: `Unit/bo_test_c2/test_U400_can_view_reviewer_names.py::test_can_view_reviewer_names_branches[phase2-False]`
 
 ## 5. Chạy lại
 

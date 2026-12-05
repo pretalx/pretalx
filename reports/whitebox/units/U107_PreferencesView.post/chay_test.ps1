@@ -7,11 +7,11 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_orga_views_person_units.py::test_preferences_view_post_clears_empty_ordering_or_skips_none' `
-    'Unit/whitebox/test_orga_views_person_units.py::test_preferences_view_post_sets_columns_and_ordering' `
-    'Unit/whitebox/test_orga_views_person_units.py::test_preferences_view_post_validates_columns_and_ordering_types' `
-    'Unit/whitebox/test_orga_views_person_units.py::test_preferences_view_post_requires_table_name' `
-    'Unit/whitebox/test_orga_views_person_units.py::test_preferences_view_post_reset'
+    'Unit/bo_test_c2/test_U107_PreferencesView_post.py::test_preferences_view_post_clears_empty_ordering_or_skips_none' `
+    'Unit/bo_test_c2/test_U107_PreferencesView_post.py::test_preferences_view_post_sets_columns_and_ordering' `
+    'Unit/bo_test_c2/test_U107_PreferencesView_post.py::test_preferences_view_post_validates_columns_and_ordering_types' `
+    'Unit/bo_test_c2/test_U107_PreferencesView_post.py::test_preferences_view_post_requires_table_name' `
+    'Unit/bo_test_c2/test_U107_PreferencesView_post.py::test_preferences_view_post_reset'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U107 $data
 } finally {
     Pop-Location

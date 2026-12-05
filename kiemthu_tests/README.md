@@ -1,56 +1,42 @@
 # Thư mục Kiểm thử Độc lập (`kiemthu_tests`)
 
-Thư mục này chứa toàn bộ mã nguồn `pytest` do nhóm viết cho 400 unit (`U001`–`U400`), tách biệt hoàn toàn khỏi bộ test gốc `src/tests/`.
-
-## Cấu trúc thư mục
+Thư mục này chứa toàn bộ mã nguồn `pytest` do nhóm viết cho **400 unit (`U001`–`U400`)**, tách biệt hoàn toàn khỏi bộ test gốc `src/tests/`, và được phân tách thành **4 bộ test độc lập theo đúng kỹ thuật kiểm thử** (mỗi unit là một file riêng):
 
 ```text
 kiemthu_tests/
-├── README.md                  ← Hướng dẫn chạy test (file này)
-├── pytest.ini                 ← Cấu hình pytest riêng (testpaths = Unit, DJANGO_SETTINGS_MODULE = tests.settings)
-├── conftest.py                ← Fixture dùng chung (scopes_disabled, reset cache/locale, stub widget JS)
+├── README.md                        ← Hướng dẫn chạy từng bộ test (file này)
+├── pytest.ini                       ← Cấu hình pytest riêng (testpaths = Unit, DJANGO_SETTINGS_MODULE = tests.settings)
+├── conftest.py                      ← Fixture dùng chung (scopes_disabled, reset cache/locale, stub widget JS)
 └── Unit/
-    ├── blackbox/              ← Bộ test hộp đen chia theo 9 lô phân hệ (2.627 test case)
-    │   ├── api_schedule/
-    │   ├── cfp_agenda_person/
-    │   ├── common_misc/
-    │   ├── common_tables_forms/
-    │   ├── common_views_mw/
-    │   ├── mail_event/
-    │   ├── orga_a/
-    │   ├── orga_b/
-    │   └── submission/
-    └── whitebox/              ← Bộ test hộp trắng phủ nhánh C2 & điều kiện con
+    ├── bo_test_phan_hoach/          ← 400 file test Phân hoạch lớp tương đương (1.910 TC)
+    │   ├── test_U001_SpeakerProfileForm___init__.py
+    │   └── ...
+    ├── bo_test_bien/                ← 212 file test Giá trị biên (313 TC)
+    ├── bo_test_can_bien/            ← 212 file test Cận biên (404 TC)
+    └── bo_test_c2/                  ← 400 file test Hộp trắng phủ nhánh C2 (991 TC chọn / 1.217 item)
 ```
 
-> Lưu ý: Một số test trong `Unit/blackbox/` sử dụng `tests.factories` và `tests.utils` để dựng dữ liệu DB mẫu của Django; không sao chép hay import các file test có sẵn trong `src/tests/`.
+## Lệnh chạy từng bộ test
 
-## Lệnh chạy kiểm thử
-
-### 1. Chạy toàn bộ bộ test Hộp đen
 Chạy từ thư mục `pretalx/kiemthu_tests/`:
 
 ```powershell
-..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/blackbox -q --no-cov -n 4
+# 1. Bộ test Phân hoạch (1.830 passed, 80 xfailed)
+..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/bo_test_phan_hoach -q --no-cov -n 4
+
+# 2. Bộ test Giá trị biên (308 passed, 5 xfailed)
+..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/bo_test_bien -q --no-cov -n 4
+
+# 3. Bộ test Cận biên (392 passed, 12 xfailed)
+..\.venv\Scripts\python.exe -m pytest -c pytest.ini Unit/bo_test_can_bien -q --no-cov -n 4
+
+# 4. Bộ test Hộp trắng C2 (1.217 passed, 100% C2 trên 400 unit)
+$env:COVERAGE_FILE="../.wb_cache/.coverage"; $env:PYTHONPATH="../tools/whitebox"
+..\.venv\Scripts\python.exe -m pytest Unit/bo_test_c2 -p wb_probe --wb-probe=../reports/whitebox/data/probe_wb.json --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-context=test --cov-report= -q
 ```
 
-### 2. Chạy toàn bộ bộ test Hộp trắng & đo C2 (từng test)
-Chạy từ thư mục gốc `pretalx/`:
+## Chạy riêng tất cả các bộ test của 1 unit (ví dụ `U038`)
 
 ```powershell
-.\.venv\Scripts\python.exe tools\whitebox\wb_cfg.py
-cd kiemthu_tests
-$env:COVERAGE_FILE="../.wb_cache/.coverage"
-$env:PYTHONPATH="../tools/whitebox"
-..\.venv\Scripts\python.exe -m pytest Unit/whitebox -p wb_probe --wb-probe=../reports/whitebox/data/probe_wb.json --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-context=test --cov-report= -q
-cd ..
-.\.venv\Scripts\python.exe tools\whitebox\wb_report.py
-```
-
-### 3. Chạy lại riêng 1 unit Hộp trắng
-Mỗi thư mục trong `reports/whitebox/units/Uxxx_<TênUnit>/` đều có sẵn script `chay_test.ps1`:
-
-```powershell
-cd reports\whitebox\units\U038_Submission.editable
-.\chay_test.ps1
+.\units\U038\chay_unit.ps1
 ```

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_event_forms_event_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_event_forms_event_units.py) |
+| File test | [`test_U106_EventForm___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U106_EventForm___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -71,8 +71,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U349-WB-01: `Unit/whitebox/test_event_forms_event_units.py::test_event_form_init_with_fonts_tracks_custom_domain_and_non_admin`
-- U349-WB-02: `Unit/whitebox/test_event_forms_event_units.py::test_event_form_init_without_fonts_tracks_featured_and_as_admin`
+- U349-WB-01: `Unit/bo_test_c2/test_U106_EventForm___init.py::test_event_form_init_with_fonts_tracks_custom_domain_and_non_admin`
+- U349-WB-02: `Unit/bo_test_c2/test_U106_EventForm___init.py::test_event_form_init_without_fonts_tracks_featured_and_as_admin`
 
 ## 5. Chạy lại
 

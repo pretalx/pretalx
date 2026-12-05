@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U174-BB-04,U174,merged_speaker_availabilities,src/pretalx/schedule/domain/availability.py,Biên,speaker_sets: P1 / 0,Talk T1 có speaker không availability,merged_speaker_availabilities(schedule),result[T1.id] == [],Đúng như kết quả mong đợi,Pass

@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (= E − N + 2 = 5 − 5 + 2) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_api_serializers_question_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_api_serializers_question_units.py) |
+| File test | [`test_U258_AnswerCreateSerializer___init.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U258_AnswerCreateSerializer___init.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -68,8 +68,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U258-WB-01: `Unit/whitebox/test_api_serializers_question_units.py::test_answer_create_serializer_init_populates_querysets_with_event`
-- U258-WB-02: `Unit/whitebox/test_api_serializers_question_units.py::test_answer_create_serializer_init_returns_early_without_event[context0]`
+- U258-WB-01: `Unit/bo_test_c2/test_U258_AnswerCreateSerializer___init.py::test_answer_create_serializer_init_populates_querysets_with_event`
+- U258-WB-02: `Unit/bo_test_c2/test_U258_AnswerCreateSerializer___init.py::test_answer_create_serializer_init_returns_early_without_event[context0]`
 
 ## 5. Chạy lại
 

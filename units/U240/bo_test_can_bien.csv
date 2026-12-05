@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U240-BB-08,U240,build_session_mail_task_data,src/pretalx/mail/domain/compose.py,Cận biên,"2 phần tử: P3, P4","speaker 10, 11; submission pk=20; slot pk=30","[{'speaker':s10,'submission':sub20},{'speaker':s11,'submission':sub20,'slot':slot30}], skip_queue=True","recipients==[{'speaker_id':10,'submission_id':20},{'speaker_id':11,'submission_id':20,'slot_id':30}]; skip_queue==True",Đúng như kết quả mong đợi,Pass

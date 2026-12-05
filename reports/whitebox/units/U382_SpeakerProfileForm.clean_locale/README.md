@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
 | Số test case | 2 |
-| File test | [`test_person_forms_profile_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_person_forms_profile_units.py) |
+| File test | [`test_U382_SpeakerProfileForm_clean_locale.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U382_SpeakerProfileForm_clean_locale.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -50,8 +50,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 Test tương ứng (pytest node id):
 
-- U382-WB-01: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_clean_locale[-None]`
-- U382-WB-02: `Unit/whitebox/test_person_forms_profile_units.py::test_speaker_profile_form_clean_locale[de-de]`
+- U382-WB-01: `Unit/bo_test_c2/test_U382_SpeakerProfileForm_clean_locale.py::test_speaker_profile_form_clean_locale[-None]`
+- U382-WB-02: `Unit/bo_test_c2/test_U382_SpeakerProfileForm_clean_locale.py::test_speaker_profile_form_clean_locale[de-de]`
 
 ## 5. Chạy lại
 

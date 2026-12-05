@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_common_text_css_units.py::test_validate_key_allows_valid_prefixed_property_values[border-top-1px solid black]' `
-    'Unit/whitebox/test_common_text_css_units.py::test_validate_key_allows_acceptable_css_property' `
-    'Unit/whitebox/test_common_text_css_units.py::test_validate_key_rejects_disallowed_attribute_in_prefixed_property' `
-    'Unit/whitebox/test_common_text_css_units.py::test_validate_key_rejects_disallowed_css_property'
+    'Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_allows_valid_prefixed_property_values[border-top-1px solid black]' `
+    'Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_allows_acceptable_css_property' `
+    'Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_rejects_disallowed_attribute_in_prefixed_property' `
+    'Unit/bo_test_c2/test_U187_validate_key.py::test_validate_key_rejects_disallowed_css_property'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U187 $data
 } finally {
     Pop-Location

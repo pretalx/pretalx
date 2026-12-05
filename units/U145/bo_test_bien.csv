@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U145-BB-08,U145,_signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,Biên,so_sanh: P1 / room=50 (=cap),Flag bật; annotated True; cap 50,room.capacity=50,[],Đúng như kết quả mong đợi,Pass

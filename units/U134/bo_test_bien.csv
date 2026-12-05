@@ -1,0 +1,2 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U134-BB-04,U134,EventPluginSignal.send,src/pretalx/common/signals.py,Biên,_is_active từng receiver: số receiver hoạt động 0,"1 receiver plugin X, event.plugin_list=[]",signal.send(sender=event),Trả về []; receiver không được gọi,Đúng như kết quả mong đợi,Pass

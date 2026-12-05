@@ -7,10 +7,10 @@ $env:COVERAGE_FILE = $data
 Push-Location (Join-Path $root "kiemthu_tests")
 try {
     & $py -m pytest -q --cov=pretalx --cov-config=../pyproject.toml --cov-branch --cov-report= --cov-fail-under=0 `
-    'Unit/whitebox/test_ascii_units.py::test_draw_dt_line_fills_idle_middle_room' `
-    'Unit/whitebox/test_ascii_units.py::test_draw_dt_line_handles_running_and_ending_events_in_other_rooms' `
-    'Unit/whitebox/test_ascii_units.py::test_draw_grid_for_day_renders_talk_schedule' `
-    'Unit/whitebox/test_ascii_units.py::test_draw_dt_line_single_room_states[False-False-False-False]'
+    'Unit/bo_test_c2/test_U059_draw_dt_line.py::test_draw_dt_line_fills_idle_middle_room' `
+    'Unit/bo_test_c2/test_U059_draw_dt_line.py::test_draw_dt_line_handles_running_and_ending_events_in_other_rooms' `
+    'Unit/bo_test_c2/test_U020_draw_grid_for_day.py::test_draw_grid_for_day_renders_talk_schedule' `
+    'Unit/bo_test_c2/test_U059_draw_dt_line.py::test_draw_dt_line_single_room_states[False-False-False-False]'
     & $py (Join-Path $root "tools\whitebox\wb_check_unit.py") U059 $data
 } finally {
     Pop-Location

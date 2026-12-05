@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U184-BB-09,U184,TableExportForm._get_ordering,src/pretalx/common/forms/exports.py,Biên,data: 0 phần tử,"bound, data là QueryDict mutable với setlist('ordering', [])",ordering=[],[],Đúng như kết quả mong đợi,Pass
+U184-BB-10,U184,TableExportForm._get_ordering,src/pretalx/common/forms/exports.py,Biên,data: 5 phần tử,"bound, table có 6 cột sortable a..f","ordering=['a','b','c','d','e']",trả về đủ 5 phần tử,Đúng như kết quả mong đợi,Pass

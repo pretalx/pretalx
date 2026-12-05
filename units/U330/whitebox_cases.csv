@@ -1,3 +1,0 @@
-﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
-U330-WB-01,U330,CachedFile.session_key_for_request,test_common_models_file_units.py,test_session_key_for_request_returns_none_when_session_key_missing[None],L45→thoát hàm (Sai),session_key=None,"assert CachedFile.session_key_for_request(request, ""export"") is None",Pass
-U330-WB-02,U330,CachedFile.session_key_for_request,test_common_models_file_units.py,test_session_key_for_request_returns_salted_key_when_present,L45→L46 (Đúng),Kịch bản dựng trong test: returns salted key when present,"assert CachedFile.session_key_for_request(request, ""export"") == ""session-123!export""",Pass

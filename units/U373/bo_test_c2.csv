@@ -1,0 +1,2 @@
+﻿Mã TC,Mã unit,Unit,File test,Test,Mục tiêu được phủ,Đầu vào,Kết quả mong đợi,Kết quả thực tế
+U373-WB-01,U373,TableExportView.get_queryset,test_U373_TableExportView_get_queryset.py,test_table_export_view_get_queryset_filters_by_usable_table_names,"for table_class in usable_export_tables(event, se… = lặp; for table_class in usable_export_tables(event, se… = thoát",Kịch bản dựng trong test: table export view get queryset filters by usable table names,"assert result == ""filtered-qs""; assert filter_calls == [{""table__in"": {""TableA"", ""TableB""}}]",Pass

@@ -1,0 +1,3 @@
+﻿ma_tc,uid,unit,source_file,ky_thuat,lop_hoac_bien,tien_dieu_kien,dau_vao,ket_qua_mong_doi,ket_qua_thuc_te,pass_fail
+U082-BB-06,U082,_overlapping_pks,src/pretalx/schedule/domain/warnings.py,Biên,entries: P1 / 0,,"list(_overlapping_pks([], None))",[],Đúng như kết quả mong đợi,Pass
+U082-BB-07,U082,_overlapping_pks,src/pretalx/schedule/domain/warnings.py,Biên,relation: P2 / kề nhau (start_b=end_a),,"[(1,10:00,12:00),(2,12:00,13:00)], None",[],Đúng như kết quả mong đợi,Pass

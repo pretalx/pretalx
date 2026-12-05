@@ -10,7 +10,7 @@
 | V(G) = số quyết định + 1 | 1 + 1 = 2 (đồ thị có P = 2 thành phần rời: E − N + 2P = 3) |
 | Nhánh C2 | 2/2 |
 | Số test case | 2 |
-| File test | [`test_orga_rules_units.py`](../../../../kiemthu_tests/Unit/whitebox/test_orga_rules_units.py) |
+| File test | [`test_U213_can_view_speaker_names.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U213_can_view_speaker_names.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
 ## 1. Mã nguồn
@@ -65,8 +65,8 @@ flowchart TD
 
 Test tương ứng (pytest node id):
 
-- U213-WB-01: `Unit/whitebox/test_orga_rules_units.py::test_can_view_speaker_names_branches[teams0-phase0-False]`
-- U213-WB-02: `Unit/whitebox/test_orga_rules_units.py::test_can_view_speaker_names_branches[teams1-phase1-True]`
+- U213-WB-01: `Unit/bo_test_c2/test_U213_can_view_speaker_names.py::test_can_view_speaker_names_branches[teams0-phase0-False]`
+- U213-WB-02: `Unit/bo_test_c2/test_U213_can_view_speaker_names.py::test_can_view_speaker_names_branches[teams1-phase1-True]`
 
 ## 5. Chạy lại
 
