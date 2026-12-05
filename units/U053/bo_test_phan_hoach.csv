@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,can_change_settings,"P1: True; P2: False -> không có mục live, không gọi access_code_blocker",-,không có biên số – chỉ phân hoạch
-EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,event.is_public,P1: False -> mục {'type':'live'} (nếu can_change); P2: True,-,không có biên số – chỉ phân hoạch
+EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,"Input [self, can_change_settings, counts] → event.is_public",P1: False -> mục {'type':'live'} (nếu can_change); P2: True,-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,cfp.is_open + access_code_blocker,P1: None -> không cảnh báo; P2: 'track'; P3: giá trị khác ('submission_type'),-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,self.reviews_missing,P1: 0 -> bỏ; P2: >=1 -> mục review,-,"0, 1, 2 (số ít/số nhiều)"
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,counts['pending'],P1: 0; P2: >=1,-,"0, 1, 2"

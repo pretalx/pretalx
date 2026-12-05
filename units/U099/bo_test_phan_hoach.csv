@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 BulkTagging.post,src/pretalx/orga/views/review.py,"tag_form (tags, action)","F1: tags ⊆ event.tags, action ∈ {add, remove}",F2: tags rỗng/thiếu; F3: action ngoài choices (vd 'toggle'),không có biên số – chỉ phân hoạch
-BulkTagging.post,src/pretalx/orga/views/review.py,action,A1: 'add'; A2: 'remove',-,không có biên số – chỉ phân hoạch
+BulkTagging.post,src/pretalx/orga/views/review.py,"Input [self, request] → action",A1: 'add'; A2: 'remove',-,không có biên số – chỉ phân hoạch
 BulkTagging.post,src/pretalx/orga/views/review.py,khoá s-<code> với value=='on',K1: có ≥1,K2: không có (hoặc value khác 'on'),"số code chọn: 0, 1, 2"
 BulkTagging.post,src/pretalx/orga/views/review.py,số submission khớp code trong queryset (count),N1: >=1,N0: 0,"0, 1, 2"
 BulkTagging.post,src/pretalx/orga/views/review.py,next url (get_next_url),X1: có next hợp lệ → redirect; X2: không có → render lại,-,không có biên số – chỉ phân hoạch

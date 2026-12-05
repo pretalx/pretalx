@@ -9,8 +9,8 @@
 |---|---|---|---|
 | name | P1: thường; P2: 'code' | P3: thuộc exempt_columns (pk, actions) | không có biên số – chỉ phân hoạch |
 | self.export | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
-| inner.exclude_from_export | P1: False/không có; P2: True | - | không có biên số – chỉ phân hoạch |
-| inner.export_only | P1: False/không có; P2: True | - | không có biên số – chỉ phân hoạch |
+| Input [self, name, column] → inner.exclude_from_export | P1: False/không có; P2: True | - | không có biên số – chỉ phân hoạch |
+| Input [self, name, column] → inner.export_only | P1: False/không có; P2: True | - | không có biên số – chỉ phân hoạch |
 | column có thuộc tính .column | P1: BoundColumn (có .column); P2: Column trần | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

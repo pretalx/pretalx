@@ -7,13 +7,13 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| host (X-Forwarded-Host/Host/SERVER_NAME) | P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → host (X-Forwarded-Host/Host/SERVER_NAME) | P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True | - | không có biên số – chỉ phân hoạch |
 | request.path_info resolve | P1: resolve được | P2: Resolver404 (đường dẫn không tồn tại) | không có biên số – chỉ phân hoạch |
-| url.namespaces | P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/) | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → url.namespaces | P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/) | - | không có biên số – chỉ phân hoạch |
 | request.event (slug trong URL) | P1: có event; P2: không có slug event | P3: slug không tồn tại -> Http404 | không có biên số – chỉ phân hoạch |
 | kết quả _handle_domain | P1: None (đi tiếp); P2: response redirect (trả ngay) | P3: ném Http404/DisallowedHost | không có biên số – chỉ phân hoạch |
-| plugin trong URL | P1: plugin có trong event.plugin_list; P2: plugin visible=False | P3: plugin visible không bật cho event -> Http404 | không có biên số – chỉ phân hoạch |
-| is_exempt (CORS) | P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → plugin trong URL | P1: plugin có trong event.plugin_list; P2: plugin visible=False | P3: plugin visible không bật cho event -> Http404 | không có biên số – chỉ phân hoạch |
+| Input [self, request] → is_exempt (CORS) | P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt | - | không có biên số – chỉ phân hoạch |
 | Access-Control-Allow-Origin trong response | P1: chưa có -> đặt '*'; P2: đã có -> giữ nguyên | - | không có biên số – chỉ phân hoạch |
 | request.user trên trang orga | P1: đã đăng nhập; P2: ẩn danh & url_name ngoài UNAUTHENTICATED_ORGA_URLS | - | không có biên số – chỉ phân hoạch |
 | event.custom_domain trên trang /orga | P1: có custom_domain -> _csp_update form-action; P2: không có | - | không có biên số – chỉ phân hoạch |

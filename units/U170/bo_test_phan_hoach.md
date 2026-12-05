@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | POST action | P1: 'activate'; P2: khác 'activate' (vd 'deactivate') | P3: thiếu/giá trị lạ -> rơi vào nhánh ẩn | không có biên số – chỉ phân hoạch |
-| event.is_public | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → event.is_public | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
 | activate_event trả exceptions | P1: rỗng (kèm extra_messages 0..n); P2: >=1 exception | - | số extra_messages: 0, 1, 2 |
 
 ## 2. Bảng Test Case Phân hoạch

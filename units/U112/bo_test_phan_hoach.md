@@ -7,11 +7,11 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| question (data hoặc fallback instance) | P1: có trong data; P2: lấy từ self.instance khi partial update |  | không có biên số – chỉ phân hoạch |
-| question.variant | P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...) |  | không có biên số – chỉ phân hoạch |
+| Input [self, data] → question (data hoặc fallback instance) | P1: có trong data; P2: lấy từ self.instance khi partial update |  | không có biên số – chỉ phân hoạch |
+| Input [self, data] → question.variant | P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...) |  | không có biên số – chỉ phân hoạch |
 | data['options'] – số phần tử khác nhau (len(set)) | P1: min_options<=count<=max_options; P2: min/max None (không giới hạn) | P3: count<min_options; P4: count>max_options | min=2,max=4: count 1, 2, 3, 4, 5; thêm 0 |
 | data['answer_file'] (đuôi file) | P1: không có file; P2: đuôi thuộc danh sách cho phép (không phân biệt hoa thường) | P3: đuôi không cho phép; P4: không có đuôi | không có biên số – chỉ phân hoạch |
-| question.allowed_file_types | P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf') | P3: token lạ | không có biên số – chỉ phân hoạch |
+| Input [self, data] → question.allowed_file_types | P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf') | P3: token lạ | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

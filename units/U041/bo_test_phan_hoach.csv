@@ -1,13 +1,13 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,value (kiểu),P1: dict,"P2: không phải dict (None, str)",không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,action,P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None,không có biên số – chỉ phân hoạch
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → action",P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,required,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,current_picture,P1: có; P2: None,-,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,upload_only,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,pk trong select_<pk>,P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại",không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,file (khi upload),"P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng,không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,file.size (MAX_SIZE=10485760),P1: size <= MAX_SIZE,P2: size > MAX_SIZE,"max-1=10485759, max=10485760, max+1=10485761"
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → pk trong select_<pk>",P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại",không có biên số – chỉ phân hoạch
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → file (khi upload)","P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng,không có biên số – chỉ phân hoạch
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → file.size (MAX_SIZE=10485760)",P1: size <= MAX_SIZE,P2: size > MAX_SIZE,"max-1=10485759, max=10485760, max+1=10485761"
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

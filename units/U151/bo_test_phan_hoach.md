@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| obj (kwarg) | P1: None; P2: đối tượng model | - | không có biên số – chỉ phân hoạch |
+| Input [self] → obj (kwarg) | P1: None; P2: đối tượng model | - | không có biên số – chỉ phân hoạch |
 | self.instance sẵn có | P1: có (ModelForm); P2: không có/None | - | không có biên số – chỉ phân hoạch |
 | self.obj (thuộc tính) | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 | getattr(instance, path) | P1: dict chứa field; P2: dict không chứa field; P3: None | - | không có biên số – chỉ phân hoạch |

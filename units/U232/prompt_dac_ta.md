@@ -10,13 +10,11 @@ Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **m�
 # 2. KHÁI NIỆM VÀ QUY ƯỚC
 
 - **Unit (đơn vị kiểm thử)**: một hàm riêng lẻ, một phương thức của lớp (`class`), một thuộc tính tự tính (`@property` / `@cached_property`), hoặc hàm khởi tạo đối tượng (`__init__`).
-- **Input**: toàn bộ dữ liệu mà unit đọc vào để quyết định kết quả. Input không chỉ là biến truyền trong dấu ngoặc của hàm, mà còn gồm dữ liệu đọc từ:
-  - `tham số`: giá trị truyền trực tiếp khi gọi hàm.
-  - `self`: thuộc tính gắn trên chính đối tượng hiện tại.
-  - `DB`: dữ liệu đọc từ cơ sở dữ liệu (ví dụ thông tin sự kiện, bài nộp, loại bài, nhãn).
-  - `cấu hình`: thiết lập hoặc cờ bật/tắt tính năng của sự kiện.
-  - `request` / `form` / `JSON` / `phiên` / `cache`: dữ liệu từ yêu cầu web hoặc biểu mẫu người dùng gửi lên.
-  - `môi trường`: thời gian hiện tại của hệ thống, ngôn ngữ đang bật, cài đặt chung.
+- **Input**: chỉ gồm các dữ liệu **truyền từ bên ngoài vào** unit để quyết định kết quả (tuyệt đối **không** đưa biến cục bộ khai báo hoặc tính toán bên trong thân hàm vào bảng Input). Các nguồn Input hợp lệ gồm:
+  - `tham số`: giá trị truyền trực tiếp trong dấu ngoặc của hàm/phương thức.
+  - `self`: thuộc tính trạng thái đầu vào đã có sẵn trên đối tượng trước khi gọi.
+  - `DB` / `cấu hình` / `request` / `môi trường`: dữ liệu hệ thống gắn trực tiếp với đối tượng/yêu cầu truyền vào (ví dụ sự kiện, thời gian hiện tại, ngôn ngữ).
+- **Kiểu dữ liệu & định dạng chuẩn trong bảng Input**: luôn ghi rõ kiểu cụ thể (`int`, `float` / `Decimal` 2 chữ số sau dấu phẩy, `str`, `bool`, `list`/`set`/`dict`, `date` dạng `YYYY-MM-DD`, `datetime` dạng `YYYY-MM-DD HH:MM:SS`, `Enum`, `Model` hoặc `None`).
 - **Miền giá trị**: các nhóm giá trị mà unit xử lý khác nhau (ví dụ: không có giá trị `None`, chuỗi rỗng, nhỏ hơn 0, bằng 0, lớn hơn 0; hoặc trước hạn chót, đúng hạn chót, quá hạn chót). Đây là cơ sở để chia nhóm kiểm thử hộp đen ở bước sau.
 - **Output**: mọi kết quả có thể xảy ra ứng với từng điều kiện của Input, gồm:
   - Giá trị hàm trả về.
@@ -61,7 +59,7 @@ Bạn là kỹ sư kiểm thử phần mềm. Hãy đọc mã nguồn của **m�
 # 4. YÊU CẦU ĐỐI VỚI ĐẶC TẢ
 
 1. Mô tả **unit làm gì**, tuyệt đối **không** nhắc tới số dòng lệnh, tên biến tạm bên trong hàm, hay câu lệnh `if`/`else`.
-2. Liệt kê **đầy đủ** mọi dữ liệu unit đọc vào trong bảng **Input**, không bỏ sót dữ liệu lấy từ `self`, `DB`, `cấu hình` hay `môi trường`.
+2. Liệt kê **đầy đủ** các biến đầu vào truyền từ bên ngoài vào bảng **Input** (kèm đúng kiểu dữ liệu); **không** đưa biến cục bộ khai báo bên trong thân hàm vào bảng Input.
 3. Mỗi dòng ở bảng **Output** phải rõ điều kiện và rõ kết quả; không viết chung chung như *"xử lý bình thường"* hay *"tùy trường hợp"*.
 4. Nếu khi đọc mã phát hiện **điểm bất thường nghi ngờ có lỗi** (ví dụ: không kiểm tra giá trị `None`, có thể văng lỗi `KeyError`/`TypeError`, hoặc xử lý trái với thông báo mô tả), ghi rõ vào mục **Ghi chú**.
 5. Viết tiếng Việt rõ ràng, mạch lạc; giữ nguyên tên biến/trường/lỗi của Python trong cặp dấu `` `...` ``.

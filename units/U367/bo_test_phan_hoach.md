@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| value | P1: None -> None; P2: số (int/float/Decimal) -> Decimal làm tròn 1 chữ số | P3: kiểu không định dạng được (str) | quanh mốc làm tròn 2.25: 2.249, 2.25, 2.251; 0; số âm |
+| value | P1: None -> None; P2: số (int/float/Decimal) -> Decimal làm tròn 1 chữ số | P3: kiểu không định dạng được (str) | quanh mốc làm tròn 2.25: 2.24, 2.25, 2.26; 0; số âm |
 
 ## 2. Bảng Test Case Phân hoạch
 

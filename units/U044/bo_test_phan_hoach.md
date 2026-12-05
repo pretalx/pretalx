@@ -9,8 +9,8 @@
 |---|---|---|---|
 | attrs | P1: None; P2: dict có 'id'; P3: dict không có 'id' | - | không có biên số – chỉ phân hoạch |
 | value | P1: dict có action; P2: không phải dict | - | không có biên số – chỉ phân hoạch |
-| action | P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác | - | không có biên số – chỉ phân hoạch |
-| stored_filename | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
+| Input [self, name, value, attrs] → action | P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác | - | không có biên số – chỉ phân hoạch |
+| Input [self, name, value, attrs] → stored_filename | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
 | is_required | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

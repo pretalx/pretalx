@@ -10,7 +10,7 @@
 | POST['_submission'] | C1: code thuộc self.submissions (reviewable cho user) | C2: thiếu/rỗng; C3: code không tồn tại/không reviewable | không có biên số – chỉ phân hoạch |
 | header HX-Request | H1: có (htmx); H2: không có | - | không có biên số – chỉ phân hoạch |
 | ReviewForm.is_valid() | V1: hợp lệ | V2: không hợp lệ (vd score ngoài choices) | không có biên số – chỉ phân hoạch |
-| form.has_changed() | D1: True; D2: False | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → form.has_changed() | D1: True; D2: False | - | không có biên số – chỉ phân hoạch |
 | review cũ của user cho submission | R1: chưa có; R2: đã có | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

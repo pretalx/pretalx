@@ -11,7 +11,7 @@
 | GET ?print= | P1: tên cột hợp lệ; P2: rỗng/không hợp lệ | - | không có biên số – chỉ phân hoạch |
 | request.user.is_authenticated | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
 | GET ordering (prefixed_order_by_field) | P1: có, hợp lệ; P2: có nhưng không hợp lệ; P3: không có | - | không có biên số – chỉ phân hoạch |
-| preferences đã lưu (ordering/columns/page_size) | P1: có; P2: không có | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → preferences đã lưu (ordering/columns/page_size) | P1: có; P2: không có | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

@@ -153,3 +153,33 @@ def test_cfp_text_detail_form_valid(monkeypatch):
         "pretalx.cfp.update",
         "pretalx.event.update",
     ]
+
+
+def test_cfp_text_detail_form_valid_invalid_sform(monkeypatch):
+    monkeypatch.setattr(transaction.Atomic, "__enter__", lambda self: None)
+    monkeypatch.setattr(transaction.Atomic, "__exit__", lambda self, *a: None)
+
+    recorded = {"error": [], "invalid": []}
+    monkeypatch.setattr(
+        cfp_views.messages,
+        "error",
+        lambda req, msg: recorded["error"].append(str(msg)),
+    )
+
+    view = CfPTextDetail()
+    view.request = SimpleNamespace(
+        user=SimpleNamespace(pk=1),
+        event=SimpleNamespace(slug="conf"),
+    )
+    view.__dict__["sform"] = SimpleNamespace(is_valid=lambda: False)
+    monkeypatch.setattr(
+        view,
+        "form_invalid",
+        lambda form: recorded["invalid"].append(form) or "invalid-response",
+    )
+
+    result = view.form_valid("main-form")
+
+    assert result == "invalid-response"
+    assert recorded["invalid"] == ["main-form"]
+    assert len(recorded["error"]) == 1

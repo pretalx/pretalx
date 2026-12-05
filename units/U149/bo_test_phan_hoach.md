@@ -9,8 +9,8 @@
 |---|---|---|---|
 | field_name trong self.fields | P1: có | P2: không có → return | không có biên số – chỉ phân hoạch |
 | self.field_configuration | P1: dict khác rỗng | P2: None/{} → return | không có biên số – chỉ phân hoạch |
-| field_data.help_text | P1: khác rỗng; P2: rỗng/thiếu | - | không có biên số – chỉ phân hoạch |
-| field_data.label | P1: khác rỗng; P2: thiếu | - | không có biên số – chỉ phân hoạch |
+| Input [self, field_name] → field_data.help_text | P1: khác rỗng; P2: rỗng/thiếu | - | không có biên số – chỉ phân hoạch |
+| Input [self, field_name] → field_data.label | P1: khác rỗng; P2: thiếu | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

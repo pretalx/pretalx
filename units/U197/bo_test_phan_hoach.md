@@ -7,9 +7,9 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| start | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
-| end so với start | P1: None; P2: end >= start | P3: end < start | start=10:00: end=09:59:59, 10:00:00, 10:00:01 |
-| room | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
+| Input [self] → start | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
+| Input [self] → end so với start | P1: None; P2: end >= start | P3: end < start | start=10:00: end=09:59:59, 10:00:00, 10:00:01 |
+| Input [self] → room | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

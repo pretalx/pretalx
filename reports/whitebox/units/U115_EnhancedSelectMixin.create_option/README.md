@@ -85,7 +85,7 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U115-WB-01 | Kịch bản dựng trong test: enhanced select mixin create option with instance fields | assert opt_both["attrs"]["data-description"] == "Desc"; assert opt_both["attrs"]["data-color"] == "#fff"; assert "data-description" not in opt_empty["attrs"]; … (+3 assert) | L317→L318 (Đúng); L318→L321 (Đúng); L318→L322 (Sai); L322→L325 (Đúng); L322→L328 (Sai) | Pass |
-| U115-WB-02 | value=''; color_field=<function <lambda> at 0x00000259304CE660> | expected_color='c-' ¦ assert "data-color" not in option["attrs"]; assert option["attrs"]["data-color"] == expected_color | L317→L326 (Sai); L326→L327 (Đúng) | Pass |
+| U115-WB-02 | value=''; color_field=<function <lambda> at 0x00000229EA73A340> | expected_color='c-' ¦ assert "data-color" not in option["attrs"]; assert option["attrs"]["data-color"] == expected_color | L317→L326 (Sai); L326→L327 (Đúng) | Pass |
 | U115-WB-03 | value='plain'; color_field='color_attr' | expected_color=None ¦ assert "data-color" not in option["attrs"]; assert option["attrs"]["data-color"] == expected_color | L317→L326 (Sai); L326→L328 (Sai) | Pass |
 
 Test tương ứng (pytest node id):

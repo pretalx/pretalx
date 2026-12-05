@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 set_pending_state,src/pretalx/submission/domain/submission.py,new_state so với submission.state,P1: khác state hiện tại; P2: None,P3: bằng state hiện tại,không có biên số – chỉ phân hoạch
-set_pending_state,src/pretalx/submission/domain/submission.py,previous pending_state / new_state thuộc accepted_states,P1: một trong hai thuộc accepted/confirmed; P2: không cái nào,-,không có biên số – chỉ phân hoạch
+set_pending_state,src/pretalx/submission/domain/submission.py,"Input [submission, new_state] → previous pending_state / new_state thuộc accepted_states",P1: một trong hai thuộc accepted/confirmed; P2: không cái nào,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

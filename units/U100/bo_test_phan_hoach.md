@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| talks của schedule (submission/start/room khác null) | P1: có talk; P2: không có talk |  | số talk: 0, 1, 2 |
+| Input [schedule, ids, filter_updated] → talks của schedule (submission/start/room khác null) | P1: có talk; P2: không có talk |  | số talk: 0, 1, 2 |
 | filter_updated | P1: None (full scan); P2: datetime (subset) |  | talk.updated: filter-1s, =filter, filter+1s |
 | feature flag attendee_signup | P1: bật; P2: tắt |  | không có biên số – chỉ phân hoạch |
 | event.cfp.request_availabilities | P1: True; P2: False |  | không có biên số – chỉ phân hoạch |

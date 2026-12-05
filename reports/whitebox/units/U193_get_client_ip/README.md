@@ -64,7 +64,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L50→L51 (Đúng) | U193-WB-01, U193-WB-03, U193-WB-04 |
+| 1 | L50→L51 (Đúng) | U193-WB-01, U193-WB-04, U193-WB-03 |
 | 2 | L50→L58 (Sai) | U193-WB-02 |
 | 3 | L52→L53 (Đúng) | U193-WB-01, U193-WB-04 |
 | 4 | L52→L58 (Sai) | U193-WB-03 |

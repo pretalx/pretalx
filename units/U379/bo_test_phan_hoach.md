@@ -7,8 +7,8 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| speaker theo kwargs['code'] | C1: tồn tại trong speakers_for_user (không phân biệt hoa thường) | C2: không tồn tại | không có biên số – chỉ phân hoạch |
-| speaker.user_id | U1: None (chưa có tài khoản) → trả speaker | U2: có user → Http404 | không có biên số – chỉ phân hoạch |
+| Input [self] → speaker theo kwargs['code'] | C1: tồn tại trong speakers_for_user (không phân biệt hoa thường) | C2: không tồn tại | không có biên số – chỉ phân hoạch |
+| Input [self] → speaker.user_id | U1: None (chưa có tài khoản) → trả speaker | U2: có user → Http404 | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

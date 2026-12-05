@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | apply_initials | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
-| data có tham số filter nào | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
+| Input [self] → data có tham số filter nào | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 | filter.get_initial() | P1: None; P2: scalar; P3: list/set | - | không có biên số – chỉ phân hoạch |
 | filter.is_available() | P1: True; P2: False (khi có param) | - | không có biên số – chỉ phân hoạch |
 | cache | P1: lần gọi đầu; P2: lần gọi lại | - | không có biên số – chỉ phân hoạch |

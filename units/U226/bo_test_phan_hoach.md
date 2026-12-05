@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| ordering (kết quả super().get_ordering từ ?ordering= / view.ordering) | P1: None hoặc rỗng; P2: list không chứa pk/id; P3: list chứa 'pk' hoặc '-pk'; P4: list chứa tên pk 'id'/'-id' | (không có – field ordering không hợp lệ đã bị lớp cha loại bỏ) | số phần tử: 0, 1, 2 |
+| request.GET['ordering'] / view.ordering | P1: None hoặc rỗng; P2: list không chứa pk/id; P3: list chứa 'pk' hoặc '-pk'; P4: list chứa tên pk 'id'/'-id' | (không có – field ordering không hợp lệ đã bị lớp cha loại bỏ) | số phần tử: 0, 1, 2 |
 | queryset.model._meta.pk (name/attname) | P1: pk tên 'id' (attname 'id'); P2: pk là OneToOne, name 'user' attname 'user_id' |  | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

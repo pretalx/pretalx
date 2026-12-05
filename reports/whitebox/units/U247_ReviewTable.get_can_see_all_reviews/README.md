@@ -53,7 +53,7 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U247-WB-01 | event=None; user=namespace(pk=1) | expected=False ¦ assert ReviewTable.get_can_see_all_reviews(event, user) is expected | L713→L714 (Đúng) | Pass |
-| U247-WB-02 | event=namespace(pk=1); user=namespace(pk=2, has_perm=<function <lambda> at 0x0000025930B95EE0>) | expected=True ¦ assert ReviewTable.get_can_see_all_reviews(event, user) is expected | L713→L715 (Sai) | Pass |
+| U247-WB-02 | event=namespace(pk=1); user=namespace(pk=2, has_perm=<function <lambda> at 0x00000229EAE0DD00>) | expected=True ¦ assert ReviewTable.get_can_see_all_reviews(event, user) is expected | L713→L715 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 

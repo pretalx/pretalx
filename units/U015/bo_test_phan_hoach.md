@@ -10,11 +10,11 @@
 | GET['query'] (sau json.dumps escape) | Q0: rỗng/thiếu → chỉ events; Q1: len 1–2 (không tìm submission/speaker); Q2: len ≥3 | Q3: ký tự non-ASCII/ngoặc kép (bị escape) | len: 0, 2 (min-1), 3 (min), 4 (min+1) |
 | GET['page'] | G1: số nguyên ≥1; G2: không phải số → 1 | G3: ≤0 (offset âm) | 0, 1, 2 |
 | GET['organiser'] | O1: thiếu; O2: pk organiser user thuộc | O3: không phải số | không có biên số – chỉ phân hoạch |
-| show_user (query khớp email/name của user) | U1: True; U0: False | - | không có biên số – chỉ phân hoạch |
+| Input [request] → show_user (query khớp email/name của user) | U1: True; U0: False | - | không có biên số – chỉ phân hoạch |
 | request.user.is_administrator | A1: True (tìm User); A0: False | - | không có biên số – chỉ phân hoạch |
 | quyền change submission ở event | S1: có event; S0: không (reviewer-only) | - | không có biên số – chỉ phân hoạch |
 | số event khi query rỗng | ≥0 | - | 4, 5, 6 (ngưỡng has_more = >5) |
-| total so với offset+pagesize (20) | more=True khi total ≥ offset+20 | - | 19, 20, 21 |
+| Input [request] → total so với offset+pagesize (20) | more=True khi total ≥ offset+20 | - | 19, 20, 21 |
 | exact match (slug/name/code bằng query) | X1: có → đưa lên đầu; X0: không | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

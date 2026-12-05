@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| teams có member (member_count>0) | P1: ≥1 team có member; P2: team 0 member (bị bỏ qua) | - | member_count: 0, 1 |
+| Input [organiser, exclude_team] → teams có member (member_count>0) | P1: ≥1 team có member; P2: team 0 member (bị bỏ qua) | - | member_count: 0, 1 |
 | exclude_team | P1: None; P2: một team của organiser | - | không có biên số – chỉ phân hoạch |
 | team can_change_teams | P1: có ≥1 | P2: không có → ValidationError | số team: 0, 1 |
 | team can_create_events | P1: có; P2: không có → warning no_can_create_events | - | 0, 1 |

@@ -1,9 +1,9 @@
-uid,unit,source_file,bien_dau_vao,lop_hop_le,lop_khong_hop_le,gia_tri_bien_chon
+﻿uid,unit,source_file,bien_dau_vao,lop_hop_le,lop_khong_hop_le,gia_tri_bien_chon
 U140,post_create_event,src/pretalx/event/domain/event.py,deadline,P1: None (không đổi cfp); P2: datetime naive hợp lệ,P3: kiểu không phải datetime (vd str) → TypeError,không có biên số – chỉ phân hoạch
 U140,post_create_event,src/pretalx/event/domain/event.py,display_settings,P1: None/{} (falsy); P2: dict có ≥1 value truthy; P3: dict toàn value falsy,-,"số khoá truthy: 0, 1, 2 (0 → không save; ≥1 → save)"
 U140,post_create_event,src/pretalx/event/domain/event.py,event.logo,P1: rỗng/None; P2: có file logo,-,không có biên số – chỉ phân hoạch
 U140,post_create_event,src/pretalx/event/domain/event.py,user.teams (quyền điều khiển),"P1: user có team của organiser với all_events=True, can_change_event_settings=True, can_change_submissions=True; P2: không có team như vậy (thiếu 1 trong các cờ / organiser khác)",-,không có biên số – chỉ phân hoạch
-U002,copy_event_data,src/pretalx/event/domain/event.py,delta = event.date_from - source.date_from,P1: delta = 0; P2: delta > 0; P3: delta < 0,-,"delta: -1 ngày, 0, +1 ngày, nom +30 ngày"
+U002,copy_event_data,src/pretalx/event/domain/event.py,event.date_from & source.date_from (chênh lệch ngày),P1: delta = 0; P2: delta > 0; P3: delta < 0,-,"delta: -1 ngày, 0, +1 ngày, nom +30 ngày"
 U002,copy_event_data,src/pretalx/event/domain/event.py,skip_attributes,P1: None/[] (copy đủ 14 thuộc tính); P2: list chứa tên thuộc tính hợp lệ; P3: list chứa tên không thuộc danh sách (bị bỏ qua),-,không có biên số – chỉ phân hoạch
 U002,copy_event_data,src/pretalx/event/domain/event.py,teams,P1: () rỗng; P2: team có limit_tracks thuộc source; P3: team có limit_tracks không thuộc source,-,"số team: 0, 1, 2"
 U002,copy_event_data,src/pretalx/event/domain/event.py,event.rooms,P1: event chưa có room → copy room visible + availability dời delta; P2: event đã có room → không copy,-,không có biên số – chỉ phân hoạch
@@ -13,8 +13,8 @@ U002,copy_event_data,src/pretalx/event/domain/event.py,review_phase.start/end,P1
 U002,copy_event_data,src/pretalx/event/domain/event.py,source.cfp.default_type,P1: là 1 trong source.submission_types → thay default của event,-,không có biên số – chỉ phân hoạch
 U002,copy_event_data,src/pretalx/event/domain/event.py,source.mail_templates.is_auto_created,P1: False (copy); P2: True (không copy),-,không có biên số – chỉ phân hoạch
 U211,apply_date_edit,src/pretalx/event/domain/event.py,wip_schedule có talk start not null,P1: có ≥1 talk đã xếp lịch; P2: không có,-,"số talk đã xếp: 0, 1"
-U211,apply_date_edit,src/pretalx/event/domain/event.py,start_delta (date_from mới - cũ),P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
-U211,apply_date_edit,src/pretalx/event/domain/event.py,end_delta (date_to mới - cũ),P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
+U211,apply_date_edit,src/pretalx/event/domain/event.py,"Input [event, old_event] → start_delta (date_from mới - cũ)",P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
+U211,apply_date_edit,src/pretalx/event/domain/event.py,"Input [event, old_event] → end_delta (date_to mới - cũ)",P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
 U211,apply_date_edit,src/pretalx/event/domain/event.py,độ dài mới so với cũ,P1: ngắn hơn (shortened); P2: bằng; P3: dài hơn,-,"độ dài: cũ-1 ngày, cũ, cũ+1 ngày"
 U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,user.cached_teams,P1: rỗng; P2: có team thuộc organiser; P3: chỉ có team organiser khác,-,"số team: 0, 1, 2"
 U212,user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,filters (**kwargs),P1: không có filter; P2: filter khớp; P3: filter không khớp,P4: tên field không tồn tại → AttributeError,không có biên số – chỉ phân hoạch
@@ -44,7 +44,7 @@ U165,custom_domain_points_to_site,src/pretalx/event/validators/event.py,settings
 U165,custom_domain_points_to_site,src/pretalx/event/validators/event.py,custom_resolution,"P1: None (tự resolve); P2: tuple (canonical, ips) truyền sẵn",P3: resolve custom host lỗi OSError,không có biên số – chỉ phân hoạch
 U165,custom_domain_points_to_site,src/pretalx/event/validators/event.py,_resolve_host(SITE_HOST),P1: thành công,"P2: OSError → log warning, True",không có biên số – chỉ phân hoạch
 U165,custom_domain_points_to_site,src/pretalx/event/validators/event.py,so khớp,P1: canonical bằng nhau; P2: ips giao nhau ≠ ∅; P3: không khớp gì,-,"|custom_ips ∩ site_ips|: 0, 1"
-U024,check_access_permissions,src/pretalx/event/validators/organiser.py,teams có member (member_count>0),P1: ≥1 team có member; P2: team 0 member (bị bỏ qua),-,"member_count: 0, 1"
+U024,check_access_permissions,src/pretalx/event/validators/organiser.py,"Input [organiser, exclude_team] → teams có member (member_count>0)",P1: ≥1 team có member; P2: team 0 member (bị bỏ qua),-,"member_count: 0, 1"
 U024,check_access_permissions,src/pretalx/event/validators/organiser.py,exclude_team,P1: None; P2: một team của organiser,-,không có biên số – chỉ phân hoạch
 U024,check_access_permissions,src/pretalx/event/validators/organiser.py,team can_change_teams,P1: có ≥1,P2: không có → ValidationError,"số team: 0, 1"
 U024,check_access_permissions,src/pretalx/event/validators/organiser.py,team can_create_events,P1: có; P2: không có → warning no_can_create_events,-,"0, 1"
@@ -53,7 +53,7 @@ U024,check_access_permissions,src/pretalx/event/validators/organiser.py,organise
 U240,build_session_mail_task_data,src/pretalx/mail/domain/compose.py,recipient_contexts,P1: rỗng; P2: ctx chỉ có speaker; P3: ctx có speaker+submission; P4: có speaker+submission+slot,P5: ctx thiếu 'speaker' → KeyError,"số phần tử: 0, 1, 2"
 U240,build_session_mail_task_data,src/pretalx/mail/domain/compose.py,submission / slot,P1: None/falsy (bỏ qua); P2: đối tượng có pk,-,không có biên số – chỉ phân hoạch
 U240,build_session_mail_task_data,src/pretalx/mail/domain/compose.py,skip_queue,P1: False (mặc định); P2: True,-,không có biên số – chỉ phân hoạch
-U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,identifier trong cache,P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
+U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,"Input [self, placeholder] → identifier trong cache",P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
 U241,MailContext.render_placeholder,src/pretalx/mail/domain/context.py,kết quả placeholder.render,P1: trả giá trị,P2: ném FieldFetchBlocked/DatabaseError (propagate nguyên); P3: ném Exception khác (bọc MailPlaceholderError),không có biên số – chỉ phân hoạch
 U018,get_mail_context,src/pretalx/mail/domain/context.py,safe_extra_context,P1: None/{}; P2: dict giá trị SafeString/số; P3: có UrlString (được chuyển thành mark_safe(value.full())),P4: giá trị str thường → TypeError (qua _validate_safe_extra_context),không có biên số – chỉ phân hoạch
 U018,get_mail_context,src/pretalx/mail/domain/context.py,kwargs,P1: giá trị None bị loại; P2: giá trị khác None,-,không có biên số – chỉ phân hoạch
@@ -75,12 +75,12 @@ U077,save_draft,src/pretalx/mail/domain/queue.py,mail.to (sau gán),P1: rỗng; 
 U077,save_draft,src/pretalx/mail/domain/queue.py,attachments,P1: None; P2: list,-,không có biên số – chỉ phân hoạch
 U077,save_draft,src/pretalx/mail/domain/queue.py,submissions,P1: None/[]; P2: list submission,-,không có biên số – chỉ phân hoạch
 U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,recipients,P1: rỗng; P2: entry có speaker_id; P3: entry chỉ có user_id; P4: entry có submission_id/slot_id,P5: entry không có speaker_id lẫn user_id → KeyError,"số entry: 0, 1, 2"
-U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,speaker tìm được,P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua,-,không có biên số – chỉ phân hoạch
+U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,"Input [template, recipients, progress] → speaker tìm được",P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua,-,không có biên số – chỉ phân hoạch
 U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,submission_id/slot_id,P1: hợp lệ; P2: không thuộc event → None trong context,-,không có biên số – chỉ phân hoạch
 U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,render_template_to_mail,P1: thành công,P2: SendMailException → render_failures+1,"render_failures: 0, 1"
 U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,"trùng (speaker, subject, text)","P1: không trùng; P2: trùng → gộp, nối submissions",-,không có biên số – chỉ phân hoạch
 U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,progress,P1: None; P2: callable,-,không có biên số – chỉ phân hoạch
-U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,locale,P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale),-,không có biên số – chỉ phân hoạch
+U012,bulk_create_drafts,src/pretalx/mail/domain/queue.py,"Input [template, recipients, progress] → locale",P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale),-,không có biên số – chỉ phân hoạch
 U189,assert_rendered,src/pretalx/mail/domain/render.py,subject,P1: FormattedString; P2: SafeString,P3: str thường; P4: None,không có biên số – chỉ phân hoạch
 U189,assert_rendered,src/pretalx/mail/domain/render.py,text,P1: FormattedString/SafeString,P2: str/None,không có biên số – chỉ phân hoạch
 U189,assert_rendered,src/pretalx/mail/domain/render.py,text_html,P1: None; P2: FormattedString/SafeString,P3: str thường,không có biên số – chỉ phân hoạch
@@ -115,7 +115,7 @@ U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,cle
 U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,tổ hợp người nhận,P1: ít nhất một trong has_filters/submissions/speakers,P2: cả ba rỗng → ValidationError,không có biên số – chỉ phân hoạch
 U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,event.current_schedule,"P1: None; P2: có, submission có slot visible; P3: có nhưng không slot visible",-,"số slot: 0, 1, 2"
 U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,managed_recipients,P1: None/khác; P2: 'exclude' (giữ speaker có user_id); P3: 'only' (giữ speaker không user_id),-,không có biên số – chỉ phân hoạch
-U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,speaker.effective_email,P1: có; P2: không → unreachable_recipients (không trùng),-,không có biên số – chỉ phân hoạch
+U013,WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,Input [self] → speaker.effective_email,P1: có; P2: không → unreachable_recipients (không trùng),-,không có biên số – chỉ phân hoạch
 U285,MailSettingsForm.__init__,src/pretalx/mail/interfaces/forms/config.py,fields['smtp_password'].initial,P1: None/'' ; P2: mật khẩu đã lưu,-,không có biên số – chỉ phân hoạch
 U079,MailSettingsForm.clean,src/pretalx/mail/interfaces/forms/config.py,smtp_password,P1: == '*'*24 (placeholder) → lấy stored; P2: rỗng + có username → lấy stored; P3: rỗng + không username → giữ rỗng; P4: mật khẩu mới,-,"len placeholder: 23, 24, 25 ký tự '*'"
 U079,MailSettingsForm.clean,src/pretalx/mail/interfaces/forms/config.py,smtp_use_custom,P1: False → return sớm; P2: True,-,không có biên số – chỉ phân hoạch
@@ -125,7 +125,7 @@ U079,MailSettingsForm.clean,src/pretalx/mail/interfaces/forms/config.py,smtp_use
 U097,MailDetailForm.save,src/pretalx/mail/interfaces/forms/queued_mail.py,changed_data chứa 'text',P1: có → text_html=None; P2: không,-,không có biên số – chỉ phân hoạch
 U097,MailDetailForm.save,src/pretalx/mail/interfaces/forms/queued_mail.py,changed_data chứa 'to',P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 U097,MailDetailForm.save,src/pretalx/mail/interfaces/forms/queued_mail.py,địa chỉ trong 'to',P1: rỗng; P2: khớp speaker của event (chuyển vào to_speakers); P3: không khớp (giữ trong to); P4: trùng/hoa-thường/khoảng trắng,-,"số địa chỉ: 0, 1, 2"
-U244,MailTemplateForm.__init__,src/pretalx/mail/interfaces/forms/template.py,event (kwargs hoặc self.event),P1: truyền qua kwargs; P2: có sẵn self.event (lớp con),P3: không có → TypeError,không có biên số – chỉ phân hoạch
+U244,MailTemplateForm.__init__,src/pretalx/mail/interfaces/forms/template.py,Input [self] → event (kwargs hoặc self.event),P1: truyền qua kwargs; P2: có sẵn self.event (lớp con),P3: không có → TypeError,không có biên số – chỉ phân hoạch
 U244,MailTemplateForm.__init__,src/pretalx/mail/interfaces/forms/template.py,instance.event_id,P1: None (template mới) → gán event; P2: đã có,-,không có biên số – chỉ phân hoạch
 U355,expire_stale_mails_periodic,src/pretalx/mail/receivers.py,expire_stale_queued_mails() trả count,P1: 0; P2: >0,-,"count: 0, 1, 2"
 U245,task_create_mails_for_template,src/pretalx/mail/tasks.py,template_id,P1: tồn tại,P2: không tồn tại → MailTemplate.DoesNotExist,không có biên số – chỉ phân hoạch

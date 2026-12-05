@@ -55,7 +55,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L17→L18 (Đúng) | U398-WB-02 |
-| 2 | L17→L19 (Sai) | U398-WB-01, U398-WB-03 |
+| 2 | L17→L19 (Sai) | U398-WB-03, U398-WB-01 |
 | 3 | L19→L20 (Đúng) | U398-WB-01 |
 | 4 | L19→L21 (Sai) | U398-WB-03 |
 

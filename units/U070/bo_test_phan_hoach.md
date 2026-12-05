@@ -7,10 +7,10 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| value = cleaned_data[name] | P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại | - | không có biên số – chỉ phân hoạch |
+| Input [self] → value = cleaned_data[name] | P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại | - | không có biên số – chỉ phân hoạch |
 | file cũ trong settings | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 | default_storage.delete | P1: thành công | P2: raise OSError | không có biên số – chỉ phân hoạch |
-| field có trong self.fields | P1: có; P2: không (field None) | - | không có biên số – chỉ phân hoạch |
+| Input [self] → field có trong self.fields | P1: có; P2: không (field None) | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

@@ -1,8 +1,8 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.ready(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.successful(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.result (id CachedFile),P1: UUID của CachedFile có file & đúng session,P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,"Input [self, request, async_id] → result.ready()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,"Input [self, request, async_id] → result.successful()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,"Input [self, request, async_id] → result.result (id CachedFile)",P1: UUID của CachedFile có file & đúng session,P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session,không có biên số – chỉ phân hoạch
 AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,Header HX-Request,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

@@ -10,7 +10,7 @@
 | type(activitylog.content_object) | P1: Submission; P2: SubmissionComment; P3: Review; P4: Question; P5: AnswerOption; P6: Answer; P7: CfP; P8: MailTemplate; P9: QueuedMail; P10: SpeakerProfile; P11: Event; P12: model khác có urls/orga_urls và __str__ riêng | P13: None hoặc model không có __str__ riêng/không có urls → ('','','') | không có biên số – chỉ phân hoạch |
 | submission.state | P1: accepted/confirmed → 'Session'; P2: trạng thái khác → 'Proposal' | - | không có biên số – chỉ phân hoạch |
 | Answer.submission | P1: có → url submission; P2: None → url question | - | không có biên số – chỉ phân hoạch |
-| link_text | P1: khác rỗng → escape; P2: rỗng → dùng url | - | không có biên số – chỉ phân hoạch |
+| Input [activitylog] → link_text | P1: khác rỗng → escape; P2: rỗng → dùng url | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

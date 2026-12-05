@@ -1,6 +1,6 @@
 # U369 · `CfPTextDetail.form_valid`
 
-**C2 = N/A** (coverage.py không ghi nhận nhánh nào). Thay bằng bảng điều kiện: 1/2 kết quả đã phủ.
+**C2 = N/A** (coverage.py không ghi nhận nhánh nào). Thay bằng bảng điều kiện: 2/2 kết quả đã phủ.
 
 | Mục | Giá trị |
 |---|---|
@@ -9,7 +9,7 @@
 | CFG | N = 4 nút, E = 2 cạnh |
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (đồ thị có P = 2 thành phần rời: E − N + 2P = 2) |
 | Nhánh C2 | N/A |
-| Số test case | 1 |
+| Số test case | 2 |
 | File test | [`test_U369_CfPTextDetail_form_valid.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U369_CfPTextDetail_form_valid.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
@@ -61,17 +61,19 @@ Lý do không có nhánh: cấu hình coverage của dự án loại trừ các 
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `self.sform.is_valid()` (L159) | if | Đúng: U369-WB-01 | Sai: **chưa phủ** |
+| 1 | `self.sform.is_valid()` (L159) | if | Đúng: U369-WB-01 | Sai: U369-WB-02 |
 
 ## 4. Test case
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Điều kiện phủ | Thực tế |
 |---|---|---|---|---|
 | U369-WB-01 | Kịch bản dựng trong test: cfp text detail form valid | assert result == "super-result"; assert recorded["sform_save"] == [True]; assert recorded["super"] == ["main-form"]; … (+2 assert) | self.sform.is_valid() = Đúng | Pass |
+| U369-WB-02 | Kịch bản dựng trong test: cfp text detail form valid invalid sform | assert result == "invalid-response"; assert recorded["invalid"] == ["main-form"]; assert len(recorded["error"]) == 1 | self.sform.is_valid() = Sai | Pass |
 
 Test tương ứng (pytest node id):
 
 - U369-WB-01: `Unit/bo_test_c2/test_U369_CfPTextDetail_form_valid.py::test_cfp_text_detail_form_valid`
+- U369-WB-02: `Unit/bo_test_c2/test_U369_CfPTextDetail_form_valid.py::test_cfp_text_detail_form_valid_invalid_sform`
 
 ## 5. Chạy lại
 

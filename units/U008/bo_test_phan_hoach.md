@@ -7,13 +7,13 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| created (form.instance._state.adding) | C1: True (tạo mới); C0: False (sửa) | - | không có biên số – chỉ phân hoạch |
+| Input [self, form] → created (form.instance._state.adding) | C1: True (tạo mới); C0: False (sửa) | - | không có biên số – chỉ phân hoạch |
 | new_speaker_form | F0: None (khi sửa); F1: hợp lệ có speaker data; F2: hợp lệ không có speaker data | F3: không hợp lệ (vd email sai) | không có biên số – chỉ phân hoạch |
 | _questions_form.is_valid() | Q1: True | Q2: False | không có biên số – chỉ phân hoạch |
 | _formset (chỉ khi sửa) | R0: None (resources tắt); R1: hợp lệ | R2: không hợp lệ | không có biên số – chỉ phân hoạch |
 | create_submission(...) | X1: thành công | X2: ném SubmissionError | không có biên số – chỉ phân hoạch |
 | form.scheduling_kwargs() | K0: None; K1: dict (room/start) | - | không có biên số – chỉ phân hoạch |
-| speaker_form.add_speaker_to(...) | A1: thành công | A2: ném SendMailException | không có biên số – chỉ phân hoạch |
+| Input [self, form] → speaker_form.add_speaker_to(...) | A1: thành công | A2: ném SendMailException | không có biên số – chỉ phân hoạch |
 | thay đổi khi sửa (form/questions/formset has_changed) | H1: có ít nhất 1 thay đổi → log; H0: không đổi → không log | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

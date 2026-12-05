@@ -7,11 +7,11 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| talk (wip slot theo pk) | K1: tồn tại | K2: không tồn tại (None) | không có biên số – chỉ phân hoạch |
+| Input [self, request, event, pk] → talk (wip slot theo pk) | K1: tồn tại | K2: không tồn tại (None) | không có biên số – chỉ phân hoạch |
 | data['start'] | S1: ISO hợp lệ → move; S2: thiếu/rỗng → unschedule | S3: chuỗi sai định dạng | không có biên số – chỉ phân hoạch |
 | data['room'] / talk.room | R1: room visible (từ data hoặc talk.room) | R2: không có room (data và talk.room đều None); R3: room hidden | không có biên số – chỉ phân hoạch |
 | data['end'] / data['duration'] | D1: end ISO; D2: duration số; D3: cả hai thiếu | D4: duration không phải số | không có biên số – chỉ phân hoạch |
-| talk.submission | B1: None (break) ; B2: có submission | - | không có biên số – chỉ phân hoạch |
+| Input [self, request, event, pk] → talk.submission | B1: None (break) ; B2: có submission | - | không có biên số – chỉ phân hoạch |
 | data['title'] (với break) | L1: chuỗi khác rỗng → cập nhật description; L2: ''/thiếu → giữ nguyên | - | không có biên số – chỉ phân hoạch |
 | event.cfp.request_availabilities | V1: True; V2: False | - | không có biên số – chỉ phân hoạch |
 

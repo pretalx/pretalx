@@ -90,7 +90,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L71→L72 (Đúng) | U157-WB-04 |
-| 2 | L71→L74 (Sai) | U157-WB-03, U157-WB-02, U157-WB-01 |
+| 2 | L71→L74 (Sai) | U157-WB-02, U157-WB-03, U157-WB-01 |
 | 3 | L78→L79 (Đúng) | U157-WB-03, U157-WB-01 |
 | 4 | L78→L83 (Sai) | U157-WB-02 |
 | 5 | L80→L81 (Đúng) | U157-WB-03 |

@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | self.celery_args | P1: tuple độ dài 2 (cargs, ckwargs) | P2: None/rỗng → ''; P3: độ dài !=2 → '' | len: 1, 2, 3 |
-| cargs | P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên | P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự) | không có biên số – chỉ phân hoạch |
+| Input [self] → cargs | P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên | P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự) | không có biên số – chỉ phân hoạch |
 | ckwargs | P1: dict khác rỗng → in 'Task kwargs'; P2: rỗng/None → bỏ | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

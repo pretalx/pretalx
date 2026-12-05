@@ -13,7 +13,7 @@
 | tổ hợp người nhận | P1: ít nhất một trong has_filters/submissions/speakers | P2: cả ba rỗng → ValidationError | không có biên số – chỉ phân hoạch |
 | event.current_schedule | P1: None; P2: có, submission có slot visible; P3: có nhưng không slot visible | - | số slot: 0, 1, 2 |
 | managed_recipients | P1: None/khác; P2: 'exclude' (giữ speaker có user_id); P3: 'only' (giữ speaker không user_id) | - | không có biên số – chỉ phân hoạch |
-| speaker.effective_email | P1: có; P2: không → unreachable_recipients (không trùng) | - | không có biên số – chỉ phân hoạch |
+| Input [self] → speaker.effective_email | P1: có; P2: không → unreachable_recipients (không trùng) | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

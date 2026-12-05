@@ -1,9 +1,9 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 update_review_phase,src/pretalx/submission/domain/review.py,event.active_review_phase,"P1: None; P2: có, now trong cửa sổ; P3: có, now ngoài cửa sổ",-,không có biên số – chỉ phân hoạch
-update_review_phase,src/pretalx/submission/domain/review.py,phase.start,P1: None; P2: <= now,P3: > now,"now=T: start=T-1s, T, T+1s"
-update_review_phase,src/pretalx/submission/domain/review.py,phase.end,P1: None; P2: >= now,P3: < now,"now=T: end=T-1s, T, T+1s"
-update_review_phase,src/pretalx/submission/domain/review.py,phase kế tiếp trong review_phases,P1: có phase khớp; P2: không có,-,không có biên số – chỉ phân hoạch
+update_review_phase,src/pretalx/submission/domain/review.py,Input [event] → phase.start,P1: None; P2: <= now,P3: > now,"now=T: start=T-1s, T, T+1s"
+update_review_phase,src/pretalx/submission/domain/review.py,Input [event] → phase.end,P1: None; P2: >= now,P3: < now,"now=T: end=T-1s, T, T+1s"
+update_review_phase,src/pretalx/submission/domain/review.py,Input [event] → phase kế tiếp trong review_phases,P1: có phase khớp; P2: không có,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | new_state so với submission.state | P1: khác state hiện tại; P2: None | P3: bằng state hiện tại | không có biên số – chỉ phân hoạch |
-| previous pending_state / new_state thuộc accepted_states | P1: một trong hai thuộc accepted/confirmed; P2: không cái nào | - | không có biên số – chỉ phân hoạch |
+| Input [submission, new_state] → previous pending_state / new_state thuộc accepted_states | P1: một trong hai thuộc accepted/confirmed; P2: không cái nào | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

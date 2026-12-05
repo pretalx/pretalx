@@ -1,9 +1,9 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,skip_logging,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,_has_super (lớp cha có form_valid),P1: có; P2: không -> _save_form,-,không có biên số – chỉ phân hoạch
+FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,"Input [self, form, skip_logging] → _has_super (lớp cha có form_valid)",P1: có; P2: không -> _save_form,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,self.object,"P1: None; P2: đã tồn tại, có get_instance_data, _state.adding=False; P3: _state.adding=True; P4: không có get_instance_data",-,không có biên số – chỉ phân hoạch
-FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,action / permission_action,P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,-,không có biên số – chỉ phân hoạch
+FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,"Input [self, form, skip_logging] → action / permission_action",P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,form.has_changed(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,object.log_action,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 

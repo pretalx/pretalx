@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | model | P1: một trong 'Answer','Cachedfile','Event','Profilepicture','Resource','Speakerinformation','Submission','User' | P2: tên khác/sai hoa thường → return | không có biên số – chỉ phân hoạch |
-| instance theo pk | P1: tồn tại và file.path == path → giữ file; P2: tồn tại nhưng file khác/không có field; P3: không tồn tại | - | không có biên số – chỉ phân hoạch |
+| Input [model, pk, field, path] → instance theo pk | P1: tồn tại và file.path == path → giữ file; P2: tồn tại nhưng file khác/không có field; P3: không tồn tại | - | không có biên số – chỉ phân hoạch |
 | đường dẫn path trên đĩa | P1: tồn tại → xoá | P2: không tồn tại → không làm gì | không có biên số – chỉ phân hoạch |
 | default_storage.delete | P1: thành công | P2: OSError → log | không có biên số – chỉ phân hoạch |
 

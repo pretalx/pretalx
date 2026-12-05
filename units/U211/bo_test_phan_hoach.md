@@ -8,8 +8,8 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | wip_schedule có talk start not null | P1: có ≥1 talk đã xếp lịch; P2: không có | - | số talk đã xếp: 0, 1 |
-| start_delta (date_from mới - cũ) | P1: 0; P2: ≠0 | - | -1 ngày, 0, +1 ngày |
-| end_delta (date_to mới - cũ) | P1: 0; P2: ≠0 | - | -1 ngày, 0, +1 ngày |
+| Input [event, old_event] → start_delta (date_from mới - cũ) | P1: 0; P2: ≠0 | - | -1 ngày, 0, +1 ngày |
+| Input [event, old_event] → end_delta (date_to mới - cũ) | P1: 0; P2: ≠0 | - | -1 ngày, 0, +1 ngày |
 | độ dài mới so với cũ | P1: ngắn hơn (shortened); P2: bằng; P3: dài hơn | - | độ dài: cũ-1 ngày, cũ, cũ+1 ngày |
 
 ## 2. Bảng Test Case Phân hoạch

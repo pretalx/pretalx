@@ -96,12 +96,12 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L295→L296 (khớp) | U060-WB-03 |
-| 2 | L295→L297 (không khớp) | U060-WB-05, U060-WB-04, U060-WB-01, U060-WB-02 |
+| 2 | L295→L297 (không khớp) | U060-WB-05, U060-WB-02, U060-WB-01, U060-WB-04 |
 | 3 | L297→L298 (khớp) | U060-WB-05 |
-| 4 | L297→L299 (không khớp) | U060-WB-04, U060-WB-01, U060-WB-02 |
+| 4 | L297→L299 (không khớp) | U060-WB-02, U060-WB-01, U060-WB-04 |
 | 5 | L299→L300 (khớp) | U060-WB-04 |
-| 6 | L299→L301 (không khớp) | U060-WB-01, U060-WB-02 |
-| 7 | L315→L316 (Đúng) | U060-WB-03, U060-WB-05, U060-WB-04, U060-WB-01 |
+| 6 | L299→L301 (không khớp) | U060-WB-02, U060-WB-01 |
+| 7 | L315→L316 (Đúng) | U060-WB-05, U060-WB-01, U060-WB-04, U060-WB-03 |
 | 8 | L315→thoát hàm (Sai) | U060-WB-02 |
 
 ## 4. Test case

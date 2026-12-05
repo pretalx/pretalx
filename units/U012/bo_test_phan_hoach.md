@@ -8,12 +8,12 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | recipients | P1: rỗng; P2: entry có speaker_id; P3: entry chỉ có user_id; P4: entry có submission_id/slot_id | P5: entry không có speaker_id lẫn user_id → KeyError | số entry: 0, 1, 2 |
-| speaker tìm được | P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua | - | không có biên số – chỉ phân hoạch |
+| Input [template, recipients, progress] → speaker tìm được | P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua | - | không có biên số – chỉ phân hoạch |
 | submission_id/slot_id | P1: hợp lệ; P2: không thuộc event → None trong context | - | không có biên số – chỉ phân hoạch |
 | render_template_to_mail | P1: thành công | P2: SendMailException → render_failures+1 | render_failures: 0, 1 |
 | trùng (speaker, subject, text) | P1: không trùng; P2: trùng → gộp, nối submissions | - | không có biên số – chỉ phân hoạch |
 | progress | P1: None; P2: callable | - | không có biên số – chỉ phân hoạch |
-| locale | P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale) | - | không có biên số – chỉ phân hoạch |
+| Input [template, recipients, progress] → locale | P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale) | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

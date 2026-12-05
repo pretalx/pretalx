@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| event (kwargs hoặc self.event) | P1: truyền qua kwargs; P2: có sẵn self.event (lớp con) | P3: không có → TypeError | không có biên số – chỉ phân hoạch |
+| Input [self] → event (kwargs hoặc self.event) | P1: truyền qua kwargs; P2: có sẵn self.event (lớp con) | P3: không có → TypeError | không có biên số – chỉ phân hoạch |
 | instance.event_id | P1: None (template mới) → gán event; P2: đã có | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

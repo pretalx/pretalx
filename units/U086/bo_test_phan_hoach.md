@@ -9,7 +9,7 @@
 |---|---|---|---|
 | self.event / user | P1: có event và user đăng nhập | P2: event None; P3: anonymous | không có biên số – chỉ phân hoạch |
 | visible_submissions | P1: submission review thuộc tập được xem; P2: không thuộc |  | không có biên số – chỉ phân hoạch |
-| expand (chuỗi) | P1: rỗng; P2: phần tử bắt đầu 'submission' (sau strip); P3: scores.category; P4: submission.speakers; P5: submission.track/submission_type/user; P6: submission.tags/assigned_reviewers |  | không có biên số – chỉ phân hoạch |
+| Input [self] → expand (chuỗi) | P1: rỗng; P2: phần tử bắt đầu 'submission' (sau strip); P3: scores.category; P4: submission.speakers; P5: submission.track/submission_type/user; P6: submission.tags/assigned_reviewers |  | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

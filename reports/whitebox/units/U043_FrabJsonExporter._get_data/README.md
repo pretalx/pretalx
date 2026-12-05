@@ -1,6 +1,6 @@
 # U043 · `FrabJsonExporter._get_data`
 
-**C2 = N/A** (coverage.py không ghi nhận nhánh nào). Thay bằng bảng điều kiện: 29/30 kết quả đã phủ.
+**C2 = N/A** (coverage.py không ghi nhận nhánh nào). Thay bằng bảng điều kiện: 30/30 kết quả đã phủ.
 
 | Mục | Giá trị |
 |---|---|
@@ -9,7 +9,7 @@
 | CFG | N = 3 nút, E = 2 cạnh |
 | V(G) = số quyết định + 1 | 0 + 1 = 1 (= E − N + 2 = 2 − 3 + 2) |
 | Nhánh C2 | N/A |
-| Số test case | 1 |
+| Số test case | 2 |
 | File test | [`test_U043_FrabJsonExporter__get_data.py`](../../../../kiemthu_tests/Unit/bo_test_c2/test_U043_FrabJsonExporter__get_data.py) |
 | Chạy lại | `.\chay_test.ps1` (trong thư mục này) |
 
@@ -152,31 +152,33 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `str(room.description)` (L219) | toán hạng or | Đúng: U043-WB-01 | Sai: U043-WB-01 |
-| 2 | `for room in self.export_rooms` (L222) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
-| 3 | `for track in self.event.tracks.all()` (L226) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
-| 4 | `talk.submission.image` (L242) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-01 |
-| 5 | `talk.submission.track` (L256) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-01 |
-| 6 | `person.profile_picture_id` (L273) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-01 |
-| 7 | `self.event.cfp.request_avatar` (L274) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: **chưa phủ** |
-| 8 | `for person in talk.submission.sorted_speakers` (L282) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
-| 9 | `for resource in talk.submission.public_resources` (L290) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 1 | `str(room.description)` (L219) | toán hạng or | Đúng: U043-WB-02, U043-WB-01 | Sai: U043-WB-01 |
+| 2 | `for room in self.export_rooms` (L222) | vòng lặp for | lặp: U043-WB-02, U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
+| 3 | `for track in self.event.tracks.all()` (L226) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
+| 4 | `talk.submission.image` (L242) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-02, U043-WB-01 |
+| 5 | `talk.submission.track` (L256) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-02, U043-WB-01 |
+| 6 | `person.profile_picture_id` (L273) | biểu thức ba ngôi | Đúng: U043-WB-02, U043-WB-01 | Sai: U043-WB-01 |
+| 7 | `self.event.cfp.request_avatar` (L274) | biểu thức ba ngôi | Đúng: U043-WB-01 | Sai: U043-WB-02 |
+| 8 | `for person in talk.submission.sorted_speakers` (L282) | vòng lặp for | lặp: U043-WB-02, U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
+| 9 | `for resource in talk.submission.public_resources` (L290) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
 | 10 | `resource.link` (L291) | lọc comprehension | Đúng: U043-WB-01 | Sai: U043-WB-01 |
-| 11 | `for resource in talk.submission.public_resources` (L301) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 11 | `for resource in talk.submission.public_resources` (L301) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
 | 12 | `resource.link` (L302) | lọc comprehension | Đúng: U043-WB-01 | Sai: U043-WB-01 |
-| 13 | `for talk in room["talks"]` (L305) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
-| 14 | `for room in day["rooms"]` (L307) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
-| 15 | `for day in self.data` (L310) | vòng lặp for | lặp: U043-WB-01 | thoát: U043-WB-01 |
+| 13 | `for talk in room["talks"]` (L305) | vòng lặp for | lặp: U043-WB-02, U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
+| 14 | `for room in day["rooms"]` (L307) | vòng lặp for | lặp: U043-WB-02, U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
+| 15 | `for day in self.data` (L310) | vòng lặp for | lặp: U043-WB-02, U043-WB-01 | thoát: U043-WB-02, U043-WB-01 |
 
 ## 4. Test case
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Điều kiện phủ | Thực tế |
 |---|---|---|---|---|
 | U043-WB-01 | Kịch bản dựng trong test: frab json exporter get data builds full structure | assert result["version"] == "1.2"; assert result["url"] == "https://example.com/schedule/"; assert result["base_url"] == "https://example.com"; … (+15 assert) | str(room.description) = Sai; str(room.description) = Đúng; for room in self.export_rooms = lặp; for room in self.export_rooms = thoát; for track in self.event.tracks.all() = lặp; for track in self.event.tracks.all() = thoát; talk.submission.image = Sai; talk.submission.image = Đúng; talk.submission.track = Sai; talk.submission.track = Đúng; person.profile_picture_id = Sai; person.profile_picture_id = Đúng; self.event.cfp.request_avatar = Đúng; for person in talk.submission.sorted_speakers = lặp; for person in talk.submission.sorted_speakers = thoát; for resource in talk.submission.public_resources = lặp; for resource in talk.submission.public_resources = thoát; resource.link = Sai; resource.link = Đúng; for resource in talk.submission.public_resources = lặp; for resource in talk.submission.public_resources = thoát; resource.link = Sai; resource.link = Đúng; for talk in room["talks"] = lặp; for talk in room["talks"] = thoát; for room in day["rooms"] = lặp; for room in day["rooms"] = thoát; for day in self.data = lặp; for day in self.data = thoát | Pass |
+| U043-WB-02 | Kịch bản dựng trong test: frab json exporter get data hides avatar when request avatar disabled | assert person_json["avatar"] is None | str(room.description) = Đúng; for room in self.export_rooms = lặp; for room in self.export_rooms = thoát; for track in self.event.tracks.all() = thoát; talk.submission.image = Sai; talk.submission.track = Sai; person.profile_picture_id = Đúng; self.event.cfp.request_avatar = Sai; for person in talk.submission.sorted_speakers = lặp; for person in talk.submission.sorted_speakers = thoát; for resource in talk.submission.public_resources = thoát; for resource in talk.submission.public_resources = thoát; for talk in room["talks"] = lặp; for talk in room["talks"] = thoát; for room in day["rooms"] = lặp; for room in day["rooms"] = thoát; for day in self.data = lặp; for day in self.data = thoát | Pass |
 
 Test tương ứng (pytest node id):
 
 - U043-WB-01: `Unit/bo_test_c2/test_U043_FrabJsonExporter__get_data.py::test_frab_json_exporter_get_data_builds_full_structure`
+- U043-WB-02: `Unit/bo_test_c2/test_U043_FrabJsonExporter__get_data.py::test_frab_json_exporter_get_data_hides_avatar_when_request_avatar_disabled`
 
 ## 5. Chạy lại
 

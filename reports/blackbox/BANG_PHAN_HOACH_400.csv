@@ -1,15 +1,15 @@
 ﻿Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,instance,P1: có profile có user; P2: profile managed (user None); P3: None,-,không có biên số – chỉ phân hoạch
+SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,"Input [self, event, name, with_email, essential_only, is_orga] → instance",P1: có profile có user; P2: profile managed (user None); P3: None,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,with_email & essential_only,"P1: with_email True, essential_only False, có instance → hiện email; P2: điều kiện khác → bỏ email",-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,is_orga & số named_locales,"P1: is_orga, >1 locale → hiện locale; P2: còn lại → bỏ locale",-,"số locale: 1, 2"
-SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,fallback locale (user.locale thuộc event.locales),P1: thuộc; P2: không thuộc → event.locale,-,không có biên số – chỉ phân hoạch
+SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,"Input [self, event, name, with_email, essential_only, is_orga] → fallback locale (user.locale thuộc event.locales)",P1: thuộc; P2: không thuộc → event.locale,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,tên khởi tạo,P1: instance.name; P2: tham số name; P3: user.name,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,field_configuration,P1: có → reorder; P2: không → nhãn từ cfp_field_label,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,gợi ý biography,P1: có profile khác có bio & đủ điều kiện → BiographyWidget; P2: không,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,is_orga với internal_notes,P1: True giữ; P2: False xóa,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,bound & lỗi availabilities,P1: lỗi availabilities → data['availabilities'] reset initial; P2: không,-,không có biên số – chỉ phân hoạch
 SpeakerProfileForm.__init__,src/pretalx/person/interfaces/forms/profile.py,read_only,P1: True (name disabled); P2: False,-,không có biên số – chỉ phân hoạch
-copy_event_data,src/pretalx/event/domain/event.py,delta = event.date_from - source.date_from,P1: delta = 0; P2: delta > 0; P3: delta < 0,-,"delta: -1 ngày, 0, +1 ngày, nom +30 ngày"
+copy_event_data,src/pretalx/event/domain/event.py,event.date_from & source.date_from (chênh lệch ngày),P1: delta = 0; P2: delta > 0; P3: delta < 0,-,"delta: -1 ngày, 0, +1 ngày, nom +30 ngày"
 copy_event_data,src/pretalx/event/domain/event.py,skip_attributes,P1: None/[] (copy đủ 14 thuộc tính); P2: list chứa tên thuộc tính hợp lệ; P3: list chứa tên không thuộc danh sách (bị bỏ qua),-,không có biên số – chỉ phân hoạch
 copy_event_data,src/pretalx/event/domain/event.py,teams,P1: () rỗng; P2: team có limit_tracks thuộc source; P3: team có limit_tracks không thuộc source,-,"số team: 0, 1, 2"
 copy_event_data,src/pretalx/event/domain/event.py,event.rooms,P1: event chưa có room → copy room visible + availability dời delta; P2: event đã có room → không copy,-,không có biên số – chỉ phân hoạch
@@ -18,10 +18,10 @@ copy_event_data,src/pretalx/event/domain/event.py,source.settings (hierarkey),P1
 copy_event_data,src/pretalx/event/domain/event.py,review_phase.start/end,P1: None; P2: có giá trị (dời delta),-,"start: None, có giá trị"
 copy_event_data,src/pretalx/event/domain/event.py,source.cfp.default_type,P1: là 1 trong source.submission_types → thay default của event,-,không có biên số – chỉ phân hoạch
 copy_event_data,src/pretalx/event/domain/event.py,source.mail_templates.is_auto_created,P1: False (copy); P2: True (không copy),-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,instance,"P1: None/đang adding; P2: đã lưu, state accepted/confirmed; P3: đã lưu, state khác",-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,slot wip của instance (start not null),P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,"Input [self, event, anonymise] → instance","P1: None/đang adding; P2: đã lưu, state accepted/confirmed; P3: đã lưu, state khác",-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,"Input [self, event, anonymise] → slot wip của instance (start not null)",P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,anonymise,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,instance.anonymised (khi anonymise),P1: có dữ liệu; P2: None/{},-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,"Input [self, event, anonymise] → instance.anonymised (khi anonymise)",P1: có dữ liệu; P2: None/{},-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,event.tags tồn tại,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,feature flag present_multiple_times,P1: bật; P2: tắt,-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm.__init__,src/pretalx/submission/interfaces/forms/submission.py,event.has_active_tracks,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
@@ -40,7 +40,7 @@ _deserialize_changes,src/pretalx/schedule/domain/changes.py,serialized moved_tal
 _deserialize_changes,src/pretalx/schedule/domain/changes.py,room id trong moved,P1: room của event,P2: room event khác/không tồn tại,không có biên số – chỉ phân hoạch
 _deserialize_changes,src/pretalx/schedule/domain/changes.py,new_slot_id,P1: tồn tại; P2: None,P3: không tồn tại,không có biên số – chỉ phân hoạch
 _deserialize_changes,src/pretalx/schedule/domain/changes.py,old_start/new_start,P1: chuỗi ISO; P2: None/'',,không có biên số – chỉ phân hoạch
-ReviewTable.__init__,src/pretalx/orga/tables/submission.py,event / user (has_user),P1: event + user đã lưu -> has_user True,P2: event None; P3: user None; P4: user.pk None -> has_user False,không có biên số – chỉ phân hoạch
+ReviewTable.__init__,src/pretalx/orga/tables/submission.py,"Input [self, can_see_all_reviews, is_reviewer, can_view_speakers, can_accept_submissions, independent_categories, aggregate_method, request_user] → event / user (has_user)",P1: event + user đã lưu -> has_user True,P2: event None; P3: user None; P4: user.pk None -> has_user False,không có biên số – chỉ phân hoạch
 ReviewTable.__init__,src/pretalx/orga/tables/submission.py,aggregate_method,P1: None -> event.review_settings['aggregate_method'] (hoặc 'mean' nếu không có event); P2: 'median'; P3: 'mean',P4: giá trị khác ('foo') -> xử lý như mean,không có biên số – chỉ phân hoạch
 ReviewTable.__init__,src/pretalx/orga/tables/submission.py,can_see_all_reviews,P1: None -> get_can_see_all_reviews; P2: True; P3: False,-,không có biên số – chỉ phân hoạch
 ReviewTable.__init__,src/pretalx/orga/tables/submission.py,is_reviewer,P1: None -> có quyền submission.create_review HOẶC đã có Review trong event; P2: True; P3: False,-,không có biên số – chỉ phân hoạch
@@ -54,13 +54,13 @@ form_media,src/pretalx/common/templatetags/form_media.py,phần tử trong conte
 form_media,src/pretalx/common/templatetags/form_media.py,always_base,P1: False; P2: True → luôn thêm DEFAULT_FORM_MEDIA,-,không có biên số – chỉ phân hoạch
 form_media,src/pretalx/common/templatetags/form_media.py,table_media + table/filterset,"P1: False → bỏ; P2: True có filterset → FILTER_MEDIA; P3: True có table (configuration_form, exportable)",-,không có biên số – chỉ phân hoạch
 form_media,src/pretalx/common/templatetags/form_media.py,extra_js / extra_css,"P1: None/''; P2: chuỗi phân tách ','",-,"số mục: 0, 1, 2"
-SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,created (form.instance._state.adding),C1: True (tạo mới); C0: False (sửa),-,không có biên số – chỉ phân hoạch
+SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,"Input [self, form] → created (form.instance._state.adding)",C1: True (tạo mới); C0: False (sửa),-,không có biên số – chỉ phân hoạch
 SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,new_speaker_form,F0: None (khi sửa); F1: hợp lệ có speaker data; F2: hợp lệ không có speaker data,F3: không hợp lệ (vd email sai),không có biên số – chỉ phân hoạch
 SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,_questions_form.is_valid(),Q1: True,Q2: False,không có biên số – chỉ phân hoạch
 SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,_formset (chỉ khi sửa),R0: None (resources tắt); R1: hợp lệ,R2: không hợp lệ,không có biên số – chỉ phân hoạch
 SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,create_submission(...),X1: thành công,X2: ném SubmissionError,không có biên số – chỉ phân hoạch
 SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,form.scheduling_kwargs(),K0: None; K1: dict (room/start),-,không có biên số – chỉ phân hoạch
-SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,speaker_form.add_speaker_to(...),A1: thành công,A2: ném SendMailException,không có biên số – chỉ phân hoạch
+SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,"Input [self, form] → speaker_form.add_speaker_to(...)",A1: thành công,A2: ném SendMailException,không có biên số – chỉ phân hoạch
 SubmissionContent.form_valid,src/pretalx/orga/views/submission.py,thay đổi khi sửa (form/questions/formset has_changed),H1: có ít nhất 1 thay đổi → log; H0: không đổi → không log,-,không có biên số – chỉ phân hoạch
 SubmitWizard.dispatch,src/pretalx/cfp/views/wizard.py,GET access_code,P1: thiếu; P2: mã tồn tại & is_valid,P3: mã không tồn tại; P4: mã tồn tại nhưng không valid,không có biên số – chỉ phân hoạch
 SubmitWizard.dispatch,src/pretalx/cfp/views/wizard.py,cfp.is_open_without_access_code,P1: True,P2: False (và không có code hợp lệ) → redirect,không có biên số – chỉ phân hoạch
@@ -85,19 +85,19 @@ TableExportForm.__init__,src/pretalx/common/forms/exports.py,table (bảng live)
 TableExportForm.__init__,src/pretalx/common/forms/exports.py,'filters' in data (bound),P1: có (đến từ URL danh sách); P2: không,-,không có biên số – chỉ phân hoạch
 TableExportForm.__init__,src/pretalx/common/forms/exports.py,instance.pk,P1: None (mới); P2: có pk (export đã lưu),-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,recipients,P1: rỗng; P2: entry có speaker_id; P3: entry chỉ có user_id; P4: entry có submission_id/slot_id,P5: entry không có speaker_id lẫn user_id → KeyError,"số entry: 0, 1, 2"
-bulk_create_drafts,src/pretalx/mail/domain/queue.py,speaker tìm được,P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua,-,không có biên số – chỉ phân hoạch
+bulk_create_drafts,src/pretalx/mail/domain/queue.py,"Input [template, recipients, progress] → speaker tìm được",P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua,-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,submission_id/slot_id,P1: hợp lệ; P2: không thuộc event → None trong context,-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,render_template_to_mail,P1: thành công,P2: SendMailException → render_failures+1,"render_failures: 0, 1"
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,"trùng (speaker, subject, text)","P1: không trùng; P2: trùng → gộp, nối submissions",-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,progress,P1: None; P2: callable,-,không có biên số – chỉ phân hoạch
-bulk_create_drafts,src/pretalx/mail/domain/queue.py,locale,P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale),-,không có biên số – chỉ phân hoạch
+bulk_create_drafts,src/pretalx/mail/domain/queue.py,"Input [template, recipients, progress] → locale",P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale),-,không có biên số – chỉ phân hoạch
 WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,has_filters,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,cleaned_data['submissions'],P1: rỗng; P2: ≥1 code,-,"số code: 0, 1"
 WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,cleaned_data['speakers'],P1: rỗng; P2: ≥1 speaker,-,"0, 1"
 WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,tổ hợp người nhận,P1: ít nhất một trong has_filters/submissions/speakers,P2: cả ba rỗng → ValidationError,không có biên số – chỉ phân hoạch
 WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,event.current_schedule,"P1: None; P2: có, submission có slot visible; P3: có nhưng không slot visible",-,"số slot: 0, 1, 2"
 WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,managed_recipients,P1: None/khác; P2: 'exclude' (giữ speaker có user_id); P3: 'only' (giữ speaker không user_id),-,không có biên số – chỉ phân hoạch
-WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,speaker.effective_email,P1: có; P2: không → unreachable_recipients (không trùng),-,không có biên số – chỉ phân hoạch
+WriteSessionMailForm.clean,src/pretalx/mail/interfaces/forms/compose.py,Input [self] → speaker.effective_email,P1: có; P2: không → unreachable_recipients (không trùng),-,không có biên số – chỉ phân hoạch
 ScheduleData.data,src/pretalx/schedule/interfaces/exporters.py,số ngày event (date_to - date_from + 1),P1: 1 ngày; P2: nhiều ngày,,"số ngày: 1, 2, 3"
 ScheduleData.data,src/pretalx/schedule/interfaces/exporters.py,self.with_accepted,P1: True (mọi slot); P2: False (chỉ is_visible),,không có biên số – chỉ phân hoạch
 ScheduleData.data,src/pretalx/schedule/interfaces/exporters.py,self.talks_filter,P1: None; P2: Q(...),,không có biên số – chỉ phân hoạch
@@ -110,11 +110,11 @@ ScheduleData.data,src/pretalx/schedule/interfaces/exporters.py,room.position,P1:
 nav_typeahead,src/pretalx/orga/views/typeahead.py,GET['query'] (sau json.dumps escape),Q0: rỗng/thiếu → chỉ events; Q1: len 1–2 (không tìm submission/speaker); Q2: len ≥3,Q3: ký tự non-ASCII/ngoặc kép (bị escape),"len: 0, 2 (min-1), 3 (min), 4 (min+1)"
 nav_typeahead,src/pretalx/orga/views/typeahead.py,GET['page'],G1: số nguyên ≥1; G2: không phải số → 1,G3: ≤0 (offset âm),"0, 1, 2"
 nav_typeahead,src/pretalx/orga/views/typeahead.py,GET['organiser'],O1: thiếu; O2: pk organiser user thuộc,O3: không phải số,không có biên số – chỉ phân hoạch
-nav_typeahead,src/pretalx/orga/views/typeahead.py,show_user (query khớp email/name của user),U1: True; U0: False,-,không có biên số – chỉ phân hoạch
+nav_typeahead,src/pretalx/orga/views/typeahead.py,Input [request] → show_user (query khớp email/name của user),U1: True; U0: False,-,không có biên số – chỉ phân hoạch
 nav_typeahead,src/pretalx/orga/views/typeahead.py,request.user.is_administrator,A1: True (tìm User); A0: False,-,không có biên số – chỉ phân hoạch
 nav_typeahead,src/pretalx/orga/views/typeahead.py,quyền change submission ở event,S1: có event; S0: không (reviewer-only),-,không có biên số – chỉ phân hoạch
 nav_typeahead,src/pretalx/orga/views/typeahead.py,số event khi query rỗng,≥0,-,"4, 5, 6 (ngưỡng has_more = >5)"
-nav_typeahead,src/pretalx/orga/views/typeahead.py,total so với offset+pagesize (20),more=True khi total ≥ offset+20,-,"19, 20, 21"
+nav_typeahead,src/pretalx/orga/views/typeahead.py,Input [request] → total so với offset+pagesize (20),more=True khi total ≥ offset+20,-,"19, 20, 21"
 nav_typeahead,src/pretalx/orga/views/typeahead.py,exact match (slug/name/code bằng query),X1: có → đưa lên đầu; X0: không,-,không có biên số – chỉ phân hoạch
 TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,table,P1: đối tượng bảng,P2: None/falsy,không có biên số – chỉ phân hoạch
 TablePreferencesForm.__init__,src/pretalx/common/forms/tables.py,export,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
@@ -163,28 +163,28 @@ XLSXSerializer.render,src/pretalx/common/tables/export.py,table.export_name (tê
 XLSXSerializer.render,src/pretalx/common/tables/export.py,số dòng dữ liệu,P1: 0; P2: >=1,-,"0, 1, nom=3"
 XLSXSerializer.render,src/pretalx/common/tables/export.py,giá trị ô (sau format_value),P1: None (bỏ qua); P2: chuỗi thường; P3: chuỗi có '\n'; P4: URL http(s); P5: bool; P6: date/datetime/time; P7: số,P8: URL quá dài (>2079 ký tự) -> write_url lỗi,không có biên số – chỉ phân hoạch
 XLSXSerializer.render,src/pretalx/common/tables/export.py,"độ rộng cột (pixel, text_width)",P1: <=64 (giữ mặc định); P2: 65..500; P3: >500 (cắt 500),-,"64, 65, 499, 500, 501"
-check_access_permissions,src/pretalx/event/validators/organiser.py,teams có member (member_count>0),P1: ≥1 team có member; P2: team 0 member (bị bỏ qua),-,"member_count: 0, 1"
+check_access_permissions,src/pretalx/event/validators/organiser.py,"Input [organiser, exclude_team] → teams có member (member_count>0)",P1: ≥1 team có member; P2: team 0 member (bị bỏ qua),-,"member_count: 0, 1"
 check_access_permissions,src/pretalx/event/validators/organiser.py,exclude_team,P1: None; P2: một team của organiser,-,không có biên số – chỉ phân hoạch
 check_access_permissions,src/pretalx/event/validators/organiser.py,team can_change_teams,P1: có ≥1,P2: không có → ValidationError,"số team: 0, 1"
 check_access_permissions,src/pretalx/event/validators/organiser.py,team can_create_events,P1: có; P2: không có → warning no_can_create_events,-,"0, 1"
 check_access_permissions,src/pretalx/event/validators/organiser.py,team can_change_organiser_settings,P1: có; P2: không → warning no_can_change_organiser_settings,-,"0, 1"
 check_access_permissions,src/pretalx/event/validators/organiser.py,organiser.events / quyền theo event,P1: không event; P2: mọi event có team (all_events hoặc limit_events) có can_change_event_settings; P3: event có team truy cập nhưng không team nào can_change_event_settings → warning,P4: event không có team nào truy cập → ValidationError,"số event: 0, 1, 2"
-missing_questions_for_speaker,src/pretalx/submission/domain/queries/question.py,speaker_submissions (submissions có speaker),P1: rỗng; P2: >=1 submission,-,"số phần tử: 0, 1, 2"
+missing_questions_for_speaker,src/pretalx/submission/domain/queries/question.py,"Input [speaker, submissions, questions] → speaker_submissions (submissions có speaker)",P1: rỗng; P2: >=1 submission,-,"số phần tử: 0, 1, 2"
 missing_questions_for_speaker,src/pretalx/submission/domain/queries/question.py,questions theo target,P1: chỉ SUBMISSION; P2: chỉ SPEAKER; P3: REVIEWER (bị bỏ qua); P4: rỗng,-,"số câu hỏi: 0, 1, nhiều"
 missing_questions_for_speaker,src/pretalx/submission/domain/queries/question.py,phạm vi câu hỏi (tracks/submission_types),P1: không giới hạn; P2: giới hạn khớp submission; P3: giới hạn không khớp,-,không có biên số – chỉ phân hoạch
 missing_questions_for_speaker,src/pretalx/submission/domain/queries/question.py,Answer tương ứng,P1: có và is_answered; P2: có nhưng rỗng (answer_string==''),P3: không có answer,không có biên số – chỉ phân hoạch
 InfoStep.done,src/pretalx/cfp/flow/steps.py,request.access_code,P1: None; P2: có SubmitterAccessCode,-,không có biên số – chỉ phân hoạch
-InfoStep.done,src/pretalx/cfp/flow/steps.py,form.instance._state.adding,"P1: True (submission mới); P2: False (đã có, ví dụ draft)",-,không có biên số – chỉ phân hoạch
+InfoStep.done,src/pretalx/cfp/flow/steps.py,"Input [self, request, draft] → form.instance._state.adding","P1: True (submission mới); P2: False (đã có, ví dụ draft)",-,không có biên số – chỉ phân hoạch
 InfoStep.done,src/pretalx/cfp/flow/steps.py,draft,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-InfoStep.done,src/pretalx/cfp/flow/steps.py,submission.state (khi đã tồn tại),P1: draft; P2: submitted,-,không có biên số – chỉ phân hoạch
+InfoStep.done,src/pretalx/cfp/flow/steps.py,"Input [self, request, draft] → submission.state (khi đã tồn tại)",P1: draft; P2: submitted,-,không có biên số – chỉ phân hoạch
 InfoStep.done,src/pretalx/cfp/flow/steps.py,_resources_enabled + formset,"P1: tắt; P2: bật, formset hợp lệ (thêm/sửa/xóa); P3: bật, formset không hợp lệ",-,không có biên số – chỉ phân hoạch
 InfoStep.done,src/pretalx/cfp/flow/steps.py,resource_form,P1: DELETE và có pk; P2: DELETE nhưng chưa pk; P3: has_changed; P4: không đổi,-,không có biên số – chỉ phân hoạch
 InfoStep.done,src/pretalx/cfp/flow/steps.py,user.email_verification_state,P1: UNVERIFIED; P2: VERIFIED,-,không có biên số – chỉ phân hoạch
-QuestionColumn.value,src/pretalx/common/tables/columns.py,answer,P1: có; P2: None,-,không có biên số – chỉ phân hoạch
-QuestionColumn.value,src/pretalx/common/tables/columns.py,variant,P1: multiple_choice; P2: boolean; P3: file; P4: date; P5: datetime; P6: number; P7: text/string khác,-,không có biên số – chỉ phân hoạch
+QuestionColumn.value,src/pretalx/common/tables/columns.py,"Input [self, record, table] → answer",P1: có; P2: None,-,không có biên số – chỉ phân hoạch
+QuestionColumn.value,src/pretalx/common/tables/columns.py,"Input [self, record, table] → variant",P1: multiple_choice; P2: boolean; P3: file; P4: date; P5: datetime; P6: number; P7: text/string khác,-,không có biên số – chỉ phân hoạch
 QuestionColumn.value,src/pretalx/common/tables/columns.py,answer_file (file),P1: có; P2: rỗng,-,không có biên số – chỉ phân hoạch
-QuestionColumn.value,src/pretalx/common/tables/columns.py,answer.answer (date/datetime),P1: chuỗi ISO hợp lệ (naive/aware),P2: không parse được,không có biên số – chỉ phân hoạch
-QuestionColumn.value,src/pretalx/common/tables/columns.py,answer.answer (number),P1: số hữu hạn,P2: không phải số; P3: NaN/Infinity,không có biên số – chỉ phân hoạch
+QuestionColumn.value,src/pretalx/common/tables/columns.py,"Input [self, record, table] → answer.answer (date/datetime)",P1: chuỗi ISO hợp lệ (naive/aware),P2: không parse được,không có biên số – chỉ phân hoạch
+QuestionColumn.value,src/pretalx/common/tables/columns.py,"Input [self, record, table] → answer.answer (number)",P1: số hữu hạn,P2: không phải số; P3: NaN/Infinity,không có biên số – chỉ phân hoạch
 QuestionColumn.value,src/pretalx/common/tables/columns.py,answer_string,P1: khác rỗng; P2: rỗng,-,không có biên số – chỉ phân hoạch
 get_talk_warnings,src/pretalx/schedule/domain/warnings.py,talk.start / submission / room,P1: đều có,P2: start None; P3: submission None; P4: room None,không có biên số – chỉ phân hoạch
 get_talk_warnings,src/pretalx/schedule/domain/warnings.py,schedule.use_room_availabilities,P1: True; P2: False,,không có biên số – chỉ phân hoạch
@@ -203,13 +203,13 @@ TableExportForm._get_columns,src/pretalx/common/forms/exports.py,instance.pk / i
 TableExportForm._get_columns,src/pretalx/common/forms/exports.py,live_table,P1: True (lấy cột visible),-,không có biên số – chỉ phân hoạch
 TableExportForm._get_columns,src/pretalx/common/forms/exports.py,preferences (user),P1: user có pk + prefs có key tables.<name>.columns; P2: prefs không có key,P3: user None/user.pk None -> preferences None,không có biên số – chỉ phân hoạch
 TableExportForm._get_columns,src/pretalx/common/forms/exports.py,tên cột trong danh sách,P1: cột hợp lệ được offer,"P2: cột trong exempt_columns (pk, actions); P3: cột exclude_from_export; P4: 'code'; P5: tên không tồn tại",không có biên số – chỉ phân hoạch
-EventMiddleware.__call__,src/pretalx/common/middleware/event.py,host (X-Forwarded-Host/Host/SERVER_NAME),P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True,-,không có biên số – chỉ phân hoạch
+EventMiddleware.__call__,src/pretalx/common/middleware/event.py,"Input [self, request] → host (X-Forwarded-Host/Host/SERVER_NAME)",P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True,-,không có biên số – chỉ phân hoạch
 EventMiddleware.__call__,src/pretalx/common/middleware/event.py,request.path_info resolve,P1: resolve được,P2: Resolver404 (đường dẫn không tồn tại),không có biên số – chỉ phân hoạch
-EventMiddleware.__call__,src/pretalx/common/middleware/event.py,url.namespaces,P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/),-,không có biên số – chỉ phân hoạch
+EventMiddleware.__call__,src/pretalx/common/middleware/event.py,"Input [self, request] → url.namespaces",P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/),-,không có biên số – chỉ phân hoạch
 EventMiddleware.__call__,src/pretalx/common/middleware/event.py,request.event (slug trong URL),P1: có event; P2: không có slug event,P3: slug không tồn tại -> Http404,không có biên số – chỉ phân hoạch
 EventMiddleware.__call__,src/pretalx/common/middleware/event.py,kết quả _handle_domain,P1: None (đi tiếp); P2: response redirect (trả ngay),P3: ném Http404/DisallowedHost,không có biên số – chỉ phân hoạch
-EventMiddleware.__call__,src/pretalx/common/middleware/event.py,plugin trong URL,P1: plugin có trong event.plugin_list; P2: plugin visible=False,P3: plugin visible không bật cho event -> Http404,không có biên số – chỉ phân hoạch
-EventMiddleware.__call__,src/pretalx/common/middleware/event.py,is_exempt (CORS),P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt,-,không có biên số – chỉ phân hoạch
+EventMiddleware.__call__,src/pretalx/common/middleware/event.py,"Input [self, request] → plugin trong URL",P1: plugin có trong event.plugin_list; P2: plugin visible=False,P3: plugin visible không bật cho event -> Http404,không có biên số – chỉ phân hoạch
+EventMiddleware.__call__,src/pretalx/common/middleware/event.py,"Input [self, request] → is_exempt (CORS)",P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt,-,không có biên số – chỉ phân hoạch
 EventMiddleware.__call__,src/pretalx/common/middleware/event.py,Access-Control-Allow-Origin trong response,P1: chưa có -> đặt '*'; P2: đã có -> giữ nguyên,-,không có biên số – chỉ phân hoạch
 EventMiddleware.__call__,src/pretalx/common/middleware/event.py,request.user trên trang orga,P1: đã đăng nhập; P2: ẩn danh & url_name ngoài UNAUTHENTICATED_ORGA_URLS,-,không có biên số – chỉ phân hoạch
 EventMiddleware.__call__,src/pretalx/common/middleware/event.py,event.custom_domain trên trang /orga,P1: có custom_domain -> _csp_update form-action; P2: không có,-,không có biên số – chỉ phân hoạch
@@ -249,16 +249,16 @@ SpeakerMergeForm.__init__,src/pretalx/person/interfaces/forms/profile.py,profile
 SpeakerMergeForm.__init__,src/pretalx/person/interfaces/forms/profile.py,availabilities,P1: ít nhất một có; P2: cả hai rỗng,-,không có biên số – chỉ phân hoạch
 SpeakerMergeForm.__init__,src/pretalx/person/interfaces/forms/profile.py,answers cho câu hỏi speaker active,P1: một hoặc hai bên có; P2: không bên nào,-,không có biên số – chỉ phân hoạch
 Submission.editable,src/pretalx/submission/models/submission.py,self.event,P1: có,P2: chưa gán (ObjectDoesNotExist) -> True,không có biên số – chỉ phân hoạch
-Submission.editable,src/pretalx/submission/models/submission.py,deadline (type.deadline hoặc cfp.deadline) so với now,P1: None; P2: now <= deadline,P3: now > deadline,"now=T: deadline=T-1s, T, T+1s"
+Submission.editable,src/pretalx/submission/models/submission.py,self.submission_type.deadline / self.event.cfp.deadline (so với now),P1: None; P2: now <= deadline,P3: now > deadline,"now=T: deadline=T-1s, T, T+1s"
 Submission.editable,src/pretalx/submission/models/submission.py,state,P1: DRAFT; P2: SUBMITTED; P3: ACCEPTED/CONFIRMED; P4: REJECTED/CANCELED/WITHDRAWN,-,không có biên số – chỉ phân hoạch
-Submission.editable,src/pretalx/submission/models/submission.py,access_code (draft),P1: None; P2: có và time_valid; P3: có nhưng hết hạn,-,không có biên số – chỉ phân hoạch
+Submission.editable,src/pretalx/submission/models/submission.py,self.access_code (khi self.state=DRAFT),P1: None; P2: có và time_valid; P3: có nhưng hết hạn,-,không có biên số – chỉ phân hoạch
 Submission.editable,src/pretalx/submission/models/submission.py,track/type requires_access_code,P1: không yêu cầu; P2: yêu cầu,-,không có biên số – chỉ phân hoạch
 Submission.editable,src/pretalx/submission/models/submission.py,feature flag speakers_can_edit_submissions,P1: bật; P2: tắt,-,không có biên số – chỉ phân hoạch
 Submission.editable,src/pretalx/submission/models/submission.py,active_review_phase.speakers_can_change_submissions,P1: None phase; P2: True; P3: False,-,không có biên số – chỉ phân hoạch
 talk_card,src/pretalx/agenda/views/ascii.py,talk.duration (phút) -> height=duration//5-1,"P1: duration<=30 (height<=5, max_title_lines=1); P2: duration>30 (height>5, max_title_lines=height-4)",P3: duration<10 (height<=0),"duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35)"
 talk_card,src/pretalx/agenda/views/ascii.py,talk.submission,"P1: có submission; P2: None (break, dùng description)",-,không có biên số – chỉ phân hoạch
 talk_card,src/pretalx/agenda/views/ascii.py,số dòng tiêu đề sau wrap (text_width=col_width-4),"P1: <= max_title_lines; P2: > max_title_lines (cắt, thêm '…')",-,"len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1"
-talk_card,src/pretalx/agenda/views/ascii.py,height_after_title,P1: <=3 (gộp speaker+locale 1 dòng); P2: >3 (tách dòng); P3: >4 (thêm dòng trống),-,"2, 3, 4, 5"
+talk_card,src/pretalx/agenda/views/ascii.py,talk & col_width (độ dài title so với chiều cao ô),P1: <=3 (gộp speaker+locale 1 dòng); P2: >3 (tách dòng); P3: >4 (thêm dòng trống),-,"2, 3, 4, 5"
 talk_card,src/pretalx/agenda/views/ascii.py,độ dài speaker_str so với cutoff,P1: <= cutoff; P2: > cutoff (cắt + '…'); P3: rỗng,-,"cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20)"
 SubmitWizard.done,src/pretalx/cfp/views/wizard.py,cfp_session code đã submit (non-draft) của user,P1: không có,P2: có → redirect,không có biên số – chỉ phân hoạch
 SubmitWizard.done,src/pretalx/cfp/views/wizard.py,step chưa hoàn thành,P1: tất cả hoàn thành,P2: có step chưa hoàn thành,không có biên số – chỉ phân hoạch
@@ -267,19 +267,19 @@ SubmitWizard.done,src/pretalx/cfp/views/wizard.py,cache lock cfp_submit:<session
 SubmitWizard.done,src/pretalx/cfp/views/wizard.py,submission_limit sau bước user,P1: không vượt,P2: vượt → ép draft,không có biên số – chỉ phân hoạch
 SubmitWizard.done,src/pretalx/cfp/views/wizard.py,ngoại lệ trong step.done,P1: không,P2: có → xóa lock và raise lại,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,value (kiểu),P1: dict,"P2: không phải dict (None, str)",không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,action,P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None,không có biên số – chỉ phân hoạch
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → action",P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,required,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,current_picture,P1: có; P2: None,-,không có biên số – chỉ phân hoạch
 ProfilePictureField.clean,src/pretalx/common/forms/fields.py,upload_only,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,pk trong select_<pk>,P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại",không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,file (khi upload),"P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng,không có biên số – chỉ phân hoạch
-ProfilePictureField.clean,src/pretalx/common/forms/fields.py,file.size (MAX_SIZE=10485760),P1: size <= MAX_SIZE,P2: size > MAX_SIZE,"max-1=10485759, max=10485760, max+1=10485761"
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → pk trong select_<pk>",P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại",không có biên số – chỉ phân hoạch
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → file (khi upload)","P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng,không có biên số – chỉ phân hoạch
+ProfilePictureField.clean,src/pretalx/common/forms/fields.py,"Input [self, value, initial] → file.size (MAX_SIZE=10485760)",P1: size <= MAX_SIZE,P2: size > MAX_SIZE,"max-1=10485759, max=10485760, max+1=10485761"
 CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,key in auto_required,P1: True -> visibility 'required'; P2: False,-,không có biên số – chỉ phân hoạch
-CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,visibility (cfp.fields -> default_fields),P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (+ auto_hidden_reason -> vẫn trả),P4: 'do_not_ask' không auto_hidden -> None; P5: key không có ở đâu -> 'do_not_ask',không có biên số – chỉ phân hoạch
+CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,"Input [self, key, fields_config, step, form, auto_required] → visibility (cfp.fields -> default_fields)",P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (+ auto_hidden_reason -> vẫn trả),P4: 'do_not_ask' không auto_hidden -> None; P5: key không có ở đâu -> 'do_not_ask',không có biên số – chỉ phân hoạch
 CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,custom label/help_text,P1: dict i18n -> LazyI18nString; P2: chuỗi có nội dung; P3: rỗng -> dùng get_field_label,-,không có biên số – chỉ phân hoạch
 CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,form,P1: form có key -> form_field gán label/help; P2: key không có trong form; P3: form None,-,không có biên số – chỉ phân hoạch
-CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,field_settings min_length/max_length/max,P1: có giá trị -> truyền qua; P2: thiếu -> None,-,không có biên số – chỉ phân hoạch
-FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,schedule/event metadata,"P1: event có slug, tên, timezone, tracks",,"daysCount: 1, 3"
+CfPEditorMixin._build_field_data,src/pretalx/orga/views/cfp.py,"Input [self, key, fields_config, step, form, auto_required] → field_settings min_length/max_length/max",P1: có giá trị -> truyền qua; P2: thiếu -> None,-,không có biên số – chỉ phân hoạch
+FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,Input [self] → schedule/event metadata,"P1: event có slug, tên, timezone, tracks",,"daysCount: 1, 3"
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,room.description,P1: chuỗi; P2: rỗng → None,,không có biên số – chỉ phân hoạch
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,talk.submission.image,P1: có → URL; P2: không → None,,không có biên số – chỉ phân hoạch
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,talk.submission.track,P1: có; P2: None,,không có biên số – chỉ phân hoạch
@@ -287,19 +287,19 @@ FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,speaker 
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,public_resources,P1: link (→ links); P2: file (→ attachments),,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,attrs,P1: None; P2: dict có 'id'; P3: dict không có 'id',-,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,value,P1: dict có action; P2: không phải dict,-,không có biên số – chỉ phân hoạch
-ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,action,P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác,-,không có biên số – chỉ phân hoạch
-ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,stored_filename,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,"Input [self, name, value, attrs] → action",P1: None/''/'keep'/'upload'; P2: 'remove'; P3: 'select_<pk>' khớp ảnh; P4: 'select_<pk>' không khớp; P5: chuỗi khác,-,không có biên số – chỉ phân hoạch
+ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,"Input [self, name, value, attrs] → stored_filename",P1: None; P2: có,-,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.get_context,src/pretalx/common/forms/widgets.py,is_required,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 activitylog_object_parts,src/pretalx/common/log.py,type(activitylog.content_object),P1: Submission; P2: SubmissionComment; P3: Review; P4: Question; P5: AnswerOption; P6: Answer; P7: CfP; P8: MailTemplate; P9: QueuedMail; P10: SpeakerProfile; P11: Event; P12: model khác có urls/orga_urls và __str__ riêng,"P13: None hoặc model không có __str__ riêng/không có urls → ('','','')",không có biên số – chỉ phân hoạch
 activitylog_object_parts,src/pretalx/common/log.py,submission.state,P1: accepted/confirmed → 'Session'; P2: trạng thái khác → 'Proposal',-,không có biên số – chỉ phân hoạch
 activitylog_object_parts,src/pretalx/common/log.py,Answer.submission,P1: có → url submission; P2: None → url question,-,không có biên số – chỉ phân hoạch
-activitylog_object_parts,src/pretalx/common/log.py,link_text,P1: khác rỗng → escape; P2: rỗng → dùng url,-,không có biên số – chỉ phân hoạch
+activitylog_object_parts,src/pretalx/common/log.py,Input [activitylog] → link_text,P1: khác rỗng → escape; P2: rỗng → dùng url,-,không có biên số – chỉ phân hoạch
 Command.handle,src/pretalx/common/management/commands/shell.py,is_non_interactive(options),P1: False (TTY); P2: True (có --command / stdin pipe) → verbosity=0,-,không có biên số – chỉ phân hoạch
 Command.handle,src/pretalx/common/management/commands/shell.py,print_sql,P1: False; P2: True → bật debug cursor,-,không có biên số – chỉ phân hoạch
 Command.handle,src/pretalx/common/management/commands/shell.py,unsafe_disable_scopes,P1: False; P2: True → chạy không scope,-,không có biên số – chỉ phân hoạch
-Command.handle,src/pretalx/common/management/commands/shell.py,event (slug),"P1: slug tồn tại (không phân biệt hoa thường, có khoảng trắng bao quanh)",P2: None/'' → lỗi; P3: không tồn tại → 'Event not found!',không có biên số – chỉ phân hoạch
+Command.handle,src/pretalx/common/management/commands/shell.py,Input [self] → event (slug),"P1: slug tồn tại (không phân biệt hoa thường, có khoảng trắng bao quanh)",P2: None/'' → lỗi; P3: không tồn tại → 'Event not found!',không có biên số – chỉ phân hoạch
 Command.handle,src/pretalx/common/management/commands/shell.py,no_startup / PYTHONSTARTUP,P1: không có → tạo file startup tạm; P2: có → chạy thẳng trong scope,-,không có biên số – chỉ phân hoạch
-Command.handle,src/pretalx/common/management/commands/shell.py,interface / IPython,P1: 'python'/'bpython' → kiểu '>>>'; P2: khác + có IPython → 'In [0]'; P3: khác + không có IPython → '>>>',-,không có biên số – chỉ phân hoạch
+Command.handle,src/pretalx/common/management/commands/shell.py,Input [self] → interface / IPython,P1: 'python'/'bpython' → kiểu '>>>'; P2: khác + có IPython → 'In [0]'; P3: khác + không có IPython → '>>>',-,không có biên số – chỉ phân hoạch
 ActionsColumn.render,src/pretalx/common/tables/columns.py,self.actions,P1: khác rỗng; P2: rỗng,-,không có biên số – chỉ phân hoạch
 ActionsColumn.render,src/pretalx/common/tables/columns.py,record.pk,P1: có,P2: None/không có,không có biên số – chỉ phân hoạch
 ActionsColumn.render,src/pretalx/common/tables/columns.py,quyền,P1: table.has_update_permission=True; P2: =False; P3: table không có thuộc tính -> user.has_perm,-,không có biên số – chỉ phân hoạch
@@ -310,14 +310,14 @@ ActionsColumn.render,src/pretalx/common/tables/columns.py,table.context,P1: dict
 build_changelog,src/pretalx/schedule/domain/changelog.py,published_schedules(event),P1: >=1 schedule đã release,P2: không có (trả []),"số schedule n: 0, 1, 3"
 build_changelog,src/pretalx/schedule/domain/changelog.py,limit,P1: None (toàn bộ); P2: 1<=limit<n; P3: limit>=n,P4: 0 (falsy – coi như không giới hạn),"với n=3: 0, 1, 2, 3, 4"
 build_changelog,src/pretalx/schedule/domain/changelog.py,slot (điều kiện lọc),"P1: room, start, submission khác null và is_visible=True",P2: room null; P3: start null; P4: is_visible=False; P5: submission null,không có biên số – chỉ phân hoạch
-set_submission_state,src/pretalx/submission/domain/submission.py,previous (submission.state),P1: = new_state; P2: DRAFT/None; P3: SUBMITTED; P4: ACCEPTED; P5: CONFIRMED; P6: REJECTED/CANCELED/WITHDRAWN,-,không có biên số – chỉ phân hoạch
+set_submission_state,src/pretalx/submission/domain/submission.py,"Input [submission, new_state, person, orga, from_pending] → previous (submission.state)",P1: = new_state; P2: DRAFT/None; P3: SUBMITTED; P4: ACCEPTED; P5: CONFIRMED; P6: REJECTED/CANCELED/WITHDRAWN,-,không có biên số – chỉ phân hoạch
 set_submission_state,src/pretalx/submission/domain/submission.py,new_state,P1: SUBMITTED; P2: ACCEPTED; P3: CONFIRMED; P4: REJECTED; P5: CANCELED/WITHDRAWN,P6: DRAFT (không có trong log_actions); P7: giá trị ngoài enum,không có biên số – chỉ phân hoạch
 set_submission_state,src/pretalx/submission/domain/submission.py,phản hồi before_submission_state_change,P1: không veto,P2: veto (SubmissionError),không có biên số – chỉ phân hoạch
 set_submission_state,src/pretalx/submission/domain/submission.py,person / orga / from_pending,"P1: mặc định; P2: có person, orga=True, from_pending=True",-,không có biên số – chỉ phân hoạch
 TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,self.event,P1: có event,P2: None (sinh tài liệu),không có biên số – chỉ phân hoạch
 TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,self.is_orga,P1: True (mọi slot của event); P2: False (public_talk_slots),,không có biên số – chỉ phân hoạch
 TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,self.action,P1: 'list'; P2: khác ('retrieve'),,không có biên số – chỉ phân hoạch
-TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,expand,P1: rỗng; P2: 'submission' hoặc 'submission.*' (sau strip); P3: submission.track/submission.submission_type; P4: 'submissions' (không khớp),,không có biên số – chỉ phân hoạch
+TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,Input [self] → expand,P1: rỗng; P2: 'submission' hoặc 'submission.*' (sau strip); P3: submission.track/submission.submission_type; P4: 'submissions' (không khớp),,không có biên số – chỉ phân hoạch
 TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,query param filter (submission/schedule/schedule_version/speaker/room...),P1: không có filter; P2: có ít nhất 1,,không có biên số – chỉ phân hoạch
 TalkSlotViewSet.get_queryset,src/pretalx/api/views/schedule.py,event.current_schedule,P1: có; P2: None,,không có biên số – chỉ phân hoạch
 get_font_css,src/pretalx/common/fonts.py,display_settings['heading_font'],P1: '' / không có khóa; P2: tên có trong fonts,P3: tên không có trong fonts,không có biên số – chỉ phân hoạch
@@ -332,7 +332,7 @@ process_image,src/pretalx/common/image.py,_save_image_as_webp trả về,P1: Tru
 process_image,src/pretalx/common/image.py,đuôi file gốc,P1: khác .webp → unlink file gốc; P2: đã .webp → không unlink,-,không có biên số – chỉ phân hoạch
 process_image,src/pretalx/common/image.py,generate_thumbnail,"P1: False; P2: True → create_thumbnail cho 'tiny','default'",-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,can_change_settings,"P1: True; P2: False -> không có mục live, không gọi access_code_blocker",-,không có biên số – chỉ phân hoạch
-EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,event.is_public,P1: False -> mục {'type':'live'} (nếu can_change); P2: True,-,không có biên số – chỉ phân hoạch
+EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,"Input [self, can_change_settings, counts] → event.is_public",P1: False -> mục {'type':'live'} (nếu can_change); P2: True,-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,cfp.is_open + access_code_blocker,P1: None -> không cảnh báo; P2: 'track'; P3: giá trị khác ('submission_type'),-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,self.reviews_missing,P1: 0 -> bỏ; P2: >=1 -> mục review,-,"0, 1, 2 (số ít/số nhiều)"
 EventDashboardView.get_attention_items,src/pretalx/orga/views/dashboard.py,counts['pending'],P1: 0; P2: >=1,-,"0, 1, 2"
@@ -347,13 +347,13 @@ UserSettings.post,src/pretalx/orga/views/person.py,request.POST['revoke'],R1: pk
 ReviewDashboard.post,src/pretalx/orga/views/review.py,POST['pending'],G1: 'on' (pending=True); G2: thiếu (False),-,không có biên số – chỉ phân hoạch
 ReviewDashboard.post,src/pretalx/orga/views/review.py,khoá POST,K1: bắt đầu 's-',K2: không bắt đầu 's-' (bỏ qua),không có biên số – chỉ phân hoạch
 ReviewDashboard.post,src/pretalx/orga/views/review.py,giá trị POST['s-<code>'],A1: 'accept'; A2: 'reject',A3: giá trị khác (bỏ qua),không có biên số – chỉ phân hoạch
-ReviewDashboard.post,src/pretalx/orga/views/review.py,submission theo code,S1: tồn tại trong event và state=SUBMITTED,S2: không tồn tại; S3: tồn tại nhưng state khác SUBMITTED,không có biên số – chỉ phân hoạch
+ReviewDashboard.post,src/pretalx/orga/views/review.py,"Input [self, request] → submission theo code",S1: tồn tại trong event và state=SUBMITTED,S2: không tồn tại; S3: tồn tại nhưng state khác SUBMITTED,không có biên số – chỉ phân hoạch
 ReviewDashboard.post,src/pretalx/orga/views/review.py,quyền accept_or_reject_submission trên submission,Q1: có,Q2: không (tính lỗi),không có biên số – chỉ phân hoạch
 ReviewDashboard.post,src/pretalx/orga/views/review.py,speaker.user_id của submission được đổi trạng thái,W1: có tài khoản; W2: không có tài khoản (cảnh báo),-,không có biên số – chỉ phân hoạch
 ReviewDashboard.post,src/pretalx/orga/views/review.py,số mục hợp lệ (accept+reject) / số lỗi,n_ok>=1,n_ok=0,"n_ok: 0,1,2; n_error: 0,1"
 calculate_schedule_changes,src/pretalx/schedule/domain/changes.py,schedule.previous_schedule,P1: có,P2: None,không có biên số – chỉ phân hoạch
 calculate_schedule_changes,src/pretalx/schedule/domain/changes.py,"quan hệ slot cũ/mới theo (submission, room, local_start)",P1: giống hệt; P2: submission mới; P3: submission bị bỏ; P4: đổi room/giờ; P5: số slot của 1 submission tăng; P6: số slot giảm,,"số thay đổi count: 0, 1, 2"
-_handle_submission_move,src/pretalx/schedule/domain/changes.py,diff = len(old_filtered) - len(new_filtered),P1: >0 (canceled); P2: =0 (chỉ moved); P3: <0 (new),,"diff: -2, -1, 0, 1, 2"
+_handle_submission_move,src/pretalx/schedule/domain/changes.py,old_slots & new_slots (chênh lệch số slot hợp lệ),P1: >0 (canceled); P2: =0 (chỉ moved); P3: <0 (new),,"diff: -2, -1, 0, 1, 2"
 _handle_submission_move,src/pretalx/schedule/domain/changes.py,"chữ ký (room_id, start) trùng giữa cũ/mới",P1: trùng (bị loại khỏi so sánh); P2: khác,,không có biên số – chỉ phân hoạch
 _handle_submission_move,src/pretalx/schedule/domain/changes.py,slot của submission khác trong old/new_slots,P1: bị bỏ qua,,không có biên số – chỉ phân hoạch
 apply_uploaded_options,src/pretalx/submission/domain/question.py,options,P2: list >=1 phần tử (str hoặc LazyI18nString),P1: None / [],"số phần tử: 0, 1, 2, nhiều"
@@ -365,37 +365,37 @@ draw_dt_line,src/pretalx/agenda/views/ascii.py,trạng thái phòng đầu (star
 draw_dt_line,src/pretalx/agenda/views/ascii.py,số phòng len(rooms),P1: 1 (không có cặp); P2: >=2,P3: 0 (IndexError rooms[0]),"0, 1, 2, 3"
 draw_dt_line,src/pretalx/agenda/views/ascii.py,trạng thái phòng cuối,P1: start/end; P2: run; P3: trống,-,không có biên số – chỉ phân hoạch
 draw_dt_line,src/pretalx/agenda/views/ascii.py,run2 của cặp phòng,P1: run2 → lấy next(cards_by_id[pk]); P2: start2/end2 → LR*col_width; P3: trống,P4: generator card đã cạn (StopIteration),không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,question.variant,P1: CHOICES; P2: MULTIPLE; P3: FILE; P4: khác (TEXT/NUMBER/BOOLEAN...),,không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,options,P1: rỗng/None; P2: 1 phần tử; P3: nhiều phần tử,,"số option: 0, 1, 2"
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → question.variant",P1: CHOICES; P2: MULTIPLE; P3: FILE; P4: khác (TEXT/NUMBER/BOOLEAN...),,không có biên số – chỉ phân hoạch
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → options",P1: rỗng/None; P2: 1 phần tử; P3: nhiều phần tử,,"số option: 0, 1, 2"
 AnswerViewSet.perform_create,src/pretalx/api/views/question.py,answer_file / answer (FILE),"P1: có answer_file; P2: không file, có answer",,không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,target (submission | speaker | review),P1: submission; P2: speaker; P3: review,,không có biên số – chỉ phân hoạch
-AnswerViewSet.perform_create,src/pretalx/api/views/question.py,existing answer,"P1: không có; P2: có, giá trị giống; P3: có, giá trị khác; P4: có, answer_string rỗng",,không có biên số – chỉ phân hoạch
-RequestRequire.__init__,src/pretalx/cfp/forms.py,visibility của field,P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (xóa field),-,không có biên số – chỉ phân hoạch
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → target (submission | speaker | review)",P1: submission; P2: speaker; P3: review,,không có biên số – chỉ phân hoạch
+AnswerViewSet.perform_create,src/pretalx/api/views/question.py,"Input [self, serializer] → existing answer","P1: không có; P2: có, giá trị giống; P3: có, giá trị khác; P4: có, answer_string rỗng",,không có biên số – chỉ phân hoạch
+RequestRequire.__init__,src/pretalx/cfp/forms.py,Input [self] → visibility của field,P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (xóa field),-,không có biên số – chỉ phân hoạch
 RequestRequire.__init__,src/pretalx/cfp/forms.py,field có trong form,P1: có,P2: không có (bỏ qua),không có biên số – chỉ phân hoạch
 RequestRequire.__init__,src/pretalx/cfp/forms.py,min_length / max_length,P1: chỉ min; P2: chỉ max; P3: cả hai; P4: không có (None/0),-,"0 (coi như không đặt), 1"
 RequestRequire.__init__,src/pretalx/cfp/forms.py,count_length_in,P1: 'chars'; P2: 'words',-,không có biên số – chỉ phân hoạch
 RequestRequire.__init__,src/pretalx/cfp/forms.py,"cfp.tag_limits (min,max)","P1: (None,None) + có help_text gốc; P2: (None,None) không help; P3: có min/max",-,"0, 1"
 RequestRequire.__init__,src/pretalx/cfp/forms.py,field 'tags',P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,skip_logging,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,_has_super (lớp cha có form_valid),P1: có; P2: không -> _save_form,-,không có biên số – chỉ phân hoạch
+FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,"Input [self, form, skip_logging] → _has_super (lớp cha có form_valid)",P1: có; P2: không -> _save_form,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,self.object,"P1: None; P2: đã tồn tại, có get_instance_data, _state.adding=False; P3: _state.adding=True; P4: không có get_instance_data",-,không có biên số – chỉ phân hoạch
-FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,action / permission_action,P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,-,không có biên số – chỉ phân hoạch
+FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,"Input [self, form, skip_logging] → action / permission_action",P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,form.has_changed(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 FormLoggingMixin.form_valid,src/pretalx/common/views/generic.py,object.log_action,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
-AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.ready(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.successful(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,result.result (id CachedFile),P1: UUID của CachedFile có file & đúng session,P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,"Input [self, request, async_id] → result.ready()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,"Input [self, request, async_id] → result.successful()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,"Input [self, request, async_id] → result.result (id CachedFile)",P1: UUID của CachedFile có file & đúng session,P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session,không có biên số – chỉ phân hoạch
 AsyncFileDownloadMixin._check_task_status,src/pretalx/common/views/mixins.py,Header HX-Request,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,variant,"P1: 'choices'/'multiple_choice' -> xử lý option; P2: khác ('text','number', None)",-,không có biên số – chỉ phân hoạch
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,options (file upload),P1: có file; P2: không,-,không có biên số – chỉ phân hoạch
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,số option form đã thay đổi (loại trừ form mới có DELETE),P1: 0; P2: >=1,-,"0, 1"
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,formset.is_valid(),P1: True,P2: False,không có biên số – chỉ phân hoạch
-QuestionView.form_valid,src/pretalx/orga/views/cfp.py,created (_state.adding),P1: tạo mới -> log '.create'; P2: cập nhật -> log '.update' với old/new,-,không có biên số – chỉ phân hoạch
+QuestionView.form_valid,src/pretalx/orga/views/cfp.py,"Input [self, form] → created (_state.adding)",P1: tạo mới -> log '.create'; P2: cập nhật -> log '.update' với old/new,-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,ngày hôm nay so với event.date_from/date_to,P1: trước date_from -> tile đếm ngược; P2: trong khoảng (sự kiện nhiều ngày) -> running_day; P3: sau date_to -> tile 'since end'; P4: sự kiện 1 ngày và hôm nay = ngày đó -> không gì,-,"(date_from 2026-06-10, date_to 2026-06-12) today: 06-08, 06-09 (from-1), 06-10 (from), 06-11 (from+1/nom), 06-12 (to), 06-13 (to+1)"
-EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,talk_count / accepted_count / confirmed_count,"P1: talk>0; P2: talk=0, accepted>0; P3: cả hai 0 -> không tile sessions",-,"accepted: 0, 1"
-EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,submission_count,P1: 0 -> không tile; P2: >=1,-,"0, 1"
-EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,speaker_count,P1: >=1 -> tile speakers; P2: 0 -> tile submitters,-,"0, 1"
-EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,can_change_settings & is_public,P1: có quyền và chưa public -> activation_blockers; P2: khác -> [],-,không có biên số – chỉ phân hoạch
+EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Input [self] → talk_count / accepted_count / confirmed_count,"P1: talk>0; P2: talk=0, accepted>0; P3: cả hai 0 -> không tile sessions",-,"accepted: 0, 1"
+EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Input [self] → submission_count,P1: 0 -> không tile; P2: >=1,-,"0, 1"
+EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Input [self] → speaker_count,P1: >=1 -> tile speakers; P2: 0 -> tile submitters,-,"0, 1"
+EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,Input [self] → can_change_settings & is_public,P1: có quyền và chưa public -> activation_blockers; P2: khác -> [],-,không có biên số – chỉ phân hoạch
 EventDashboardView.get_context_data,src/pretalx/orga/views/dashboard.py,priority của tile (sắp xếp),P1: có priority > 0; P2: priority thiếu/None -> 100,P3: priority 0 (bị 'or 100' coi là 100),"0, 10, 100"
 create_submission,src/pretalx/submission/domain/submission.py,submission.state,P1: SUBMITTED; P2: DRAFT; P3: ACCEPTED/CONFIRMED/... (trạng thái orga),-,không có biên số – chỉ phân hoạch
 create_submission,src/pretalx/submission/domain/submission.py,phản hồi before_submission_state_change,P1: không receiver raise SubmissionError,P2: có receiver trả SubmissionError (veto),không có biên số – chỉ phân hoạch
@@ -408,8 +408,8 @@ create_submission,src/pretalx/submission/domain/submission.py,invite_addresses,P
 create_submission,src/pretalx/submission/domain/submission.py,send_initial_mails,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
 create_submission,src/pretalx/submission/domain/submission.py,orga,P1: False; P2: True (log orga),-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,feature flag attendee_signup,P1: bật; P2: tắt (pop field),-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,field attendee_signup_required trong form,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,track/type attendee_signup_required (inherited),P1: một trong hai True; P2: cả hai False/không có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → field attendee_signup_required trong form,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → track/type attendee_signup_required (inherited),P1: một trong hai True; P2: cả hai False/không có,-,không có biên số – chỉ phân hoạch
 SubmissionOrgaForm._configure_attendee_signup_required,src/pretalx/submission/interfaces/forms/submission.py,instance._state.adding & instance.attendee_signup_required,"P1: đã lưu, True; P2: đã lưu, False; P3: đã lưu, None; P4: adding",-,không có biên số – chỉ phân hoạch
 Answer.answer_string,src/pretalx/submission/models/question.py,question.variant,P1: number/string/text/url; P2: boolean; P3: date; P4: datetime; P5: file; P6: choices/multiple_choice,-,không có biên số – chỉ phân hoạch
 Answer.answer_string,src/pretalx/submission/models/question.py,answer (text),P1: có giá trị; P2: None/'',P3: chuỗi ngày không hợp lệ (date/datetime),không có biên số – chỉ phân hoạch
@@ -421,13 +421,13 @@ ProfileView.post,src/pretalx/cfp/views/user.py,POST form,P1: 'cancel_email_chang
 ProfileView.post,src/pretalx/cfp/views/user.py,login_form.email_change_requested,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 ProfileView.post,src/pretalx/cfp/views/user.py,'contact_email' in changed_data,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 ProfileView.post,src/pretalx/cfp/views/user.py,profile/questions has_changed,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,value = cleaned_data[name],P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại,-,không có biên số – chỉ phân hoạch
+HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,Input [self] → value = cleaned_data[name],P1: UploadedFile mới; P2: File không đổi; P3: rỗng (None/False) với FileField; P4: None với field thường; P5: giá trị khác hiện tại; P6: giá trị bằng hiện tại,-,không có biên số – chỉ phân hoạch
 HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,file cũ trong settings,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,default_storage.delete,P1: thành công,P2: raise OSError,không có biên số – chỉ phân hoạch
-HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,field có trong self.fields,P1: có; P2: không (field None),-,không có biên số – chỉ phân hoạch
+HierarkeyMixin.save,src/pretalx/common/forms/mixins.py,Input [self] → field có trong self.fields,P1: có; P2: không (field None),-,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,current_picture,"P1: None; P2: có nhưng has_avatar=False; P3: có avatar, thumbnail có; P4: có avatar, thumbnail None",-,không có biên số – chỉ phân hoạch
 ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,user / upload_only,"P1: user có, upload_only=False; P2: user None; P3: upload_only=True",-,không có biên số – chỉ phân hoạch
-ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,event_count của từng ảnh,P1: 0; P2: 1; P3: >1,-,"0, 1, 2"
+ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,Input [self] → event_count của từng ảnh,P1: 0; P2: 1; P3: >1,-,"0, 1, 2"
 ProfilePictureWidget.picture_options,src/pretalx/common/forms/widgets.py,avatar rỗng,P1: avatar khác '',P2: avatar='' (bị lọc),không có biên số – chỉ phân hoạch
 SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,request.session,P1: có session hợp lệ (accessed/modified/is_empty),P2: request không có session (AttributeError),không có biên số – chỉ phân hoạch
 SessionMiddleware.process_response,src/pretalx/common/middleware/domains.py,cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng,P1: có cookie & session rỗng; P2: không cookie & rỗng; P3: session không rỗng,-,không có biên số – chỉ phân hoạch
@@ -448,13 +448,13 @@ log_initial,src/pretalx/common/text/console.py,settings.CONFIG_FILES,P1: danh s�
 log_initial,src/pretalx/common/text/console.py,settings.PLUGINS,P1: rỗng; P2: ngắn (<=92 ký tự); P3: dài (>92) → xuống dòng thụt 11 khoảng trắng,-,"độ dài chuỗi plugin: 92, 93"
 log_initial,src/pretalx/common/text/console.py,settings.DEBUG,P1: False; P2: True → dòng 'DEVELOPMENT MODE...',-,không có biên số – chỉ phân hoạch
 log_initial,src/pretalx/common/text/console.py,số dòng thông tin so với chiều cao hình (7),P1: >=7; P2: 6,-,"6, 7, 8"
-update_check,src/pretalx/common/update_check.py,gs.settings.update_check_enabled,P1: True,P2: False → không làm gì,không có biên số – chỉ phân hoạch
+update_check,src/pretalx/common/update_check.py,Input [self] → gs.settings.update_check_enabled,P1: True,P2: False → không làm gì,không có biên số – chỉ phân hoạch
 update_check,src/pretalx/common/update_check.py,update_check_id,P1: đã có; P2: rỗng → sinh uuid4().hex,-,không có biên số – chỉ phân hoạch
 update_check,src/pretalx/common/update_check.py,sys.argv,P1: không có runserver/devserver,P2: có → kết quả {'error':'development'},không có biên số – chỉ phân hoạch
 update_check,src/pretalx/common/update_check.py,urllib3.request,P1: trả response,P2: HTTPError → {'error':'unavailable'},không có biên số – chỉ phân hoạch
-update_check,src/pretalx/common/update_check.py,response.status,P1: 200,P2: khác 200 → {'error':'http_error'},"199, 200, 201"
-update_check,src/pretalx/common/update_check.py,rdata (JSON),P1: version.updatable False và mọi plugin False; P2: có cái updatable True,P3: thiếu khóa 'version'/'plugins',không có biên số – chỉ phân hoạch
-update_check,src/pretalx/common/update_check.py,rdata so với update_check_result cũ,P1: khác → gửi email (khi có update); P2: giống → không gửi lại,-,không có biên số – chỉ phân hoạch
+update_check,src/pretalx/common/update_check.py,Input [self] → response.status,P1: 200,P2: khác 200 → {'error':'http_error'},"199, 200, 201"
+update_check,src/pretalx/common/update_check.py,Input [self] → rdata (JSON),P1: version.updatable False và mọi plugin False; P2: có cái updatable True,P3: thiếu khóa 'version'/'plugins',không có biên số – chỉ phân hoạch
+update_check,src/pretalx/common/update_check.py,Input [self] → rdata so với update_check_result cũ,P1: khác → gửi email (khi có update); P2: giống → không gửi lại,-,không có biên số – chỉ phân hoạch
 save_draft,src/pretalx/mail/domain/queue.py,to_speakers,P1: None; P2: list speaker đều có effective_email; P3: list có speaker không email (bị loại + log),-,"số speaker hợp lệ sau lọc: 0, 1, 2"
 save_draft,src/pretalx/mail/domain/queue.py,to,P1: None (giữ mail.to); P2: chuỗi địa chỉ,-,không có biên số – chỉ phân hoạch
 save_draft,src/pretalx/mail/domain/queue.py,mail.to (sau gán),P1: rỗng; P2: có địa chỉ,-,không có biên số – chỉ phân hoạch
@@ -491,21 +491,21 @@ widget_data,src/pretalx/agenda/views/widget.py,request.method,P1: OPTIONS; P2: G
 widget_data,src/pretalx/agenda/views/widget.py,quyền schedule.view_widget_schedule,P1: có,P2: không → Http404,không có biên số – chỉ phân hoạch
 widget_data,src/pretalx/agenda/views/widget.py,version (tham số hoặc ?v=),P1: rỗng; P2: 'wip'; P3: version tồn tại; P4: version không tồn tại,-,không có biên số – chỉ phân hoạch
 widget_data,src/pretalx/agenda/views/widget.py,quyền schedule.orga_view_schedule (khi wip),P1: có,P2: không → Http404,không có biên số – chỉ phân hoạch
-widget_data,src/pretalx/agenda/views/widget.py,schedule cuối cùng,P1: có,P2: None → Http404,không có biên số – chỉ phân hoạch
+widget_data,src/pretalx/agenda/views/widget.py,"Input [request, event, version] → schedule cuối cùng",P1: có,P2: None → Http404,không có biên số – chỉ phân hoạch
 ReviewViewSet.get_queryset,src/pretalx/api/views/review.py,self.event / user,P1: có event và user đăng nhập,P2: event None; P3: anonymous,không có biên số – chỉ phân hoạch
 ReviewViewSet.get_queryset,src/pretalx/api/views/review.py,visible_submissions,P1: submission review thuộc tập được xem; P2: không thuộc,,không có biên số – chỉ phân hoạch
-ReviewViewSet.get_queryset,src/pretalx/api/views/review.py,expand (chuỗi),P1: rỗng; P2: phần tử bắt đầu 'submission' (sau strip); P3: scores.category; P4: submission.speakers; P5: submission.track/submission_type/user; P6: submission.tags/assigned_reviewers,,không có biên số – chỉ phân hoạch
+ReviewViewSet.get_queryset,src/pretalx/api/views/review.py,Input [self] → expand (chuỗi),P1: rỗng; P2: phần tử bắt đầu 'submission' (sau strip); P3: scores.category; P4: submission.speakers; P5: submission.track/submission_type/user; P6: submission.tags/assigned_reviewers,,không có biên số – chỉ phân hoạch
 check_system_email,src/pretalx/common/checks.py,app_configs,P1: None/[] → kiểm tra,P2: list khác rỗng → [],không có biên số – chỉ phân hoạch
 check_system_email,src/pretalx/common/checks.py,MAILERS['default']['OPTIONS'],"P1: None/không có (không xét host/port); P2: dict có host, port",-,không có biên số – chỉ phân hoạch
 check_system_email,src/pretalx/common/checks.py,mail.host,P1: chuỗi khác rỗng,P2: '' hoặc None → thiếu,không có biên số – chỉ phân hoạch
 check_system_email,src/pretalx/common/checks.py,mail.port,P1: số > 0,P2: 0/None → thiếu (falsy),"min-1=-1, min=0 (falsy), min+1=1, nom=587, max=65535, max+1=65536"
 check_system_email,src/pretalx/common/checks.py,settings.MAIL_FROM,P1: địa chỉ hợp lệ 'a@b.org'; P2: dạng 'Tên <a@b.org>',P3: '' → thiếu mail.from; P4: chuỗi không chứa '@' → E003,không có biên số – chỉ phân hoạch
 check_system_email,src/pretalx/common/checks.py,use_tls / use_ssl,P1: chỉ 1 trong 2 True hoặc cả 2 False,P2: cả hai True → E002,không có biên số – chỉ phân hoạch
-Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,target_talk_submissions (random_int 40..65),"P1: [40,65]",-,"min=40, nom=52, max=65"
-Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,target_workshop_submissions (13..20),"P1: [13,20]",-,"min=13, max=20"
-Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,target_speaker_count,"P1: [int(total/1.8), int(total/1.1)]",-,total=53: 29..48; total=85: 47..77
+Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,Input [self] → target_talk_submissions (random_int 40..65),"P1: [40,65]",-,"min=40, nom=52, max=65"
+Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,Input [self] → target_workshop_submissions (13..20),"P1: [13,20]",-,"min=13, max=20"
+Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,Input [self] → target_speaker_count,"P1: [int(total/1.8), int(total/1.1)]",-,total=53: 29..48; total=85: 47..77
 Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,event.cfp.deadline so với now(),P1: deadline < now → mốc = deadline; P2: deadline > now → mốc = now,P3: deadline None,"deadline = now-1s, now, now+1s"
-Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,submission_types của event,P1: có 'talk' và 'workshop' (không phân biệt hoa thường),P2: thiếu một loại → DoesNotExist,không có biên số – chỉ phân hoạch
+Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,Input [self] → submission_types của event,P1: có 'talk' và 'workshop' (không phân biệt hoa thường),P2: thiếu một loại → DoesNotExist,không có biên số – chỉ phân hoạch
 Command.build_cfp_stage,src/pretalx/common/management/commands/create_test_event.py,số lần thêm speaker phụ (random_int 5..15),"P1: [5,15]",-,"5, 15"
 EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,url.url_name / request.path,"P1: url_name ∈ ANY_DOMAIN_ALLOWED (robots.txt, redirect, event.css, widget.script, widget.script.legacy); P2: path bắt đầu /api/; P3: còn lại",-,không có biên số – chỉ phân hoạch
 EventMiddleware._handle_domain,src/pretalx/common/middleware/event.py,request.host/request.port so với SITE_NETLOC,P1: trùng host & port (domain mặc định); P2: khác host; P3: cùng host khác port,-,"port: '' (mặc định), '8443' (lệch)"
@@ -527,7 +527,7 @@ PretalxTable.configure,src/pretalx/common/tables/table.py,header HX-Pretalx-Prin
 PretalxTable.configure,src/pretalx/common/tables/table.py,GET ?print=,P1: tên cột hợp lệ; P2: rỗng/không hợp lệ,-,không có biên số – chỉ phân hoạch
 PretalxTable.configure,src/pretalx/common/tables/table.py,request.user.is_authenticated,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 PretalxTable.configure,src/pretalx/common/tables/table.py,GET ordering (prefixed_order_by_field),"P1: có, hợp lệ; P2: có nhưng không hợp lệ; P3: không có",-,không có biên số – chỉ phân hoạch
-PretalxTable.configure,src/pretalx/common/tables/table.py,preferences đã lưu (ordering/columns/page_size),P1: có; P2: không có,-,không có biên số – chỉ phân hoạch
+PretalxTable.configure,src/pretalx/common/tables/table.py,"Input [self, request] → preferences đã lưu (ordering/columns/page_size)",P1: có; P2: không có,-,không có biên số – chỉ phân hoạch
 shortlink_view,src/pretalx/common/views/shortlink.py,Submission với code,"P1: tồn tại & user có orga_list_submission; P2: tồn tại & có view_public_submission; P3: tồn tại, không quyền",P4: không tồn tại,không có biên số – chỉ phân hoạch
 shortlink_view,src/pretalx/common/views/shortlink.py,SpeakerProfile với code (sắp -created),P1: user có administrator_user trên speaker.user; P2: có orga_list_speakerprofile; P3: speaker.user == request.user; P4: chỉ có view_speakerprofile; P5: không quyền,P6: không tồn tại,không có biên số – chỉ phân hoạch
 shortlink_view,src/pretalx/common/views/shortlink.py,User với code,P1: request.user có administrator_user,P2: không quyền; P3: không tồn tại,không có biên số – chỉ phân hoạch
@@ -545,11 +545,11 @@ QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,self.object,P1: câu 
 QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,GET role,P1: 'accepted'; P2: 'confirmed'; P3: khác/rỗng -> không thêm state,-,không có biên số – chỉ phân hoạch
 QuestionView.base_search_url,src/pretalx/orga/views/cfp.py,GET track / submission_type,P1: có giá trị; P2: rỗng/thiếu,"P3: chứa ký tự đặc biệt '&','#' (không được encode)",không có biên số – chỉ phân hoạch
 BulkTagging.post,src/pretalx/orga/views/review.py,"tag_form (tags, action)","F1: tags ⊆ event.tags, action ∈ {add, remove}",F2: tags rỗng/thiếu; F3: action ngoài choices (vd 'toggle'),không có biên số – chỉ phân hoạch
-BulkTagging.post,src/pretalx/orga/views/review.py,action,A1: 'add'; A2: 'remove',-,không có biên số – chỉ phân hoạch
+BulkTagging.post,src/pretalx/orga/views/review.py,"Input [self, request] → action",A1: 'add'; A2: 'remove',-,không có biên số – chỉ phân hoạch
 BulkTagging.post,src/pretalx/orga/views/review.py,khoá s-<code> với value=='on',K1: có ≥1,K2: không có (hoặc value khác 'on'),"số code chọn: 0, 1, 2"
 BulkTagging.post,src/pretalx/orga/views/review.py,số submission khớp code trong queryset (count),N1: >=1,N0: 0,"0, 1, 2"
 BulkTagging.post,src/pretalx/orga/views/review.py,next url (get_next_url),X1: có next hợp lệ → redirect; X2: không có → render lại,-,không có biên số – chỉ phân hoạch
-get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,talks của schedule (submission/start/room khác null),P1: có talk; P2: không có talk,,"số talk: 0, 1, 2"
+get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,"Input [schedule, ids, filter_updated] → talks của schedule (submission/start/room khác null)",P1: có talk; P2: không có talk,,"số talk: 0, 1, 2"
 get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,filter_updated,P1: None (full scan); P2: datetime (subset),,"talk.updated: filter-1s, =filter, filter+1s"
 get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,feature flag attendee_signup,P1: bật; P2: tắt,,không có biên số – chỉ phân hoạch
 get_all_talk_warnings,src/pretalx/schedule/domain/warnings.py,event.cfp.request_availabilities,P1: True; P2: False,,không có biên số – chỉ phân hoạch
@@ -568,7 +568,7 @@ Command.handle,src/pretalx/common/management/commands/init.py,biến môi trư�
 Command.handle,src/pretalx/common/management/commands/init.py,create_organiser_with_team,P1: thành công,P2: ValidationError (slug trùng/không hợp lệ),không có biên số – chỉ phân hoạch
 EventPluginSignal._is_active,src/pretalx/common/signals.py,receiver.__module__,P1: bắt đầu bằng module trong CORE_MODULES → True; P2: module plugin có trong app_cache (trực tiếp hoặc qua module cha),P3: module không thuộc app nào,không có biên số – chỉ phân hoạch
 EventPluginSignal._is_active,src/pretalx/common/signals.py,sender,P1: Event có plugin_list khác rỗng,P2: None → False (non-core); P3: plugin_list rỗng → False,không có biên số – chỉ phân hoạch
-EventPluginSignal._is_active,src/pretalx/common/signals.py,app.name ∈ sender.plugin_list,P1: có → True,P2: không → False,không có biên số – chỉ phân hoạch
+EventPluginSignal._is_active,src/pretalx/common/signals.py,"Input [sender, receiver] → app.name ∈ sender.plugin_list",P1: có → True,P2: không → False,không có biên số – chỉ phân hoạch
 EventForm.__init__,src/pretalx/event/interfaces/forms/event.py,is_administrator,P1: True; P2: False/không truyền (mặc định False),-,không có biên số – chỉ phân hoạch
 EventForm.__init__,src/pretalx/event/interfaces/forms/event.py,feature_flag show_featured,P1: 'never' (xoá field featured_sessions_text); P2: khác 'never',-,không có biên số – chỉ phân hoạch
 EventForm.__init__,src/pretalx/event/interfaces/forms/event.py,instance.custom_domain,P1: rỗng; P2: có domain,-,không có biên số – chỉ phân hoạch
@@ -598,11 +598,11 @@ SubmissionInfoForm._prefill_initial,src/pretalx/submission/interfaces/forms/subm
 SubmissionInfoForm._prefill_initial,src/pretalx/submission/interfaces/forms/submission.py,self.access_code,"P1: None; P2: có, gắn submission_types; P3: có, không gắn type/track",-,không có biên số – chỉ phân hoạch
 SubmissionInfoForm._prefill_initial,src/pretalx/submission/interfaces/forms/submission.py,initial['submission_type'] có sẵn,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 SubmissionInfoForm._prefill_initial,src/pretalx/submission/interfaces/forms/submission.py,instance.content_locale,P1: có; P2: rỗng,-,không có biên số – chỉ phân hoạch
-AnswerSerializer.validate,src/pretalx/api/serializers/question.py,question (data hoặc fallback instance),P1: có trong data; P2: lấy từ self.instance khi partial update,,không có biên số – chỉ phân hoạch
-AnswerSerializer.validate,src/pretalx/api/serializers/question.py,question.variant,"P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...)",,không có biên số – chỉ phân hoạch
+AnswerSerializer.validate,src/pretalx/api/serializers/question.py,"Input [self, data] → question (data hoặc fallback instance)",P1: có trong data; P2: lấy từ self.instance khi partial update,,không có biên số – chỉ phân hoạch
+AnswerSerializer.validate,src/pretalx/api/serializers/question.py,"Input [self, data] → question.variant","P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...)",,không có biên số – chỉ phân hoạch
 AnswerSerializer.validate,src/pretalx/api/serializers/question.py,data['options'] – số phần tử khác nhau (len(set)),P1: min_options<=count<=max_options; P2: min/max None (không giới hạn),P3: count<min_options; P4: count>max_options,"min=2,max=4: count 1, 2, 3, 4, 5; thêm 0"
 AnswerSerializer.validate,src/pretalx/api/serializers/question.py,data['answer_file'] (đuôi file),P1: không có file; P2: đuôi thuộc danh sách cho phép (không phân biệt hoa thường),P3: đuôi không cho phép; P4: không có đuôi,không có biên số – chỉ phân hoạch
-AnswerSerializer.validate,src/pretalx/api/serializers/question.py,question.allowed_file_types,"P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf')",P3: token lạ,không có biên số – chỉ phân hoạch
+AnswerSerializer.validate,src/pretalx/api/serializers/question.py,"Input [self, data] → question.allowed_file_types","P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf')",P3: token lạ,không có biên số – chỉ phân hoạch
 SubmissionSerializer.get_resources,src/pretalx/api/serializers/submission.py,context['public_resources'],P1: thiếu (True); P2: True; P3: False,,không có biên số – chỉ phân hoạch
 SubmissionSerializer.get_resources,src/pretalx/api/serializers/submission.py,resource.url,P1: link có giá trị; P2: file upload (url build từ base),"P3: url rỗng/None (không link, không file)",không có biên số – chỉ phân hoạch
 SubmissionSerializer.get_resources,src/pretalx/api/serializers/submission.py,resource.is_public,P1: True; P2: False,,không có biên số – chỉ phân hoạch
@@ -650,7 +650,7 @@ QuestionOrgaForm._get_pending_option_count,src/pretalx/submission/interfaces/for
 QuestionOrgaForm._get_pending_option_count,src/pretalx/submission/interfaces/forms/question.py,option_formset,P1: None; P2: không hợp lệ; P3: hợp lệ,-,không có biên số – chỉ phân hoạch
 QuestionOrgaForm._get_pending_option_count,src/pretalx/submission/interfaces/forms/question.py,từng form trong formset,"P1: có answer, không DELETE (đếm); P2: answer rỗng; P3: DELETE=True",-,không có biên số – chỉ phân hoạch
 ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,score cũ có field thay đổi (changed_data chứa _<id>),P1: có thay đổi; P2: không đổi,-,không có biên số – chỉ phân hoạch
-ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,value của score cũ,P1: số (kể cả 0); P2: None hoặc '' (xóa),-,"value: None, 0, 1"
+ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Input [self] → value của score cũ,P1: số (kể cả 0); P2: None hoặc '' (xóa),-,"value: None, 0, 1"
 ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,score mới (new_label_ids),P1: value không None và label; P2: thiếu label; P3: value None,-,không có biên số – chỉ phân hoạch
 SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,context['questions'],P1: có question target SPEAKER,P2: thiếu khóa/[]; P3: chỉ question target khác (SUBMISSION/REVIEWER),"số question: 0, 1, 2"
 SpeakerSerializer.get_answers,src/pretalx/api/serializers/speaker.py,obj.answers,P1: answer cho question trong danh sách; P2: answer cho question ngoài danh sách; P3: không answer,,"số answer: 0, 1, 2"
@@ -699,7 +699,7 @@ PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,self.user,P
 PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,Meta.model,P1: có get_perm,P2: không có Meta/model; P3: model không có get_perm,không có biên số – chỉ phân hoạch
 PretalxTable.has_event_permission,src/pretalx/common/tables/table.py,user.has_perm,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 PretalxTable.as_values,src/pretalx/common/tables/table.py,exclude_columns,P1: None; P2: tập tên cột,-,không có biên số – chỉ phân hoạch
-PretalxTable.as_values,src/pretalx/common/tables/table.py,record.code,P1: có; P2: None/'' -> dùng pk,-,không có biên số – chỉ phân hoạch
+PretalxTable.as_values,src/pretalx/common/tables/table.py,"Input [self, exclude_columns] → record.code",P1: có; P2: None/'' -> dùng pk,-,không có biên số – chỉ phân hoạch
 PretalxTable.as_values,src/pretalx/common/tables/table.py,số dòng,P1: 0; P2: >=1,-,"0, 1, nom=3"
 CRUDView.get_url_pattern,src/pretalx/common/views/generic.py,action,P1: list; P2: create; P3: detail; P4: update; P5: delete,P6: action khác (vd 'export'),không có biên số – chỉ phân hoạch
 CRUDView.get_url_pattern,src/pretalx/common/views/generic.py,cls.detail_is_update,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
@@ -715,11 +715,11 @@ get_used_placeholders,src/pretalx/mail/domain/placeholders.py,số placeholder t
 CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,fields_config,P1: list khác rỗng; P2: [] hoặc None -> list(step_fields),P3: phần tử thiếu 'key' hoặc key rỗng -> bỏ qua,"số phần tử: 0, 1, nhiều"
 CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,key thuộc step_fields nhưng không có trong config,P1: thuộc always_required -> chèn đầu; P2: không -> nối cuối,-,"số key bắt buộc bị thiếu: 0, 1, 2"
 CfPEditorMixin._get_ordered_field_keys,src/pretalx/orga/views/cfp.py,always_required,P1: set; P2: None -> set(),-,không có biên số – chỉ phân hoạch
-TalkUpdate.patch,src/pretalx/orga/views/schedule.py,talk (wip slot theo pk),K1: tồn tại,K2: không tồn tại (None),không có biên số – chỉ phân hoạch
+TalkUpdate.patch,src/pretalx/orga/views/schedule.py,"Input [self, request, event, pk] → talk (wip slot theo pk)",K1: tồn tại,K2: không tồn tại (None),không có biên số – chỉ phân hoạch
 TalkUpdate.patch,src/pretalx/orga/views/schedule.py,data['start'],S1: ISO hợp lệ → move; S2: thiếu/rỗng → unschedule,S3: chuỗi sai định dạng,không có biên số – chỉ phân hoạch
 TalkUpdate.patch,src/pretalx/orga/views/schedule.py,data['room'] / talk.room,R1: room visible (từ data hoặc talk.room),R2: không có room (data và talk.room đều None); R3: room hidden,không có biên số – chỉ phân hoạch
 TalkUpdate.patch,src/pretalx/orga/views/schedule.py,data['end'] / data['duration'],D1: end ISO; D2: duration số; D3: cả hai thiếu,D4: duration không phải số,không có biên số – chỉ phân hoạch
-TalkUpdate.patch,src/pretalx/orga/views/schedule.py,talk.submission,B1: None (break) ; B2: có submission,-,không có biên số – chỉ phân hoạch
+TalkUpdate.patch,src/pretalx/orga/views/schedule.py,"Input [self, request, event, pk] → talk.submission",B1: None (break) ; B2: có submission,-,không có biên số – chỉ phân hoạch
 TalkUpdate.patch,src/pretalx/orga/views/schedule.py,data['title'] (với break),L1: chuỗi khác rỗng → cập nhật description; L2: ''/thiếu → giữ nguyên,-,không có biên số – chỉ phân hoạch
 TalkUpdate.patch,src/pretalx/orga/views/schedule.py,event.cfp.request_availabilities,V1: True; V2: False,-,không có biên số – chỉ phân hoạch
 _signup_capacity_warnings,src/pretalx/schedule/domain/warnings.py,feature flag attendee_signup,P1: bật,P2: tắt,không có biên số – chỉ phân hoạch
@@ -740,12 +740,12 @@ SpeakerView.get_context_data,src/pretalx/agenda/views/speaker.py,cfp.request_ava
 SpeakerView.get_context_data,src/pretalx/agenda/views/speaker.py,số câu trả lời public,P1: 0; P2: >=1,-,"0, 1"
 CfPFormMixin._update_cfp_texts,src/pretalx/cfp/forms.py,field_name trong self.fields,P1: có,P2: không có → return,không có biên số – chỉ phân hoạch
 CfPFormMixin._update_cfp_texts,src/pretalx/cfp/forms.py,self.field_configuration,P1: dict khác rỗng,P2: None/{} → return,không có biên số – chỉ phân hoạch
-CfPFormMixin._update_cfp_texts,src/pretalx/cfp/forms.py,field_data.help_text,P1: khác rỗng; P2: rỗng/thiếu,-,không có biên số – chỉ phân hoạch
-CfPFormMixin._update_cfp_texts,src/pretalx/cfp/forms.py,field_data.label,P1: khác rỗng; P2: thiếu,-,không có biên số – chỉ phân hoạch
+CfPFormMixin._update_cfp_texts,src/pretalx/cfp/forms.py,"Input [self, field_name] → field_data.help_text",P1: khác rỗng; P2: rỗng/thiếu,-,không có biên số – chỉ phân hoạch
+CfPFormMixin._update_cfp_texts,src/pretalx/cfp/forms.py,"Input [self, field_name] → field_data.label",P1: khác rỗng; P2: thiếu,-,không có biên số – chỉ phân hoạch
 PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,self.celery_args,"P1: tuple độ dài 2 (cargs, ckwargs)",P2: None/rỗng → ''; P3: độ dài !=2 → '',"len: 1, 2, 3"
-PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,cargs,"P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên",P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự),không có biên số – chỉ phân hoạch
+PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Input [self] → cargs,"P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên",P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự),không có biên số – chỉ phân hoạch
 PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,ckwargs,P1: dict khác rỗng → in 'Task kwargs'; P2: rỗng/None → bỏ,-,không có biên số – chỉ phân hoạch
-JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,obj (kwarg),P1: None; P2: đối tượng model,-,không có biên số – chỉ phân hoạch
+JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,Input [self] → obj (kwarg),P1: None; P2: đối tượng model,-,không có biên số – chỉ phân hoạch
 JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,self.instance sẵn có,P1: có (ModelForm); P2: không có/None,-,không có biên số – chỉ phân hoạch
 JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,self.obj (thuộc tính),P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 JsonSubfieldMixin.__init__,src/pretalx/common/forms/mixins.py,"getattr(instance, path)",P1: dict chứa field; P2: dict không chứa field; P3: None,-,không có biên số – chỉ phân hoạch
@@ -767,12 +767,12 @@ ActionsColumn._render_button,src/pretalx/common/tables/columns.py,action['color'
 ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,self.choices,P1: rỗng; P2: không có group; P3: group liên tiếp giống nhau; P4: group xen kẽ,-,"số choice: 0, 1, 2"
 ChoiceFilter._grouped_choices,src/pretalx/common/tables/filters.py,choice.group,P1: ''/None; P2: chuỗi/lazy string,-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,apply_initials,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-TableFilterSet.values,src/pretalx/common/tables/filters.py,data có tham số filter nào,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+TableFilterSet.values,src/pretalx/common/tables/filters.py,Input [self] → data có tham số filter nào,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,filter.get_initial(),P1: None; P2: scalar; P3: list/set,-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,filter.is_available(),P1: True; P2: False (khi có param),-,không có biên số – chỉ phân hoạch
 TableFilterSet.values,src/pretalx/common/tables/filters.py,cache,P1: lần gọi đầu; P2: lần gọi lại,-,không có biên số – chỉ phân hoạch
 task_cleanup_file,src/pretalx/common/tasks.py,model,"P1: một trong 'Answer','Cachedfile','Event','Profilepicture','Resource','Speakerinformation','Submission','User'",P2: tên khác/sai hoa thường → return,không có biên số – chỉ phân hoạch
-task_cleanup_file,src/pretalx/common/tasks.py,instance theo pk,P1: tồn tại và file.path == path → giữ file; P2: tồn tại nhưng file khác/không có field; P3: không tồn tại,-,không có biên số – chỉ phân hoạch
+task_cleanup_file,src/pretalx/common/tasks.py,"Input [model, pk, field, path] → instance theo pk",P1: tồn tại và file.path == path → giữ file; P2: tồn tại nhưng file khác/không có field; P3: không tồn tại,-,không có biên số – chỉ phân hoạch
 task_cleanup_file,src/pretalx/common/tasks.py,đường dẫn path trên đĩa,P1: tồn tại → xoá,P2: không tồn tại → không làm gì,không có biên số – chỉ phân hoạch
 task_cleanup_file,src/pretalx/common/tasks.py,default_storage.delete,P1: thành công,P2: OSError → log,không có biên số – chỉ phân hoạch
 datetimerange,src/pretalx/common/templatetags/datetimerange.py,start / end có giá trị,"P1: cả hai có; P2: start có, end None → chỉ start; P3: cả hai None → ''","P4: start None, end có",không có biên số – chỉ phân hoạch
@@ -793,9 +793,9 @@ OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,request.
 OrgaTableMixin.get_table_pagination,src/pretalx/common/views/generic.py,GET page_size,P1: số >=1 (kẹp 250),P2: thiếu/không hợp lệ/<1,"0, 1, 250, 251"
 AsyncFileDownloadMixin.handle_async_download,src/pretalx/common/views/mixins.py,GET cached_file,"P1: id CachedFile hợp lệ, có file, đúng session",P2: không phải UUID; P3: không tồn tại; P4: không có file; P5: không thuộc session; P6: rỗng/vắng,không có biên số – chỉ phân hoạch
 AsyncFileDownloadMixin.handle_async_download,src/pretalx/common/views/mixins.py,GET async_id,P1: có -> _check_task_status; P2: vắng -> start_async_download,-,không có biên số – chỉ phân hoạch
-AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.ready(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.successful(),P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,result.state & result.info,P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING),-,không có biên số – chỉ phân hoạch
+AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,"Input [self, request] → result.ready()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,"Input [self, request] → result.successful()",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,"Input [self, request] → result.state & result.info",P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING),-,không có biên số – chỉ phân hoạch
 AsyncTaskProgressMixin._check_task_progress,src/pretalx/common/views/mixins.py,Header HX-Request,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
 custom_domain_points_to_site,src/pretalx/event/validators/event.py,value,P1: rỗng/None → True; P2: 'https://host[:port]',P3: scheme khác https (vd 'http://'),không có biên số – chỉ phân hoạch
 custom_domain_points_to_site,src/pretalx/event/validators/event.py,settings.SITE_HOST,P1: rỗng → True; P2: có giá trị,-,không có biên số – chỉ phân hoạch
@@ -820,12 +820,12 @@ QuestionView.get_context_data,src/pretalx/orga/views/cfp.py,self.action,P1: 'lis
 QuestionView.get_context_data,src/pretalx/orga/views/cfp.py,has_create_permission,P1: True -> create_url; P2: False,-,không có biên số – chỉ phân hoạch
 QuestionView.get_context_data,src/pretalx/orga/views/cfp.py,self.object,P1: có câu hỏi -> thêm thống kê trả lời; P2: None -> trả sớm,-,không có biên số – chỉ phân hoạch
 EventLive.post,src/pretalx/orga/views/event.py,POST action,P1: 'activate'; P2: khác 'activate' (vd 'deactivate'),P3: thiếu/giá trị lạ -> rơi vào nhánh ẩn,không có biên số – chỉ phân hoạch
-EventLive.post,src/pretalx/orga/views/event.py,event.is_public,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+EventLive.post,src/pretalx/orga/views/event.py,"Input [self, request] → event.is_public",P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 EventLive.post,src/pretalx/orga/views/event.py,activate_event trả exceptions,P1: rỗng (kèm extra_messages 0..n); P2: >=1 exception,-,"số extra_messages: 0, 1, 2"
 BulkReview.post,src/pretalx/orga/views/review.py,POST['_submission'],C1: code thuộc self.submissions (reviewable cho user),C2: thiếu/rỗng; C3: code không tồn tại/không reviewable,không có biên số – chỉ phân hoạch
 BulkReview.post,src/pretalx/orga/views/review.py,header HX-Request,H1: có (htmx); H2: không có,-,không có biên số – chỉ phân hoạch
 BulkReview.post,src/pretalx/orga/views/review.py,ReviewForm.is_valid(),V1: hợp lệ,V2: không hợp lệ (vd score ngoài choices),không có biên số – chỉ phân hoạch
-BulkReview.post,src/pretalx/orga/views/review.py,form.has_changed(),D1: True; D2: False,-,không có biên số – chỉ phân hoạch
+BulkReview.post,src/pretalx/orga/views/review.py,"Input [self, request] → form.has_changed()",D1: True; D2: False,-,không có biên số – chỉ phân hoạch
 BulkReview.post,src/pretalx/orga/views/review.py,review cũ của user cho submission,R1: chưa có; R2: đã có,-,không có biên số – chỉ phân hoạch
 TalkList.post,src/pretalx/orga/views/schedule.py,request.body,B1: JSON object hợp lệ,B2: không phải JSON,không có biên số – chỉ phân hoạch
 TalkList.post,src/pretalx/orga/views/schedule.py,data['start'],S1: ISO datetime hợp lệ; S2: thiếu/rỗng → event.datetime_from,S3: chuỗi không phải ISO,không có biên số – chỉ phân hoạch
@@ -849,7 +849,7 @@ TalkSlot.clean,src/pretalx/schedule/models/slot.py,end,P1: None; P2: trong kho�
 TalkSlot.clean,src/pretalx/schedule/models/slot.py,room,P1: None; P2: room hiển thị,P3: room hidden,không có biên số – chỉ phân hoạch
 validate_slot_within_event,src/pretalx/schedule/validators/slot.py,value,"P1: None/falsy; P2: trong [datetime_from, datetime_to]",P3: < datetime_from; P4: > datetime_to,"datetime_from (00:00:00 ngày đầu) -1s, =, +1s; datetime_to (23:59:59 ngày cuối) -1s, =, +1s"
 validate_slot_within_event,src/pretalx/schedule/validators/slot.py,event,P1: có,P2: None,không có biên số – chỉ phân hoạch
-InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,emails (additional_speaker),P1: rỗng; P2: >=1 email,-,"số email: 0, 1, nhiều"
+InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → emails (additional_speaker),P1: rỗng; P2: >=1 email,-,"số email: 0, 1, nhiều"
 InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,instance._state.adding,"P1: True (current=1,pending=0); P2: False (đếm từ DB)",-,không có biên số – chỉ phân hoạch
 InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,email đã được mời (so sánh không phân biệt hoa thường),P1: chưa mời; P2: đã mời,-,không có biên số – chỉ phân hoạch
 InfoForm.clean_additional_speaker,src/pretalx/submission/interfaces/forms/submission.py,tổng current+pending+new so với max_speakers,P1: <= max,P2: > max,"max=3: tổng 2, 3, 4"
@@ -895,9 +895,9 @@ get_client_ip,src/pretalx/person/interfaces/forms/auth.py,settings.TRUSTED_PROXY
 get_client_ip,src/pretalx/person/interfaces/forms/auth.py,HTTP_X_FORWARDED_FOR,P1: có; P2: thiếu/rỗng,-,không có biên số – chỉ phân hoạch
 get_client_ip,src/pretalx/person/interfaces/forms/auth.py,số entry XFF so với count (count=2),P1: >= count,P2: < count,"1, 2, 3"
 update_review_phase,src/pretalx/submission/domain/review.py,event.active_review_phase,"P1: None; P2: có, now trong cửa sổ; P3: có, now ngoài cửa sổ",-,không có biên số – chỉ phân hoạch
-update_review_phase,src/pretalx/submission/domain/review.py,phase.start,P1: None; P2: <= now,P3: > now,"now=T: start=T-1s, T, T+1s"
-update_review_phase,src/pretalx/submission/domain/review.py,phase.end,P1: None; P2: >= now,P3: < now,"now=T: end=T-1s, T, T+1s"
-update_review_phase,src/pretalx/submission/domain/review.py,phase kế tiếp trong review_phases,P1: có phase khớp; P2: không có,-,không có biên số – chỉ phân hoạch
+update_review_phase,src/pretalx/submission/domain/review.py,Input [event] → phase.start,P1: None; P2: <= now,P3: > now,"now=T: start=T-1s, T, T+1s"
+update_review_phase,src/pretalx/submission/domain/review.py,Input [event] → phase.end,P1: None; P2: >= now,P3: < now,"now=T: end=T-1s, T, T+1s"
+update_review_phase,src/pretalx/submission/domain/review.py,Input [event] → phase kế tiếp trong review_phases,P1: có phase khớp; P2: không có,-,không có biên số – chỉ phân hoạch
 QuestionsForm.save,src/pretalx/submission/interfaces/forms/question.py,tham số submission/speaker/review,P1: truyền vào (ghi đè); P2: None (dùng self.*),-,không có biên số – chỉ phân hoạch
 QuestionsForm.save,src/pretalx/submission/interfaces/forms/question.py,target object tương ứng question.target,P1: có,P2: None (không có target),không có biên số – chỉ phân hoạch
 QuestionsForm.save,src/pretalx/submission/interfaces/forms/question.py,cleaned_data,P1: rỗng; P2: >=1 field,-,không có biên số – chỉ phân hoạch
@@ -906,9 +906,9 @@ SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces
 SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,số type khả dụng,P1: 0; P2: 1; P3: >=2,-,"0, 1, 2"
 SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,restricted_by_access_code,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 SubmissionInfoForm._configure_submission_types,src/pretalx/submission/interfaces/forms/submission.py,duration field required,P1: True; P2: False (thêm duration_help),-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,start,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
-SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,end so với start,P1: None; P2: end >= start,P3: end < start,"start=10:00: end=09:59:59, 10:00:00, 10:00:01"
-SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,room,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → start,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → end so với start,P1: None; P2: end >= start,P3: end < start,"start=10:00: end=09:59:59, 10:00:00, 10:00:01"
+SubmissionOrgaForm.clean,src/pretalx/submission/interfaces/forms/submission.py,Input [self] → room,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
 Submission.active_resources,src/pretalx/submission/models/submission.py,resource.link,P1: có; P2: rỗng,-,không có biên số – chỉ phân hoạch
 Submission.active_resources,src/pretalx/submission/models/submission.py,resource.resource (file),P1: có file tên hợp lệ; P2: không file / name == 'None',-,không có biên số – chỉ phân hoạch
 Submission.active_resources,src/pretalx/submission/models/submission.py,số resource hợp lệ,P1: 0; P2: 1; P3: nhiều (sắp xếp theo link),-,"0, 1, 2"
@@ -944,13 +944,13 @@ task_process_image,src/pretalx/common/tasks.py,get_image_for_model,P1: trả fil
 task_process_image,src/pretalx/common/tasks.py,name,P1: None → xử lý; P2: trùng image.name → xử lý,P3: khác image.name (file đã thay) → bỏ qua,không có biên số – chỉ phân hoạch
 task_process_image,src/pretalx/common/tasks.py,process_image,P1: thành công,P2: ném OSError/SyntaxError/ValueError → log; P3: ném lỗi khác → lan ra,không có biên số – chỉ phân hoạch
 apply_date_edit,src/pretalx/event/domain/event.py,wip_schedule có talk start not null,P1: có ≥1 talk đã xếp lịch; P2: không có,-,"số talk đã xếp: 0, 1"
-apply_date_edit,src/pretalx/event/domain/event.py,start_delta (date_from mới - cũ),P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
-apply_date_edit,src/pretalx/event/domain/event.py,end_delta (date_to mới - cũ),P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
+apply_date_edit,src/pretalx/event/domain/event.py,"Input [event, old_event] → start_delta (date_from mới - cũ)",P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
+apply_date_edit,src/pretalx/event/domain/event.py,"Input [event, old_event] → end_delta (date_to mới - cũ)",P1: 0; P2: ≠0,-,"-1 ngày, 0, +1 ngày"
 apply_date_edit,src/pretalx/event/domain/event.py,độ dài mới so với cũ,P1: ngắn hơn (shortened); P2: bằng; P3: dài hơn,-,"độ dài: cũ-1 ngày, cũ, cũ+1 ngày"
 user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,user.cached_teams,P1: rỗng; P2: có team thuộc organiser; P3: chỉ có team organiser khác,-,"số team: 0, 1, 2"
 user_teams_in_organiser,src/pretalx/event/domain/queries/team.py,filters (**kwargs),P1: không có filter; P2: filter khớp; P3: filter không khớp,P4: tên field không tồn tại → AttributeError,không có biên số – chỉ phân hoạch
 can_view_speaker_names,src/pretalx/orga/rules.py,đội reviewer của user trong event,P1: không có team; P2: tất cả team force_hide_speaker_names=True; P3: có ít nhất 1 team không force_hide,-,"số team: 0, 1, 2"
-can_view_speaker_names,src/pretalx/orga/rules.py,event.active_review_phase,P1: None; P2: phase.can_see_speaker_names=True; P3: =False,-,không có biên số – chỉ phân hoạch
+can_view_speaker_names,src/pretalx/orga/rules.py,"Input [user, obj] → event.active_review_phase",P1: None; P2: phase.can_see_speaker_names=True; P3: =False,-,không có biên số – chỉ phân hoạch
 QuestionView.order_handler,src/pretalx/orga/views/cfp.py,has_update_permission,P1: True,P2: False -> permission_denied,không có biên số – chỉ phân hoạch
 QuestionView.order_handler,src/pretalx/orga/views/cfp.py,GET target,P1: 'sessions' hoặc 'speakers',"P2: 'reviews', '', None, giá trị lạ -> Http404",không có biên số – chỉ phân hoạch
 QuestionView.order_handler,src/pretalx/orga/views/cfp.py,POST order,P1: chuỗi id số phân tách dấu phẩy; P2: rỗng/thiếu -> chỉ trả list,P3: chứa phần tử không phải số (kể cả rỗng do dấu phẩy thừa),"số phần tử: 0 (''), 1, nhiều"
@@ -986,7 +986,7 @@ is_agenda_visible,src/pretalx/agenda/rules.py,feature flag show_schedule,P1: Tru
 is_agenda_visible,src/pretalx/agenda/rules.py,event.current_schedule,P1: có schedule đã phát hành,P2: None,không có biên số – chỉ phân hoạch
 ScheduleMixin.get_object,src/pretalx/agenda/views/schedule.py,self.version,P1: None/''; P2: version tồn tại (không phân biệt hoa thường); P3: version không tồn tại,-,không có biên số – chỉ phân hoạch
 ScheduleMixin.get_object,src/pretalx/agenda/views/schedule.py,event.current_schedule,P1: có,P2: None,không có biên số – chỉ phân hoạch
-TiebreakerOrderingFilter.get_ordering,src/pretalx/api/filters/ordering.py,ordering (kết quả super().get_ordering từ ?ordering= / view.ordering),P1: None hoặc rỗng; P2: list không chứa pk/id; P3: list chứa 'pk' hoặc '-pk'; P4: list chứa tên pk 'id'/'-id',(không có – field ordering không hợp lệ đã bị lớp cha loại bỏ),"số phần tử: 0, 1, 2"
+TiebreakerOrderingFilter.get_ordering,src/pretalx/api/filters/ordering.py,request.GET['ordering'] / view.ordering,P1: None hoặc rỗng; P2: list không chứa pk/id; P3: list chứa 'pk' hoặc '-pk'; P4: list chứa tên pk 'id'/'-id',(không có – field ordering không hợp lệ đã bị lớp cha loại bỏ),"số phần tử: 0, 1, 2"
 TiebreakerOrderingFilter.get_ordering,src/pretalx/api/filters/ordering.py,queryset.model._meta.pk (name/attname),"P1: pk tên 'id' (attname 'id'); P2: pk là OneToOne, name 'user' attname 'user_id'",,không có biên số – chỉ phân hoạch
 InfoStep.get_form_initial,src/pretalx/cfp/flow/steps.py,GET submission_type/track,P1: thiếu/rỗng; P2: '<pk>' số; P3: '<pk>-slug',"P4: không phải số ('abc', '-5'); P5: pk không tồn tại / thuộc event khác","pk: 0, 1, nom"
 AvailabilitiesField._parse_availabilities_json,src/pretalx/common/forms/fields.py,jsonavailabilities (chuỗi),P1: JSON object có 'availabilities' là list,"P2: JSON sai cú pháp; P3: JSON không phải object (list, số); P4: object thiếu 'availabilities'; P5: 'availabilities' không phải list; P6: None (không phải chuỗi)",không có biên số – chỉ phân hoạch
@@ -996,8 +996,8 @@ JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,"geta
 JsonSubfieldMixin._apply_json_subfields,src/pretalx/common/forms/mixins.py,Meta.json_fields,P1: nhiều field cùng path; P2: các path khác nhau; P3: rỗng,-,"số field: 0, 1, 2"
 TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,name,P1: thường; P2: 'code',"P3: thuộc exempt_columns (pk, actions)",không có biên số – chỉ phân hoạch
 TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,self.export,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.exclude_from_export,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
-TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,inner.export_only,P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,"Input [self, name, column] → inner.exclude_from_export",P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
+TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,"Input [self, name, column] → inner.export_only",P1: False/không có; P2: True,-,không có biên số – chỉ phân hoạch
 TablePreferencesForm._is_configurable,src/pretalx/common/forms/tables.py,column có thuộc tính .column,P1: BoundColumn (có .column); P2: Column trần,-,không có biên số – chỉ phân hoạch
 settings_keys,src/pretalx/common/log.py,số form,P1: 0 → []; P2: >=1,-,"0, 1, 2"
 settings_keys,src/pretalx/common/log.py,form.Meta.json_fields,P1: không có → bỏ; P2: dict {name: path} → 'path.name',-,không có biên số – chỉ phân hoạch
@@ -1023,12 +1023,12 @@ GenericVerifyView.render_result,src/pretalx/common/views/verification.py,kind,P1
 build_session_mail_task_data,src/pretalx/mail/domain/compose.py,recipient_contexts,P1: rỗng; P2: ctx chỉ có speaker; P3: ctx có speaker+submission; P4: có speaker+submission+slot,P5: ctx thiếu 'speaker' → KeyError,"số phần tử: 0, 1, 2"
 build_session_mail_task_data,src/pretalx/mail/domain/compose.py,submission / slot,P1: None/falsy (bỏ qua); P2: đối tượng có pk,-,không có biên số – chỉ phân hoạch
 build_session_mail_task_data,src/pretalx/mail/domain/compose.py,skip_queue,P1: False (mặc định); P2: True,-,không có biên số – chỉ phân hoạch
-MailContext.render_placeholder,src/pretalx/mail/domain/context.py,identifier trong cache,P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
+MailContext.render_placeholder,src/pretalx/mail/domain/context.py,"Input [self, placeholder] → identifier trong cache",P1: có (cache hit); P2: chưa có,-,không có biên số – chỉ phân hoạch
 MailContext.render_placeholder,src/pretalx/mail/domain/context.py,kết quả placeholder.render,P1: trả giá trị,P2: ném FieldFetchBlocked/DatabaseError (propagate nguyên); P3: ném Exception khác (bọc MailPlaceholderError),không có biên số – chỉ phân hoạch
 _validate_safe_extra_context,src/pretalx/mail/domain/context.py,safe_extra_context,"P1: None/{}; P2: dict mọi value thuộc {SafeString, EmailAlternativeString, UrlString, int, float, Decimal}","P3: có value kiểu khác (str, None, list)","số phần tử: 0, 1, 2"
 mail_backend_for_event,src/pretalx/mail/domain/smtp.py,mail_settings['smtp_use_custom'],P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 mail_backend_for_event,src/pretalx/mail/domain/smtp.py,force_custom,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-MailTemplateForm.__init__,src/pretalx/mail/interfaces/forms/template.py,event (kwargs hoặc self.event),P1: truyền qua kwargs; P2: có sẵn self.event (lớp con),P3: không có → TypeError,không có biên số – chỉ phân hoạch
+MailTemplateForm.__init__,src/pretalx/mail/interfaces/forms/template.py,Input [self] → event (kwargs hoặc self.event),P1: truyền qua kwargs; P2: có sẵn self.event (lớp con),P3: không có → TypeError,không có biên số – chỉ phân hoạch
 MailTemplateForm.__init__,src/pretalx/mail/interfaces/forms/template.py,instance.event_id,P1: None (template mới) → gán event; P2: đã có,-,không có biên số – chỉ phân hoạch
 task_create_mails_for_template,src/pretalx/mail/tasks.py,template_id,P1: tồn tại,P2: không tồn tại → MailTemplate.DoesNotExist,không có biên số – chỉ phân hoạch
 task_create_mails_for_template,src/pretalx/mail/tasks.py,recipients,P1: rỗng; P2: list hợp lệ,-,"số recipient: 0, 1"
@@ -1047,13 +1047,13 @@ Anonymise.form_valid,src/pretalx/orga/views/submission.py,self.object.is_anonymi
 Anonymise.form_valid,src/pretalx/orga/views/submission.py,POST['action'],N1: 'next'; N2: thiếu/'save'/khác,-,không có biên số – chỉ phân hoạch
 Anonymise.form_valid,src/pretalx/orga/views/submission.py,next_unanonymised (submission anonymised IS NULL đầu tiên),X1: tồn tại; X0: None,-,không có biên số – chỉ phân hoạch
 is_only_reviewer,src/pretalx/person/rules.py,user,P1: đăng nhập,P2: None; P3: anonymous,không có biên số – chỉ phân hoạch
-is_only_reviewer,src/pretalx/person/rules.py,permissions,"P1: có is_reviewer, không can_change_submissions; P2: có cả hai; P3: không is_reviewer",-,không có biên số – chỉ phân hoạch
+is_only_reviewer,src/pretalx/person/rules.py,"Input [user, obj] → permissions","P1: có is_reviewer, không can_change_submissions; P2: có cả hai; P3: không is_reviewer",-,không có biên số – chỉ phân hoạch
 is_deletable_speaker_profile,src/pretalx/person/rules.py,obj,P1: SpeakerProfile,P2: kiểu khác (User/None),không có biên số – chỉ phân hoạch
 is_deletable_speaker_profile,src/pretalx/person/rules.py,obj.is_managed (user_id None),P1: True,P2: False,không có biên số – chỉ phân hoạch
-is_deletable_speaker_profile,src/pretalx/person/rules.py,submission_count (annotate),P1: 0; P2: >0; P3: không annotate → query,-,"0, 1"
+is_deletable_speaker_profile,src/pretalx/person/rules.py,"Input [user, obj] → submission_count (annotate)",P1: 0; P2: >0; P3: không annotate → query,-,"0, 1"
 Availability.union,src/pretalx/schedule/models/availability.py,availabilities,"P1: rỗng; P2: 1 phần tử; P3: nhiều, rời nhau; P4: chồng; P5: kề nhau (gộp vì non-strict); P6: lồng nhau; P7: chưa sắp xếp / generator",,"số phần tử: 0, 1, 2; khoảng cách: -1s, 0, +1s"
 set_pending_state,src/pretalx/submission/domain/submission.py,new_state so với submission.state,P1: khác state hiện tại; P2: None,P3: bằng state hiện tại,không có biên số – chỉ phân hoạch
-set_pending_state,src/pretalx/submission/domain/submission.py,previous pending_state / new_state thuộc accepted_states,P1: một trong hai thuộc accepted/confirmed; P2: không cái nào,-,không có biên số – chỉ phân hoạch
+set_pending_state,src/pretalx/submission/domain/submission.py,"Input [submission, new_state] → previous pending_state / new_state thuộc accepted_states",P1: một trong hai thuộc accepted/confirmed; P2: không cái nào,-,không có biên số – chỉ phân hoạch
 SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,submission.title (độ dài sau escape),P1: len <= 200; P2: len > 200 (cắt còn 199 + '…'),-,"len=199, 200, 201"
 SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,submission.abstract,P1: rỗng/None (bỏ đoạn); P2: len <= 140; P3: len > 140 (cắt),-,"len=139, 140, 141"
 SubmissionCard.draw,src/pretalx/submission/interfaces/cards.py,submission.notes,P1: rỗng/None; P2: len <= 140; P3: len > 140,-,"len=140, 141"
@@ -1069,9 +1069,9 @@ AnswerCreateSerializer.__init__,src/pretalx/api/serializers/question.py,context[
 AnswerCreateSerializer.__init__,src/pretalx/api/serializers/question.py,request.user (quyền xem question),P1: orga (thấy mọi question); P2: user hạn chế,,không có biên số – chỉ phân hoạch
 TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,self.instance,P1: None (tạo mới); P2: slot không có submission (break/blocker),P3: slot có submission,không có biên số – chỉ phân hoạch
 TalkSlotOrgaSerializer.validate_description,src/pretalx/api/serializers/schedule.py,value,P1: chuỗi bất kỳ (kể cả rỗng),,không có biên số – chỉ phân hoạch
-QuestionViewSet.icon,src/pretalx/api/views/question.py,question.show_icon,P1: True,P2: False,không có biên số – chỉ phân hoạch
-QuestionViewSet.icon,src/pretalx/api/views/question.py,question.icon,"P1: khóa có trong PLATFORM_ICONS ('github','bsky',...)",P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS,không có biên số – chỉ phân hoạch
-QuestionViewSet.icon,src/pretalx/api/views/question.py,question (get_object),P1: tồn tại và user được xem,P2: không tồn tại/không được xem,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,"Input [self, request] → question.show_icon",P1: True,P2: False,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,"Input [self, request] → question.icon","P1: khóa có trong PLATFORM_ICONS ('github','bsky',...)",P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,"Input [self, request] → question (get_object)",P1: tồn tại và user được xem,P2: không tồn tại/không được xem,không có biên số – chỉ phân hoạch
 RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,request.method,P1: an toàn (GET/HEAD/OPTIONS); P2: không an toàn (POST/PUT/PATCH/DELETE),,không có biên số – chỉ phân hoạch
 RoomViewSet.get_unversioned_serializer_class,src/pretalx/api/views/room.py,has_perm('update'),P1: True; P2: False,,không có biên số – chỉ phân hoạch
 TemplateFlowStep.get_context_data,src/pretalx/cfp/flow/base.py,kwargs truyền vào,P1: rỗng; P2: đã có khóa step/event/... (không bị ghi đè),-,không có biên số – chỉ phân hoạch
@@ -1165,7 +1165,7 @@ get_full_notifications,src/pretalx/schedule/domain/notifications.py,event.curren
 get_full_notifications,src/pretalx/schedule/domain/notifications.py,speaker,P1: speaker có talk; P2: speaker không có talk trong lịch hiện tại,P3: None,không có biên số – chỉ phân hoạch
 TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,_annotated_signup_status,P1: có thuộc tính (kể cả None); P2: không có,,không có biên số – chỉ phân hoạch
 TalkSlot.signup_status,src/pretalx/schedule/models/slot.py,submission_id,P1: có; P2: None,,không có biên số – chỉ phân hoạch
-redeem_access_code,src/pretalx/submission/domain/access_code.py,locked (bản ghi access code khóa select_for_update),P1: tồn tại trong DB,P2: None (đã bị xóa),không có biên số – chỉ phân hoạch
+redeem_access_code,src/pretalx/submission/domain/access_code.py,Input [access_code] → locked (bản ghi access code khóa select_for_update),P1: tồn tại trong DB,P2: None (đã bị xóa),không có biên số – chỉ phân hoạch
 redeem_access_code,src/pretalx/submission/domain/access_code.py,maximum_uses,P1: None/0 (không giới hạn); P2: số nguyên >=1,-,"maximum_uses=1 với redeemed: 0 (min-1 của redeemed=max), 1 (=max)"
 redeem_access_code,src/pretalx/submission/domain/access_code.py,redeemed (so với maximum_uses),P1: redeemed < maximum_uses,P2: redeemed >= maximum_uses,"maximum_uses=5: redeemed=3,4 (max-1),5 (max),6 (max+1)"
 submission_state_facets,src/pretalx/submission/domain/queries/submission.py,usable_states,P1: None/[] (không lọc); P2: danh sách trạng thái,-,"số phần tử: 0, 1, nhiều"
@@ -1203,7 +1203,7 @@ SpeakerViewSet.can_change_submissions,src/pretalx/api/views/speaker.py,"user.has
 SpeakerViewSet.get_serializer_context,src/pretalx/api/views/speaker.py,self.event,P1: có,P2: None,không có biên số – chỉ phân hoạch
 SpeakerViewSet.get_serializer_context,src/pretalx/api/views/speaker.py,"has_perm('submission.orga_list_submission', event)",P1: True (orga); P2: False (public),,không có biên số – chỉ phân hoạch
 TeamViewSet.invite,src/pretalx/api/views/team.py,request.data['email'],P1: email hợp lệ chưa là thành viên/chưa mời,P2: thiếu/sai định dạng; P3: đã là thành viên (iexact); P4: đã được mời (iexact),không có biên số – chỉ phân hoạch
-TeamViewSet.invite,src/pretalx/api/views/team.py,team (get_object),P1: tồn tại,P2: không tồn tại,không có biên số – chỉ phân hoạch
+TeamViewSet.invite,src/pretalx/api/views/team.py,"Input [self, request] → team (get_object)",P1: tồn tại,P2: không tồn tại,không có biên số – chỉ phân hoạch
 EventStartpage.access_code,src/pretalx/cfp/views/event.py,GET access_code,P1: mã tồn tại (khác hoa thường); P2: thiếu/rỗng,P3: mã không tồn tại,không có biên số – chỉ phân hoạch
 DeleteAccountView.post,src/pretalx/cfp/views/user.py,POST really,P1: có giá trị truthy,P2: thiếu/rỗng,không có biên số – chỉ phân hoạch
 ImageField.validate,src/pretalx/common/forms/fields.py,value (kiểu),P1: UploadedFile ảnh hợp lệ; P2: File đã lưu (không phải UploadedFile) -> không kiểm tra ảnh; P3: None/'' khi required=False,P4: UploadedFile hỏng/không phải ảnh; P5: None khi required=True,không có biên số – chỉ phân hoạch
@@ -1229,13 +1229,13 @@ render_export,src/pretalx/common/tables/export.py,config['serializer'],P1: 'csv'
 render_export,src/pretalx/common/tables/export.py,config['serializer_options'],P1: None; P2: dict,-,không có biên số – chỉ phân hoạch
 render_export,src/pretalx/common/tables/export.py,build_export_table,P1: thành công,P2: raise ExportError ('unknown table'/'permission denied'),không có biên số – chỉ phân hoạch
 TableFilter.field,src/pretalx/common/tables/filters.py,_field,P1: chuỗi khác rỗng; P2: None/'',-,không có biên số – chỉ phân hoạch
-TableFilter.template_name,src/pretalx/common/tables/filters.py,control,P1: RANGE ('range'); P2: khác (multi/choice/boolean/search),-,không có biên số – chỉ phân hoạch
+TableFilter.template_name,src/pretalx/common/tables/filters.py,Input [self] → control,P1: RANGE ('range'); P2: khác (multi/choice/boolean/search),-,không có biên số – chỉ phân hoạch
 BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,value,P1: True; P2: False,P3: None (không đặt),không có biên số – chỉ phân hoạch
 BooleanFilter.get_pills,src/pretalx/common/tables/filters.py,yes_label/no_label,P1: mặc định; P2: tuỳ chỉnh,-,không có biên số – chỉ phân hoạch
 TableFilterSet.filtered_count,src/pretalx/common/tables/filters.py,_filtered_qs,P1: None (chưa gọi filter); P2: queryset,-,"count: 0, 1, nom=5"
 title_segment,src/pretalx/common/templatetags/page_title.py,"value (sau strip, bỏ hậu tố '::')",P1: còn nội dung → 'value :: '; P2: rỗng → '',P3: None → AttributeError,"độ dài sau xử lý: 0, 1"
 render_markdown_plaintext,src/pretalx/common/templatetags/rich_text.py,text,P1: chuỗi markdown khác rỗng; P2: kiểu khác str (int) → str(),P3: None/'' → '',không có biên số – chỉ phân hoạch
-_channel_luminance,src/pretalx/common/ui.py,c (kênh màu chuẩn hoá 0..1),P1: c <= 0.03928 → c/12.92; P2: c > 0.03928 → ((c+0.055)/1.055)^2.4,"P3: ngoài [0,1] (không kiểm tra)","min-1=-0.01, min=0, min+1=0.01, ngưỡng-=0.03927, ngưỡng=0.03928, ngưỡng+=0.03929, nom=0.5, max-1=0.99, max=1, max+1=1.01"
+_channel_luminance,src/pretalx/common/ui.py,c (kênh màu chuẩn hoá 0..1),P1: c <= 0.03928 → c/12.92; P2: c > 0.03928 → ((c+0.055)/1.055)^2.4,"P3: ngoài [0,1] (không kiểm tra)","min-1=-0.01, min=0, min+1=0.01, ngưỡng-=0.03, ngưỡng=0.03928, ngưỡng+=0.04, nom=0.5, max-1=0.99, max=1, max+1=1.01"
 CreateOrUpdateView.get_log_action,src/pretalx/common/views/generic.py,self.permission_action,"P1: 'create'; P2: giá trị khác ('update','delete',None,'Create')",-,không có biên số – chỉ phân hoạch
 CRUDView.permission_object,src/pretalx/common/views/generic.py,self.is_generic (action ∈ list/create),P1: True -> get_generic_permission_object(); P2: False -> get_permission_object() (=self.object),-,không có biên số – chỉ phân hoạch
 CRUDView.get_back_button,src/pretalx/common/views/generic.py,self.next_url,P1: có URL hợp lệ; P2: None,-,không có biên số – chỉ phân hoạch
@@ -1273,7 +1273,7 @@ SpeakerInformationTable.__init__,src/pretalx/orga/tables/speaker.py,event.has_ac
 SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,record.accepted_submission_count,P2: >=1 -> trả record.has_arrived,P1: None hoặc 0 -> None,"0 (min-1), 1 (min), 2 (min+1)"
 SpeakerTable.value_has_arrived,src/pretalx/orga/tables/speaker.py,record.has_arrived,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
 SpeakerTable.render_speaker_type,src/pretalx/orga/tables/speaker.py,record.is_managed,P1: True -> 'Managed'; P2: False/None -> 'Self-managed',-,không có biên số – chỉ phân hoạch
-ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,value,P1: None -> None; P2: số (int/float/Decimal) -> Decimal làm tròn 1 chữ số,P3: kiểu không định dạng được (str),"quanh mốc làm tròn 2.25: 2.249, 2.25, 2.251; 0; số âm"
+ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,value,P1: None -> None; P2: số (int/float/Decimal) -> Decimal làm tròn 1 chữ số,P3: kiểu không định dạng được (str),"quanh mốc làm tròn 2.25: 2.24, 2.25, 2.26; 0; số âm"
 RecoverView.dispatch,src/pretalx/orga/views/auth.py,token,P1: trùng pw_reset_token của 1 user,P2: không tồn tại / None,không có biên số – chỉ phân hoạch
 RecoverView.dispatch,src/pretalx/orga/views/auth.py,pw_reset_time,P1: >= now()-1 ngày,P2: < now()-1 ngày (hết hạn),"now-1d-1s, now-1d, now-1d+1s, now-1h (nom)"
 CfPTextDetail.form_valid,src/pretalx/orga/views/cfp.py,self.sform.is_valid(),P1: True -> lưu cả cfp và settings,"P2: False -> báo lỗi, form_invalid",không có biên số – chỉ phân hoạch
@@ -1285,7 +1285,7 @@ AccessCodeView.get_context_data,src/pretalx/orga/views/cfp.py,state của submis
 EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,request.method,P1: 'POST' -> formset bound với request.POST; P2: khác (GET) -> unbound,-,không có biên số – chỉ phân hoạch
 EventReviewSettings.scores_formset,src/pretalx/orga/views/event.py,ReviewScoreCategory theo event,P1: category của event hiện tại; P2: category của event khác -> loại,-,"số category: 0, 1, 2"
 TableExportView.get_queryset,src/pretalx/orga/views/exports.py,bảng export user dùng được,P1: bảng thuộc usable_export_tables; P2: bảng không được phép,-,không có biên số – chỉ phân hoạch
-TableExportView.get_queryset,src/pretalx/orga/views/exports.py,event của TableExport,P1: event hiện tại; P2: event khác,-,"số export hợp lệ: 0, 1"
+TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Input [self] → event của TableExport,P1: event hiện tại; P2: event khác,-,"số export hợp lệ: 0, 1"
 TableExportView.table_picker_form,src/pretalx/orga/views/exports.py,self.export_table_class,P1: có class -> None; P2: None -> TablePickerForm,-,không có biên số – chỉ phân hoạch
 ExportDownloadMixin.get_async_download_filename,src/pretalx/orga/views/exports.py,slugify(get_export_name()),P1: khác rỗng; P2: rỗng (tên '' hoặc toàn ký tự đặc biệt) -> 'export',-,không có biên số – chỉ phân hoạch
 ExportDownloadMixin.get_async_download_filename,src/pretalx/orga/views/exports.py,thời điểm now() theo event.tz,P1: thời điểm bất kỳ -> định dạng '%Y-%m-%d_%H-%M',-,"quanh nửa đêm giờ event: 23:59:59, 00:00:00 (Europe/Berlin)"
@@ -1299,8 +1299,8 @@ SpeakerDetail.mails,src/pretalx/orga/views/speaker.py,can_view_history (perm per
 SpeakerDetail.mails,src/pretalx/orga/views/speaker.py,state QueuedMail,M1: SENT,M2: DRAFT/khác (loại),không có biên số – chỉ phân hoạch
 SpeakerDetail.mails,src/pretalx/orga/views/speaker.py,to_speakers chứa speaker,T1: có; T2: không (mail cho speaker khác),-,không có biên số – chỉ phân hoạch
 SpeakerDetail.mails,src/pretalx/orga/views/speaker.py,số mail SENT tới speaker,N ≥ 0,-,"0, 1, 2"
-SpeakerInvite.get_object,src/pretalx/orga/views/speaker.py,speaker theo kwargs['code'],C1: tồn tại trong speakers_for_user (không phân biệt hoa thường),C2: không tồn tại,không có biên số – chỉ phân hoạch
-SpeakerInvite.get_object,src/pretalx/orga/views/speaker.py,speaker.user_id,U1: None (chưa có tài khoản) → trả speaker,U2: có user → Http404,không có biên số – chỉ phân hoạch
+SpeakerInvite.get_object,src/pretalx/orga/views/speaker.py,Input [self] → speaker theo kwargs['code'],C1: tồn tại trong speakers_for_user (không phân biệt hoa thường),C2: không tồn tại,không có biên số – chỉ phân hoạch
+SpeakerInvite.get_object,src/pretalx/orga/views/speaker.py,Input [self] → speaker.user_id,U1: None (chưa có tài khoản) → trả speaker,U2: có user → Http404,không có biên số – chỉ phân hoạch
 SubmissionDelete.action_object_name,src/pretalx/orga/views/submission.py,use_confirm_dialog (HX-Request và HX-Target),D1: HX-Request có và target=='dialog-action-confirm-content',D2: không có HX-Request; D3: có HX-Request nhưng target khác,không có biên số – chỉ phân hoạch
 UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,orga,P1: True (giữ keep_logged_in); P2: False (xóa),-,không có biên số – chỉ phân hoạch
 UserForm.__init__,src/pretalx/person/interfaces/forms/auth.py,kwargs 'event',P1: có (bị bỏ); P2: không,-,không có biên số – chỉ phân hoạch
@@ -1325,9 +1325,9 @@ _locale_choices,src/pretalx/submission/interfaces/filters.py,event.named_content
 _locale_choices,src/pretalx/submission/interfaces/filters.py,số submission theo content_locale,P1: 0; P2: >=1,-,"count=0, 1, nhiều"
 CfP.tag_limits,src/pretalx/submission/models/cfp.py,cfp.fields['tags'],P1: dict có min/max; P2: dict thiếu key; P3: thiếu/rỗng (dùng default),-,không có biên số – chỉ phân hoạch
 SubmissionType.default_duration_display,src/pretalx/submission/models/type.py,default_duration (phút),P2: >=1,P1: None/0 -> '',"0, 1, 59, 60, 61"
-reviewer_can_create_tags,src/pretalx/submission/rules.py,event.active_review_phase,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
-reviewer_can_create_tags,src/pretalx/submission/rules.py,phase.can_tag_submissions,P1: 'create_tags'; P2: 'use_tags' / 'never',-,không có biên số – chỉ phân hoạch
+reviewer_can_create_tags,src/pretalx/submission/rules.py,"Input [user, obj] → event.active_review_phase",P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+reviewer_can_create_tags,src/pretalx/submission/rules.py,"Input [user, obj] → phase.can_tag_submissions",P1: 'create_tags'; P2: 'use_tags' / 'never',-,không có biên số – chỉ phân hoạch
 can_be_removed,src/pretalx/submission/rules.py,obj,P1: submission; P2: None,-,không có biên số – chỉ phân hoạch
 can_be_removed,src/pretalx/submission/rules.py,obj.state,P1: khác DRAFT; P2: DRAFT,-,không có biên số – chỉ phân hoạch
-can_view_reviewer_names,src/pretalx/submission/rules.py,event.active_review_phase,P1: None; P2: có,-,không có biên số – chỉ phân hoạch
-can_view_reviewer_names,src/pretalx/submission/rules.py,phase.can_see_reviewer_names,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
+can_view_reviewer_names,src/pretalx/submission/rules.py,"Input [user, obj] → event.active_review_phase",P1: None; P2: có,-,không có biên số – chỉ phân hoạch
+can_view_reviewer_names,src/pretalx/submission/rules.py,"Input [user, obj] → phase.can_see_reviewer_names",P1: True; P2: False,-,không có biên số – chỉ phân hoạch

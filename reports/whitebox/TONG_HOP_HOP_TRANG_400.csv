@@ -41,7 +41,7 @@ U039,talk_card,agenda/views/ascii.py,41-108,16,20,28,10,9,18,18,100.0%,,5,U039_t
 U040,SubmitWizard.done,cfp/views/wizard.py,114-161,16,19,26,9,8,16,16,100.0%,,5,U040_SubmitWizard.done
 U041,ProfilePictureField.clean,common/forms/fields.py,291-350,16,26,36,12,11,22,22,100.0%,,4,U041_ProfilePictureField.clean
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,975-1026,16,16,22,8,7,14,14,100.0%,,3,U042_CfPEditorMixin._build_field_data
-U043,FrabJsonExporter._get_data,schedule/interfaces/exporters.py,199-313,16,3,2,1,0,0,0,N/A,29/30,1,U043_FrabJsonExporter._get_data
+U043,FrabJsonExporter._get_data,schedule/interfaces/exporters.py,199-313,16,3,2,1,0,0,0,N/A,30/30,2,U043_FrabJsonExporter._get_data
 U044,ProfilePictureWidget.get_context,common/forms/widgets.py,747-786,15,10,13,5,4,8,8,100.0%,,1,U044_ProfilePictureWidget.get_context
 U045,activitylog_object_parts,common/log.py,504-560,15,30,42,14,13,26,26,100.0%,,1,U045_activitylog_object_parts
 U046,Command.handle,common/management/commands/shell.py,59-141,15,25,32,11,9,18,18,100.0%,,6,U046_Command.handle
@@ -367,7 +367,7 @@ U365,SpeakerTable.value_has_arrived,orga/tables/speaker.py,285-288,2,5,5,2,1,2,2
 U366,SpeakerTable.render_speaker_type,orga/tables/speaker.py,318-321,2,5,5,2,1,2,2,100.0%,,2,U366_SpeakerTable.render_speaker_type
 U367,ReviewTable._raw_score,orga/tables/submission.py,506-507,2,3,2,1,0,0,0,N/A,2/2,2,U367_ReviewTable._raw_score
 U368,RecoverView.dispatch,orga/views/auth.py,126-131,2,4,3,1,0,0,0,N/A,1/2,1,U368_RecoverView.dispatch
-U369,CfPTextDetail.form_valid,orga/views/cfp.py,158-179,2,4,2,1,0,0,0,N/A,1/2,1,U369_CfPTextDetail.form_valid
+U369,CfPTextDetail.form_valid,orga/views/cfp.py,158-179,2,4,2,1,0,0,0,N/A,2/2,2,U369_CfPTextDetail.form_valid
 U370,QuestionView.target_tables,orga/views/cfp.py,250-251,2,3,2,1,0,0,0,N/A,2/2,1,U370_QuestionView.target_tables
 U371,AccessCodeView.get_context_data,orga/views/cfp.py,766-774,2,5,5,2,1,2,2,100.0%,,2,U371_AccessCodeView.get_context_data
 U372,EventReviewSettings.scores_formset,orga/views/event.py,423-439,2,3,2,1,0,0,0,N/A,2/2,2,U372_EventReviewSettings.scores_formset

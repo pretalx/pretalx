@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,schedule/event metadata,"P1: event có slug, tên, timezone, tracks",,"daysCount: 1, 3"
+FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,Input [self] → schedule/event metadata,"P1: event có slug, tên, timezone, tracks",,"daysCount: 1, 3"
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,room.description,P1: chuỗi; P2: rỗng → None,,không có biên số – chỉ phân hoạch
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,talk.submission.image,P1: có → URL; P2: không → None,,không có biên số – chỉ phân hoạch
 FrabJsonExporter._get_data,src/pretalx/schedule/interfaces/exporters.py,talk.submission.track,P1: có; P2: None,,không có biên số – chỉ phân hoạch

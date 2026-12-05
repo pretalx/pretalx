@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,self.celery_args,"P1: tuple độ dài 2 (cargs, ckwargs)",P2: None/rỗng → ''; P3: độ dài !=2 → '',"len: 1, 2, 3"
-PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,cargs,"P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên",P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự),không có biên số – chỉ phân hoạch
+PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,Input [self] → cargs,"P1: iterable chuỗi khác rỗng → nối ', '; P2: rỗng → bỏ; P3: không iterable (int) → in nguyên",P4: iterable chứa phần tử không phải str; P5: str (bị tách từng ký tự),không có biên số – chỉ phân hoạch
 PretalxCeleryExceptionReporter.get_extra_intro,src/pretalx/common/exceptions.py,ckwargs,P1: dict khác rỗng → in 'Task kwargs'; P2: rỗng/None → bỏ,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

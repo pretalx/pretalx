@@ -1,12 +1,12 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,recipients,P1: rỗng; P2: entry có speaker_id; P3: entry chỉ có user_id; P4: entry có submission_id/slot_id,P5: entry không có speaker_id lẫn user_id → KeyError,"số entry: 0, 1, 2"
-bulk_create_drafts,src/pretalx/mail/domain/queue.py,speaker tìm được,P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua,-,không có biên số – chỉ phân hoạch
+bulk_create_drafts,src/pretalx/mail/domain/queue.py,"Input [template, recipients, progress] → speaker tìm được",P1: speaker thuộc event; P2: không tìm thấy (khác event/không tồn tại) → bỏ qua,-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,submission_id/slot_id,P1: hợp lệ; P2: không thuộc event → None trong context,-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,render_template_to_mail,P1: thành công,P2: SendMailException → render_failures+1,"render_failures: 0, 1"
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,"trùng (speaker, subject, text)","P1: không trùng; P2: trùng → gộp, nối submissions",-,không có biên số – chỉ phân hoạch
 bulk_create_drafts,src/pretalx/mail/domain/queue.py,progress,P1: None; P2: callable,-,không có biên số – chỉ phân hoạch
-bulk_create_drafts,src/pretalx/mail/domain/queue.py,locale,P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale),-,không có biên số – chỉ phân hoạch
+bulk_create_drafts,src/pretalx/mail/domain/queue.py,"Input [template, recipients, progress] → locale",P1: speaker.effective_locale; P2: có submission → submission.get_email_locale(locale),-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

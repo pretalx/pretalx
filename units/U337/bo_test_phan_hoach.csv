@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-TableFilter.template_name,src/pretalx/common/tables/filters.py,control,P1: RANGE ('range'); P2: khác (multi/choice/boolean/search),-,không có biên số – chỉ phân hoạch
+TableFilter.template_name,src/pretalx/common/tables/filters.py,Input [self] → control,P1: RANGE ('range'); P2: khác (multi/choice/boolean/search),-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

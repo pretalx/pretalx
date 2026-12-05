@@ -8,9 +8,9 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | event.active_review_phase | P1: None; P2: có, now trong cửa sổ; P3: có, now ngoài cửa sổ | - | không có biên số – chỉ phân hoạch |
-| phase.start | P1: None; P2: <= now | P3: > now | now=T: start=T-1s, T, T+1s |
-| phase.end | P1: None; P2: >= now | P3: < now | now=T: end=T-1s, T, T+1s |
-| phase kế tiếp trong review_phases | P1: có phase khớp; P2: không có | - | không có biên số – chỉ phân hoạch |
+| Input [event] → phase.start | P1: None; P2: <= now | P3: > now | now=T: start=T-1s, T, T+1s |
+| Input [event] → phase.end | P1: None; P2: >= now | P3: < now | now=T: end=T-1s, T, T+1s |
+| Input [event] → phase kế tiếp trong review_phases | P1: có phase khớp; P2: không có | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

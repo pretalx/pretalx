@@ -146,7 +146,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L71→L72 (Đúng) | U066-WB-03, U066-WB-01 |
+| 1 | L71→L72 (Đúng) | U066-WB-01, U066-WB-03 |
 | 2 | L71→L81 (Sai) | U066-WB-02 |
 | 3 | L79→L80 (Đúng) | U066-WB-03 |
 | 4 | L79→L81 (Sai) | U066-WB-01 |

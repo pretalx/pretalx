@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-redeem_access_code,src/pretalx/submission/domain/access_code.py,locked (bản ghi access code khóa select_for_update),P1: tồn tại trong DB,P2: None (đã bị xóa),không có biên số – chỉ phân hoạch
+redeem_access_code,src/pretalx/submission/domain/access_code.py,Input [access_code] → locked (bản ghi access code khóa select_for_update),P1: tồn tại trong DB,P2: None (đã bị xóa),không có biên số – chỉ phân hoạch
 redeem_access_code,src/pretalx/submission/domain/access_code.py,maximum_uses,P1: None/0 (không giới hạn); P2: số nguyên >=1,-,"maximum_uses=1 với redeemed: 0 (min-1 của redeemed=max), 1 (=max)"
 redeem_access_code,src/pretalx/submission/domain/access_code.py,redeemed (so với maximum_uses),P1: redeemed < maximum_uses,P2: redeemed >= maximum_uses,"maximum_uses=5: redeemed=3,4 (max-1),5 (max),6 (max+1)"
 

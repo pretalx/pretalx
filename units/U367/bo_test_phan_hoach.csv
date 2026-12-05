@@ -1,6 +1,6 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,value,P1: None -> None; P2: số (int/float/Decimal) -> Decimal làm tròn 1 chữ số,P3: kiểu không định dạng được (str),"quanh mốc làm tròn 2.25: 2.249, 2.25, 2.251; 0; số âm"
+ReviewTable._raw_score,src/pretalx/orga/tables/submission.py,value,P1: None -> None; P2: số (int/float/Decimal) -> Decimal làm tròn 1 chữ số,P3: kiểu không định dạng được (str),"quanh mốc làm tròn 2.25: 2.24, 2.25, 2.26; 0; số âm"
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

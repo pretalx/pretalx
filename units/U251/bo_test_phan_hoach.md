@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | user | P1: đăng nhập | P2: None; P3: anonymous | không có biên số – chỉ phân hoạch |
-| permissions | P1: có is_reviewer, không can_change_submissions; P2: có cả hai; P3: không is_reviewer | - | không có biên số – chỉ phân hoạch |
+| Input [user, obj] → permissions | P1: có is_reviewer, không can_change_submissions; P2: có cả hai; P3: không is_reviewer | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 TableExportView.get_queryset,src/pretalx/orga/views/exports.py,bảng export user dùng được,P1: bảng thuộc usable_export_tables; P2: bảng không được phép,-,không có biên số – chỉ phân hoạch
-TableExportView.get_queryset,src/pretalx/orga/views/exports.py,event của TableExport,P1: event hiện tại; P2: event khác,-,"số export hợp lệ: 0, 1"
+TableExportView.get_queryset,src/pretalx/orga/views/exports.py,Input [self] → event của TableExport,P1: event hiện tại; P2: event khác,-,"số export hợp lệ: 0, 1"
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

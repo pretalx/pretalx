@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| control | P1: RANGE ('range'); P2: khác (multi/choice/boolean/search) | - | không có biên số – chỉ phân hoạch |
+| Input [self] → control | P1: RANGE ('range'); P2: khác (multi/choice/boolean/search) | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

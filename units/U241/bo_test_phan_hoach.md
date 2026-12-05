@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| identifier trong cache | P1: có (cache hit); P2: chưa có | - | không có biên số – chỉ phân hoạch |
+| Input [self, placeholder] → identifier trong cache | P1: có (cache hit); P2: chưa có | - | không có biên số – chỉ phân hoạch |
 | kết quả placeholder.render | P1: trả giá trị | P2: ném FieldFetchBlocked/DatabaseError (propagate nguyên); P3: ném Exception khác (bọc MailPlaceholderError) | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

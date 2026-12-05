@@ -68,7 +68,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L27→L28 (Đúng) | U188-WB-01 |
-| 2 | L27→L29 (Sai) | U188-WB-03, U188-WB-01, U188-WB-02 |
+| 2 | L27→L29 (Sai) | U188-WB-03, U188-WB-02, U188-WB-01 |
 | 3 | L29→L30 (Đúng) | U188-WB-02 |
 | 4 | L29→L33 (Sai) | U188-WB-03, U188-WB-01 |
 | 5 | L34→L35 (Đúng) | U188-WB-03 |

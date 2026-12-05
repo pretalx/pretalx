@@ -73,8 +73,8 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L142→L143 (lặp) | U176-WB-01, U176-WB-02 |
-| 2 | L142→L147 (thoát vòng lặp) | U176-WB-01, U176-WB-02 |
+| 1 | L142→L143 (lặp) | U176-WB-02, U176-WB-01 |
+| 2 | L142→L147 (thoát vòng lặp) | U176-WB-02, U176-WB-01 |
 | 3 | L151→L152 (Đúng) | U176-WB-01 |
 | 4 | L151→L153 (Sai) | U176-WB-02 |
 | 5 | L153→L154 (Đúng) | U176-WB-01 |

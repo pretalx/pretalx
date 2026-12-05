@@ -66,7 +66,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L32→L37 (Đúng) | U118-WB-03 |
-| 2 | L32→L43 (Sai) | U118-WB-01, U118-WB-02 |
+| 2 | L32→L43 (Sai) | U118-WB-02, U118-WB-01 |
 | 3 | L43→L52 (Đúng) | U118-WB-02 |
 | 4 | L43→thoát hàm (Sai) | U118-WB-01 |
 

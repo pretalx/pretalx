@@ -94,7 +94,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L64→L65 (Đúng) | U152-WB-02 |
-| 2 | L64→L67 (Sai) | U152-WB-01, U152-WB-03 |
+| 2 | L64→L67 (Sai) | U152-WB-03, U152-WB-01 |
 | 3 | L67→L68 (Đúng) | U152-WB-01 |
 | 4 | L67→L85 (Sai) | U152-WB-03 |
 | 5 | L68→L69 (Đúng) | U152-WB-01 |

@@ -7,10 +7,10 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| instance | P1: có profile có user; P2: profile managed (user None); P3: None | - | không có biên số – chỉ phân hoạch |
+| Input [self, event, name, with_email, essential_only, is_orga] → instance | P1: có profile có user; P2: profile managed (user None); P3: None | - | không có biên số – chỉ phân hoạch |
 | with_email & essential_only | P1: with_email True, essential_only False, có instance → hiện email; P2: điều kiện khác → bỏ email | - | không có biên số – chỉ phân hoạch |
 | is_orga & số named_locales | P1: is_orga, >1 locale → hiện locale; P2: còn lại → bỏ locale | - | số locale: 1, 2 |
-| fallback locale (user.locale thuộc event.locales) | P1: thuộc; P2: không thuộc → event.locale | - | không có biên số – chỉ phân hoạch |
+| Input [self, event, name, with_email, essential_only, is_orga] → fallback locale (user.locale thuộc event.locales) | P1: thuộc; P2: không thuộc → event.locale | - | không có biên số – chỉ phân hoạch |
 | tên khởi tạo | P1: instance.name; P2: tham số name; P3: user.name | - | không có biên số – chỉ phân hoạch |
 | field_configuration | P1: có → reorder; P2: không → nhãn từ cfp_field_label | - | không có biên số – chỉ phân hoạch |
 | gợi ý biography | P1: có profile khác có bio & đủ điều kiện → BiographyWidget; P2: không | - | không có biên số – chỉ phân hoạch |

@@ -110,7 +110,7 @@ flowchart TD
 | 3 | L104→L105 (Đúng) | U018-WB-01 |
 | 4 | L104→L106 (Sai) | U018-WB-03 |
 | 5 | L109→L110 (lặp) | U018-WB-01, U018-WB-03 |
-| 6 | L109→L119 (thoát vòng lặp) | U018-WB-01, U018-WB-02, U018-WB-03 |
+| 6 | L109→L119 (thoát vòng lặp) | U018-WB-02, U018-WB-01, U018-WB-03 |
 | 7 | L113→L109 (thoát vòng lặp) | U018-WB-01, U018-WB-03 |
 | 8 | L113→L114 (lặp) | U018-WB-01, U018-WB-03 |
 | 9 | L114→L113 (Sai) | U018-WB-01 |

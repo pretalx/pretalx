@@ -4,7 +4,7 @@ QuestionView.form_valid,src/pretalx/orga/views/cfp.py,variant,"P1: 'choices'/'mu
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,options (file upload),P1: có file; P2: không,-,không có biên số – chỉ phân hoạch
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,số option form đã thay đổi (loại trừ form mới có DELETE),P1: 0; P2: >=1,-,"0, 1"
 QuestionView.form_valid,src/pretalx/orga/views/cfp.py,formset.is_valid(),P1: True,P2: False,không có biên số – chỉ phân hoạch
-QuestionView.form_valid,src/pretalx/orga/views/cfp.py,created (_state.adding),P1: tạo mới -> log '.create'; P2: cập nhật -> log '.update' với old/new,-,không có biên số – chỉ phân hoạch
+QuestionView.form_valid,src/pretalx/orga/views/cfp.py,"Input [self, form] → created (_state.adding)",P1: tạo mới -> log '.create'; P2: cập nhật -> log '.update' với old/new,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

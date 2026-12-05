@@ -8,9 +8,9 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | request.access_code | P1: None; P2: có SubmitterAccessCode | - | không có biên số – chỉ phân hoạch |
-| form.instance._state.adding | P1: True (submission mới); P2: False (đã có, ví dụ draft) | - | không có biên số – chỉ phân hoạch |
+| Input [self, request, draft] → form.instance._state.adding | P1: True (submission mới); P2: False (đã có, ví dụ draft) | - | không có biên số – chỉ phân hoạch |
 | draft | P1: False; P2: True | - | không có biên số – chỉ phân hoạch |
-| submission.state (khi đã tồn tại) | P1: draft; P2: submitted | - | không có biên số – chỉ phân hoạch |
+| Input [self, request, draft] → submission.state (khi đã tồn tại) | P1: draft; P2: submitted | - | không có biên số – chỉ phân hoạch |
 | _resources_enabled + formset | P1: tắt; P2: bật, formset hợp lệ (thêm/sửa/xóa); P3: bật, formset không hợp lệ | - | không có biên số – chỉ phân hoạch |
 | resource_form | P1: DELETE và có pk; P2: DELETE nhưng chưa pk; P3: has_changed; P4: không đổi | - | không có biên số – chỉ phân hoạch |
 | user.email_verification_state | P1: UNVERIFIED; P2: VERIFIED | - | không có biên số – chỉ phân hoạch |

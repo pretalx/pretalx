@@ -1,34 +1,34 @@
 ﻿Mã unit,Unit,Tệp,Dòng quyết định,Tới dòng,Nhánh,Đã phủ,Số test phủ,TC phủ
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,56,57,Đúng,Có,4,"U001-WB-03, U001-WB-02, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,56,57,Đúng,Có,4,"U001-WB-02, U001-WB-03, U001-WB-05, U001-WB-01"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,56,62,Sai,Có,1,U001-WB-04
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,62,63,Đúng,Có,1,U001-WB-02
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,62,65,Sai,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,62,65,Sai,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,74,75,Đúng,Có,2,"U001-WB-02, U001-WB-01"
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,74,84,Sai,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,74,84,Sai,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,77,78,Đúng,Có,2,"U001-WB-02, U001-WB-01"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,77,86,Sai,Có,1,U001-WB-01
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,79,80,Đúng,Có,1,U001-WB-02
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,79,86,Sai,Có,1,U001-WB-01
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,86,102,Sai,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,86,102,Sai,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,86,87,Đúng,Có,2,"U001-WB-02, U001-WB-01"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,90,91,Đúng,Có,1,U001-WB-02
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,90,92,Sai,Có,1,U001-WB-01
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,104,105,Đúng,Có,4,"U001-WB-03, U001-WB-02, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,104,105,Đúng,Có,4,"U001-WB-02, U001-WB-03, U001-WB-05, U001-WB-01"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,104,115,Sai,Có,1,U001-WB-04
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,115,116,Đúng,Có,1,U001-WB-02
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,115,121,Sai,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,121,122,lặp,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,121,125,thoát vòng lặp,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,122,121,Sai,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,115,121,Sai,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,121,122,lặp,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,121,125,thoát vòng lặp,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,122,121,Sai,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,122,123,Đúng,Có,1,U001-WB-03
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,125,132,Đúng,Có,2,"U001-WB-03, U001-WB-01"
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,125,145,Sai,Có,4,"U001-WB-02, U001-WB-04, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,125,145,Sai,Có,4,"U001-WB-02, U001-WB-05, U001-WB-01, U001-WB-04"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,137,138,Đúng,Có,1,U001-WB-03
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,137,145,Sai,Có,1,U001-WB-01
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,145,146,Đúng,Có,4,"U001-WB-03, U001-WB-04, U001-WB-05, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,145,146,Đúng,Có,4,"U001-WB-03, U001-WB-05, U001-WB-01, U001-WB-04"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,145,148,Sai,Có,2,"U001-WB-02, U001-WB-01"
 U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,148,149,Đúng,Có,1,U001-WB-05
-U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,148,thoát hàm,Sai,Có,4,"U001-WB-03, U001-WB-02, U001-WB-04, U001-WB-01"
+U001,SpeakerProfileForm.__init__,person/interfaces/forms/profile.py,148,thoát hàm,Sai,Có,4,"U001-WB-02, U001-WB-03, U001-WB-01, U001-WB-04"
 U002,copy_event_data,event/domain/event.py,178,179,Đúng,Có,1,U002-WB-01
 U002,copy_event_data,event/domain/event.py,178,182,Sai,Có,1,U002-WB-02
 U002,copy_event_data,event/domain/event.py,182,183,lặp,Có,2,"U002-WB-02, U002-WB-01"
@@ -109,14 +109,14 @@ U004,build_widget_data,schedule/interfaces/widget.py,21,22,Đúng,Có,1,U004-WB-
 U004,build_widget_data,schedule/interfaces/widget.py,21,23,Sai,Có,1,U004-WB-02
 U004,build_widget_data,schedule/interfaces/widget.py,35,36,Đúng,Có,1,U004-WB-01
 U004,build_widget_data,schedule/interfaces/widget.py,35,37,Sai,Có,1,U004-WB-02
-U004,build_widget_data,schedule/interfaces/widget.py,52,53,lặp,Có,2,"U004-WB-02, U004-WB-01"
-U004,build_widget_data,schedule/interfaces/widget.py,52,98,thoát vòng lặp,Có,2,"U004-WB-02, U004-WB-01"
+U004,build_widget_data,schedule/interfaces/widget.py,52,53,lặp,Có,2,"U004-WB-01, U004-WB-02"
+U004,build_widget_data,schedule/interfaces/widget.py,52,98,thoát vòng lặp,Có,2,"U004-WB-01, U004-WB-02"
 U004,build_widget_data,schedule/interfaces/widget.py,53,54,Đúng,Có,1,U004-WB-01
-U004,build_widget_data,schedule/interfaces/widget.py,53,55,Sai,Có,2,"U004-WB-02, U004-WB-01"
-U004,build_widget_data,schedule/interfaces/widget.py,55,56,Đúng,Có,2,"U004-WB-02, U004-WB-01"
+U004,build_widget_data,schedule/interfaces/widget.py,53,55,Sai,Có,2,"U004-WB-01, U004-WB-02"
+U004,build_widget_data,schedule/interfaces/widget.py,55,56,Đúng,Có,2,"U004-WB-01, U004-WB-02"
 U004,build_widget_data,schedule/interfaces/widget.py,55,88,Sai,Có,1,U004-WB-01
 U004,build_widget_data,schedule/interfaces/widget.py,56,57,Đúng,Có,1,U004-WB-01
-U004,build_widget_data,schedule/interfaces/widget.py,56,58,Sai,Có,2,"U004-WB-02, U004-WB-01"
+U004,build_widget_data,schedule/interfaces/widget.py,56,58,Sai,Có,2,"U004-WB-01, U004-WB-02"
 U004,build_widget_data,schedule/interfaces/widget.py,80,81,Đúng,Có,1,U004-WB-01
 U004,build_widget_data,schedule/interfaces/widget.py,80,82,Sai,Có,1,U004-WB-02
 U004,build_widget_data,schedule/interfaces/widget.py,82,83,Đúng,Có,1,U004-WB-01
@@ -222,60 +222,60 @@ U007,form_media,common/templatetags/form_media.py,87,91,Sai,Có,2,"U007-WB-01, U
 U007,form_media,common/templatetags/form_media.py,91,92,Đúng,Có,1,U007-WB-02
 U007,form_media,common/templatetags/form_media.py,91,93,Sai,Có,2,"U007-WB-01, U007-WB-03"
 U008,SubmissionContent.form_valid,orga/views/submission.py,678,679,Đúng,Có,1,U008-WB-06
-U008,SubmissionContent.form_valid,orga/views/submission.py,678,680,Sai,Có,6,"U008-WB-01, U008-WB-04, U008-WB-07, U008-WB-05, U008-WB-03, U008-WB-02"
+U008,SubmissionContent.form_valid,orga/views/submission.py,678,680,Sai,Có,6,"U008-WB-05, U008-WB-02, U008-WB-04, U008-WB-03, U008-WB-07, U008-WB-01"
 U008,SubmissionContent.form_valid,orga/views/submission.py,680,681,Đúng,Có,1,U008-WB-05
-U008,SubmissionContent.form_valid,orga/views/submission.py,680,683,Sai,Có,5,"U008-WB-01, U008-WB-04, U008-WB-07, U008-WB-03, U008-WB-02"
+U008,SubmissionContent.form_valid,orga/views/submission.py,680,683,Sai,Có,5,"U008-WB-02, U008-WB-04, U008-WB-03, U008-WB-07, U008-WB-01"
 U008,SubmissionContent.form_valid,orga/views/submission.py,683,684,Đúng,Có,1,U008-WB-04
-U008,SubmissionContent.form_valid,orga/views/submission.py,683,686,Sai,Có,4,"U008-WB-01, U008-WB-07, U008-WB-03, U008-WB-02"
-U008,SubmissionContent.form_valid,orga/views/submission.py,690,691,Đúng,Có,2,"U008-WB-07, U008-WB-02"
-U008,SubmissionContent.form_valid,orga/views/submission.py,690,695,Sai,Có,2,"U008-WB-01, U008-WB-03"
-U008,SubmissionContent.form_valid,orga/views/submission.py,697,698,Đúng,Có,2,"U008-WB-01, U008-WB-03"
-U008,SubmissionContent.form_valid,orga/views/submission.py,697,712,Sai,Có,2,"U008-WB-07, U008-WB-02"
+U008,SubmissionContent.form_valid,orga/views/submission.py,683,686,Sai,Có,4,"U008-WB-02, U008-WB-03, U008-WB-07, U008-WB-01"
+U008,SubmissionContent.form_valid,orga/views/submission.py,690,691,Đúng,Có,2,"U008-WB-02, U008-WB-07"
+U008,SubmissionContent.form_valid,orga/views/submission.py,690,695,Sai,Có,2,"U008-WB-03, U008-WB-01"
+U008,SubmissionContent.form_valid,orga/views/submission.py,697,698,Đúng,Có,2,"U008-WB-03, U008-WB-01"
+U008,SubmissionContent.form_valid,orga/views/submission.py,697,712,Sai,Có,2,"U008-WB-02, U008-WB-07"
 U008,SubmissionContent.form_valid,orga/views/submission.py,714,715,Đúng,Có,1,U008-WB-01
-U008,SubmissionContent.form_valid,orga/views/submission.py,714,716,Sai,Có,3,"U008-WB-07, U008-WB-03, U008-WB-02"
-U008,SubmissionContent.form_valid,orga/views/submission.py,718,719,Đúng,Có,2,"U008-WB-01, U008-WB-03"
-U008,SubmissionContent.form_valid,orga/views/submission.py,718,724,Sai,Có,2,"U008-WB-07, U008-WB-02"
+U008,SubmissionContent.form_valid,orga/views/submission.py,714,716,Sai,Có,3,"U008-WB-02, U008-WB-03, U008-WB-07"
+U008,SubmissionContent.form_valid,orga/views/submission.py,718,719,Đúng,Có,2,"U008-WB-03, U008-WB-01"
+U008,SubmissionContent.form_valid,orga/views/submission.py,718,724,Sai,Có,2,"U008-WB-02, U008-WB-07"
 U008,SubmissionContent.form_valid,orga/views/submission.py,719,720,Đúng,Có,1,U008-WB-01
 U008,SubmissionContent.form_valid,orga/views/submission.py,719,729,Sai,Có,1,U008-WB-03
 U008,SubmissionContent.form_valid,orga/views/submission.py,724,725,Đúng,Có,1,U008-WB-02
 U008,SubmissionContent.form_valid,orga/views/submission.py,724,729,Sai,Có,1,U008-WB-07
-U008,SubmissionContent.form_valid,orga/views/submission.py,729,730,Đúng,Có,3,"U008-WB-01, U008-WB-07, U008-WB-02"
+U008,SubmissionContent.form_valid,orga/views/submission.py,729,730,Đúng,Có,3,"U008-WB-02, U008-WB-07, U008-WB-01"
 U008,SubmissionContent.form_valid,orga/views/submission.py,729,732,Sai,Có,1,U008-WB-03
 U008,SubmissionContent.form_valid,orga/views/submission.py,732,737,Đúng,Có,1,U008-WB-02
-U008,SubmissionContent.form_valid,orga/views/submission.py,732,746,Sai,Có,3,"U008-WB-01, U008-WB-07, U008-WB-03"
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,54,55,Đúng,Có,2,"U009-WB-02, U009-WB-04"
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,54,60,Sai,Có,5,"U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01"
+U008,SubmissionContent.form_valid,orga/views/submission.py,732,746,Sai,Có,3,"U008-WB-03, U008-WB-07, U008-WB-01"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,54,55,Đúng,Có,2,"U009-WB-04, U009-WB-02"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,54,60,Sai,Có,5,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-03, U009-WB-05"
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,58,59,Đúng,Có,1,U009-WB-02
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,58,60,Sai,Có,1,U009-WB-04
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,60,64,Đúng,Có,1,U009-WB-04
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,60,68,Sai,Có,6,"U009-WB-05, U009-WB-07, U009-WB-02, U009-WB-03, U009-WB-06, U009-WB-01"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,60,68,Sai,Có,6,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-03, U009-WB-05, U009-WB-02"
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,68,69,Đúng,Có,1,U009-WB-02
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,68,71,Sai,Có,5,"U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01"
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,72,73,lặp,Có,5,"U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,68,71,Sai,Có,5,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-03, U009-WB-05"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,72,73,lặp,Có,5,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-03, U009-WB-05"
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,72,79,thoát vòng lặp,Có,1,U009-WB-03
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,73,74,Đúng,Có,1,U009-WB-03
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,73,75,Sai,Có,5,"U009-WB-05, U009-WB-07, U009-WB-03, U009-WB-06, U009-WB-01"
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,75,76,Đúng,Có,4,"U009-WB-05, U009-WB-07, U009-WB-06, U009-WB-01"
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,75,77,Sai,Có,2,"U009-WB-03, U009-WB-01"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,73,75,Sai,Có,5,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-03, U009-WB-05"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,75,76,Đúng,Có,4,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-05"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,75,77,Sai,Có,2,"U009-WB-01, U009-WB-03"
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,79,80,Đúng,Có,1,U009-WB-03
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,79,81,Sai,Có,4,"U009-WB-05, U009-WB-07, U009-WB-06, U009-WB-01"
-U009,SubmitWizard.dispatch,cfp/views/wizard.py,84,106,Sai,Có,2,"U009-WB-05, U009-WB-07"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,79,81,Sai,Có,4,"U009-WB-06, U009-WB-01, U009-WB-07, U009-WB-05"
+U009,SubmitWizard.dispatch,cfp/views/wizard.py,84,106,Sai,Có,2,"U009-WB-07, U009-WB-05"
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,84,91,Đúng,Có,2,"U009-WB-06, U009-WB-01"
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,92,94,Đúng,Có,1,U009-WB-06
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,92,95,Sai,Có,1,U009-WB-01
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,106,109,Đúng,Có,1,U009-WB-05
 U009,SubmitWizard.dispatch,cfp/views/wizard.py,106,112,Sai,Có,1,U009-WB-07
-U010,change_row,common/templatetags/history.py,75,76,Đúng,Có,10,"U010-WB-04, U010-WB-03, U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02"
+U010,change_row,common/templatetags/history.py,75,76,Đúng,Có,10,"U010-WB-03, U010-WB-01, U010-WB-06, U010-WB-07, U010-WB-04, U010-WB-02, U010-WB-05"
 U010,change_row,common/templatetags/history.py,75,77,Sai,Có,2,"U010-WB-03, U010-WB-05"
-U010,change_row,common/templatetags/history.py,77,78,Đúng,Có,10,"U010-WB-04, U010-WB-03, U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02"
+U010,change_row,common/templatetags/history.py,77,78,Đúng,Có,10,"U010-WB-03, U010-WB-01, U010-WB-06, U010-WB-07, U010-WB-04, U010-WB-02, U010-WB-05"
 U010,change_row,common/templatetags/history.py,77,80,Sai,Có,1,U010-WB-03
 U010,change_row,common/templatetags/history.py,87,88,Đúng,Có,1,U010-WB-03
-U010,change_row,common/templatetags/history.py,87,90,Sai,Có,9,"U010-WB-04, U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02"
+U010,change_row,common/templatetags/history.py,87,90,Sai,Có,9,"U010-WB-01, U010-WB-06, U010-WB-07, U010-WB-04, U010-WB-02, U010-WB-05"
 U010,change_row,common/templatetags/history.py,90,93,Đúng,Có,2,U010-WB-04
-U010,change_row,common/templatetags/history.py,90,95,Sai,Có,7,"U010-WB-07, U010-WB-06, U010-WB-05, U010-WB-01, U010-WB-02"
+U010,change_row,common/templatetags/history.py,90,95,Sai,Có,7,"U010-WB-01, U010-WB-06, U010-WB-07, U010-WB-02, U010-WB-05"
 U010,change_row,common/templatetags/history.py,95,96,Đúng,Có,1,U010-WB-05
-U010,change_row,common/templatetags/history.py,95,98,Sai,Có,6,"U010-WB-07, U010-WB-06, U010-WB-01, U010-WB-02"
-U010,change_row,common/templatetags/history.py,98,101,Sai,Có,5,"U010-WB-07, U010-WB-01, U010-WB-02"
+U010,change_row,common/templatetags/history.py,95,98,Sai,Có,6,"U010-WB-01, U010-WB-06, U010-WB-07, U010-WB-02"
+U010,change_row,common/templatetags/history.py,98,101,Sai,Có,5,"U010-WB-01, U010-WB-07, U010-WB-02"
 U010,change_row,common/templatetags/history.py,98,99,Đúng,Có,1,U010-WB-06
 U010,change_row,common/templatetags/history.py,101,102,Đúng,Có,1,U010-WB-07
 U010,change_row,common/templatetags/history.py,101,104,Sai,Có,4,"U010-WB-01, U010-WB-02"
@@ -324,71 +324,71 @@ U012,bulk_create_drafts,mail/domain/queue.py,148,151,thoát vòng lặp,Có,2,"U
 U012,bulk_create_drafts,mail/domain/queue.py,149,148,Sai,Có,1,U012-WB-02
 U012,bulk_create_drafts,mail/domain/queue.py,149,150,Đúng,Có,1,U012-WB-01
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,174,175,Đúng,Có,1,U013-WB-04
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,174,181,Sai,Có,3,"U013-WB-02, U013-WB-03, U013-WB-01"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,174,181,Sai,Có,3,"U013-WB-03, U013-WB-01, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,181,182,Đúng,Có,1,U013-WB-01
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,181,186,Sai,Có,2,"U013-WB-02, U013-WB-03"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,181,186,Sai,Có,2,"U013-WB-03, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,188,189,Đúng,Có,2,"U013-WB-03, U013-WB-01"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,188,196,Sai,Có,1,U013-WB-02
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,197,198,Đúng,Có,1,U013-WB-01
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,197,208,Sai,Có,2,"U013-WB-02, U013-WB-03"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,197,208,Sai,Có,2,"U013-WB-03, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,209,210,lặp,Có,2,"U013-WB-03, U013-WB-01"
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,209,223,thoát vòng lặp,Có,3,"U013-WB-02, U013-WB-03, U013-WB-01"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,209,223,thoát vòng lặp,Có,3,"U013-WB-03, U013-WB-01, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,212,213,Đúng,Có,1,U013-WB-01
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,212,219,Sai,Có,2,"U013-WB-03, U013-WB-01"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,213,209,thoát vòng lặp,Có,1,U013-WB-01
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,213,214,lặp,Có,1,U013-WB-01
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,223,224,Đúng,Có,2,"U013-WB-02, U013-WB-01"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,223,224,Đúng,Có,2,"U013-WB-01, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,223,226,Sai,Có,1,U013-WB-03
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,228,229,khớp,Có,1,U013-WB-01
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,228,230,không khớp,Có,2,"U013-WB-02, U013-WB-03"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,228,230,không khớp,Có,2,"U013-WB-03, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,230,231,khớp,Có,1,U013-WB-03
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,230,232,không khớp,Có,1,U013-WB-02
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,236,237,lặp,Có,3,"U013-WB-02, U013-WB-03, U013-WB-01"
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,236,242,thoát vòng lặp,Có,3,"U013-WB-02, U013-WB-03, U013-WB-01"
-U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,238,239,Đúng,Có,2,"U013-WB-02, U013-WB-01"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,236,237,lặp,Có,3,"U013-WB-03, U013-WB-01, U013-WB-02"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,236,242,thoát vòng lặp,Có,3,"U013-WB-03, U013-WB-01, U013-WB-02"
+U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,238,239,Đúng,Có,2,"U013-WB-01, U013-WB-02"
 U013,WriteSessionMailForm.clean,mail/interfaces/forms/compose.py,238,240,Sai,Có,2,"U013-WB-03, U013-WB-01"
-U014,ScheduleData.data,schedule/interfaces/exporters.py,85,86,Đúng,Có,2,U014-WB-01
+U014,ScheduleData.data,schedule/interfaces/exporters.py,85,86,Đúng,Có,3,U014-WB-01
 U014,ScheduleData.data,schedule/interfaces/exporters.py,85,87,Sai,Có,1,U014-WB-02
 U014,ScheduleData.data,schedule/interfaces/exporters.py,87,88,Đúng,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,87,89,Sai,Có,2,U014-WB-02
+U014,ScheduleData.data,schedule/interfaces/exporters.py,87,89,Sai,Có,3,U014-WB-02
 U014,ScheduleData.data,schedule/interfaces/exporters.py,89,90,Đúng,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,89,91,Sai,Có,2,U014-WB-02
-U014,ScheduleData.data,schedule/interfaces/exporters.py,111,112,lặp,Có,3,"U014-WB-01, U014-WB-02"
-U014,ScheduleData.data,schedule/interfaces/exporters.py,111,140,thoát vòng lặp,Có,3,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,89,91,Sai,Có,3,U014-WB-02
+U014,ScheduleData.data,schedule/interfaces/exporters.py,111,112,lặp,Có,4,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,111,140,thoát vòng lặp,Có,4,"U014-WB-01, U014-WB-02"
 U014,ScheduleData.data,schedule/interfaces/exporters.py,112,117,Đúng,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,112,118,Sai,Có,3,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,112,118,Sai,Có,4,"U014-WB-01, U014-WB-02"
 U014,ScheduleData.data,schedule/interfaces/exporters.py,119,120,Đúng,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,119,121,Sai,Có,3,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,119,121,Sai,Có,4,"U014-WB-01, U014-WB-02"
 U014,ScheduleData.data,schedule/interfaces/exporters.py,122,123,Đúng,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,122,124,Sai,Có,3,"U014-WB-01, U014-WB-02"
-U014,ScheduleData.data,schedule/interfaces/exporters.py,124,125,Đúng,Có,3,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,122,124,Sai,Có,4,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,124,125,Đúng,Có,4,"U014-WB-01, U014-WB-02"
 U014,ScheduleData.data,schedule/interfaces/exporters.py,124,134,Sai,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,135,136,Đúng,Có,3,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,135,136,Đúng,Có,4,"U014-WB-01, U014-WB-02"
 U014,ScheduleData.data,schedule/interfaces/exporters.py,135,137,Sai,Có,2,U014-WB-01
 U014,ScheduleData.data,schedule/interfaces/exporters.py,137,111,Sai,Có,1,U014-WB-01
-U014,ScheduleData.data,schedule/interfaces/exporters.py,137,138,Đúng,Có,3,"U014-WB-01, U014-WB-02"
-U014,ScheduleData.data,schedule/interfaces/exporters.py,140,141,lặp,Có,3,"U014-WB-01, U014-WB-02"
-U014,ScheduleData.data,schedule/interfaces/exporters.py,140,147,thoát vòng lặp,Có,3,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,137,138,Đúng,Có,4,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,140,141,lặp,Có,4,"U014-WB-01, U014-WB-02"
+U014,ScheduleData.data,schedule/interfaces/exporters.py,140,147,thoát vòng lặp,Có,4,"U014-WB-01, U014-WB-02"
 U015,nav_typeahead,orga/views/typeahead.py,104,105,Đúng,Có,1,U015-WB-03
-U015,nav_typeahead,orga/views/typeahead.py,104,118,Sai,Có,3,"U015-WB-02, U015-WB-01, U015-WB-04"
+U015,nav_typeahead,orga/views/typeahead.py,104,118,Sai,Có,3,"U015-WB-04, U015-WB-01, U015-WB-02"
 U015,nav_typeahead,orga/views/typeahead.py,106,107,lặp,Có,1,U015-WB-03
 U015,nav_typeahead,orga/views/typeahead.py,106,110,thoát vòng lặp,Có,1,U015-WB-03
-U015,nav_typeahead,orga/views/typeahead.py,129,130,Đúng,Có,2,"U015-WB-01, U015-WB-04"
+U015,nav_typeahead,orga/views/typeahead.py,129,130,Đúng,Có,2,"U015-WB-04, U015-WB-01"
 U015,nav_typeahead,orga/views/typeahead.py,129,134,Sai,Có,1,U015-WB-02
-U015,nav_typeahead,orga/views/typeahead.py,136,137,Đúng,Có,2,"U015-WB-01, U015-WB-04"
+U015,nav_typeahead,orga/views/typeahead.py,136,137,Đúng,Có,2,"U015-WB-04, U015-WB-01"
 U015,nav_typeahead,orga/views/typeahead.py,136,139,Sai,Có,1,U015-WB-02
-U015,nav_typeahead,orga/views/typeahead.py,141,146,Đúng,Có,2,"U015-WB-01, U015-WB-04"
+U015,nav_typeahead,orga/views/typeahead.py,141,146,Đúng,Có,2,"U015-WB-04, U015-WB-01"
 U015,nav_typeahead,orga/views/typeahead.py,141,184,Sai,Có,1,U015-WB-02
 U015,nav_typeahead,orga/views/typeahead.py,149,150,Đúng,Có,1,U015-WB-01
 U015,nav_typeahead,orga/views/typeahead.py,149,164,Sai,Có,1,U015-WB-04
 U015,nav_typeahead,orga/views/typeahead.py,185,186,Đúng,Có,1,U015-WB-01
-U015,nav_typeahead,orga/views/typeahead.py,185,192,Sai,Có,2,"U015-WB-02, U015-WB-04"
-U015,nav_typeahead,orga/views/typeahead.py,206,207,Đúng,Có,2,"U015-WB-01, U015-WB-04"
+U015,nav_typeahead,orga/views/typeahead.py,185,192,Sai,Có,2,"U015-WB-04, U015-WB-02"
+U015,nav_typeahead,orga/views/typeahead.py,206,207,Đúng,Có,2,"U015-WB-04, U015-WB-01"
 U015,nav_typeahead,orga/views/typeahead.py,206,212,Sai,Có,1,U015-WB-02
 U015,nav_typeahead,orga/views/typeahead.py,208,209,Đúng,Có,1,U015-WB-01
 U015,nav_typeahead,orga/views/typeahead.py,208,210,Sai,Có,1,U015-WB-04
-U015,nav_typeahead,orga/views/typeahead.py,213,214,lặp,Có,2,"U015-WB-01, U015-WB-04"
-U015,nav_typeahead,orga/views/typeahead.py,213,216,thoát vòng lặp,Có,3,"U015-WB-02, U015-WB-01, U015-WB-04"
+U015,nav_typeahead,orga/views/typeahead.py,213,214,lặp,Có,2,"U015-WB-04, U015-WB-01"
+U015,nav_typeahead,orga/views/typeahead.py,213,216,thoát vòng lặp,Có,3,"U015-WB-04, U015-WB-01, U015-WB-02"
 U016,TablePreferencesForm.__init__,common/forms/tables.py,28,29,Đúng,Có,1,U016-WB-03
 U016,TablePreferencesForm.__init__,common/forms/tables.py,28,31,Sai,Có,14,"U016-WB-01, U016-WB-02"
 U016,TablePreferencesForm.__init__,common/forms/tables.py,44,45,lặp,Có,14,"U016-WB-01, U016-WB-02"
@@ -418,7 +418,7 @@ U018,get_mail_context,mail/domain/context.py,102,106,Sai,Có,1,U018-WB-02
 U018,get_mail_context,mail/domain/context.py,104,105,Đúng,Có,1,U018-WB-01
 U018,get_mail_context,mail/domain/context.py,104,106,Sai,Có,3,U018-WB-03
 U018,get_mail_context,mail/domain/context.py,109,110,lặp,Có,4,"U018-WB-01, U018-WB-03"
-U018,get_mail_context,mail/domain/context.py,109,119,thoát vòng lặp,Có,5,"U018-WB-01, U018-WB-02, U018-WB-03"
+U018,get_mail_context,mail/domain/context.py,109,119,thoát vòng lặp,Có,5,"U018-WB-02, U018-WB-01, U018-WB-03"
 U018,get_mail_context,mail/domain/context.py,113,109,thoát vòng lặp,Có,4,"U018-WB-01, U018-WB-03"
 U018,get_mail_context,mail/domain/context.py,113,114,lặp,Có,4,"U018-WB-01, U018-WB-03"
 U018,get_mail_context,mail/domain/context.py,114,113,Sai,Có,1,U018-WB-01
@@ -427,9 +427,9 @@ U018,get_mail_context,mail/domain/context.py,115,116,Đúng,Có,1,U018-WB-01
 U018,get_mail_context,mail/domain/context.py,115,118,Sai,Có,4,"U018-WB-01, U018-WB-03"
 U018,get_mail_context,mail/domain/context.py,119,120,Đúng,Có,1,U018-WB-01
 U018,get_mail_context,mail/domain/context.py,119,121,Sai,Có,4,"U018-WB-02, U018-WB-03"
-U019,merge_speaker_profiles,person/domain/profile.py,175,176,lặp,Có,3,"U019-WB-02, U019-WB-01, U019-WB-03"
-U019,merge_speaker_profiles,person/domain/profile.py,175,179,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-01, U019-WB-03"
-U019,merge_speaker_profiles,person/domain/profile.py,176,175,Sai,Có,3,"U019-WB-02, U019-WB-01, U019-WB-03"
+U019,merge_speaker_profiles,person/domain/profile.py,175,176,lặp,Có,3,"U019-WB-02, U019-WB-03, U019-WB-01"
+U019,merge_speaker_profiles,person/domain/profile.py,175,179,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-03, U019-WB-01"
+U019,merge_speaker_profiles,person/domain/profile.py,176,175,Sai,Có,3,"U019-WB-02, U019-WB-03, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,176,177,Đúng,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,179,180,Đúng,Có,2,"U019-WB-02, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,179,187,Sai,Có,1,U019-WB-03
@@ -439,50 +439,50 @@ U019,merge_speaker_profiles,person/domain/profile.py,187,188,Đúng,Có,1,U019-W
 U019,merge_speaker_profiles,person/domain/profile.py,187,191,Sai,Có,2,"U019-WB-02, U019-WB-03"
 U019,merge_speaker_profiles,person/domain/profile.py,192,193,Đúng,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,192,198,Sai,Có,2,"U019-WB-02, U019-WB-03"
-U019,merge_speaker_profiles,person/domain/profile.py,198,200,Đúng,Có,2,"U019-WB-01, U019-WB-03"
+U019,merge_speaker_profiles,person/domain/profile.py,198,200,Đúng,Có,2,"U019-WB-03, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,198,202,Sai,Có,1,U019-WB-02
 U019,merge_speaker_profiles,person/domain/profile.py,202,203,Đúng,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,202,206,Sai,Có,2,"U019-WB-02, U019-WB-03"
 U019,merge_speaker_profiles,person/domain/profile.py,212,213,lặp,Có,2,"U019-WB-02, U019-WB-01"
-U019,merge_speaker_profiles,person/domain/profile.py,212,223,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-01, U019-WB-03"
+U019,merge_speaker_profiles,person/domain/profile.py,212,223,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-03, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,215,216,Đúng,Có,2,"U019-WB-02, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,215,221,Sai,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,216,217,Đúng,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,216,218,Sai,Có,2,"U019-WB-02, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,228,229,lặp,Có,1,U019-WB-01
-U019,merge_speaker_profiles,person/domain/profile.py,228,235,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-01, U019-WB-03"
+U019,merge_speaker_profiles,person/domain/profile.py,228,235,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-03, U019-WB-01"
 U019,merge_speaker_profiles,person/domain/profile.py,229,230,Đúng,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,229,232,Sai,Có,1,U019-WB-01
 U019,merge_speaker_profiles,person/domain/profile.py,237,238,lặp,Có,1,U019-WB-01
-U019,merge_speaker_profiles,person/domain/profile.py,237,241,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-01, U019-WB-03"
+U019,merge_speaker_profiles,person/domain/profile.py,237,241,thoát vòng lặp,Có,3,"U019-WB-02, U019-WB-03, U019-WB-01"
 U020,draw_grid_for_day,agenda/views/ascii.py,190,191,Đúng,Có,1,U020-WB-02
 U020,draw_grid_for_day,agenda/views/ascii.py,190,193,Sai,Có,2,U020-WB-01
 U020,draw_grid_for_day,agenda/views/ascii.py,205,208,lặp,Có,2,U020-WB-01
 U020,draw_grid_for_day,agenda/views/ascii.py,205,234,thoát vòng lặp,Có,2,U020-WB-01
-U021,ApiPermission._has_permission,api/permissions.py,38,39,Đúng,Có,9,"U021-WB-01, U021-WB-02, U021-WB-06, U021-WB-07, U021-WB-03, U021-WB-08, U021-WB-05"
+U021,ApiPermission._has_permission,api/permissions.py,38,39,Đúng,Có,9,"U021-WB-02, U021-WB-07, U021-WB-05, U021-WB-03, U021-WB-08, U021-WB-06, U021-WB-01"
 U021,ApiPermission._has_permission,api/permissions.py,38,70,Sai,Có,1,U021-WB-04
-U021,ApiPermission._has_permission,api/permissions.py,39,40,Đúng,Có,5,"U021-WB-01, U021-WB-06, U021-WB-07, U021-WB-05"
+U021,ApiPermission._has_permission,api/permissions.py,39,40,Đúng,Có,5,"U021-WB-07, U021-WB-05, U021-WB-06, U021-WB-01"
 U021,ApiPermission._has_permission,api/permissions.py,39,50,Sai,Có,4,"U021-WB-02, U021-WB-03, U021-WB-08"
 U021,ApiPermission._has_permission,api/permissions.py,40,41,Đúng,Có,1,U021-WB-06
-U021,ApiPermission._has_permission,api/permissions.py,40,46,Sai,Có,4,"U021-WB-01, U021-WB-07, U021-WB-05"
+U021,ApiPermission._has_permission,api/permissions.py,40,46,Sai,Có,4,"U021-WB-07, U021-WB-05, U021-WB-01"
 U021,ApiPermission._has_permission,api/permissions.py,46,49,Đúng,Có,1,U021-WB-07
-U021,ApiPermission._has_permission,api/permissions.py,46,64,Sai,Có,3,"U021-WB-01, U021-WB-05"
+U021,ApiPermission._has_permission,api/permissions.py,46,64,Sai,Có,3,"U021-WB-05, U021-WB-01"
 U021,ApiPermission._has_permission,api/permissions.py,50,58,Đúng,Có,3,"U021-WB-03, U021-WB-08"
 U021,ApiPermission._has_permission,api/permissions.py,50,64,Sai,Có,1,U021-WB-02
 U021,ApiPermission._has_permission,api/permissions.py,62,63,Đúng,Có,2,U021-WB-03
 U021,ApiPermission._has_permission,api/permissions.py,62,64,Sai,Có,1,U021-WB-08
 U021,ApiPermission._has_permission,api/permissions.py,65,66,Đúng,Có,2,"U021-WB-02, U021-WB-05"
-U021,ApiPermission._has_permission,api/permissions.py,65,70,Sai,Có,3,"U021-WB-01, U021-WB-08"
+U021,ApiPermission._has_permission,api/permissions.py,65,70,Sai,Có,3,"U021-WB-08, U021-WB-01"
 U021,ApiPermission._has_permission,api/permissions.py,67,68,Đúng,Có,1,U021-WB-05
 U021,ApiPermission._has_permission,api/permissions.py,67,70,Sai,Có,1,U021-WB-02
 U021,ApiPermission._has_permission,api/permissions.py,70,73,Đúng,Có,1,U021-WB-02
-U021,ApiPermission._has_permission,api/permissions.py,70,75,Sai,Có,4,"U021-WB-04, U021-WB-01, U021-WB-08"
+U021,ApiPermission._has_permission,api/permissions.py,70,75,Sai,Có,4,"U021-WB-08, U021-WB-01, U021-WB-04"
 U021,ApiPermission._has_permission,api/permissions.py,82,83,Đúng,Có,1,U021-WB-04
-U021,ApiPermission._has_permission,api/permissions.py,82,85,Sai,Có,3,"U021-WB-01, U021-WB-08"
+U021,ApiPermission._has_permission,api/permissions.py,82,85,Sai,Có,3,"U021-WB-08, U021-WB-01"
 U022,resolve_log_changes,common/log.py,194,195,Đúng,Có,1,U022-WB-02
-U022,resolve_log_changes,common/log.py,194,196,Sai,Có,2,"U022-WB-01, U022-WB-02"
+U022,resolve_log_changes,common/log.py,194,196,Sai,Có,2,"U022-WB-02, U022-WB-01"
 U022,resolve_log_changes,common/log.py,197,198,Đúng,Có,1,U022-WB-02
-U022,resolve_log_changes,common/log.py,197,199,Sai,Có,2,"U022-WB-01, U022-WB-02"
+U022,resolve_log_changes,common/log.py,197,199,Sai,Có,2,"U022-WB-02, U022-WB-01"
 U022,resolve_log_changes,common/log.py,200,201,Đúng,Có,1,U022-WB-02
 U022,resolve_log_changes,common/log.py,200,202,Sai,Có,1,U022-WB-01
 U022,resolve_log_changes,common/log.py,203,204,lặp,Có,1,U022-WB-01
@@ -558,13 +558,13 @@ U025,missing_questions_for_speaker,submission/domain/queries/question.py,178,182
 U025,missing_questions_for_speaker,submission/domain/queries/question.py,180,178,Sai,Có,1,U025-WB-01
 U025,missing_questions_for_speaker,submission/domain/queries/question.py,180,181,Đúng,Có,1,U025-WB-01
 U026,InfoStep.done,cfp/flow/steps.py,223,226,Đúng,Có,1,U026-WB-02
-U026,InfoStep.done,cfp/flow/steps.py,223,228,Sai,Có,8,"U026-WB-03, U026-WB-06, U026-WB-05, U026-WB-04, U026-WB-01"
-U026,InfoStep.done,cfp/flow/steps.py,228,230,Đúng,Có,4,"U026-WB-03, U026-WB-02, U026-WB-04"
-U026,InfoStep.done,cfp/flow/steps.py,228,244,Sai,Có,5,"U026-WB-06, U026-WB-05, U026-WB-01"
+U026,InfoStep.done,cfp/flow/steps.py,223,228,Sai,Có,8,"U026-WB-05, U026-WB-01, U026-WB-06, U026-WB-03, U026-WB-04"
+U026,InfoStep.done,cfp/flow/steps.py,228,230,Đúng,Có,4,"U026-WB-02, U026-WB-03, U026-WB-04"
+U026,InfoStep.done,cfp/flow/steps.py,228,244,Sai,Có,5,"U026-WB-05, U026-WB-01, U026-WB-06"
 U026,InfoStep.done,cfp/flow/steps.py,246,247,Đúng,Có,1,U026-WB-06
 U026,InfoStep.done,cfp/flow/steps.py,246,249,Sai,Có,4,"U026-WB-05, U026-WB-01"
 U026,InfoStep.done,cfp/flow/steps.py,251,252,Đúng,Có,2,"U026-WB-05, U026-WB-01"
-U026,InfoStep.done,cfp/flow/steps.py,251,268,Sai,Có,7,"U026-WB-03, U026-WB-06, U026-WB-02, U026-WB-04"
+U026,InfoStep.done,cfp/flow/steps.py,251,268,Sai,Có,7,"U026-WB-02, U026-WB-06, U026-WB-03, U026-WB-04"
 U026,InfoStep.done,cfp/flow/steps.py,255,256,Đúng,Có,1,U026-WB-01
 U026,InfoStep.done,cfp/flow/steps.py,255,268,Sai,Có,1,U026-WB-05
 U026,InfoStep.done,cfp/flow/steps.py,256,257,lặp,Có,1,U026-WB-01
@@ -575,12 +575,12 @@ U026,InfoStep.done,cfp/flow/steps.py,258,256,Sai,Có,1,U026-WB-01
 U026,InfoStep.done,cfp/flow/steps.py,258,259,Đúng,Có,1,U026-WB-01
 U026,InfoStep.done,cfp/flow/steps.py,260,256,Sai,Có,1,U026-WB-01
 U026,InfoStep.done,cfp/flow/steps.py,260,264,Đúng,Có,1,U026-WB-01
-U026,InfoStep.done,cfp/flow/steps.py,272,273,Đúng,Có,2,"U026-WB-03, U026-WB-02"
-U026,InfoStep.done,cfp/flow/steps.py,272,281,Sai,Có,7,"U026-WB-06, U026-WB-05, U026-WB-04, U026-WB-01"
+U026,InfoStep.done,cfp/flow/steps.py,272,273,Đúng,Có,2,"U026-WB-02, U026-WB-03"
+U026,InfoStep.done,cfp/flow/steps.py,272,281,Sai,Có,7,"U026-WB-05, U026-WB-01, U026-WB-06, U026-WB-04"
 U026,InfoStep.done,cfp/flow/steps.py,273,274,Đúng,Có,1,U026-WB-02
 U026,InfoStep.done,cfp/flow/steps.py,273,278,Sai,Có,1,U026-WB-03
 U026,InfoStep.done,cfp/flow/steps.py,281,282,Đúng,Có,2,U026-WB-04
-U026,InfoStep.done,cfp/flow/steps.py,281,285,Sai,Có,5,"U026-WB-06, U026-WB-05, U026-WB-01"
+U026,InfoStep.done,cfp/flow/steps.py,281,285,Sai,Có,5,"U026-WB-05, U026-WB-01, U026-WB-06"
 U027,QuestionColumn.value,common/tables/columns.py,529,530,Đúng,Có,1,U027-WB-01
 U027,QuestionColumn.value,common/tables/columns.py,529,531,Sai,Có,1,U027-WB-01
 U027,QuestionColumn.value,common/tables/columns.py,532,533,Đúng,Có,1,U027-WB-01
@@ -624,58 +624,58 @@ U028,get_talk_warnings,schedule/domain/warnings.py,105,108,Sai,Có,2,"U028-WB-02
 U028,get_talk_warnings,schedule/domain/warnings.py,118,119,Đúng,Có,2,"U028-WB-01, U028-WB-03"
 U028,get_talk_warnings,schedule/domain/warnings.py,118,85,Sai,Có,2,"U028-WB-01, U028-WB-02"
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,583,584,Đúng,Có,1,U029-WB-05
-U029,SubmissionsEditView.form_valid,cfp/views/user.py,583,586,Sai,Có,5,"U029-WB-02, U029-WB-06, U029-WB-01, U029-WB-03, U029-WB-04"
+U029,SubmissionsEditView.form_valid,cfp/views/user.py,583,586,Sai,Có,5,"U029-WB-01, U029-WB-02, U029-WB-03, U029-WB-06, U029-WB-04"
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,596,605,Đúng,Có,1,U029-WB-04
-U029,SubmissionsEditView.form_valid,cfp/views/user.py,596,614,Sai,Có,4,"U029-WB-02, U029-WB-06, U029-WB-01, U029-WB-03"
-U029,SubmissionsEditView.form_valid,cfp/views/user.py,614,618,Đúng,Có,3,"U029-WB-02, U029-WB-01, U029-WB-03"
+U029,SubmissionsEditView.form_valid,cfp/views/user.py,596,614,Sai,Có,4,"U029-WB-01, U029-WB-02, U029-WB-03, U029-WB-06"
+U029,SubmissionsEditView.form_valid,cfp/views/user.py,614,618,Đúng,Có,3,"U029-WB-01, U029-WB-02, U029-WB-03"
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,614,629,Sai,Có,1,U029-WB-06
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,618,619,Đúng,Có,1,U029-WB-02
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,618,622,Sai,Có,2,"U029-WB-01, U029-WB-03"
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,626,627,Đúng,Có,1,U029-WB-03
 U029,SubmissionsEditView.form_valid,cfp/views/user.py,626,628,Sai,Có,1,U029-WB-01
 U030,TableExportForm._get_columns,common/forms/exports.py,140,141,Đúng,Có,1,U030-WB-02
-U030,TableExportForm._get_columns,common/forms/exports.py,140,142,Sai,Có,10,"U030-WB-01, U030-WB-03, U030-WB-04, U030-WB-05"
+U030,TableExportForm._get_columns,common/forms/exports.py,140,142,Sai,Có,10,"U030-WB-01, U030-WB-05, U030-WB-03, U030-WB-04"
 U030,TableExportForm._get_columns,common/forms/exports.py,142,143,Đúng,Có,3,U030-WB-03
-U030,TableExportForm._get_columns,common/forms/exports.py,142,144,Sai,Có,7,"U030-WB-01, U030-WB-04, U030-WB-05"
+U030,TableExportForm._get_columns,common/forms/exports.py,142,144,Sai,Có,7,"U030-WB-01, U030-WB-05, U030-WB-04"
 U030,TableExportForm._get_columns,common/forms/exports.py,144,145,Đúng,Có,4,U030-WB-04
 U030,TableExportForm._get_columns,common/forms/exports.py,144,148,Sai,Có,3,"U030-WB-01, U030-WB-05"
 U030,TableExportForm._get_columns,common/forms/exports.py,148,149,Đúng,Có,1,U030-WB-05
 U030,TableExportForm._get_columns,common/forms/exports.py,148,151,Sai,Có,2,U030-WB-01
 U030,TableExportForm._get_columns,common/forms/exports.py,152,153,Đúng,Có,4,U030-WB-01
-U030,TableExportForm._get_columns,common/forms/exports.py,152,154,Sai,Có,7,"U030-WB-02, U030-WB-03, U030-WB-04, U030-WB-05"
+U030,TableExportForm._get_columns,common/forms/exports.py,152,154,Sai,Có,7,"U030-WB-05, U030-WB-03, U030-WB-02, U030-WB-04"
 U031,EventMiddleware.__call__,common/middleware/event.py,77,78,Đúng,Có,1,U031-WB-05
-U031,EventMiddleware.__call__,common/middleware/event.py,77,80,Sai,Có,5,"U031-WB-03, U031-WB-01, U031-WB-04, U031-WB-06, U031-WB-02"
-U031,EventMiddleware.__call__,common/middleware/event.py,82,88,Đúng,Có,2,"U031-WB-04, U031-WB-02"
-U031,EventMiddleware.__call__,common/middleware/event.py,82,94,Sai,Có,3,"U031-WB-03, U031-WB-01, U031-WB-06"
+U031,EventMiddleware.__call__,common/middleware/event.py,77,80,Sai,Có,5,"U031-WB-02, U031-WB-06, U031-WB-03, U031-WB-01, U031-WB-04"
+U031,EventMiddleware.__call__,common/middleware/event.py,82,88,Đúng,Có,2,"U031-WB-02, U031-WB-04"
+U031,EventMiddleware.__call__,common/middleware/event.py,82,94,Sai,Có,3,"U031-WB-06, U031-WB-03, U031-WB-01"
 U031,EventMiddleware.__call__,common/middleware/event.py,91,92,Đúng,Có,1,U031-WB-04
 U031,EventMiddleware.__call__,common/middleware/event.py,91,94,Sai,Có,1,U031-WB-02
 U031,EventMiddleware.__call__,common/middleware/event.py,100,101,Đúng,Có,2,"U031-WB-03, U031-WB-01"
-U031,EventMiddleware.__call__,common/middleware/event.py,100,104,Sai,Có,2,"U031-WB-06, U031-WB-02"
+U031,EventMiddleware.__call__,common/middleware/event.py,100,104,Sai,Có,2,"U031-WB-02, U031-WB-06"
 U031,EventMiddleware.__call__,common/middleware/event.py,102,103,Đúng,Có,1,U031-WB-03
 U031,EventMiddleware.__call__,common/middleware/event.py,102,104,Sai,Có,1,U031-WB-01
-U031,EventMiddleware.__call__,common/middleware/event.py,104,105,Đúng,Có,2,"U031-WB-01, U031-WB-02"
+U031,EventMiddleware.__call__,common/middleware/event.py,104,105,Đúng,Có,2,"U031-WB-02, U031-WB-01"
 U031,EventMiddleware.__call__,common/middleware/event.py,104,108,Sai,Có,1,U031-WB-06
 U031,EventMiddleware.__call__,common/middleware/event.py,110,111,Đúng,Có,1,U031-WB-01
-U031,EventMiddleware.__call__,common/middleware/event.py,110,112,Sai,Có,2,"U031-WB-06, U031-WB-02"
+U031,EventMiddleware.__call__,common/middleware/event.py,110,112,Sai,Có,2,"U031-WB-02, U031-WB-06"
 U032,LogMixin.log_action,common/models/mixins.py,81,82,Đúng,Có,3,U032-WB-06
-U032,LogMixin.log_action,common/models/mixins.py,81,84,Sai,Có,7,"U032-WB-01, U032-WB-07, U032-WB-02, U032-WB-03, U032-WB-04, U032-WB-08, U032-WB-05"
-U032,LogMixin.log_action,common/models/mixins.py,84,85,Đúng,Có,3,"U032-WB-01, U032-WB-04, U032-WB-05"
-U032,LogMixin.log_action,common/models/mixins.py,84,90,Sai,Có,4,"U032-WB-07, U032-WB-02, U032-WB-03, U032-WB-08"
-U032,LogMixin.log_action,common/models/mixins.py,85,86,Đúng,Có,2,"U032-WB-01, U032-WB-05"
+U032,LogMixin.log_action,common/models/mixins.py,81,84,Sai,Có,7,"U032-WB-05, U032-WB-03, U032-WB-04, U032-WB-02, U032-WB-07, U032-WB-01, U032-WB-08"
+U032,LogMixin.log_action,common/models/mixins.py,84,85,Đúng,Có,3,"U032-WB-05, U032-WB-04, U032-WB-01"
+U032,LogMixin.log_action,common/models/mixins.py,84,90,Sai,Có,4,"U032-WB-03, U032-WB-02, U032-WB-07, U032-WB-08"
+U032,LogMixin.log_action,common/models/mixins.py,85,86,Đúng,Có,2,"U032-WB-05, U032-WB-01"
 U032,LogMixin.log_action,common/models/mixins.py,85,88,Sai,Có,1,U032-WB-04
 U032,LogMixin.log_action,common/models/mixins.py,96,97,Đúng,Có,1,U032-WB-05
-U032,LogMixin.log_action,common/models/mixins.py,96,98,Sai,Có,3,"U032-WB-01, U032-WB-07, U032-WB-02"
+U032,LogMixin.log_action,common/models/mixins.py,96,98,Sai,Có,3,"U032-WB-02, U032-WB-07, U032-WB-01"
 U032,LogMixin.log_action,common/models/mixins.py,98,103,Sai,Có,1,U032-WB-07
-U032,LogMixin.log_action,common/models/mixins.py,98,99,Đúng,Có,2,"U032-WB-01, U032-WB-02"
+U032,LogMixin.log_action,common/models/mixins.py,98,99,Đúng,Có,2,"U032-WB-02, U032-WB-01"
 U032,LogMixin.log_action,common/models/mixins.py,99,100,Đúng,Có,1,U032-WB-01
 U032,LogMixin.log_action,common/models/mixins.py,99,101,Sai,Có,1,U032-WB-02
-U032,LogMixin.log_action,common/models/mixins.py,103,104,Đúng,Có,4,"U032-WB-01, U032-WB-07, U032-WB-02, U032-WB-03"
+U032,LogMixin.log_action,common/models/mixins.py,103,104,Đúng,Có,4,"U032-WB-03, U032-WB-02, U032-WB-07, U032-WB-01"
 U032,LogMixin.log_action,common/models/mixins.py,103,113,Sai,Có,1,U032-WB-08
 U032,LogMixin.log_action,common/models/mixins.py,104,105,Đúng,Có,1,U032-WB-03
-U032,LogMixin.log_action,common/models/mixins.py,104,108,Sai,Có,3,"U032-WB-01, U032-WB-07, U032-WB-02"
-U032,LogMixin.log_action,common/models/mixins.py,108,109,lặp,Có,3,"U032-WB-01, U032-WB-07, U032-WB-02"
-U032,LogMixin.log_action,common/models/mixins.py,108,111,thoát vòng lặp,Có,3,"U032-WB-01, U032-WB-07, U032-WB-02"
-U032,LogMixin.log_action,common/models/mixins.py,109,108,Sai,Có,3,"U032-WB-01, U032-WB-07, U032-WB-02"
+U032,LogMixin.log_action,common/models/mixins.py,104,108,Sai,Có,3,"U032-WB-02, U032-WB-07, U032-WB-01"
+U032,LogMixin.log_action,common/models/mixins.py,108,109,lặp,Có,3,"U032-WB-02, U032-WB-07, U032-WB-01"
+U032,LogMixin.log_action,common/models/mixins.py,108,111,thoát vòng lặp,Có,3,"U032-WB-02, U032-WB-07, U032-WB-01"
+U032,LogMixin.log_action,common/models/mixins.py,109,108,Sai,Có,3,"U032-WB-02, U032-WB-07, U032-WB-01"
 U032,LogMixin.log_action,common/models/mixins.py,109,110,Đúng,Có,1,U032-WB-02
 U033,PretalxTable._apply_ordering,common/tables/table.py,453,454,Đúng,Có,1,U033-WB-01
 U033,PretalxTable._apply_ordering,common/tables/table.py,453,456,Sai,Có,2,U033-WB-01
@@ -700,33 +700,33 @@ U033,PretalxTable._apply_ordering,common/tables/table.py,490,491,Đúng,Có,1,U0
 U033,PretalxTable._apply_ordering,common/tables/table.py,495,498,Đúng,Có,2,U033-WB-01
 U033,PretalxTable._apply_ordering,common/tables/table.py,495,501,Sai,Có,1,U033-WB-01
 U034,etag_cache_page,common/views/cache.py,101,102,Đúng,Có,1,U034-WB-03
-U034,etag_cache_page,common/views/cache.py,101,104,Sai,Có,4,"U034-WB-01, U034-WB-02, U034-WB-05, U034-WB-04"
+U034,etag_cache_page,common/views/cache.py,101,104,Sai,Có,4,"U034-WB-04, U034-WB-05, U034-WB-02, U034-WB-01"
 U034,etag_cache_page,common/views/cache.py,109,110,Đúng,Có,1,U034-WB-04
-U034,etag_cache_page,common/views/cache.py,109,111,Sai,Có,4,"U034-WB-01, U034-WB-02, U034-WB-05, U034-WB-03"
+U034,etag_cache_page,common/views/cache.py,109,111,Sai,Có,4,"U034-WB-05, U034-WB-03, U034-WB-02, U034-WB-01"
 U034,etag_cache_page,common/views/cache.py,111,112,Đúng,Có,1,U034-WB-03
-U034,etag_cache_page,common/views/cache.py,111,114,Sai,Có,3,"U034-WB-01, U034-WB-02, U034-WB-05"
+U034,etag_cache_page,common/views/cache.py,111,114,Sai,Có,3,"U034-WB-05, U034-WB-02, U034-WB-01"
 U034,etag_cache_page,common/views/cache.py,114,115,Đúng,Có,1,U034-WB-04
-U034,etag_cache_page,common/views/cache.py,114,117,Sai,Có,3,"U034-WB-01, U034-WB-02, U034-WB-05"
+U034,etag_cache_page,common/views/cache.py,114,117,Sai,Có,3,"U034-WB-05, U034-WB-02, U034-WB-01"
 U034,etag_cache_page,common/views/cache.py,120,121,Đúng,Có,1,U034-WB-05
-U034,etag_cache_page,common/views/cache.py,120,123,Sai,Có,2,"U034-WB-01, U034-WB-02"
+U034,etag_cache_page,common/views/cache.py,120,123,Sai,Có,2,"U034-WB-02, U034-WB-01"
 U034,etag_cache_page,common/views/cache.py,127,128,Đúng,Có,1,U034-WB-02
 U034,etag_cache_page,common/views/cache.py,127,133,Sai,Có,1,U034-WB-01
 U034,etag_cache_page,common/views/cache.py,133,134,Đúng,Có,1,U034-WB-02
 U034,etag_cache_page,common/views/cache.py,133,136,Sai,Có,1,U034-WB-01
 U035,orga_events,orga/context_processors.py,27,28,Đúng,Có,1,U035-WB-04
-U035,orga_events,orga/context_processors.py,27,30,Sai,Có,5,"U035-WB-02, U035-WB-01, U035-WB-05, U035-WB-06, U035-WB-03"
+U035,orga_events,orga/context_processors.py,27,30,Sai,Có,5,"U035-WB-03, U035-WB-01, U035-WB-05, U035-WB-06, U035-WB-02"
 U035,orga_events,orga/context_processors.py,30,31,Đúng,Có,1,U035-WB-05
-U035,orga_events,orga/context_processors.py,30,33,Sai,Có,4,"U035-WB-02, U035-WB-01, U035-WB-06, U035-WB-03"
+U035,orga_events,orga/context_processors.py,30,33,Sai,Có,4,"U035-WB-03, U035-WB-01, U035-WB-06, U035-WB-02"
 U035,orga_events,orga/context_processors.py,33,34,Đúng,Có,1,U035-WB-03
-U035,orga_events,orga/context_processors.py,33,43,Sai,Có,3,"U035-WB-02, U035-WB-01, U035-WB-06"
+U035,orga_events,orga/context_processors.py,33,43,Sai,Có,3,"U035-WB-01, U035-WB-06, U035-WB-02"
 U035,orga_events,orga/context_processors.py,44,45,lặp,Có,1,U035-WB-02
-U035,orga_events,orga/context_processors.py,44,47,thoát vòng lặp,Có,3,"U035-WB-02, U035-WB-01, U035-WB-06"
+U035,orga_events,orga/context_processors.py,44,47,thoát vòng lặp,Có,3,"U035-WB-01, U035-WB-06, U035-WB-02"
 U035,orga_events,orga/context_processors.py,60,67,Đúng,Có,2,"U035-WB-01, U035-WB-06"
 U035,orga_events,orga/context_processors.py,60,80,Sai,Có,1,U035-WB-02
 U035,orga_events,orga/context_processors.py,70,71,Đúng,Có,1,U035-WB-01
 U035,orga_events,orga/context_processors.py,70,78,Sai,Có,1,U035-WB-06
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,779,780,Đúng,Có,1,U036-WB-03
-U036,ReviewTable._load_all_scores,orga/tables/submission.py,779,783,Sai,Có,3,"U036-WB-02, U036-WB-01"
+U036,ReviewTable._load_all_scores,orga/tables/submission.py,779,783,Sai,Có,3,"U036-WB-01, U036-WB-02"
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,791,792,Đúng,Có,2,U036-WB-01
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,791,811,Sai,Có,1,U036-WB-02
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,793,794,lặp,Có,2,U036-WB-01
@@ -741,54 +741,54 @@ U036,ReviewTable._load_all_scores,orga/tables/submission.py,811,812,lặp,Có,1,
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,811,thoát hàm,thoát vòng lặp,Có,1,U036-WB-02
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,812,811,Sai,Có,1,U036-WB-02
 U036,ReviewTable._load_all_scores,orga/tables/submission.py,812,813,Đúng,Có,1,U036-WB-02
-U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,257,258,lặp,Có,2,"U037-WB-02, U037-WB-01"
-U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,257,274,thoát vòng lặp,Có,2,"U037-WB-02, U037-WB-01"
-U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,260,261,Đúng,Có,2,"U037-WB-02, U037-WB-01"
-U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,260,263,Sai,Có,2,"U037-WB-02, U037-WB-01"
+U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,257,258,lặp,Có,2,"U037-WB-01, U037-WB-02"
+U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,257,274,thoát vòng lặp,Có,2,"U037-WB-01, U037-WB-02"
+U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,260,261,Đúng,Có,2,"U037-WB-01, U037-WB-02"
+U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,260,263,Sai,Có,2,"U037-WB-01, U037-WB-02"
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,274,275,Đúng,Có,1,U037-WB-01
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,274,282,Sai,Có,1,U037-WB-02
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,284,285,Đúng,Có,1,U037-WB-01
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,284,292,Sai,Có,1,U037-WB-02
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,305,306,lặp,Có,1,U037-WB-01
-U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,305,thoát hàm,thoát vòng lặp,Có,2,"U037-WB-02, U037-WB-01"
+U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,305,thoát hàm,thoát vòng lặp,Có,2,"U037-WB-01, U037-WB-02"
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,308,309,Đúng,Có,1,U037-WB-01
 U037,SpeakerMergeForm.__init__,person/interfaces/forms/profile.py,308,310,Sai,Có,1,U037-WB-01
 U038,Submission.editable,submission/models/submission.py,365,371,Đúng,Có,5,"U038-WB-03, U038-WB-04, U038-WB-01"
-U038,Submission.editable,submission/models/submission.py,365,385,Sai,Có,7,"U038-WB-06, U038-WB-02, U038-WB-05"
+U038,Submission.editable,submission/models/submission.py,365,385,Sai,Có,7,"U038-WB-05, U038-WB-02, U038-WB-06"
 U038,Submission.editable,submission/models/submission.py,376,377,Đúng,Có,1,U038-WB-03
 U038,Submission.editable,submission/models/submission.py,376,378,Sai,Có,4,"U038-WB-04, U038-WB-01"
 U038,Submission.editable,submission/models/submission.py,378,379,Đúng,Có,1,U038-WB-04
 U038,Submission.editable,submission/models/submission.py,378,383,Sai,Có,3,U038-WB-01
 U038,Submission.editable,submission/models/submission.py,385,386,Đúng,Có,1,U038-WB-05
-U038,Submission.editable,submission/models/submission.py,385,388,Sai,Có,6,"U038-WB-06, U038-WB-02"
+U038,Submission.editable,submission/models/submission.py,385,388,Sai,Có,6,"U038-WB-02, U038-WB-06"
 U038,Submission.editable,submission/models/submission.py,388,389,Đúng,Có,4,U038-WB-06
 U038,Submission.editable,submission/models/submission.py,388,393,Sai,Có,2,U038-WB-02
 U039,talk_card,agenda/views/ascii.py,54,55,Đúng,Có,1,U039-WB-02
-U039,talk_card,agenda/views/ascii.py,54,62,Sai,Có,6,"U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-01"
-U039,talk_card,agenda/views/ascii.py,74,75,Đúng,Có,2,"U039-WB-04, U039-WB-01"
+U039,talk_card,agenda/views/ascii.py,54,62,Sai,Có,6,"U039-WB-01, U039-WB-05, U039-WB-04, U039-WB-03"
+U039,talk_card,agenda/views/ascii.py,74,75,Đúng,Có,2,"U039-WB-01, U039-WB-04"
 U039,talk_card,agenda/views/ascii.py,74,77,Sai,Có,5,"U039-WB-05, U039-WB-03, U039-WB-02"
-U039,talk_card,agenda/views/ascii.py,77,78,lặp,Có,7,"U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01"
-U039,talk_card,agenda/views/ascii.py,77,80,thoát vòng lặp,Có,7,"U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01"
-U039,talk_card,agenda/views/ascii.py,80,81,Đúng,Có,2,"U039-WB-04, U039-WB-01"
+U039,talk_card,agenda/views/ascii.py,77,78,lặp,Có,7,"U039-WB-01, U039-WB-05, U039-WB-04, U039-WB-03, U039-WB-02"
+U039,talk_card,agenda/views/ascii.py,77,80,thoát vòng lặp,Có,7,"U039-WB-01, U039-WB-05, U039-WB-04, U039-WB-03, U039-WB-02"
+U039,talk_card,agenda/views/ascii.py,80,81,Đúng,Có,2,"U039-WB-01, U039-WB-04"
 U039,talk_card,agenda/views/ascii.py,80,83,Sai,Có,5,"U039-WB-05, U039-WB-03, U039-WB-02"
 U039,talk_card,agenda/views/ascii.py,83,101,Sai,Có,4,"U039-WB-05, U039-WB-02"
-U039,talk_card,agenda/views/ascii.py,83,84,Đúng,Có,3,"U039-WB-04, U039-WB-03, U039-WB-01"
+U039,talk_card,agenda/views/ascii.py,83,84,Đúng,Có,3,"U039-WB-01, U039-WB-04, U039-WB-03"
 U039,talk_card,agenda/views/ascii.py,84,85,Đúng,Có,1,U039-WB-03
-U039,talk_card,agenda/views/ascii.py,84,91,Sai,Có,2,"U039-WB-04, U039-WB-01"
+U039,talk_card,agenda/views/ascii.py,84,91,Sai,Có,2,"U039-WB-01, U039-WB-04"
 U039,talk_card,agenda/views/ascii.py,93,94,Đúng,Có,1,U039-WB-01
 U039,talk_card,agenda/views/ascii.py,93,96,Sai,Có,1,U039-WB-04
 U039,talk_card,agenda/views/ascii.py,101,102,Đúng,Có,3,U039-WB-05
 U039,talk_card,agenda/views/ascii.py,101,107,Sai,Có,1,U039-WB-02
-U039,talk_card,agenda/views/ascii.py,107,108,lặp,Có,5,"U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01"
-U039,talk_card,agenda/views/ascii.py,107,thoát hàm,thoát vòng lặp,Có,5,"U039-WB-04, U039-WB-05, U039-WB-03, U039-WB-02, U039-WB-01"
+U039,talk_card,agenda/views/ascii.py,107,108,lặp,Có,5,"U039-WB-01, U039-WB-05, U039-WB-04, U039-WB-03, U039-WB-02"
+U039,talk_card,agenda/views/ascii.py,107,thoát hàm,thoát vòng lặp,Có,5,"U039-WB-01, U039-WB-05, U039-WB-04, U039-WB-03, U039-WB-02"
 U040,SubmitWizard.done,cfp/views/wizard.py,116,126,Đúng,Có,1,U040-WB-04
-U040,SubmitWizard.done,cfp/views/wizard.py,116,129,Sai,Có,4,"U040-WB-02, U040-WB-01, U040-WB-05, U040-WB-03"
-U040,SubmitWizard.done,cfp/views/wizard.py,131,132,lặp,Có,4,"U040-WB-02, U040-WB-01, U040-WB-05, U040-WB-03"
-U040,SubmitWizard.done,cfp/views/wizard.py,131,139,thoát vòng lặp,Có,3,"U040-WB-01, U040-WB-05, U040-WB-03"
+U040,SubmitWizard.done,cfp/views/wizard.py,116,129,Sai,Có,4,"U040-WB-05, U040-WB-02, U040-WB-01, U040-WB-03"
+U040,SubmitWizard.done,cfp/views/wizard.py,131,132,lặp,Có,4,"U040-WB-05, U040-WB-02, U040-WB-01, U040-WB-03"
+U040,SubmitWizard.done,cfp/views/wizard.py,131,139,thoát vòng lặp,Có,3,"U040-WB-05, U040-WB-01, U040-WB-03"
 U040,SubmitWizard.done,cfp/views/wizard.py,132,131,Sai,Có,1,U040-WB-02
-U040,SubmitWizard.done,cfp/views/wizard.py,132,133,Đúng,Có,4,"U040-WB-02, U040-WB-01, U040-WB-05, U040-WB-03"
+U040,SubmitWizard.done,cfp/views/wizard.py,132,133,Đúng,Có,4,"U040-WB-05, U040-WB-02, U040-WB-01, U040-WB-03"
 U040,SubmitWizard.done,cfp/views/wizard.py,133,134,Đúng,Có,1,U040-WB-02
-U040,SubmitWizard.done,cfp/views/wizard.py,133,136,Sai,Có,3,"U040-WB-01, U040-WB-05, U040-WB-03"
+U040,SubmitWizard.done,cfp/views/wizard.py,133,136,Sai,Có,3,"U040-WB-05, U040-WB-01, U040-WB-03"
 U040,SubmitWizard.done,cfp/views/wizard.py,141,142,Đúng,Có,1,U040-WB-05
 U040,SubmitWizard.done,cfp/views/wizard.py,141,145,Sai,Có,2,"U040-WB-01, U040-WB-03"
 U040,SubmitWizard.done,cfp/views/wizard.py,147,150,Đúng,Có,1,U040-WB-01
@@ -798,13 +798,13 @@ U040,SubmitWizard.done,cfp/views/wizard.py,153,159,thoát vòng lặp,Có,1,U040
 U040,SubmitWizard.done,cfp/views/wizard.py,154,153,Sai,Có,2,"U040-WB-01, U040-WB-03"
 U040,SubmitWizard.done,cfp/views/wizard.py,154,155,Đúng,Có,2,"U040-WB-01, U040-WB-03"
 U041,ProfilePictureField.clean,common/forms/fields.py,292,293,Đúng,Có,1,U041-WB-04
-U041,ProfilePictureField.clean,common/forms/fields.py,292,295,Sai,Có,4,"U041-WB-02, U041-WB-01, U041-WB-04, U041-WB-03"
+U041,ProfilePictureField.clean,common/forms/fields.py,292,295,Sai,Có,4,"U041-WB-03, U041-WB-01, U041-WB-02, U041-WB-04"
 U041,ProfilePictureField.clean,common/forms/fields.py,298,299,Đúng,Có,1,U041-WB-02
-U041,ProfilePictureField.clean,common/forms/fields.py,298,305,Sai,Có,4,"U041-WB-02, U041-WB-01, U041-WB-04, U041-WB-03"
+U041,ProfilePictureField.clean,common/forms/fields.py,298,305,Sai,Có,4,"U041-WB-03, U041-WB-01, U041-WB-02, U041-WB-04"
 U041,ProfilePictureField.clean,common/forms/fields.py,299,300,Đúng,Có,1,U041-WB-02
 U041,ProfilePictureField.clean,common/forms/fields.py,299,303,Sai,Có,1,U041-WB-02
 U041,ProfilePictureField.clean,common/forms/fields.py,305,306,Đúng,Có,1,U041-WB-02
-U041,ProfilePictureField.clean,common/forms/fields.py,305,312,Sai,Có,3,"U041-WB-01, U041-WB-04, U041-WB-03"
+U041,ProfilePictureField.clean,common/forms/fields.py,305,312,Sai,Có,3,"U041-WB-03, U041-WB-01, U041-WB-04"
 U041,ProfilePictureField.clean,common/forms/fields.py,306,307,Đúng,Có,1,U041-WB-02
 U041,ProfilePictureField.clean,common/forms/fields.py,306,310,Sai,Có,1,U041-WB-02
 U041,ProfilePictureField.clean,common/forms/fields.py,312,313,Đúng,Có,1,U041-WB-03
@@ -820,14 +820,14 @@ U041,ProfilePictureField.clean,common/forms/fields.py,337,342,Sai,Có,1,U041-WB-
 U041,ProfilePictureField.clean,common/forms/fields.py,342,343,Đúng,Có,1,U041-WB-01
 U041,ProfilePictureField.clean,common/forms/fields.py,342,349,Sai,Có,1,U041-WB-01
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,983,984,Đúng,Có,1,U042-WB-02
-U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,983,985,Sai,Có,2,"U042-WB-03, U042-WB-01"
+U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,983,985,Sai,Có,2,"U042-WB-01, U042-WB-03"
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,985,986,Đúng,Có,1,U042-WB-03
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,985,988,Sai,Có,1,U042-WB-01
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,992,993,Đúng,Có,1,U042-WB-02
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,992,994,Sai,Có,1,U042-WB-01
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,994,995,Đúng,Có,1,U042-WB-02
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,994,997,Sai,Có,1,U042-WB-01
-U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,1004,1005,Đúng,Có,2,"U042-WB-02, U042-WB-01"
+U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,1004,1005,Đúng,Có,2,"U042-WB-01, U042-WB-02"
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,1004,1011,Sai,Có,1,U042-WB-01
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,1006,1007,Đúng,Có,1,U042-WB-02
 U042,CfPEditorMixin._build_field_data,orga/views/cfp.py,1006,1008,Sai,Có,1,U042-WB-01
@@ -868,27 +868,27 @@ U045,activitylog_object_parts,common/log.py,553,557,Sai,Có,1,U045-WB-01
 U045,activitylog_object_parts,common/log.py,557,558,Đúng,Có,1,U045-WB-01
 U045,activitylog_object_parts,common/log.py,557,559,Sai,Có,1,U045-WB-01
 U046,Command.handle,common/management/commands/shell.py,60,61,Đúng,Có,1,U046-WB-02
-U046,Command.handle,common/management/commands/shell.py,60,63,Sai,Có,5,"U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-04, U046-WB-06"
+U046,Command.handle,common/management/commands/shell.py,60,63,Sai,Có,5,"U046-WB-01, U046-WB-06, U046-WB-05, U046-WB-03, U046-WB-04"
 U046,Command.handle,common/management/commands/shell.py,63,64,Đúng,Có,1,U046-WB-02
-U046,Command.handle,common/management/commands/shell.py,63,73,Sai,Có,5,"U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-04, U046-WB-06"
+U046,Command.handle,common/management/commands/shell.py,63,73,Sai,Có,5,"U046-WB-01, U046-WB-06, U046-WB-05, U046-WB-03, U046-WB-04"
 U046,Command.handle,common/management/commands/shell.py,69,70,Đúng,Có,1,U046-WB-02
 U046,Command.handle,common/management/commands/shell.py,69,73,Sai,Có,1,U046-WB-02
 U046,Command.handle,common/management/commands/shell.py,73,74,Đúng,Có,1,U046-WB-02
-U046,Command.handle,common/management/commands/shell.py,73,77,Sai,Có,5,"U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-04, U046-WB-06"
+U046,Command.handle,common/management/commands/shell.py,73,77,Sai,Có,5,"U046-WB-01, U046-WB-06, U046-WB-05, U046-WB-03, U046-WB-04"
 U046,Command.handle,common/management/commands/shell.py,78,79,Đúng,Có,1,U046-WB-04
-U046,Command.handle,common/management/commands/shell.py,78,86,Sai,Có,4,"U046-WB-03, U046-WB-01, U046-WB-05, U046-WB-06"
+U046,Command.handle,common/management/commands/shell.py,78,86,Sai,Có,4,"U046-WB-01, U046-WB-06, U046-WB-05, U046-WB-03"
 U046,Command.handle,common/management/commands/shell.py,87,88,Đúng,Có,1,U046-WB-06
-U046,Command.handle,common/management/commands/shell.py,87,90,Sai,Có,3,"U046-WB-03, U046-WB-01, U046-WB-05"
-U046,Command.handle,common/management/commands/shell.py,92,104,Sai,Có,2,"U046-WB-03, U046-WB-01"
+U046,Command.handle,common/management/commands/shell.py,87,90,Sai,Có,3,"U046-WB-01, U046-WB-05, U046-WB-03"
+U046,Command.handle,common/management/commands/shell.py,92,104,Sai,Có,2,"U046-WB-01, U046-WB-03"
 U046,Command.handle,common/management/commands/shell.py,92,99,Đúng,Có,1,U046-WB-05
 U046,Command.handle,common/management/commands/shell.py,116,117,Đúng,Có,1,U046-WB-01
 U046,Command.handle,common/management/commands/shell.py,116,122,Sai,Có,1,U046-WB-03
 U046,Command.handle,common/management/commands/shell.py,122,123,Đúng,Có,1,U046-WB-01
 U046,Command.handle,common/management/commands/shell.py,122,126,Sai,Có,1,U046-WB-03
 U047,ActionsColumn.render,common/tables/columns.py,377,378,Đúng,Có,1,U047-WB-02
-U047,ActionsColumn.render,common/tables/columns.py,377,380,Sai,Có,2,"U047-WB-01, U047-WB-03"
+U047,ActionsColumn.render,common/tables/columns.py,377,380,Sai,Có,2,"U047-WB-03, U047-WB-01"
 U047,ActionsColumn.render,common/tables/columns.py,386,387,lặp,Có,1,U047-WB-01
-U047,ActionsColumn.render,common/tables/columns.py,386,399,thoát vòng lặp,Có,2,"U047-WB-01, U047-WB-03"
+U047,ActionsColumn.render,common/tables/columns.py,386,399,thoát vòng lặp,Có,2,"U047-WB-03, U047-WB-01"
 U047,ActionsColumn.render,common/tables/columns.py,389,390,Đúng,Có,1,U047-WB-01
 U047,ActionsColumn.render,common/tables/columns.py,389,394,Sai,Có,1,U047-WB-01
 U047,ActionsColumn.render,common/tables/columns.py,394,395,Đúng,Có,1,U047-WB-01
@@ -898,17 +898,17 @@ U047,ActionsColumn.render,common/tables/columns.py,396,397,Đúng,Có,1,U047-WB-
 U047,ActionsColumn.render,common/tables/columns.py,400,401,Đúng,Có,1,U047-WB-01
 U047,ActionsColumn.render,common/tables/columns.py,400,417,Sai,Có,1,U047-WB-03
 U048,build_changelog,schedule/domain/changelog.py,16,17,Đúng,Có,1,U048-WB-03
-U048,build_changelog,schedule/domain/changelog.py,16,18,Sai,Có,2,"U048-WB-01, U048-WB-02"
+U048,build_changelog,schedule/domain/changelog.py,16,18,Sai,Có,2,"U048-WB-02, U048-WB-01"
 U048,build_changelog,schedule/domain/changelog.py,18,19,Đúng,Có,1,U048-WB-02
 U048,build_changelog,schedule/domain/changelog.py,18,21,Sai,Có,1,U048-WB-01
-U048,build_changelog,schedule/domain/changelog.py,21,22,lặp,Có,2,"U048-WB-01, U048-WB-02"
-U048,build_changelog,schedule/domain/changelog.py,21,26,thoát vòng lặp,Có,2,"U048-WB-01, U048-WB-02"
+U048,build_changelog,schedule/domain/changelog.py,21,22,lặp,Có,2,"U048-WB-02, U048-WB-01"
+U048,build_changelog,schedule/domain/changelog.py,21,26,thoát vòng lặp,Có,2,"U048-WB-02, U048-WB-01"
 U048,build_changelog,schedule/domain/changelog.py,49,50,lặp,Có,1,U048-WB-01
-U048,build_changelog,schedule/domain/changelog.py,49,51,thoát vòng lặp,Có,2,"U048-WB-01, U048-WB-02"
+U048,build_changelog,schedule/domain/changelog.py,49,51,thoát vòng lặp,Có,2,"U048-WB-02, U048-WB-01"
 U048,build_changelog,schedule/domain/changelog.py,54,55,lặp,Có,1,U048-WB-01
-U048,build_changelog,schedule/domain/changelog.py,54,59,thoát vòng lặp,Có,2,"U048-WB-01, U048-WB-02"
-U048,build_changelog,schedule/domain/changelog.py,59,60,lặp,Có,2,"U048-WB-01, U048-WB-02"
-U048,build_changelog,schedule/domain/changelog.py,59,62,thoát vòng lặp,Có,2,"U048-WB-01, U048-WB-02"
+U048,build_changelog,schedule/domain/changelog.py,54,59,thoát vòng lặp,Có,2,"U048-WB-02, U048-WB-01"
+U048,build_changelog,schedule/domain/changelog.py,59,60,lặp,Có,2,"U048-WB-02, U048-WB-01"
+U048,build_changelog,schedule/domain/changelog.py,59,62,thoát vòng lặp,Có,2,"U048-WB-02, U048-WB-01"
 U049,set_submission_state,submission/domain/submission.py,208,209,Đúng,Có,1,U049-WB-03
 U049,set_submission_state,submission/domain/submission.py,208,212,Sai,Có,5,"U049-WB-05, U049-WB-04, U049-WB-01, U049-WB-02"
 U049,set_submission_state,submission/domain/submission.py,216,217,Đúng,Có,4,"U049-WB-05, U049-WB-04, U049-WB-01"
@@ -924,9 +924,9 @@ U049,set_submission_state,submission/domain/submission.py,245,260,Sai,Có,1,U049
 U049,set_submission_state,submission/domain/submission.py,254,258,Đúng,Có,2,U049-WB-01
 U049,set_submission_state,submission/domain/submission.py,254,260,Sai,Có,1,U049-WB-05
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,313,314,Đúng,Có,1,U050-WB-04
-U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,313,316,Sai,Có,3,"U050-WB-01, U050-WB-03, U050-WB-02"
+U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,313,316,Sai,Có,3,"U050-WB-01, U050-WB-02, U050-WB-03"
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,316,317,Đúng,Có,1,U050-WB-01
-U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,316,319,Sai,Có,2,"U050-WB-03, U050-WB-02"
+U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,316,319,Sai,Có,2,"U050-WB-02, U050-WB-03"
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,326,327,Đúng,Có,2,"U050-WB-01, U050-WB-02"
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,326,342,Sai,Có,1,U050-WB-03
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,328,329,Đúng,Có,1,U050-WB-02
@@ -942,18 +942,18 @@ U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,365,371,Sai,Có,2,"U050-
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,376,377,Đúng,Có,1,U050-WB-02
 U050,TalkSlotViewSet.get_queryset,api/views/schedule.py,376,379,Sai,Có,1,U050-WB-01
 U051,get_font_css,common/fonts.py,72,73,Đúng,Có,1,U051-WB-04
-U051,get_font_css,common/fonts.py,72,75,Sai,Có,3,"U051-WB-03, U051-WB-02, U051-WB-01"
+U051,get_font_css,common/fonts.py,72,75,Sai,Có,3,"U051-WB-01, U051-WB-03, U051-WB-02"
 U051,get_font_css,common/fonts.py,76,77,Đúng,Có,1,U051-WB-03
-U051,get_font_css,common/fonts.py,76,79,Sai,Có,3,"U051-WB-03, U051-WB-02, U051-WB-01"
-U051,get_font_css,common/fonts.py,80,81,Đúng,Có,2,"U051-WB-02, U051-WB-01"
-U051,get_font_css,common/fonts.py,80,82,Sai,Có,2,"U051-WB-03, U051-WB-01"
+U051,get_font_css,common/fonts.py,76,79,Sai,Có,3,"U051-WB-01, U051-WB-03, U051-WB-02"
+U051,get_font_css,common/fonts.py,80,81,Đúng,Có,2,"U051-WB-01, U051-WB-02"
+U051,get_font_css,common/fonts.py,80,82,Sai,Có,2,"U051-WB-01, U051-WB-03"
 U051,get_font_css,common/fonts.py,82,83,Đúng,Có,1,U051-WB-01
 U051,get_font_css,common/fonts.py,82,85,Sai,Có,2,"U051-WB-03, U051-WB-02"
 U051,get_font_css,common/fonts.py,85,86,Đúng,Có,1,U051-WB-03
-U051,get_font_css,common/fonts.py,85,88,Sai,Có,2,"U051-WB-02, U051-WB-01"
+U051,get_font_css,common/fonts.py,85,88,Sai,Có,2,"U051-WB-01, U051-WB-02"
 U051,get_font_css,common/fonts.py,90,91,Đúng,Có,1,U051-WB-01
 U051,get_font_css,common/fonts.py,90,93,Sai,Có,1,U051-WB-02
-U051,get_font_css,common/fonts.py,95,96,Đúng,Có,2,"U051-WB-02, U051-WB-01"
+U051,get_font_css,common/fonts.py,95,96,Đúng,Có,2,"U051-WB-01, U051-WB-02"
 U051,get_font_css,common/fonts.py,95,97,Sai,Có,1,U051-WB-01
 U051,get_font_css,common/fonts.py,97,98,Đúng,Có,1,U051-WB-01
 U051,get_font_css,common/fonts.py,97,99,Sai,Có,1,U051-WB-02
@@ -968,7 +968,7 @@ U052,process_image,common/image.py,156,158,thoát vòng lặp,Có,2,U052-WB-01
 U052,process_image,common/image.py,166,167,Đúng,Có,1,U052-WB-02
 U052,process_image,common/image.py,166,168,Sai,Có,1,U052-WB-03
 U052,process_image,common/image.py,176,177,Đúng,Có,1,U052-WB-03
-U052,process_image,common/image.py,176,178,Sai,Có,2,"U052-WB-03, U052-WB-02"
+U052,process_image,common/image.py,176,178,Sai,Có,2,"U052-WB-02, U052-WB-03"
 U052,process_image,common/image.py,178,179,Đúng,Có,1,U052-WB-02
 U052,process_image,common/image.py,178,182,Sai,Có,1,U052-WB-03
 U052,process_image,common/image.py,182,183,Đúng,Có,1,U052-WB-02
@@ -976,43 +976,43 @@ U052,process_image,common/image.py,182,thoát hàm,Sai,Có,1,U052-WB-03
 U052,process_image,common/image.py,183,184,lặp,Có,1,U052-WB-02
 U052,process_image,common/image.py,183,thoát hàm,thoát vòng lặp,Có,1,U052-WB-02
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,208,209,Đúng,Có,2,"U053-WB-01, U053-WB-03"
-U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,208,210,Sai,Có,2,"U053-WB-02, U053-WB-04"
+U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,208,210,Sai,Có,2,"U053-WB-04, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,215,216,Đúng,Có,1,U053-WB-03
-U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,215,226,Sai,Có,3,"U053-WB-01, U053-WB-02, U053-WB-04"
+U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,215,226,Sai,Có,3,"U053-WB-01, U053-WB-04, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,226,227,Đúng,Có,1,U053-WB-01
-U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,226,237,Sai,Có,2,"U053-WB-02, U053-WB-04"
+U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,226,237,Sai,Có,2,"U053-WB-04, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,237,238,Đúng,Có,2,"U053-WB-01, U053-WB-03"
-U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,237,250,Sai,Có,2,"U053-WB-02, U053-WB-04"
+U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,237,250,Sai,Có,2,"U053-WB-04, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,250,251,Đúng,Có,2,"U053-WB-01, U053-WB-03"
-U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,250,268,Sai,Có,2,"U053-WB-02, U053-WB-04"
+U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,250,268,Sai,Có,2,"U053-WB-04, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,268,269,Đúng,Có,2,"U053-WB-01, U053-WB-03"
-U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,268,282,Sai,Có,2,"U053-WB-02, U053-WB-04"
+U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,268,282,Sai,Có,2,"U053-WB-04, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,282,283,Đúng,Có,3,"U053-WB-01, U053-WB-03, U053-WB-02"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,282,297,Sai,Có,1,U053-WB-04
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,284,285,Đúng,Có,2,"U053-WB-01, U053-WB-03"
 U053,EventDashboardView.get_attention_items,orga/views/dashboard.py,284,297,Sai,Có,1,U053-WB-02
 U054,UserSettings.post,orga/views/person.py,82,83,Đúng,Có,1,U054-WB-04
-U054,UserSettings.post,orga/views/person.py,82,85,Sai,Có,9,"U054-WB-07, U054-WB-09, U054-WB-08, U054-WB-06, U054-WB-02, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10"
-U054,UserSettings.post,orga/views/person.py,85,86,Đúng,Có,2,"U054-WB-06, U054-WB-02"
-U054,UserSettings.post,orga/views/person.py,85,94,Sai,Có,7,"U054-WB-07, U054-WB-09, U054-WB-08, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10"
+U054,UserSettings.post,orga/views/person.py,82,85,Sai,Có,9,"U054-WB-01, U054-WB-03, U054-WB-09, U054-WB-07, U054-WB-02, U054-WB-08, U054-WB-06, U054-WB-05, U054-WB-10"
+U054,UserSettings.post,orga/views/person.py,85,86,Đúng,Có,2,"U054-WB-02, U054-WB-06"
+U054,UserSettings.post,orga/views/person.py,85,94,Sai,Có,7,"U054-WB-01, U054-WB-03, U054-WB-09, U054-WB-07, U054-WB-08, U054-WB-05, U054-WB-10"
 U054,UserSettings.post,orga/views/person.py,88,128,Sai,Có,1,U054-WB-02
 U054,UserSettings.post,orga/views/person.py,88,89,Đúng,Có,1,U054-WB-06
 U054,UserSettings.post,orga/views/person.py,94,95,Đúng,Có,1,U054-WB-07
-U054,UserSettings.post,orga/views/person.py,94,98,Sai,Có,6,"U054-WB-09, U054-WB-08, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10"
+U054,UserSettings.post,orga/views/person.py,94,98,Sai,Có,6,"U054-WB-01, U054-WB-03, U054-WB-09, U054-WB-08, U054-WB-05, U054-WB-10"
 U054,UserSettings.post,orga/views/person.py,98,103,Đúng,Có,1,U054-WB-08
-U054,UserSettings.post,orga/views/person.py,98,114,Sai,Có,5,"U054-WB-09, U054-WB-03, U054-WB-05, U054-WB-01, U054-WB-10"
+U054,UserSettings.post,orga/views/person.py,98,114,Sai,Có,5,"U054-WB-01, U054-WB-03, U054-WB-09, U054-WB-05, U054-WB-10"
 U054,UserSettings.post,orga/views/person.py,114,115,Đúng,Có,2,"U054-WB-03, U054-WB-10"
-U054,UserSettings.post,orga/views/person.py,114,119,Sai,Có,3,"U054-WB-09, U054-WB-05, U054-WB-01"
+U054,UserSettings.post,orga/views/person.py,114,119,Sai,Có,3,"U054-WB-01, U054-WB-09, U054-WB-05"
 U054,UserSettings.post,orga/views/person.py,116,117,Đúng,Có,1,U054-WB-10
 U054,UserSettings.post,orga/views/person.py,116,128,Sai,Có,1,U054-WB-03
-U054,UserSettings.post,orga/views/person.py,119,120,Đúng,Có,2,"U054-WB-09, U054-WB-01"
+U054,UserSettings.post,orga/views/person.py,119,120,Đúng,Có,2,"U054-WB-01, U054-WB-09"
 U054,UserSettings.post,orga/views/person.py,119,126,Sai,Có,1,U054-WB-05
 U054,UserSettings.post,orga/views/person.py,122,123,Đúng,Có,1,U054-WB-09
 U054,UserSettings.post,orga/views/person.py,122,128,Sai,Có,1,U054-WB-01
-U055,ReviewDashboard.post,orga/views/review.py,151,152,lặp,Có,3,"U055-WB-03, U055-WB-02, U055-WB-01"
-U055,ReviewDashboard.post,orga/views/review.py,151,180,thoát vòng lặp,Có,3,"U055-WB-03, U055-WB-02, U055-WB-01"
+U055,ReviewDashboard.post,orga/views/review.py,151,152,lặp,Có,3,"U055-WB-02, U055-WB-03, U055-WB-01"
+U055,ReviewDashboard.post,orga/views/review.py,151,180,thoát vòng lặp,Có,3,"U055-WB-02, U055-WB-03, U055-WB-01"
 U055,ReviewDashboard.post,orga/views/review.py,152,153,Đúng,Có,1,U055-WB-02
-U055,ReviewDashboard.post,orga/views/review.py,152,154,Sai,Có,3,"U055-WB-03, U055-WB-02, U055-WB-01"
+U055,ReviewDashboard.post,orga/views/review.py,152,154,Sai,Có,3,"U055-WB-02, U055-WB-03, U055-WB-01"
 U055,ReviewDashboard.post,orga/views/review.py,165,168,Đúng,Có,1,U055-WB-02
 U055,ReviewDashboard.post,orga/views/review.py,165,170,Sai,Có,2,"U055-WB-02, U055-WB-01"
 U055,ReviewDashboard.post,orga/views/review.py,170,171,Đúng,Có,1,U055-WB-02
@@ -1022,7 +1022,7 @@ U055,ReviewDashboard.post,orga/views/review.py,176,179,thoát vòng lặp,Có,1,
 U055,ReviewDashboard.post,orga/views/review.py,177,176,Sai,Có,1,U055-WB-01
 U055,ReviewDashboard.post,orga/views/review.py,177,178,Đúng,Có,1,U055-WB-01
 U055,ReviewDashboard.post,orga/views/review.py,180,181,Đúng,Có,1,U055-WB-01
-U055,ReviewDashboard.post,orga/views/review.py,180,194,Sai,Có,2,"U055-WB-03, U055-WB-02"
+U055,ReviewDashboard.post,orga/views/review.py,180,194,Sai,Có,2,"U055-WB-02, U055-WB-03"
 U055,ReviewDashboard.post,orga/views/review.py,194,195,Đúng,Có,2,"U055-WB-02, U055-WB-01"
 U055,ReviewDashboard.post,orga/views/review.py,194,206,Sai,Có,1,U055-WB-03
 U055,ReviewDashboard.post,orga/views/review.py,200,201,Đúng,Có,1,U055-WB-02
@@ -1052,29 +1052,29 @@ U057,_handle_submission_move,schedule/domain/changes.py,269,274,Sai,Có,2,U057-W
 U057,_handle_submission_move,schedule/domain/changes.py,274,275,lặp,Có,2,U057-WB-01
 U057,_handle_submission_move,schedule/domain/changes.py,274,286,thoát vòng lặp,Có,2,U057-WB-01
 U058,apply_uploaded_options,submission/domain/question.py,45,46,Đúng,Có,1,U058-WB-04
-U058,apply_uploaded_options,submission/domain/question.py,45,48,Sai,Có,3,"U058-WB-01, U058-WB-02, U058-WB-03"
+U058,apply_uploaded_options,submission/domain/question.py,45,48,Sai,Có,3,"U058-WB-03, U058-WB-02, U058-WB-01"
 U058,apply_uploaded_options,submission/domain/question.py,48,49,Đúng,Có,1,U058-WB-02
-U058,apply_uploaded_options,submission/domain/question.py,48,56,Sai,Có,2,"U058-WB-01, U058-WB-03"
+U058,apply_uploaded_options,submission/domain/question.py,48,56,Sai,Có,2,"U058-WB-03, U058-WB-01"
 U058,apply_uploaded_options,submission/domain/question.py,52,53,lặp,Có,1,U058-WB-02
 U058,apply_uploaded_options,submission/domain/question.py,52,54,thoát vòng lặp,Có,1,U058-WB-02
 U058,apply_uploaded_options,submission/domain/question.py,58,59,Đúng,Có,1,U058-WB-01
 U058,apply_uploaded_options,submission/domain/question.py,58,62,Sai,Có,1,U058-WB-03
-U058,apply_uploaded_options,submission/domain/question.py,68,69,lặp,Có,2,"U058-WB-01, U058-WB-03"
-U058,apply_uploaded_options,submission/domain/question.py,68,78,thoát vòng lặp,Có,2,"U058-WB-01, U058-WB-03"
+U058,apply_uploaded_options,submission/domain/question.py,68,69,lặp,Có,2,"U058-WB-03, U058-WB-01"
+U058,apply_uploaded_options,submission/domain/question.py,68,78,thoát vòng lặp,Có,2,"U058-WB-03, U058-WB-01"
 U058,apply_uploaded_options,submission/domain/question.py,70,71,Đúng,Có,1,U058-WB-01
-U058,apply_uploaded_options,submission/domain/question.py,70,73,Sai,Có,2,"U058-WB-01, U058-WB-03"
-U058,apply_uploaded_options,submission/domain/question.py,74,68,Sai,Có,2,"U058-WB-01, U058-WB-03"
+U058,apply_uploaded_options,submission/domain/question.py,70,73,Sai,Có,2,"U058-WB-03, U058-WB-01"
+U058,apply_uploaded_options,submission/domain/question.py,74,68,Sai,Có,2,"U058-WB-03, U058-WB-01"
 U058,apply_uploaded_options,submission/domain/question.py,74,75,Đúng,Có,1,U058-WB-01
 U058,apply_uploaded_options,submission/domain/question.py,79,80,Đúng,Có,1,U058-WB-01
 U058,apply_uploaded_options,submission/domain/question.py,79,89,Sai,Có,1,U058-WB-03
 U058,apply_uploaded_options,submission/domain/question.py,83,84,lặp,Có,1,U058-WB-01
 U058,apply_uploaded_options,submission/domain/question.py,83,89,thoát vòng lặp,Có,1,U058-WB-01
 U059,draw_dt_line,agenda/views/ascii.py,143,144,Đúng,Có,3,U059-WB-03
-U059,draw_dt_line,agenda/views/ascii.py,143,147,Sai,Có,7,"U059-WB-03, U059-WB-04, U059-WB-02, U059-WB-01"
+U059,draw_dt_line,agenda/views/ascii.py,143,147,Sai,Có,7,"U059-WB-03, U059-WB-02, U059-WB-04, U059-WB-01"
 U059,draw_dt_line,agenda/views/ascii.py,147,148,Đúng,Có,6,"U059-WB-03, U059-WB-02, U059-WB-01"
 U059,draw_dt_line,agenda/views/ascii.py,147,150,Sai,Có,1,U059-WB-04
 U059,draw_dt_line,agenda/views/ascii.py,152,153,lặp,Có,3,"U059-WB-02, U059-WB-01"
-U059,draw_dt_line,agenda/views/ascii.py,152,173,thoát vòng lặp,Có,8,"U059-WB-03, U059-WB-04, U059-WB-02, U059-WB-01"
+U059,draw_dt_line,agenda/views/ascii.py,152,173,thoát vòng lặp,Có,8,"U059-WB-03, U059-WB-02, U059-WB-04, U059-WB-01"
 U059,draw_dt_line,agenda/views/ascii.py,166,167,Đúng,Có,1,U059-WB-02
 U059,draw_dt_line,agenda/views/ascii.py,166,168,Sai,Có,3,"U059-WB-02, U059-WB-01"
 U059,draw_dt_line,agenda/views/ascii.py,168,169,Đúng,Có,1,U059-WB-02
@@ -1084,47 +1084,47 @@ U059,draw_dt_line,agenda/views/ascii.py,176,178,Sai,Có,6,"U059-WB-03, U059-WB-0
 U059,draw_dt_line,agenda/views/ascii.py,178,179,Đúng,Có,3,U059-WB-03
 U059,draw_dt_line,agenda/views/ascii.py,178,181,Sai,Có,3,"U059-WB-04, U059-WB-01"
 U060,AnswerViewSet.perform_create,api/views/question.py,295,296,khớp,Có,2,U060-WB-03
-U060,AnswerViewSet.perform_create,api/views/question.py,295,297,không khớp,Có,6,"U060-WB-05, U060-WB-04, U060-WB-01, U060-WB-02"
+U060,AnswerViewSet.perform_create,api/views/question.py,295,297,không khớp,Có,6,"U060-WB-05, U060-WB-02, U060-WB-01, U060-WB-04"
 U060,AnswerViewSet.perform_create,api/views/question.py,297,298,khớp,Có,1,U060-WB-05
-U060,AnswerViewSet.perform_create,api/views/question.py,297,299,không khớp,Có,5,"U060-WB-04, U060-WB-01, U060-WB-02"
+U060,AnswerViewSet.perform_create,api/views/question.py,297,299,không khớp,Có,5,"U060-WB-02, U060-WB-01, U060-WB-04"
 U060,AnswerViewSet.perform_create,api/views/question.py,299,300,khớp,Có,2,U060-WB-04
-U060,AnswerViewSet.perform_create,api/views/question.py,299,301,không khớp,Có,3,"U060-WB-01, U060-WB-02"
-U060,AnswerViewSet.perform_create,api/views/question.py,315,316,Đúng,Có,7,"U060-WB-03, U060-WB-05, U060-WB-04, U060-WB-01"
+U060,AnswerViewSet.perform_create,api/views/question.py,299,301,không khớp,Có,3,"U060-WB-02, U060-WB-01"
+U060,AnswerViewSet.perform_create,api/views/question.py,315,316,Đúng,Có,7,"U060-WB-05, U060-WB-01, U060-WB-04, U060-WB-03"
 U060,AnswerViewSet.perform_create,api/views/question.py,315,thoát hàm,Sai,Có,1,U060-WB-02
-U061,RequestRequire.__init__,cfp/forms.py,106,107,lặp,Có,3,"U061-WB-02, U061-WB-01"
-U061,RequestRequire.__init__,cfp/forms.py,106,138,thoát vòng lặp,Có,3,"U061-WB-02, U061-WB-01"
+U061,RequestRequire.__init__,cfp/forms.py,106,107,lặp,Có,3,"U061-WB-01, U061-WB-02"
+U061,RequestRequire.__init__,cfp/forms.py,106,138,thoát vòng lặp,Có,3,"U061-WB-01, U061-WB-02"
 U061,RequestRequire.__init__,cfp/forms.py,110,111,Đúng,Có,1,U061-WB-02
-U061,RequestRequire.__init__,cfp/forms.py,110,112,Sai,Có,3,"U061-WB-02, U061-WB-01"
-U061,RequestRequire.__init__,cfp/forms.py,112,106,Sai,Có,3,"U061-WB-02, U061-WB-01"
-U061,RequestRequire.__init__,cfp/forms.py,112,113,Đúng,Có,3,"U061-WB-02, U061-WB-01"
+U061,RequestRequire.__init__,cfp/forms.py,110,112,Sai,Có,3,"U061-WB-01, U061-WB-02"
+U061,RequestRequire.__init__,cfp/forms.py,112,106,Sai,Có,3,"U061-WB-01, U061-WB-02"
+U061,RequestRequire.__init__,cfp/forms.py,112,113,Đúng,Có,3,"U061-WB-01, U061-WB-02"
 U061,RequestRequire.__init__,cfp/forms.py,117,106,Sai,Có,2,U061-WB-01
-U061,RequestRequire.__init__,cfp/forms.py,117,118,Đúng,Có,2,"U061-WB-02, U061-WB-01"
+U061,RequestRequire.__init__,cfp/forms.py,117,118,Đúng,Có,2,"U061-WB-01, U061-WB-02"
 U061,RequestRequire.__init__,cfp/forms.py,118,119,Đúng,Có,1,U061-WB-02
 U061,RequestRequire.__init__,cfp/forms.py,118,120,Sai,Có,1,U061-WB-01
-U061,RequestRequire.__init__,cfp/forms.py,120,121,Đúng,Có,2,"U061-WB-02, U061-WB-01"
+U061,RequestRequire.__init__,cfp/forms.py,120,121,Đúng,Có,2,"U061-WB-01, U061-WB-02"
 U061,RequestRequire.__init__,cfp/forms.py,120,122,Sai,Có,1,U061-WB-02
-U061,RequestRequire.__init__,cfp/forms.py,138,139,Đúng,Có,3,"U061-WB-02, U061-WB-01"
+U061,RequestRequire.__init__,cfp/forms.py,138,139,Đúng,Có,3,"U061-WB-01, U061-WB-02"
 U061,RequestRequire.__init__,cfp/forms.py,138,thoát hàm,Sai,Có,2,U061-WB-01
 U061,RequestRequire.__init__,cfp/forms.py,143,144,Đúng,Có,1,U061-WB-02
 U061,RequestRequire.__init__,cfp/forms.py,143,157,Sai,Có,2,U061-WB-01
 U061,RequestRequire.__init__,cfp/forms.py,157,158,Đúng,Có,1,U061-WB-01
 U061,RequestRequire.__init__,cfp/forms.py,157,thoát hàm,Sai,Có,2,U061-WB-01
 U062,FormLoggingMixin.form_valid,common/views/generic.py,137,138,Đúng,Có,2,"U062-WB-03, U062-WB-05"
-U062,FormLoggingMixin.form_valid,common/views/generic.py,137,142,Sai,Có,3,"U062-WB-01, U062-WB-04, U062-WB-02"
+U062,FormLoggingMixin.form_valid,common/views/generic.py,137,142,Sai,Có,3,"U062-WB-04, U062-WB-02, U062-WB-01"
 U062,FormLoggingMixin.form_valid,common/views/generic.py,138,139,Đúng,Có,1,U062-WB-03
 U062,FormLoggingMixin.form_valid,common/views/generic.py,138,140,Sai,Có,1,U062-WB-05
 U062,FormLoggingMixin.form_valid,common/views/generic.py,143,148,Đúng,Có,1,U062-WB-01
 U062,FormLoggingMixin.form_valid,common/views/generic.py,143,151,Sai,Có,2,"U062-WB-04, U062-WB-02"
-U062,FormLoggingMixin.form_valid,common/views/generic.py,154,155,Đúng,Có,2,"U062-WB-01, U062-WB-02"
+U062,FormLoggingMixin.form_valid,common/views/generic.py,154,155,Đúng,Có,2,"U062-WB-02, U062-WB-01"
 U062,FormLoggingMixin.form_valid,common/views/generic.py,154,157,Sai,Có,1,U062-WB-04
-U062,FormLoggingMixin.form_valid,common/views/generic.py,157,158,Đúng,Có,2,"U062-WB-01, U062-WB-02"
+U062,FormLoggingMixin.form_valid,common/views/generic.py,157,158,Đúng,Có,2,"U062-WB-02, U062-WB-01"
 U062,FormLoggingMixin.form_valid,common/views/generic.py,157,168,Sai,Có,1,U062-WB-04
 U062,FormLoggingMixin.form_valid,common/views/generic.py,159,160,Đúng,Có,1,U062-WB-01
 U062,FormLoggingMixin.form_valid,common/views/generic.py,159,162,Sai,Có,1,U062-WB-02
 U062,FormLoggingMixin.form_valid,common/views/generic.py,163,164,Đúng,Có,1,U062-WB-01
 U062,FormLoggingMixin.form_valid,common/views/generic.py,163,167,Sai,Có,1,U062-WB-02
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,593,594,Đúng,Có,4,"U063-WB-02, U063-WB-01, U063-WB-04"
-U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,593,605,Sai,Có,2,"U063-WB-01, U063-WB-03"
+U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,593,605,Sai,Có,2,"U063-WB-03, U063-WB-01"
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,594,595,Đúng,Có,3,"U063-WB-01, U063-WB-04"
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,594,599,Sai,Có,1,U063-WB-02
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,607,608,Đúng,Có,4,"U063-WB-02, U063-WB-03, U063-WB-04"
@@ -1137,7 +1137,7 @@ U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,624,625,Đ
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,624,630,Sai,Có,1,U063-WB-01
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,625,626,Đúng,Có,1,U063-WB-01
 U063,AsyncFileDownloadMixin._check_task_status,common/views/mixins.py,625,627,Sai,Có,1,U063-WB-01
-U064,QuestionView.form_valid,orga/views/cfp.py,419,420,Đúng,Có,4,"U064-WB-04, U064-WB-02, U064-WB-05, U064-WB-01"
+U064,QuestionView.form_valid,orga/views/cfp.py,419,420,Đúng,Có,4,"U064-WB-04, U064-WB-02, U064-WB-01, U064-WB-05"
 U064,QuestionView.form_valid,orga/views/cfp.py,419,439,Sai,Có,1,U064-WB-03
 U064,QuestionView.form_valid,orga/views/cfp.py,426,427,Đúng,Có,1,U064-WB-05
 U064,QuestionView.form_valid,orga/views/cfp.py,426,434,Sai,Có,3,"U064-WB-04, U064-WB-02, U064-WB-01"
@@ -1146,24 +1146,24 @@ U064,QuestionView.form_valid,orga/views/cfp.py,434,439,Sai,Có,1,U064-WB-02
 U064,QuestionView.form_valid,orga/views/cfp.py,435,436,Đúng,Có,1,U064-WB-04
 U064,QuestionView.form_valid,orga/views/cfp.py,435,437,Sai,Có,1,U064-WB-01
 U064,QuestionView.form_valid,orga/views/cfp.py,440,441,Đúng,Có,1,U064-WB-02
-U064,QuestionView.form_valid,orga/views/cfp.py,440,446,Sai,Có,2,"U064-WB-03, U064-WB-01"
+U064,QuestionView.form_valid,orga/views/cfp.py,440,446,Sai,Có,2,"U064-WB-01, U064-WB-03"
 U064,QuestionView.form_valid,orga/views/cfp.py,448,449,Đúng,Có,1,U064-WB-01
 U064,QuestionView.form_valid,orga/views/cfp.py,448,451,Sai,Có,2,"U064-WB-02, U064-WB-03"
-U064,QuestionView.form_valid,orga/views/cfp.py,451,452,Đúng,Có,2,"U064-WB-03, U064-WB-01"
+U064,QuestionView.form_valid,orga/views/cfp.py,451,452,Đúng,Có,2,"U064-WB-01, U064-WB-03"
 U064,QuestionView.form_valid,orga/views/cfp.py,451,454,Sai,Có,1,U064-WB-02
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,332,333,Đúng,Có,1,U065-WB-02
-U065,EventDashboardView.get_context_data,orga/views/dashboard.py,332,343,Sai,Có,3,"U065-WB-01, U065-WB-04, U065-WB-03"
+U065,EventDashboardView.get_context_data,orga/views/dashboard.py,332,343,Sai,Có,3,"U065-WB-04, U065-WB-01, U065-WB-03"
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,343,344,Đúng,Có,1,U065-WB-03
-U065,EventDashboardView.get_context_data,orga/views/dashboard.py,343,354,Sai,Có,2,"U065-WB-01, U065-WB-04"
+U065,EventDashboardView.get_context_data,orga/views/dashboard.py,343,354,Sai,Có,2,"U065-WB-04, U065-WB-01"
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,354,355,Đúng,Có,1,U065-WB-01
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,354,358,Sai,Có,1,U065-WB-04
-U065,EventDashboardView.get_context_data,orga/views/dashboard.py,372,373,Đúng,Có,3,"U065-WB-02, U065-WB-01, U065-WB-04"
+U065,EventDashboardView.get_context_data,orga/views/dashboard.py,372,373,Đúng,Có,3,"U065-WB-02, U065-WB-04, U065-WB-01"
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,372,400,Sai,Có,1,U065-WB-03
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,400,401,Đúng,Có,1,U065-WB-02
-U065,EventDashboardView.get_context_data,orga/views/dashboard.py,400,425,Sai,Có,3,"U065-WB-01, U065-WB-04, U065-WB-03"
+U065,EventDashboardView.get_context_data,orga/views/dashboard.py,400,425,Sai,Có,3,"U065-WB-04, U065-WB-01, U065-WB-03"
 U065,EventDashboardView.get_context_data,orga/views/dashboard.py,426,427,Đúng,Có,1,U065-WB-02
-U065,EventDashboardView.get_context_data,orga/views/dashboard.py,426,436,Sai,Có,3,"U065-WB-01, U065-WB-04, U065-WB-03"
-U066,create_submission,submission/domain/submission.py,71,72,Đúng,Có,2,"U066-WB-03, U066-WB-01"
+U065,EventDashboardView.get_context_data,orga/views/dashboard.py,426,436,Sai,Có,3,"U065-WB-04, U065-WB-01, U065-WB-03"
+U066,create_submission,submission/domain/submission.py,71,72,Đúng,Có,2,"U066-WB-01, U066-WB-03"
 U066,create_submission,submission/domain/submission.py,71,81,Sai,Có,1,U066-WB-02
 U066,create_submission,submission/domain/submission.py,79,80,Đúng,Có,1,U066-WB-03
 U066,create_submission,submission/domain/submission.py,79,81,Sai,Có,1,U066-WB-01
@@ -1190,8 +1190,8 @@ U067,SubmissionOrgaForm._configure_attendee_signup_required,submission/interface
 U067,SubmissionOrgaForm._configure_attendee_signup_required,submission/interfaces/forms/submission.py,448,452,Đúng,Có,1,U067-WB-01
 U067,SubmissionOrgaForm._configure_attendee_signup_required,submission/interfaces/forms/submission.py,448,454,Sai,Có,1,U067-WB-01
 U068,Answer.answer_string,submission/models/question.py,534,535,Đúng,Có,4,U068-WB-06
-U068,Answer.answer_string,submission/models/question.py,534,536,Sai,Có,5,"U068-WB-03, U068-WB-04, U068-WB-02, U068-WB-01, U068-WB-05"
-U068,Answer.answer_string,submission/models/question.py,536,537,Đúng,Có,3,"U068-WB-04, U068-WB-02, U068-WB-05"
+U068,Answer.answer_string,submission/models/question.py,534,536,Sai,Có,5,"U068-WB-03, U068-WB-01, U068-WB-04, U068-WB-05, U068-WB-02"
+U068,Answer.answer_string,submission/models/question.py,536,537,Đúng,Có,3,"U068-WB-04, U068-WB-05, U068-WB-02"
 U068,Answer.answer_string,submission/models/question.py,536,542,Sai,Có,2,"U068-WB-03, U068-WB-01"
 U068,Answer.answer_string,submission/models/question.py,537,538,Đúng,Có,1,U068-WB-05
 U068,Answer.answer_string,submission/models/question.py,537,539,Sai,Có,2,"U068-WB-04, U068-WB-02"
@@ -1206,18 +1206,18 @@ U068,Answer.answer_string,submission/models/question.py,547,549,Sai,Có,1,U068-W
 U068,Answer.answer_string,submission/models/question.py,554,555,Đúng,Có,1,U068-WB-03
 U068,Answer.answer_string,submission/models/question.py,554,556,Sai,Có,1,U068-WB-03
 U069,ProfileView.post,cfp/views/user.py,142,143,Đúng,Có,1,U069-WB-05
-U069,ProfileView.post,cfp/views/user.py,142,146,Sai,Có,7,"U069-WB-07, U069-WB-04, U069-WB-02, U069-WB-03, U069-WB-01, U069-WB-08, U069-WB-06"
+U069,ProfileView.post,cfp/views/user.py,142,146,Sai,Có,7,"U069-WB-02, U069-WB-08, U069-WB-01, U069-WB-06, U069-WB-03, U069-WB-04, U069-WB-07"
 U069,ProfileView.post,cfp/views/user.py,146,147,Đúng,Có,2,"U069-WB-02, U069-WB-03"
-U069,ProfileView.post,cfp/views/user.py,146,167,Sai,Có,5,"U069-WB-07, U069-WB-04, U069-WB-01, U069-WB-08, U069-WB-06"
+U069,ProfileView.post,cfp/views/user.py,146,167,Sai,Có,5,"U069-WB-08, U069-WB-01, U069-WB-06, U069-WB-04, U069-WB-07"
 U069,ProfileView.post,cfp/views/user.py,154,155,Đúng,Có,1,U069-WB-03
 U069,ProfileView.post,cfp/views/user.py,154,160,Sai,Có,1,U069-WB-02
 U069,ProfileView.post,cfp/views/user.py,160,161,Đúng,Có,1,U069-WB-03
 U069,ProfileView.post,cfp/views/user.py,160,198,Sai,Có,1,U069-WB-02
-U069,ProfileView.post,cfp/views/user.py,167,168,Đúng,Có,2,"U069-WB-07, U069-WB-04"
-U069,ProfileView.post,cfp/views/user.py,167,183,Sai,Có,3,"U069-WB-01, U069-WB-08, U069-WB-06"
+U069,ProfileView.post,cfp/views/user.py,167,168,Đúng,Có,2,"U069-WB-04, U069-WB-07"
+U069,ProfileView.post,cfp/views/user.py,167,183,Sai,Có,3,"U069-WB-08, U069-WB-01, U069-WB-06"
 U069,ProfileView.post,cfp/views/user.py,175,176,Đúng,Có,1,U069-WB-07
 U069,ProfileView.post,cfp/views/user.py,175,198,Sai,Có,1,U069-WB-04
-U069,ProfileView.post,cfp/views/user.py,183,184,Đúng,Có,2,"U069-WB-01, U069-WB-08"
+U069,ProfileView.post,cfp/views/user.py,183,184,Đúng,Có,2,"U069-WB-08, U069-WB-01"
 U069,ProfileView.post,cfp/views/user.py,183,196,Sai,Có,1,U069-WB-06
 U069,ProfileView.post,cfp/views/user.py,187,188,Đúng,Có,1,U069-WB-08
 U069,ProfileView.post,cfp/views/user.py,187,198,Sai,Có,1,U069-WB-01
@@ -1248,7 +1248,7 @@ U071,ProfilePictureWidget.picture_options,common/forms/widgets.py,728,731,Sai,C�
 U071,ProfilePictureWidget.picture_options,common/forms/widgets.py,731,732,Đúng,Có,1,U071-WB-01
 U071,ProfilePictureWidget.picture_options,common/forms/widgets.py,731,734,Sai,Có,1,U071-WB-01
 U072,SessionMiddleware.process_response,common/middleware/domains.py,39,40,Đúng,Có,1,U072-WB-04
-U072,SessionMiddleware.process_response,common/middleware/domains.py,39,42,Sai,Có,3,"U072-WB-01, U072-WB-02, U072-WB-03"
+U072,SessionMiddleware.process_response,common/middleware/domains.py,39,42,Sai,Có,3,"U072-WB-01, U072-WB-03, U072-WB-02"
 U072,SessionMiddleware.process_response,common/middleware/domains.py,42,43,Đúng,Có,2,"U072-WB-01, U072-WB-03"
 U072,SessionMiddleware.process_response,common/middleware/domains.py,42,44,Sai,Có,1,U072-WB-02
 U072,SessionMiddleware.process_response,common/middleware/domains.py,44,45,Đúng,Có,2,"U072-WB-01, U072-WB-02"
@@ -1282,7 +1282,7 @@ U075,log_initial,common/text/console.py,96,98,Đúng,Có,1,U075-WB-02
 U075,log_initial,common/text/console.py,134,135,lặp,Có,1,U075-WB-01
 U075,log_initial,common/text/console.py,134,136,thoát vòng lặp,Có,1,U075-WB-01
 U076,update_check,common/update_check.py,68,69,Đúng,Có,1,U076-WB-05
-U076,update_check,common/update_check.py,68,71,Sai,Có,5,"U076-WB-02, U076-WB-04, U076-WB-01, U076-WB-03"
+U076,update_check,common/update_check.py,68,71,Sai,Có,5,"U076-WB-04, U076-WB-02, U076-WB-01, U076-WB-03"
 U076,update_check,common/update_check.py,71,72,Đúng,Có,1,U076-WB-02
 U076,update_check,common/update_check.py,71,74,Sai,Có,4,"U076-WB-04, U076-WB-01, U076-WB-03"
 U076,update_check,common/update_check.py,74,75,Đúng,Có,1,U076-WB-02
@@ -1291,16 +1291,16 @@ U076,update_check,common/update_check.py,107,108,Đúng,Có,1,U076-WB-04
 U076,update_check,common/update_check.py,107,111,Sai,Có,3,"U076-WB-01, U076-WB-03"
 U076,update_check,common/update_check.py,116,117,Đúng,Có,1,U076-WB-01
 U076,update_check,common/update_check.py,116,118,Sai,Có,2,U076-WB-03
-U077,save_draft,mail/domain/queue.py,31,32,Đúng,Có,2,"U077-WB-03, U077-WB-01"
+U077,save_draft,mail/domain/queue.py,31,32,Đúng,Có,2,"U077-WB-01, U077-WB-03"
 U077,save_draft,mail/domain/queue.py,31,44,Sai,Có,1,U077-WB-02
-U077,save_draft,mail/domain/queue.py,33,34,lặp,Có,2,"U077-WB-03, U077-WB-01"
-U077,save_draft,mail/domain/queue.py,33,43,thoát vòng lặp,Có,2,"U077-WB-03, U077-WB-01"
+U077,save_draft,mail/domain/queue.py,33,34,lặp,Có,2,"U077-WB-01, U077-WB-03"
+U077,save_draft,mail/domain/queue.py,33,43,thoát vòng lặp,Có,2,"U077-WB-01, U077-WB-03"
 U077,save_draft,mail/domain/queue.py,34,33,Sai,Có,1,U077-WB-01
-U077,save_draft,mail/domain/queue.py,34,35,Đúng,Có,2,"U077-WB-03, U077-WB-01"
+U077,save_draft,mail/domain/queue.py,34,35,Đúng,Có,2,"U077-WB-01, U077-WB-03"
 U077,save_draft,mail/domain/queue.py,44,45,Đúng,Có,1,U077-WB-01
-U077,save_draft,mail/domain/queue.py,44,46,Sai,Có,2,"U077-WB-03, U077-WB-02"
+U077,save_draft,mail/domain/queue.py,44,46,Sai,Có,2,"U077-WB-02, U077-WB-03"
 U077,save_draft,mail/domain/queue.py,46,47,Đúng,Có,1,U077-WB-03
-U077,save_draft,mail/domain/queue.py,46,48,Sai,Có,2,"U077-WB-01, U077-WB-02"
+U077,save_draft,mail/domain/queue.py,46,48,Sai,Có,2,"U077-WB-02, U077-WB-01"
 U077,save_draft,mail/domain/queue.py,48,49,Đúng,Có,1,U077-WB-01
 U077,save_draft,mail/domain/queue.py,48,54,Sai,Có,1,U077-WB-02
 U077,save_draft,mail/domain/queue.py,55,56,Đúng,Có,1,U077-WB-01
@@ -1315,26 +1315,26 @@ U078,resolve_envelope,mail/domain/smtp.py,121,122,Đúng,Có,1,U078-WB-02
 U078,resolve_envelope,mail/domain/smtp.py,121,123,Sai,Có,2,"U078-WB-03, U078-WB-01"
 U078,resolve_envelope,mail/domain/smtp.py,123,124,Đúng,Có,2,"U078-WB-02, U078-WB-01"
 U078,resolve_envelope,mail/domain/smtp.py,123,126,Sai,Có,1,U078-WB-03
-U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,95,100,Sai,Có,5,"U079-WB-01, U079-WB-02, U079-WB-04"
+U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,95,100,Sai,Có,5,"U079-WB-04, U079-WB-01, U079-WB-02"
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,95,98,Đúng,Có,1,U079-WB-03
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,100,102,Đúng,Có,1,U079-WB-03
-U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,100,104,Sai,Có,5,"U079-WB-01, U079-WB-02, U079-WB-04"
+U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,100,104,Sai,Có,5,"U079-WB-04, U079-WB-01, U079-WB-02"
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,104,105,Đúng,Có,1,U079-WB-02
-U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,104,111,Sai,Có,4,"U079-WB-01, U079-WB-04"
+U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,104,111,Sai,Có,4,"U079-WB-04, U079-WB-01"
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,111,112,Đúng,Có,1,U079-WB-02
-U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,111,120,Sai,Có,4,"U079-WB-01, U079-WB-04"
+U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,111,120,Sai,Có,4,"U079-WB-04, U079-WB-01"
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,120,121,Đúng,Có,1,U079-WB-02
-U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,120,129,Sai,Có,4,"U079-WB-01, U079-WB-04"
+U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,120,129,Sai,Có,4,"U079-WB-04, U079-WB-01"
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,137,138,Đúng,Có,1,U079-WB-04
 U079,MailSettingsForm.clean,mail/interfaces/forms/config.py,137,thoát hàm,Sai,Có,4,"U079-WB-01, U079-WB-02"
 U080,User.get_permissions_for_event,person/models/user.py,337,338,Đúng,Có,1,U080-WB-04
-U080,User.get_permissions_for_event,person/models/user.py,337,339,Sai,Có,3,"U080-WB-01, U080-WB-02, U080-WB-03"
+U080,User.get_permissions_for_event,person/models/user.py,337,339,Sai,Có,3,"U080-WB-03, U080-WB-02, U080-WB-01"
 U080,User.get_permissions_for_event,person/models/user.py,340,341,Đúng,Có,1,U080-WB-02
-U080,User.get_permissions_for_event,person/models/user.py,340,350,Sai,Có,2,"U080-WB-01, U080-WB-03"
-U080,User.get_permissions_for_event,person/models/user.py,357,358,lặp,Có,2,"U080-WB-01, U080-WB-03"
-U080,User.get_permissions_for_event,person/models/user.py,357,367,thoát vòng lặp,Có,3,"U080-WB-01, U080-WB-02, U080-WB-03"
-U080,User.get_permissions_for_event,person/models/user.py,359,360,Đúng,Có,2,"U080-WB-01, U080-WB-03"
-U080,User.get_permissions_for_event,person/models/user.py,359,361,Sai,Có,2,"U080-WB-01, U080-WB-03"
+U080,User.get_permissions_for_event,person/models/user.py,340,350,Sai,Có,2,"U080-WB-03, U080-WB-01"
+U080,User.get_permissions_for_event,person/models/user.py,357,358,lặp,Có,2,"U080-WB-03, U080-WB-01"
+U080,User.get_permissions_for_event,person/models/user.py,357,367,thoát vòng lặp,Có,3,"U080-WB-03, U080-WB-02, U080-WB-01"
+U080,User.get_permissions_for_event,person/models/user.py,359,360,Đúng,Có,2,"U080-WB-03, U080-WB-01"
+U080,User.get_permissions_for_event,person/models/user.py,359,361,Sai,Có,2,"U080-WB-03, U080-WB-01"
 U080,User.get_permissions_for_event,person/models/user.py,361,364,Đúng,Có,1,U080-WB-01
 U080,User.get_permissions_for_event,person/models/user.py,361,366,Sai,Có,1,U080-WB-03
 U081,_serialize_changes,schedule/domain/changes.py,25,26,lặp,Có,1,U081-WB-01
@@ -1378,11 +1378,11 @@ U084,ReviewScoreCategoryForm.clean,submission/interfaces/forms/review.py,215,218
 U084,ReviewScoreCategoryForm.clean,submission/interfaces/forms/review.py,216,215,Sai,Có,1,U084-WB-01
 U084,ReviewScoreCategoryForm.clean,submission/interfaces/forms/review.py,216,217,Đúng,Có,1,U084-WB-01
 U085,widget_data,agenda/views/widget.py,102,103,Đúng,Có,1,U085-WB-03
-U085,widget_data,agenda/views/widget.py,102,107,Sai,Có,5,"U085-WB-06, U085-WB-05, U085-WB-04, U085-WB-02, U085-WB-01"
+U085,widget_data,agenda/views/widget.py,102,107,Sai,Có,5,"U085-WB-01, U085-WB-06, U085-WB-02, U085-WB-04, U085-WB-05"
 U085,widget_data,agenda/views/widget.py,107,108,Đúng,Có,1,U085-WB-04
-U085,widget_data,agenda/views/widget.py,107,110,Sai,Có,4,"U085-WB-06, U085-WB-05, U085-WB-02, U085-WB-01"
-U085,widget_data,agenda/views/widget.py,112,113,Đúng,Có,2,"U085-WB-05, U085-WB-02"
-U085,widget_data,agenda/views/widget.py,112,116,Sai,Có,2,"U085-WB-06, U085-WB-01"
+U085,widget_data,agenda/views/widget.py,107,110,Sai,Có,4,"U085-WB-01, U085-WB-06, U085-WB-02, U085-WB-05"
+U085,widget_data,agenda/views/widget.py,112,113,Đúng,Có,2,"U085-WB-02, U085-WB-05"
+U085,widget_data,agenda/views/widget.py,112,116,Sai,Có,2,"U085-WB-01, U085-WB-06"
 U085,widget_data,agenda/views/widget.py,113,114,Đúng,Có,1,U085-WB-05
 U085,widget_data,agenda/views/widget.py,113,115,Sai,Có,1,U085-WB-02
 U085,widget_data,agenda/views/widget.py,116,117,Đúng,Có,1,U085-WB-01
@@ -1402,7 +1402,7 @@ U086,ReviewViewSet.get_queryset,api/views/review.py,145,151,Sai,Có,1,U086-WB-02
 U086,ReviewViewSet.get_queryset,api/views/review.py,151,154,Đúng,Có,1,U086-WB-01
 U086,ReviewViewSet.get_queryset,api/views/review.py,151,161,Sai,Có,1,U086-WB-02
 U087,check_system_email,common/checks.py,120,121,Đúng,Có,1,U087-WB-03
-U087,check_system_email,common/checks.py,120,122,Sai,Có,2,"U087-WB-02, U087-WB-01"
+U087,check_system_email,common/checks.py,120,122,Sai,Có,2,"U087-WB-01, U087-WB-02"
 U087,check_system_email,common/checks.py,125,126,Đúng,Có,1,U087-WB-01
 U087,check_system_email,common/checks.py,125,128,Sai,Có,1,U087-WB-02
 U087,check_system_email,common/checks.py,130,131,Đúng,Có,1,U087-WB-01
@@ -1465,12 +1465,12 @@ U094,shortlink_view,common/views/shortlink.py,21,22,Đúng,Có,1,U094-WB-06
 U094,shortlink_view,common/views/shortlink.py,21,23,Sai,Có,2,"U094-WB-01, U094-WB-07"
 U094,shortlink_view,common/views/shortlink.py,23,24,Đúng,Có,1,U094-WB-07
 U094,shortlink_view,common/views/shortlink.py,23,25,Sai,Có,1,U094-WB-01
-U094,shortlink_view,common/views/shortlink.py,30,31,lặp,Có,5,"U094-WB-05, U094-WB-01, U094-WB-03, U094-WB-04, U094-WB-02"
+U094,shortlink_view,common/views/shortlink.py,30,31,lặp,Có,5,"U094-WB-02, U094-WB-01, U094-WB-04, U094-WB-05, U094-WB-03"
 U094,shortlink_view,common/views/shortlink.py,30,39,thoát vòng lặp,Có,3,"U094-WB-01, U094-WB-04, U094-WB-08"
 U094,shortlink_view,common/views/shortlink.py,31,34,Đúng,Có,1,U094-WB-02
-U094,shortlink_view,common/views/shortlink.py,31,35,Sai,Có,4,"U094-WB-05, U094-WB-01, U094-WB-03, U094-WB-04"
+U094,shortlink_view,common/views/shortlink.py,31,35,Sai,Có,4,"U094-WB-01, U094-WB-04, U094-WB-05, U094-WB-03"
 U094,shortlink_view,common/views/shortlink.py,35,36,Đúng,Có,1,U094-WB-03
-U094,shortlink_view,common/views/shortlink.py,35,37,Sai,Có,3,"U094-WB-05, U094-WB-01, U094-WB-04"
+U094,shortlink_view,common/views/shortlink.py,35,37,Sai,Có,3,"U094-WB-01, U094-WB-04, U094-WB-05"
 U094,shortlink_view,common/views/shortlink.py,37,30,Sai,Có,2,"U094-WB-01, U094-WB-04"
 U094,shortlink_view,common/views/shortlink.py,37,38,Đúng,Có,1,U094-WB-05
 U094,shortlink_view,common/views/shortlink.py,39,40,lặp,Có,2,"U094-WB-01, U094-WB-04"
@@ -1479,16 +1479,16 @@ U094,shortlink_view,common/views/shortlink.py,40,39,Sai,Có,1,U094-WB-01
 U094,shortlink_view,common/views/shortlink.py,40,41,Đúng,Có,1,U094-WB-04
 U094,shortlink_view,common/views/shortlink.py,44,45,Đúng,Có,1,U094-WB-08
 U094,shortlink_view,common/views/shortlink.py,44,46,Sai,Có,1,U094-WB-01
-U095,_scan_markdown_state,mail/domain/preview.py,28,29,lặp,Có,12,"U095-WB-02, U095-WB-01, U095-WB-03"
-U095,_scan_markdown_state,mail/domain/preview.py,28,41,thoát vòng lặp,Có,13,"U095-WB-02, U095-WB-01, U095-WB-03"
+U095,_scan_markdown_state,mail/domain/preview.py,28,29,lặp,Có,12,"U095-WB-02, U095-WB-03, U095-WB-01"
+U095,_scan_markdown_state,mail/domain/preview.py,28,41,thoát vòng lặp,Có,13,"U095-WB-02, U095-WB-03, U095-WB-01"
 U095,_scan_markdown_state,mail/domain/preview.py,29,30,Đúng,Có,1,U095-WB-02
-U095,_scan_markdown_state,mail/domain/preview.py,29,31,Sai,Có,12,"U095-WB-02, U095-WB-01, U095-WB-03"
+U095,_scan_markdown_state,mail/domain/preview.py,29,31,Sai,Có,12,"U095-WB-02, U095-WB-03, U095-WB-01"
 U095,_scan_markdown_state,mail/domain/preview.py,31,32,Đúng,Có,5,"U095-WB-02, U095-WB-03"
-U095,_scan_markdown_state,mail/domain/preview.py,31,34,Sai,Có,10,"U095-WB-02, U095-WB-01, U095-WB-03"
+U095,_scan_markdown_state,mail/domain/preview.py,31,34,Sai,Có,10,"U095-WB-02, U095-WB-03, U095-WB-01"
 U095,_scan_markdown_state,mail/domain/preview.py,32,28,Sai,Có,5,"U095-WB-02, U095-WB-03"
 U095,_scan_markdown_state,mail/domain/preview.py,32,33,Đúng,Có,2,U095-WB-03
 U095,_scan_markdown_state,mail/domain/preview.py,34,35,Đúng,Có,4,U095-WB-01
-U095,_scan_markdown_state,mail/domain/preview.py,34,37,Sai,Có,8,"U095-WB-02, U095-WB-01, U095-WB-03"
+U095,_scan_markdown_state,mail/domain/preview.py,34,37,Sai,Có,8,"U095-WB-02, U095-WB-03, U095-WB-01"
 U095,_scan_markdown_state,mail/domain/preview.py,35,28,Sai,Có,4,U095-WB-01
 U095,_scan_markdown_state,mail/domain/preview.py,35,36,Đúng,Có,2,U095-WB-01
 U095,_scan_markdown_state,mail/domain/preview.py,37,38,Đúng,Có,3,"U095-WB-02, U095-WB-03"
@@ -1496,10 +1496,10 @@ U095,_scan_markdown_state,mail/domain/preview.py,37,39,Sai,Có,6,"U095-WB-02, U0
 U095,_scan_markdown_state,mail/domain/preview.py,39,28,Sai,Có,6,"U095-WB-02, U095-WB-01"
 U095,_scan_markdown_state,mail/domain/preview.py,39,40,Đúng,Có,2,U095-WB-01
 U096,send_draft,mail/domain/send.py,58,59,Đúng,Có,1,U096-WB-04
-U096,send_draft,mail/domain/send.py,58,61,Sai,Có,6,"U096-WB-05, U096-WB-03, U096-WB-01, U096-WB-02"
+U096,send_draft,mail/domain/send.py,58,61,Sai,Có,6,"U096-WB-05, U096-WB-02, U096-WB-01, U096-WB-03"
 U096,send_draft,mail/domain/send.py,61,62,Đúng,Có,2,U096-WB-03
-U096,send_draft,mail/domain/send.py,61,66,Sai,Có,4,"U096-WB-05, U096-WB-01, U096-WB-02"
-U096,send_draft,mail/domain/send.py,69,70,Đúng,Có,4,"U096-WB-05, U096-WB-01, U096-WB-02"
+U096,send_draft,mail/domain/send.py,61,66,Sai,Có,4,"U096-WB-05, U096-WB-02, U096-WB-01"
+U096,send_draft,mail/domain/send.py,69,70,Đúng,Có,4,"U096-WB-05, U096-WB-02, U096-WB-01"
 U096,send_draft,mail/domain/send.py,69,72,Sai,Có,1,U096-WB-01
 U096,send_draft,mail/domain/send.py,72,77,Đúng,Có,3,"U096-WB-05, U096-WB-02"
 U096,send_draft,mail/domain/send.py,72,82,Sai,Có,1,U096-WB-01
@@ -1516,8 +1516,8 @@ U097,MailDetailForm.save,mail/interfaces/forms/queued_mail.py,67,72,thoát vòng
 U097,MailDetailForm.save,mail/interfaces/forms/queued_mail.py,69,67,Sai,Có,1,U097-WB-01
 U097,MailDetailForm.save,mail/interfaces/forms/queued_mail.py,69,70,Đúng,Có,1,U097-WB-01
 U098,QuestionView.base_search_url,orga/views/cfp.py,363,364,Đúng,Có,2,U098-WB-03
-U098,QuestionView.base_search_url,orga/views/cfp.py,363,365,Sai,Có,4,"U098-WB-04, U098-WB-02, U098-WB-05, U098-WB-01"
-U098,QuestionView.base_search_url,orga/views/cfp.py,368,369,Đúng,Có,3,"U098-WB-04, U098-WB-02, U098-WB-01"
+U098,QuestionView.base_search_url,orga/views/cfp.py,363,365,Sai,Có,4,"U098-WB-04, U098-WB-01, U098-WB-02, U098-WB-05"
+U098,QuestionView.base_search_url,orga/views/cfp.py,368,369,Đúng,Có,3,"U098-WB-04, U098-WB-01, U098-WB-02"
 U098,QuestionView.base_search_url,orga/views/cfp.py,368,380,Sai,Có,1,U098-WB-05
 U098,QuestionView.base_search_url,orga/views/cfp.py,371,372,khớp,Có,1,U098-WB-02
 U098,QuestionView.base_search_url,orga/views/cfp.py,371,373,không khớp,Có,2,"U098-WB-04, U098-WB-01"
@@ -1528,7 +1528,7 @@ U098,QuestionView.base_search_url,orga/views/cfp.py,375,377,Sai,Có,2,"U098-WB-0
 U098,QuestionView.base_search_url,orga/views/cfp.py,377,378,Đúng,Có,1,U098-WB-02
 U098,QuestionView.base_search_url,orga/views/cfp.py,377,381,Sai,Có,2,"U098-WB-04, U098-WB-01"
 U099,BulkTagging.post,orga/views/review.py,410,411,Đúng,Có,1,U099-WB-03
-U099,BulkTagging.post,orga/views/review.py,410,414,Sai,Có,4,"U099-WB-05, U099-WB-02, U099-WB-01, U099-WB-04"
+U099,BulkTagging.post,orga/views/review.py,410,414,Sai,Có,4,"U099-WB-04, U099-WB-05, U099-WB-02, U099-WB-01"
 U099,BulkTagging.post,orga/views/review.py,422,423,Đúng,Có,1,U099-WB-04
 U099,BulkTagging.post,orga/views/review.py,422,426,Sai,Có,3,"U099-WB-05, U099-WB-02, U099-WB-01"
 U099,BulkTagging.post,orga/views/review.py,428,429,lặp,Có,2,"U099-WB-02, U099-WB-01"
@@ -1554,7 +1554,7 @@ U100,get_all_talk_warnings,schedule/domain/warnings.py,225,236,thoát vòng lặ
 U100,get_all_talk_warnings,schedule/domain/warnings.py,234,225,Sai,Có,1,U100-WB-01
 U100,get_all_talk_warnings,schedule/domain/warnings.py,234,235,Đúng,Có,1,U100-WB-01
 U101,get_line_parts,agenda/views/ascii.py,114,115,Đúng,Có,2,U101-WB-02
-U101,get_line_parts,agenda/views/ascii.py,114,116,Sai,Có,7,"U101-WB-03, U101-WB-01, U101-WB-04"
+U101,get_line_parts,agenda/views/ascii.py,114,116,Sai,Có,7,"U101-WB-04, U101-WB-03, U101-WB-01"
 U101,get_line_parts,agenda/views/ascii.py,116,117,Đúng,Có,1,U101-WB-04
 U101,get_line_parts,agenda/views/ascii.py,116,118,Sai,Có,6,"U101-WB-03, U101-WB-01"
 U101,get_line_parts,agenda/views/ascii.py,118,119,Đúng,Có,1,U101-WB-03
@@ -1562,9 +1562,9 @@ U101,get_line_parts,agenda/views/ascii.py,118,120,Sai,Có,5,U101-WB-01
 U101,get_line_parts,agenda/views/ascii.py,120,121,Đúng,Có,4,U101-WB-01
 U101,get_line_parts,agenda/views/ascii.py,120,123,Sai,Có,3,U101-WB-01
 U102,ScheduleView.get,agenda/views/schedule.py,151,152,Đúng,Có,3,U102-WB-04
-U102,ScheduleView.get,agenda/views/schedule.py,151,155,Sai,Có,6,"U102-WB-05, U102-WB-03, U102-WB-01, U102-WB-02"
+U102,ScheduleView.get,agenda/views/schedule.py,151,155,Sai,Có,6,"U102-WB-02, U102-WB-03, U102-WB-05, U102-WB-01"
 U102,ScheduleView.get,agenda/views/schedule.py,155,156,Đúng,Có,1,U102-WB-02
-U102,ScheduleView.get,agenda/views/schedule.py,155,158,Sai,Có,5,"U102-WB-05, U102-WB-03, U102-WB-01"
+U102,ScheduleView.get,agenda/views/schedule.py,155,158,Sai,Có,5,"U102-WB-03, U102-WB-05, U102-WB-01"
 U102,ScheduleView.get,agenda/views/schedule.py,158,159,Đúng,Có,1,U102-WB-05
 U102,ScheduleView.get,agenda/views/schedule.py,158,161,Sai,Có,4,"U102-WB-03, U102-WB-01"
 U102,ScheduleView.get,agenda/views/schedule.py,165,166,lặp,Có,4,"U102-WB-03, U102-WB-01"
@@ -1596,9 +1596,9 @@ U104,Command.handle,common/management/commands/init.py,111,113,thoát vòng lặ
 U104,Command.handle,common/management/commands/init.py,113,114,Đúng,Có,1,U104-WB-01
 U104,Command.handle,common/management/commands/init.py,113,115,Sai,Có,1,U104-WB-02
 U105,EventPluginSignal._is_active,common/signals.py,45,46,Đúng,Có,1,U105-WB-03
-U105,EventPluginSignal._is_active,common/signals.py,45,48,Sai,Có,2,"U105-WB-02, U105-WB-01"
+U105,EventPluginSignal._is_active,common/signals.py,45,48,Sai,Có,2,"U105-WB-01, U105-WB-02"
 U105,EventPluginSignal._is_active,common/signals.py,48,49,Đúng,Có,1,U105-WB-02
-U105,EventPluginSignal._is_active,common/signals.py,48,50,Sai,Có,2,"U105-WB-02, U105-WB-01"
+U105,EventPluginSignal._is_active,common/signals.py,48,50,Sai,Có,2,"U105-WB-01, U105-WB-02"
 U105,EventPluginSignal._is_active,common/signals.py,50,51,Đúng,Có,1,U105-WB-01
 U105,EventPluginSignal._is_active,common/signals.py,50,58,Sai,Có,1,U105-WB-02
 U105,EventPluginSignal._is_active,common/signals.py,54,55,Đúng,Có,1,U105-WB-01
@@ -1612,25 +1612,25 @@ U106,EventForm.__init__,event/interfaces/forms/event.py,211,216,Sai,Có,2,U106-W
 U106,EventForm.__init__,event/interfaces/forms/event.py,228,229,Đúng,Có,2,U106-WB-01
 U106,EventForm.__init__,event/interfaces/forms/event.py,228,245,Sai,Có,2,U106-WB-02
 U107,PreferencesView.post,orga/views/person.py,191,192,Đúng,Có,1,U107-WB-04
-U107,PreferencesView.post,orga/views/person.py,191,194,Sai,Có,4,"U107-WB-02, U107-WB-03, U107-WB-05, U107-WB-01"
+U107,PreferencesView.post,orga/views/person.py,191,194,Sai,Có,4,"U107-WB-03, U107-WB-02, U107-WB-05, U107-WB-01"
 U107,PreferencesView.post,orga/views/person.py,196,197,Đúng,Có,1,U107-WB-05
-U107,PreferencesView.post,orga/views/person.py,196,200,Sai,Có,3,"U107-WB-02, U107-WB-03, U107-WB-01"
-U107,PreferencesView.post,orga/views/person.py,203,204,Đúng,Có,2,"U107-WB-02, U107-WB-03"
+U107,PreferencesView.post,orga/views/person.py,196,200,Sai,Có,3,"U107-WB-03, U107-WB-02, U107-WB-01"
+U107,PreferencesView.post,orga/views/person.py,203,204,Đúng,Có,2,"U107-WB-03, U107-WB-02"
 U107,PreferencesView.post,orga/views/person.py,203,212,Sai,Có,2,"U107-WB-03, U107-WB-01"
 U107,PreferencesView.post,orga/views/person.py,204,205,Đúng,Có,1,U107-WB-03
 U107,PreferencesView.post,orga/views/person.py,204,208,Sai,Có,1,U107-WB-02
-U107,PreferencesView.post,orga/views/person.py,212,213,Đúng,Có,3,"U107-WB-02, U107-WB-03, U107-WB-01"
+U107,PreferencesView.post,orga/views/person.py,212,213,Đúng,Có,3,"U107-WB-03, U107-WB-02, U107-WB-01"
 U107,PreferencesView.post,orga/views/person.py,212,224,Sai,Có,1,U107-WB-01
 U107,PreferencesView.post,orga/views/person.py,213,214,Đúng,Có,1,U107-WB-03
 U107,PreferencesView.post,orga/views/person.py,213,217,Sai,Có,2,"U107-WB-02, U107-WB-01"
 U107,PreferencesView.post,orga/views/person.py,217,218,Đúng,Có,1,U107-WB-02
 U107,PreferencesView.post,orga/views/person.py,217,222,Sai,Có,1,U107-WB-01
 U108,questions_for_user,submission/domain/queries/question.py,65,66,Đúng,Có,1,U108-WB-02
-U108,questions_for_user,submission/domain/queries/question.py,65,70,Sai,Có,6,"U108-WB-04, U108-WB-03, U108-WB-05, U108-WB-07, U108-WB-06, U108-WB-01"
+U108,questions_for_user,submission/domain/queries/question.py,65,70,Sai,Có,6,"U108-WB-04, U108-WB-07, U108-WB-03, U108-WB-05, U108-WB-06, U108-WB-01"
 U108,questions_for_user,submission/domain/queries/question.py,70,72,Đúng,Có,1,U108-WB-03
-U108,questions_for_user,submission/domain/queries/question.py,70,73,Sai,Có,5,"U108-WB-04, U108-WB-05, U108-WB-07, U108-WB-06, U108-WB-01"
+U108,questions_for_user,submission/domain/queries/question.py,70,73,Sai,Có,5,"U108-WB-04, U108-WB-07, U108-WB-05, U108-WB-06, U108-WB-01"
 U108,questions_for_user,submission/domain/queries/question.py,73,75,Đúng,Có,1,U108-WB-04
-U108,questions_for_user,submission/domain/queries/question.py,73,76,Sai,Có,4,"U108-WB-05, U108-WB-07, U108-WB-06, U108-WB-01"
+U108,questions_for_user,submission/domain/queries/question.py,73,76,Sai,Có,4,"U108-WB-07, U108-WB-05, U108-WB-06, U108-WB-01"
 U108,questions_for_user,submission/domain/queries/question.py,76,79,Đúng,Có,1,U108-WB-05
 U108,questions_for_user,submission/domain/queries/question.py,76,80,Sai,Có,3,"U108-WB-07, U108-WB-06, U108-WB-01"
 U108,questions_for_user,submission/domain/queries/question.py,80,82,Đúng,Có,2,"U108-WB-06, U108-WB-01"
@@ -1638,7 +1638,7 @@ U108,questions_for_user,submission/domain/queries/question.py,80,84,Sai,Có,1,U1
 U108,questions_for_user,submission/domain/queries/question.py,86,87,Đúng,Có,1,U108-WB-06
 U108,questions_for_user,submission/domain/queries/question.py,86,89,Sai,Có,5,"U108-WB-04, U108-WB-03, U108-WB-05, U108-WB-02, U108-WB-01"
 U109,_resolve_fonts,submission/interfaces/cards.py,176,177,Đúng,Có,1,U109-WB-05
-U109,_resolve_fonts,submission/interfaces/cards.py,176,179,Sai,Có,4,"U109-WB-01, U109-WB-03, U109-WB-02, U109-WB-04"
+U109,_resolve_fonts,submission/interfaces/cards.py,176,179,Sai,Có,4,"U109-WB-01, U109-WB-04, U109-WB-03, U109-WB-02"
 U109,_resolve_fonts,submission/interfaces/cards.py,183,184,Đúng,Có,3,"U109-WB-01, U109-WB-03, U109-WB-02"
 U109,_resolve_fonts,submission/interfaces/cards.py,183,192,Sai,Có,1,U109-WB-04
 U109,_resolve_fonts,submission/interfaces/cards.py,187,188,Đúng,Có,2,"U109-WB-01, U109-WB-02"
@@ -1660,8 +1660,8 @@ U111,SubmissionInfoForm._prefill_initial,submission/interfaces/forms/submission.
 U111,SubmissionInfoForm._prefill_initial,submission/interfaces/forms/submission.py,93,94,Đúng,Có,1,U111-WB-01
 U111,SubmissionInfoForm._prefill_initial,submission/interfaces/forms/submission.py,93,thoát hàm,Sai,Có,1,U111-WB-01
 U112,AnswerSerializer.validate,api/serializers/question.py,277,278,Đúng,Có,1,U112-WB-02
-U112,AnswerSerializer.validate,api/serializers/question.py,277,284,Sai,Có,2,"U112-WB-01, U112-WB-03"
-U112,AnswerSerializer.validate,api/serializers/question.py,284,285,Đúng,Có,2,"U112-WB-01, U112-WB-03"
+U112,AnswerSerializer.validate,api/serializers/question.py,277,284,Sai,Có,2,"U112-WB-03, U112-WB-01"
+U112,AnswerSerializer.validate,api/serializers/question.py,284,285,Đúng,Có,2,"U112-WB-03, U112-WB-01"
 U112,AnswerSerializer.validate,api/serializers/question.py,284,297,Sai,Có,1,U112-WB-02
 U112,AnswerSerializer.validate,api/serializers/question.py,290,291,Đúng,Có,1,U112-WB-03
 U112,AnswerSerializer.validate,api/serializers/question.py,290,297,Sai,Có,1,U112-WB-01
@@ -1694,7 +1694,7 @@ U117,EventMiddleware._select_locale,common/middleware/event.py,287,289,Sai,Có,1
 U117,EventMiddleware._select_locale,common/middleware/event.py,289,290,Đúng,Có,1,U117-WB-01
 U117,EventMiddleware._select_locale,common/middleware/event.py,289,292,Sai,Có,1,U117-WB-01
 U118,RejectInvalidInputMiddleware.process_request,common/middleware/security.py,32,37,Đúng,Có,3,U118-WB-03
-U118,RejectInvalidInputMiddleware.process_request,common/middleware/security.py,32,43,Sai,Có,2,"U118-WB-01, U118-WB-02"
+U118,RejectInvalidInputMiddleware.process_request,common/middleware/security.py,32,43,Sai,Có,2,"U118-WB-02, U118-WB-01"
 U118,RejectInvalidInputMiddleware.process_request,common/middleware/security.py,43,52,Đúng,Có,1,U118-WB-02
 U118,RejectInvalidInputMiddleware.process_request,common/middleware/security.py,43,thoát hàm,Sai,Có,1,U118-WB-01
 U119,form_errors,common/templatetags/form_errors.py,39,40,lặp,Có,1,U119-WB-01
@@ -1703,10 +1703,10 @@ U119,form_errors,common/templatetags/form_errors.py,41,42,Đúng,Có,1,U119-WB-0
 U119,form_errors,common/templatetags/form_errors.py,41,44,Sai,Có,1,U119-WB-01
 U119,form_errors,common/templatetags/form_errors.py,45,39,thoát vòng lặp,Có,1,U119-WB-01
 U119,form_errors,common/templatetags/form_errors.py,45,46,lặp,Có,1,U119-WB-01
-U120,Event.clean,event/models/event.py,467,468,Đúng,Có,3,"U120-WB-02, U120-WB-03, U120-WB-01"
+U120,Event.clean,event/models/event.py,467,468,Đúng,Có,3,"U120-WB-02, U120-WB-01, U120-WB-03"
 U120,Event.clean,event/models/event.py,467,469,Sai,Có,1,U120-WB-01
 U120,Event.clean,event/models/event.py,472,473,Đúng,Có,1,U120-WB-02
-U120,Event.clean,event/models/event.py,472,474,Sai,Có,2,"U120-WB-03, U120-WB-01"
+U120,Event.clean,event/models/event.py,472,474,Sai,Có,2,"U120-WB-01, U120-WB-03"
 U120,Event.clean,event/models/event.py,474,475,Đúng,Có,1,U120-WB-03
 U120,Event.clean,event/models/event.py,474,thoát hàm,Sai,Có,1,U120-WB-01
 U121,filter_recipients,mail/domain/smtp.py,86,87,Đúng,Có,3,U121-WB-01
@@ -1715,16 +1715,16 @@ U121,filter_recipients,mail/domain/smtp.py,89,94,Đúng,Có,2,U121-WB-01
 U121,filter_recipients,mail/domain/smtp.py,89,99,Sai,Có,2,U121-WB-01
 U122,serialize_slot,orga/views/schedule.py,245,246,Đúng,Có,1,U122-WB-01
 U122,serialize_slot,orga/views/schedule.py,245,277,Sai,Có,1,U122-WB-02
-U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,125,126,Đúng,Có,2,"U123-WB-03, U123-WB-01"
+U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,125,126,Đúng,Có,2,"U123-WB-01, U123-WB-03"
 U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,125,131,Sai,Có,1,U123-WB-02
 U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,126,127,Đúng,Có,1,U123-WB-01
 U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,126,129,Sai,Có,1,U123-WB-03
 U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,131,132,Đúng,Có,1,U123-WB-02
-U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,131,134,Sai,Có,2,"U123-WB-03, U123-WB-01"
+U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,131,134,Sai,Có,2,"U123-WB-01, U123-WB-03"
 U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,134,135,Đúng,Có,1,U123-WB-02
-U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,134,136,Sai,Có,2,"U123-WB-03, U123-WB-01"
-U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,486,487,Đúng,Có,3,"U124-WB-03, U124-WB-01"
-U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,486,490,Sai,Có,3,"U124-WB-02, U124-WB-04"
+U123,QuestionAnswerFilter.filter,submission/interfaces/filters.py,134,136,Sai,Có,2,"U123-WB-01, U123-WB-03"
+U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,486,487,Đúng,Có,3,"U124-WB-01, U124-WB-03"
+U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,486,490,Sai,Có,3,"U124-WB-04, U124-WB-02"
 U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,487,488,Đúng,Có,1,U124-WB-01
 U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,487,489,Sai,Có,2,U124-WB-03
 U124,QuestionOrgaForm._get_pending_option_count,submission/interfaces/forms/question.py,490,491,Đúng,Có,2,U124-WB-02
@@ -1740,29 +1740,29 @@ U125,ReviewScoreCategoryForm.save,submission/interfaces/forms/review.py,234,239,
 U125,ReviewScoreCategoryForm.save,submission/interfaces/forms/review.py,237,234,Sai,Có,1,U125-WB-01
 U125,ReviewScoreCategoryForm.save,submission/interfaces/forms/review.py,237,238,Đúng,Có,1,U125-WB-01
 U126,SpeakerSerializer.get_answers,api/serializers/speaker.py,69,70,Đúng,Có,1,U126-WB-02
-U126,SpeakerSerializer.get_answers,api/serializers/speaker.py,69,71,Sai,Có,2,"U126-WB-03, U126-WB-01"
+U126,SpeakerSerializer.get_answers,api/serializers/speaker.py,69,71,Sai,Có,2,"U126-WB-01, U126-WB-03"
 U126,SpeakerSerializer.get_answers,api/serializers/speaker.py,77,78,Đúng,Có,1,U126-WB-03
 U126,SpeakerSerializer.get_answers,api/serializers/speaker.py,77,79,Sai,Có,1,U126-WB-01
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,259,261,Đúng,Có,1,U127-WB-03
-U127,SubmissionViewSet.get_queryset,api/views/submission.py,259,263,Sai,Có,3,"U127-WB-04, U127-WB-02, U127-WB-01"
-U127,SubmissionViewSet.get_queryset,api/views/submission.py,271,272,Đúng,Có,2,"U127-WB-04, U127-WB-01"
+U127,SubmissionViewSet.get_queryset,api/views/submission.py,259,263,Sai,Có,3,"U127-WB-02, U127-WB-01, U127-WB-04"
+U127,SubmissionViewSet.get_queryset,api/views/submission.py,271,272,Đúng,Có,2,"U127-WB-01, U127-WB-04"
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,271,280,Sai,Có,1,U127-WB-02
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,278,279,Đúng,Có,1,U127-WB-01
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,278,280,Sai,Có,1,U127-WB-04
-U127,SubmissionViewSet.get_queryset,api/views/submission.py,280,281,Đúng,Có,2,"U127-WB-04, U127-WB-01"
+U127,SubmissionViewSet.get_queryset,api/views/submission.py,280,281,Đúng,Có,2,"U127-WB-01, U127-WB-04"
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,280,282,Sai,Có,1,U127-WB-02
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,289,290,Đúng,Có,1,U127-WB-01
-U127,SubmissionViewSet.get_queryset,api/views/submission.py,289,291,Sai,Có,2,"U127-WB-04, U127-WB-02"
+U127,SubmissionViewSet.get_queryset,api/views/submission.py,289,291,Sai,Có,2,"U127-WB-02, U127-WB-04"
 U127,SubmissionViewSet.get_queryset,api/views/submission.py,291,292,Đúng,Có,1,U127-WB-01
-U127,SubmissionViewSet.get_queryset,api/views/submission.py,291,295,Sai,Có,2,"U127-WB-04, U127-WB-02"
+U127,SubmissionViewSet.get_queryset,api/views/submission.py,291,295,Sai,Có,2,"U127-WB-02, U127-WB-04"
 U128,CfPFlow.__init__,cfp/flow/flow.py,51,52,lặp,Có,1,U128-WB-01
 U128,CfPFlow.__init__,cfp/flow/flow.py,51,56,thoát vòng lặp,Có,5,U128-WB-01
 U128,CfPFlow.__init__,cfp/flow/flow.py,52,53,Đúng,Có,1,U128-WB-01
 U128,CfPFlow.__init__,cfp/flow/flow.py,52,55,Sai,Có,1,U128-WB-01
 U128,CfPFlow.__init__,cfp/flow/flow.py,58,59,lặp,Có,1,U128-WB-01
 U128,CfPFlow.__init__,cfp/flow/flow.py,58,60,thoát vòng lặp,Có,5,U128-WB-01
-U129,CfPFlow.update_field_config,cfp/flow/flow.py,155,156,Đúng,Có,2,"U129-WB-01, U129-WB-03"
-U129,CfPFlow.update_field_config,cfp/flow/flow.py,155,161,Sai,Có,2,"U129-WB-04, U129-WB-02"
+U129,CfPFlow.update_field_config,cfp/flow/flow.py,155,156,Đúng,Có,2,"U129-WB-03, U129-WB-01"
+U129,CfPFlow.update_field_config,cfp/flow/flow.py,155,161,Sai,Có,2,"U129-WB-02, U129-WB-04"
 U129,CfPFlow.update_field_config,cfp/flow/flow.py,156,157,Đúng,Có,1,U129-WB-01
 U129,CfPFlow.update_field_config,cfp/flow/flow.py,156,158,Sai,Có,1,U129-WB-03
 U129,CfPFlow.update_field_config,cfp/flow/flow.py,158,159,Đúng,Có,1,U129-WB-01
@@ -1771,20 +1771,20 @@ U129,CfPFlow.update_field_config,cfp/flow/flow.py,162,163,Đúng,Có,1,U129-WB-0
 U129,CfPFlow.update_field_config,cfp/flow/flow.py,162,164,Sai,Có,1,U129-WB-04
 U129,CfPFlow.update_field_config,cfp/flow/flow.py,164,165,Đúng,Có,1,U129-WB-02
 U129,CfPFlow.update_field_config,cfp/flow/flow.py,164,166,Sai,Có,1,U129-WB-04
-U130,LocaleSet.get,cfp/views/locale.py,21,22,Đúng,Có,3,"U130-WB-01, U130-WB-03, U130-WB-04"
+U130,LocaleSet.get,cfp/views/locale.py,21,22,Đúng,Có,3,"U130-WB-04, U130-WB-01, U130-WB-03"
 U130,LocaleSet.get,cfp/views/locale.py,21,42,Sai,Có,1,U130-WB-02
-U130,LocaleSet.get,cfp/views/locale.py,22,23,Đúng,Có,2,"U130-WB-01, U130-WB-04"
+U130,LocaleSet.get,cfp/views/locale.py,22,23,Đúng,Có,2,"U130-WB-04, U130-WB-01"
 U130,LocaleSet.get,cfp/views/locale.py,22,30,Sai,Có,1,U130-WB-03
 U130,LocaleSet.get,cfp/views/locale.py,26,27,Đúng,Có,1,U130-WB-04
 U130,LocaleSet.get,cfp/views/locale.py,26,30,Sai,Có,1,U130-WB-01
 U131,parse_attributes,common/components.py,95,113,thoát vòng lặp,Có,1,U131-WB-01
-U131,parse_attributes,common/components.py,95,96,lặp,Có,5,"U131-WB-01, U131-WB-03, U131-WB-04, U131-WB-02"
-U131,parse_attributes,common/components.py,97,101,Sai,Có,3,"U131-WB-01, U131-WB-04, U131-WB-02"
+U131,parse_attributes,common/components.py,95,96,lặp,Có,5,"U131-WB-04, U131-WB-03, U131-WB-02, U131-WB-01"
+U131,parse_attributes,common/components.py,97,101,Sai,Có,3,"U131-WB-04, U131-WB-02, U131-WB-01"
 U131,parse_attributes,common/components.py,97,98,Đúng,Có,2,U131-WB-03
 U131,parse_attributes,common/components.py,101,102,Đúng,Có,1,U131-WB-04
-U131,parse_attributes,common/components.py,101,108,Sai,Có,2,"U131-WB-01, U131-WB-02"
+U131,parse_attributes,common/components.py,101,108,Sai,Có,2,"U131-WB-02, U131-WB-01"
 U131,parse_attributes,common/components.py,108,109,Đúng,Có,1,U131-WB-02
-U131,parse_attributes,common/components.py,108,112,Sai,Có,2,"U131-WB-01, U131-WB-02"
+U131,parse_attributes,common/components.py,108,112,Sai,Có,2,"U131-WB-02, U131-WB-01"
 U132,get_language_from_query,common/middleware/locale.py,24,25,Đúng,Có,2,"U132-WB-01, U132-WB-02"
 U132,get_language_from_query,common/middleware/locale.py,24,thoát hàm,Sai,Có,1,U132-WB-03
 U132,get_language_from_query,common/middleware/locale.py,26,27,Đúng,Có,1,U132-WB-02
@@ -1792,15 +1792,15 @@ U132,get_language_from_query,common/middleware/locale.py,26,36,Sai,Có,1,U132-WB
 U132,get_language_from_query,common/middleware/locale.py,36,37,Đúng,Có,1,U132-WB-01
 U132,get_language_from_query,common/middleware/locale.py,36,thoát hàm,Sai,Có,1,U132-WB-02
 U133,_remap_filter,common/receivers.py,69,70,Đúng,Có,1,U133-WB-06
-U133,_remap_filter,common/receivers.py,69,71,Sai,Có,6,"U133-WB-05, U133-WB-04, U133-WB-03, U133-WB-01, U133-WB-07, U133-WB-02"
+U133,_remap_filter,common/receivers.py,69,71,Sai,Có,6,"U133-WB-07, U133-WB-04, U133-WB-05, U133-WB-02, U133-WB-01, U133-WB-03"
 U133,_remap_filter,common/receivers.py,71,72,Đúng,Có,1,U133-WB-04
-U133,_remap_filter,common/receivers.py,71,73,Sai,Có,5,"U133-WB-05, U133-WB-03, U133-WB-01, U133-WB-07, U133-WB-02"
+U133,_remap_filter,common/receivers.py,71,73,Sai,Có,5,"U133-WB-07, U133-WB-05, U133-WB-02, U133-WB-01, U133-WB-03"
 U133,_remap_filter,common/receivers.py,73,74,Đúng,Có,1,U133-WB-05
-U133,_remap_filter,common/receivers.py,73,75,Sai,Có,4,"U133-WB-03, U133-WB-01, U133-WB-07, U133-WB-02"
-U133,_remap_filter,common/receivers.py,75,76,Đúng,Có,3,"U133-WB-01, U133-WB-07, U133-WB-02"
+U133,_remap_filter,common/receivers.py,73,75,Sai,Có,4,"U133-WB-07, U133-WB-02, U133-WB-01, U133-WB-03"
+U133,_remap_filter,common/receivers.py,75,76,Đúng,Có,3,"U133-WB-07, U133-WB-02, U133-WB-01"
 U133,_remap_filter,common/receivers.py,75,83,Sai,Có,1,U133-WB-03
 U133,_remap_filter,common/receivers.py,77,78,Đúng,Có,1,U133-WB-02
-U133,_remap_filter,common/receivers.py,77,79,Sai,Có,2,"U133-WB-01, U133-WB-07"
+U133,_remap_filter,common/receivers.py,77,79,Sai,Có,2,"U133-WB-07, U133-WB-01"
 U133,_remap_filter,common/receivers.py,80,81,Đúng,Có,1,U133-WB-07
 U133,_remap_filter,common/receivers.py,80,82,Sai,Có,1,U133-WB-01
 U134,EventPluginSignal.send,common/signals.py,69,70,Đúng,Có,1,U134-WB-02
@@ -1856,11 +1856,11 @@ U141,EventWizardPluginForm.__init__,event/interfaces/forms/event.py,721,723,Sai,
 U141,EventWizardPluginForm.__init__,event/interfaces/forms/event.py,724,725,Đúng,Có,1,U141-WB-01
 U141,EventWizardPluginForm.__init__,event/interfaces/forms/event.py,724,729,Sai,Có,1,U141-WB-01
 U142,get_used_placeholders,mail/domain/placeholders.py,373,374,Đúng,Có,3,U142-WB-02
-U142,get_used_placeholders,mail/domain/placeholders.py,373,375,Sai,Có,5,"U142-WB-01, U142-WB-03"
+U142,get_used_placeholders,mail/domain/placeholders.py,373,375,Sai,Có,5,"U142-WB-03, U142-WB-01"
 U142,get_used_placeholders,mail/domain/placeholders.py,375,376,Đúng,Có,4,U142-WB-01
-U142,get_used_placeholders,mail/domain/placeholders.py,375,377,Sai,Có,3,"U142-WB-01, U142-WB-03"
+U142,get_used_placeholders,mail/domain/placeholders.py,375,377,Sai,Có,3,"U142-WB-03, U142-WB-01"
 U142,get_used_placeholders,mail/domain/placeholders.py,377,378,Đúng,Có,1,U142-WB-01
-U142,get_used_placeholders,mail/domain/placeholders.py,377,379,Sai,Có,3,"U142-WB-01, U142-WB-03"
+U142,get_used_placeholders,mail/domain/placeholders.py,377,379,Sai,Có,3,"U142-WB-03, U142-WB-01"
 U142,get_used_placeholders,mail/domain/placeholders.py,379,380,Đúng,Có,2,U142-WB-01
 U142,get_used_placeholders,mail/domain/placeholders.py,379,384,Sai,Có,1,U142-WB-03
 U142,get_used_placeholders,mail/domain/placeholders.py,381,382,lặp,Có,2,U142-WB-01
@@ -1873,18 +1873,18 @@ U143,CfPEditorMixin._get_ordered_field_keys,orga/views/cfp.py,966,965,Sai,Có,1,
 U143,CfPEditorMixin._get_ordered_field_keys,orga/views/cfp.py,966,967,Đúng,Có,1,U143-WB-01
 U143,CfPEditorMixin._get_ordered_field_keys,orga/views/cfp.py,967,968,Đúng,Có,1,U143-WB-01
 U143,CfPEditorMixin._get_ordered_field_keys,orga/views/cfp.py,967,970,Sai,Có,1,U143-WB-01
-U144,TalkUpdate.patch,orga/views/schedule.py,388,389,Đúng,Có,4,"U144-WB-03, U144-WB-01, U144-WB-04, U144-WB-02"
+U144,TalkUpdate.patch,orga/views/schedule.py,388,389,Đúng,Có,4,"U144-WB-01, U144-WB-04, U144-WB-03, U144-WB-02"
 U144,TalkUpdate.patch,orga/views/schedule.py,388,407,Sai,Có,1,U144-WB-05
 U144,TalkUpdate.patch,orga/views/schedule.py,391,392,Đúng,Có,1,U144-WB-04
-U144,TalkUpdate.patch,orga/views/schedule.py,391,393,Sai,Có,3,"U144-WB-03, U144-WB-01, U144-WB-02"
+U144,TalkUpdate.patch,orga/views/schedule.py,391,393,Sai,Có,3,"U144-WB-01, U144-WB-03, U144-WB-02"
 U144,TalkUpdate.patch,orga/views/schedule.py,400,401,Đúng,Có,2,"U144-WB-01, U144-WB-02"
 U144,TalkUpdate.patch,orga/views/schedule.py,400,405,Sai,Có,1,U144-WB-03
 U144,TalkUpdate.patch,orga/views/schedule.py,402,403,Đúng,Có,1,U144-WB-02
 U144,TalkUpdate.patch,orga/views/schedule.py,402,405,Sai,Có,1,U144-WB-01
 U145,_signup_capacity_warnings,schedule/domain/warnings.py,139,144,Đúng,Có,7,U145-WB-03
-U145,_signup_capacity_warnings,schedule/domain/warnings.py,139,145,Sai,Có,5,"U145-WB-02, U145-WB-04, U145-WB-01"
+U145,_signup_capacity_warnings,schedule/domain/warnings.py,139,145,Sai,Có,5,"U145-WB-04, U145-WB-01, U145-WB-02"
 U145,_signup_capacity_warnings,schedule/domain/warnings.py,146,147,Đúng,Có,3,U145-WB-01
-U145,_signup_capacity_warnings,schedule/domain/warnings.py,146,148,Sai,Có,2,"U145-WB-02, U145-WB-04"
+U145,_signup_capacity_warnings,schedule/domain/warnings.py,146,148,Sai,Có,2,"U145-WB-04, U145-WB-02"
 U145,_signup_capacity_warnings,schedule/domain/warnings.py,148,149,Đúng,Có,2,U145-WB-02
 U145,_signup_capacity_warnings,schedule/domain/warnings.py,148,150,Sai,Có,3,"U145-WB-04, U145-WB-01"
 U145,_signup_capacity_warnings,schedule/domain/warnings.py,151,152,Đúng,Có,2,U145-WB-01
@@ -1896,9 +1896,9 @@ U146,reorder_speakers,submission/domain/submission.py,532,534,Sai,Có,1,U146-WB-
 U146,reorder_speakers,submission/domain/submission.py,542,543,Đúng,Có,1,U146-WB-01
 U146,reorder_speakers,submission/domain/submission.py,542,544,Sai,Có,1,U146-WB-01
 U147,get_option_count_help_text,submission/validators/question.py,12,13,Đúng,Có,2,U147-WB-04
-U147,get_option_count_help_text,submission/validators/question.py,12,14,Sai,Có,8,"U147-WB-03, U147-WB-05, U147-WB-02, U147-WB-01"
+U147,get_option_count_help_text,submission/validators/question.py,12,14,Sai,Có,8,"U147-WB-02, U147-WB-03, U147-WB-05, U147-WB-01"
 U147,get_option_count_help_text,submission/validators/question.py,15,16,Đúng,Có,4,"U147-WB-05, U147-WB-01"
-U147,get_option_count_help_text,submission/validators/question.py,15,24,Sai,Có,4,"U147-WB-03, U147-WB-02"
+U147,get_option_count_help_text,submission/validators/question.py,15,24,Sai,Có,4,"U147-WB-02, U147-WB-03"
 U147,get_option_count_help_text,submission/validators/question.py,16,17,Đúng,Có,2,U147-WB-01
 U147,get_option_count_help_text,submission/validators/question.py,16,21,Sai,Có,2,U147-WB-05
 U147,get_option_count_help_text,submission/validators/question.py,24,25,Đúng,Có,2,U147-WB-02
@@ -1923,18 +1923,18 @@ U150,PretalxCeleryExceptionReporter.get_extra_intro,common/exceptions.py,95,96,�
 U150,PretalxCeleryExceptionReporter.get_extra_intro,common/exceptions.py,95,97,Sai,Có,1,U150-WB-01
 U150,PretalxCeleryExceptionReporter.get_extra_intro,common/exceptions.py,97,98,Đúng,Có,1,U150-WB-02
 U150,PretalxCeleryExceptionReporter.get_extra_intro,common/exceptions.py,97,99,Sai,Có,2,U150-WB-01
-U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,45,46,Đúng,Có,4,"U151-WB-01, U151-WB-02, U151-WB-03"
+U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,45,46,Đúng,Có,4,"U151-WB-03, U151-WB-02, U151-WB-01"
 U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,45,50,Sai,Có,5,U151-WB-01
 U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,46,47,Đúng,Có,2,U151-WB-02
-U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,46,48,Sai,Có,2,"U151-WB-01, U151-WB-03"
+U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,46,48,Sai,Có,2,"U151-WB-03, U151-WB-01"
 U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,48,49,Đúng,Có,1,U151-WB-03
 U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,48,50,Sai,Có,1,U151-WB-01
-U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,50,51,lặp,Có,8,"U151-WB-01, U151-WB-02, U151-WB-03"
-U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,50,thoát hàm,thoát vòng lặp,Có,8,"U151-WB-01, U151-WB-02, U151-WB-03"
-U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,52,53,Đúng,Có,6,"U151-WB-01, U151-WB-02"
-U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,52,55,Sai,Có,7,"U151-WB-02, U151-WB-03"
+U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,50,51,lặp,Có,8,"U151-WB-03, U151-WB-02, U151-WB-01"
+U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,50,thoát hàm,thoát vòng lặp,Có,8,"U151-WB-03, U151-WB-02, U151-WB-01"
+U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,52,53,Đúng,Có,6,"U151-WB-02, U151-WB-01"
+U151,JsonSubfieldMixin.__init__,common/forms/mixins.py,52,55,Sai,Có,7,"U151-WB-03, U151-WB-02"
 U152,FunctionOrderMixin.__init__,common/tables/columns.py,64,65,Đúng,Có,1,U152-WB-02
-U152,FunctionOrderMixin.__init__,common/tables/columns.py,64,67,Sai,Có,3,"U152-WB-01, U152-WB-03"
+U152,FunctionOrderMixin.__init__,common/tables/columns.py,64,67,Sai,Có,3,"U152-WB-03, U152-WB-01"
 U152,FunctionOrderMixin.__init__,common/tables/columns.py,67,68,Đúng,Có,1,U152-WB-01
 U152,FunctionOrderMixin.__init__,common/tables/columns.py,67,85,Sai,Có,2,U152-WB-03
 U152,FunctionOrderMixin.__init__,common/tables/columns.py,68,69,Đúng,Có,1,U152-WB-01
@@ -1948,7 +1948,7 @@ U152,FunctionOrderMixin.__init__,common/tables/columns.py,77,80,Sai,Có,1,U152-W
 U153,TemplateColumn.render,common/tables/columns.py,181,182,Đúng,Có,1,U153-WB-01
 U153,TemplateColumn.render,common/tables/columns.py,181,183,Sai,Có,1,U153-WB-02
 U153,TemplateColumn.render,common/tables/columns.py,183,184,lặp,Có,1,U153-WB-01
-U153,TemplateColumn.render,common/tables/columns.py,183,188,thoát vòng lặp,Có,2,"U153-WB-01, U153-WB-02"
+U153,TemplateColumn.render,common/tables/columns.py,183,188,thoát vòng lặp,Có,2,"U153-WB-02, U153-WB-01"
 U153,TemplateColumn.render,common/tables/columns.py,184,185,Đúng,Có,1,U153-WB-01
 U153,TemplateColumn.render,common/tables/columns.py,184,187,Sai,Có,1,U153-WB-01
 U153,TemplateColumn.render,common/tables/columns.py,203,204,Đúng,Có,1,U153-WB-01
@@ -1978,7 +1978,7 @@ U156,TableFilterSet.values,common/tables/filters.py,511,522,thoát vòng lặp,C
 U156,TableFilterSet.values,common/tables/filters.py,516,520,Đúng,Có,1,U156-WB-02
 U156,TableFilterSet.values,common/tables/filters.py,516,521,Sai,Có,1,U156-WB-01
 U157,task_cleanup_file,common/tasks.py,71,72,Đúng,Có,1,U157-WB-04
-U157,task_cleanup_file,common/tasks.py,71,74,Sai,Có,4,"U157-WB-03, U157-WB-02, U157-WB-01"
+U157,task_cleanup_file,common/tasks.py,71,74,Sai,Có,4,"U157-WB-02, U157-WB-03, U157-WB-01"
 U157,task_cleanup_file,common/tasks.py,78,79,Đúng,Có,2,"U157-WB-03, U157-WB-01"
 U157,task_cleanup_file,common/tasks.py,78,83,Sai,Có,2,U157-WB-02
 U157,task_cleanup_file,common/tasks.py,80,81,Đúng,Có,1,U157-WB-03
@@ -1986,23 +1986,23 @@ U157,task_cleanup_file,common/tasks.py,80,83,Sai,Có,1,U157-WB-01
 U157,task_cleanup_file,common/tasks.py,84,85,Đúng,Có,3,"U157-WB-02, U157-WB-01"
 U157,task_cleanup_file,common/tasks.py,84,thoát hàm,Sai,Có,1,U157-WB-02
 U158,datetimerange,common/templatetags/datetimerange.py,50,51,Đúng,Có,1,U158-WB-03
-U158,datetimerange,common/templatetags/datetimerange.py,50,52,Sai,Có,5,"U158-WB-02, U158-WB-04, U158-WB-01"
+U158,datetimerange,common/templatetags/datetimerange.py,50,52,Sai,Có,5,"U158-WB-01, U158-WB-02, U158-WB-04"
 U158,datetimerange,common/templatetags/datetimerange.py,52,53,Đúng,Có,1,U158-WB-02
-U158,datetimerange,common/templatetags/datetimerange.py,52,54,Sai,Có,4,"U158-WB-04, U158-WB-01"
+U158,datetimerange,common/templatetags/datetimerange.py,52,54,Sai,Có,4,"U158-WB-01, U158-WB-04"
 U158,datetimerange,common/templatetags/datetimerange.py,57,58,Đúng,Có,1,U158-WB-04
 U158,datetimerange,common/templatetags/datetimerange.py,57,66,Sai,Có,3,U158-WB-01
 U159,daterange_es,common/text/daterange.py,38,43,Đúng,Có,1,U159-WB-02
-U159,daterange_es,common/text/daterange.py,38,44,Sai,Có,3,"U159-WB-01, U159-WB-04, U159-WB-03"
+U159,daterange_es,common/text/daterange.py,38,44,Sai,Có,3,"U159-WB-01, U159-WB-03, U159-WB-04"
 U159,daterange_es,common/text/daterange.py,44,45,Đúng,Có,1,U159-WB-03
 U159,daterange_es,common/text/daterange.py,44,51,Sai,Có,2,"U159-WB-01, U159-WB-04"
 U159,daterange_es,common/text/daterange.py,51,52,Đúng,Có,1,U159-WB-04
 U159,daterange_es,common/text/daterange.py,51,59,Sai,Có,1,U159-WB-01
 U161,OrgaTableMixin.get_paginate_by,common/views/generic.py,677,678,Đúng,Có,1,U161-WB-03
-U161,OrgaTableMixin.get_paginate_by,common/views/generic.py,677,679,Sai,Có,2,"U161-WB-01, U161-WB-02"
+U161,OrgaTableMixin.get_paginate_by,common/views/generic.py,677,679,Sai,Có,2,"U161-WB-02, U161-WB-01"
 U161,OrgaTableMixin.get_paginate_by,common/views/generic.py,679,680,Đúng,Có,1,U161-WB-02
 U161,OrgaTableMixin.get_paginate_by,common/views/generic.py,679,681,Sai,Có,1,U161-WB-01
 U162,OrgaTableMixin.get_table_pagination,common/views/generic.py,714,715,Đúng,Có,1,U162-WB-02
-U162,OrgaTableMixin.get_table_pagination,common/views/generic.py,714,716,Sai,Có,3,"U162-WB-01, U162-WB-04, U162-WB-03"
+U162,OrgaTableMixin.get_table_pagination,common/views/generic.py,714,716,Sai,Có,3,"U162-WB-03, U162-WB-01, U162-WB-04"
 U162,OrgaTableMixin.get_table_pagination,common/views/generic.py,716,717,Đúng,Có,1,U162-WB-03
 U162,OrgaTableMixin.get_table_pagination,common/views/generic.py,716,718,Sai,Có,2,"U162-WB-01, U162-WB-04"
 U162,OrgaTableMixin.get_table_pagination,common/views/generic.py,719,724,Đúng,Có,1,U162-WB-01
@@ -2013,8 +2013,8 @@ U163,AsyncFileDownloadMixin.handle_async_download,common/views/mixins.py,555,560
 U163,AsyncFileDownloadMixin.handle_async_download,common/views/mixins.py,555,561,Sai,Có,5,U163-WB-02
 U163,AsyncFileDownloadMixin.handle_async_download,common/views/mixins.py,564,565,Đúng,Có,1,U163-WB-01
 U163,AsyncFileDownloadMixin.handle_async_download,common/views/mixins.py,564,566,Sai,Có,1,U163-WB-01
-U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,723,724,Đúng,Có,4,"U164-WB-01, U164-WB-03"
-U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,723,736,Sai,Có,2,"U164-WB-02, U164-WB-04"
+U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,723,724,Đúng,Có,4,"U164-WB-03, U164-WB-01"
+U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,723,736,Sai,Có,2,"U164-WB-04, U164-WB-02"
 U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,724,725,Đúng,Có,2,U164-WB-03
 U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,724,728,Sai,Có,2,U164-WB-01
 U164,AsyncTaskProgressMixin._check_task_progress,common/views/mixins.py,731,732,Đúng,Có,2,U164-WB-03
@@ -2055,7 +2055,7 @@ U169,QuestionView.get_context_data,orga/views/cfp.py,397,398,Đúng,Có,2,"U169-
 U169,QuestionView.get_context_data,orga/views/cfp.py,397,400,Sai,Có,2,"U169-WB-01, U169-WB-04"
 U169,QuestionView.get_context_data,orga/views/cfp.py,409,410,Đúng,Có,1,U169-WB-01
 U169,QuestionView.get_context_data,orga/views/cfp.py,409,413,Sai,Có,1,U169-WB-04
-U170,EventLive.post,orga/views/event.py,232,233,Đúng,Có,2,"U170-WB-01, U170-WB-03"
+U170,EventLive.post,orga/views/event.py,232,233,Đúng,Có,2,"U170-WB-03, U170-WB-01"
 U170,EventLive.post,orga/views/event.py,232,248,Sai,Có,2,"U170-WB-02, U170-WB-04"
 U170,EventLive.post,orga/views/event.py,233,234,Đúng,Có,1,U170-WB-03
 U170,EventLive.post,orga/views/event.py,233,236,Sai,Có,1,U170-WB-01
@@ -2064,13 +2064,13 @@ U170,EventLive.post,orga/views/event.py,246,253,thoát vòng lặp,Có,1,U170-WB
 U170,EventLive.post,orga/views/event.py,248,249,Đúng,Có,1,U170-WB-02
 U170,EventLive.post,orga/views/event.py,248,251,Sai,Có,1,U170-WB-04
 U171,BulkReview.post,orga/views/review.py,345,346,Đúng,Có,2,"U171-WB-04, U171-WB-03"
-U171,BulkReview.post,orga/views/review.py,345,351,Sai,Có,4,"U171-WB-06, U171-WB-01, U171-WB-02, U171-WB-05"
+U171,BulkReview.post,orga/views/review.py,345,351,Sai,Có,4,"U171-WB-02, U171-WB-05, U171-WB-01, U171-WB-06"
 U171,BulkReview.post,orga/views/review.py,346,347,Đúng,Có,1,U171-WB-03
 U171,BulkReview.post,orga/views/review.py,346,348,Sai,Có,1,U171-WB-04
-U171,BulkReview.post,orga/views/review.py,358,359,Đúng,Có,3,"U171-WB-06, U171-WB-02, U171-WB-05"
+U171,BulkReview.post,orga/views/review.py,358,359,Đúng,Có,3,"U171-WB-02, U171-WB-05, U171-WB-06"
 U171,BulkReview.post,orga/views/review.py,358,366,Sai,Có,1,U171-WB-01
 U171,BulkReview.post,orga/views/review.py,359,360,Đúng,Có,1,U171-WB-05
-U171,BulkReview.post,orga/views/review.py,359,361,Sai,Có,2,"U171-WB-06, U171-WB-02"
+U171,BulkReview.post,orga/views/review.py,359,361,Sai,Có,2,"U171-WB-02, U171-WB-06"
 U171,BulkReview.post,orga/views/review.py,361,362,Đúng,Có,1,U171-WB-06
 U171,BulkReview.post,orga/views/review.py,361,364,Sai,Có,2,"U171-WB-02, U171-WB-05"
 U171,BulkReview.post,orga/views/review.py,366,367,Đúng,Có,1,U171-WB-01
@@ -2079,10 +2079,10 @@ U172,TalkList.post,orga/views/schedule.py,322,323,Đúng,Có,2,U172-WB-01
 U172,TalkList.post,orga/views/schedule.py,322,324,Sai,Có,1,U172-WB-02
 U172,TalkList.post,orga/views/schedule.py,324,325,Đúng,Có,2,U172-WB-02
 U172,TalkList.post,orga/views/schedule.py,324,326,Sai,Có,1,U172-WB-01
-U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,56,57,lặp,Có,4,"U173-WB-03, U173-WB-01, U173-WB-04, U173-WB-02"
+U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,56,57,lặp,Có,4,"U173-WB-01, U173-WB-03, U173-WB-04, U173-WB-02"
 U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,56,71,thoát vòng lặp,Có,1,U173-WB-01
 U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,57,58,Đúng,Có,1,U173-WB-02
-U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,57,59,Sai,Có,4,"U173-WB-03, U173-WB-01, U173-WB-04, U173-WB-02"
+U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,57,59,Sai,Có,4,"U173-WB-01, U173-WB-03, U173-WB-04, U173-WB-02"
 U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,59,60,Đúng,Có,2,"U173-WB-03, U173-WB-02"
 U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,59,66,Sai,Có,2,"U173-WB-01, U173-WB-04"
 U173,UserEventPreferences._retrieve_parent,person/models/preferences.py,60,61,Đúng,Có,1,U173-WB-02
@@ -2097,14 +2097,14 @@ U174,merged_speaker_availabilities,schedule/domain/availability.py,47,48,Đúng,
 U174,merged_speaker_availabilities,schedule/domain/availability.py,47,49,Sai,Có,1,U174-WB-01
 U174,merged_speaker_availabilities,schedule/domain/availability.py,49,50,Đúng,Có,1,U174-WB-01
 U174,merged_speaker_availabilities,schedule/domain/availability.py,49,52,Sai,Có,1,U174-WB-01
-U176,TalkSlot.clean,schedule/models/slot.py,142,143,lặp,Có,2,"U176-WB-01, U176-WB-02"
-U176,TalkSlot.clean,schedule/models/slot.py,142,147,thoát vòng lặp,Có,2,"U176-WB-01, U176-WB-02"
+U176,TalkSlot.clean,schedule/models/slot.py,142,143,lặp,Có,2,"U176-WB-02, U176-WB-01"
+U176,TalkSlot.clean,schedule/models/slot.py,142,147,thoát vòng lặp,Có,2,"U176-WB-02, U176-WB-01"
 U176,TalkSlot.clean,schedule/models/slot.py,151,152,Đúng,Có,1,U176-WB-01
 U176,TalkSlot.clean,schedule/models/slot.py,151,153,Sai,Có,1,U176-WB-02
 U176,TalkSlot.clean,schedule/models/slot.py,153,154,Đúng,Có,1,U176-WB-01
 U176,TalkSlot.clean,schedule/models/slot.py,153,thoát hàm,Sai,Có,1,U176-WB-02
 U177,validate_slot_within_event,schedule/validators/slot.py,9,10,Đúng,Có,2,U177-WB-02
-U177,validate_slot_within_event,schedule/validators/slot.py,9,11,Sai,Có,4,"U177-WB-04, U177-WB-01, U177-WB-03"
+U177,validate_slot_within_event,schedule/validators/slot.py,9,11,Sai,Có,4,"U177-WB-01, U177-WB-03, U177-WB-04"
 U177,validate_slot_within_event,schedule/validators/slot.py,11,12,Đúng,Có,1,U177-WB-04
 U177,validate_slot_within_event,schedule/validators/slot.py,11,13,Sai,Có,3,"U177-WB-01, U177-WB-03"
 U177,validate_slot_within_event,schedule/validators/slot.py,13,14,Đúng,Có,1,U177-WB-03
@@ -2115,14 +2115,14 @@ U178,InfoForm.clean_additional_speaker,submission/interfaces/forms/submission.py
 U178,InfoForm.clean_additional_speaker,submission/interfaces/forms/submission.py,288,301,Sai,Có,1,U178-WB-01
 U178,InfoForm.clean_additional_speaker,submission/interfaces/forms/submission.py,304,305,Đúng,Có,1,U178-WB-01
 U178,InfoForm.clean_additional_speaker,submission/interfaces/forms/submission.py,304,308,Sai,Có,1,U178-WB-01
-U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,117,118,Đúng,Có,3,"U179-WB-03, U179-WB-01, U179-WB-02"
+U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,117,118,Đúng,Có,3,"U179-WB-01, U179-WB-03, U179-WB-02"
 U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,117,thoát hàm,Sai,Có,1,U179-WB-04
-U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,118,119,lặp,Có,3,"U179-WB-03, U179-WB-01, U179-WB-02"
-U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,118,thoát hàm,thoát vòng lặp,Có,3,"U179-WB-03, U179-WB-01, U179-WB-02"
-U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,119,120,Đúng,Có,3,"U179-WB-03, U179-WB-01, U179-WB-02"
-U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,119,121,Sai,Có,3,"U179-WB-03, U179-WB-01, U179-WB-02"
+U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,118,119,lặp,Có,3,"U179-WB-01, U179-WB-03, U179-WB-02"
+U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,118,thoát hàm,thoát vòng lặp,Có,3,"U179-WB-01, U179-WB-03, U179-WB-02"
+U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,119,120,Đúng,Có,3,"U179-WB-01, U179-WB-03, U179-WB-02"
+U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,119,121,Sai,Có,3,"U179-WB-01, U179-WB-03, U179-WB-02"
 U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,121,122,Đúng,Có,1,U179-WB-02
-U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,121,123,Sai,Có,2,"U179-WB-03, U179-WB-01"
+U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,121,123,Sai,Có,2,"U179-WB-01, U179-WB-03"
 U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,123,118,Sai,Có,1,U179-WB-01
 U179,SpeakerOrgaSerializer.__init__,api/serializers/speaker.py,123,124,Đúng,Có,1,U179-WB-03
 U180,SubmissionSerializer.get_tags,api/serializers/submission.py,273,274,Đúng,Có,2,U180-WB-02
@@ -2142,7 +2142,7 @@ U182,RequestRequire.get_help_text,cfp/forms.py,162,164,Sai,Có,10,U182-WB-01
 U183,RequestRequire.validate_tag_count,cfp/forms.py,220,221,Đúng,Có,1,U183-WB-01
 U183,RequestRequire.validate_tag_count,cfp/forms.py,220,thoát hàm,Sai,Có,1,U183-WB-01
 U184,TableExportForm._get_ordering,common/forms/exports.py,164,165,Đúng,Có,1,U184-WB-02
-U184,TableExportForm._get_ordering,common/forms/exports.py,164,166,Sai,Có,10,"U184-WB-01, U184-WB-03"
+U184,TableExportForm._get_ordering,common/forms/exports.py,164,166,Sai,Có,10,"U184-WB-03, U184-WB-01"
 U184,TableExportForm._get_ordering,common/forms/exports.py,166,167,Đúng,Có,3,U184-WB-03
 U184,TableExportForm._get_ordering,common/forms/exports.py,166,169,Sai,Có,7,U184-WB-01
 U185,LogMixin.delete,common/models/mixins.py,184,190,Đúng,Có,1,U185-WB-01
@@ -2154,15 +2154,15 @@ U186,PretalxTable._validate_ordering,common/tables/table.py,428,433,thoát vòng
 U186,PretalxTable._validate_ordering,common/tables/table.py,430,428,Sai,Có,2,U186-WB-01
 U186,PretalxTable._validate_ordering,common/tables/table.py,430,431,Đúng,Có,2,U186-WB-01
 U187,validate_key,common/text/css.py,113,114,Đúng,Có,2,U187-WB-02
-U187,validate_key,common/text/css.py,113,115,Sai,Có,5,"U187-WB-03, U187-WB-01, U187-WB-04"
-U187,validate_key,common/text/css.py,115,116,Đúng,Có,4,"U187-WB-03, U187-WB-01"
+U187,validate_key,common/text/css.py,113,115,Sai,Có,5,"U187-WB-01, U187-WB-03, U187-WB-04"
+U187,validate_key,common/text/css.py,115,116,Đúng,Có,4,"U187-WB-01, U187-WB-03"
 U187,validate_key,common/text/css.py,115,126,Sai,Có,1,U187-WB-04
-U187,validate_key,common/text/css.py,116,117,lặp,Có,4,"U187-WB-03, U187-WB-01"
+U187,validate_key,common/text/css.py,116,117,lặp,Có,4,"U187-WB-01, U187-WB-03"
 U187,validate_key,common/text/css.py,116,thoát hàm,thoát vòng lặp,Có,3,U187-WB-01
 U187,validate_key,common/text/css.py,117,116,Sai,Có,3,U187-WB-01
 U187,validate_key,common/text/css.py,117,120,Đúng,Có,1,U187-WB-03
 U188,validate_attendee_signup_settings,event/validators/event.py,27,28,Đúng,Có,1,U188-WB-01
-U188,validate_attendee_signup_settings,event/validators/event.py,27,29,Sai,Có,3,"U188-WB-03, U188-WB-01, U188-WB-02"
+U188,validate_attendee_signup_settings,event/validators/event.py,27,29,Sai,Có,3,"U188-WB-03, U188-WB-02, U188-WB-01"
 U188,validate_attendee_signup_settings,event/validators/event.py,29,30,Đúng,Có,1,U188-WB-02
 U188,validate_attendee_signup_settings,event/validators/event.py,29,33,Sai,Có,2,"U188-WB-03, U188-WB-01"
 U188,validate_attendee_signup_settings,event/validators/event.py,34,35,Đúng,Có,1,U188-WB-03
@@ -2175,9 +2175,9 @@ U189,assert_rendered,mail/domain/render.py,35,36,Đúng,Có,1,U189-WB-01
 U189,assert_rendered,mail/domain/render.py,35,37,Sai,Có,4,"U189-WB-02, U189-WB-01"
 U189,assert_rendered,mail/domain/render.py,37,30,Sai,Có,3,U189-WB-01
 U189,assert_rendered,mail/domain/render.py,37,38,Đúng,Có,3,U189-WB-02
-U190,HtmlExportDownloadView.get,orga/views/exports.py,369,370,Đúng,Có,4,"U190-WB-01, U190-WB-04, U190-WB-02"
+U190,HtmlExportDownloadView.get,orga/views/exports.py,369,370,Đúng,Có,4,"U190-WB-02, U190-WB-04, U190-WB-01"
 U190,HtmlExportDownloadView.get,orga/views/exports.py,369,376,Sai,Có,2,U190-WB-03
-U190,HtmlExportDownloadView.get,orga/views/exports.py,371,372,Đúng,Có,3,"U190-WB-01, U190-WB-02"
+U190,HtmlExportDownloadView.get,orga/views/exports.py,371,372,Đúng,Có,3,"U190-WB-02, U190-WB-01"
 U190,HtmlExportDownloadView.get,orga/views/exports.py,371,376,Sai,Có,1,U190-WB-04
 U190,HtmlExportDownloadView.get,orga/views/exports.py,373,374,Đúng,Có,1,U190-WB-02
 U190,HtmlExportDownloadView.get,orga/views/exports.py,373,375,Sai,Có,2,U190-WB-01
@@ -2187,7 +2187,7 @@ U192,shred_user,person/domain/user.py,110,119,Đúng,Có,4,U192-WB-02
 U192,shred_user,person/domain/user.py,110,122,Sai,Có,1,U192-WB-01
 U192,shred_user,person/domain/user.py,125,128,lặp,Có,1,U192-WB-01
 U192,shred_user,person/domain/user.py,125,129,thoát vòng lặp,Có,1,U192-WB-01
-U193,get_client_ip,person/interfaces/forms/auth.py,50,51,Đúng,Có,3,"U193-WB-01, U193-WB-03, U193-WB-04"
+U193,get_client_ip,person/interfaces/forms/auth.py,50,51,Đúng,Có,3,"U193-WB-01, U193-WB-04, U193-WB-03"
 U193,get_client_ip,person/interfaces/forms/auth.py,50,58,Sai,Có,1,U193-WB-02
 U193,get_client_ip,person/interfaces/forms/auth.py,52,53,Đúng,Có,2,"U193-WB-01, U193-WB-04"
 U193,get_client_ip,person/interfaces/forms/auth.py,52,58,Sai,Có,1,U193-WB-03
@@ -2199,7 +2199,7 @@ U194,update_review_phase,submission/domain/review.py,103,104,Đúng,Có,1,U194-W
 U194,update_review_phase,submission/domain/review.py,103,105,Sai,Có,1,U194-WB-01
 U194,update_review_phase,submission/domain/review.py,110,111,Đúng,Có,1,U194-WB-01
 U194,update_review_phase,submission/domain/review.py,110,thoát hàm,Sai,Có,1,U194-WB-02
-U195,QuestionsForm.save,submission/interfaces/forms/question.py,376,377,lặp,Có,2,"U195-WB-01, U195-WB-02"
+U195,QuestionsForm.save,submission/interfaces/forms/question.py,376,377,lặp,Có,2,"U195-WB-02, U195-WB-01"
 U195,QuestionsForm.save,submission/interfaces/forms/question.py,376,thoát hàm,thoát vòng lặp,Có,1,U195-WB-01
 U195,QuestionsForm.save,submission/interfaces/forms/question.py,379,380,Đúng,Có,1,U195-WB-02
 U195,QuestionsForm.save,submission/interfaces/forms/question.py,379,384,Sai,Có,1,U195-WB-01
@@ -2214,7 +2214,7 @@ U197,SubmissionOrgaForm.clean,submission/interfaces/forms/submission.py,483,492,
 U197,SubmissionOrgaForm.clean,submission/interfaces/forms/submission.py,492,493,Đúng,Có,1,U197-WB-01
 U197,SubmissionOrgaForm.clean,submission/interfaces/forms/submission.py,492,499,Sai,Có,1,U197-WB-01
 U199,Submission.requires_signup,submission/models/submission.py,686,687,Đúng,Có,1,U199-WB-04
-U199,Submission.requires_signup,submission/models/submission.py,686,688,Sai,Có,5,"U199-WB-02, U199-WB-03, U199-WB-01"
+U199,Submission.requires_signup,submission/models/submission.py,686,688,Sai,Có,5,"U199-WB-03, U199-WB-01, U199-WB-02"
 U199,Submission.requires_signup,submission/models/submission.py,688,689,Đúng,Có,1,U199-WB-02
 U199,Submission.requires_signup,submission/models/submission.py,688,690,Sai,Có,4,"U199-WB-03, U199-WB-01"
 U199,Submission.requires_signup,submission/models/submission.py,691,693,Đúng,Có,2,U199-WB-03
@@ -2250,7 +2250,7 @@ U209,PretalxTable._is_model_field,common/tables/table.py,505,507,Sai,Có,2,U209-
 U210,task_process_image,common/tasks.py,24,25,Đúng,Có,1,U210-WB-02
 U210,task_process_image,common/tasks.py,24,26,Sai,Có,3,U210-WB-01
 U211,apply_date_edit,event/domain/event.py,367,368,Đúng,Có,1,U211-WB-03
-U211,apply_date_edit,event/domain/event.py,367,369,Sai,Có,2,"U211-WB-02, U211-WB-01"
+U211,apply_date_edit,event/domain/event.py,367,369,Sai,Có,2,"U211-WB-01, U211-WB-02"
 U211,apply_date_edit,event/domain/event.py,375,377,Đúng,Có,1,U211-WB-02
 U211,apply_date_edit,event/domain/event.py,375,383,Sai,Có,1,U211-WB-01
 U211,apply_date_edit,event/domain/event.py,383,385,Đúng,Có,1,U211-WB-02
@@ -2258,21 +2258,21 @@ U211,apply_date_edit,event/domain/event.py,383,thoát hàm,Sai,Có,1,U211-WB-01
 U213,can_view_speaker_names,orga/rules.py,14,15,Đúng,Có,1,U213-WB-01
 U213,can_view_speaker_names,orga/rules.py,14,16,Sai,Có,4,U213-WB-02
 U214,QuestionView.order_handler,orga/views/cfp.py,262,263,Đúng,Có,1,U214-WB-03
-U214,QuestionView.order_handler,orga/views/cfp.py,262,264,Sai,Có,4,"U214-WB-01, U214-WB-05, U214-WB-02, U214-WB-04"
+U214,QuestionView.order_handler,orga/views/cfp.py,262,264,Sai,Có,4,"U214-WB-01, U214-WB-04, U214-WB-05, U214-WB-02"
 U214,QuestionView.order_handler,orga/views/cfp.py,265,266,Đúng,Có,1,U214-WB-02
-U214,QuestionView.order_handler,orga/views/cfp.py,265,267,Sai,Có,3,"U214-WB-01, U214-WB-05, U214-WB-04"
+U214,QuestionView.order_handler,orga/views/cfp.py,265,267,Sai,Có,3,"U214-WB-01, U214-WB-04, U214-WB-05"
 U214,QuestionView.order_handler,orga/views/cfp.py,267,268,Đúng,Có,2,"U214-WB-01, U214-WB-04"
 U214,QuestionView.order_handler,orga/views/cfp.py,267,277,Sai,Có,1,U214-WB-05
 U214,QuestionView.order_handler,orga/views/cfp.py,269,270,Đúng,Có,1,U214-WB-01
 U214,QuestionView.order_handler,orga/views/cfp.py,269,271,Sai,Có,1,U214-WB-04
 U215,ReviewSubmission.form_valid,orga/views/review.py,680,681,Đúng,Có,1,U215-WB-02
-U215,ReviewSubmission.form_valid,orga/views/review.py,680,683,Sai,Có,3,"U215-WB-01, U215-WB-04, U215-WB-03"
+U215,ReviewSubmission.form_valid,orga/views/review.py,680,683,Sai,Có,3,"U215-WB-01, U215-WB-03, U215-WB-04"
 U215,ReviewSubmission.form_valid,orga/views/review.py,683,684,Đúng,Có,1,U215-WB-03
 U215,ReviewSubmission.form_valid,orga/views/review.py,683,686,Sai,Có,2,"U215-WB-01, U215-WB-04"
 U215,ReviewSubmission.form_valid,orga/views/review.py,689,690,Đúng,Có,1,U215-WB-04
 U215,ReviewSubmission.form_valid,orga/views/review.py,689,691,Sai,Có,1,U215-WB-01
 U216,ReviewSubmission.post,orga/views/review.py,695,696,Đúng,Có,1,U216-WB-02
-U216,ReviewSubmission.post,orga/views/review.py,695,700,Sai,Có,2,"U216-WB-01, U216-WB-03"
+U216,ReviewSubmission.post,orga/views/review.py,695,700,Sai,Có,2,"U216-WB-03, U216-WB-01"
 U216,ReviewSubmission.post,orga/views/review.py,700,701,Đúng,Có,1,U216-WB-03
 U216,ReviewSubmission.post,orga/views/review.py,700,706,Sai,Có,1,U216-WB-01
 U218,SubmissionContent._formset,orga/views/submission.py,577,578,Đúng,Có,1,U218-WB-01
@@ -2294,11 +2294,11 @@ U221,ReviewForm.clean,submission/interfaces/forms/review.py,335,337,Sai,Có,1,U2
 U221,ReviewForm.clean,submission/interfaces/forms/review.py,337,332,Sai,Có,1,U221-WB-01
 U221,ReviewForm.clean,submission/interfaces/forms/review.py,337,338,Đúng,Có,1,U221-WB-01
 U222,validate_resource_link_xor_file,submission/validators/resource.py,9,10,Đúng,Có,1,U222-WB-02
-U222,validate_resource_link_xor_file,submission/validators/resource.py,9,13,Sai,Có,4,"U222-WB-03, U222-WB-01"
+U222,validate_resource_link_xor_file,submission/validators/resource.py,9,13,Sai,Có,4,"U222-WB-01, U222-WB-03"
 U222,validate_resource_link_xor_file,submission/validators/resource.py,13,14,Đúng,Có,2,U222-WB-01
 U222,validate_resource_link_xor_file,submission/validators/resource.py,13,thoát hàm,Sai,Có,2,U222-WB-03
 U223,validate_unique_track_name,submission/validators/track.py,14,15,Đúng,Có,1,U223-WB-03
-U223,validate_unique_track_name,submission/validators/track.py,14,16,Sai,Có,2,"U223-WB-02, U223-WB-01"
+U223,validate_unique_track_name,submission/validators/track.py,14,16,Sai,Có,2,"U223-WB-01, U223-WB-02"
 U223,validate_unique_track_name,submission/validators/track.py,18,19,Đúng,Có,1,U223-WB-02
 U223,validate_unique_track_name,submission/validators/track.py,18,thoát hàm,Sai,Có,1,U223-WB-01
 U225,ScheduleMixin.get_object,agenda/views/schedule.py,61,62,Đúng,Có,1,U225-WB-01
@@ -2307,14 +2307,14 @@ U225,ScheduleMixin.get_object,agenda/views/schedule.py,69,71,Đúng,Có,1,U225-W
 U225,ScheduleMixin.get_object,agenda/views/schedule.py,69,72,Sai,Có,1,U225-WB-02
 U226,TiebreakerOrderingFilter.get_ordering,api/filters/ordering.py,14,17,Đúng,Có,2,U226-WB-01
 U226,TiebreakerOrderingFilter.get_ordering,api/filters/ordering.py,14,18,Sai,Có,3,U226-WB-02
-U227,InfoStep.get_form_initial,cfp/flow/steps.py,67,68,lặp,Có,2,"U227-WB-01, U227-WB-02"
-U227,InfoStep.get_form_initial,cfp/flow/steps.py,67,75,thoát vòng lặp,Có,2,"U227-WB-01, U227-WB-02"
+U227,InfoStep.get_form_initial,cfp/flow/steps.py,67,68,lặp,Có,2,"U227-WB-02, U227-WB-01"
+U227,InfoStep.get_form_initial,cfp/flow/steps.py,67,75,thoát vòng lặp,Có,2,"U227-WB-02, U227-WB-01"
 U227,InfoStep.get_form_initial,cfp/flow/steps.py,69,67,Sai,Có,1,U227-WB-01
-U227,InfoStep.get_form_initial,cfp/flow/steps.py,69,70,Đúng,Có,2,"U227-WB-01, U227-WB-02"
+U227,InfoStep.get_form_initial,cfp/flow/steps.py,69,70,Đúng,Có,2,"U227-WB-02, U227-WB-01"
 U227,InfoStep.get_form_initial,cfp/flow/steps.py,73,67,Sai,Có,1,U227-WB-01
 U227,InfoStep.get_form_initial,cfp/flow/steps.py,73,74,Đúng,Có,1,U227-WB-02
 U228,AvailabilitiesField._parse_availabilities_json,common/forms/fields.py,583,584,Đúng,Có,1,U228-WB-02
-U228,AvailabilitiesField._parse_availabilities_json,common/forms/fields.py,583,589,Sai,Có,2,"U228-WB-01, U228-WB-03"
+U228,AvailabilitiesField._parse_availabilities_json,common/forms/fields.py,583,589,Sai,Có,2,"U228-WB-03, U228-WB-01"
 U228,AvailabilitiesField._parse_availabilities_json,common/forms/fields.py,590,591,Đúng,Có,1,U228-WB-01
 U228,AvailabilitiesField._parse_availabilities_json,common/forms/fields.py,590,598,Sai,Có,1,U228-WB-03
 U229,JsonSubfieldMixin._apply_json_subfields,common/forms/mixins.py,60,61,lặp,Có,1,U229-WB-01
@@ -2340,9 +2340,9 @@ U235,task_generate_thumbnails,common/tasks.py,42,44,Sai,Có,1,U235-WB-01
 U235,task_generate_thumbnails,common/tasks.py,44,45,lặp,Có,1,U235-WB-01
 U235,task_generate_thumbnails,common/tasks.py,44,thoát hàm,thoát vòng lặp,Có,1,U235-WB-01
 U236,times,common/templatetags/times.py,13,14,Đúng,Có,1,U236-WB-04
-U236,times,common/templatetags/times.py,13,15,Sai,Có,6,"U236-WB-03, U236-WB-01, U236-WB-02"
+U236,times,common/templatetags/times.py,13,15,Sai,Có,6,"U236-WB-02, U236-WB-01, U236-WB-03"
 U236,times,common/templatetags/times.py,16,17,Đúng,Có,2,U236-WB-02
-U236,times,common/templatetags/times.py,16,18,Sai,Có,4,"U236-WB-03, U236-WB-01"
+U236,times,common/templatetags/times.py,16,18,Sai,Có,4,"U236-WB-01, U236-WB-03"
 U236,times,common/templatetags/times.py,18,19,Đúng,Có,2,U236-WB-03
 U236,times,common/templatetags/times.py,18,20,Sai,Có,2,U236-WB-01
 U237,detect_markdown,common/text/diff.py,33,34,Đúng,Có,3,U237-WB-01
@@ -2370,7 +2370,7 @@ U242,_validate_safe_extra_context,mail/domain/context.py,128,131,Đúng,Có,3,U2
 U243,mail_backend_for_event,mail/domain/smtp.py,46,47,Đúng,Có,2,U243-WB-01
 U243,mail_backend_for_event,mail/domain/smtp.py,46,57,Sai,Có,1,U243-WB-02
 U244,MailTemplateForm.__init__,mail/interfaces/forms/template.py,21,22,Đúng,Có,1,U244-WB-02
-U244,MailTemplateForm.__init__,mail/interfaces/forms/template.py,21,23,Sai,Có,2,"U244-WB-01, U244-WB-03"
+U244,MailTemplateForm.__init__,mail/interfaces/forms/template.py,21,23,Sai,Có,2,"U244-WB-03, U244-WB-01"
 U244,MailTemplateForm.__init__,mail/interfaces/forms/template.py,26,27,Đúng,Có,1,U244-WB-03
 U244,MailTemplateForm.__init__,mail/interfaces/forms/template.py,26,28,Sai,Có,1,U244-WB-01
 U245,task_create_mails_for_template,mail/tasks.py,166,167,Đúng,Có,1,U245-WB-01
@@ -2396,9 +2396,9 @@ U250,Anonymise.form_valid,orga/views/submission.py,895,897,Sai,Có,1,U250-WB-01
 U251,is_only_reviewer,person/rules.py,32,33,Đúng,Có,3,U251-WB-01
 U251,is_only_reviewer,person/rules.py,32,34,Sai,Có,3,U251-WB-02
 U252,is_deletable_speaker_profile,person/rules.py,48,49,Đúng,Có,1,U252-WB-02
-U252,is_deletable_speaker_profile,person/rules.py,48,50,Sai,Có,5,"U252-WB-04, U252-WB-01, U252-WB-03"
+U252,is_deletable_speaker_profile,person/rules.py,48,50,Sai,Có,5,"U252-WB-01, U252-WB-04, U252-WB-03"
 U252,is_deletable_speaker_profile,person/rules.py,50,51,Đúng,Có,1,U252-WB-03
-U252,is_deletable_speaker_profile,person/rules.py,50,52,Sai,Có,4,"U252-WB-04, U252-WB-01"
+U252,is_deletable_speaker_profile,person/rules.py,50,52,Sai,Có,4,"U252-WB-01, U252-WB-04"
 U252,is_deletable_speaker_profile,person/rules.py,53,54,Đúng,Có,2,U252-WB-04
 U252,is_deletable_speaker_profile,person/rules.py,53,55,Sai,Có,2,U252-WB-01
 U253,Availability.union,schedule/models/availability.py,148,149,Đúng,Có,1,U253-WB-02
@@ -2430,7 +2430,7 @@ U260,QuestionViewSet.icon,api/views/question.py,143,146,Sai,Có,1,U260-WB-02
 U261,RoomViewSet.get_unversioned_serializer_class,api/views/room.py,63,64,Đúng,Có,2,U261-WB-02
 U261,RoomViewSet.get_unversioned_serializer_class,api/views/room.py,63,65,Sai,Có,1,U261-WB-01
 U264,SubmissionConfirmView.dispatch,cfp/views/user.py,337,338,Đúng,Có,1,U264-WB-02
-U264,SubmissionConfirmView.dispatch,cfp/views/user.py,337,339,Sai,Có,2,"U264-WB-01, U264-WB-03"
+U264,SubmissionConfirmView.dispatch,cfp/views/user.py,337,339,Sai,Có,2,"U264-WB-03, U264-WB-01"
 U264,SubmissionConfirmView.dispatch,cfp/views/user.py,339,342,Đúng,Có,1,U264-WB-03
 U264,SubmissionConfirmView.dispatch,cfp/views/user.py,339,343,Sai,Có,1,U264-WB-01
 U266,check_admin_email,common/checks.py,104,105,Đúng,Có,1,U266-WB-02
@@ -2466,7 +2466,7 @@ U279,ActionConfirmMixin.get_context_data,common/views/mixins.py,451,454,thoát v
 U280,LargeResultSetPaginator.page,common/views/pagination.py,60,61,Đúng,Có,1,U280-WB-02
 U280,LargeResultSetPaginator.page,common/views/pagination.py,60,62,Sai,Có,1,U280-WB-01
 U281,_is_samesite_referer,common/views/redirect.py,19,20,Đúng,Có,1,U281-WB-02
-U281,_is_samesite_referer,common/views/redirect.py,19,22,Sai,Có,5,"U281-WB-01, U281-WB-03"
+U281,_is_samesite_referer,common/views/redirect.py,19,22,Sai,Có,5,"U281-WB-03, U281-WB-01"
 U281,_is_samesite_referer,common/views/redirect.py,25,26,Đúng,Có,2,U281-WB-01
 U281,_is_samesite_referer,common/views/redirect.py,25,28,Sai,Có,3,U281-WB-03
 U282,EventWizardOrganiserForm.submitted_organiser,event/interfaces/forms/event.py,505,506,Đúng,Có,1,U282-WB-01
@@ -2480,7 +2480,7 @@ U287,TestMailView.post,orga/views/admin.py,70,80,Sai,Có,2,U287-WB-01
 U288,VerifyView.get_success_url,orga/views/auth.py,85,86,Đúng,Có,1,U288-WB-02
 U288,VerifyView.get_success_url,orga/views/auth.py,85,87,Sai,Có,1,U288-WB-01
 U289,QuestionView.get_generic_title,orga/views/cfp.py,280,281,Đúng,Có,1,U289-WB-03
-U289,QuestionView.get_generic_title,orga/views/cfp.py,280,285,Sai,Có,2,"U289-WB-02, U289-WB-01"
+U289,QuestionView.get_generic_title,orga/views/cfp.py,280,285,Sai,Có,2,"U289-WB-01, U289-WB-02"
 U289,QuestionView.get_generic_title,orga/views/cfp.py,285,286,Đúng,Có,1,U289-WB-01
 U289,QuestionView.get_generic_title,orga/views/cfp.py,285,287,Sai,Có,1,U289-WB-02
 U290,TeamMemberDelete.post,orga/views/organiser.py,302,303,lặp,Có,1,U290-WB-01
@@ -2624,7 +2624,7 @@ U392,propagate_default_duration,submission/domain/submission_type.py,10,thoát h
 U397,SubmissionType.default_duration_display,submission/models/type.py,88,89,Đúng,Có,1,U397-WB-01
 U397,SubmissionType.default_duration_display,submission/models/type.py,88,90,Sai,Có,1,U397-WB-02
 U398,reviewer_can_create_tags,submission/rules.py,17,18,Đúng,Có,1,U398-WB-02
-U398,reviewer_can_create_tags,submission/rules.py,17,19,Sai,Có,2,"U398-WB-01, U398-WB-03"
+U398,reviewer_can_create_tags,submission/rules.py,17,19,Sai,Có,2,"U398-WB-03, U398-WB-01"
 U398,reviewer_can_create_tags,submission/rules.py,19,20,Đúng,Có,1,U398-WB-01
 U398,reviewer_can_create_tags,submission/rules.py,19,21,Sai,Có,1,U398-WB-03
 U399,can_be_removed,submission/rules.py,86,87,Đúng,Có,1,U399-WB-02

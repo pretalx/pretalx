@@ -8,15 +8,15 @@ created: 4/4 workers
 4 workers [717 items]
 
 ........................................................................ [ 10%]
-......................................................................x. [ 20%]
-.........x...........x............................x..............x...... [ 30%]
-.................xx....x................................................ [ 40%]
+........................................................................ [ 20%]
+...x.........x.............x.......................x...............x.... [ 30%]
+.................xxx.................................................... [ 40%]
 ........................................................................ [ 50%]
-...........................x............................................ [ 60%]
-.............x.........x................................................ [ 70%]
-........................................................................ [ 80%]
-..............................x.....................................xx.. [ 90%]
-...............................................x....x..............x.    [100%]
+........................x............................................... [ 60%]
+.............x...x.................................x.................... [ 70%]
+.........x.............................................................. [ 80%]
+........................................................................ [ 90%]
+xx.............................................x..................x..    [100%]
 ============================== warnings summary ===============================
 ..\src\pretalx\orga\views\admin.py:66
 ..\src\pretalx\orga\views\admin.py:66
@@ -32,16 +32,16 @@ XFAIL Unit/bo_test_bien/test_U014_ScheduleData_data.py::test_schedule_data_day_a
 XFAIL Unit/bo_test_bien/test_U014_ScheduleData_data.py::test_schedule_data_day_assignment[U014-BB-14] - NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau
 XFAIL Unit/bo_test_bien/test_U065_EventDashboardView_get_context_data.py::test_U065_BB_13 - NGHI LỖI: số ít/nhiều theo talk_count chứ không theo large
 XFAIL Unit/bo_test_bien/test_U015_nav_typeahead.py::test_U015_BB_12 - NGHI LỖI: page<1 không được kiểm tra -> slicing âm
+XFAIL Unit/bo_test_bien/test_U048_build_changelog.py::test_U048_BB_13 - NGHI LỖI: limit=0 bị coi như không giới hạn
 XFAIL Unit/bo_test_bien/test_U015_nav_typeahead.py::test_pagination_more[U015-BB-13] - NGHI LỖI: off-by-one total >= 20
 XFAIL Unit/bo_test_bien/test_U184_TableExportForm__get_ordering.py::test_U184_BB_12 - NGHI LỖI: không giới hạn MAX_SORT_LEVELS khi không có saved ordering
-XFAIL Unit/bo_test_bien/test_U048_build_changelog.py::test_U048_BB_13 - NGHI LỖI: limit=0 bị coi như không giới hạn
 XFAIL Unit/bo_test_bien/test_U010_change_row.py::test_U010_BB_09 - NGHI LỖI: change_row IndexError khi old/new đều là dict rỗng
 XFAIL Unit/bo_test_bien/test_U143_CfPEditorMixin__get_ordered_field_keys.py::test_ordered_field_keys[U143-BB-07] - NGHI LỖI: thứ tự field bắt buộc bị đảo do insert(0)
 XFAIL Unit/bo_test_bien/test_U147_get_option_count_help_text.py::test_U147_BB_07 - NGHI LỖI: không kiểm tra min>max
 XFAIL Unit/bo_test_bien/test_U075_log_initial.py::test_U075_BB_08 - NGHI LỖI: hình logo cao 7 dòng nhưng chỉ có 6 dòng thông tin, dòng cuối hình bị cắt
-XFAIL Unit/bo_test_bien/test_U309_Submission_integer_uuid.py::test_U309_BB_10 - NGHI LỖI: vượt giới hạn int32 Engelsystem
-XFAIL Unit/bo_test_bien/test_U309_Submission_integer_uuid.py::test_U309_BB_07 - NGHI LỖI: không duy nhất với code rỗng/khác độ dài
-XFAIL Unit/bo_test_bien/test_U034_etag_cache_page.py::test_etag_cache_page_timeout_boundaries[U034-BB-10] - NGHI LỖI: cache_page(server_timeout) đặt max-age=1 trước, patch_response_headers giữ giá trị nhỏ hơn nên client nhận max-age=1 thay vì timeout=60 như docstring mô tả
 XFAIL Unit/bo_test_bien/test_U087_check_system_email.py::test_U087_BB_11 - NGHI LỖI: không kiểm tra miền cổng 1..65535
+XFAIL Unit/bo_test_bien/test_U309_Submission_integer_uuid.py::test_U309_BB_07 - NGHI LỖI: không duy nhất với code rỗng/khác độ dài
+XFAIL Unit/bo_test_bien/test_U309_Submission_integer_uuid.py::test_U309_BB_10 - NGHI LỖI: vượt giới hạn int32 Engelsystem
+XFAIL Unit/bo_test_bien/test_U034_etag_cache_page.py::test_etag_cache_page_timeout_boundaries[U034-BB-10] - NGHI LỖI: cache_page(server_timeout) đặt max-age=1 trước, patch_response_headers giữ giá trị nhỏ hơn nên client nhận max-age=1 thay vì timeout=60 như docstring mô tả
 XFAIL Unit/bo_test_bien/test_U092_PretalxTable__merge_ordering.py::test_U092_BB_11 - NGHI LỖI: nhánh saved rỗng không áp MAX_SORT_LEVELS
-================ 700 passed, 17 xfailed, 4 warnings in 20.75s =================
+================ 700 passed, 17 xfailed, 4 warnings in 15.73s =================

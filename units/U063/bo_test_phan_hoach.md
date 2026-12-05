@@ -7,9 +7,9 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| result.ready() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
-| result.successful() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
-| result.result (id CachedFile) | P1: UUID của CachedFile có file & đúng session | P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session | không có biên số – chỉ phân hoạch |
+| Input [self, request, async_id] → result.ready() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
+| Input [self, request, async_id] → result.successful() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
+| Input [self, request, async_id] → result.result (id CachedFile) | P1: UUID của CachedFile có file & đúng session | P2: None/rỗng; P3: chuỗi không phải UUID; P4: CachedFile không có file; P5: sai session | không có biên số – chỉ phân hoạch |
 | Header HX-Request | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

@@ -57,8 +57,8 @@
     "c2_branches_covered": 0,
     "c2_branches_total": 0,
     "c2_percent": "N/A",
-    "na_conditions": "29/30",
-    "wb_test_cases_selected": 1,
+    "na_conditions": "30/30",
+    "wb_test_cases_selected": 2,
     "chay_test_ps1": "reports/whitebox/units/U043_FrabJsonExporter._get_data/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U043_FrabJsonExporter._get_data/README.md"
   }

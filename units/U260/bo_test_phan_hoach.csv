@@ -1,8 +1,8 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
-QuestionViewSet.icon,src/pretalx/api/views/question.py,question.show_icon,P1: True,P2: False,không có biên số – chỉ phân hoạch
-QuestionViewSet.icon,src/pretalx/api/views/question.py,question.icon,"P1: khóa có trong PLATFORM_ICONS ('github','bsky',...)",P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS,không có biên số – chỉ phân hoạch
-QuestionViewSet.icon,src/pretalx/api/views/question.py,question (get_object),P1: tồn tại và user được xem,P2: không tồn tại/không được xem,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,"Input [self, request] → question.show_icon",P1: True,P2: False,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,"Input [self, request] → question.icon","P1: khóa có trong PLATFORM_ICONS ('github','bsky',...)",P2: None/''; P3: chuỗi không có trong PLATFORM_ICONS,không có biên số – chỉ phân hoạch
+QuestionViewSet.icon,src/pretalx/api/views/question.py,"Input [self, request] → question (get_object)",P1: tồn tại và user được xem,P2: không tồn tại/không được xem,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

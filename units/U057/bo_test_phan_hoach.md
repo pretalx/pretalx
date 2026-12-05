@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| diff = len(old_filtered) - len(new_filtered) | P1: >0 (canceled); P2: =0 (chỉ moved); P3: <0 (new) |  | diff: -2, -1, 0, 1, 2 |
+| old_slots & new_slots (chênh lệch số slot hợp lệ) | P1: >0 (canceled); P2: =0 (chỉ moved); P3: <0 (new) |  | diff: -2, -1, 0, 1, 2 |
 | chữ ký (room_id, start) trùng giữa cũ/mới | P1: trùng (bị loại khỏi so sánh); P2: khác |  | không có biên số – chỉ phân hoạch |
 | slot của submission khác trong old/new_slots | P1: bị bỏ qua |  | không có biên số – chỉ phân hoạch |
 

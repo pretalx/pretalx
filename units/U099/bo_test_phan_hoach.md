@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | tag_form (tags, action) | F1: tags ⊆ event.tags, action ∈ {add, remove} | F2: tags rỗng/thiếu; F3: action ngoài choices (vd 'toggle') | không có biên số – chỉ phân hoạch |
-| action | A1: 'add'; A2: 'remove' | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → action | A1: 'add'; A2: 'remove' | - | không có biên số – chỉ phân hoạch |
 | khoá s-<code> với value=='on' | K1: có ≥1 | K2: không có (hoặc value khác 'on') | số code chọn: 0, 1, 2 |
 | số submission khớp code trong queryset (count) | N1: >=1 | N0: 0 | 0, 1, 2 |
 | next url (get_next_url) | X1: có next hợp lệ → redirect; X2: không có → render lại | - | không có biên số – chỉ phân hoạch |

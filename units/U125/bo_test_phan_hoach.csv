@@ -1,7 +1,7 @@
 ﻿=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
 Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
 ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,score cũ có field thay đổi (changed_data chứa _<id>),P1: có thay đổi; P2: không đổi,-,không có biên số – chỉ phân hoạch
-ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,value của score cũ,P1: số (kể cả 0); P2: None hoặc '' (xóa),-,"value: None, 0, 1"
+ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,Input [self] → value của score cũ,P1: số (kể cả 0); P2: None hoặc '' (xóa),-,"value: None, 0, 1"
 ReviewScoreCategoryForm.save,src/pretalx/submission/interfaces/forms/review.py,score mới (new_label_ids),P1: value không None và label; P2: thiếu label; P3: value None,-,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===

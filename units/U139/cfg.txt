@@ -10,10 +10,10 @@ Lý do không có nhánh: cấu hình coverage của dự án loại trừ các 
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `action == "list"` (L630) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
-| 2 | `action == "create"` (L632) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
-| 3 | `action == "detail"` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
-| 4 | `action == "update"` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 1 | `action == "list"` (L630) | if | Đúng: U139-WB-01 | Sai: U139-WB-02, U139-WB-01 |
+| 2 | `action == "create"` (L632) | if | Đúng: U139-WB-01 | Sai: U139-WB-02, U139-WB-01 |
+| 3 | `action == "detail"` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-02, U139-WB-01 |
+| 4 | `action == "update"` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-02, U139-WB-01 |
 | 5 | `cls.detail_is_update` (L635) | if | Đúng: U139-WB-01 | Sai: U139-WB-01 |
-| 6 | `action == "update"` (L637) | if | Đúng: U139-WB-01 | Sai: U139-WB-01, U139-WB-02 |
+| 6 | `action == "update"` (L637) | if | Đúng: U139-WB-01 | Sai: U139-WB-02, U139-WB-01 |
 | 7 | `action == "delete"` (L639) | if | Đúng: U139-WB-01 | Sai: U139-WB-02 |

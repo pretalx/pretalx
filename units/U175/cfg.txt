@@ -11,9 +11,9 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `slot.start` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-04, U175-WB-05, U175-WB-02 | Sai: U175-WB-03 |
-| 2 | `slot.local_end` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-05, U175-WB-02 | Sai: U175-WB-04 |
-| 3 | `slot.room` (L27) | if | Đúng: U175-WB-06, U175-WB-01, U175-WB-02 | Sai: U175-WB-05 |
-| 4 | `slot.submission` (L27) | if | Đúng: U175-WB-01, U175-WB-02 | Sai: U175-WB-06 |
+| 1 | `slot.start` (L27) | if | Đúng: U175-WB-05, U175-WB-04, U175-WB-02, U175-WB-06, U175-WB-01 | Sai: U175-WB-03 |
+| 2 | `slot.local_end` (L27) | if | Đúng: U175-WB-05, U175-WB-02, U175-WB-06, U175-WB-01 | Sai: U175-WB-04 |
+| 3 | `slot.room` (L27) | if | Đúng: U175-WB-02, U175-WB-06, U175-WB-01 | Sai: U175-WB-05 |
+| 4 | `slot.submission` (L27) | if | Đúng: U175-WB-02, U175-WB-01 | Sai: U175-WB-06 |
 | 5 | `creation_time` (L31) | toán hạng or | Đúng: U175-WB-02 | Sai: U175-WB-01 |
 | 6 | `netloc` (L32) | toán hạng or | Đúng: U175-WB-02 | Sai: U175-WB-01 |

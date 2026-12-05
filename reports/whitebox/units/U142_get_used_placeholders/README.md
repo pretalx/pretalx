@@ -76,11 +76,11 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L373→L374 (Đúng) | U142-WB-02 |
-| 2 | L373→L375 (Sai) | U142-WB-01, U142-WB-03 |
+| 2 | L373→L375 (Sai) | U142-WB-03, U142-WB-01 |
 | 3 | L375→L376 (Đúng) | U142-WB-01 |
-| 4 | L375→L377 (Sai) | U142-WB-01, U142-WB-03 |
+| 4 | L375→L377 (Sai) | U142-WB-03, U142-WB-01 |
 | 5 | L377→L378 (Đúng) | U142-WB-01 |
-| 6 | L377→L379 (Sai) | U142-WB-01, U142-WB-03 |
+| 6 | L377→L379 (Sai) | U142-WB-03, U142-WB-01 |
 | 7 | L379→L380 (Đúng) | U142-WB-01 |
 | 8 | L379→L384 (Sai) | U142-WB-03 |
 | 9 | L381→L382 (lặp) | U142-WB-01 |
@@ -90,7 +90,7 @@ flowchart TD
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
-| U142-WB-01 | text=namespace(data={'en': 'Hi {a}', 'de': 'Hallo {b}'}) | expected={'b', 'a'} ¦ assert get_used_placeholders(text) == expected | L373→L375 (Sai); L375→L376 (Đúng); L375→L377 (Sai); L377→L378 (Đúng); L377→L379 (Sai); L379→L380 (Đúng); L381→L382 (lặp); L381→L383 (thoát vòng lặp) | Pass |
+| U142-WB-01 | text=namespace(data={'en': 'Hi {a}', 'de': 'Hallo {b}'}) | expected={'a', 'b'} ¦ assert get_used_placeholders(text) == expected | L373→L375 (Sai); L375→L376 (Đúng); L375→L377 (Sai); L377→L378 (Đúng); L377→L379 (Sai); L379→L380 (Đúng); L381→L382 (lặp); L381→L383 (thoát vòng lặp) | Pass |
 | U142-WB-02 | text='' | expected=set() ¦ assert get_used_placeholders(text) == expected | L373→L374 (Đúng) | Pass |
 | U142-WB-03 | text=12345 | expected=set() ¦ assert get_used_placeholders(text) == expected | L373→L375 (Sai); L375→L377 (Sai); L377→L379 (Sai); L379→L384 (Sai) | Pass |
 

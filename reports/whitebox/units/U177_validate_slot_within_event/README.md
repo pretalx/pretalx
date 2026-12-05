@@ -56,7 +56,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L9→L10 (Đúng) | U177-WB-02 |
-| 2 | L9→L11 (Sai) | U177-WB-04, U177-WB-01, U177-WB-03 |
+| 2 | L9→L11 (Sai) | U177-WB-01, U177-WB-03, U177-WB-04 |
 | 3 | L11→L12 (Đúng) | U177-WB-04 |
 | 4 | L11→L13 (Sai) | U177-WB-01, U177-WB-03 |
 | 5 | L13→L14 (Đúng) | U177-WB-03 |

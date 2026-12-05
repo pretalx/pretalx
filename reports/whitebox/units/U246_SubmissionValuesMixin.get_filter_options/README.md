@@ -55,7 +55,7 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U246-WB-01 | user=None; only_reviewer=False | expected_limit=False ¦ assert options["base"] is True; assert "can_view_speakers" in options; assert options["limit_tracks"] == ["Track A"]; … (+1 assert) | L181→L183 (Sai) | Pass |
-| U246-WB-02 | user=namespace(pk=2, has_perm=<function <lambda> at 0x0000025930B95A80>, get_reviewe…; only_reviewer=True | expected_limit=True ¦ assert options["base"] is True; assert "can_view_speakers" in options; assert options["limit_tracks"] == ["Track A"]; … (+1 assert) | L181→L182 (Đúng) | Pass |
+| U246-WB-02 | user=namespace(pk=2, has_perm=<function <lambda> at 0x00000229EAE0D8A0>, get_reviewe…; only_reviewer=True | expected_limit=True ¦ assert options["base"] is True; assert "can_view_speakers" in options; assert options["limit_tracks"] == ["Track A"]; … (+1 assert) | L181→L182 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 

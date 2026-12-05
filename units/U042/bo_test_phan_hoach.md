@@ -8,10 +8,10 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | key in auto_required | P1: True -> visibility 'required'; P2: False | - | không có biên số – chỉ phân hoạch |
-| visibility (cfp.fields -> default_fields) | P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (+ auto_hidden_reason -> vẫn trả) | P4: 'do_not_ask' không auto_hidden -> None; P5: key không có ở đâu -> 'do_not_ask' | không có biên số – chỉ phân hoạch |
+| Input [self, key, fields_config, step, form, auto_required] → visibility (cfp.fields -> default_fields) | P1: 'required'; P2: 'optional'; P3: 'do_not_ask' (+ auto_hidden_reason -> vẫn trả) | P4: 'do_not_ask' không auto_hidden -> None; P5: key không có ở đâu -> 'do_not_ask' | không có biên số – chỉ phân hoạch |
 | custom label/help_text | P1: dict i18n -> LazyI18nString; P2: chuỗi có nội dung; P3: rỗng -> dùng get_field_label | - | không có biên số – chỉ phân hoạch |
 | form | P1: form có key -> form_field gán label/help; P2: key không có trong form; P3: form None | - | không có biên số – chỉ phân hoạch |
-| field_settings min_length/max_length/max | P1: có giá trị -> truyền qua; P2: thiếu -> None | - | không có biên số – chỉ phân hoạch |
+| Input [self, key, fields_config, step, form, auto_required] → field_settings min_length/max_length/max | P1: có giá trị -> truyền qua; P2: thiếu -> None | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

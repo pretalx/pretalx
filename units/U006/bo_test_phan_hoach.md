@@ -7,7 +7,7 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| event / user (has_user) | P1: event + user đã lưu -> has_user True | P2: event None; P3: user None; P4: user.pk None -> has_user False | không có biên số – chỉ phân hoạch |
+| Input [self, can_see_all_reviews, is_reviewer, can_view_speakers, can_accept_submissions, independent_categories, aggregate_method, request_user] → event / user (has_user) | P1: event + user đã lưu -> has_user True | P2: event None; P3: user None; P4: user.pk None -> has_user False | không có biên số – chỉ phân hoạch |
 | aggregate_method | P1: None -> event.review_settings['aggregate_method'] (hoặc 'mean' nếu không có event); P2: 'median'; P3: 'mean' | P4: giá trị khác ('foo') -> xử lý như mean | không có biên số – chỉ phân hoạch |
 | can_see_all_reviews | P1: None -> get_can_see_all_reviews; P2: True; P3: False | - | không có biên số – chỉ phân hoạch |
 | is_reviewer | P1: None -> có quyền submission.create_review HOẶC đã có Review trong event; P2: True; P3: False | - | không có biên số – chỉ phân hoạch |

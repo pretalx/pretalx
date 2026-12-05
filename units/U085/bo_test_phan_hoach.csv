@@ -4,7 +4,7 @@ widget_data,src/pretalx/agenda/views/widget.py,request.method,P1: OPTIONS; P2: G
 widget_data,src/pretalx/agenda/views/widget.py,quyền schedule.view_widget_schedule,P1: có,P2: không → Http404,không có biên số – chỉ phân hoạch
 widget_data,src/pretalx/agenda/views/widget.py,version (tham số hoặc ?v=),P1: rỗng; P2: 'wip'; P3: version tồn tại; P4: version không tồn tại,-,không có biên số – chỉ phân hoạch
 widget_data,src/pretalx/agenda/views/widget.py,quyền schedule.orga_view_schedule (khi wip),P1: có,P2: không → Http404,không có biên số – chỉ phân hoạch
-widget_data,src/pretalx/agenda/views/widget.py,schedule cuối cùng,P1: có,P2: None → Http404,không có biên số – chỉ phân hoạch
+widget_data,src/pretalx/agenda/views/widget.py,"Input [request, event, version] → schedule cuối cùng",P1: có,P2: None → Http404,không có biên số – chỉ phân hoạch
 
 === PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
 Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result

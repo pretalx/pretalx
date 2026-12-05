@@ -8,9 +8,9 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | skip_logging | P1: False; P2: True | - | không có biên số – chỉ phân hoạch |
-| _has_super (lớp cha có form_valid) | P1: có; P2: không -> _save_form | - | không có biên số – chỉ phân hoạch |
+| Input [self, form, skip_logging] → _has_super (lớp cha có form_valid) | P1: có; P2: không -> _save_form | - | không có biên số – chỉ phân hoạch |
 | self.object | P1: None; P2: đã tồn tại, có get_instance_data, _state.adding=False; P3: _state.adding=True; P4: không có get_instance_data | - | không có biên số – chỉ phân hoạch |
-| action / permission_action | P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message | - | không có biên số – chỉ phân hoạch |
+| Input [self, form, skip_logging] → action / permission_action | P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message | - | không có biên số – chỉ phân hoạch |
 | form.has_changed() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
 | object.log_action | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 

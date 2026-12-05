@@ -7,8 +7,8 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| event.active_review_phase | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
-| phase.can_tag_submissions | P1: 'create_tags'; P2: 'use_tags' / 'never' | - | không có biên số – chỉ phân hoạch |
+| Input [user, obj] → event.active_review_phase | P1: None; P2: có | - | không có biên số – chỉ phân hoạch |
+| Input [user, obj] → phase.can_tag_submissions | P1: 'create_tags'; P2: 'use_tags' / 'never' | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch
 

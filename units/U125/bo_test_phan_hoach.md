@@ -8,7 +8,7 @@
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
 | score cũ có field thay đổi (changed_data chứa _<id>) | P1: có thay đổi; P2: không đổi | - | không có biên số – chỉ phân hoạch |
-| value của score cũ | P1: số (kể cả 0); P2: None hoặc '' (xóa) | - | value: None, 0, 1 |
+| Input [self] → value của score cũ | P1: số (kể cả 0); P2: None hoặc '' (xóa) | - | value: None, 0, 1 |
 | score mới (new_label_ids) | P1: value không None và label; P2: thiếu label; P3: value None | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

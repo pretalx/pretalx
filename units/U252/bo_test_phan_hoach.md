@@ -9,7 +9,7 @@
 |---|---|---|---|
 | obj | P1: SpeakerProfile | P2: kiểu khác (User/None) | không có biên số – chỉ phân hoạch |
 | obj.is_managed (user_id None) | P1: True | P2: False | không có biên số – chỉ phân hoạch |
-| submission_count (annotate) | P1: 0; P2: >0; P3: không annotate → query | - | 0, 1 |
+| Input [user, obj] → submission_count (annotate) | P1: 0; P2: >0; P3: không annotate → query | - | 0, 1 |
 
 ## 2. Bảng Test Case Phân hoạch
 

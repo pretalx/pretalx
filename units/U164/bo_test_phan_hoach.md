@@ -7,9 +7,9 @@
 
 | Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
 |---|---|---|---|
-| result.ready() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
-| result.successful() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
-| result.state & result.info | P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING) | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → result.ready() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → result.successful() | P1: True; P2: False | - | không có biên số – chỉ phân hoạch |
+| Input [self, request] → result.state & result.info | P1: 'PROGRESS' & dict; P2: 'PROGRESS' & không phải dict; P3: state khác (PENDING) | - | không có biên số – chỉ phân hoạch |
 | Header HX-Request | P1: có; P2: không | - | không có biên số – chỉ phân hoạch |
 
 ## 2. Bảng Test Case Phân hoạch

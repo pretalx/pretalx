@@ -296,6 +296,13 @@ def split_whitebox(units: list[wb_units.Unit]) -> int:
 
 
 def main() -> int:
+    if not BB_ROOT.is_dir() or not WB_ROOT.is_dir():
+        print(
+            "Bộ test đã được tách sẵn thành 3 thư mục "
+            "(bo_test_phan_hoach, bo_test_bien, bo_test_c2). "
+            "Script này chỉ dùng một lần khi tách từ cấu trúc cũ (commit 9842ed41e)."
+        )
+        return 0
     units = wb_units.load_units()
     tc_map = _load_bb_tech_map()
     bb_counts = split_blackbox(units, tc_map)

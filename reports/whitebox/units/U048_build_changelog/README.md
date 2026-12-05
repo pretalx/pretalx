@@ -122,17 +122,17 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L16→L17 (Đúng) | U048-WB-03 |
-| 2 | L16→L18 (Sai) | U048-WB-01, U048-WB-02 |
+| 2 | L16→L18 (Sai) | U048-WB-02, U048-WB-01 |
 | 3 | L18→L19 (Đúng) | U048-WB-02 |
 | 4 | L18→L21 (Sai) | U048-WB-01 |
-| 5 | L21→L22 (lặp) | U048-WB-01, U048-WB-02 |
-| 6 | L21→L26 (thoát vòng lặp) | U048-WB-01, U048-WB-02 |
+| 5 | L21→L22 (lặp) | U048-WB-02, U048-WB-01 |
+| 6 | L21→L26 (thoát vòng lặp) | U048-WB-02, U048-WB-01 |
 | 7 | L49→L50 (lặp) | U048-WB-01 |
-| 8 | L49→L51 (thoát vòng lặp) | U048-WB-01, U048-WB-02 |
+| 8 | L49→L51 (thoát vòng lặp) | U048-WB-02, U048-WB-01 |
 | 9 | L54→L55 (lặp) | U048-WB-01 |
-| 10 | L54→L59 (thoát vòng lặp) | U048-WB-01, U048-WB-02 |
-| 11 | L59→L60 (lặp) | U048-WB-01, U048-WB-02 |
-| 12 | L59→L62 (thoát vòng lặp) | U048-WB-01, U048-WB-02 |
+| 10 | L54→L59 (thoát vòng lặp) | U048-WB-02, U048-WB-01 |
+| 11 | L59→L60 (lặp) | U048-WB-02, U048-WB-01 |
+| 12 | L59→L62 (thoát vòng lặp) | U048-WB-02, U048-WB-01 |
 
 ## 4. Test case
 
