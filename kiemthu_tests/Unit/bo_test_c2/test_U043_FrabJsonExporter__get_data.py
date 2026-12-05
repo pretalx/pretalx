@@ -233,3 +233,58 @@ def test_frab_json_exporter_get_data_builds_full_structure(monkeypatch):
     assert t2_json["persons"] == []
     assert t2_json["links"] == []
     assert t2_json["attachments"] == []
+
+
+def test_frab_json_exporter_get_data_hides_avatar_when_request_avatar_disabled(monkeypatch):
+    tz = ZoneInfo("UTC")
+    event = _make_event(tracks=[], request_avatar=False)
+    room = _make_room(room_id=1, name="Main", position=1, description="Hall")
+    speaker = SimpleNamespace(
+        code="SPK1",
+        get_display_name=lambda: "Alice",
+        profile_picture_id=10,
+        profile_picture=SimpleNamespace(
+            get_avatar_url=lambda event: "https://example.com/avatar.png"
+        ),
+        biography="Bio",
+        guid="spk-guid-1",
+        urls=SimpleNamespace(
+            public=SimpleNamespace(full=lambda: "https://example.com/speakers/SPK1/")
+        ),
+    )
+    sub = SimpleNamespace(
+        code="TALK1",
+        id=101,
+        image=None,
+        urls=SimpleNamespace(
+            public=SimpleNamespace(full=lambda: "https://example.com/talk/TALK1/"),
+            feedback=SimpleNamespace(
+                full=lambda: "https://example.com/talk/TALK1/feedback/"
+            ),
+        ),
+        track=None,
+        submission_type=SimpleNamespace(name="Talk"),
+        content_locale="en",
+        abstract="",
+        description="",
+        do_not_record=False,
+        sorted_speakers=[speaker],
+        public_resources=[],
+        title="Talk",
+    )
+    talk = _make_talk(
+        start=dt.datetime(2025, 5, 1, 10, 0, tzinfo=tz),
+        local_end=dt.datetime(2025, 5, 1, 10, 30, tzinfo=tz),
+        room=room,
+        submission=sub,
+        uuid="uuid-1",
+    )
+    monkeypatch.setattr(exporters, "get_base_url", lambda ev: "https://example.com")
+    monkeypatch.setattr(exporters, "get_netloc", lambda ev: "example.com")
+    monkeypatch.setattr(exporters, "rooms_for_schedule", lambda sched: [room])
+
+    schedule = SimpleNamespace(event=event, talks=_DummyTalkQuery([talk]), version="1.2")
+    result = FrabJsonExporter(schedule)._get_data()
+
+    person_json = result["conference"]["days"][0]["rooms"]["Main"][0]["persons"][0]
+    assert person_json["avatar"] is None

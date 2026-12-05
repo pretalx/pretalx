@@ -52,7 +52,7 @@ Lý do không có nhánh: quyết định duy nhất là khớp `except`; covera
 
 | Mã TC | Đầu vào | Kết quả mong đợi | Điều kiện phủ | Thực tế |
 |---|---|---|---|---|
-| U357-WB-01 | bad_file=<_io.StringIO object at 0x0000025930E64640> | ném forms.ValidationError | except (ValueError, UnicodeDecodeError) = khớp | Pass |
+| U357-WB-01 | bad_file=<_io.StringIO object at 0x00000229EB05F1C0> | ném forms.ValidationError | except (ValueError, UnicodeDecodeError) = khớp | Pass |
 
 Test tương ứng (pytest node id):
 

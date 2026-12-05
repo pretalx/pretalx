@@ -71,16 +71,16 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L45→L46 (Đúng) | U151-WB-01, U151-WB-02, U151-WB-03 |
+| 1 | L45→L46 (Đúng) | U151-WB-03, U151-WB-02, U151-WB-01 |
 | 2 | L45→L50 (Sai) | U151-WB-01 |
 | 3 | L46→L47 (Đúng) | U151-WB-02 |
-| 4 | L46→L48 (Sai) | U151-WB-01, U151-WB-03 |
+| 4 | L46→L48 (Sai) | U151-WB-03, U151-WB-01 |
 | 5 | L48→L49 (Đúng) | U151-WB-03 |
 | 6 | L48→L50 (Sai) | U151-WB-01 |
-| 7 | L50→L51 (lặp) | U151-WB-01, U151-WB-02, U151-WB-03 |
-| 8 | L50→thoát hàm (thoát vòng lặp) | U151-WB-01, U151-WB-02, U151-WB-03 |
-| 9 | L52→L53 (Đúng) | U151-WB-01, U151-WB-02 |
-| 10 | L52→L55 (Sai) | U151-WB-02, U151-WB-03 |
+| 7 | L50→L51 (lặp) | U151-WB-03, U151-WB-02, U151-WB-01 |
+| 8 | L50→thoát hàm (thoát vòng lặp) | U151-WB-03, U151-WB-02, U151-WB-01 |
+| 9 | L52→L53 (Đúng) | U151-WB-02, U151-WB-01 |
+| 10 | L52→L55 (Sai) | U151-WB-03, U151-WB-02 |
 
 ## 4. Test case
 

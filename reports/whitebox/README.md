@@ -11,8 +11,8 @@ Phương pháp, công cụ và lệnh đo lại toàn bộ: [HUONG_DAN_HOP_TRANG
 ## Kết quả
 
 - Nhánh C2 đã phủ: **2636/2636 (100.0%)**; 340/340 unit có nhánh được phủ đủ.
-- 60 unit coverage.py không ghi nhận nhánh (C2 = N/A); thay bằng bảng điều kiện, 51/60 unit phủ đủ.
-- Số test case hộp trắng: **991**.
+- 60 unit coverage.py không ghi nhận nhánh (C2 = N/A); thay bằng bảng điều kiện, 53/60 unit phủ đủ.
+- Số test case hộp trắng: **993**.
 
 ## Danh sách unit
 
@@ -60,7 +60,7 @@ Phương pháp, công cụ và lệnh đo lại toàn bộ: [HUONG_DAN_HOP_TRANG
 | [U040](units/U040_SubmitWizard.done/README.md) | `SubmitWizard.done` | `cfp/views/wizard.py:114-161` | 16 | 9 | 16/16 | 5 |
 | [U041](units/U041_ProfilePictureField.clean/README.md) | `ProfilePictureField.clean` | `common/forms/fields.py:291-350` | 16 | 12 | 22/22 | 4 |
 | [U042](units/U042_CfPEditorMixin._build_field_data/README.md) | `CfPEditorMixin._build_field_data` | `orga/views/cfp.py:975-1026` | 16 | 8 | 14/14 | 3 |
-| [U043](units/U043_FrabJsonExporter._get_data/README.md) | `FrabJsonExporter._get_data` | `schedule/interfaces/exporters.py:199-313` | 16 | 1 | N/A (điều kiện 29/30) | 1 |
+| [U043](units/U043_FrabJsonExporter._get_data/README.md) | `FrabJsonExporter._get_data` | `schedule/interfaces/exporters.py:199-313` | 16 | 1 | N/A (điều kiện 30/30) | 2 |
 | [U044](units/U044_ProfilePictureWidget.get_context/README.md) | `ProfilePictureWidget.get_context` | `common/forms/widgets.py:747-786` | 15 | 5 | 8/8 | 1 |
 | [U045](units/U045_activitylog_object_parts/README.md) | `activitylog_object_parts` | `common/log.py:504-560` | 15 | 14 | 26/26 | 1 |
 | [U046](units/U046_Command.handle/README.md) | `Command.handle` | `common/management/commands/shell.py:59-141` | 15 | 11 | 18/18 | 6 |
@@ -386,7 +386,7 @@ Phương pháp, công cụ và lệnh đo lại toàn bộ: [HUONG_DAN_HOP_TRANG
 | [U366](units/U366_SpeakerTable.render_speaker_type/README.md) | `SpeakerTable.render_speaker_type` | `orga/tables/speaker.py:318-321` | 2 | 2 | 2/2 | 2 |
 | [U367](units/U367_ReviewTable._raw_score/README.md) | `ReviewTable._raw_score` | `orga/tables/submission.py:506-507` | 2 | 1 | N/A (điều kiện 2/2) | 2 |
 | [U368](units/U368_RecoverView.dispatch/README.md) | `RecoverView.dispatch` | `orga/views/auth.py:126-131` | 2 | 1 | N/A (điều kiện 1/2) | 1 |
-| [U369](units/U369_CfPTextDetail.form_valid/README.md) | `CfPTextDetail.form_valid` | `orga/views/cfp.py:158-179` | 2 | 1 | N/A (điều kiện 1/2) | 1 |
+| [U369](units/U369_CfPTextDetail.form_valid/README.md) | `CfPTextDetail.form_valid` | `orga/views/cfp.py:158-179` | 2 | 1 | N/A (điều kiện 2/2) | 2 |
 | [U370](units/U370_QuestionView.target_tables/README.md) | `QuestionView.target_tables` | `orga/views/cfp.py:250-251` | 2 | 1 | N/A (điều kiện 2/2) | 1 |
 | [U371](units/U371_AccessCodeView.get_context_data/README.md) | `AccessCodeView.get_context_data` | `orga/views/cfp.py:766-774` | 2 | 2 | 2/2 | 2 |
 | [U372](units/U372_EventReviewSettings.scores_formset/README.md) | `EventReviewSettings.scores_formset` | `orga/views/event.py:423-439` | 2 | 1 | N/A (điều kiện 2/2) | 2 |

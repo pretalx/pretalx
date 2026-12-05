@@ -136,6 +136,10 @@ def _build_html_report(records: list[dict], out_path: Path) -> None:
             suite_links.append(f"<a href='../{html.escape(r['suite_files']['bien'])}'>Test Biên</a>")
         if r["suite_files"]["c2"]:
             suite_links.append(f"<a href='../{html.escape(r['suite_files']['c2'])}'>Test C2</a>")
+        extra_links = [f"<a href='../units/{uid}/bo_test_phan_hoach.md'>Bảng PH</a>"]
+        if r["suite_files"]["bien"]:
+            extra_links.append(f"<a href='../units/{uid}/bo_test_bien.md'>Bảng Biên</a>")
+        extra_links.append(f"<a href='../units/{uid}/bo_test_c2.md'>Bảng C2</a>")
         rows_html.append(
             f"<tr data-batch='{html.escape(r['batch'])}' data-na='{'1' if r['wb_c2_total']==0 else '0'}' data-xfail='{'1' if r['bb_xfail']>0 else '0'}'>"
             f"<td><strong>{uid}</strong></td>"
@@ -149,7 +153,7 @@ def _build_html_report(records: list[dict], out_path: Path) -> None:
             f"<td class='num'>{r['wb_tc_count']}</td>"
             f"<td>"
             f"{' · '.join(suite_links)}<br>"
-            f"<a href='../units/{uid}/bo_test_phan_hoach.md'>Bảng PH</a> · "
+            f"{' · '.join(extra_links)} · "
             f"<a href='../units/{uid}/prompt_dac_ta.md'>Prompt ĐT</a> · "
             f"<a href='../units/{uid}/prompt_hop_den.md'>Prompt BB</a> · "
             f"<a href='../units/{uid}/prompt_hop_trang.md'>Prompt WB</a> · "
@@ -494,18 +498,39 @@ def main() -> int:
             )
         (u_dir / "bo_test_phan_hoach.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
-        # bo_test_bien.csv (Biên + Cận biên)
+        # bo_test_bien.csv & bo_test_bien.md (Biên + Cận biên)
         bi_csv_path = u_dir / "bo_test_bien.csv"
+        bi_md_path = u_dir / "bo_test_bien.md"
         if bi_cases:
             with bi_csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
                 w = csv.writer(fh)
                 w.writerow(bb_head)
                 for r in bi_cases:
                     w.writerow(_bb_row_vals(r))
-        elif bi_csv_path.is_file():
-            bi_csv_path.unlink()
+            bi_md = [
+                f"# {uid} · `{unit.name}` — Bộ test Giá trị biên & Cận biên (BVA)",
+                "",
+                f"- Source File: `{unit.source_file}` (dòng {unit.def_line}–{unit.end})",
+                f"- Test File: `{suite_files['bien'] or ''}`",
+                "",
+                "| Test Case ID | Technique | Boundary | Precondition | Input | Expected Output (EO) | Actual Output | Result |",
+                "|---|---|---|---|---|---|---|---|",
+            ]
+            for r in bi_cases:
+                bi_md.append(
+                    f"| {_md_esc(r.get('ma_tc', ''))} | {_md_esc(r.get('ky_thuat', ''))} "
+                    f"| {_md_esc(r.get('lop_hoac_bien', ''))} | {_md_esc(r.get('tien_dieu_kien', ''))} "
+                    f"| {_md_esc(r.get('dau_vao', ''))} | {_md_esc(r.get('ket_qua_mong_doi', ''))} "
+                    f"| {_md_esc(r.get('ket_qua_thuc_te', ''))} | {_md_esc(r.get('pass_fail', ''))} |"
+                )
+            bi_md_path.write_text("\n".join(bi_md) + "\n", encoding="utf-8")
+        else:
+            if bi_csv_path.is_file():
+                bi_csv_path.unlink()
+            if bi_md_path.is_file():
+                bi_md_path.unlink()
 
-        # bo_test_c2.csv
+        # bo_test_c2.csv & bo_test_c2.md (kèm bảng Test Paths theo số node CFG)
         with (u_dir / "bo_test_c2.csv").open("w", encoding="utf-8-sig", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(wb_head)
@@ -516,6 +541,77 @@ def main() -> int:
                     r.get("Mục tiêu được phủ", ""), r.get("Đầu vào", ""),
                     r.get("Kết quả mong đợi", ""), r.get("Kết quả thực tế", ""),
                 ])
+
+        # Dựng đường đi theo số node từ CFG và các nhánh L<from>→L<to> của từng TC
+        line_to_node: dict[int, str] = {}
+        for blk in cfg_entry["blocks"]:
+            bid = blk["id"]
+            if bid in ("START", "EXIT"):
+                continue
+            num = bid[1:] if bid.startswith("B") else bid
+            for ln in blk["lines"]:
+                if isinstance(ln, int):
+                    line_to_node[ln] = num
+
+        arc_pair_re = re.compile(r"L(\d+)→(L(\d+)|thoát hàm)")
+
+        def _derive_node_path(covered_str: str) -> str:
+            if not cfg_entry["branch_arcs"]:
+                first_node = next(
+                    (b["id"][1:] for b in cfg_entry["blocks"] if b["id"].startswith("B")),
+                    "1",
+                )
+                return f"START → {first_node} → EXIT"
+            seq: list[str] = ["START"]
+            for m in arc_pair_re.finditer(covered_str):
+                src_n = line_to_node.get(int(m.group(1)))
+                dst_n = "EXIT" if m.group(2) == "thoát hàm" else line_to_node.get(int(m.group(3)))
+                if src_n and seq[-1] != src_n:
+                    seq.append(src_n)
+                if dst_n and seq[-1] != dst_n:
+                    seq.append(dst_n)
+            if seq[-1] != "EXIT":
+                seq.append("EXIT")
+            return " → ".join(seq)
+
+        c2_md = [
+            f"# {uid} · `{unit.name}` — Bộ test Hộp trắng (C2)",
+            "",
+            f"- Source File: `{unit.source_file}` (dòng {unit.def_line}–{unit.end})",
+            f"- Test File: `{suite_files['c2'] or ''}`",
+            f"- CFG: [cfg.txt](./cfg.txt) (`N = {wb_sum['Số khối N']}`, `E = {wb_sum['Số cạnh E']}`, `V(G) = {wb_sum['V(G)']}`, `C2 = {wb_sum['Nhánh đã phủ']}/{wb_sum['Nhánh C2']} ({wb_sum['C2']})`)",
+            "",
+            "## 1. Test Paths (theo số node trong `cfg.txt`)",
+            "",
+            "| Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh / điều kiện phủ |",
+            "|---|---|---|---|",
+        ]
+        for idx, r in enumerate(wb_cases, 1):
+            path_str = _derive_node_path(r.get("Mục tiêu được phủ", ""))
+            c2_md.append(
+                f"| P{idx} | {_md_esc(r.get('Mã TC', ''))} | `{path_str}` | {_md_esc(r.get('Mục tiêu được phủ', ''))} |"
+            )
+        c2_md += [
+            "",
+            "## 2. Bảng Test Case Hộp trắng (C2)",
+            "",
+            "| Test Case ID | Path | Input | Expected Output (EO) | Covered Branches / Conditions | Result |",
+            "|---|---|---|---|---|---|",
+        ]
+        for idx, r in enumerate(wb_cases, 1):
+            c2_md.append(
+                f"| {_md_esc(r.get('Mã TC', ''))} | P{idx} | {_md_esc(r.get('Đầu vào', ''))} "
+                f"| {_md_esc(r.get('Kết quả mong đợi', ''))} | {_md_esc(r.get('Mục tiêu được phủ', ''))} "
+                f"| {_md_esc(r.get('Kết quả thực tế', ''))} |"
+            )
+        if not cfg_entry["branch_arcs"]:
+            c2_md += [
+                "",
+                "## 3. Ghi chú về unit `C2 = N/A`",
+                "",
+                f"- Công cụ `coverage.py` không ghi nhận nhánh giữa các dòng; kiểm chứng bằng bảng điều kiện con (`{wb_sum['Điều kiện con đã phủ (unit N/A)']}`).",
+            ]
+        (u_dir / "bo_test_c2.md").write_text("\n".join(c2_md) + "\n", encoding="utf-8")
 
         # Script chạy đủ 3 bộ test của riêng unit
         run_cmds = []

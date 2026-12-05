@@ -96,12 +96,12 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `label` (L36) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
-| 2 | `color` (L39) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
-| 3 | `size` (L40) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
-| 4 | `icon` (L41) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
+| 1 | `label` (L36) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
+| 2 | `color` (L39) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
+| 3 | `size` (L40) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
+| 4 | `icon` (L41) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
 | 5 | `icon is not None` (L41) | biểu thức ba ngôi | Đúng: U160-WB-02 | Sai: U160-WB-01 |
-| 6 | `_type` (L43) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-01, U160-WB-02 |
+| 6 | `_type` (L43) | toán hạng or | Đúng: U160-WB-01 | Sai: U160-WB-02, U160-WB-01 |
 
 ## 3.3. Cách gọi unit và chuẩn bị dữ liệu trong file test
 - File test đích: `kiemthu_tests/Unit/bo_test_c2/test_U160_Button___init.py`

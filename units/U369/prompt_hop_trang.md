@@ -87,7 +87,7 @@ Lý do không có nhánh: cấu hình coverage của dự án loại trừ các 
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `self.sform.is_valid()` (L159) | if | Đúng: U369-WB-01 | Sai: **chưa phủ** |
+| 1 | `self.sform.is_valid()` (L159) | if | Đúng: U369-WB-01 | Sai: U369-WB-02 |
 
 ## 3.3. Cách gọi unit và chuẩn bị dữ liệu trong file test
 - File test đích: `kiemthu_tests/Unit/bo_test_c2/test_U369_CfPTextDetail_form_valid.py`

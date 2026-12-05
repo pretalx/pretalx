@@ -51,7 +51,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L9→L10 (Đúng) | U222-WB-02 |
-| 2 | L9→L13 (Sai) | U222-WB-03, U222-WB-01 |
+| 2 | L9→L13 (Sai) | U222-WB-01, U222-WB-03 |
 | 3 | L13→L14 (Đúng) | U222-WB-01 |
 | 4 | L13→thoát hàm (Sai) | U222-WB-03 |
 

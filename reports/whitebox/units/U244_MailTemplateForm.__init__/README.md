@@ -57,7 +57,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L21→L22 (Đúng) | U244-WB-02 |
-| 2 | L21→L23 (Sai) | U244-WB-01, U244-WB-03 |
+| 2 | L21→L23 (Sai) | U244-WB-03, U244-WB-01 |
 | 3 | L26→L27 (Đúng) | U244-WB-03 |
 | 4 | L26→L28 (Sai) | U244-WB-01 |
 

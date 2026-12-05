@@ -60,7 +60,7 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U185-WB-01 | Kịch bản dựng trong test: logs on parent when enabled | assert result == "deleted"; assert obj.delete_calls == [(("arg1",), {"using": "default"})]; assert parent_calls == [("talk.resource.delete", {"person": "bob"})] | L184→L190 (Đúng) | Pass |
-| U185-WB-02 | skip_log=False; log_prefix=None; log_parent=namespace(log_action=<function <lambda> at 0x000002593094D8A0>) | assert obj.delete(skip_log=skip_log) == "deleted" | L184→L192 (Sai) | Pass |
+| U185-WB-02 | skip_log=False; log_prefix=None; log_parent=namespace(log_action=<function <lambda> at 0x00000229EABB8FE0>) | assert obj.delete(skip_log=skip_log) == "deleted" | L184→L192 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 

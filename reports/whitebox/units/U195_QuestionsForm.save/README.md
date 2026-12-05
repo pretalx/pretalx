@@ -74,7 +74,7 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L376→L377 (lặp) | U195-WB-01, U195-WB-02 |
+| 1 | L376→L377 (lặp) | U195-WB-02, U195-WB-01 |
 | 2 | L376→thoát hàm (thoát vòng lặp) | U195-WB-01 |
 | 3 | L379→L380 (Đúng) | U195-WB-02 |
 | 4 | L379→L384 (Sai) | U195-WB-01 |

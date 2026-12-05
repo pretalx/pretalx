@@ -80,13 +80,6 @@ def main():
         for r in tc:
             w.writerow([r[c] for c in TC_COLS] + [r.get("ket_qua_thuc_te", ""), r.get("pass_fail", "")])
 
-    try:
-        from openpyxl import Workbook
-        from openpyxl.styles import Alignment, Font, PatternFill
-    except ImportError:
-        print("Không có openpyxl: chỉ xuất CSV.")
-        return 1 if (miss_tc or dup) else 0
-
     n_tc = Counter(r["uid"] for r in tc)
     n_ph = Counter(r["uid"] for r in ph)
     kt = defaultdict(Counter)
@@ -95,41 +88,85 @@ def main():
     for r in tc:
         if "NGHI LỖI" in r["ket_qua_mong_doi"]: bug[r["uid"]].append(r["ma_tc"])
 
-    wb = Workbook()
-    head_font = Font(bold=True, color="FFFFFF")
-    head_fill = PatternFill("solid", fgColor="305496")
-    wrap = Alignment(wrap_text=True, vertical="top")
-
-    def sheet(ws, header, rows, widths):
-        ws.append(header)
-        for r in rows: ws.append(r)
-        for c in ws[1]:
-            c.font, c.fill, c.alignment = head_font, head_fill, wrap
-        for row in ws.iter_rows(min_row=2):
-            for c in row: c.alignment = wrap
-        for i, wd in enumerate(widths):
-            ws.column_dimensions[chr(65 + i)].width = wd
-        ws.freeze_panes = "A2"
-        ws.auto_filter.ref = ws.dimensions
-
-    ws = wb.active; ws.title = "Tong hop"
-    sheet(ws, ["STT", "Unit", "File nguồn", "Dòng", "CC", "Số biến phân hoạch",
-               "Số TC", "Phân hoạch", "Biên", "Cận biên", "TC nghi lỗi"],
-          [[i, u["qualified_name"], u["source_file"],
+    summary_head = [
+        "STT", "Unit", "Source File", "Lines", "CC", "Partition Vars",
+        "Total TC", "Phân hoạch", "Biên", "Cận biên", "XFAIL / Nghi lỗi",
+    ]
+    summary_rows = [
+        [
+            i, u["qualified_name"], u["source_file"],
             f'{u["line_start"]}-{u["line_end"]}', int(u["cyclomatic_complexity"]),
             n_ph[u["uid"]], n_tc[u["uid"]], kt[u["uid"]]["Phân hoạch"],
-            kt[u["uid"]]["Biên"], kt[u["uid"]]["Cận biên"], ", ".join(bug[u["uid"]])]
-           for i, u in enumerate(units, 1)],
-          [6, 40, 50, 10, 5, 9, 7, 9, 7, 9, 25])
-    sheet(wb.create_sheet("Phan hoach - Bien"), PH_HEAD,
-          [[r[c] for c in PH_COLS] for r in ph], [35, 40, 30, 45, 45, 45])
-    sheet(wb.create_sheet("Test case"), TC_HEAD,
-          [[r[c] for c in TC_COLS] + [r.get("ket_qua_thuc_te", ""), r.get("pass_fail", "")] for r in tc],
-          [13, 30, 35, 11, 28, 40, 45, 55, 15, 9])
+            kt[u["uid"]]["Biên"], kt[u["uid"]]["Cận biên"], ", ".join(bug[u["uid"]]),
+        ]
+        for i, u in enumerate(units, 1)
+    ]
+    ph_rows = [[r[c] for c in PH_COLS] for r in ph]
+    tc_rows = [
+        [r[c] for c in TC_COLS] + [r.get("ket_qua_thuc_te", ""), r.get("pass_fail", "")]
+        for r in tc
+    ]
     out = HERE / "BANG_TEST_HOP_DEN_400_UNIT.xlsx"
-    wb.save(out)
-    print("Đã ghi", out)
-    return 1 if (miss_tc or dup) else 0
+
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Alignment, Font, PatternFill
+
+        wb = Workbook()
+        head_font = Font(bold=True, color="FFFFFF")
+        head_fill = PatternFill("solid", fgColor="305496")
+        wrap = Alignment(wrap_text=True, vertical="top")
+
+        def sheet(ws, header, rows, widths):
+            ws.append(header)
+            for r in rows: ws.append(r)
+            for c in ws[1]:
+                c.font, c.fill, c.alignment = head_font, head_fill, wrap
+            for row in ws.iter_rows(min_row=2):
+                for c in row: c.alignment = wrap
+            for i, wd in enumerate(widths):
+                ws.column_dimensions[chr(65 + i)].width = wd
+            ws.freeze_panes = "A2"
+            ws.auto_filter.ref = ws.dimensions
+
+        ws = wb.active; ws.title = "Tong hop"
+        sheet(ws, summary_head, summary_rows, [6, 40, 50, 10, 5, 9, 7, 9, 7, 9, 25])
+        sheet(wb.create_sheet("Phan hoach - Bien"), PH_HEAD, ph_rows, [35, 40, 30, 45, 45, 45])
+        sheet(wb.create_sheet("Test case"), TC_HEAD, tc_rows, [13, 30, 35, 11, 28, 40, 45, 55, 25, 10])
+        wb.save(out)
+        print("Đã ghi (openpyxl)", out)
+        return 1 if (miss_tc or dup) else 0
+    except ImportError:
+        pass
+
+    try:
+        import xlsxwriter
+
+        wb = xlsxwriter.Workbook(str(out))
+        hfmt = wb.add_format({"bold": True, "font_color": "#FFFFFF", "bg_color": "#305496", "text_wrap": True, "valign": "top"})
+        cfmt = wb.add_format({"text_wrap": True, "valign": "top"})
+
+        def xsheet(name, header, rows, widths):
+            ws = wb.add_worksheet(name)
+            for c_idx, h in enumerate(header):
+                ws.write(0, c_idx, h, hfmt)
+            for r_idx, row in enumerate(rows, 1):
+                for c_idx, val in enumerate(row):
+                    ws.write(r_idx, c_idx, val, cfmt)
+            for c_idx, wd in enumerate(widths):
+                ws.set_column(c_idx, c_idx, wd)
+            ws.freeze_panes(1, 0)
+            ws.autofilter(0, 0, len(rows), len(header) - 1)
+
+        xsheet("Tong hop", summary_head, summary_rows, [6, 40, 50, 10, 5, 12, 9, 11, 8, 10, 25])
+        xsheet("Phan hoach - Bien", PH_HEAD, ph_rows, [35, 40, 30, 45, 45, 45])
+        xsheet("Test case", TC_HEAD, tc_rows, [13, 30, 35, 11, 28, 40, 45, 55, 28, 10])
+        wb.close()
+        print("Đã ghi (xlsxwriter)", out)
+        return 1 if (miss_tc or dup) else 0
+    except ImportError:
+        print("Không có openpyxl/xlsxwriter: chỉ xuất CSV.")
+        return 1 if (miss_tc or dup) else 0
 
 
 if __name__ == "__main__":

@@ -71,7 +71,7 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `self.request.event.get_feature_flag("attendee_signup")` (L501) | toán hạng and | Đúng: U265-WB-03, U265-WB-01 | Sai: U265-WB-02 |
+| 1 | `self.request.event.get_feature_flag("attendee_signup")` (L501) | toán hạng and | Đúng: U265-WB-01, U265-WB-03 | Sai: U265-WB-02 |
 | 2 | `self.object.requires_signup` (L502) | toán hạng and | Đúng: U265-WB-03 | Sai: U265-WB-01 |
 
 ## 3.3. Cách gọi unit và chuẩn bị dữ liệu trong file test

@@ -12,7 +12,7 @@ kiemthu_tests/
     │   ├── test_U001_SpeakerProfileForm___init__.py
     │   └── ...
     ├── bo_test_bien/                ← 212 file test Giá trị biên & Cận biên (717 TC: 313 Biên + 404 Cận biên)
-    └── bo_test_c2/                  ← 400 file test Hộp trắng phủ nhánh C2 (991 TC chọn / 1.217 item)
+    └── bo_test_c2/                  ← 400 file test Hộp trắng phủ nhánh C2 (993 TC chọn / 1.219 item)
 ```
 
 ## Lệnh chạy từng bộ test

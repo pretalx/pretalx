@@ -109,7 +109,7 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U255-WB-01 | abstract=''; notes=''; speakers=[] | expected_paragraphs=3 ¦ assert card.text_location == 0; assert len(pdf_draws) == 1; assert len(rendered_paragraphs) == expected_paragraphs; … (+2 assert) | L152→L159 (Sai); L159→thoát hàm (Sai) | Pass |
-| U255-WB-02 | abstract='An abstract'; notes='Internal notes'; speakers=[namespace(get_display_name=<function <lambda> at 0x0000025930BD3CE0>)] | expected_paragraphs=5 ¦ assert card.text_location == 0; assert len(pdf_draws) == 1; assert len(rendered_paragraphs) == expected_paragraphs; … (+2 assert) | L152→L153 (Đúng); L159→L160 (Đúng) | Pass |
+| U255-WB-02 | abstract='An abstract'; notes='Internal notes'; speakers=[namespace(get_display_name=<function <lambda> at 0x00000229EAE43880>)] | expected_paragraphs=5 ¦ assert card.text_location == 0; assert len(pdf_draws) == 1; assert len(rendered_paragraphs) == expected_paragraphs; … (+2 assert) | L152→L153 (Đúng); L159→L160 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 

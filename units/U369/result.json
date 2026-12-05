@@ -46,8 +46,8 @@
     "c2_branches_covered": 0,
     "c2_branches_total": 0,
     "c2_percent": "N/A",
-    "na_conditions": "1/2",
-    "wb_test_cases_selected": 1,
+    "na_conditions": "2/2",
+    "wb_test_cases_selected": 2,
     "chay_test_ps1": "reports/whitebox/units/U369_CfPTextDetail.form_valid/chay_test.ps1",
     "wb_readme": "reports/whitebox/units/U369_CfPTextDetail.form_valid/README.md"
   }

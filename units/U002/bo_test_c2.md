@@ -1,0 +1,19 @@
+# U002 · `copy_event_data` — Bộ test Hộp trắng (C2)
+
+- Source File: `src/pretalx/event/domain/event.py` (dòng 154–336)
+- Test File: `kiemthu_tests/Unit/bo_test_c2/test_U002_copy_event_data.py`
+- CFG: [cfg.txt](./cfg.txt) (`N = 54`, `E = 73`, `V(G) = 21`, `C2 = 40/40 (100.0%)`)
+
+## 1. Test Paths (theo số node trong `cfg.txt`)
+
+| Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh / điều kiện phủ |
+|---|---|---|---|
+| P1 | U002-WB-01 | `START → 1 → 2 → 3 → 4 → 3 → 5 → 6 → 7 → 6 → 8 → 9 → 10 → 9 → 11 → 12 → 13 → 12 → 15 → 13 → 12 → 13 → 14 → 16 → 17 → 16 → 18 → 19 → 18 → 20 → 21 → 22 → 21 → 23 → 24 → 25 → 24 → 28 → 26 → 24 → 26 → 27 → 29 → 30 → 29 → 34 → 31 → 32 → 31 → 33 → 35 → 36 → 35 → 37 → 38 → 39 → 38 → 44 → 39 → 40 → 39 → 41 → 42 → 41 → 43 → 46 → 47 → 46 → 48 → 50 → 51 → 50 → 52 → EXIT` | L178→L179 (Đúng); L182→L183 (lặp); L182→L184 (thoát vòng lặp); L186→L187 (lặp); L186→L191 (thoát vòng lặp); L192→L193 (lặp); L192→L200 (thoát vòng lặp); L202→L203 (lặp); L202→L215 (thoát vòng lặp); L209→L202 (Sai); L209→L210 (Đúng); L216→L217 (lặp); L216→L223 (thoát vòng lặp); L223→L224 (lặp); L223→L228 (thoát vòng lặp); L229→L230 (lặp); L229→L236 (thoát vòng lặp); L236→L239 (Đúng); L239→L240 (lặp); L239→L253 (thoát vòng lặp); L244→L239 (thoát vòng lặp); L244→L245 (lặp); L254→L255 (lặp); L254→L270 (thoát vòng lặp); L264→L265 (lặp); L264→L268 (thoát vòng lặp); L271→L272 (lặp); L271→L282 (thoát vòng lặp); L285→L286 (lặp); L285→L295 (thoát vòng lặp); L289→L290 (Đúng); L289→L291 (Sai); L291→L292 (Đúng); L291→L293 (Sai); L306→L307 (lặp); L306→L310 (thoát vòng lặp); L320→L321 (lặp); L320→L325 (thoát vòng lặp) |
+| P2 | U002-WB-02 | `START → 1 → 3 → 4 → 3 → 5 → 6 → 8 → 9 → 11 → 12 → 15 → 16 → 18 → 20 → 21 → 23 → 28 → 29 → 34 → 35 → 37 → 38 → 44 → 50 → 52 → EXIT` | L178→L182 (Sai); L182→L183 (lặp); L182→L184 (thoát vòng lặp); L186→L191 (thoát vòng lặp); L192→L200 (thoát vòng lặp); L202→L215 (thoát vòng lặp); L216→L223 (thoát vòng lặp); L223→L228 (thoát vòng lặp); L229→L236 (thoát vòng lặp); L236→L253 (Sai); L254→L270 (thoát vòng lặp); L271→L282 (thoát vòng lặp); L285→L295 (thoát vòng lặp); L320→L325 (thoát vòng lặp) |
+
+## 2. Bảng Test Case Hộp trắng (C2)
+
+| Test Case ID | Path | Input | Expected Output (EO) | Covered Branches / Conditions | Result |
+|---|---|---|---|---|---|
+| U002-WB-01 | P1 | Kịch bản dựng trong test: copies all relations and skips attributes | assert target.locale == "de"; assert target.primary_color == "#111111"; assert target_cfp.default_type is src_default_type; … (+13 assert) | L178→L179 (Đúng); L182→L183 (lặp); L182→L184 (thoát vòng lặp); L186→L187 (lặp); L186→L191 (thoát vòng lặp); L192→L193 (lặp); L192→L200 (thoát vòng lặp); L202→L203 (lặp); L202→L215 (thoát vòng lặp); L209→L202 (Sai); L209→L210 (Đúng); L216→L217 (lặp); L216→L223 (thoát vòng lặp); L223→L224 (lặp); L223→L228 (thoát vòng lặp); L229→L230 (lặp); L229→L236 (thoát vòng lặp); L236→L239 (Đúng); L239→L240 (lặp); L239→L253 (thoát vòng lặp); L244→L239 (thoát vòng lặp); L244→L245 (lặp); L254→L255 (lặp); L254→L270 (thoát vòng lặp); L264→L265 (lặp); L264→L268 (thoát vòng lặp); L271→L272 (lặp); L271→L282 (thoát vòng lặp); L285→L286 (lặp); L285→L295 (thoát vòng lặp); L289→L290 (Đúng); L289→L291 (Sai); L291→L292 (Đúng); L291→L293 (Sai); L306→L307 (lặp); L306→L310 (thoát vòng lặp); L320→L321 (lặp); L320→L325 (thoát vòng lặp) | Pass |
+| U002-WB-02 | P2 | Kịch bản dựng trong test: without skip attributes and with existing rooms | assert target.locale == "en"; assert room.saved == [] | L178→L182 (Sai); L182→L183 (lặp); L182→L184 (thoát vòng lặp); L186→L191 (thoát vòng lặp); L192→L200 (thoát vòng lặp); L202→L215 (thoát vòng lặp); L216→L223 (thoát vòng lặp); L223→L228 (thoát vòng lặp); L229→L236 (thoát vòng lặp); L236→L253 (Sai); L254→L270 (thoát vòng lặp); L271→L282 (thoát vòng lặp); L285→L295 (thoát vòng lặp); L320→L325 (thoát vòng lặp) | Pass |

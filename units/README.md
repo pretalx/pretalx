@@ -49,7 +49,7 @@ Mỗi thư mục `Uxxx/` lưu trọn vẹn đầu vào, ngữ cảnh trích xu�
 | U040 | `SubmitWizard.done` | cfp_agenda_person | 16 | 8/8 (0 XFAIL) | 16/16 (100%) | [Mở](./U040/) |
 | U041 | `ProfilePictureField.clean` | common_tables_forms | 16 | 15/17 (2 XFAIL) | 22/22 (100%) | [Mở](./U041/) |
 | U042 | `CfPEditorMixin._build_field_data` | orga_b | 16 | 6/6 (0 XFAIL) | 14/14 (100%) | [Mở](./U042/) |
-| U043 | `FrabJsonExporter._get_data` | api_schedule | 16 | 5/5 (0 XFAIL) | N/A (29/30) | [Mở](./U043/) |
+| U043 | `FrabJsonExporter._get_data` | api_schedule | 16 | 5/5 (0 XFAIL) | N/A (30/30) | [Mở](./U043/) |
 | U044 | `ProfilePictureWidget.get_context` | common_tables_forms | 15 | 7/7 (0 XFAIL) | 8/8 (100%) | [Mở](./U044/) |
 | U045 | `activitylog_object_parts` | common_misc | 15 | 15/15 (0 XFAIL) | 26/26 (100%) | [Mở](./U045/) |
 | U046 | `Command.handle` | common_misc | 15 | 8/8 (0 XFAIL) | 18/18 (100%) | [Mở](./U046/) |
@@ -375,7 +375,7 @@ Mỗi thư mục `Uxxx/` lưu trọn vẹn đầu vào, ngữ cảnh trích xu�
 | U366 | `SpeakerTable.render_speaker_type` | orga_b | 2 | 2/2 (0 XFAIL) | 2/2 (100%) | [Mở](./U366/) |
 | U367 | `ReviewTable._raw_score` | orga_b | 2 | 7/7 (0 XFAIL) | N/A (2/2) | [Mở](./U367/) |
 | U368 | `RecoverView.dispatch` | orga_b | 2 | 6/6 (0 XFAIL) | N/A (1/2) | [Mở](./U368/) |
-| U369 | `CfPTextDetail.form_valid` | orga_b | 2 | 3/3 (0 XFAIL) | N/A (1/2) | [Mở](./U369/) |
+| U369 | `CfPTextDetail.form_valid` | orga_b | 2 | 3/3 (0 XFAIL) | N/A (2/2) | [Mở](./U369/) |
 | U370 | `QuestionView.target_tables` | orga_b | 2 | 4/4 (0 XFAIL) | N/A (2/2) | [Mở](./U370/) |
 | U371 | `AccessCodeView.get_context_data` | orga_b | 2 | 5/5 (0 XFAIL) | 2/2 (100%) | [Mở](./U371/) |
 | U372 | `EventReviewSettings.scores_formset` | orga_b | 2 | 4/4 (0 XFAIL) | N/A (2/2) | [Mở](./U372/) |

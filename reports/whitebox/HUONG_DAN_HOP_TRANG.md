@@ -6,6 +6,8 @@ Mọi cung ra khỏi một dòng quyết định (`if`/`elif`/`while`/`for`/`mat
 
 Với các unit mà coverage.py không ghi nhận cung nào (C2 = N/A), độ phủ được chứng minh bằng **bảng điều kiện**: mỗi điều kiện con và test case làm nó nhận từng kết quả.
 
+> **Giải thích 7 unit `C2 = N/A` còn 1 kết quả `chưa phủ` (`U275`, `U284`, `U294`, `U318`, `U321`, `U357`, `U368`)**: cả 7 trường hợp đều là kết quả `không khớp` của khối `except <LoạiLỗi>` (tức trường hợp phát sinh một ngoại lệ *khác loại* không mong muốn thoát ra khỏi hàm, thậm chí `U275` dùng `except Exception` chỉ không khớp với `BaseException` như `KeyboardInterrupt`/`SystemExit`). Trong kiểm thử đơn vị chuẩn, mọi nhánh nghiệp vụ thực thi (`try` thành công và `except` bắt đúng lỗi dự kiến) đều đã được phủ đầy đủ; toàn bộ 53/60 unit N/A còn lại đạt 100% điều kiện con.
+
 ## 2. Cách tổ chức
 
 ```

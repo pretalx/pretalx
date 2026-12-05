@@ -7,11 +7,11 @@ Tài liệu dẫn hướng nhanh trên GitHub cho phần **Kiểm thử Đơn v�
 - [`kiemthu_tests/`](kiemthu_tests/README.md): Mã nguồn test `pytest` được tổ chức theo **3 bộ test theo kỹ thuật**, mỗi unit 1 file riêng:
   - [`kiemthu_tests/Unit/bo_test_phan_hoach/`](kiemthu_tests/Unit/bo_test_phan_hoach/): 400 unit (`1.830 passed, 80 xfailed`)
   - [`kiemthu_tests/Unit/bo_test_bien/`](kiemthu_tests/Unit/bo_test_bien/): 212 unit có biên & cận biên (`700 passed, 17 xfailed` — gồm 313 Biên + 404 Cận biên)
-  - [`kiemthu_tests/Unit/bo_test_c2/`](kiemthu_tests/Unit/bo_test_c2/): 400 unit phủ nhánh C2 (`1.217 passed`, `2.636/2.636` nhánh = `100.0%`)
+  - [`kiemthu_tests/Unit/bo_test_c2/`](kiemthu_tests/Unit/bo_test_c2/): 400 unit phủ nhánh C2 (`1.219 passed`, `2.636/2.636` nhánh = `100.0%`)
 - [`units/`](units/README.md): Hồ sơ riêng cho từng unit **`U001`–`U400`**, mỗi thư mục gồm:
   - `source.py`, `context.json` (ngữ cảnh AST), `cfg.txt` (CFG đánh số node `START → 1..k → EXIT`), `dac_ta.md`
   - `prompt_dac_ta.md`, `prompt_hop_den.md`, `prompt_hop_trang.md` (3 prompt đầy đủ đã nạp ngữ cảnh thật)
-  - `bo_test_phan_hoach.csv`, `bo_test_bien.csv` (Biên + Cận biên, nếu có), `bo_test_c2.csv`
+  - `bo_test_phan_hoach.md`/`.csv` (kèm bảng phân hoạch), `bo_test_bien.md`/`.csv` (Biên + Cận biên, nếu có), `bo_test_c2.md`/`.csv` (kèm bảng Test Paths theo số node CFG)
   - `chay_unit.ps1` (chạy đủ 3 bộ test và đo C2 cho riêng unit đó) & `result.json`
 - [`prompts/`](prompts/README.md): Quy tắc trích lọc ngữ cảnh (`00_chon_ngu_canh.md`) và **3 Master Prompt** chuẩn (`01_prompt_dac_ta_unit.md`, `02_prompt_hop_den.md`, `03_prompt_hop_trang_c2.md`).
 - [`tools/`](tools/): Script thống kê Radon, lọc ngữ cảnh AST (`extract_unit_context.py`), tách bộ test (`split_tests_by_suite.py`), điền kết quả hộp đen (`fill_blackbox_results.py`), dựng hồ sơ 400 unit (`build_unit_dossiers.py`) và bộ công cụ C2 (`tools/whitebox/`).

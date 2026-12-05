@@ -63,8 +63,8 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L486→L487 (Đúng) | U124-WB-03, U124-WB-01 |
-| 2 | L486→L490 (Sai) | U124-WB-02, U124-WB-04 |
+| 1 | L486→L487 (Đúng) | U124-WB-01, U124-WB-03 |
+| 2 | L486→L490 (Sai) | U124-WB-04, U124-WB-02 |
 | 3 | L487→L488 (Đúng) | U124-WB-01 |
 | 4 | L487→L489 (Sai) | U124-WB-03 |
 | 5 | L490→L491 (Đúng) | U124-WB-02 |
@@ -77,7 +77,7 @@ flowchart TD
 | U124-WB-01 | pk=1; existing_count=3; cleaned_data={'options': ['a', 'b'], 'options_replace': True}; formset=None | expected=2 ¦ assert form._get_pending_option_count() == expected | L486→L487 (Đúng); L487→L488 (Đúng) | Pass |
 | U124-WB-02 | pk=1; existing_count=4; cleaned_data={}; formset=None | expected=4 ¦ assert form._get_pending_option_count() == expected | L486→L490 (Sai); L490→L491 (Đúng) | Pass |
 | U124-WB-03 | pk=1; existing_count=3; cleaned_data={'options': ['a', 'b'], 'options_replace': False}; formset=None | expected=5 ¦ assert form._get_pending_option_count() == expected | L486→L487 (Đúng); L487→L489 (Sai) | Pass |
-| U124-WB-04 | pk=1; existing_count=4; cleaned_data={}; formset=namespace(is_valid=<function <lambda> at 0x00000259305344A0>, cleaned_data=[{'a… | expected=1 ¦ assert form._get_pending_option_count() == expected | L486→L490 (Sai); L490→L492 (Sai) | Pass |
+| U124-WB-04 | pk=1; existing_count=4; cleaned_data={}; formset=namespace(is_valid=<function <lambda> at 0x00000229EA7A0180>, cleaned_data=[{'a… | expected=1 ¦ assert form._get_pending_option_count() == expected | L486→L490 (Sai); L490→L492 (Sai) | Pass |
 
 Test tương ứng (pytest node id):
 

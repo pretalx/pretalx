@@ -1,0 +1,18 @@
+# U015 · `nav_typeahead` — Bộ test Giá trị biên & Cận biên (BVA)
+
+- Source File: `src/pretalx/orga/views/typeahead.py` (dòng 84–224)
+- Test File: `kiemthu_tests/Unit/bo_test_bien/test_U015_nav_typeahead.py`
+
+| Test Case ID | Technique | Boundary | Precondition | Input | Expected Output (EO) | Actual Output | Result |
+|---|---|---|---|---|---|---|---|
+| U015-BB-10 | Biên | số event (query rỗng)=5 (ngưỡng) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; U có 5 event | query='' | results 5 event; has_more_events=False | Đúng như kết quả mong đợi | Pass |
+| U015-BB-11 | Biên | len(query)=3 (min) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; submission title 'abc talk' | query='abc' | results có item {'type':'submission','name':'Session abc talk',...} | Đúng như kết quả mong đợi | Pass |
+| U015-BB-12 | Biên | page: G3 / page=0 (min-1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/ | query='conf', page=0 | Mong đợi coi như trang 1 hoặc 400. Thực tế offset=-20 → slicing âm QuerySet ném ValueError 'Negative indexing is not supported.' → 500 [NGHI LỖI: page<1 không được kiểm tra] | XFAIL (NGHI LỖI: page<1 không được kiểm tra -> slicing âm) | XFAIL |
+| U015-BB-13 | Biên | total=20 (offset+pagesize) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; tổng khớp đúng 20 | query='conf', page=1 | Mong đợi more=False (đã hiện đủ 20). Thực tế more=True vì so sánh total >= 20 [NGHI LỖI: off-by-one, nên dùng >] | XFAIL (NGHI LỖI: off-by-one total >= 20) | XFAIL |
+| U015-BB-14 | Cận biên | số event=6 (ngưỡng+1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; U có 6 event | query='' | results 5 event (mới nhất); has_more_events=True | Đúng như kết quả mong đợi | Pass |
+| U015-BB-15 | Cận biên | số event=4 (ngưỡng-1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; U có 4 event | query='' | results 4 event; has_more_events=False | Đúng như kết quả mong đợi | Pass |
+| U015-BB-16 | Cận biên | len(query)=2 (min-1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; submission 'abc talk' trong event U có quyền sửa | query='ab' | Không có item type 'submission' hoặc 'speaker' trong results | Đúng như kết quả mong đợi | Pass |
+| U015-BB-17 | Cận biên | len(query)=4 (min+1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; submission 'abcd talk'; speaker 'abcd' có submission | query='abcd' | results có item submission và item {'type':'speaker', 'name':'Speaker abcd'} | Đúng như kết quả mong đợi | Pass |
+| U015-BB-18 | Cận biên | page=2 (min+1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; 25 event khớp 'conf' | query='conf', page=2 | Event thứ 21–25 (offset 20) | Đúng như kết quả mong đợi | Pass |
+| U015-BB-19 | Cận biên | total=19 (offset+pagesize-1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; tổng khớp 19 (orga+event+...) | query='conf', page=1 | pagination.more=False | Đúng như kết quả mong đợi | Pass |
+| U015-BB-20 | Cận biên | total=21 (offset+pagesize+1) | user U (email u@x.com, name 'Ulla') thuộc team organiser OG (slug 'og') có các event; GET /orga/nav/typeahead/; tổng khớp 21 | query='conf', page=1 | pagination.more=True | Đúng như kết quả mong đợi | Pass |

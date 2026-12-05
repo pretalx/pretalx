@@ -59,10 +59,10 @@ flowchart TD
 
 | # | Nhánh | Test case phủ |
 |---:|---|---|
-| 1 | L67→L68 (lặp) | U227-WB-01, U227-WB-02 |
-| 2 | L67→L75 (thoát vòng lặp) | U227-WB-01, U227-WB-02 |
+| 1 | L67→L68 (lặp) | U227-WB-02, U227-WB-01 |
+| 2 | L67→L75 (thoát vòng lặp) | U227-WB-02, U227-WB-01 |
 | 3 | L69→L67 (Sai) | U227-WB-01 |
-| 4 | L69→L70 (Đúng) | U227-WB-01, U227-WB-02 |
+| 4 | L69→L70 (Đúng) | U227-WB-02, U227-WB-01 |
 | 5 | L73→L67 (Sai) | U227-WB-01 |
 | 6 | L73→L74 (Đúng) | U227-WB-02 |
 

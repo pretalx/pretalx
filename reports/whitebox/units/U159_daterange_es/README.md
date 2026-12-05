@@ -74,7 +74,7 @@ flowchart TD
 | # | Nhánh | Test case phủ |
 |---:|---|---|
 | 1 | L38→L43 (Đúng) | U159-WB-02 |
-| 2 | L38→L44 (Sai) | U159-WB-01, U159-WB-04, U159-WB-03 |
+| 2 | L38→L44 (Sai) | U159-WB-01, U159-WB-03, U159-WB-04 |
 | 3 | L44→L45 (Đúng) | U159-WB-03 |
 | 4 | L44→L51 (Sai) | U159-WB-01, U159-WB-04 |
 | 5 | L51→L52 (Đúng) | U159-WB-04 |

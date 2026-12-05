@@ -59,7 +59,7 @@ flowchart TD
 | Mã TC | Đầu vào | Kết quả mong đợi | Nhánh phủ | Thực tế |
 |---|---|---|---|---|
 | U296-WB-01 | current_slots=None; is_scheduled=False | assert "part of the current schedule" in result; assert result == str(submission_views.phrases.base.delete_warning) | L340→L346 (Sai) | Pass |
-| U296-WB-02 | current_slots=namespace(exists=<function <lambda> at 0x0000025930D28220>); is_scheduled=True | assert "part of the current schedule" in result; assert result == str(submission_views.phrases.base.delete_warning) | L340→L341 (Đúng) | Pass |
+| U296-WB-02 | current_slots=namespace(exists=<function <lambda> at 0x00000229EAF6B880>); is_scheduled=True | assert "part of the current schedule" in result; assert result == str(submission_views.phrases.base.delete_warning) | L340→L341 (Đúng) | Pass |
 
 Test tương ứng (pytest node id):
 

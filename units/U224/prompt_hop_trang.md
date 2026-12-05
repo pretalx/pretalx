@@ -72,8 +72,8 @@ Lý do không có nhánh: quyết định nằm trong một biểu thức (`and`
 
 | # | Điều kiện | Loại | Kết quả 1 | Kết quả 2 |
 |---:|---|---|---|---|
-| 1 | `event` (L42) | toán hạng and | Đúng: U224-WB-02, U224-WB-01, U224-WB-03 | Sai: U224-WB-04 |
-| 2 | `event.is_public` (L43) | toán hạng and | Đúng: U224-WB-01, U224-WB-03 | Sai: U224-WB-02 |
+| 1 | `event` (L42) | toán hạng and | Đúng: U224-WB-03, U224-WB-01, U224-WB-02 | Sai: U224-WB-04 |
+| 2 | `event.is_public` (L43) | toán hạng and | Đúng: U224-WB-03, U224-WB-01 | Sai: U224-WB-02 |
 | 3 | `event.get_feature_flag("show_schedule")` (L44) | toán hạng and | Đúng: U224-WB-03 | Sai: U224-WB-01 |
 
 ## 3.3. Cách gọi unit và chuẩn bị dữ liệu trong file test
