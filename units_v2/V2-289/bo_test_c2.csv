@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-289-WB-01,V2-289,accept_team_invite,test_V2_289_accept_team_invite.py,test_V2_289_C2_branch_L77_false_invite_exists,L77→L79 (Sai),START → 1 → 3 → EXIT,Pass
+V2-289-WB-02,V2-289,accept_team_invite,test_V2_289_accept_team_invite.py,test_V2_289_C2_branch_L77_true_invite_is_none,L77→L78 (Đúng),START → 1 → 2 → EXIT,Pass

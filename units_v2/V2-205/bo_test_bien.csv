@@ -1,0 +1,4 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-205-BB-04,ScheduleNoJsView.get_schedule_data,src/pretalx/agenda/views/schedule.py,Biên,len(data) = 0 (min),ScheduleData.data = [],ScheduleNoJsView.get_schedule_data(view),"{'data': []}",Đúng như kết quả mong đợi,Pass
+V2-205-BB-05,ScheduleNoJsView.get_schedule_data,src/pretalx/agenda/views/schedule.py,Cận biên,len(data) = 1 (min+1),ScheduleData.data có 1 ngày 1 phòng rỗng,ScheduleNoJsView.get_schedule_data(view),"{'data': [{'index': 1, 'talks': []}]}",Đúng như kết quả mong đợi,Pass
+V2-205-BB-06,ScheduleNoJsView.get_schedule_data,src/pretalx/agenda/views/schedule.py,Cận biên,len(data) = 2 (lặp nhiều lần),ScheduleData.data có 2 ngày,ScheduleNoJsView.get_schedule_data(view),"Cả 2 ngày đều bỏ 'rooms' và có 'talks' đã sắp xếp",Đúng như kết quả mong đợi,Pass

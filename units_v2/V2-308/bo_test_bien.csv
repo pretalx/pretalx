@@ -1,0 +1,4 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-308-BB-04,ReviewerForProposalForm.__init__,src/pretalx/orga/forms/review.py,Biên,len(self.submissions) = 0 (0 lần lặp),submissions=[],ReviewerForProposalForm.__init__(form),len(form.fields) == 0,Đúng như kết quả mong đợi,Pass
+V2-308-BB-05,ReviewerForProposalForm.__init__,src/pretalx/orga/forms/review.py,Cận biên,len(self.submissions) = 1 (1 lần lặp),submissions=[S1],ReviewerForProposalForm.__init__(form),"list(form.fields.keys()) == [""SUB1""]",Đúng như kết quả mong đợi,Pass
+V2-308-BB-06,ReviewerForProposalForm.__init__,src/pretalx/orga/forms/review.py,Cận biên,len(self.submissions) = 2 (2 lần lặp),"submissions=[S1, S2]",ReviewerForProposalForm.__init__(form),"list(form.fields.keys()) == [""SUB1"", ""SUB2""]",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-185-WB-01,V2-185,SpeakerProfileForm.save,test_V2_185_SpeakerProfileForm_save.py,test_V2_185_C2_01_both_fields_present_true_true,L162→L163 (Đúng); L166→L167 (Đúng),START → 1 → 2 → 3 → 4 → EXIT,Pass
+V2-185-WB-02,V2-185,SpeakerProfileForm.save,test_V2_185_SpeakerProfileForm_save.py,test_V2_185_C2_02_neither_field_present_false_false,L162→L166 (Sai); L166→L170 (Sai),START → 1 → 3 → 5 → EXIT,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-271-WB-01,V2-271,handle_csrf_failure,test_V2_271_handle_csrf_failure.py,test_c2_branch_L101_L102_api_error_response_returned,L101→L102 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-271-WB-02,V2-271,handle_csrf_failure,test_V2_271_handle_csrf_failure.py,test_c2_branch_L101_L103_render_in_event_context_returned,L101→L103 (Sai),START → 1 → 3 → EXIT,Pass

@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-044-WB-01,V2-044,CfPFlow.get_config,test_V2_044_CfPFlow_get_config.py,test_c2_json_str_steps_loop_2_and_json_compat_true,L68→L69 (Đúng); L70→L73 (Sai); L75→L76 (Đúng); L76→L77 (lặp); L76→L78 (thoát vòng lặp); L78→L79 (Đúng),START → 1 → 2 → 3 → 5 → 6 → 7 → 8 → 7 → 9 → 10 → EXIT,Pass
+V2-044-WB-02,V2-044,CfPFlow.get_config,test_V2_044_CfPFlow_get_config.py,test_c2_steps_not_dict_and_json_compat_false,L68→L70 (Sai); L70→L73 (Sai); L75→L78 (Sai); L78→L80 (Sai),START → 1 → 3 → 5 → 6 → 9 → 11 → EXIT,Pass
+V2-044-WB-03,V2-044,CfPFlow.get_config,test_V2_044_CfPFlow_get_config.py,test_c2_empty_str_skips_json_loads_returns_empty,L68→L70 (Sai); L70→L71 (Đúng),START → 1 → 3 → 4 → EXIT,Pass

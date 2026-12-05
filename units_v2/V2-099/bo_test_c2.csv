@@ -1,0 +1,6 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-099-WB-01,V2-099,has_reviewer_access,test_V2_099_has_reviewer_access.py,test_c2_L170_true_L172_false_track_filter,L157→L159 (Sai); L164→L170 (Sai); L170→L171 (Đúng); L172→L174 (Sai),START → 1 → 3 → 4 → 6 → 7 → 8 → 10 → EXIT,Pass
+V2-099-WB-02,V2-099,has_reviewer_access,test_V2_099_has_reviewer_access.py,test_c2_L157_true_none_and_anonymous,L157→L158 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-099-WB-03,V2-099,has_reviewer_access,test_V2_099_has_reviewer_access.py,test_c2_L162_except_attribute_error_and_object_does_not_exist,L157→L159 (Sai); L164→L169 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
+V2-099-WB-04,V2-099,has_reviewer_access,test_V2_099_has_reviewer_access.py,test_c2_L170_false_assigned_reviewers,L157→L159 (Sai); L164→L170 (Sai); L170→L175 (Sai),START → 1 → 3 → 4 → 6 → 11 → EXIT,Pass
+V2-099-WB-05,V2-099,has_reviewer_access,test_V2_099_has_reviewer_access.py,test_c2_L170_true_L172_true_all_tracks_none,L157→L159 (Sai); L164→L170 (Sai); L170→L171 (Đúng); L172→L173 (Đúng),START → 1 → 3 → 4 → 6 → 7 → 8 → 9 → EXIT,Pass

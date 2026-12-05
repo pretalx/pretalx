@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-359-WB-01,V2-359,submitters_for_event,test_V2_359_submitters_for_event.py,test_V2_359_c2_include_bare_false,L89→L94 (Sai),START → 1 → 3 → EXIT,Pass
+V2-359-WB-02,V2-359,submitters_for_event,test_V2_359_submitters_for_event.py,test_V2_359_c2_include_bare_true,L89→L90 (Đúng),START → 1 → 2 → EXIT,Pass

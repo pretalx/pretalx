@@ -1,0 +1,4 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-327-BB-05,CfPQuestionRemind.form_valid,src/pretalx/orga/views/cfp.py,Biên,len(people) = 0 (vòng lặp 0 lần),people = [],view.form_valid(form),"save_draft gọi 0 lần, trả về super().form_valid(form)",Đúng như kết quả mong đợi,Pass
+V2-327-BB-06,CfPQuestionRemind.form_valid,src/pretalx/orga/views/cfp.py,Cận biên,len(people) = 1 (vòng lặp 1 lần),people = [p1] đều thiếu 1 câu hỏi,view.form_valid(form),save_draft gọi đúng 1 lần cho [p1],Đúng như kết quả mong đợi,Pass
+V2-327-BB-07,CfPQuestionRemind.form_valid,src/pretalx/orga/views/cfp.py,Cận biên,len(people) = 2 (vòng lặp 2 lần),people = [p1, p2] đều thiếu câu hỏi,view.form_valid(form),"save_draft gọi đúng 2 lần (lần lượt [p1] và [p2])",Đúng như kết quả mong đợi,Pass

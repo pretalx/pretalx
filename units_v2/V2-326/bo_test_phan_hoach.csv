@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+RecoverView.form_valid,src/pretalx/orga/views/auth.py,"self.kwargs.get('token')",P1: token hợp lệ (change_password_after_reset trả về True) → messages.success + super().form_valid(form),"P2: token không hợp lệ / hết hạn / thiếu (None) (change_password_after_reset trả về False) → trả về self.token_invalid()",không có biên số – chỉ phân hoạch
+RecoverView.form_valid,src/pretalx/orga/views/auth.py,"form.cleaned_data['password']",P1: chuỗi mật khẩu mới hợp lệ truyền vào change_password_after_reset,không có phân hoạch lỗi tại unit này (đã qua form validation),không có biên số
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-326-BB-01,RecoverView.form_valid,src/pretalx/orga/views/auth.py,Phân hoạch,token: P1; password: P1,"self.kwargs = {'token': 'valid-tok'}; stub change_password_after_reset -> True; stub super().form_valid -> resp","view.form_valid(form(password='NewPass123'))","Gọi change_password_after_reset('valid-tok', 'NewPass123'), gọi messages.success(request, phrases.cfp.auth_reset_success), trả về resp",Đúng như kết quả mong đợi,Pass
+V2-326-BB-02,RecoverView.form_valid,src/pretalx/orga/views/auth.py,Phân hoạch,token: P2 (invalid); password: P1,"self.kwargs = {'token': 'bad-tok'}; stub change_password_after_reset -> False","view.form_valid(form(password='NewPass123'))","Trả về self.token_invalid(), không gọi messages.success và không gọi super().form_valid",Đúng như kết quả mong đợi,Pass
+V2-326-BB-03,RecoverView.form_valid,src/pretalx/orga/views/auth.py,Phân hoạch,token: P2 (missing); password: P1,"self.kwargs = {}; stub change_password_after_reset -> False","view.form_valid(form(password='NewPass123'))","Gọi change_password_after_reset(None, 'NewPass123') và trả về self.token_invalid()",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-055-WB-01,V2-055,FileCleanupMixin.save,test_V2_055_FileCleanupMixin_save.py,test_c2_all_field_comparison_branches,L223→L228 (Sai); L234→L235 (lặp); L234→L240 (thoát vòng lặp); L235→L234 (Sai); L235→L236 (Đúng); L237→L234 (Sai); L237→L238 (Đúng); L241→L242 (lặp); L241→L243 (thoát vòng lặp),START → 1 → 3 → 4 → 5 → 4 → 9 → 5 → 4 → 5 → 6 → 7 → 4 → 7 → 8 → 10 → 11 → 10 → 12 → EXIT,Pass
+V2-055-WB-02,V2-055,FileCleanupMixin.save,test_V2_055_FileCleanupMixin_save.py,test_c2_adding_early_return,L223→L226 (Đúng),START → 1 → 2 → EXIT,Pass

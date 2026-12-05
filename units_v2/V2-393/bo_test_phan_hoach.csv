@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Submission.display_title_with_speakers,src/pretalx/submission/models/submission.py,self.sorted_speakers,"P1: rỗng ([], không có diễn giả); P2: không rỗng (có >= 1 diễn giả)",,"không có biên số – chỉ phân hoạch"
+Submission.display_title_with_speakers,src/pretalx/submission/models/submission.py,self.title,"P1: tiêu đề không rỗng (vd. ""Intro to Python""); P2: tiêu đề rỗng """"",,"không có biên số – chỉ phân hoạch"
+Submission.display_title_with_speakers,src/pretalx/submission/models/submission.py,self.display_speaker_names,"P1: tên diễn giả (vd. ""Alice, Bob"")",,"không có biên số – chỉ phân hoạch"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-393-BB-01,Submission.display_title_with_speakers,src/pretalx/submission/models/submission.py,Phân hoạch,"sorted_speakers: P1; title: P1",phrases.base mặc định,"title=""Intro to Python"", sorted_speakers=[], display_speaker_names=""""","Tiêu đề bọc ngoặc kép mở/đóng, không có hậu tố ""by ...""",Đúng như kết quả mong đợi,Pass
+V2-393-BB-02,Submission.display_title_with_speakers,src/pretalx/submission/models/submission.py,Phân hoạch,"sorted_speakers: P2; title: P1; display_speaker_names: P1","phrases.base mặc định, ngôn ngữ ""en""","title=""Intro to Python"", sorted_speakers=[speaker1], display_speaker_names=""Alice, Bob""","""{quotation_open}Intro to Python{quotation_close} by Alice, Bob""",Đúng như kết quả mong đợi,Pass
+V2-393-BB-03,Submission.display_title_with_speakers,src/pretalx/submission/models/submission.py,Phân hoạch,"sorted_speakers: P1; title: P2",phrases.base mặc định,"title="""", sorted_speakers=[], display_speaker_names=""""","""{quotation_open}{quotation_close}""",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-216-WB-01,V2-216,PretalxViewSetMixin.get_serializer_context,test_V2_216_PretalxViewSetMixin_get_serializer_context.py,test_V2_216_C2_branch_L55_false_skips_override_locale,L55→L57 (Sai),START → 1 → 3 → EXIT,Pass
+V2-216-WB-02,V2-216,PretalxViewSetMixin.get_serializer_context,test_V2_216_PretalxViewSetMixin_get_serializer_context.py,test_V2_216_C2_branch_L55_true_sets_override_locale,L55→L56 (Đúng),START → 1 → 2 → EXIT,Pass

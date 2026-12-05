@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-166-WB-01,V2-166,redirect_view,test_V2_166_redirect_view.py,test_c2_branch_allowed_scheme_not_samesite,L40→L43 (Sai); L43→L44 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-166-WB-02,V2-166,redirect_view,test_V2_166_redirect_view.py,test_c2_branch_allowed_scheme_samesite,L40→L43 (Sai); L43→L51 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-166-WB-03,V2-166,redirect_view,test_V2_166_redirect_view.py,test_c2_branch_disallowed_scheme,L40→L41 (Đúng),START → 1 → 2 → EXIT,Pass

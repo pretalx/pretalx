@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+remap_filters,src/pretalx/common/receivers.py,filters,"P1: dict rỗng {} → {}; P2: dict có phần tử ánh xạ thành công (cả new_param và new_values đều khác rỗng) → giữ lại; P3: dict có phần tử ánh xạ ra new_param falsy hoặc new_values rỗng → bị loại bỏ",Không có,"số phần tử của filters: 0 (rỗng), 1 (1 phần tử), 2 (nhiều phần tử)"
+remap_filters,src/pretalx/common/receivers.py,**maps,"P1: các bảng ánh xạ chứa khóa khớp; P2: các bảng ánh xạ rỗng",Không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-154-BB-01,remap_filters,src/pretalx/common/receivers.py,Phân hoạch,"filters: P1 ({}); maps: P2",Các map rỗng,"remap_filters({}, **maps)",{},Đúng như kết quả mong đợi,Pass
+V2-154-BB-02,remap_filters,src/pretalx/common/receivers.py,Phân hoạch,"filters: P2; maps: P1","track_map={1: obj(pk=10)}","remap_filters({'track': ['1']}, **maps)","{'track': ['10']}",Đúng như kết quả mong đợi,Pass
+V2-154-BB-03,remap_filters,src/pretalx/common/receivers.py,Phân hoạch,"filters: P3 (new_values rỗng); maps: P2",track_map={},"remap_filters({'track': ['99']}, **maps)",{},Đúng như kết quả mong đợi,Pass
+V2-154-BB-04,remap_filters,src/pretalx/common/receivers.py,Phân hoạch,"filters: P3 (new_param là None); maps: P2",question_map={},"remap_filters({'question_5': ['yes']}, **maps)",{},Đúng như kết quả mong đợi,Pass
+V2-154-BB-05,remap_filters,src/pretalx/common/receivers.py,Phân hoạch,"filters: P2 + P3 kết hợp; maps: P1","track_map={1: obj(pk=10)}, tag_map={}","remap_filters({'track': ['1'], 'tags': ['99'], 'state': ['accepted']}, **maps)","{'track': ['10'], 'state': ['accepted']}",Đúng như kết quả mong đợi,Pass

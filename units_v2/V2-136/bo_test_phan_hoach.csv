@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ScheduleViewSet.get_queryset,src/pretalx/api/views/schedule.py,self.event,"P1: None; P2: có event với current_schedule khác None; P3: có event với current_schedule là None",Không áp dụng,không có biên số – chỉ phân hoạch
+ScheduleViewSet.get_queryset,src/pretalx/api/views/schedule.py,"self.request.user.has_perm('schedule.orga_view_schedule', self.event)","P1: True (quyền organiser); P2: False (người dùng thường)",Không áp dụng,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-136-BB-01,ScheduleViewSet.get_queryset,src/pretalx/api/views/schedule.py,Phân hoạch,self.event: P1 (None),"self.event = None, self.queryset = default_qs",ScheduleViewSet.get_queryset(view),Trả về default_qs,Đúng như kết quả mong đợi,Pass
+V2-136-BB-02,ScheduleViewSet.get_queryset,src/pretalx/api/views/schedule.py,Phân hoạch,self.event: P2; has_perm: P1 (True),"event.current_schedule.pk = 5, has_perm = True",ScheduleViewSet.get_queryset(view),Trả về event.schedules.all(),Đúng như kết quả mong đợi,Pass
+V2-136-BB-03,ScheduleViewSet.get_queryset,src/pretalx/api/views/schedule.py,Phân hoạch,self.event: P2; has_perm: P2 (False),"event.current_schedule.pk = 5, has_perm = False",ScheduleViewSet.get_queryset(view),Trả về event.schedules.filter(pk=5),Đúng như kết quả mong đợi,Pass
+V2-136-BB-04,ScheduleViewSet.get_queryset,src/pretalx/api/views/schedule.py,Phân hoạch,self.event: P3 (current_schedule=None); has_perm: P2 (False),"event.current_schedule = None, has_perm = False",ScheduleViewSet.get_queryset(view),Trả về event.schedules.filter(pk=None),Đúng như kết quả mong đợi,Pass

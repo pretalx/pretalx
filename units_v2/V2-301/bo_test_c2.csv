@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-301-WB-01,V2-301,Recipient.get_locale_for_event,test_V2_301_Recipient_get_locale_for_event.py,test_V2_301_C2_branch_L58_false_speaker_none,L58→L60 (Sai),START → 1 → 3 → EXIT,Pass
+V2-301-WB-02,V2-301,Recipient.get_locale_for_event,test_V2_301_Recipient_get_locale_for_event.py,test_V2_301_C2_branch_L58_true_speaker_exists,L58→L59 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-361-WB-01,V2-361,correct_unverified_email,test_V2_361_correct_unverified_email.py,test_V2_361_c2_non_unverified_raises,L271→L272 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-361-WB-02,V2-361,correct_unverified_email,test_V2_361_correct_unverified_email.py,test_V2_361_c2_unverified_success,L271→L275 (Sai),START → 1 → 3 → EXIT,Pass

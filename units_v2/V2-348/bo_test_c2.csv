@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-348-WB-01,V2-348,ReviewAssignment.form_invalid,test_V2_348_ReviewAssignment_form_invalid.py,test_c2_branch_L925_to_L926_htmx_true,L925→L926 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-348-WB-02,V2-348,ReviewAssignment.form_invalid,test_V2_348_ReviewAssignment_form_invalid.py,test_c2_branch_L925_to_L936_htmx_false,L925→L936 (Sai),START → 1 → 3 → EXIT,Pass

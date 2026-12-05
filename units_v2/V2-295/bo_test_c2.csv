@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-295-WB-01,V2-295,Team.events,test_V2_295_Team_events.py,test_V2_295_C2_branch_L194_false,L194→L196 (Sai),START → 1 → 3 → EXIT,Pass
+V2-295-WB-02,V2-295,Team.events,test_V2_295_Team_events.py,test_V2_295_C2_branch_L194_true,L194→L195 (Đúng),START → 1 → 2 → EXIT,Pass

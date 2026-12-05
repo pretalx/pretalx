@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,record.template,P1: None → trả về None; P2: đối tượng template khác None → kiểm tra role,không có,không có biên số – chỉ phân hoạch
+OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,record.template.role,"P1: None / """" (falsy) → trả về None; P2: chuỗi role khác rỗng → trả về record.template.role",không có,"độ dài len(role): 0 (""""), 1 (""a"")"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-314-BB-01,OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,Phân hoạch,"record.template: P2; role: P2","record.template = SimpleNamespace(role=""new_submission"")",value_template_role(record),"Trả về ""new_submission""",Đúng như kết quả mong đợi,Pass
+V2-314-BB-02,OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,Phân hoạch,"record.template: P2; role: P1 (None)","record.template = SimpleNamespace(role=None)",value_template_role(record),Trả về None,Đúng như kết quả mong đợi,Pass
+V2-314-BB-03,OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,Phân hoạch,"record.template: P2; role: P1 ("""")","record.template = SimpleNamespace(role="""")",value_template_role(record),Trả về None,Đúng như kết quả mong đợi,Pass
+V2-314-BB-04,OutboxMailTable.value_template_role,src/pretalx/orga/tables/mail.py,Phân hoạch,record.template: P1 (None),record.template = None,value_template_role(record),Trả về None,Đúng như kết quả mong đợi,Pass

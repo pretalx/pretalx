@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-340-WB-01,V2-340,ComposeMailBaseView.handle_task_success,test_V2_340_ComposeMailBaseView_handle_task_success.py,test_v2_340_c2_branch_false_no_render_failures,L449→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-340-WB-02,V2-340,ComposeMailBaseView.handle_task_success,test_V2_340_ComposeMailBaseView_handle_task_success.py,test_v2_340_c2_branch_true_has_render_failures,L449→L450 (Đúng),START → 1 → 2 → EXIT,Pass

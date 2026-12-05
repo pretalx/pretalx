@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Command.handle,src/pretalx/common/management/commands/sendtestemail.py,"options[""email""]","P1: danh sách rỗng [] → không gửi email; P2: danh sách có >= 1 địa chỉ, gửi thành công → ghi stdout (SUCCESS); P3: gặp OSError khi gửi → ghi stderr (ERROR); P4: gặp smtplib.SMTPException khi gửi → ghi stderr (ERROR)","P5: options thiếu khóa ""email"" → KeyError","số phần tử options[""email""] (vòng lặp for): 0 phần tử (min), 1 phần tử (min+1), 2 phần tử"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-249-BB-01,Command.handle,src/pretalx/common/management/commands/sendtestemail.py,Phân hoạch,"options[""email""]: P1","Stub self (stdout, stderr, style), stub task_send_transient.apply",handle(email=[]),"Không gọi apply, stdout và stderr rỗng",Đúng như kết quả mong đợi,Pass
+V2-249-BB-02,Command.handle,src/pretalx/common/management/commands/sendtestemail.py,Phân hoạch,"options[""email""]: P2",Stub task_send_transient.apply thành công,"handle(email=[""a@example.com""])","Gọi apply với to=[""a@example.com""], html=None; ghi ""Test email sent to a@example.com"" ra stdout; stderr rỗng",Đúng như kết quả mong đợi,Pass
+V2-249-BB-03,Command.handle,src/pretalx/common/management/commands/sendtestemail.py,Phân hoạch,"options[""email""]: P3","Stub task_send_transient.apply ném OSError(""conn refused"")","handle(email=[""a@example.com""])","Không văng lỗi; ghi ""Failed to send test email to a@example.com: conn refused"" ra stderr; stdout rỗng",Đúng như kết quả mong đợi,Pass
+V2-249-BB-04,Command.handle,src/pretalx/common/management/commands/sendtestemail.py,Phân hoạch,"options[""email""]: P4","Stub task_send_transient.apply ném smtplib.SMTPException(""smtp down"")","handle(email=[""b@example.com""])","Không văng lỗi; ghi ""Failed to send test email to b@example.com: smtp down"" ra stderr; stdout rỗng",Đúng như kết quả mong đợi,Pass
+V2-249-BB-05,Command.handle,src/pretalx/common/management/commands/sendtestemail.py,Phân hoạch,"options[""email""]: P5 (Invalid)",Stub self,"handle() (thiếu khóa ""email"")",Ném KeyError,Đúng như kết quả mong đợi,Pass

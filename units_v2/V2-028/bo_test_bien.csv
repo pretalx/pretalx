@@ -1,0 +1,4 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-028-BB-09,UploadView.post,src/pretalx/api/views/upload.py,Cận biên,file_obj.size = limit - 1 (999),"FILE_UPLOAD_DEFAULT_LIMIT = 1000, PDF hợp lệ",size = 999,"Response({'id': 'file:...'}, status=201)",Đúng như kết quả mong đợi,Pass
+V2-028-BB-10,UploadView.post,src/pretalx/api/views/upload.py,Biên,"file_obj.size = limit (1000, max hợp lệ)","FILE_UPLOAD_DEFAULT_LIMIT = 1000, PDF hợp lệ",size = 1000,"Response({'id': 'file:...'}, status=201)",Đúng như kết quả mong đợi,Pass
+V2-028-BB-11,UploadView.post,src/pretalx/api/views/upload.py,Cận biên,"file_obj.size = limit + 1 (1001, vượt giới hạn)","FILE_UPLOAD_DEFAULT_LIMIT = 1000, PDF hợp lệ",size = 1001,Raise ValidationError (cảnh báo kích thước),Đúng như kết quả mong đợi,Pass

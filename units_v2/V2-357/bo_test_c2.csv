@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-357-WB-01,V2-357,SubmissionStats.raw_submission_timeline_data,test_V2_357_SubmissionStats_raw_submission_timeline_data.py,test_V2_357_c2_multiple_dates_true_branch,L1100→L1101 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-357-WB-02,V2-357,SubmissionStats.raw_submission_timeline_data,test_V2_357_SubmissionStats_raw_submission_timeline_data.py,test_V2_357_c2_single_or_zero_dates_false_branch,L1100→thoát hàm (Sai),START → 1 → EXIT,Pass

@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TrackView.delete_handler,src/pretalx/orga/views/cfp.py,self.object (trạng thái can_delete_track(self.object)),"P1: can_delete_track(self.object) == True (track chưa gắn proposal, cho phép xóa)","P2: can_delete_track(self.object) == False (track đang gắn proposal, không thể xóa)",không có biên số – chỉ phân hoạch
+TrackView.delete_handler,src/pretalx/orga/views/cfp.py,Trạng thái thực thi super().delete_handler (khi P1),"P1: xóa thành công, trả về response",P2: ném ProtectedError (race condition),không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-329-BB-01,TrackView.delete_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P2 (can_delete_track = False),"Stub can_delete_track trả False, stub messages.error và self.delete_view","view.delete_handler(request, pk=1)","Gọi messages.error(request, 'This track is in use in a proposal and cannot be deleted.'), không gọi super().delete_handler, trả về kết quả self.delete_view",Đúng như kết quả mong đợi,Pass
+V2-329-BB-02,TrackView.delete_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P1; super().delete_handler: P1,"Stub can_delete_track trả True, stub super().delete_handler trả response thành công","view.delete_handler(request, pk=1)","Gọi super().delete_handler(request, pk=1) và trả về response đó, không gọi messages.error",Đúng như kết quả mong đợi,Pass
+V2-329-BB-03,TrackView.delete_handler,src/pretalx/orga/views/cfp.py,Phân hoạch,self.object: P1; super().delete_handler: P2 (ProtectedError),"Stub can_delete_track trả True, stub super().delete_handler ném ProtectedError","view.delete_handler(request, pk=1)","Bắt ProtectedError, gọi messages.error(request, 'This track is in use in a proposal and cannot be deleted.') và trả về kết quả self.delete_view",Đúng như kết quả mong đợi,Pass

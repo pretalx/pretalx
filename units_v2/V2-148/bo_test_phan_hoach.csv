@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+load_img,src/pretalx/common/image.py,image (qua _open_image),"P1: mode là ""RGB"" hoặc ""RGBA"" → giữ nguyên; P2: mode == ""P"" có ""transparency"" trong info → chuyển ""RGBA""; P3: mode.lower() in (""la"", ""pa"") → chuyển ""RGBA""; P4: mode khác (""L"", ""CMYK"", ""P"" không có ""transparency"") → chuyển ""RGB""","P5: không phải ảnh hợp lệ (UnidentifiedImageError) → trả về None",không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-148-BB-01,load_img,src/pretalx/common/image.py,Phân hoạch,image: P5 (UnidentifiedImageError),_open_image ném PIL.Image.UnidentifiedImageError,load_img(bad_input),Trả về None,Đúng như kết quả mong đợi,Pass
+V2-148-BB-02,load_img,src/pretalx/common/image.py,Phân hoạch,"image: P1 (mode=""RGB"")","_open_image trả về ảnh mode=""RGB""",load_img(img_in),Trả về đúng đối tượng ảnh gốc; không gọi convert,Đúng như kết quả mong đợi,Pass
+V2-148-BB-03,load_img,src/pretalx/common/image.py,Phân hoạch,"image: P1 (mode=""RGBA"")","_open_image trả về ảnh mode=""RGBA""",load_img(img_in),Trả về đúng đối tượng ảnh gốc; không gọi convert,Đúng như kết quả mong đợi,Pass
+V2-148-BB-04,load_img,src/pretalx/common/image.py,Phân hoạch,"image: P2 (mode=""P"", có ""transparency"")","_open_image trả về ảnh mode=""P"", info={""transparency"": 0}",load_img(img_in),"Gọi convert(""RGBA"") và trả về ảnh mới",Đúng như kết quả mong đợi,Pass
+V2-148-BB-05,load_img,src/pretalx/common/image.py,Phân hoạch,"image: P3 (mode=""LA"")","_open_image trả về ảnh mode=""LA""",load_img(img_in),"Gọi convert(""RGBA"") và trả về ảnh mới",Đúng như kết quả mong đợi,Pass
+V2-148-BB-06,load_img,src/pretalx/common/image.py,Phân hoạch,"image: P4 (mode=""L"")","_open_image trả về ảnh mode=""L""",load_img(img_in),"Gọi convert(""RGB"") và trả về ảnh mới",Đúng như kết quả mong đợi,Pass

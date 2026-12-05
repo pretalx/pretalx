@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Review.display_score,src/pretalx/submission/models/review.py,self.score,"P1: None → ""×""; P2: số nguyên hoặc thập phân có phần thập phân = 0 → str(int(score)); P3: số thập phân có phần thập phân ≠ 0 → str(score)",P4: chuỗi không phải số → ValueError,"quanh 0 (-0.01, 0.00, 0.01) và quanh số nguyên 1 (0.99, 1.00, 1.01)"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-198-BB-01,Review.display_score,src/pretalx/submission/models/review.py,Phân hoạch,self.score: P1,self.score = None,Review.display_score.func(self),"×",Đúng như kết quả mong đợi,Pass
+V2-198-BB-02,Review.display_score,src/pretalx/submission/models/review.py,Phân hoạch,self.score: P2 (dương),"self.score = Decimal('3.00')",Review.display_score.func(self),"3",Đúng như kết quả mong đợi,Pass
+V2-198-BB-03,Review.display_score,src/pretalx/submission/models/review.py,Phân hoạch,self.score: P2 (âm),self.score = -2.0,Review.display_score.func(self),"-2",Đúng như kết quả mong đợi,Pass
+V2-198-BB-04,Review.display_score,src/pretalx/submission/models/review.py,Phân hoạch,self.score: P3 (dương),"self.score = Decimal('2.5')",Review.display_score.func(self),"2.5",Đúng như kết quả mong đợi,Pass
+V2-198-BB-05,Review.display_score,src/pretalx/submission/models/review.py,Phân hoạch,self.score: P3 (âm),"self.score = Decimal('-0.75')",Review.display_score.func(self),"-0.75",Đúng như kết quả mong đợi,Pass
+V2-198-BB-06,Review.display_score,src/pretalx/submission/models/review.py,Phân hoạch,self.score: P4 (Invalid),self.score = 'abc',Review.display_score.func(self),Ném ValueError,Đúng như kết quả mong đợi,Pass

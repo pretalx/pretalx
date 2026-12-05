@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-096-WB-01,V2-096,send_state_mail,test_V2_096_send_state_mail.py,test_c2_L386_no_L388_match_rejected_L394_loop_L397_both,L386→L388 (không khớp); L388→L389 (khớp); L394→L397 (lặp); L394→thoát hàm (thoát vòng lặp); L397→L398 (Đúng); L397→L399 (Sai),START → 1 → 3 → 4 → 6 → 7 → 6 → EXIT → 7 → 8 → 7 → 9 → EXIT,Pass
+V2-096-WB-02,V2-096,send_state_mail,test_V2_096_send_state_mail.py,test_c2_L386_match_accepted_L394_zero_speakers,L386→L387 (khớp); L394→thoát hàm (thoát vòng lặp),START → 1 → 2 → 6 → EXIT,Pass
+V2-096-WB-03,V2-096,send_state_mail,test_V2_096_send_state_mail.py,test_c2_L388_no_default_case_returns,L386→L388 (không khớp); L388→L390 (không khớp),START → 1 → 3 → 5 → EXIT,Pass

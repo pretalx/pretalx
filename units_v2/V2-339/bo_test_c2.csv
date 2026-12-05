@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-339-WB-01,V2-339,HtmlExportTriggerView.post,test_V2_339_HtmlExportTriggerView_post.py,test_v2_339_c2_branch_false_no_cached_file,L341→L344 (Sai),START → 1 → 3 → EXIT,Pass
+V2-339-WB-02,V2-339,HtmlExportTriggerView.post,test_V2_339_HtmlExportTriggerView_post.py,test_v2_339_c2_branch_true_cached_file_exists,L341→L342 (Đúng),START → 1 → 2 → EXIT,Pass

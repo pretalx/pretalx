@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-395-WB-01,V2-395,Submission.score_categories,test_V2_395_Submission_score_categories.py,test_V2_395_C2_L629_false_track_none,L629→L631 (Sai),START → 1 → 3 → EXIT,Pass
+V2-395-WB-02,V2-395,Submission.score_categories,test_V2_395_Submission_score_categories.py,test_V2_395_C2_L629_true_track_present,L629→L630 (Đúng),START → 1 → 2 → EXIT,Pass

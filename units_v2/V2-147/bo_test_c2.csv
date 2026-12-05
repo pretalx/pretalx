@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-147-WB-01,V2-147,GroupedSelectMultiple.optgroups,test_V2_147_GroupedSelectMultiple_optgroups.py,test_c2_loop_same_group_and_new_group,L366→L367 (lặp); L366→L391 (thoát vòng lặp); L370→L371 (Đúng); L370→L376 (Sai),START → 1 → 2 → 1 → 6 → 3 → 4 → 3 → 5 → EXIT,Pass

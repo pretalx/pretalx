@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-336-WB-01,V2-336,EventWizard.post,test_V2_336_EventWizard_post.py,test_v2_336_c2_branch_false_tz_absent,L653→L656 (Sai),START → 1 → 3 → EXIT,Pass
+V2-336-WB-02,V2-336,EventWizard.post,test_V2_336_EventWizard_post.py,test_v2_336_c2_branch_true_tz_present,L653→L654 (Đúng),START → 1 → 2 → EXIT,Pass

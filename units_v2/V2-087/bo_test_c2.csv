@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-087-WB-01,V2-087,ComposeMailBaseView.get_form_kwargs,test_V2_087_ComposeMailBaseView_get_form_kwargs.py,test_V2_087_C2_template_found_and_loop_both_branches,L465→L466 (Đúng); L469→L470 (Đúng); L474→L475 (lặp); L474→L477 (thoát vòng lặp); L475→L474 (Sai); L475→L476 (Đúng),START → 1 → 2 → 3 → 4 → 5 → 6 → 5 → 8 → 6 → 5 → 6 → 7 → EXIT,Pass
+V2-087-WB-02,V2-087,ComposeMailBaseView.get_form_kwargs,test_V2_087_ComposeMailBaseView_get_form_kwargs.py,test_V2_087_C2_no_template_empty_base_fields,L465→L474 (Sai); L474→L477 (thoát vòng lặp),START → 1 → 5 → 8 → EXIT,Pass
+V2-087-WB-03,V2-087,ComposeMailBaseView.get_form_kwargs,test_V2_087_ComposeMailBaseView_get_form_kwargs.py,test_V2_087_C2_template_not_found,L465→L466 (Đúng); L469→L474 (Sai); L474→L475 (lặp); L474→L477 (thoát vòng lặp); L475→L474 (Sai),START → 1 → 2 → 3 → 5 → 6 → 5 → 8 → 6 → 5 → EXIT,Pass

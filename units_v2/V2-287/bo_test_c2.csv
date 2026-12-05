@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-287-WB-01,V2-287,create_organiser_with_team,test_V2_287_create_organiser_with_team.py,test_c2_loop_one_and_two_iterations,L24→L25 (lặp); L24→L26 (thoát vòng lặp),START → 1 → 2 → 1 → 3 → EXIT,Pass

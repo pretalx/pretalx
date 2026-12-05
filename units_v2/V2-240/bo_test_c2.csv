@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-240-WB-01,V2-240,ProfilePictureField.has_changed,test_V2_240_ProfilePictureField_has_changed.py,test_V2_240_C2_branch_L353_false_dict_keep_and_change,L353→L355 (Sai),START → 1 → 3 → EXIT,Pass
+V2-240-WB-02,V2-240,ProfilePictureField.has_changed,test_V2_240_ProfilePictureField_has_changed.py,test_V2_240_C2_branch_L353_true_not_dict,L353→L354 (Đúng),START → 1 → 2 → EXIT,Pass

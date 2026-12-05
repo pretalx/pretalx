@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-179-WB-01,V2-179,MailDelete.post,test_V2_179_MailDelete_post.py,test_V2_179_C2_02_one_mail_loop_enter_and_exit,L253→L261 (Sai); L261→L262 (lặp); L261→L265 (thoát vòng lặp),START → 1 → 3 → 4 → 3 → 5 → EXIT,Pass
+V2-179-WB-02,V2-179,MailDelete.post,test_V2_179_MailDelete_post.py,test_V2_179_C2_01_empty_mails_true_branch,L253→L254 (Đúng),START → 1 → 2 → EXIT,Pass

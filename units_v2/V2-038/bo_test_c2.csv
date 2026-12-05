@@ -1,0 +1,7 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-038-WB-01,V2-038,SubmissionStateChange.form_valid,test_V2_038_SubmissionStateChange_form_valid.py,test_c2_L256_true_L265_false_L275_false_L292_false,L256→L257 (Đúng); L257→L265 (Sai); L265→L268 (Sai); L275→L278 (Sai); L292→L305 (Sai),START → 1 → 2 → 4 → 6 → 7 → 9 → 10 → 14 → EXIT,Pass
+V2-038-WB-02,V2-038,SubmissionStateChange.form_valid,test_V2_038_SubmissionStateChange_form_valid.py,test_c2_L292_true_L298_false,L256→L268 (Sai); L275→L278 (Sai); L292→L293 (Đúng); L298→L305 (Sai),START → 1 → 6 → 7 → 9 → 10 → 11 → 12 → 14 → EXIT,Pass
+V2-038-WB-03,V2-038,SubmissionStateChange.form_valid,test_V2_038_SubmissionStateChange_form_valid.py,test_c2_L256_false_L275_true,L256→L268 (Sai); L275→L276 (Đúng),START → 1 → 6 → 7 → 8 → EXIT,Pass
+V2-038-WB-04,V2-038,SubmissionStateChange.form_valid,test_V2_038_SubmissionStateChange_form_valid.py,test_c2_L256_true_L257_false_L265_true,L256→L257 (Đúng); L257→L265 (Sai); L265→L266 (Đúng),START → 1 → 2 → 4 → 5 → EXIT,Pass
+V2-038-WB-05,V2-038,SubmissionStateChange.form_valid,test_V2_038_SubmissionStateChange_form_valid.py,test_c2_L256_true_L257_true,L256→L257 (Đúng); L257→L258 (Đúng),START → 1 → 2 → 3 → EXIT,Pass
+V2-038-WB-06,V2-038,SubmissionStateChange.form_valid,test_V2_038_SubmissionStateChange_form_valid.py,test_c2_L292_true_L298_true,L256→L268 (Sai); L275→L278 (Sai); L292→L293 (Đúng); L298→L299 (Đúng),START → 1 → 6 → 7 → 9 → 10 → 11 → 12 → 13 → EXIT,Pass

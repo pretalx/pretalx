@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/submission.py,self.can_change_submissions,P1: True; P2: False,Không áp dụng,không có biên số (bool) – chỉ phân hoạch
+SubmissionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/submission.py,self.is_orga,P1: True; P2: False,Không áp dụng,không có biên số (bool) – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-137-BB-01,SubmissionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/submission.py,Phân hoạch,can_change_submissions: P1 (True); is_orga: P1 (True),"self = SimpleNamespace(can_change_submissions=True, is_orga=True)",SubmissionViewSet.get_unversioned_serializer_class(self),SubmissionOrgaSerializer,Đúng như kết quả mong đợi,Pass
+V2-137-BB-02,SubmissionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/submission.py,Phân hoạch,can_change_submissions: P1 (True); is_orga: P2 (False),"self = SimpleNamespace(can_change_submissions=True, is_orga=False)",SubmissionViewSet.get_unversioned_serializer_class(self),SubmissionOrgaSerializer,Đúng như kết quả mong đợi,Pass
+V2-137-BB-03,SubmissionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/submission.py,Phân hoạch,can_change_submissions: P2 (False); is_orga: P1 (True),"self = SimpleNamespace(can_change_submissions=False, is_orga=True)",SubmissionViewSet.get_unversioned_serializer_class(self),SubmissionReviewerSerializer,Đúng như kết quả mong đợi,Pass
+V2-137-BB-04,SubmissionViewSet.get_unversioned_serializer_class,src/pretalx/api/views/submission.py,Phân hoạch,can_change_submissions: P2 (False); is_orga: P2 (False),"self = SimpleNamespace(can_change_submissions=False, is_orga=False)",SubmissionViewSet.get_unversioned_serializer_class(self),SubmissionSerializer,Đúng như kết quả mong đợi,Pass

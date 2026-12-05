@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-107-WB-01,V2-107,copy_table_exports,test_V2_107_copy_table_exports.py,test_c2_copies_multiple_exports_full_loop,L125→L127 (Sai); L128→L130 (Sai); L131→L132 (lặp); L131→thoát hàm (thoát vòng lặp),START → 1 → 3 → 4 → 6 → 7 → 8 → 7 → EXIT,Pass
+V2-107-WB-02,V2-107,copy_table_exports,test_V2_107_copy_table_exports.py,test_c2_source_found_but_no_exports,L125→L127 (Sai); L128→L129 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
+V2-107-WB-03,V2-107,copy_table_exports,test_V2_107_copy_table_exports.py,test_c2_source_not_found,L125→L126 (Đúng),START → 1 → 2 → EXIT,Pass

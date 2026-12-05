@@ -1,0 +1,7 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-116-BB-07,collect_signal,src/pretalx/orga/context_processors.py,Biên,"số phần tử send_robust: 0 (min, vòng lặp 0 lần)",signal trả về [],"collect_signal(signal, {})",[],Đúng như kết quả mong đợi,Pass
+V2-116-BB-08,collect_signal,src/pretalx/orga/context_processors.py,Cận biên,"số phần tử send_robust: 1 (min+1, vòng lặp 1 lần)","signal trả về [('r1', 'only')]","collect_signal(signal, {})",['only'],Đúng như kết quả mong đợi,Pass
+V2-116-BB-09,collect_signal,src/pretalx/orga/context_processors.py,Cận biên,số phần tử send_robust: 2 (vòng lặp 2 lần),"signal trả về [('r1', 'first'), ('r2', 'second')]","collect_signal(signal, {})","['first', 'second']",Đúng như kết quả mong đợi,Pass
+V2-116-BB-10,collect_signal,src/pretalx/orga/context_processors.py,Biên,độ dài response khi là list: 0 (min),"signal trả về [('r1', [])]","collect_signal(signal, {})",[],Đúng như kết quả mong đợi,Pass
+V2-116-BB-11,collect_signal,src/pretalx/orga/context_processors.py,Cận biên,độ dài response khi là list: 1 (min+1),"signal trả về [('r1', ['x'])]","collect_signal(signal, {})",['x'],Đúng như kết quả mong đợi,Pass
+V2-116-BB-12,collect_signal,src/pretalx/orga/context_processors.py,Cận biên,độ dài response khi là list: 2 (1 hợp lệ + 1 Exception),"signal trả về [('r1', ['x', KeyError('k')])]","collect_signal(signal, {})",['x'],Đúng như kết quả mong đợi,Pass

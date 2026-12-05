@@ -1,0 +1,19 @@
+# V2-279 · `OrgaCRUDView.get_generic_permission_object` — Bộ test Phân hoạch (Equivalence Partitioning)
+
+- Source File: `src/pretalx/common/views/generic.py` (dòng 817–820)
+- Test File: `kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_279_OrgaCRUDView_get_generic_permission_object.py`
+
+## 1. Bảng Phân hoạch (Equivalence Partitioning)
+
+| Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
+|---|---|---|---|
+| `self.event` | P1: có đối tượng sự kiện (truthy) → trả về `self.event`; P2: `None` (falsy) → xét `self.request.organiser` | không có | không có biên số – chỉ phân hoạch |
+| `self.request` (thuộc tính `organiser`, khi `self.event` là `None`) | P1: có thuộc tính `organiser` khác `None` → trả về `organiser`; P2: không có thuộc tính `organiser` hoặc `organiser=None` → trả về `None` | không có | không có biên số – chỉ phân hoạch |
+
+## 2. Bảng Test Case Phân hoạch
+
+| Test Case ID | Partition | Precondition | Input | Expected Output (EO) | Actual Output | Result |
+|---|---|---|---|---|---|---|
+| V2-279-BB-01 | `self.event`: P1 | `self.event = event_obj`, `self.request = SimpleNamespace(organiser=org_obj)` | `OrgaCRUDView.get_generic_permission_object(view)` | Trả về `event_obj` | Đúng như kết quả mong đợi | Pass |
+| V2-279-BB-02 | `self.event`: P2; `self.request.organiser`: P1 | `self.event = None`, `self.request = SimpleNamespace(organiser=org_obj)` | `OrgaCRUDView.get_generic_permission_object(view)` | Trả về `org_obj` | Đúng như kết quả mong đợi | Pass |
+| V2-279-BB-03 | `self.event`: P2; `self.request.organiser`: P2 | `self.event = None`, `self.request = SimpleNamespace()` (không có thuộc tính `organiser`) | `OrgaCRUDView.get_generic_permission_object(view)` | Trả về `None` | Đúng như kết quả mong đợi | Pass |

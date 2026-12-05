@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-362-WB-01,V2-362,finalize_registration,test_V2_362_finalize_registration.py,test_V2_362_c2_not_promoted_sends_mail,L325→L327 (Sai),START → 1 → 3 → EXIT,Pass
+V2-362-WB-02,V2-362,finalize_registration,test_V2_362_finalize_registration.py,test_V2_362_c2_promoted_early_return,L325→L326 (Đúng),START → 1 → 2 → EXIT,Pass

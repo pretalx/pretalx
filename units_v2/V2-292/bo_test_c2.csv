@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-292-WB-01,V2-292,BaseEventExtraLinkFormSet.get_queryset,test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py,test_V2_292_C2_branch_L425_false_hasattr,L425→L427 (Sai),START → 1 → 3 → EXIT,Pass
+V2-292-WB-02,V2-292,BaseEventExtraLinkFormSet.get_queryset,test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py,test_V2_292_C2_branch_L425_true_not_hasattr,L425→L426 (Đúng),START → 1 → 2 → EXIT,Pass

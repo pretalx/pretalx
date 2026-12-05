@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+VerifyView.get_success_url,src/pretalx/cfp/views/auth.py,user so với self.request.user,P1: self.request.user == user (cùng người dùng đã đăng nhập); P2: self.request.user != user (chưa đăng nhập hoặc người dùng khác),—,không có biên số – chỉ phân hoạch
+VerifyView.get_success_url,src/pretalx/cfp/views/auth.py,"self.request.session[""verification_next""]",P1: có giá trị URL truthy; P2: không có hoặc falsy (None/""),—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-227-BB-01,VerifyView.get_success_url,src/pretalx/cfp/views/auth.py,Phân hoạch,"user: P1 (==); session[""verification_next""]: P1 (có giá trị)","request.user = u1, request.event.slug = ""demo"", request.session = {""verification_next"": ""/demo/submit/""}",get_success_url(u1),"Trả về ""/demo/submit/"" và xóa khóa ""verification_next"" khỏi session",Đúng như kết quả mong đợi,Pass
+V2-227-BB-02,VerifyView.get_success_url,src/pretalx/cfp/views/auth.py,Phân hoạch,"user: P1 (==); session[""verification_next""]: P2 (vắng mặt)","request.user = u1, request.event.slug = ""demo"", request.session = {}",get_success_url(u1),"Trả về URL reverse(""cfp:event.user.submissions"", kwargs={""event"": ""demo""})",Đúng như kết quả mong đợi,Pass
+V2-227-BB-03,VerifyView.get_success_url,src/pretalx/cfp/views/auth.py,Phân hoạch,user: P2 (!=),"request.user = u1, request.event.slug = ""demo"", request.session = {""verification_next"": ""/demo/submit/""}",get_success_url(u2),"Trả về build_login_redirect_url(request.event, target), giữ nguyên ""verification_next"" trong session",Đúng như kết quả mong đợi,Pass

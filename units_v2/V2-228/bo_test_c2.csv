@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-228-WB-01,V2-228,EventStartpage.can_submit,test_V2_228_EventStartpage_can_submit.py,test_v2_228_c2_branch_l60_false_with_invalid_or_none_code,L60→L62 (Sai),START → 1 → 3 → EXIT,Pass
+V2-228-WB-02,V2-228,EventStartpage.can_submit,test_V2_228_EventStartpage_can_submit.py,test_v2_228_c2_branch_l60_true_returns_true,L60→L61 (Đúng),START → 1 → 2 → EXIT,Pass

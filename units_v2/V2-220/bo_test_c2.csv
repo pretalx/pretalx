@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-220-WB-01,V2-220,ScheduleViewSet.redirect_version,test_V2_220_ScheduleViewSet_redirect_version.py,test_v2_220_c2_branch_l150_false_returns_url,L150→L152 (Sai),START → 1 → 3 → EXIT,Pass
+V2-220-WB-02,V2-220,ScheduleViewSet.redirect_version,test_V2_220_ScheduleViewSet_redirect_version.py,test_v2_220_c2_branch_l150_true_no_perm,L150→L151 (Đúng),START → 1 → 2 → EXIT,Pass

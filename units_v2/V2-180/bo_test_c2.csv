@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-180-WB-01,V2-180,TeamView.get_generic_title,test_V2_180_TeamView_get_generic_title.py,test_V2_180_C2_02_instance_none_action_create_branch,L91→L96 (Sai); L96→L97 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-180-WB-02,V2-180,TeamView.get_generic_title,test_V2_180_TeamView_get_generic_title.py,test_V2_180_C2_01_instance_truthy_branch,L91→L92 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-180-WB-03,V2-180,TeamView.get_generic_title,test_V2_180_TeamView_get_generic_title.py,test_V2_180_C2_03_instance_none_action_other_branch,L91→L96 (Sai); L96→L98 (Sai),START → 1 → 3 → 5 → EXIT,Pass

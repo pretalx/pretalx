@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-262-WB-01,V2-262,TableFilterSet.is_set,test_V2_262_TableFilterSet_is_set.py,test_V2_262_c2_existing_filter_all_boolean_outcomes,L542→L544 (Sai),START → 1 → 3 → EXIT,Pass
+V2-262-WB-02,V2-262,TableFilterSet.is_set,test_V2_262_TableFilterSet_is_set.py,test_V2_262_c2_missing_filter,L542→L543 (Đúng),START → 1 → 2 → EXIT,Pass

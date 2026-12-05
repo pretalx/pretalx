@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-316-WB-01,V2-316,SpeakerTable.get_visible_submissions,test_V2_316_SpeakerTable_get_visible_submissions.py,test_v2_316_c2_branch_false_returns_cached_attr,L324→L335 (Sai),START → 1 → 3 → EXIT,Pass
+V2-316-WB-02,V2-316,SpeakerTable.get_visible_submissions,test_V2_316_SpeakerTable_get_visible_submissions.py,test_v2_316_c2_branch_true_prefetches_when_missing_attr,L324→L325 (Đúng),START → 1 → 2 → EXIT,Pass

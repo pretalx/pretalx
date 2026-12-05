@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-323-WB-01,V2-323,AdminUserVerificationView.post,test_V2_323_AdminUserVerificationView_post.py,test_v2_323_c2_branch_false_invalid_state,L237→L244 (Sai),START → 1 → 3 → EXIT,Pass
+V2-323-WB-02,V2-323,AdminUserVerificationView.post,test_V2_323_AdminUserVerificationView_post.py,test_v2_323_c2_branch_true_valid_state,L237→L241 (Đúng),START → 1 → 2 → EXIT,Pass

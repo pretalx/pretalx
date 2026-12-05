@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-146-WB-01,V2-146,CssWidget.get_context,test_V2_146_CssWidget_get_context.py,test_c2_widget_id_with_two_subwidgets,L201→L202 (Đúng); L202→L205 (lặp); L202→L206 (thoát vòng lặp),START → 1 → 2 → 3 → 2 → 4 → EXIT,Pass
+V2-146-WB-02,V2-146,CssWidget.get_context,test_V2_146_CssWidget_get_context.py,test_c2_no_widget_id,L201→L206 (Sai),START → 1 → 4 → EXIT,Pass

@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+FeedbackView.form_valid,src/pretalx/agenda/views/talk.py,self.can_give_feedback,P1: True (được phép gửi phản hồi); P2: False (không được phép gửi phản hồi),không có,không có biên số (kiểu bool)
+FeedbackView.form_valid,src/pretalx/agenda/views/talk.py,form,P1: đối tượng form hợp lệ có .save(),không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-207-BB-01,FeedbackView.form_valid,src/pretalx/agenda/views/talk.py,Phân hoạch,can_give_feedback: P1; form: P1,"stub FormView.form_valid, messages.success; self.can_give_feedback = True",view.form_valid(form),"Gọi super().form_valid(form), form.save(), messages.success(request, phrases.agenda.feedback_success), trả về result",Đúng như kết quả mong đợi,Pass
+V2-207-BB-02,FeedbackView.form_valid,src/pretalx/agenda/views/talk.py,Phân hoạch,can_give_feedback: P2; form: P1,"stub FormView.form_invalid, messages.success; self.can_give_feedback = False",view.form_valid(form),Gọi super().form_invalid(form) và trả về kết quả đó; không gọi form.save() hay messages.success,Đúng như kết quả mong đợi,Pass

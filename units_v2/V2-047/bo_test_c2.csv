@@ -1,0 +1,7 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-047-WB-01,V2-047,EventAuth.post,test_V2_047_EventAuth_post.py,test_c2_target_match_cases[unknown-/base/],L168→L171 (Sai); L173→L174 (Đúng); L175→L177 (không khớp); L177→L179 (không khớp); L179→L181 (không khớp),START → 1 → 3 → 4 → 5 → 6 → 8 → 10 → 12 → EXIT,Pass
+V2-047-WB-02,V2-047,EventAuth.post,test_V2_047_EventAuth_post.py,test_c2_missing_child_session_raises,L168→L169 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-047-WB-03,V2-047,EventAuth.post,test_V2_047_EventAuth_post.py,test_c2_no_target_redirects_base,L168→L171 (Sai); L173→L181 (Sai),START → 1 → 3 → 4 → 12 → EXIT,Pass
+V2-047-WB-04,V2-047,EventAuth.post,test_V2_047_EventAuth_post.py,test_c2_target_match_cases[cfp-/cfp/],L168→L171 (Sai); L173→L174 (Đúng); L175→L176 (khớp),START → 1 → 3 → 4 → 5 → 6 → 7 → EXIT,Pass
+V2-047-WB-05,V2-047,EventAuth.post,test_V2_047_EventAuth_post.py,test_c2_target_match_cases[schedule-/sched/],L168→L171 (Sai); L173→L174 (Đúng); L175→L177 (không khớp); L177→L178 (khớp),START → 1 → 3 → 4 → 5 → 6 → 8 → 9 → EXIT,Pass
+V2-047-WB-06,V2-047,EventAuth.post,test_V2_047_EventAuth_post.py,test_c2_target_match_cases[wip_schedule-/wip/],L168→L171 (Sai); L173→L174 (Đúng); L175→L177 (không khớp); L177→L179 (không khớp); L179→L180 (khớp),START → 1 → 3 → 4 → 5 → 6 → 8 → 10 → 11 → EXIT,Pass

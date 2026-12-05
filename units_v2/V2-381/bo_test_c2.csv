@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-381-WB-01,V2-381,replace_question_options,test_V2_381_replace_question_options.py,test_V2_381_C2_L38_loop_multiple_times,L38→L39 (lặp); L38→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass

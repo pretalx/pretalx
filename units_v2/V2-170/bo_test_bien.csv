@@ -1,0 +1,4 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-170-BB-05,send_outbox_mails,src/pretalx/mail/domain/queue.py,Biên,số mail DRAFT: 0 (vòng lặp 0 lần),mails = [],"send_outbox_mails(event=ev, mail_pks=[], progress=cb)","{'count': 0}, send_draft và cb không được gọi",Đúng như kết quả mong đợi,Pass
+V2-170-BB-06,send_outbox_mails,src/pretalx/mail/domain/queue.py,Cận biên,số mail DRAFT: 1 (vòng lặp 1 lần),"mails = [mail1]","send_outbox_mails(event=ev, mail_pks=[1], progress=cb)","{'count': 1}, send_draft gọi 1 lần, cb gọi [(1, 1)]",Đúng như kết quả mong đợi,Pass
+V2-170-BB-07,send_outbox_mails,src/pretalx/mail/domain/queue.py,Cận biên,số mail DRAFT: 2 (vòng lặp 2 lần),"mails = [mail1, mail2]","send_outbox_mails(event=ev, mail_pks=[1, 2], progress=cb)","{'count': 2}, send_draft gọi 2 lần, cb gọi [(1, 2), (2, 2)]",Đúng như kết quả mong đợi,Pass

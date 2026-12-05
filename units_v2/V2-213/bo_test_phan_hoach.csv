@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ReviewSerializer.to_representation,src/pretalx/api/serializers/review.py,self._hide_reviewer_identity,"P1: True (ẩn danh tính người đánh giá); P2: False (giữ nguyên ""user"")",—,không có biên số – chỉ phân hoạch (bool)
+ReviewSerializer.to_representation,src/pretalx/api/serializers/review.py,instance,"P1: super().to_representation(instance) trả về dict có khóa ""user""; P2: dict không có khóa ""user""",—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-213-BB-01,ReviewSerializer.to_representation,src/pretalx/api/serializers/review.py,Phân hoạch,_hide_reviewer_identity: P1; instance: P1,"super().to_representation trả về {""id"": 1, ""user"": ""alice"", ""score"": 5}",serializer.to_representation(instance) với _hide_reviewer_identity=True,"Trả về {""id"": 1, ""score"": 5} (đã loại bỏ ""user"")",Đúng như kết quả mong đợi,Pass
+V2-213-BB-02,ReviewSerializer.to_representation,src/pretalx/api/serializers/review.py,Phân hoạch,_hide_reviewer_identity: P1; instance: P2,"super().to_representation trả về {""id"": 1, ""score"": 5} (không có ""user"")",serializer.to_representation(instance) với _hide_reviewer_identity=True,"Không lỗi KeyError, trả về {""id"": 1, ""score"": 5}",Đúng như kết quả mong đợi,Pass
+V2-213-BB-03,ReviewSerializer.to_representation,src/pretalx/api/serializers/review.py,Phân hoạch,_hide_reviewer_identity: P2; instance: P1,"super().to_representation trả về {""id"": 1, ""user"": ""alice"", ""score"": 5}",serializer.to_representation(instance) với _hide_reviewer_identity=False,"Trả về {""id"": 1, ""user"": ""alice"", ""score"": 5} (giữ nguyên ""user"")",Đúng như kết quả mong đợi,Pass

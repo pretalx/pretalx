@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-364-WB-01,V2-364,SpeakerLoginInfoForm.save,test_V2_364_SpeakerLoginInfoForm_save.py,test_V2_364_c2_contact_email_changed,L205→L206 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-364-WB-02,V2-364,SpeakerLoginInfoForm.save,test_V2_364_SpeakerLoginInfoForm_save.py,test_V2_364_c2_contact_email_not_changed,L205→thoát hàm (Sai),START → 1 → EXIT,Pass

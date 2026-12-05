@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-224-WB-01,V2-224,BaseCfPStep.get_prev_url,test_V2_224_BaseCfPStep_get_prev_url.py,test_v2_224_c2_branch_l74_false_prev_none,L74→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-224-WB-02,V2-224,BaseCfPStep.get_prev_url,test_V2_224_BaseCfPStep_get_prev_url.py,test_v2_224_c2_branch_l74_true_prev_exists,L74→L75 (Đúng),START → 1 → 2 → EXIT,Pass

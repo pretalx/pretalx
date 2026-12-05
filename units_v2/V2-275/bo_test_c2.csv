@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-275-WB-01,V2-275,CRUDView.get_reverse_kwargs,test_V2_275_CRUDView_get_reverse_kwargs.py,test_c2_branch_L490_L491_with_instance,L490→L491 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-275-WB-02,V2-275,CRUDView.get_reverse_kwargs,test_V2_275_CRUDView_get_reverse_kwargs.py,test_c2_branch_L490_L492_without_instance,L490→L492 (Sai),START → 1 → 3 → EXIT,Pass

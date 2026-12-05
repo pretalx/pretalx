@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-367-WB-01,V2-367,SpeakerAvailabilityForm.__init__,test_V2_367_SpeakerAvailabilityForm___init.py,test_V2_367_C2_branch_L192_false_exits_without_field,L192→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-367-WB-02,V2-367,SpeakerAvailabilityForm.__init__,test_V2_367_SpeakerAvailabilityForm___init.py,test_V2_367_C2_branch_L192_true_adds_availabilities,L192→L193 (Đúng),START → 1 → 2 → EXIT,Pass

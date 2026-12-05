@@ -1,0 +1,8 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionQuerySet.with_current_slots,src/pretalx/submission/models/submission.py,event.current_schedule,"P1: None (sự kiện chưa có lịch hiện tại); P2: đối tượng schedule hợp lệ có talks.select_related(""room"")",,"không có biên số – chỉ phân hoạch"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-390-BB-01,SubmissionQuerySet.with_current_slots,src/pretalx/submission/models/submission.py,Phân hoạch,event.current_schedule: P1,qs là QuerySet giả có prefetch_related,with_current_slots(qs, event(current_schedule=None)),"Trả về chính qs, không gọi prefetch_related",Đúng như kết quả mong đợi,Pass
+V2-390-BB-02,SubmissionQuerySet.with_current_slots,src/pretalx/submission/models/submission.py,Phân hoạch,event.current_schedule: P2,"event.current_schedule.talks.select_related(""room"") trả về talks_qs; models.Prefetch được stub",with_current_slots(qs, event),"Gọi talks.select_related(""room""), tạo Prefetch(""slots"", queryset=talks_qs, to_attr=""_prefetched_current_slots""), gọi và trả về qs.prefetch_related(...)",Đúng như kết quả mong đợi,Pass

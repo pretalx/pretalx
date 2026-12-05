@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-170-WB-01,V2-170,send_outbox_mails,test_V2_170_send_outbox_mails.py,test_c2_loop_with_progress_and_exception,L186→L187 (lặp); L186→L194 (thoát vòng lặp); L191→L192 (Đúng),START → 1 → 2 → 1 → 5 → 3 → 4 → EXIT,Pass
+V2-170-WB-02,V2-170,send_outbox_mails,test_V2_170_send_outbox_mails.py,test_c2_loop_without_progress,L186→L187 (lặp); L186→L194 (thoát vòng lặp); L191→L186 (Sai),START → 1 → 2 → 1 → 5 → 3 → 1 → EXIT,Pass

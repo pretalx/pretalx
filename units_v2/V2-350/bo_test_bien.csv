@@ -1,0 +1,5 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-350-BB-05,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Biên,self.submission.pk = 0,"use_submission_comments = True, comments.count() = 3",submission.pk = 0,Trả về None (không gọi comments.count()),Đúng như kết quả mong đợi,Pass
+V2-350-BB-06,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Cận biên,self.submission.pk = 1,"use_submission_comments = True, comments.count() = 3",submission.pk = 1,Trả về 3,Đúng như kết quả mong đợi,Pass
+V2-350-BB-07,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Biên,comments.count() = 0,"submission.pk = 1, use_submission_comments = True",comments.count() = 0,Trả về 0 (không phải None),Đúng như kết quả mong đợi,Pass
+V2-350-BB-08,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Cận biên,comments.count() = 1,"submission.pk = 1, use_submission_comments = True",comments.count() = 1,Trả về 1,Đúng như kết quả mong đợi,Pass

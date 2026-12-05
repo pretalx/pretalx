@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TrustedPlainMailTextPlaceholder.render_sample,src/pretalx/mail/domain/placeholders.py,self._sample,"P1: callable nhận event → gọi self._sample(event) và trả về kết quả; P2: giá trị không phải callable (ví dụ chuỗi tĩnh 'Sample text') → trả về trực tiếp self._sample",không có,không có biên số – chỉ phân hoạch
+TrustedPlainMailTextPlaceholder.render_sample,src/pretalx/mail/domain/placeholders.py,event,P1: đối tượng Event hợp lệ → được truyền làm đối số cho self._sample(event) khi self._sample là callable,không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-299-BB-01,TrustedPlainMailTextPlaceholder.render_sample,src/pretalx/mail/domain/placeholders.py,Phân hoạch,self._sample: P1; event: P1,"self._sample = lambda e: f'Event: {e.name}'","TrustedPlainMailTextPlaceholder.render_sample(obj, event=stub(name='PyCon'))",Event: PyCon,Đúng như kết quả mong đợi,Pass
+V2-299-BB-02,TrustedPlainMailTextPlaceholder.render_sample,src/pretalx/mail/domain/placeholders.py,Phân hoạch,self._sample: P2; event: P1,self._sample = 'Static sample',"TrustedPlainMailTextPlaceholder.render_sample(obj, event=stub(name='PyCon'))",Static sample,Đúng như kết quả mong đợi,Pass

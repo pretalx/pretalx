@@ -1,0 +1,16 @@
+### V2-248 `prompt_nonempty`
+`common/management/commands/init.py:29-33` · hàm · CC 2
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `prompt` | tham số | str | chuỗi thông báo nhắc nhập lần đầu (rỗng hoặc không rỗng) |
+| dữ liệu `input()` | stdin | str (chuỗi lần nhập) | chuỗi không rỗng (có/không có khoảng trắng đầu cuối), chuỗi rỗng `""`, hoặc chuỗi chỉ gồm khoảng trắng |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| Lần nhập đầu sau `.strip()` không rỗng | Trả về chuỗi đã `.strip()`, không lặp `while` |
+| Lần nhập đầu rỗng hoặc chỉ khoảng trắng, lần sau nhập không rỗng | Nhắc lại bằng `"This value is required, please enter some value to proceed: "` cho đến khi nhận chuỗi không rỗng rồi trả về |

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-188-WB-01,V2-188,UserApiToken.get_endpoint_permissions_display,test_V2_188_UserApiToken_get_endpoint_permissions_display.py,test_V2_188_C2_02_mixed_empty_and_nonempty_permissions,L172→L173 (lặp); L172→L181 (thoát vòng lặp); L174→L172 (Sai); L174→L175 (Đúng),START → 1 → 2 → 1 → 5 → 3 → 1 → 3 → 4 → EXIT,Pass

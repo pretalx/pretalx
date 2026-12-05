@@ -1,0 +1,15 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventAuth.post,src/pretalx/cfp/views/auth.py,"request.POST[""session""] & dữ liệu SessionStore","P1: session hợp lệ, parent hợp lệ và chứa child_session_<pk>",P2: store.load() ném SuspiciousOperation/KeyError; P3: sparent.load() ném SuspiciousOperation/KeyError; P4: parentdata thiếu child_session_<pk> → PermissionDenied,không có biên số – chỉ phân hoạch
+EventAuth.post,src/pretalx/cfp/views/auth.py,"request.POST[""target""]","P1: thiếu / rỗng → urls.base; P2: ""cfp"" → cfp.urls.public; P3: ""schedule"" → urls.schedule; P4: ""wip_schedule"" → wip_schedule.urls.public; P5: giá trị khác → urls.base",—,không có biên (Enum-like)
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-047-BB-01,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P1; target: P1,Session và parent session hợp lệ,"POST={""session"": ""s_ok""} (không có target)","Ghi request.session[key] = ""p_ok"", redirect tới urls.base (302)",Đúng như kết quả mong đợi,Pass
+V2-047-BB-02,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P1; target: P2,Session và parent session hợp lệ,"POST={""session"": ""s_ok"", ""target"": ""cfp""}",Redirect tới cfp.urls.public (302),Đúng như kết quả mong đợi,Pass
+V2-047-BB-03,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P1; target: P3,Session và parent session hợp lệ,"POST={""session"": ""s_ok"", ""target"": ""schedule""}",Redirect tới urls.schedule (302),Đúng như kết quả mong đợi,Pass
+V2-047-BB-04,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P1; target: P4,Session và parent session hợp lệ,"POST={""session"": ""s_ok"", ""target"": ""wip_schedule""}",Redirect tới wip_schedule.urls.public (302),Đúng như kết quả mong đợi,Pass
+V2-047-BB-05,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P1; target: P5,Session và parent session hợp lệ,"POST={""session"": ""s_ok"", ""target"": ""other""}",Redirect tới urls.base (302),Đúng như kết quả mong đợi,Pass
+V2-047-BB-06,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P2,store.load() ném SuspiciousOperation,"POST={""session"": ""s_bad""}",Ném PermissionDenied,Đúng như kết quả mong đợi,Pass
+V2-047-BB-07,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P3,sparent.load() ném KeyError,"POST={""session"": ""s_bad_parent""}",Ném PermissionDenied,Đúng như kết quả mong đợi,Pass
+V2-047-BB-08,EventAuth.post,src/pretalx/cfp/views/auth.py,Phân hoạch,session: P4,parentdata thiếu child_session_<pk>,"POST={""session"": ""s_no_child""}",Ném PermissionDenied,Đúng như kết quả mong đợi,Pass

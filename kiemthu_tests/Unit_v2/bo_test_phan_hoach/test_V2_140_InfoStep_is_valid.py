@@ -1,0 +1,126 @@
+# V2-140 (InfoStep.is_valid) — Bộ test Phân hoạch
+from types import SimpleNamespace
+import pytest
+from django.forms import ValidationError
+from pretalx.cfp.flow.base import FormFlowStep
+from pretalx.cfp.flow.steps import InfoStep
+
+pytestmark = pytest.mark.unit
+
+
+class _FakeFormset:
+    def __init__(self, valid=True):
+        self._valid = valid
+        self._errors = []
+
+    def is_valid(self):
+        return self._valid
+
+    def non_form_errors(self):
+        return self._errors
+
+
+class _StubInfoStep(InfoStep):
+    def __init__(
+        self,
+        *,
+        resources_enabled=True,
+        resources_required=False,
+        has_resources=True,
+        formset=None,
+        post_data=None,
+        set_files_error=None,
+    ):
+        self._stub_resources_enabled = resources_enabled
+        self._stub_resources_required = resources_required
+        self._stub_has_resources = has_resources
+        self._stub_formset = formset or _FakeFormset(valid=True)
+        self._stub_set_files_error = set_files_error
+        self.cfp_session = {"data": {}}
+        self.request = SimpleNamespace(POST=post_data if post_data is not None else {})
+
+    @property
+    def _resources_enabled(self):
+        return self._stub_resources_enabled
+
+    @property
+    def _resources_required(self):
+        return self._stub_resources_required
+
+    @property
+    def resource_formset(self):
+        return self._stub_formset
+
+    def set_formset_files(self, formset):
+        if self._stub_set_files_error:
+            raise self._stub_set_files_error
+
+    def _formset_has_resources(self, formset):
+        return self._stub_has_resources
+
+
+def test_V2_140_BB_01_resources_disabled_form_valid(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: True)
+    step = _StubInfoStep(resources_enabled=False)
+    assert step.is_valid() is True
+    assert "info__resources" not in step.cfp_session["data"]
+
+
+def test_V2_140_BB_02_resources_disabled_form_invalid(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: False)
+    step = _StubInfoStep(resources_enabled=False)
+    assert step.is_valid() is False
+
+
+def test_V2_140_BB_03_resources_enabled_all_valid(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: True)
+    formset = _FakeFormset(valid=True)
+    step = _StubInfoStep(
+        resources_enabled=True,
+        resources_required=True,
+        has_resources=True,
+        formset=formset,
+        post_data={"resource-0-link": "https://a", "title": "x"},
+    )
+    assert step.is_valid() is True
+    assert step.cfp_session["data"]["info__resources"] == {"resource-0-link": "https://a"}
+    assert formset.non_form_errors() == []
+
+
+def test_V2_140_BB_04_set_formset_files_raises_validation_error(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: True)
+    formset = _FakeFormset(valid=True)
+    step = _StubInfoStep(
+        resources_enabled=True,
+        resources_required=True,
+        has_resources=False,
+        formset=formset,
+        set_files_error=ValidationError("bad"),
+    )
+    assert step.is_valid() is False
+    assert formset.non_form_errors() == []
+
+
+def test_V2_140_BB_05_resources_required_but_missing(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: True)
+    formset = _FakeFormset(valid=True)
+    step = _StubInfoStep(
+        resources_enabled=True,
+        resources_required=True,
+        has_resources=False,
+        formset=formset,
+    )
+    assert step.is_valid() is False
+    assert [str(e) for e in formset.non_form_errors()] == [
+        "Please add at least one resource."
+    ]
+
+
+def test_V2_140_BB_06_super_invalid_formset_valid(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: False)
+    step = _StubInfoStep(
+        resources_enabled=True,
+        resources_required=False,
+        formset=_FakeFormset(valid=True),
+    )
+    assert step.is_valid() is False

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-232-WB-01,V2-232,SubmissionsEditView.get,test_V2_232_SubmissionsEditView_get.py,test_V2_232_C2_branch_L540_false_not_htmx_or_wrong_target,L540→L549 (Sai),START → 1 → 3 → EXIT,Pass
+V2-232-WB-02,V2-232,SubmissionsEditView.get,test_V2_232_SubmissionsEditView_get.py,test_V2_232_C2_branch_L540_true_htmx_table_content,L540→L541 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-248-WB-01,V2-248,prompt_nonempty,test_V2_248_prompt_nonempty.py,test_v2_248_c2_loop_once,L31→L32 (Đúng); L31→L33 (Sai),START → 1 → 2 → 1 → 3 → EXIT,Pass

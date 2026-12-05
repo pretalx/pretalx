@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-221-WB-01,V2-221,ScheduleViewSet.get_exporter,test_V2_221_ScheduleViewSet_get_exporter.py,test_v2_221_c2_branch_l228_false_returns_response,L228→L230 (Sai),START → 1 → 3 → EXIT,Pass
+V2-221-WB-02,V2-221,ScheduleViewSet.get_exporter,test_V2_221_ScheduleViewSet_get_exporter.py,test_v2_221_c2_branch_l228_true_raises_404,L228→L229 (Đúng),START → 1 → 2 → EXIT,Pass

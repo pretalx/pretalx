@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-177-WB-01,V2-177,DashboardEventListView.get_context_data,test_V2_177_DashboardEventListView_get_context_data.py,test_V2_177_C2_04_two_events_both_branches,L82→L83 (lặp); L82→L87 (thoát vòng lặp); L83→L84 (Đúng); L83→L86 (Sai),START → 1 → 2 → 1 → 5 → 2 → 3 → 2 → 4 → EXIT,Pass

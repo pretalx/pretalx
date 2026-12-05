@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionsListView.drafts,src/pretalx/cfp/views/user.py,self.request.event & self.request.user,P1: đối tượng event và user hợp lệ,không có,không có biên số – chỉ phân hoạch
+SubmissionsListView.drafts,src/pretalx/cfp/views/user.py,Danh sách bản nháp trả về từ truy vấn,P1: rỗng (0 phần tử); P2: không rỗng (>= 1 phần tử),không có,"số phần tử: 0 (biên), 1 và 2 (cận biên vòng lặp)"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-229-BB-01,SubmissionsListView.drafts,src/pretalx/cfp/views/user.py,Phân hoạch,request: P1; drafts: P1,stub Submission.all_objects.filter(...).with_cfp_page_data() trả về [],view.drafts,"Lọc với event=request.event, speakers__user=request.user, state=SubmissionStates.DRAFT; trả về []",Đúng như kết quả mong đợi,Pass
+V2-229-BB-02,SubmissionsListView.drafts,src/pretalx/cfp/views/user.py,Phân hoạch,request: P1; drafts: P2,"stub trả về [d1, d2] (có event=None)",view.drafts,"Trả về [d1, d2] với d1.event is request.event và d2.event is request.event",Đúng như kết quả mong đợi,Pass

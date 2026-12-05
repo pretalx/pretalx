@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-064-WB-01,V2-064,SubmissionTable.__init__,test_V2_064_SubmissionTable___init.py,test_c2_all_false_branches,L352→L356 (Sai); L359→L361 (Sai); L361→L363 (Sai); L363→L365 (Sai); L365→thoát hàm (Sai),START → 1 → 3 → 4 → 6 → 8 → 10 → EXIT,Pass
+V2-064-WB-02,V2-064,SubmissionTable.__init__,test_V2_064_SubmissionTable___init.py,test_c2_all_true_branches,L352→L353 (Đúng); L359→L360 (Đúng); L361→L362 (Đúng); L363→L364 (Đúng); L365→L366 (Đúng),START → 1 → 2 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → EXIT,Pass

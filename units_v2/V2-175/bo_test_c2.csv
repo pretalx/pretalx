@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-175-WB-01,V2-175,QuestionView.post,test_V2_175_QuestionView_post.py,test_V2_175_C2_02_single_item_loop_enter_and_exit,L466→L468 (Sai); L469→L470 (lặp); L469→L473 (thoát vòng lặp),START → 1 → 3 → 4 → 5 → 4 → 6 → EXIT,Pass
+V2-175-WB-02,V2-175,QuestionView.post,test_V2_175_QuestionView_post.py,test_V2_175_C2_01_missing_order_true_branch,L466→L467 (Đúng),START → 1 → 2 → EXIT,Pass

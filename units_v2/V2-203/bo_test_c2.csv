@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-203-WB-01,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_absent_calls_super,L80→L91 (Sai),START → 1 → 3 → EXIT,Pass
+V2-203-WB-02,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_present_no_reverse_match,L80→L81 (Đúng),START → 1 → 2 → EXIT,Pass

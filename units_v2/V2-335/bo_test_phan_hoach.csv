@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventWizard.dispatch,src/pretalx/orga/views/event.py,self.has_permission(),P1: True (có quyền); P2: False (không có quyền),không có,không có biên số – chỉ phân hoạch
+EventWizard.dispatch,src/pretalx/orga/views/event.py,self.organisers.exists(),P1: True (có ít nhất 1 organiser); P2: False (không có organiser nào),không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-335-BB-01,EventWizard.dispatch,src/pretalx/orga/views/event.py,Phân hoạch,has_permission: P1 (True); organisers.exists: P2 (False),"has_permission() trả True, organisers.exists() trả False",view.dispatch(request),"Ném PermissionDenied, không gọi super().dispatch",Đúng như kết quả mong đợi,Pass
+V2-335-BB-02,EventWizard.dispatch,src/pretalx/orga/views/event.py,Phân hoạch,has_permission: P1 (True); organisers.exists: P1 (True),"has_permission() trả True, organisers.exists() trả True, stub super().dispatch",view.dispatch(request),"Không ném lỗi, trả về kết quả super().dispatch(request)",Đúng như kết quả mong đợi,Pass
+V2-335-BB-03,EventWizard.dispatch,src/pretalx/orga/views/event.py,Phân hoạch,has_permission: P2 (False); organisers.exists: P2 (False),"has_permission() trả False, organisers.exists() trả False, stub super().dispatch",view.dispatch(request),"Không ném PermissionDenied (ngắn mạch and), trả về kết quả super().dispatch(request)",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-390-WB-01,V2-390,SubmissionQuerySet.with_current_slots,test_V2_390_SubmissionQuerySet_with_current_slots.py,test_V2_390_C2_L68_false_has_current_schedule,L68→L70 (Sai),START → 1 → 3 → EXIT,Pass
+V2-390-WB-02,V2-390,SubmissionQuerySet.with_current_slots,test_V2_390_SubmissionQuerySet_with_current_slots.py,test_V2_390_C2_L68_true_no_current_schedule,L68→L69 (Đúng),START → 1 → 2 → EXIT,Pass

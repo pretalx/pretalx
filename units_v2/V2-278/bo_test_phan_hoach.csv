@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+OrgaTableMixin.get_context_data,src/pretalx/common/views/generic.py,"context[""table""] (từ super)","P1: có table với table.page khác None (has_other_pages() == True hoặc False); P2: không có key ""table"" hoặc table=None; P3: table không có thuộc tính page; P4: table.page is None",không có,không có biên số – chỉ phân hoạch
+OrgaTableMixin.get_context_data,src/pretalx/common/views/generic.py,**kwargs,P1: có hoặc không có tham số từ khóa chuyển xuống super().get_context_data(**kwargs),không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-278-BB-01,OrgaTableMixin.get_context_data,src/pretalx/common/views/generic.py,Phân hoạch,table: P1 (has_other_pages()=True); kwargs: P1,"Stub SingleTableMixin.get_context_data trả về {""table"": table, ""extra"": 1} với table.page khác None",mixin.get_context_data(extra=1),"context[""page_obj""] is table.page, context[""paginator""] is table.paginator, context[""is_paginated""] is True",Đúng như kết quả mong đợi,Pass
+V2-278-BB-02,OrgaTableMixin.get_context_data,src/pretalx/common/views/generic.py,Phân hoạch,"table: P2 (không có ""table""); kwargs: P1",Stub SingleTableMixin.get_context_data trả về {},mixin.get_context_data(),"Trả về {} (không có page_obj, paginator, is_paginated)",Đúng như kết quả mong đợi,Pass
+V2-278-BB-03,OrgaTableMixin.get_context_data,src/pretalx/common/views/generic.py,Phân hoạch,table: P3 (table không có page); kwargs: P1,"Stub SingleTableMixin.get_context_data trả về {""table"": SimpleNamespace()}",mixin.get_context_data(),"Trả về {""table"": table} không có page_obj, paginator, is_paginated",Đúng như kết quả mong đợi,Pass
+V2-278-BB-04,OrgaTableMixin.get_context_data,src/pretalx/common/views/generic.py,Phân hoạch,table: P4 (table.page is None); kwargs: P1,"Stub SingleTableMixin.get_context_data trả về {""table"": SimpleNamespace(page=None)}",mixin.get_context_data(),"Trả về {""table"": table} không có page_obj, paginator, is_paginated",Đúng như kết quả mong đợi,Pass

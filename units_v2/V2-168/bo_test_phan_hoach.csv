@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+create_team_invite,src/pretalx/event/domain/team.py,email so với team.members & team.invites,"P1: chưa là thành viên và chưa được mời → tạo TeamInvite, gọi send_team_invite(invite) và trả về invite","P2: đã tồn tại trong team.members (so khớp email__iexact) → ValidationError; P3: chưa là thành viên nhưng đã tồn tại trong team.invites (so khớp email__iexact) → ValidationError",không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-168-BB-01,create_team_invite,src/pretalx/event/domain/team.py,Phân hoạch,email: P2,team.members có alice@example.com,"create_team_invite(team=team, email='ALICE@example.com')","Ném ValidationError('This user is already a member of the team.'), không gọi TeamInvite.objects.create và send_team_invite",Đúng như kết quả mong đợi,Pass
+V2-168-BB-02,create_team_invite,src/pretalx/event/domain/team.py,Phân hoạch,email: P3,team.members không có bob@example.com; team.invites đã có bob@example.com,"create_team_invite(team=team, email='Bob@example.com')","Ném ValidationError('This user has already been invited to the team.'), không gọi TeamInvite.objects.create và send_team_invite",Đúng như kết quả mong đợi,Pass
+V2-168-BB-03,create_team_invite,src/pretalx/event/domain/team.py,Phân hoạch,email: P1,team.members và team.invites đều không có new@example.com,"create_team_invite(team=team, email='new@example.com')","Tạo invite qua TeamInvite.objects.create(team=team, email='new@example.com'), gọi send_team_invite(invite) và trả về invite",Đúng như kết quả mong đợi,Pass

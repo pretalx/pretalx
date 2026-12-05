@@ -1,0 +1,13 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,self.submission,P1: đối tượng tồn tại (truthy); P2: None → trả về None,Không có,không có biên số – chỉ phân hoạch
+SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,self.submission.pk,P1: pk > 0 (truthy); P2: None hoặc 0 (falsy) → trả về None,Không có,"pk = 0 (biên), pk = 1 (cận biên)"
+SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,"get_feature_flag(""use_submission_comments"")",P1: True; P2: False → trả về None,Không có,không có biên số – chỉ phân hoạch
+SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,self.submission.comments.count(),P1: count >= 0 (vd 5),Không có,"count = 0 (biên), count = 1 (cận biên)"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-350-BB-01,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Phân hoạch,submission: P1; pk: P1; flag: P1 (True); count: P1 (5),"submission.pk = 42, comments.count() = 5, use_submission_comments = True",view.submission_comment_count,5,Đúng như kết quả mong đợi,Pass
+V2-350-BB-02,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Phân hoạch,submission: P2 (None),"self.submission = None, use_submission_comments = True",view.submission_comment_count,None,Đúng như kết quả mong đợi,Pass
+V2-350-BB-03,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Phân hoạch,submission: P1; pk: P2 (None),"submission.pk = None, use_submission_comments = True",view.submission_comment_count,None (không gọi comments.count()),Đúng như kết quả mong đợi,Pass
+V2-350-BB-04,SubmissionViewMixin.submission_comment_count,src/pretalx/orga/views/submission.py,Phân hoạch,submission: P1; pk: P1; flag: P2 (False),"submission.pk = 42, use_submission_comments = False",view.submission_comment_count,None (không gọi comments.count()),Đúng như kết quả mong đợi,Pass

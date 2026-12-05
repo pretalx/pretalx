@@ -1,0 +1,14 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+shred_speaker_profile,src/pretalx/person/domain/profile.py,profile.is_managed,P1: True (hồ sơ managed → cho phép xóa),P2: False → ValueError,không có biên số – bool
+shred_speaker_profile,src/pretalx/person/domain/profile.py,profile.submissions.exists(),P1: False (không có bài nộp → cho phép xóa),P2: True (có bài nộp) → ValueError,không có biên số – bool
+shred_speaker_profile,src/pretalx/person/domain/profile.py,profile.answers,P1: rỗng (0 phần tử); P2: không rỗng (≥1 phần tử),—,số phần tử answers: 0 (Biên), 1 (Cận biên), 2 (Cận biên)
+shred_speaker_profile,src/pretalx/person/domain/profile.py,profile.profile_picture,"P1: None (không có ảnh); P2: có đối tượng ảnh (gọi save(update_fields=[""updated""]))",—,không có biên số – tồn tại/rỗng
+shred_speaker_profile,src/pretalx/person/domain/profile.py,user,P1: None (mặc định); P2: đối tượng User,—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-090-BB-01,shred_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,is_managed: P2 (False),profile.is_managed=False,shred_speaker_profile(profile),"ValueError(""Only managed speaker profiles can be deleted this way.""), không xóa gì",Đúng như kết quả mong đợi,Pass
+V2-090-BB-02,shred_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,is_managed: P1; submissions.exists(): P2 (True),"profile.is_managed=True, submissions.exists()=True",shred_speaker_profile(profile),"ValueError(""Speaker profiles with submissions cannot be deleted.""), không xóa gì",Đúng như kết quả mong đợi,Pass
+V2-090-BB-03,shred_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,is_managed: P1; submissions: P1; answers: P1 (rỗng); profile_picture: P1 (None); user: P1 (None),"Hồ sơ managed, không bài nộp, 0 answer, không ảnh",shred_speaker_profile(profile),"Xóa mails, feedback, logged_actions, profile; không gọi picture.save; ghi log với person=None và data đúng",Đúng như kết quả mong đợi,Pass
+V2-090-BB-04,shred_speaker_profile,src/pretalx/person/domain/profile.py,Phân hoạch,is_managed: P1; submissions: P1; answers: P2 (2 phần tử); profile_picture: P2 (có ảnh); user: P2,"Hồ sơ managed, 2 answer, có profile_picture, user=actor","shred_speaker_profile(profile, user=actor)","Gọi delete() trên cả 2 answer, gọi picture.save(update_fields=[""updated""]), xóa profile và ghi log với person=actor",Đúng như kết quả mong đợi,Pass

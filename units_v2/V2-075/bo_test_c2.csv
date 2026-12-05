@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-075-WB-01,V2-075,GenerateCode.save,test_V2_075_GenerateCode_save.py,test_V2_075_C2_branch_retry_exhausted_raises,L359→L363 (Sai); L363→L367 (Sai); L375→L376 (Đúng); L375→L377 (Sai),START → 1 → 3 → 5 → 6 → 7 → 6 → 8 → EXIT,Pass
+V2-075-WB-02,V2-075,GenerateCode.save,test_V2_075_GenerateCode_save.py,test_V2_075_C2_branch_has_code_true,L359→L360 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-075-WB-03,V2-075,GenerateCode.save,test_V2_075_GenerateCode_save.py,test_V2_075_C2_branch_no_code_with_update_fields_succeeds,L359→L363 (Sai); L363→L364 (Đúng),START → 1 → 3 → 4 → EXIT,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-384-WB-01,V2-384,ReviewScoreCategoryForm.get_label_fields,test_V2_384_ReviewScoreCategoryForm_get_label_fields.py,test_V2_384_C2_L182_loop_multiple_times,L182→L183 (lặp); L182→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass

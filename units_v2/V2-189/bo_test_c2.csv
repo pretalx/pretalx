@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-189-WB-01,V2-189,UserEventPreferences.clear,test_V2_189_UserEventPreferences_clear.py,test_V2_189_C2_01_dict_parent_and_commit_true,L119→L120 (Đúng); L122→L123 (Đúng),START → 1 → 2 → 3 → 4 → EXIT,Pass
+V2-189-WB-02,V2-189,UserEventPreferences.clear,test_V2_189_UserEventPreferences_clear.py,test_V2_189_C2_02_non_dict_parent_and_commit_false,L119→L122 (Sai); L122→thoát hàm (Sai),START → 1 → 3 → EXIT,Pass

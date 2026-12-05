@@ -1,0 +1,5 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-057-WB-01,V2-057,EventPluginSignal.send_robust,test_V2_057_EventPluginSignal_send_robust.py,test_c2_populated_cache_and_active_inactive_error_receivers,L101→L104 (Sai); L105→L111 (Sai); L111→L114 (Sai); L114→L115 (lặp); L114→L122 (thoát vòng lặp); L115→L114 (Sai); L115→L116 (Đúng),START → 1 → 3 → 4 → 6 → 8 → 9 → 8 → 11 → 9 → 8 → 9 → 10 → EXIT,Pass
+V2-057-WB-02,V2-057,EventPluginSignal.send_robust,test_V2_057_EventPluginSignal_send_robust.py,test_c2_empty_cache_and_zero_live_receivers,L101→L104 (Sai); L105→L111 (Sai); L111→L112 (Đúng); L114→L122 (thoát vòng lặp),START → 1 → 3 → 4 → 6 → 7 → 8 → 11 → EXIT,Pass
+V2-057-WB-03,V2-057,EventPluginSignal.send_robust,test_V2_057_EventPluginSignal_send_robust.py,test_c2_invalid_sender_raises,L101→L102 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-057-WB-04,V2-057,EventPluginSignal.send_robust,test_V2_057_EventPluginSignal_send_robust.py,test_c2_no_receivers_early_return,L101→L104 (Sai); L105→L109 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass

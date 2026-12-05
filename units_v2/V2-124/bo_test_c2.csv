@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-124-WB-01,V2-124,SpeakerProfile.compute_guid,test_V2_124_SpeakerProfile_compute_guid.py,test_c2_no_user_id_and_no_code,L194→L197 (Sai); L197→L198 (Đúng); L200→L202 (Đúng),START → 1 → 3 → 4 → 5 → 6 → EXIT,Pass
+V2-124-WB-02,V2-124,SpeakerProfile.compute_guid,test_V2_124_SpeakerProfile_compute_guid.py,test_c2_user_id_with_user_code,L194→L195 (Đúng); L197→L200 (Sai); L200→L203 (Sai),START → 1 → 2 → 3 → 5 → 7 → EXIT,Pass

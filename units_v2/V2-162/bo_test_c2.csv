@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-162-WB-01,V2-162,conditional_cache_page,test_V2_162_conditional_cache_page.py,test_c2_l51_false_condition_is_none,L49→L51 (Sai); L51→L54 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-162-WB-02,V2-162,conditional_cache_page,test_V2_162_conditional_cache_page.py,test_c2_l49_true_non_get_method,L49→L50 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-162-WB-03,V2-162,conditional_cache_page,test_V2_162_conditional_cache_page.py,test_c2_l51_true_condition_returns_false,L49→L51 (Sai); L51→L52 (Đúng),START → 1 → 3 → 4 → EXIT,Pass

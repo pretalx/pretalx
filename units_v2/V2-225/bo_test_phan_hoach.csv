@@ -1,0 +1,8 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+DedraftMixin.get_form_kwargs,src/pretalx/cfp/flow/base.py,self.dedraft_submission,"P1: đối tượng submission truthy → chèn result[self.dedraft_key] = self.dedraft_submission; P2: None / falsy → giữ nguyên result từ lớp cha",—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-225-BB-01,DedraftMixin.get_form_kwargs,src/pretalx/cfp/flow/base.py,Phân hoạch,self.dedraft_submission: P1 (truthy),"super().get_form_kwargs() trả về {""initial"": {}}; dedraft_key = ""submission""; dedraft_submission = draft_obj",view.get_form_kwargs(),"{""initial"": {}, ""submission"": draft_obj}",Đúng như kết quả mong đợi,Pass
+V2-225-BB-02,DedraftMixin.get_form_kwargs,src/pretalx/cfp/flow/base.py,Phân hoạch,self.dedraft_submission: P2 (None),"super().get_form_kwargs() trả về {""initial"": {}}; dedraft_key = ""submission""; dedraft_submission = None",view.get_form_kwargs(),"{""initial"": {}} (không có khóa ""submission"")",Đúng như kết quả mong đợi,Pass

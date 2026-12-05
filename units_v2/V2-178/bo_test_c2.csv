@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-178-WB-01,V2-178,EventDashboardView.get_plugin_tiles,test_V2_178_EventDashboardView_get_plugin_tiles.py,test_V2_178_C2_04_two_responses_both_branches,L301→L302 (lặp); L301→L306 (thoát vòng lặp); L302→L303 (Đúng); L302→L305 (Sai),START → 1 → 2 → 1 → 5 → 2 → 3 → 2 → 4 → EXIT,Pass

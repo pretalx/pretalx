@@ -1,0 +1,16 @@
+### V2-314 `OutboxMailTable.value_template_role`
+`orga/tables/mail.py:197-200` · phương thức · CC 2
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `record.template` | tham số `record` | `MailTemplate \| None` | `None`; đối tượng template có thuộc tính `role` |
+| `record.template.role` | tham số `record` | `str \| None` | `None` / `""` (falsy); chuỗi role không rỗng (truthy, ví dụ `"new_submission"`) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `record.template` khác `None` và `record.template.role` không rỗng | Trả về `record.template.role` |
+| `record.template` là `None` hoặc `record.template.role` rỗng/`None` | Trả về `None` |

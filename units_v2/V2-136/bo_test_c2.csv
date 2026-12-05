@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-136-WB-01,V2-136,ScheduleViewSet.get_queryset,test_V2_136_ScheduleViewSet_get_queryset.py,test_V2_136_C2_branch_L99_false_L104_false,L99→L101 (Sai); L104→L106 (Sai),START → 1 → 3 → 4 → 6 → EXIT,Pass
+V2-136-WB-02,V2-136,ScheduleViewSet.get_queryset,test_V2_136_ScheduleViewSet_get_queryset.py,test_V2_136_C2_branch_L99_false_L104_true,L99→L101 (Sai); L104→L105 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
+V2-136-WB-03,V2-136,ScheduleViewSet.get_queryset,test_V2_136_ScheduleViewSet_get_queryset.py,test_V2_136_C2_branch_L99_true_no_event,L99→L100 (Đúng),START → 1 → 2 → EXIT,Pass

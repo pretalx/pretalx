@@ -1,0 +1,7 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-078-BB-07,markdown_engine,src/pretalx/common/templatetags/rich_text.py,Biên,"len(lines) = 0 (min, P1)",Preprocessor breakless_lists,pp.run([]),[],Đúng như kết quả mong đợi,Pass
+V2-078-BB-08,markdown_engine,src/pretalx/common/templatetags/rich_text.py,Cận biên,"len(lines) = 1 (min+1, 1 mục list)",Preprocessor breakless_lists,"pp.run([""- a""])","["""", ""- a""]",Đúng như kết quả mong đợi,Pass
+V2-078-BB-09,markdown_engine,src/pretalx/common/templatetags/rich_text.py,Cận biên,"len(lines) = 2 (2 mục list liên tiếp)",Preprocessor breakless_lists,"pp.run([""- a"", ""- b""])","["""", ""- a"", ""- b""]",Đúng như kết quả mong đợi,Pass
+V2-078-BB-10,markdown_engine,src/pretalx/common/templatetags/rich_text.py,Biên,"Thụt lề 0 khoảng trắng (^ {0,3}, min khớp)",Preprocessor breakless_lists,"pp.run([""Intro"", ""- a""])","[""Intro"", """", ""- a""]",Đúng như kết quả mong đợi,Pass
+V2-078-BB-11,markdown_engine,src/pretalx/common/templatetags/rich_text.py,Biên,"Thụt lề 3 khoảng trắng (^ {0,3}, max khớp)",Preprocessor breakless_lists,"pp.run([""Intro"", ""   - a""])","[""Intro"", """", ""   - a""]",Đúng như kết quả mong đợi,Pass
+V2-078-BB-12,markdown_engine,src/pretalx/common/templatetags/rich_text.py,Cận biên,"Thụt lề 4 khoảng trắng (max+1, không khớp LIST_INTERRUPT_RE)",Preprocessor breakless_lists,"pp.run([""Intro"", ""    - a""])","[""Intro"", ""    - a""]",Đúng như kết quả mong đợi,Pass

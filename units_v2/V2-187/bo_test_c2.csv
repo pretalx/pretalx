@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-187-WB-01,V2-187,UserApiToken.has_endpoint_permission,test_V2_187_UserApiToken_has_endpoint_permission.py,test_V2_187_C2_02_unknown_method_maps_to_actions,L111→L114 (Sai); L114→L115 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-187-WB-02,V2-187,UserApiToken.has_endpoint_permission,test_V2_187_UserApiToken_has_endpoint_permission.py,test_V2_187_C2_01_partial_update_branch,L111→L113 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-187-WB-03,V2-187,UserApiToken.has_endpoint_permission,test_V2_187_UserApiToken_has_endpoint_permission.py,test_V2_187_C2_03_known_permission_choice,L111→L114 (Sai); L114→L116 (Sai),START → 1 → 3 → 5 → EXIT,Pass

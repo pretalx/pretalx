@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-260-WB-01,V2-260,MultiChoiceFilter.get_widget,test_V2_260_MultiChoiceFilter_get_widget.py,test_V2_260_c2_with_counts_false,L257→L264 (Sai),START → 1 → 3 → EXIT,Pass
+V2-260-WB-02,V2-260,MultiChoiceFilter.get_widget,test_V2_260_MultiChoiceFilter_get_widget.py,test_V2_260_c2_with_counts_true,L257→L258 (Đúng),START → 1 → 2 → EXIT,Pass

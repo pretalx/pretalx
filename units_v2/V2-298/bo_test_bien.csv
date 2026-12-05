@@ -1,0 +1,6 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-298-BB-04,validate_team_has_permission,src/pretalx/event/validators/team.py,Biên,số quyền bật = 0 (min - 1 hợp lệ),không có,validate_team_has_permission({}),Ném ValidationError 'Please pick at least one permission for this team!',Đúng như kết quả mong đợi,Pass
+V2-298-BB-05,validate_team_has_permission,src/pretalx/event/validators/team.py,Biên,số quyền bật = 1 (min hợp lệ),không có,validate_team_has_permission({'can_create_events': True}),Trả về None (hợp lệ),Đúng như kết quả mong đợi,Pass
+V2-298-BB-06,validate_team_has_permission,src/pretalx/event/validators/team.py,Cận biên,số quyền bật = 2 (min + 1),không có,"validate_team_has_permission({'can_create_events': True, 'can_change_teams': True})",Trả về None (hợp lệ),Đúng như kết quả mong đợi,Pass
+V2-298-BB-07,validate_team_has_permission,src/pretalx/event/validators/team.py,Cận biên,số quyền bật = 5 (max - 1),không có,validate_team_has_permission({f: True for f in TEAM_PERMISSION_FIELDS[:5]}),Trả về None (hợp lệ),Đúng như kết quả mong đợi,Pass
+V2-298-BB-08,validate_team_has_permission,src/pretalx/event/validators/team.py,Biên,số quyền bật = 6 (max),không có,validate_team_has_permission({f: True for f in TEAM_PERMISSION_FIELDS}),Trả về None (hợp lệ),Đúng như kết quả mong đợi,Pass

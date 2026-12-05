@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-082-WB-01,V2-082,MailTemplateForm.grouped_placeholders,test_V2_082_MailTemplateForm_grouped_placeholders.py,test_V2_082_C2_all_branches_visible_invisible_match_and_else,L39→L40 (lặp); L39→L49 (thoát vòng lặp); L40→L41 (Đúng); L40→L42 (Sai); L43→L44 (lặp); L43→L48 (thoát vòng lặp); L44→L43 (Sai); L44→L45 (Đúng),START → 1 → 2 → 1 → 9 → 2 → 3 → 2 → 4 → 5 → 6 → 5 → 8 → 6 → 5 → 6 → 7 → EXIT,Pass

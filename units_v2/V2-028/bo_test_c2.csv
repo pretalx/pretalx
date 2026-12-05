@@ -1,0 +1,8 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-028-WB-01,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L73_false_non_image_ok,L57→L59 (Sai); L60→L62 (Sai); L62→L65 (Sai); L66→L68 (Sai); L68→L73 (Sai); L73→L79 (Sai),START → 1 → 3 → 4 → 6 → 8 → 9 → 11 → 13 → 15 → EXIT,Pass
+V2-028-WB-02,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L57_true_permission_denied,L57→L58 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-028-WB-03,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L60_true_no_file,L57→L59 (Sai); L60→L61 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
+V2-028-WB-04,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L62_true_size_exceeded,L57→L59 (Sai); L60→L62 (Sai); L62→L63 (Đúng),START → 1 → 3 → 4 → 6 → 7 → EXIT,Pass
+V2-028-WB-05,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L66_true_content_type_not_allowed,L57→L59 (Sai); L60→L62 (Sai); L62→L65 (Sai); L66→L67 (Đúng),START → 1 → 3 → 4 → 6 → 8 → 9 → 10 → EXIT,Pass
+V2-028-WB-06,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L68_true_invalid_extension,L57→L59 (Sai); L60→L62 (Sai); L62→L65 (Sai); L66→L68 (Sai); L68→L69 (Đúng),START → 1 → 3 → 4 → 6 → 8 → 9 → 11 → 12 → EXIT,Pass
+V2-028-WB-07,V2-028,UploadView.post,test_V2_028_UploadView_post.py,test_c2_L73_true_validate_image_except,L57→L59 (Sai); L60→L62 (Sai); L62→L65 (Sai); L66→L68 (Sai); L68→L73 (Sai); L73→L74 (Đúng),START → 1 → 3 → 4 → 6 → 8 → 9 → 11 → 13 → 14 → EXIT,Pass

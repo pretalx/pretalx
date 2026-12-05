@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-206-WB-01,V2-206,SpeakerList.get_queryset,test_V2_206_SpeakerList_get_queryset.py,test_c2_query_absent_branch_false,L52→L54 (Sai),START → 1 → 3 → EXIT,Pass
+V2-206-WB-02,V2-206,SpeakerList.get_queryset,test_V2_206_SpeakerList_get_queryset.py,test_c2_query_present_branch_true,L52→L53 (Đúng),START → 1 → 2 → EXIT,Pass

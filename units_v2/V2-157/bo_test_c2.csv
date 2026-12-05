@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-157-WB-01,V2-157,TemplateColumn.__init__,test_V2_157_TemplateColumn___init.py,test_c2_l167_false_and_l169_false,L167→L169 (Sai); L169→L171 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-157-WB-02,V2-157,TemplateColumn.__init__,test_V2_157_TemplateColumn___init.py,test_c2_l167_true_and_l169_true,L167→L168 (Đúng); L169→L170 (Đúng),START → 1 → 2 → 3 → 4 → EXIT,Pass

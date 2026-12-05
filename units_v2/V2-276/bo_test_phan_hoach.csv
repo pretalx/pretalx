@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CRUDView.reverse,src/pretalx/common/views/generic.py,self.namespace,"P1: chuỗi không rỗng (ví dụ ""orga"") → thêm tiền tố ""{namespace}:""; P2: None hoặc """" → không thêm tiền tố",không có,không có biên số – chỉ phân hoạch
+CRUDView.reverse,src/pretalx/common/views/generic.py,action,"P1: tên hành động hợp lệ (ví dụ ""update"", ""list"")",không có,không có biên số – chỉ phân hoạch
+CRUDView.reverse,src/pretalx/common/views/generic.py,instance,P1: đối tượng khác None (chuyển sang get_reverse_kwargs); P2: None (mặc định),không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-276-BB-01,CRUDView.reverse,src/pretalx/common/views/generic.py,Phân hoạch,"namespace: P1 (""orga""); action: P1; instance: P1","Stub reverse, self.url_name=""rooms"", self.get_reverse_kwargs trả về {""pk"": 5}","CRUDView.reverse(self_gia, ""update"", instance=obj)","Gọi reverse(""orga:rooms.update"", kwargs={""pk"": 5}) và trả về URL từ reverse",Đúng như kết quả mong đợi,Pass
+V2-276-BB-02,CRUDView.reverse,src/pretalx/common/views/generic.py,Phân hoạch,namespace: P2 (None); action: P1; instance: P2 (None),"Stub reverse, self.url_name=""rooms"", self.get_reverse_kwargs trả về {}","CRUDView.reverse(self_gia, ""list"")","Gọi reverse(""rooms.list"", kwargs={}) và trả về URL từ reverse",Đúng như kết quả mong đợi,Pass
+V2-276-BB-03,CRUDView.reverse,src/pretalx/common/views/generic.py,Phân hoạch,"namespace: P2 (""""); action: P1; instance: P2 (None)","Stub reverse, self.url_name=""tracks"", self.get_reverse_kwargs trả về {}","CRUDView.reverse(self_gia, ""create"")","Gọi reverse(""tracks.create"", kwargs={}) và trả về URL từ reverse",Đúng như kết quả mong đợi,Pass

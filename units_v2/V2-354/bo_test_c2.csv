@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-354-WB-01,V2-354,SubmissionContent.new_speaker_form,test_V2_354_SubmissionContent_new_speaker_form.py,test_V2_354_c2_has_submission_returns_none,L609→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-354-WB-02,V2-354,SubmissionContent.new_speaker_form,test_V2_354_SubmissionContent_new_speaker_form.py,test_V2_354_c2_no_submission_post_and_get,L609→L610 (Đúng),START → 1 → 2 → EXIT,Pass

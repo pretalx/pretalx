@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-169-WB-01,V2-169,EventForm.clean_custom_domain,test_V2_169_EventForm_clean_custom_domain.py,test_c2_branch_changed_not_pointing,L281→L283 (Sai); L285→L286 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
+V2-169-WB-02,V2-169,EventForm.clean_custom_domain,test_V2_169_EventForm_clean_custom_domain.py,test_c2_branch_changed_pointing_or_empty,L281→L283 (Sai); L285→L291 (Sai),START → 1 → 3 → 4 → 6 → EXIT,Pass
+V2-169-WB-03,V2-169,EventForm.clean_custom_domain,test_V2_169_EventForm_clean_custom_domain.py,test_c2_branch_unchanged,L281→L282 (Đúng),START → 1 → 2 → EXIT,Pass

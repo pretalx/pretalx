@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+TalkView.get_context_data,src/pretalx/agenda/views/talk.py,self.request.event.current_schedule / wip_schedule,"P1: current_schedule khác None (dùng current_schedule); P2: current_schedule là None (fallback sang wip_schedule)",Không áp dụng,không có biên số – chỉ phân hoạch
+TalkView.get_context_data,src/pretalx/agenda/views/talk.py,"self.request.user.has_perm('schedule.view_schedule', schedule)","P1: True (có quyền xem lịch); P2: False (không có quyền xem lịch → trả về sớm)",Không áp dụng,không có biên số – chỉ phân hoạch
+TalkView.get_context_data,src/pretalx/agenda/views/talk.py,self.scheduling_information_visible,"P1: True (gọi get_slot_context và gộp vào ctx); P2: False (không gọi get_slot_context)",Không áp dụng,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-129-BB-01,TalkView.get_context_data,src/pretalx/agenda/views/talk.py,Phân hoạch,current_schedule: P1; has_perm: P2,"current_schedule tồn tại, has_perm trả về False",view.get_context_data(extra=1),"ctx có speakers và extra=1, không có key talk_slots, không gọi get_slot_context",Đúng như kết quả mong đợi,Pass
+V2-129-BB-02,TalkView.get_context_data,src/pretalx/agenda/views/talk.py,Phân hoạch,current_schedule: P1; has_perm: P1; scheduling_information_visible: P2,"current_schedule tồn tại, has_perm=True, scheduling_information_visible=False",view.get_context_data(),"ctx có speakers và talk_slots từ current_schedule, không gọi get_slot_context",Đúng như kết quả mong đợi,Pass
+V2-129-BB-03,TalkView.get_context_data,src/pretalx/agenda/views/talk.py,Phân hoạch,current_schedule: P1; has_perm: P1; scheduling_information_visible: P1,"current_schedule tồn tại, has_perm=True, scheduling_information_visible=True",view.get_context_data(),"ctx có speakers, talk_slots và các key trả về từ get_slot_context(list(talk_slots))",Đúng như kết quả mong đợi,Pass
+V2-129-BB-04,TalkView.get_context_data,src/pretalx/agenda/views/talk.py,Phân hoạch,current_schedule: P2; has_perm: P1; scheduling_information_visible: P1,"current_schedule=None, wip_schedule tồn tại, has_perm=True, scheduling_information_visible=True",view.get_context_data(),"Kiểm tra quyền và truy vấn talks trên wip_schedule, gộp kết quả get_slot_context vào ctx",Đúng như kết quả mong đợi,Pass

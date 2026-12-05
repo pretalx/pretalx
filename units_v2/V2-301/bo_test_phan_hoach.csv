@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Recipient.get_locale_for_event,src/pretalx/mail/domain/recipient.py,self._speaker,P1: đối tượng speaker khác None (có effective_locale) → trả về self._speaker.effective_locale; P2: None → ủy quyền sang self.user.get_locale_for_event(event),không có,không có biên số – chỉ phân hoạch
+Recipient.get_locale_for_event,src/pretalx/mail/domain/recipient.py,event,P1: đối tượng Event truyền vào get_locale_for_event,không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-301-BB-01,Recipient.get_locale_for_event,src/pretalx/mail/domain/recipient.py,Phân hoạch,"self._speaker: P1; event: P1","self._speaker.effective_locale = ""de"", self.user có get_locale_for_event",get_locale_for_event(event),"Trả về ""de"", không gọi self.user.get_locale_for_event",Đúng như kết quả mong đợi,Pass
+V2-301-BB-02,Recipient.get_locale_for_event,src/pretalx/mail/domain/recipient.py,Phân hoạch,"self._speaker: P2; event: P1","self._speaker = None, self.user.get_locale_for_event(event) trả về ""en""",get_locale_for_event(event),"Gọi self.user.get_locale_for_event(event) và trả về ""en""",Đúng như kết quả mong đợi,Pass

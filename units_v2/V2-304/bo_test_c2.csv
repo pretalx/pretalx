@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-304-WB-01,V2-304,WriteTeamsMailForm.__init__,test_V2_304_WriteTeamsMailForm___init.py,test_V2_304_C2_branch_L53_false_flat_choices,L53→L59 (Sai),START → 1 → 3 → EXIT,Pass
+V2-304-WB-02,V2-304,WriteTeamsMailForm.__init__,test_V2_304_WriteTeamsMailForm___init.py,test_V2_304_C2_branch_L53_true_grouped_choices,L53→L54 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+queued_mail_filters,src/pretalx/mail/interfaces/filters.py,"context (context.get(""sent""))","P1: thiếu khóa ""sent"" hoặc context[""sent""] falsy (False, None) → bao gồm cả MailStatusFilter; P2: context[""sent""] truthy (True) → bỏ qua MailStatusFilter",không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-303-BB-01,queued_mail_filters,src/pretalx/mail/interfaces/filters.py,Phân hoạch,"context: P1 (thiếu ""sent"")",không có,"queued_mail_filters({})","Trả về list 3 bộ lọc: [SearchFilter, MailStatusFilter, MailTrackFilter] với tham số chuẩn",Đúng như kết quả mong đợi,Pass
+V2-303-BB-02,queued_mail_filters,src/pretalx/mail/interfaces/filters.py,Phân hoạch,"context: P1 (sent=False)",không có,"queued_mail_filters({""sent"": False})","Trả về list 3 bộ lọc: [SearchFilter, MailStatusFilter, MailTrackFilter]",Đúng như kết quả mong đợi,Pass
+V2-303-BB-03,queued_mail_filters,src/pretalx/mail/interfaces/filters.py,Phân hoạch,"context: P2 (sent=True)",không có,"queued_mail_filters({""sent"": True})","Trả về list 2 bộ lọc: [SearchFilter, MailTrackFilter] (không có MailStatusFilter)",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,5 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-029-WB-01,V2-029,i18n_string,test_V2_029_i18n_string.py,test_c2_L55_false_L57_false_L59_false_dict_with_existing_and_missing,L51→L53 (Sai); L55→L57 (Sai); L57→L59 (Sai); L59→L61 (Sai); L63→L64 (lặp); L63→L67 (thoát vòng lặp); L64→L63 (Sai); L64→L65 (Đúng),START → 1 → 3 → 4 → 6 → 8 → 10 → 11 → 12 → 11 → 14 → 12 → 11 → 12 → 13 → EXIT,Pass
+V2-029-WB-02,V2-029,i18n_string,test_V2_029_i18n_string.py,test_c2_L51_false_L55_true_L57_true_L63_loop_L64_true_and_false,L51→L53 (Sai); L55→L56 (Đúng); L57→L58 (Đúng); L63→L64 (lặp); L63→L67 (thoát vòng lặp); L64→L63 (Sai); L64→L65 (Đúng),START → 1 → 3 → 4 → 5 → 6 → 7 → 11 → 12 → 11 → 14 → 12 → 11 → 12 → 13 → EXIT,Pass
+V2-029-WB-03,V2-029,i18n_string,test_V2_029_i18n_string.py,test_c2_L51_true_lazy_i18n_string,L51→L52 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-029-WB-04,V2-029,i18n_string,test_V2_029_i18n_string.py,test_c2_L55_false_L57_false_L59_true_L63_exit_zero,L51→L53 (Sai); L55→L57 (Sai); L57→L59 (Sai); L59→L60 (Đúng); L63→L67 (thoát vòng lặp),START → 1 → 3 → 4 → 6 → 8 → 9 → 11 → 14 → EXIT,Pass

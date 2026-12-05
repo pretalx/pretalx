@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+JsonSubfieldMixin.save,src/pretalx/common/forms/mixins.py,super().save (lớp cha trong MRO),"P1: lớp cha có save → gọi super().save(*args, **kwargs) lấy instance; P2: lớp cha không có save → lấy self.instance",—,không có biên số
+JsonSubfieldMixin.save,src/pretalx/common/forms/mixins.py,"kwargs[""commit""]",P1: không truyền (mặc định True) → gọi instance.save(); P2: commit=True → gọi instance.save(); P3: commit=False → không gọi instance.save(),—,kiểu bool – không có biên
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-145-BB-01,JsonSubfieldMixin.save,src/pretalx/common/forms/mixins.py,Phân hoạch,super().save: P1 (có); commit: P1 (mặc định True),"Lớp con (JsonSubfieldMixin, BaseWithSave), BaseWithSave.save trả về inst","form.save(""arg1"", extra=1)","Gọi super().save(""arg1"", extra=1), gọi _apply_json_subfields(), gọi inst.save(), trả về inst",Đúng như kết quả mong đợi,Pass
+V2-145-BB-02,JsonSubfieldMixin.save,src/pretalx/common/forms/mixins.py,Phân hoạch,super().save: P1 (có); commit: P3 (False),"Lớp con (JsonSubfieldMixin, BaseWithSave), BaseWithSave.save trả về inst",form.save(commit=False),"Gọi super().save(commit=False), gọi _apply_json_subfields(), không gọi inst.save(), trả về inst",Đúng như kết quả mong đợi,Pass
+V2-145-BB-03,JsonSubfieldMixin.save,src/pretalx/common/forms/mixins.py,Phân hoạch,super().save: P2 (không có); commit: P2 (True),"Lớp con chỉ kế thừa JsonSubfieldMixin, có self.instance = inst",form.save(commit=True),"Không gọi super().save, gọi _apply_json_subfields(), gọi inst.save(), trả về inst",Đúng như kết quả mong đợi,Pass
+V2-145-BB-04,JsonSubfieldMixin.save,src/pretalx/common/forms/mixins.py,Phân hoạch,super().save: P2 (không có); commit: P3 (False),"Lớp con chỉ kế thừa JsonSubfieldMixin, có self.instance = inst",form.save(commit=False),"Không gọi super().save, gọi _apply_json_subfields(), không gọi inst.save(), trả về inst",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,13 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+FontSelect.create_option,src/pretalx/orga/forms/widgets.py,value,P1: chuỗi khác rỗng thuộc self.fonts; P2: chuỗi khác rỗng không thuộc self.fonts; P3: rỗng '' hoặc None,—,không có biên số – chỉ phân hoạch
+FontSelect.create_option,src/pretalx/orga/forms/widgets.py,self.fonts[value] (khi value thuộc self.fonts),P1: có 'sample' khác rỗng → gán data-font-family và data-font-sample; P2: không có 'sample' hoặc 'sample' == '' → chỉ gán data-font-family,—,không có biên số – chỉ phân hoạch
+FontSelect.create_option,src/pretalx/orga/forms/widgets.py,self.default_font,P1: khác rỗng (áp dụng khi not value); P2: None hoặc '',—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-119-BB-01,FontSelect.create_option,src/pretalx/orga/forms/widgets.py,Phân hoạch,value: P1; self.fonts[value]: P1,"fonts={'Inter': {'sample': 'AaBb'}}","create_option('font', 'Inter', 'Inter', False, 0)",attrs['data-font-family'] == 'Inter' và attrs['data-font-sample'] == 'AaBb',Đúng như kết quả mong đợi,Pass
+V2-119-BB-02,FontSelect.create_option,src/pretalx/orga/forms/widgets.py,Phân hoạch,value: P1; self.fonts[value]: P2,"fonts={'Roboto': {'sample': ''}}","create_option('font', 'Roboto', 'Roboto', False, 1)","attrs['data-font-family'] == 'Roboto', không có 'data-font-sample'",Đúng như kết quả mong đợi,Pass
+V2-119-BB-03,FontSelect.create_option,src/pretalx/orga/forms/widgets.py,Phân hoạch,value: P2; self.default_font: P1,"fonts={'Inter': {}}, default_font='Titillium'","create_option('font', 'Unknown', 'Unknown', False, 2)",Không thêm data-font-family và data-font-sample,Đúng như kết quả mong đợi,Pass
+V2-119-BB-04,FontSelect.create_option,src/pretalx/orga/forms/widgets.py,Phân hoạch,value: P3; self.default_font: P1,"fonts={}, default_font='Titillium'","create_option('font', '', 'Default', True, 0)","attrs['data-font-family'] == 'Titillium', không có 'data-font-sample'",Đúng như kết quả mong đợi,Pass
+V2-119-BB-05,FontSelect.create_option,src/pretalx/orga/forms/widgets.py,Phân hoạch,value: P3; self.default_font: P2,"fonts={}, default_font=None","create_option('font', '', 'Default', False, 0)",Không thêm data-font-family và data-font-sample,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-263-WB-01,V2-263,ObjectTypeFilter.get_choices,test_V2_263_ObjectTypeFilter_get_choices.py,test_V2_263_c2_no_event,L23→L24 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-263-WB-02,V2-263,ObjectTypeFilter.get_choices,test_V2_263_ObjectTypeFilter_get_choices.py,test_V2_263_c2_with_event,L23→L25 (Sai),START → 1 → 3 → EXIT,Pass

@@ -1,0 +1,6 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-044-BB-07,CfPFlow.get_config,src/pretalx/cfp/flow/flow.py,Biên,"data chuỗi độ dài 0 ("""")",self hợp lệ,"data="""", json_compat=False",Trả về {} (không gọi json.loads),Đúng như kết quả mong đợi,Pass
+V2-044-BB-08,CfPFlow.get_config,src/pretalx/cfp/flow/flow.py,Cận biên,"data chuỗi JSON dict rỗng ""{}"" (độ dài 2, 0 key)",self hợp lệ,"data=""{}"", json_compat=False","Trả về {""steps"": {}}",Đúng như kết quả mong đợi,Pass
+V2-044-BB-09,CfPFlow.get_config,src/pretalx/cfp/flow/flow.py,Biên,"data[""steps""] có 0 phần tử ({})",self hợp lệ,"data={""steps"": {}}, json_compat=False","Trả về {""steps"": {}} (vòng lặp 0 lần)",Đúng như kết quả mong đợi,Pass
+V2-044-BB-10,CfPFlow.get_config,src/pretalx/cfp/flow/flow.py,Cận biên,"data[""steps""] có 1 phần tử",self._get_step_config_from_data trả về v,"data={""steps"": {""s1"": 1}}, json_compat=False","Trả về {""steps"": {""s1"": 1}} (vòng lặp 1 lần)",Đúng như kết quả mong đợi,Pass
+V2-044-BB-11,CfPFlow.get_config,src/pretalx/cfp/flow/flow.py,Cận biên,"data[""steps""] có 2 phần tử",self._get_step_config_from_data trả về v,"data={""steps"": {""s1"": 1, ""s2"": 2}}, json_compat=False","Trả về {""steps"": {""s1"": 1, ""s2"": 2}} (vòng lặp 2 lần)",Đúng như kết quả mong đợi,Pass

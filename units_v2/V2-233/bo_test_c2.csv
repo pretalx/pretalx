@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-233-WB-01,V2-233,SubmissionInviteAcceptView.post,test_V2_233_SubmissionInviteAcceptView_post.py,test_V2_233_C2_branch_L736_false_can_accept,L736→L739 (Sai),START → 1 → 3 → EXIT,Pass
+V2-233-WB-02,V2-233,SubmissionInviteAcceptView.post,test_V2_233_SubmissionInviteAcceptView_post.py,test_V2_233_C2_branch_L736_true_cannot_accept,L736→L737 (Đúng),START → 1 → 2 → EXIT,Pass

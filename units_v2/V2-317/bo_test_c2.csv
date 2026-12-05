@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-317-WB-01,V2-317,SubmissionValuesMixin.column_prefetches,test_V2_317_SubmissionValuesMixin_column_prefetches.py,test_v2_317_c2_branch_false_no_event,L127→L129 (Sai),START → 1 → 3 → EXIT,Pass
+V2-317-WB-02,V2-317,SubmissionValuesMixin.column_prefetches,test_V2_317_SubmissionValuesMixin_column_prefetches.py,test_v2_317_c2_branch_true_appends_slot_prefetch,L127→L128 (Đúng),START → 1 → 2 → EXIT,Pass

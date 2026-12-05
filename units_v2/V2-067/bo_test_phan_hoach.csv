@@ -1,0 +1,13 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+task_export_schedule_html,src/pretalx/agenda/tasks.py,event_id,P1: Event tồn tại và có current_schedule,P2: Event không tồn tại → trả về None; P3: Event tồn tại nhưng current_schedule=None → trả về None,không có biên số – chỉ phân hoạch
+task_export_schedule_html,src/pretalx/agenda/tasks.py,cached_file_id,P1: None → xuất HTML zip trả về None; P2: tồn tại CachedFile và file zip tạo thành công → lưu vào CachedFile trả về cached_file_id,P3: có cached_file_id nhưng không tìm thấy CachedFile → trả về None; P4: tồn tại CachedFile nhưng file zip bị thiếu (FileNotFoundError) → trả về None,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-067-BB-01,task_export_schedule_html,src/pretalx/agenda/tasks.py,Phân hoạch,event_id: P2 (không tồn tại),Event query trả về None,"event_id=999, cached_file_id=None","Ghi LOGGER.error, trả về None",Đúng như kết quả mong đợi,Pass
+V2-067-BB-02,task_export_schedule_html,src/pretalx/agenda/tasks.py,Phân hoạch,event_id: P3 (không có schedule),"Event tồn tại, current_schedule=None","event_id=1, cached_file_id=None","Ghi LOGGER.error, trả về None",Đúng như kết quả mong đợi,Pass
+V2-067-BB-03,task_export_schedule_html,src/pretalx/agenda/tasks.py,Phân hoạch,event_id: P1; cached_file_id: P3 (không tìm thấy CachedFile),"Event có schedule, CachedFile query trả về None","event_id=1, cached_file_id='cf-missing'","Ghi LOGGER.error, không gọi export_event_html, trả về None",Đúng như kết quả mong đợi,Pass
+V2-067-BB-04,task_export_schedule_html,src/pretalx/agenda/tasks.py,Phân hoạch,event_id: P1; cached_file_id: P1 (None),"Event có schedule, CachedFile query trả về None","event_id=1, cached_file_id=None","Gọi export_event_html(event, as_zip=True), trả về None",Đúng như kết quả mong đợi,Pass
+V2-067-BB-05,task_export_schedule_html,src/pretalx/agenda/tasks.py,Phân hoạch,event_id: P1; cached_file_id: P2 (có CachedFile & file zip),"Event có schedule, CachedFile tồn tại, file zip tồn tại","event_id=1, cached_file_id='cf-1'","Lưu file vào cached_file.file, xóa file zip tạm, trả về 'cf-1'",Đúng như kết quả mong đợi,Pass
+V2-067-BB-06,task_export_schedule_html,src/pretalx/agenda/tasks.py,Phân hoạch,event_id: P1; cached_file_id: P4 (thiếu file zip),"Event có schedule, CachedFile tồn tại, zip_path không tồn tại","event_id=1, cached_file_id='cf-1'","Ghi LOGGER.exception, trả về None",Đúng như kết quả mong đợi,Pass

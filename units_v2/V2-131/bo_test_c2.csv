@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-131-WB-01,V2-131,V1SubmitterAccessCodeSerializer.to_representation,test_V2_131_V1SubmitterAccessCodeSerializer_to_representation.py,test_V2_131_C2_both_false_with_none,L108→L111 (Sai); L113→L118 (Sai),START → 1 → 3 → 4 → 6 → EXIT,Pass
+V2-131-WB-02,V2-131,V1SubmitterAccessCodeSerializer.to_representation,test_V2_131_V1SubmitterAccessCodeSerializer_to_representation.py,test_V2_131_C2_both_true,L108→L109 (Đúng); L113→L114 (Đúng),START → 1 → 2 → 4 → 5 → EXIT,Pass

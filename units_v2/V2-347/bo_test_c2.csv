@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-347-WB-01,V2-347,ReviewSubmissionDelete.action_object_name,test_V2_347_ReviewSubmissionDelete_action_object_name.py,test_c2_branch_L757_to_L758_true,L757→L758 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-347-WB-02,V2-347,ReviewSubmissionDelete.action_object_name,test_V2_347_ReviewSubmissionDelete_action_object_name.py,test_c2_branch_L757_to_L759_false_same_user_and_none,L757→L759 (Sai),START → 1 → 3 → EXIT,Pass

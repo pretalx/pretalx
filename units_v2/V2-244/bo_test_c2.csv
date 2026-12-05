@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-244-WB-01,V2-244,HtmlDateInput.format_value,test_V2_244_HtmlDateInput_format_value.py,test_v2_244_c2_branch_false_falsy_or_non_date,L526→L528 (Sai),START → 1 → 3 → EXIT,Pass
+V2-244-WB-02,V2-244,HtmlDateInput.format_value,test_V2_244_HtmlDateInput_format_value.py,test_v2_244_c2_branch_true_date_and_datetime,L526→L527 (Đúng),START → 1 → 2 → EXIT,Pass

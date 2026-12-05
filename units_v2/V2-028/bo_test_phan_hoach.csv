@@ -1,0 +1,19 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+UploadView.post,src/pretalx/api/views/upload.py,request.auth.has_any_write_permission(),P1: True,P2: False → PermissionDenied,không có biên số (bool)
+UploadView.post,src/pretalx/api/views/upload.py,"request.data['file']",P1: có đối tượng file,P2: None / thiếu → ValidationError,không có biên số
+UploadView.post,src/pretalx/api/views/upload.py,file_obj.size,P1: 0 <= size <= FILE_UPLOAD_DEFAULT_LIMIT,P2: size > FILE_UPLOAD_DEFAULT_LIMIT → ValidationError,"limit - 1, limit, limit + 1"
+UploadView.post,src/pretalx/api/views/upload.py,file_obj.content_type,"P1: thuộc allowed_types và không phải ảnh (vd. application/pdf); P2: thuộc allowed_types và là ảnh (image/png, có thể kèm ; charset=...)",P3: không thuộc allowed_types → ValidationError,không có biên số
+UploadView.post,src/pretalx/api/views/upload.py,file_obj.name (phần mở rộng),P1: đuôi khớp allowed_extensions (không phân biệt hoa thường),P2: đuôi không khớp → ValidationError,không có biên số
+UploadView.post,src/pretalx/api/views/upload.py,Nội dung ảnh (khi là IMAGE_UPLOAD_TYPES),P1: validate_image thành công,P2: validate_image ném DjangoValidationError → ValidationError,không có biên số
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-028-BB-01,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,write_permission: P2,has_any_write_permission() == False,post(request),Raise PermissionDenied,Đúng như kết quả mong đợi,Pass
+V2-028-BB-02,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,"write_permission: P1; file: P2",request.data = {},post(request),Raise ValidationError('No file has been submitted.'),Đúng như kết quả mong đợi,Pass
+V2-028-BB-03,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,file_obj.size: P2,FILE_UPLOAD_DEFAULT_LIMIT = 1000,file.size = 5000,Raise ValidationError (cảnh báo kích thước),Đúng như kết quả mong đợi,Pass
+V2-028-BB-04,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,content_type: P3,"allowed_types = {'application/pdf': ('.pdf',)}",content_type = 'application/x-executable',Raise ValidationError('Content type is not allowed.'),Đúng như kết quả mong đợi,Pass
+V2-028-BB-05,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,file_obj.name: P2,"allowed_types = {'application/pdf': ('.pdf',)}","name = 'doc.exe', content_type = 'application/pdf'",Raise ValidationError báo sai phần mở rộng,Đúng như kết quả mong đợi,Pass
+V2-028-BB-06,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,"content_type: P2; ảnh: P2","content_type = 'image/png', validate_image ném DjangoValidationError('Bad image')",name = 'pic.png',Raise ValidationError('Bad image'),Đúng như kết quả mong đợi,Pass
+V2-028-BB-07,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,"content_type: P2; ảnh: P1","content_type = 'IMAGE/PNG; charset=binary', validate_image hợp lệ","name = 'PIC.PNG', size = 100","Response({'id': 'file:<pk>'}, status=201)",Đúng như kết quả mong đợi,Pass
+V2-028-BB-08,UploadView.post,src/pretalx/api/views/upload.py,Phân hoạch,content_type: P1 (tài liệu PDF),content_type = 'application/pdf',"name = 'slides.pdf', size = 500","Response({'id': 'file:<pk>'}, status=201) (không gọi validate_image)",Đúng như kết quả mong đợi,Pass

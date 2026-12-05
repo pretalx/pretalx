@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-394-WB-01,V2-394,Submission.does_accept_feedback,test_V2_394_Submission_does_accept_feedback.py,test_V2_394_C2_L600_false_slot_or_start_missing,L600→L602 (Sai),START → 1 → 3 → EXIT,Pass
+V2-394-WB-02,V2-394,Submission.does_accept_feedback,test_V2_394_Submission_does_accept_feedback.py,test_V2_394_C2_L600_true_slot_and_start_present,L600→L601 (Đúng),START → 1 → 2 → EXIT,Pass

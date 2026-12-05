@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CRUDView.dispatch,src/pretalx/common/views/generic.py,self.is_generic,"P1: False → tải self.object = self.get_object(); P2: True → không gọi get_object()",Không có,không có biên (bool)
+CRUDView.dispatch,src/pretalx/common/views/generic.py,self.has_permission(...),"P1: True → gọi super().dispatch(request, *args, **kwargs); P2: False → trả về self.permission_denied()",Không có,không có biên (bool)
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-164-BB-01,CRUDView.dispatch,src/pretalx/common/views/generic.py,Phân hoạch,"is_generic: P2 (True); has_permission: P1 (True)","is_generic=True, has_permission -> True","view.dispatch(request, pk=1)","Không gọi get_object(), gọi super().dispatch(request, pk=1)",Đúng như kết quả mong đợi,Pass
+V2-164-BB-02,CRUDView.dispatch,src/pretalx/common/views/generic.py,Phân hoạch,"is_generic: P1 (False); has_permission: P1 (True)","is_generic=False, get_object -> obj, has_permission -> True","view.dispatch(request, pk=1)","Gán view.object = obj, gọi super().dispatch(request, pk=1)",Đúng như kết quả mong đợi,Pass
+V2-164-BB-03,CRUDView.dispatch,src/pretalx/common/views/generic.py,Phân hoạch,"is_generic: P2 (True); has_permission: P2 (False)","is_generic=True, has_permission -> False",view.dispatch(request),"Không gọi get_object(), không gọi super().dispatch, trả về permission_denied()",Đúng như kết quả mong đợi,Pass
+V2-164-BB-04,CRUDView.dispatch,src/pretalx/common/views/generic.py,Phân hoạch,"is_generic: P1 (False); has_permission: P2 (False)","is_generic=False, get_object -> obj, has_permission -> False",view.dispatch(request),"Gán view.object = obj, không gọi super().dispatch, trả về permission_denied()",Đúng như kết quả mong đợi,Pass

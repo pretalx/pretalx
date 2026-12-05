@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-344-WB-01,V2-344,TeamView.perform_delete,test_V2_344_TeamView_perform_delete.py,test_c2_loop_L183_one_and_two_iterations,L183→L184 (lặp); L183→L185 (thoát vòng lặp),START → 1 → 2 → 1 → 3 → EXIT,Pass

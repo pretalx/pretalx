@@ -7,7 +7,7 @@
   "line_end": 492,
   "vg": 2,
   "c2_branches_total": 2,
-  "status": "pending_generation",
+  "status": "completed",
   "ready_artifacts": [
     "source.py",
     "context.json",
@@ -15,11 +15,29 @@
     "prompt_dac_ta.md",
     "prompt_hop_trang.md"
   ],
-  "missing_artifacts": [
-    "dac_ta.md",
-    "prompt_hop_den.md",
-    "bo_test_phan_hoach",
-    "bo_test_bien",
-    "bo_test_c2"
-  ]
+  "c2_measured_v2": {
+    "covered_arcs": 2,
+    "total_arcs": 2,
+    "c2_pct": 100.0,
+    "wb_selected_tcs": 2
+  },
+  "v2_test_files": {
+    "phan_hoach": "kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_275_CRUDView_get_reverse_kwargs.py",
+    "bien": null,
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_275_CRUDView_get_reverse_kwargs.py"
+  },
+  "v2_blackbox_summary": {
+    "phan_hoach": {
+      "total": 4,
+      "passed": 4,
+      "xfailed": 0,
+      "failed": 0
+    },
+    "bien": {
+      "total": 0,
+      "passed": 0,
+      "xfailed": 0,
+      "failed": 0
+    }
+  }
 }

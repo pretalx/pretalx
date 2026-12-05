@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Submission.signup_places_left,src/pretalx/submission/models/submission.py,self.effective_signup_capacity,"P1: None (không giới hạn); P2: int >= 0 với capacity > confirmed_signup_count; P3: int >= 0 với capacity <= confirmed_signup_count",,"capacity = 0, capacity = 1"
+Submission.signup_places_left,src/pretalx/submission/models/submission.py,self.confirmed_signup_count,"P1: < capacity (còn chỗ); P2: == capacity (vừa đủ); P3: > capacity (vượt sức chứa)",,"count = capacity - 1, count = capacity, count = capacity + 1"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-396-BB-01,Submission.signup_places_left,src/pretalx/submission/models/submission.py,Phân hoạch,effective_signup_capacity: P1,—,"effective_signup_capacity=None, confirmed_signup_count=5",None,Đúng như kết quả mong đợi,Pass
+V2-396-BB-02,Submission.signup_places_left,src/pretalx/submission/models/submission.py,Phân hoạch,"effective_signup_capacity: P2; confirmed_signup_count: P1",—,"effective_signup_capacity=20, confirmed_signup_count=7",13,Đúng như kết quả mong đợi,Pass
+V2-396-BB-03,Submission.signup_places_left,src/pretalx/submission/models/submission.py,Phân hoạch,"effective_signup_capacity: P3; confirmed_signup_count: P2",—,"effective_signup_capacity=10, confirmed_signup_count=10",0,Đúng như kết quả mong đợi,Pass
+V2-396-BB-04,Submission.signup_places_left,src/pretalx/submission/models/submission.py,Phân hoạch,"effective_signup_capacity: P3; confirmed_signup_count: P3",—,"effective_signup_capacity=10, confirmed_signup_count=15",0,Đúng như kết quả mong đợi,Pass

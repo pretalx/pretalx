@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-306-WB-01,V2-306,WriteSessionMailForm.speaker_only_recipients,test_V2_306_WriteSessionMailForm_speaker_only_recipients.py,test_V2_306_C2_branch_L144_false_returns_false_with_filters,L144→L146 (Sai),START → 1 → 3 → EXIT,Pass
+V2-306-WB-02,V2-306,WriteSessionMailForm.speaker_only_recipients,test_V2_306_WriteSessionMailForm_speaker_only_recipients.py,test_V2_306_C2_branch_L144_true_no_cleaned_data,L144→L145 (Đúng),START → 1 → 2 → EXIT,Pass

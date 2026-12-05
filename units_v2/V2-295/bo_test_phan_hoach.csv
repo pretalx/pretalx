@@ -1,0 +1,8 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Team.events,src/pretalx/event/models/organiser.py,self.all_events,P1: True → trả về self.organiser.events.all(); P2: False → trả về self.limit_events.all(),không có,không có biên số (bool không có biên)
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-295-BB-01,Team.events,src/pretalx/event/models/organiser.py,Phân hoạch,self.all_events: P1,team.all_events = True; team.organiser.events.all() trả về org_qs; team.limit_events.all() trả về lim_qs,Team.events.func(team),Trả về org_qs; organiser.events.all() được gọi 1 lần; limit_events.all() không được gọi,Đúng như kết quả mong đợi,Pass
+V2-295-BB-02,Team.events,src/pretalx/event/models/organiser.py,Phân hoạch,self.all_events: P2,team.all_events = False; team.organiser.events.all() trả về org_qs; team.limit_events.all() trả về lim_qs,Team.events.func(team),Trả về lim_qs; limit_events.all() được gọi 1 lần; organiser.events.all() không được gọi,Đúng như kết quả mong đợi,Pass

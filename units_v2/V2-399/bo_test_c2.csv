@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-399-WB-01,V2-399,validate_speaker_on_talk,test_V2_399_validate_speaker_on_talk.py,test_c2_branch_L9_to_L10_true_raises_validation_error,L9→L10 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-399-WB-02,V2-399,validate_speaker_on_talk,test_V2_399_validate_speaker_on_talk.py,test_c2_branch_L9_to_exit_false_short_circuit[speaker_is_none],L9→thoát hàm (Sai),START → 1 → EXIT,Pass

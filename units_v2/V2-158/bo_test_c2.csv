@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-158-WB-01,V2-158,QuestionColumn.render,test_V2_158_QuestionColumn_render.py,test_c2_l522_false_existing_context,L517→L522 (Sai); L522→L524 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-158-WB-02,V2-158,QuestionColumn.render,test_V2_158_QuestionColumn_render.py,test_c2_l517_true_no_answer,L517→L518 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-158-WB-03,V2-158,QuestionColumn.render,test_V2_158_QuestionColumn_render.py,test_c2_l522_true_context_is_none,L517→L522 (Sai); L522→L523 (Đúng),START → 1 → 3 → 4 → EXIT,Pass

@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+resolve_choices,src/pretalx/common/templatetags/history.py,choices,"P1: dict có khóa khớp với giá trị đầu vào; P2: dict rỗng hoặc không có khóa khớp → giữ nguyên giá trị gốc",không có,không có biên số – chỉ phân hoạch
+resolve_choices,src/pretalx/common/templatetags/history.py,value,"P1: list hoặc tuple gồm các phần tử có/không khớp choices → chuỗi nối bởi "", ""; P2: giá trị đơn khớp choices → nhãn tương ứng; P3: giá trị đơn không khớp choices → chính value",không có,"len(value) khi là list/tuple: 0 (biên dưới), 1 (cận biên dưới), 2 (có dấu "", "")"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-267-BB-01,resolve_choices,src/pretalx/common/templatetags/history.py,Phân hoạch,"choices: P1; value: P1 (list)","choices={""a"": ""Alpha"", ""b"": ""Beta""}","resolve_choices(choices, [""a"", ""x"", ""b""])","""Alpha, x, Beta""",Đúng như kết quả mong đợi,Pass
+V2-267-BB-02,resolve_choices,src/pretalx/common/templatetags/history.py,Phân hoạch,"choices: P1; value: P1 (tuple)","choices={1: ""One"", 2: ""Two""}","resolve_choices(choices, (1, 2))","""One, Two""",Đúng như kết quả mong đợi,Pass
+V2-267-BB-03,resolve_choices,src/pretalx/common/templatetags/history.py,Phân hoạch,"choices: P1; value: P2","choices={""open"": ""Open""}","resolve_choices(choices, ""open"")","""Open""",Đúng như kết quả mong đợi,Pass
+V2-267-BB-04,resolve_choices,src/pretalx/common/templatetags/history.py,Phân hoạch,"choices: P2; value: P3","choices={""open"": ""Open""}","resolve_choices(choices, ""closed"")","""closed""",Đúng như kết quả mong đợi,Pass
+V2-267-BB-05,resolve_choices,src/pretalx/common/templatetags/history.py,Phân hoạch,"choices: P2; value: P3 (None)",choices={},"resolve_choices(choices, None)",None,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-148-WB-01,V2-148,load_img,test_V2_148_load_img.py,test_c2_branch_convert_to_rgb,L114→L119 (Sai); L119→L120 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-148-WB-02,V2-148,load_img,test_V2_148_load_img.py,test_c2_branch_convert_to_rgba,L114→L118 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-148-WB-03,V2-148,load_img,test_V2_148_load_img.py,test_c2_branch_keep_rgb_and_rgba,L114→L119 (Sai); L119→L121 (Sai),START → 1 → 3 → 5 → EXIT,Pass

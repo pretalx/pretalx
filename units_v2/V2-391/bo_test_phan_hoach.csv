@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Submission.get_content_locale_display,src/pretalx/submission/models/submission.py,self.content_locale,"P1: thuộc event.named_content_locales; P2: không thuộc named_content_locales nhưng thuộc event.available_content_locales; P3: không thuộc cả hai danh sách",,"không có biên số – chỉ phân hoạch"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-391-BB-01,Submission.get_content_locale_display,src/pretalx/submission/models/submission.py,Phân hoạch,content_locale: P1,"named_content_locales=[(""en"", ""English"")], available_content_locales=[(""en"", ""English""), (""vi"", ""Vietnamese"")]","content_locale=""en""","""English""",Đúng như kết quả mong đợi,Pass
+V2-391-BB-02,Submission.get_content_locale_display,src/pretalx/submission/models/submission.py,Phân hoạch,content_locale: P2,"named_content_locales=[(""en"", ""English"")], available_content_locales=[(""en"", ""English""), (""vi"", ""Vietnamese"")]","content_locale=""vi""","""Vietnamese""",Đúng như kết quả mong đợi,Pass
+V2-391-BB-03,Submission.get_content_locale_display,src/pretalx/submission/models/submission.py,Phân hoạch,content_locale: P3,"named_content_locales=[(""en"", ""English"")], available_content_locales=[(""en"", ""English"")]","content_locale=""xx""","""xx"" (fallback về chính mã ngôn ngữ)",Đúng như kết quả mong đợi,Pass

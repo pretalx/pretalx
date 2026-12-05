@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-181-WB-01,V2-181,ReviewViewMixin.read_only,test_V2_181_ReviewViewMixin_read_only.py,test_V2_181_C2_02_existing_object_true_branch,L523→L525 (Sai); L525→L526 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-181-WB-02,V2-181,ReviewViewMixin.read_only,test_V2_181_ReviewViewMixin_read_only.py,test_V2_181_C2_01_speaker_true_branch,L523→L524 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-181-WB-03,V2-181,ReviewViewMixin.read_only,test_V2_181_ReviewViewMixin_read_only.py,test_V2_181_C2_03_object_none_false_branch,L523→L525 (Sai); L525→L529 (Sai),START → 1 → 3 → 5 → EXIT,Pass

@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-140-WB-01,V2-140,InfoStep.is_valid,test_V2_140_InfoStep_is_valid.py,test_c2_branch_file_validation_error,L165→L167 (Sai); L178→L185 (Sai),START → 1 → 3 → 4 → 6 → EXIT,Pass
+V2-140-WB-02,V2-140,InfoStep.is_valid,test_V2_140_InfoStep_is_valid.py,test_c2_branch_resources_disabled,L165→L166 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-140-WB-03,V2-140,InfoStep.is_valid,test_V2_140_InfoStep_is_valid.py,test_c2_branch_resources_enabled_required_missing,L165→L167 (Sai); L178→L183 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-308-WB-01,V2-308,ReviewerForProposalForm.__init__,test_V2_308_ReviewerForProposalForm___init.py,test_V2_308_C2_loop_one_iteration,L85→L86 (lặp); L85→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass

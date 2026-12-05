@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionContent.object,src/pretalx/orga/views/submission.py,"Kết quả tìm kiếm get_object_or_404(self.get_queryset(), code__iexact=code)",P1: tìm thấy đối tượng → trả về đối tượng; P2: không tìm thấy (Http404) → kiểm tra self.request.path,Không có,không có biên số – chỉ phân hoạch
+SubmissionContent.object,src/pretalx/orga/views/submission.py,self.request.path (khi không tìm thấy đối tượng),"P1: path.rstrip(""/"") kết thúc bằng ""/new"" (có hoặc không có / cuối) → trả về None; P2: không kết thúc bằng ""/new"" → trả về đối tượng Http404",Không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-353-BB-01,SubmissionContent.object,src/pretalx/orga/views/submission.py,Phân hoạch,tìm kiếm: P1 (tìm thấy),get_object_or_404 trả về submission,"kwargs={""code"": ""ABC123""}, path=""/orga/event/e/submissions/ABC123/""",Trả về đúng đối tượng submission,Đúng như kết quả mong đợi,Pass
+V2-353-BB-02,SubmissionContent.object,src/pretalx/orga/views/submission.py,Phân hoạch,tìm kiếm: P2 (Http404); path: P1 (.../new/),"get_object_or_404 ném Http404(""not found"")","kwargs={}, path=""/orga/event/e/submissions/new/""",Trả về None,Đúng như kết quả mong đợi,Pass
+V2-353-BB-03,SubmissionContent.object,src/pretalx/orga/views/submission.py,Phân hoạch,tìm kiếm: P2 (Http404); path: P1 (.../new không dấu / cuối),"get_object_or_404 ném Http404(""not found"")","kwargs={}, path=""/orga/event/e/submissions/new""",Trả về None,Đúng như kết quả mong đợi,Pass
+V2-353-BB-04,SubmissionContent.object,src/pretalx/orga/views/submission.py,Phân hoạch,"tìm kiếm: P2 (Http404); path: P2 (không kết thúc bằng ""/new"")","get_object_or_404 ném err = Http404(""not found"")","kwargs={""code"": ""NOPE""}, path=""/orga/event/e/submissions/NOPE/""","Trả về chính đối tượng err (isinstance(result, Http404))",Đúng như kết quả mong đợi,Pass

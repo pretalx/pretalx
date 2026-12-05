@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,data & key,"P1: key có trong data với giá trị khác rỗng; P2: key có trong data với giá trị falsy (None/''/0); P3: key không có trong data",Không áp dụng,không có biên số – chỉ phân hoạch
+PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,self.instance,"P1: khác None và có thuộc tính key; P2: khác None nhưng không có thuộc tính key; P3: None",Không áp dụng,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-132-BB-01,PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,Phân hoạch,data/key: P1; self.instance: P1,self.instance = SimpleNamespace(title='Old'),"get_with_fallback({'title': 'New'}, 'title')","'New' (ưu tiên data)",Đúng như kết quả mong đợi,Pass
+V2-132-BB-02,PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,Phân hoạch,data/key: P2 (giá trị falsy); self.instance: P1,self.instance = SimpleNamespace(title='Old'),"get_with_fallback({'title': None}, 'title')","None (không fallback về 'Old')",Đúng như kết quả mong đợi,Pass
+V2-132-BB-03,PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,Phân hoạch,data/key: P3; self.instance: P1,self.instance = SimpleNamespace(title='Old'),"get_with_fallback({}, 'title')",'Old',Đúng như kết quả mong đợi,Pass
+V2-132-BB-04,PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,Phân hoạch,data/key: P3; self.instance: P2,self.instance = SimpleNamespace(other=1),"get_with_fallback({}, 'title')",None,Đúng như kết quả mong đợi,Pass
+V2-132-BB-05,PretalxSerializer.get_with_fallback,src/pretalx/api/serializers/mixins.py,Phân hoạch,data/key: P3; self.instance: P3 (None),self.instance = None,"get_with_fallback({}, 'title')",None,Đúng như kết quả mong đợi,Pass

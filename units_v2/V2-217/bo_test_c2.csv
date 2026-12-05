@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-217-WB-01,V2-217,ActivityLogMixin.log,test_V2_217_ActivityLogMixin_log.py,test_V2_217_C2_branch_L132_false_returns_paginated_logs,L132→L136 (Sai),START → 1 → 3 → EXIT,Pass
+V2-217-WB-02,V2-217,ActivityLogMixin.log,test_V2_217_ActivityLogMixin_log.py,test_V2_217_C2_branch_L132_true_anonymous_raises,L132→L135 (Đúng),START → 1 → 2 → EXIT,Pass

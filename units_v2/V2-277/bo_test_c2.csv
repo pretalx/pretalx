@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-277-WB-01,V2-277,CRUDView.get_generic_title,test_V2_277_CRUDView_get_generic_title.py,test_c2_branch_L501_L502_with_instance,L501→L502 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-277-WB-02,V2-277,CRUDView.get_generic_title,test_V2_277_CRUDView_get_generic_title.py,test_c2_branch_L501_L503_without_instance,L501→L503 (Sai),START → 1 → 3 → EXIT,Pass

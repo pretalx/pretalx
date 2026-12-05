@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-342-WB-01,V2-342,TeamView.invite_form,test_V2_342_TeamView_invite_form.py,test_c2_branch_L103_to_L104_true_invalid_action,L103→L104 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-342-WB-02,V2-342,TeamView.invite_form,test_V2_342_TeamView_invite_form.py,test_c2_branch_L103_to_L105_false_bound_and_unbound,L103→L105 (Sai),START → 1 → 3 → EXIT,Pass

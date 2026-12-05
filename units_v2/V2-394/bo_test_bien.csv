@@ -1,0 +1,4 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-394-BB-05,Submission.does_accept_feedback,src/pretalx/submission/models/submission.py,Biên,slot.start == now() (2026-06-01 12:00:00),now() = 2026-06-01 12:00:00,slot.start=2026-06-01 12:00:00,False,Đúng như kết quả mong đợi,Pass
+V2-394-BB-06,Submission.does_accept_feedback,src/pretalx/submission/models/submission.py,Cận biên,slot.start = now() - 1 giây (2026-06-01 11:59:59),now() = 2026-06-01 12:00:00,slot.start=2026-06-01 11:59:59,True,Đúng như kết quả mong đợi,Pass
+V2-394-BB-07,Submission.does_accept_feedback,src/pretalx/submission/models/submission.py,Cận biên,slot.start = now() + 1 giây (2026-06-01 12:00:01),now() = 2026-06-01 12:00:00,slot.start=2026-06-01 12:00:01,False,Đúng như kết quả mong đợi,Pass

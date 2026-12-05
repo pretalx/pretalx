@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-103-WB-01,V2-103,InfoStep.get_context_data,test_V2_103_InfoStep_get_context_data.py,test_c2_formset_multiple_forms_with_and_without_stored_files,L204→L205 (Đúng); L206→L207 (lặp); L206→L212 (thoát vòng lặp); L214→L216 (Sai),START → 1 → 2 → 3 → 4 → 3 → 5 → 6 → 8 → EXIT,Pass
+V2-103-WB-02,V2-103,InfoStep.get_context_data,test_V2_103_InfoStep_get_context_data.py,test_c2_formset_empty_forms_and_resources_enabled,L204→L205 (Đúng); L206→L212 (thoát vòng lặp); L214→L215 (Đúng),START → 1 → 2 → 3 → 5 → 6 → 7 → EXIT,Pass
+V2-103-WB-03,V2-103,InfoStep.get_context_data,test_V2_103_InfoStep_get_context_data.py,test_c2_formset_none_and_resources_disabled,L204→L212 (Sai); L214→L216 (Sai),START → 1 → 5 → 6 → 8 → EXIT,Pass

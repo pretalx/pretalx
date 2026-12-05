@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-239-WB-01,V2-239,CssField.bound_data,test_V2_239_CssField_bound_data.py,test_V2_239_C2_branch_L245_false_enabled,L245→L247 (Sai),START → 1 → 3 → EXIT,Pass
+V2-239-WB-02,V2-239,CssField.bound_data,test_V2_239_CssField_bound_data.py,test_V2_239_C2_branch_L245_true_disabled,L245→L246 (Đúng),START → 1 → 2 → EXIT,Pass

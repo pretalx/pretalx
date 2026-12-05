@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,extra_field,P1: thuộc extra_flex_field_config['expand'][0]; P2: không thuộc extra_flex_field_config['expand'][0] → None,-,len(expand[0]): 0 và 1
+PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,self._extra_flex_field_serializers,P1: chưa có extra_field → khởi tạo & cache; P2: đã có extra_field → trả về đối tượng cache,-,không có biên số – chỉ phân hoạch
+PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,self.extra_flex_field_config (nested value[1]),P1: không có mục nào có value[1] chứa extra_field; P2: có mục với value[1] chứa extra_field → truyền vào settings[key],-,số khóa trong extra_flex_field_config: 1 và 2
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-070-BB-01,PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,Phân hoạch,extra_field: P2 (không thuộc expand),"extra_flex_field_config={'expand': (['speakers'], {})}",extra_field='answers',Trả về None,Đúng như kết quả mong đợi,Pass
+V2-070-BB-02,PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,Phân hoạch,extra_field: P1; cache: P2 (đã cache),"_extra_flex_field_serializers={'answers': cached_obj}",extra_field='answers',"Trả về đúng cached_obj, không gọi _get_serializer_class_from_lazy_string",Đúng như kết quả mong đợi,Pass
+V2-070-BB-03,PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,Phân hoạch,extra_field: P1; cache: P1; nested: P1 (không có nested config),"expand=(['answers'], {}), Meta.extra_expandable_fields={'answers': ('Lazy', {'many': True})}",extra_field='answers',"Khởi tạo serializer với many=True, context, parent=self; không biến đổi dict gốc; lưu cache và trả về",Đúng như kết quả mong đợi,Pass
+V2-070-BB-04,PretalxSerializer.get_extra_flex_field,src/pretalx/api/serializers/mixins.py,Phân hoạch,extra_field: P1; cache: P1; nested: P2 (có nested fields & omit),"extra_flex_field_config có 'fields': ([], {'answers': ['id']}) và 'omit': ([], {'other': ['x']})",extra_field='answers',"Khởi tạo serializer có thêm fields=['id'], không có omit; lưu cache và trả về",Đúng như kết quả mong đợi,Pass

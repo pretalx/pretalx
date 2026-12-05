@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-127-WB-01,V2-127,are_featured_submissions_visible,test_V2_127_are_featured_submissions_visible.py,test_c2_always,L14→L16 (Sai); L16→L17 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-127-WB-02,V2-127,are_featured_submissions_visible,test_V2_127_are_featured_submissions_visible.py,test_c2_fallback_expression,L14→L16 (Sai); L16→L18 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-127-WB-03,V2-127,are_featured_submissions_visible,test_V2_127_are_featured_submissions_visible.py,test_c2_not_public_or_never,L14→L15 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-105-WB-01,V2-105,get_language_scores,test_V2_105_get_language_scores.py,test_c2_all_branches_en_missing_mo_and_valid_po,L21→L22 (lặp); L21→L37 (thoát vòng lặp); L22→L23 (Đúng); L22→L25 (Sai); L27→L28 (Đúng); L27→L30 (Sai),START → 1 → 2 → 1 → 8 → 2 → 3 → 2 → 4 → 5 → 6 → 5 → 7 → EXIT,Pass

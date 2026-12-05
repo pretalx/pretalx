@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-328-WB-01,V2-328,SubmissionTypeView.delete_handler,test_V2_328_SubmissionTypeView_delete_handler.py,test_v2_328_c2_branch_except_protected_error,L652→L658 (Sai),START → 1 → 3 → EXIT,Pass
+V2-328-WB-02,V2-328,SubmissionTypeView.delete_handler,test_V2_328_SubmissionTypeView_delete_handler.py,test_v2_328_c2_branch_true_cannot_delete,L652→L653 (Đúng),START → 1 → 2 → EXIT,Pass

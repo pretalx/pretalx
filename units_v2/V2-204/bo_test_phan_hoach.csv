@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ExporterView.get,src/pretalx/agenda/views/schedule.py,"self.exporter / kwargs['name']","P1: self.exporter có giá trị → ưu tiên self.exporter; P2: self.exporter là None và có kwargs['name'] → dùng kwargs['name']","P3: self.exporter là None và thiếu kwargs['name'] → KeyError",không có biên số
+ExporterView.get,src/pretalx/agenda/views/schedule.py,self.schedule / request.event.wip_schedule,"P1: self.schedule có giá trị → dùng self.schedule; P2: self.schedule là None → fallback request.event.wip_schedule",không có,không có biên số
+ExporterView.get,src/pretalx/agenda/views/schedule.py,Kết quả exporter,P1: trả về response hợp lệ (truthy) → trả về response,P2: trả về None (không tìm thấy) → Http404,không có biên số
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-204-BB-01,ExporterView.get,src/pretalx/agenda/views/schedule.py,Phân hoạch,"exporter: P1; schedule: P1; response: P1","self.exporter='schedule.json', self.schedule=sched, stub trả về HttpResponse","ExporterView.get(view, request)","Trả về response, gọi exporter với ('schedule.json', sched)",Đúng như kết quả mong đợi,Pass
+V2-204-BB-02,ExporterView.get,src/pretalx/agenda/views/schedule.py,Phân hoạch,"exporter: P2; schedule: P2; response: P1","self.exporter=None, self.schedule=None, wip_schedule=wip","ExporterView.get(view, request, name='schedule.xml')","Trả về response, gọi exporter với ('schedule.xml', wip)",Đúng như kết quả mong đợi,Pass
+V2-204-BB-03,ExporterView.get,src/pretalx/agenda/views/schedule.py,Phân hoạch,"exporter: P1; schedule: P1; response: P2",stub trả về None,"ExporterView.get(view, request)",Ném Http404,Đúng như kết quả mong đợi,Pass
+V2-204-BB-04,ExporterView.get,src/pretalx/agenda/views/schedule.py,Phân hoạch,exporter: P3 (Invalid),"self.exporter=None, thiếu kwargs['name']","ExporterView.get(view, request)",Ném KeyError,Đúng như kết quả mong đợi,Pass

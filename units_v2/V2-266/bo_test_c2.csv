@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-266-WB-01,V2-266,PretalxTable.configure_export,test_V2_266_PretalxTable_configure_export.py,test_V2_266_c2_ordering_false,L268→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-266-WB-02,V2-266,PretalxTable.configure_export,test_V2_266_PretalxTable_configure_export.py,test_V2_266_c2_ordering_true,L268→L269 (Đúng),START → 1 → 2 → EXIT,Pass

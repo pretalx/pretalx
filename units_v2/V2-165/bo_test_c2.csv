@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-165-WB-01,V2-165,OrgaCRUDView.get_reverse_kwargs,test_V2_165_OrgaCRUDView_get_reverse_kwargs.py,test_c2_branch_event_false_organiser_false,L798→L800 (Sai); L800→L802 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-165-WB-02,V2-165,OrgaCRUDView.get_reverse_kwargs,test_V2_165_OrgaCRUDView_get_reverse_kwargs.py,test_c2_branch_event_false_organiser_true,L798→L800 (Sai); L800→L801 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-165-WB-03,V2-165,OrgaCRUDView.get_reverse_kwargs,test_V2_165_OrgaCRUDView_get_reverse_kwargs.py,test_c2_branch_event_true,L798→L799 (Đúng),START → 1 → 2 → EXIT,Pass

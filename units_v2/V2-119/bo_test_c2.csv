@@ -1,0 +1,5 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-119-WB-01,V2-119,FontSelect.create_option,test_V2_119_FontSelect_create_option.py,test_c2_else_no_default_or_unknown_value,L136→L141 (Sai); L141→L143 (Sai),START → 1 → 5 → 7 → EXIT,Pass
+V2-119-WB-02,V2-119,FontSelect.create_option,test_V2_119_FontSelect_create_option.py,test_c2_value_in_fonts_with_sample,L136→L137 (Đúng); L139→L140 (Đúng),START → 1 → 2 → 3 → 4 → EXIT,Pass
+V2-119-WB-03,V2-119,FontSelect.create_option,test_V2_119_FontSelect_create_option.py,test_c2_empty_value_with_default_font,L136→L141 (Sai); L141→L142 (Đúng),START → 1 → 5 → 6 → EXIT,Pass
+V2-119-WB-04,V2-119,FontSelect.create_option,test_V2_119_FontSelect_create_option.py,test_c2_value_in_fonts_without_sample,L136→L137 (Đúng); L139→L143 (Sai),START → 1 → 2 → 3 → 7 → EXIT,Pass

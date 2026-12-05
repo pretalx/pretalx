@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-255-WB-01,V2-255,ColourColumn.render,test_V2_255_ColourColumn_render.py,test_colour_column_render_fallback_record_color_branch,L139→L142 (Sai),START → 1 → 3 → EXIT,Pass
+V2-255-WB-02,V2-255,ColourColumn.render,test_V2_255_ColourColumn_render.py,test_colour_column_render_value_has_color_branch,L139→L140 (Đúng),START → 1 → 2 → EXIT,Pass

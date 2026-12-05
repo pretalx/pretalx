@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-325-WB-01,V2-325,ResetView.get_success_url,test_V2_325_ResetView_get_success_url.py,test_v2_325_c2_branch_false_no_event,L101→L105 (Sai),START → 1 → 3 → EXIT,Pass
+V2-325-WB-02,V2-325,ResetView.get_success_url,test_V2_325_ResetView_get_success_url.py,test_v2_325_c2_branch_true_has_event,L101→L102 (Đúng),START → 1 → 2 → EXIT,Pass

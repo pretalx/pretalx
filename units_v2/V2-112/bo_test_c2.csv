@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-112-WB-01,V2-112,Event.named_plugin_locales,test_V2_112_Event_named_plugin_locales.py,test_c2_inner_loop_zero_and_both_isinstance_branches,L518→L519 (lặp); L518→L524 (thoát vòng lặp); L519→L518 (thoát vòng lặp); L519→L520 (lặp); L520→L521 (Đúng); L520→L523 (Sai),START → 1 → 2 → 1 → 6 → 2 → 1 → 2 → 3 → 4 → 3 → 5 → EXIT,Pass

@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+copy_slot,src/pretalx/schedule/domain/slot.py,slot._meta.fields,"P1: rỗng []; P2: chỉ gồm 'id' và/hoặc 'schedule' (bỏ qua toàn bộ); P3: gồm trường thường (vd room_id, start) kèm 'id' và 'schedule'",—,"số phần tử slot._meta.fields: 0, 1, 2"
+copy_slot,src/pretalx/schedule/domain/slot.py,schedule,P1: đối tượng lịch đích bất kỳ → gán vào new_slot.schedule,—,không có biên số – chỉ phân hoạch
+copy_slot,src/pretalx/schedule/domain/slot.py,save,P1: True → gọi new_slot.save(); P2: False → không gọi new_slot.save(),—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-125-BB-01,copy_slot,src/pretalx/schedule/domain/slot.py,Phân hoạch,fields: P1; schedule: P1; save: P1,"TalkSlot stub, fields=[]","copy_slot(slot, schedule=target_sched)","new_slot.schedule is target_sched, gọi save() 1 lần",Đúng như kết quả mong đợi,Pass
+V2-125-BB-02,copy_slot,src/pretalx/schedule/domain/slot.py,Phân hoạch,fields: P2; schedule: P1; save: P2,"fields=[id, schedule], slot.id=10, slot.schedule='old'","copy_slot(slot, schedule=target_sched, save=False)","Không sao chép id và schedule từ slot, new_slot.schedule is target_sched, không gọi save()",Đúng như kết quả mong đợi,Pass
+V2-125-BB-03,copy_slot,src/pretalx/schedule/domain/slot.py,Phân hoạch,fields: P3; schedule: P1; save: P1,"fields=[id, schedule, room, start]","copy_slot(slot, schedule=target_sched, save=True)","Sao chép room_id, start, bỏ qua id và schedule, gọi save() 1 lần",Đúng như kết quả mong đợi,Pass
+V2-125-BB-04,copy_slot,src/pretalx/schedule/domain/slot.py,Phân hoạch,fields: P3; schedule: P1; save: P2,"fields=[room, end]","copy_slot(slot, schedule=target_sched, save=False)","Sao chép room_id, end, giữ schedule=target_sched, không gọi save()",Đúng như kết quả mong đợi,Pass

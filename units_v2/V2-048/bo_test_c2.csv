@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-048-WB-01,V2-048,find_slots,test_V2_048_find_slots.py,test_c2_all_node_branches_and_loops,L81→L82 (lặp); L81→thoát hàm (thoát vòng lặp); L82→L83 (Đúng); L82→L84 (Sai); L84→L81 (Sai); L84→L85 (Đúng); L85→L81 (thoát vòng lặp); L85→L86 (lặp); L87→L85 (Sai); L87→L88 (Đúng),START → 1 → 2 → 1 → EXIT → 2 → 3 → 2 → 4 → 1 → 4 → 5 → 1 → 5 → 6 → 7 → 5 → 7 → 8 → EXIT,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-258-WB-01,V2-258,ActionsColumn.__init__,test_V2_258_ActionsColumn___init.py,test_V2_258_c2_loop_multiple_iterations,L276→L277 (lặp); L276→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass

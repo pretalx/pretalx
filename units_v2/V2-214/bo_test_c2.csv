@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-214-WB-01,V2-214,RoomOrgaSerializer.update,test_V2_214_RoomOrgaSerializer_update.py,test_V2_214_C2_branch_L54_false_availabilities_is_none,L54→L58 (Sai),START → 1 → 3 → EXIT,Pass
+V2-214-WB-02,V2-214,RoomOrgaSerializer.update,test_V2_214_RoomOrgaSerializer_update.py,test_V2_214_C2_branch_L54_true_availabilities_not_none,L54→L55 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -1,0 +1,13 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ReviewAssignment.get_form,src/pretalx/orga/views/review.py,self.form_type,"P1: 'submission' → ReviewerForProposalForm; P2: khác 'submission' (vd 'reviewer') → ProposalForReviewerForm",—,không có biên số – chỉ phân hoạch
+ReviewAssignment.get_form,src/pretalx/orga/views/review.py,self.request (HTMX),"P1: is_htmx(request) = False (không lọc submissions/reviewers); P2: is_htmx(request) = True (lọc theo POST.get('_field', ''))",—,không có biên số – chỉ phân hoạch
+ReviewAssignment.get_form,src/pretalx/orga/views/review.py,self.request.method,"P1: 'POST' → truyền request.POST và request.FILES; P2: khác 'POST' (vd 'GET') → truyền None và None",—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-121-BB-01,ReviewAssignment.get_form,src/pretalx/orga/views/review.py,Phân hoạch,form_type: P1; HTMX: P1; method: P2,is_htmx trả về False,"form_type='submission', method='GET'","Khởi tạo ReviewerForProposalForm(None, files=None, event=..., prefix='submission', review_mapping=...) không có submissions",Đúng như kết quả mong đợi,Pass
+V2-121-BB-02,ReviewAssignment.get_form,src/pretalx/orga/views/review.py,Phân hoạch,form_type: P2; HTMX: P1; method: P1,is_htmx trả về False,"form_type='reviewer', method='POST', POST={'a': '1'}, FILES={'f': 'x'}","Khởi tạo ProposalForReviewerForm(POST, files=FILES, event=..., prefix='reviewer', review_mapping=...) không có reviewers",Đúng như kết quả mong đợi,Pass
+V2-121-BB-03,ReviewAssignment.get_form,src/pretalx/orga/views/review.py,Phân hoạch,form_type: P1; HTMX: P2; method: P1,is_htmx trả về True,"form_type='submission', method='POST', POST={'_field': 'SUB1'}","Gọi event.submissions.filter(code='SUB1') và truyền submissions=... vào ReviewerForProposalForm",Đúng như kết quả mong đợi,Pass
+V2-121-BB-04,ReviewAssignment.get_form,src/pretalx/orga/views/review.py,Phân hoạch,form_type: P2; HTMX: P2; method: P1,is_htmx trả về True,"form_type='reviewer', method='POST', POST={'_field': 'REV1'}","Gọi event.reviewers.filter(code='REV1') và truyền reviewers=... vào ProposalForReviewerForm",Đúng như kết quả mong đợi,Pass
+V2-121-BB-05,ReviewAssignment.get_form,src/pretalx/orga/views/review.py,Phân hoạch,form_type: P1; HTMX: P2; method: P2,"is_htmx trả về True, POST={} (thiếu '_field')","form_type='submission', method='GET', POST={}","Gọi event.submissions.filter(code=''), truyền data=None, files=None, submissions=...",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-078-WB-01,V2-078,markdown_engine,test_V2_078_markdown_engine.py,test_V2_078_C2_all_loop_and_condition_branches,L306→L307 (lặp); L306→L316 (thoát vòng lặp); L307→L310 (Đúng); L307→L313 (Sai); L310→L311 (Đúng); L310→L312 (Sai); L313→L314 (Đúng); L313→L315 (Sai),START → 1 → 2 → 1 → 9 → 2 → 3 → 2 → 6 → 3 → 4 → 3 → 5 → 6 → 7 → 6 → 8 → EXIT,Pass

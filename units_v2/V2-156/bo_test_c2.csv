@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-156-WB-01,V2-156,FunctionOrderMixin.apply_function_ordering,test_V2_156_FunctionOrderMixin_apply_function_ordering.py,test_c2_l100_false_ascending_single_iteration,L97→L103 (thoát vòng lặp); L97→L98 (lặp); L100→L102 (Sai),START → 1 → 6 → 1 → 2 → 3 → 5 → EXIT,Pass
+V2-156-WB-02,V2-156,FunctionOrderMixin.apply_function_ordering,test_V2_156_FunctionOrderMixin_apply_function_ordering.py,test_c2_l100_true_descending_multiple_iterations,L97→L103 (thoát vòng lặp); L97→L98 (lặp); L100→L101 (Đúng),START → 1 → 6 → 1 → 2 → 3 → 4 → EXIT,Pass

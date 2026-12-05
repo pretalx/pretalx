@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-234-WB-01,V2-234,NamespacedCache.get_many,test_V2_234_NamespacedCache_get_many.py,test_V2_234_C2_loop_1_iteration,L48→L49 (lặp); L48→L50 (thoát vòng lặp),START → 1 → 2 → 1 → 3 → EXIT,Pass

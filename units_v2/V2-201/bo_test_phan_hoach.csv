@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+event_speaker_urls,src/pretalx/agenda/html_export.py,event.speakers,"P1: danh sách rỗng [] → generator rỗng; P2: danh sách có ≥ 1 speaker có đủ urls.public và urls.talks_ical → yield 2 URL mỗi speaker","P3: None (không iterable) → TypeError; P4: speaker thiếu thuộc tính urls → AttributeError","len(event.speakers): 0, 1, 2"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-201-BB-01,event_speaker_urls,src/pretalx/agenda/html_export.py,Phân hoạch,event.speakers: P1,event.speakers = [],list(event_speaker_urls(event)),[],Đúng như kết quả mong đợi,Pass
+V2-201-BB-02,event_speaker_urls,src/pretalx/agenda/html_export.py,Phân hoạch,event.speakers: P2,event.speakers có 2 speaker hợp lệ,list(event_speaker_urls(event)),"[s1.public, s1.ical, s2.public, s2.ical]",Đúng như kết quả mong đợi,Pass
+V2-201-BB-03,event_speaker_urls,src/pretalx/agenda/html_export.py,Phân hoạch,event.speakers: P3 (Invalid),event.speakers = None,list(event_speaker_urls(event)),Ném TypeError,Đúng như kết quả mong đợi,Pass
+V2-201-BB-04,event_speaker_urls,src/pretalx/agenda/html_export.py,Phân hoạch,event.speakers: P4 (Invalid),speaker thiếu thuộc tính urls,list(event_speaker_urls(event)),Ném AttributeError,Đúng như kết quả mong đợi,Pass

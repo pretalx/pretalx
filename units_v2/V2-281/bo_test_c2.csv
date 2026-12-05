@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-281-WB-01,V2-281,get_htmx_current_url,test_V2_281_get_htmx_current_url.py,test_c2_branch_invalid_disallowed_host_or_scheme,L37→L40 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-281-WB-02,V2-281,get_htmx_current_url,test_V2_281_get_htmx_current_url.py,test_c2_branch_valid_url_without_and_with_query,L37→L41 (Sai),START → 1 → 3 → EXIT,Pass

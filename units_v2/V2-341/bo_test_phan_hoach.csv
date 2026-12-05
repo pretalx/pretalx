@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ComposeTeamsMail.form_valid,src/pretalx/orga/views/mails.py,"self.request.POST.get(""action"")","P1: ""preview"" → ủy quyền cho super().form_valid(form); P2: khác ""preview"" (vd ""send"" hoặc không có khóa ""action"") → lưu form, gắn thông báo và chuyển hướng","Không có (mọi chuỗi khác ""preview"" đều đi nhánh gửi email)",không có biên số – chỉ phân hoạch
+ComposeTeamsMail.form_valid,src/pretalx/orga/views/mails.py,"form (form.save())","P1: trả về danh sách có email đã gửi (vd 2 email); P2: trả về danh sách rỗng ([])",Không có (giả định form đã qua kiểm tra hợp lệ),không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-341-BB-01,ComposeTeamsMail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,action: P1,"super().form_valid trả về HttpResponse(""preview"")","POST={""action"": ""preview""}, form hợp lệ","Trả về response từ super().form_valid(form); không gọi form.save(), không gọi messages.success",Đúng như kết quả mong đợi,Pass
+V2-341-BB-02,ComposeTeamsMail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,"action: P2 (""send""); form: P1","form.save() trả về [m1, m2]; get_success_url() trả về ""/orga/mails/""","POST={""action"": ""send""}, form hợp lệ","Gọi form.save(), gắn messages.success ""2 emails have been sent."", trả về redirect tới ""/orga/mails/"" (302)",Đúng như kết quả mong đợi,Pass
+V2-341-BB-03,ComposeTeamsMail.form_valid,src/pretalx/orga/views/mails.py,Phân hoạch,"action: P2 (thiếu khóa ""action""); form: P2","form.save() trả về []; get_success_url() trả về ""/orga/mails/""","POST={}, form hợp lệ","Gọi form.save(), gắn messages.success ""0 emails have been sent."", trả về redirect tới ""/orga/mails/"" (302)",Đúng như kết quả mong đợi,Pass

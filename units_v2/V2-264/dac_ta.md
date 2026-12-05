@@ -1,0 +1,17 @@
+### V2-264 `QuestionColumnMixin.get_questions`
+`common/tables/table.py:35-38` · phương thức lớp (`@classmethod`) · CC 2
+
+**Input**
+
+| Tên | Nguồn | Kiểu | Miền giá trị |
+|---|---|---|---|
+| `event` | tham số | Event \| None | `None` (falsy); đối tượng `event` hợp lệ |
+| `user` | tham số | User \| None | `None`; user có `pk` falsy (`None` hoặc `0`); user có `pk` hợp lệ (truthy, VD: `pk >= 1`) |
+| `cls.question_target` | thuộc tính lớp | str | giá trị `target` để lọc câu hỏi (VD: `"submission"`, `"speaker"`) |
+
+**Output**
+
+| Điều kiện | Kết quả |
+|---|---|
+| `event` falsy, hoặc `user` falsy, hoặc `user.pk` falsy | Trả về `[]` (không gọi `questions_for_user`) |
+| `event` truthy và `user` có `user.pk` truthy | Trả về `questions_for_user(event, user).filter(target=cls.question_target)` |

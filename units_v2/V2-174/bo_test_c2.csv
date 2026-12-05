@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-174-WB-01,V2-174,SpeakerTable.__init__,test_V2_174_SpeakerTable___init.py,test_c2_branch_perm_given_and_has_update_perm,L267→L269 (Sai); L271→thoát hàm (Sai),START → 1 → 3 → 4 → EXIT,Pass
+V2-174-WB-02,V2-174,SpeakerTable.__init__,test_V2_174_SpeakerTable___init.py,test_c2_branch_perm_none_and_no_update_perm,L267→L268 (Đúng); L271→L272 (Đúng),START → 1 → 2 → 4 → 5 → EXIT,Pass

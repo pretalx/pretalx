@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-352-WB-01,V2-352,SubmissionSpeakers.post,test_V2_352_SubmissionSpeakers_post.py,test_c2_branch_L476_to_L477_no_perm_raises_http404,L476→L477 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-352-WB-02,V2-352,SubmissionSpeakers.post,test_V2_352_SubmissionSpeakers_post.py,test_c2_branch_L476_to_L478_has_perm_calls_super,L476→L478 (Sai),START → 1 → 3 → EXIT,Pass

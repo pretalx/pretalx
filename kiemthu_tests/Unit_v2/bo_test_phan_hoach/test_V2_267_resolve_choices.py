@@ -1,0 +1,26 @@
+# V2-267 (resolve_choices) — Bộ test Phân hoạch
+import pytest
+from pretalx.common.templatetags.history import resolve_choices
+
+
+pytestmark = pytest.mark.unit
+
+
+def test_V2_267_BB_01():
+    assert resolve_choices({"a": "Alpha", "b": "Beta"}, ["a", "x", "b"]) == "Alpha, x, Beta"
+
+
+def test_V2_267_BB_02():
+    assert resolve_choices({1: "One", 2: "Two"}, (1, 2)) == "One, Two"
+
+
+def test_V2_267_BB_03():
+    assert resolve_choices({"open": "Open"}, "open") == "Open"
+
+
+def test_V2_267_BB_04():
+    assert resolve_choices({"open": "Open"}, "closed") == "closed"
+
+
+def test_V2_267_BB_05():
+    assert resolve_choices({}, None) is None

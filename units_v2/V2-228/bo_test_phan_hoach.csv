@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+EventStartpage.can_submit,src/pretalx/cfp/views/event.py,self.request.event.cfp.is_open_without_access_code,P1: True → trả về True; P2: False → kiểm tra self.access_code,—,không có biên số (bool) – chỉ phân hoạch
+EventStartpage.can_submit,src/pretalx/cfp/views/event.py,self.access_code,P1: đối tượng có is_valid=True; P2: đối tượng có is_valid=False; P3: None,—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-228-BB-01,EventStartpage.can_submit,src/pretalx/cfp/views/event.py,Phân hoạch,is_open_without_access_code: P1 (True); access_code: P3 (None),"cfp.is_open_without_access_code = True, access_code = None",view.can_submit(),True,Đúng như kết quả mong đợi,Pass
+V2-228-BB-02,EventStartpage.can_submit,src/pretalx/cfp/views/event.py,Phân hoạch,is_open_without_access_code: P2 (False); access_code: P1 (is_valid=True),"cfp.is_open_without_access_code = False, access_code.is_valid = True",view.can_submit(),True,Đúng như kết quả mong đợi,Pass
+V2-228-BB-03,EventStartpage.can_submit,src/pretalx/cfp/views/event.py,Phân hoạch,is_open_without_access_code: P2 (False); access_code: P2 (is_valid=False),"cfp.is_open_without_access_code = False, access_code.is_valid = False",view.can_submit(),False,Đúng như kết quả mong đợi,Pass
+V2-228-BB-04,EventStartpage.can_submit,src/pretalx/cfp/views/event.py,Phân hoạch,is_open_without_access_code: P2 (False); access_code: P3 (None),"cfp.is_open_without_access_code = False, access_code = None",view.can_submit(),False,Đúng như kết quả mong đợi,Pass

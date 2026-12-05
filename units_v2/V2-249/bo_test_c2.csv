@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-249-WB-01,V2-249,Command.handle,test_V2_249_Command_handle.py,test_v2_249_c2_loop_success_and_exceptions,L22→L23 (lặp); L22→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass

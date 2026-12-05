@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-274-WB-01,V2-274,CRUDView.get_form_kwargs,test_V2_274_CRUDView_get_form_kwargs.py,test_c2_branch_L432_L433_adds_locales_and_event,L432→L433 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-274-WB-02,V2-274,CRUDView.get_form_kwargs,test_V2_274_CRUDView_get_form_kwargs.py,test_c2_branch_L432_L435_returns_empty_dict,L432→L435 (Sai),START → 1 → 3 → EXIT,Pass

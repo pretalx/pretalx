@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-370-WB-01,V2-370,User.clean,test_V2_370_User_clean.py,test_V2_370_C2_branch_L173_false_email_falsy,L173→L175 (Sai),START → 1 → 3 → EXIT,Pass
+V2-370-WB-02,V2-370,User.clean,test_V2_370_User_clean.py,test_V2_370_C2_branch_L173_true_email_truthy,L173→L174 (Đúng),START → 1 → 2 → EXIT,Pass

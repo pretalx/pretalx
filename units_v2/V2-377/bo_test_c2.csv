@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-377-WB-01,V2-377,cfp_deadlines,test_V2_377_cfp_deadlines.py,test_V2_377_C2_L27_false_without_cfp_deadline,L27→L29 (Sai),START → 1 → 3 → EXIT,Pass
+V2-377-WB-02,V2-377,cfp_deadlines,test_V2_377_cfp_deadlines.py,test_V2_377_C2_L27_true_with_cfp_deadline,L27→L28 (Đúng),START → 1 → 2 → EXIT,Pass

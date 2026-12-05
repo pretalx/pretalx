@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+CfP.copy_data_from,src/pretalx/submission/models/cfp.py,other_cfp,"P1: có đủ 6 thuộc tính (headline, text, opening, deadline, settings, fields)",P2: thiếu thuộc tính cần sao chép → AttributeError,không có biên số
+CfP.copy_data_from,src/pretalx/submission/models/cfp.py,skip_attributes,"P1: None hoặc rỗng → sao chép đủ 6 thuộc tính; P2: chứa một phần trong 6 thuộc tính → bỏ qua các thuộc tính đó; P3: chứa đủ 6 thuộc tính → không sao chép thuộc tính nào; P4: chứa tên ngoài danh sách 6 thuộc tính → sao chép đủ 6 thuộc tính",không có,"số thuộc tính bị bỏ qua: 0, 1, 5, 6"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-197-BB-01,CfP.copy_data_from,src/pretalx/submission/models/cfp.py,Phân hoạch,"other_cfp: P1; skip_attributes: P1 (None)",self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=None)","Cả 6 thuộc tính của self bằng other_cfp, self.save() được gọi 1 lần",Đúng như kết quả mong đợi,Pass
+V2-197-BB-02,CfP.copy_data_from,src/pretalx/submission/models/cfp.py,Phân hoạch,other_cfp: P1; skip_attributes: P2,self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=['deadline', 'settings'])","deadline và settings giữ nguyên; 4 thuộc tính còn lại bằng other_cfp; gọi self.save()",Đúng như kết quả mong đợi,Pass
+V2-197-BB-03,CfP.copy_data_from,src/pretalx/submission/models/cfp.py,Phân hoạch,other_cfp: P1; skip_attributes: P3,self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=['headline','text','opening','deadline','settings','fields'])","Cả 6 thuộc tính của self giữ nguyên; vẫn gọi self.save() 1 lần",Đúng như kết quả mong đợi,Pass
+V2-197-BB-04,CfP.copy_data_from,src/pretalx/submission/models/cfp.py,Phân hoạch,other_cfp: P1; skip_attributes: P4,self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=['nonexistent'])","Cả 6 thuộc tính của self bằng other_cfp; gọi self.save() 1 lần",Đúng như kết quả mong đợi,Pass
+V2-197-BB-05,CfP.copy_data_from,src/pretalx/submission/models/cfp.py,Phân hoạch,other_cfp: P2; skip_attributes: P1,other_cfp thiếu thuộc tính fields,"CfP.copy_data_from(self, other_cfp)","Ném AttributeError, không gọi self.save()",Đúng như kết quả mong đợi,Pass

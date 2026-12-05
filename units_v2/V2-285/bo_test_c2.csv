@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-285-WB-01,V2-285,LargeResultSetPage.end_index,test_V2_285_LargeResultSetPage_end_index.py,test_c2_branch_empty_object_list,L29→L30 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-285-WB-02,V2-285,LargeResultSetPage.end_index,test_V2_285_LargeResultSetPage_end_index.py,test_c2_branch_non_empty_object_list,L29→L31 (Sai),START → 1 → 3 → EXIT,Pass

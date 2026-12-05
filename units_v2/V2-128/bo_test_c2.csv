@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-128-WB-01,V2-128,draw_schedule_list,test_V2_128_draw_schedule_list.py,test_V2_128_C2_loop_enter_and_non_empty_talk_list_both_branches,L16→L17 (lặp); L16→L38 (thoát vòng lặp); L21→L16 (Sai); L21→L22 (Đúng),START → 1 → 2 → 1 → 5 → 3 → 1 → 3 → 4 → EXIT,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-116-WB-01,V2-116,collect_signal,test_V2_116_collect_signal.py,test_c2_loop_multiple_iterations_all_paths,L15→L16 (lặp); L15→L20 (thoát vòng lặp); L16→L17 (Đúng); L16→L18 (Sai); L18→L15 (Sai); L18→L19 (Đúng),START → 1 → 2 → 1 → 6 → 2 → 3 → 2 → 4 → 1 → 4 → 5 → EXIT,Pass

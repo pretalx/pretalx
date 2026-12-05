@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-197-WB-01,V2-197,CfP.copy_data_from,test_V2_197_CfP_copy_data_from.py,test_c2_skip_false_loop_multiple,L155→L159 (Sai); L159→L160 (lặp); L159→L161 (thoát vòng lặp),START → 1 → 3 → 4 → 3 → 5 → EXIT,Pass
+V2-197-WB-02,V2-197,CfP.copy_data_from,test_V2_197_CfP_copy_data_from.py,test_c2_skip_true_loop_once,L155→L156 (Đúng); L159→L160 (lặp); L159→L161 (thoát vòng lặp),START → 1 → 2 → 3 → 4 → 3 → 5 → EXIT,Pass

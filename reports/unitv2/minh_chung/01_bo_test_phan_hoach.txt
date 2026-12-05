@@ -1,0 +1,731 @@
+﻿bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+....x................................................................... [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+................x....................................................... [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+.........................................................x.............. [ 52%]
+........................................................x............... [ 56%]
+......x..............x.................................................. [ 60%]
+..............................................................x......... [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................x....x.......... [ 81%]
+...................x...............x...x...x....x...x...........x..xx... [ 85%]
+.....................x.x.....................................xxx..x..... [ 89%]
+..x..........x...x......x.......x..........x............................ [ 93%]
+..x.................x.x...............x........................x........ [ 97%]
+................................................                         [100%]
+============================== warnings summary ===============================
+Unit_v2\bo_test_phan_hoach\test_V2_015_AnswerCreateSerializer_validate.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_015_AnswerCreateSerializer_validate.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_023_AddSpeakerForm_clean.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_023_AddSpeakerForm_clean.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_024_CfPEditorField_post.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_024_CfPEditorField_post.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_025_TableExportViewData_get.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_025_TableExportViewData_get.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_027_compute_signup_warnings.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_027_compute_signup_warnings.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_028_UploadView_post.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_028_UploadView_post.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_029_i18n_string.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_029_i18n_string.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_031_JSONSerializer_format_value.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_031_JSONSerializer_format_value.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_038_SubmissionStateChange_form_valid.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_038_SubmissionStateChange_form_valid.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_040_User_get_events_with_any_permission.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_040_User_get_events_with_any_permission.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_044_CfPFlow_get_config.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_044_CfPFlow_get_config.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_046_InfoStep_get_resource_formset.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_046_InfoStep_get_resource_formset.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_047_EventAuth_post.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_047_EventAuth_post.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_048_find_slots.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_048_find_slots.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_049_AvailabilitiesField_clean.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_049_AvailabilitiesField_clean.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_051_validate_image.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_051_validate_image.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_052_Command_build_event.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_052_Command_build_event.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_055_FileCleanupMixin_save.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_055_FileCleanupMixin_save.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_057_EventPluginSignal_send_robust.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_057_EventPluginSignal_send_robust.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_060_FormSignalMixin_extra_forms.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_060_FormSignalMixin_extra_forms.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_061_PermissionRequired_permission_action.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_061_PermissionRequired_permission_action.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_062_apply_plugin_changes.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_062_apply_plugin_changes.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_063_CfPForm_clean_count_length_in.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_063_CfPForm_clean_count_length_in.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_064_SubmissionTable___init.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_064_SubmissionTable___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_065_update_token_events.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_065_update_token_events.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_067_task_export_schedule_html.py:14: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_067_task_export_schedule_html.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_069_V1SubmitterAccessCodeSerializer_update.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_069_V1SubmitterAccessCodeSerializer_update.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_070_PretalxSerializer_get_extra_flex_field.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_070_PretalxSerializer_get_extra_flex_field.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_071_SubmissionOrgaSerializer_create.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_071_SubmissionOrgaSerializer_create.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_073_get_image_for_model.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_073_get_image_for_model.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_088_ReviewSubmission_get_success_url.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_088_ReviewSubmission_get_success_url.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_090_shred_speaker_profile.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_090_shred_speaker_profile.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_091_User_get_speaker.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_091_User_get_speaker.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_093_guess_schedule_version.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_093_guess_schedule_version.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_094_ScheduleData___init.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_094_ScheduleData___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_095_submissions_for_reviewer.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_095_submissions_for_reviewer.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_096_send_state_mail.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_096_send_state_mail.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_097_AccessCodeSendForm___init.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_097_AccessCodeSendForm___init.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_098_Submission_signup_status.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_098_Submission_signup_status.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_099_has_reviewer_access.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_099_has_reviewer_access.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_102_FormFlowStep_get_form.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_102_FormFlowStep_get_form.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_103_InfoStep_get_context_data.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_103_InfoStep_get_context_data.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_104_check_celery.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_104_check_celery.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_105_get_language_scores.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_105_get_language_scores.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_106_get_all_plugins.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_106_get_all_plugins.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_107_copy_table_exports.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_107_copy_table_exports.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_109_get_event_access_user.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_109_get_event_access_user.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_110_ConfirmDialogMixin_dispatch.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_110_ConfirmDialogMixin_dispatch.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_112_Event_named_plugin_locales.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_112_Event_named_plugin_locales.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_113_Organiser_clean.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_113_Organiser_clean.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_116_collect_signal.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_116_collect_signal.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_118_LanguageWidgetMixin_optgroups.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_118_LanguageWidgetMixin_optgroups.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_119_FontSelect_create_option.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_119_FontSelect_create_option.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_121_ReviewAssignment_get_form.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_121_ReviewAssignment_get_form.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_122_adopt_profile_picture.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_122_adopt_profile_picture.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_123_UserForm_clean.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_123_UserForm_clean.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_124_SpeakerProfile_compute_guid.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_124_SpeakerProfile_compute_guid.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_125_copy_slot.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_125_copy_slot.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_126_QuestionOrgaForm___init.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_126_QuestionOrgaForm___init.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_127_are_featured_submissions_visible.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_127_are_featured_submissions_visible.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_139_FormFlowStep_get_files.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_139_FormFlowStep_get_files.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_140_InfoStep_is_valid.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_140_InfoStep_is_valid.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_144_PretalxExceptionReporter_user.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_144_PretalxExceptionReporter_user.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_145_JsonSubfieldMixin_save.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_145_JsonSubfieldMixin_save.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_146_CssWidget_get_context.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_146_CssWidget_get_context.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_147_GroupedSelectMultiple_optgroups.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_147_GroupedSelectMultiple_optgroups.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_148_load_img.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_148_load_img.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_149_log_settings_changes.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_149_log_settings_changes.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_150_default_activitylog_display.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_150_default_activitylog_display.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_151_default_activitylog_object_link.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_151_default_activitylog_object_link.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_165_OrgaCRUDView_get_reverse_kwargs.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_165_OrgaCRUDView_get_reverse_kwargs.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_166_redirect_view.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_166_redirect_view.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_167_apply_timezone_edit.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_167_apply_timezone_edit.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_168_create_team_invite.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_168_create_team_invite.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_169_EventForm_clean_custom_domain.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_169_EventForm_clean_custom_domain.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_170_send_outbox_mails.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_170_send_outbox_mails.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_171_delivery_text.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_171_delivery_text.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_172_send_transient.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_172_send_transient.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_173_AddSpeakerForm_add_speaker_to.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_173_AddSpeakerForm_add_speaker_to.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_174_SpeakerTable___init.py:5: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_174_SpeakerTable___init.py:5: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_209_api_exception_handler.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_209_api_exception_handler.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_211_DocumentedI18nField_to_representation.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_211_DocumentedI18nField_to_representation.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_212_ReviewWriteSerializer_validate_submission.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_212_ReviewWriteSerializer_validate_submission.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_213_ReviewSerializer_to_representation.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_213_ReviewSerializer_to_representation.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_214_RoomOrgaSerializer_update.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_214_RoomOrgaSerializer_update.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_216_PretalxViewSetMixin_get_serializer_context.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_216_PretalxViewSetMixin_get_serializer_context.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_217_ActivityLogMixin_log.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_217_ActivityLogMixin_log.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_218_AnswerOptionViewSet_perform_destroy.py:13: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_218_AnswerOptionViewSet_perform_destroy.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_219_ReviewViewSet_get_unversioned_serializer_class.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_219_ReviewViewSet_get_unversioned_serializer_class.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_220_ScheduleViewSet_redirect_version.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_220_ScheduleViewSet_redirect_version.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_221_ScheduleViewSet_get_exporter.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_221_ScheduleViewSet_get_exporter.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_222_SubmissionTypeViewSet_perform_destroy.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_222_SubmissionTypeViewSet_perform_destroy.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_223_TrackViewSet_perform_destroy.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_223_TrackViewSet_perform_destroy.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_224_BaseCfPStep_get_prev_url.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_224_BaseCfPStep_get_prev_url.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_225_DedraftMixin_get_form_kwargs.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_225_DedraftMixin_get_form_kwargs.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_227_VerifyView_get_success_url.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_227_VerifyView_get_success_url.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_228_EventStartpage_can_submit.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_228_EventStartpage_can_submit.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_231_SubmissionsEditView_signup_capacity.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_231_SubmissionsEditView_signup_capacity.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_232_SubmissionsEditView_get.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_232_SubmissionsEditView_get.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_233_SubmissionInviteAcceptView_post.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_233_SubmissionInviteAcceptView_post.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_234_NamespacedCache_get_many.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_234_NamespacedCache_get_many.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_235_check_postgres_version_deploy.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_235_check_postgres_version_deploy.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_236_url_info.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_236_url_info.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_239_CssField_bound_data.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_239_CssField_bound_data.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_240_ProfilePictureField_has_changed.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_240_ProfilePictureField_has_changed.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_241_AvailabilitiesField___init.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_241_AvailabilitiesField___init.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_242_ReadOnlyFlag_clean.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_242_ReadOnlyFlag_clean.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_243_I18nMarkdownTextarea_format_output.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_243_I18nMarkdownTextarea_format_output.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_244_HtmlDateInput_format_value.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_244_HtmlDateInput_format_value.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_245_HtmlDateTimeInput_format_value.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_245_HtmlDateTimeInput_format_value.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_248_prompt_nonempty.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_248_prompt_nonempty.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_249_Command_handle.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_249_Command_handle.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_250_get_language_from_user.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_250_get_language_from_user.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_251_ActivityLog_detail_url.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_251_ActivityLog_detail_url.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_258_ActionsColumn___init.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_258_ActionsColumn___init.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_259_JSONSerializer_render.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_259_JSONSerializer_render.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_260_MultiChoiceFilter_get_widget.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_260_MultiChoiceFilter_get_widget.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_261_BooleanFilter_selected_values.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_261_BooleanFilter_selected_values.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_262_TableFilterSet_is_set.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_262_TableFilterSet_is_set.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_263_ObjectTypeFilter_get_choices.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_263_ObjectTypeFilter_get_choices.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_264_QuestionColumnMixin_get_questions.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_264_QuestionColumnMixin_get_questions.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_266_PretalxTable_configure_export.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_266_PretalxTable_configure_export.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_267_resolve_choices.py:6: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_267_resolve_choices.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_268_form_field_choices.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_268_form_field_choices.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_300_Recipient_get_display_name.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_300_Recipient_get_display_name.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_301_Recipient_get_locale_for_event.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_301_Recipient_get_locale_for_event.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_303_queued_mail_filters.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_303_queued_mail_filters.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_304_WriteTeamsMailForm___init.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_304_WriteTeamsMailForm___init.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_305_WriteSessionMailForm___init.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_305_WriteSessionMailForm___init.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_306_WriteSessionMailForm_speaker_only_recipients.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_306_WriteSessionMailForm_speaker_only_recipients.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_307_MailTemplate_clean.py:13: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_307_MailTemplate_clean.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_308_ReviewerForProposalForm___init.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_308_ReviewerForProposalForm___init.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_313_OutboxMailTable_value_to_recipients.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_313_OutboxMailTable_value_to_recipients.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_314_OutboxMailTable_value_template_role.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_314_OutboxMailTable_value_template_role.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+..\src\pretalx\orga\views\admin.py:66: 16 warnings
+  E:\Code\kiemthu\pretalx\src\pretalx\orga\views\admin.py:66: PytestCollectionWarning: cannot collect test class 'TestMailView' because it has a __init__ constructor (from: Unit_v2/bo_test_phan_hoach/test_V2_321_TestMailView_post.py)
+    class TestMailView(PermissionRequired, View):
+
+Unit_v2\bo_test_phan_hoach\test_V2_329_TrackView_delete_handler.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_329_TrackView_delete_handler.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_331_AccessCodeView_get_form_kwargs.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_331_AccessCodeView_get_form_kwargs.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_332_EventDashboardView_reviews_missing.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_332_EventDashboardView_reviews_missing.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_333_EventReviewSettings_get.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_333_EventReviewSettings_get.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_334_InvitationView_post.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_334_InvitationView_post.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_335_EventWizard_dispatch.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_335_EventWizard_dispatch.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_336_EventWizard_post.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_336_EventWizard_post.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_337_TableExportView_export_table_class.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_337_TableExportView_export_table_class.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_339_HtmlExportTriggerView_post.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_339_HtmlExportTriggerView_post.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_340_ComposeMailBaseView_handle_task_success.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_340_ComposeMailBaseView_handle_task_success.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_341_ComposeTeamsMail_form_valid.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_341_ComposeTeamsMail_form_valid.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_342_TeamView_invite_form.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_342_TeamView_invite_form.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_343_TeamView_form_handler.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_343_TeamView_form_handler.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_344_TeamView_perform_delete.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_344_TeamView_perform_delete.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_347_ReviewSubmissionDelete_action_object_name.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_347_ReviewSubmissionDelete_action_object_name.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_348_ReviewAssignment_form_invalid.py:12: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_348_ReviewAssignment_form_invalid.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_349_SpeakerPasswordReset_get_object.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_349_SpeakerPasswordReset_get_object.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_350_SubmissionViewMixin_submission_comment_count.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_350_SubmissionViewMixin_submission_comment_count.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_352_SubmissionSpeakers_post.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_352_SubmissionSpeakers_post.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_353_SubmissionContent_object.py:11: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_353_SubmissionContent_object.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_354_SubmissionContent_new_speaker_form.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_354_SubmissionContent_new_speaker_form.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_355_Anonymise_get_context_data.py:8: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_355_Anonymise_get_context_data.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_356_SubmissionSignup_post.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_356_SubmissionSignup_post.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_357_SubmissionStats_raw_submission_timeline_data.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_357_SubmissionStats_raw_submission_timeline_data.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_359_submitters_for_event.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_359_submitters_for_event.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_360_create_user.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_360_create_user.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_361_correct_unverified_email.py:17: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_361_correct_unverified_email.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_362_finalize_registration.py:9: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_362_finalize_registration.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_363_SpeakerLoginInfoForm___init.py:7: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_363_SpeakerLoginInfoForm___init.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Unit_v2\bo_test_phan_hoach\test_V2_364_SpeakerLoginInfoForm_save.py:10: 16 warnings
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Unit_v2\bo_test_phan_hoach\test_V2_364_SpeakerLoginInfoForm_save.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_011_QuestionColumn_value.py::test_U027_BB_14 - NGHI LỖI: Decimal(None) gây TypeError (chỉ bắt InvalidOperation)
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_030_ActionsColumn_render.py::test_U047_BB_10 - NGHI LỖI: table.context=None gây AttributeError
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_226_RequestRequire_get_help_text.py::test_U182_BB_04 - NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_248_prompt_nonempty.py::test_v2_248_bb_04_whitespace_only_on_retry_should_reprompt - NGHI LỖI: dòng 32 thiếu .strip() khi nhập lại nên chuỗi chỉ gồm khoảng trắng vẫn thoát vòng lặp
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_253_drop_sensitive_keys.py::test_U232_BB_04 - NGHI LỖI: không đệ quy vào list
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_258_ActionsColumn___init.py::test_V2_258_BB_04 - NGHI LỖI: tham số mặc định actions=None nhưng không kiểm tra None trước khi gọi actions.items(), gây AttributeError
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_287_create_organiser_with_team.py::test_V2_287_BB_03_default_users_none_should_create_empty_team - NGHI LỖI: tham số mặc định users=None gây TypeError tại vòng lặp for user in users
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_392_Submission_integer_uuid.py::test_integer_uuid_overflow_8[U309-BB-04] - NGHI LỖI: vượt giới hạn int32 Engelsystem
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_392_Submission_integer_uuid.py::test_U309_BB_03 - NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_053_Command_handle.py::test_U104_BB_07 - NGHI LỖI: required_env_vars lặp 'DJANGO_SUPERUSER_EMAIL' hai lần, thiếu DJANGO_SUPERUSER_PASSWORD
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_010_LogMixin_log_action.py::test_U032_BB_03 - NGHI LỖI: thay đổi đối số đầu vào của caller
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_141_ProfileStep_set_data.py::test_U202_BB_05 - NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; self.request.method ném AttributeError khi step chưa gán request
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_089_TalkUpdate_patch.py::test_U144_BB_05 - NGHI LỖI: không kiểm tra talk None -> AttributeError
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_089_TalkUpdate_patch.py::test_talkupdate_bad_input[U144-BB-06] - NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_089_TalkUpdate_patch.py::test_talkupdate_bad_input[U144-BB-09] - NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_101_AnswerSerializer_validate.py::test_U112_BB_07 - NGHI LỖI: token lạ trong allowed_file_types gây KeyError không được bắt
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_247_Command_build_cfp_stage.py::test_U088_BB_03 - NGHI LỖI: không xử lý cfp không có deadline
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_079_validate_key.py::test_U187_BB_05 - NGHI LỖI: regex mã màu chỉ nhận [0-9a-f], không nhận chữ hoa
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_007_ProfilePictureField_clean.py::test_U041_BB_08 - NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_007_ProfilePictureField_clean.py::test_U041_BB_09 - NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_002_SubmissionOrgaForm___init.py::test_U003_BB_07 - NGHI LỖI: anonymise=True không kiểm tra instance None (AttributeError)
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_182_ReviewSubmission_post.py::test_U216_BB_06 - NGHI LỖI: không loại trùng pk trong ignore list
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_117_ReviewAssignmentForm___init.py::test_U166_BB_04 - NGHI LỖI: event=None không được kiểm tra, ném AttributeError thay vì lỗi rõ ràng
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_018_Answer_answer_string.py::test_U068_BB_12 - NGHI LỖI: answer_string trả None, không phải chuỗi
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_045_CfPFlow_update_field_config.py::test_U129_BB_03 - NGHI LỖI: config.copy() là shallow copy nên self.config không được cập nhật khi chưa có khóa 'steps'
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_345_TeamMemberDelete_post.py::test_U290_BB_03 - NGHI LỖI: success message không rollback; thông điệp lỗi bị bọc dạng list
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_036_EventDashboardView_get_context_data.py::test_U065_BB_05 - NGHI LỖI: priority 0 bị coi là 100
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_194_SubmissionCard_draw.py::test_U255_BB_05 - NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_114_custom_domain_points_to_site.py::test_U165_BB_06 - NGHI LỖI: value[len('https://'):] giả định scheme https, với 'http://' host bị sai
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_108_datetimerange.py::test_U158_BB_05 - NGHI LỖI: datetimerange không xử lý start=None
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_050_ProfilePictureWidget_picture_options.py::test_U071_BB_05 - NGHI LỖI: is_current trả None thay vì False khi current_picture=None
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_081_resolve_envelope.py::test_U078_BB_05 - NGHI LỖI: event.email rỗng tạo Reply-To 'Conf <>'
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_081_resolve_envelope.py::test_U078_BB_06 - NGHI LỖI: reply_to rỗng được bọc thành ['Conf <>']
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_310_add_html_below_session_pages.py::test_U360_BB_04 - NGHI LỖI: không xử lý texts=None (AttributeError)
+XFAIL Unit_v2/bo_test_phan_hoach/test_V2_093_guess_schedule_version.py::test_V2_093_BB_05_pure_digits_without_separator - NGHI LỖI: vòng lặp for separator không reset separator khi không có dấu phân cách, trả về '_6' thay vì '6'
+1741 passed, 35 xfailed, 2656 warnings in 38.04s

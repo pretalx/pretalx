@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+ScheduleMixin.dispatch,src/pretalx/agenda/views/schedule.py,"request.GET.get('version')","P1: không có hoặc rỗng (None/'') → gọi super().dispatch; P2: chuỗi khác rỗng và reverse thành công → HttpResponsePermanentRedirect (301)",P3: chuỗi khác rỗng nhưng reverse ném NoReverseMatch → Http404,"độ dài version: 0 (''), 1 ('1')"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-203-BB-01,ScheduleMixin.dispatch,src/pretalx/agenda/views/schedule.py,Phân hoạch,version: P1 (không có),request.GET = {},"view.dispatch(request, event='conf')",Trả về kết quả từ super().dispatch,Đúng như kết quả mong đợi,Pass
+V2-203-BB-02,ScheduleMixin.dispatch,src/pretalx/agenda/views/schedule.py,Phân hoạch,version: P2 (có version hợp lệ),"request.GET = {'version': '1.0'}, reverse trả về '/conf/schedule/v/1.0/'","view.dispatch(request, event='conf')","HttpResponsePermanentRedirect (301) tới '/conf/schedule/v/1.0/'",Đúng như kết quả mong đợi,Pass
+V2-203-BB-03,ScheduleMixin.dispatch,src/pretalx/agenda/views/schedule.py,Phân hoạch,version: P3 (NoReverseMatch),"request.GET = {'version': 'bad'}, reverse ném NoReverseMatch","view.dispatch(request, event='conf')",Ném Http404,Đúng như kết quả mong đợi,Pass

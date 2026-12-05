@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-298-WB-01,V2-298,validate_team_has_permission,test_V2_298_validate_team_has_permission.py,test_V2_298_C2_branch_L18_true_no_permission,L18→L19 (Đúng); L18→thoát hàm (Sai),START → 1 → 2 → 1 → EXIT,Pass

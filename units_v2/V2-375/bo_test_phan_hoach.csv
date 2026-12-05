@@ -1,0 +1,12 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Room.clean,src/pretalx/schedule/models/room.py,self.hidden,"P1: False → hợp lệ; P2: True (chỉ hợp lệ khi pk=None hoặc is_in_use=False)","P3: hidden=True kết hợp pk truthy và is_in_use=True → ValidationError",bool không có biên
+Room.clean,src/pretalx/schedule/models/room.py,self.pk,"P1: None (phòng mới); P2: giá trị khóa chính truthy (VD: 1)",—,không có biên số – chỉ phân hoạch
+Room.clean,src/pretalx/schedule/models/room.py,self.is_in_use,"P1: False (chưa dùng trong lịch); P2: True (đang dùng trong lịch)",— (kiểu bool),bool không có biên
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-375-BB-01,Room.clean,src/pretalx/schedule/models/room.py,Phân hoạch,hidden: P3 (True); pk: P2 (1); is_in_use: P2 (True),super().clean được stub,"hidden=True, pk=1, is_in_use=True","Ném ValidationError chứa lỗi trường ""hidden"" bằng ROOM_IN_USE_ERROR",Đúng như kết quả mong đợi,Pass
+V2-375-BB-02,Room.clean,src/pretalx/schedule/models/room.py,Phân hoạch,hidden: P1 (False); pk: P2 (1); is_in_use: P2 (True),super().clean được stub,"hidden=False, pk=1, is_in_use=True","Không lỗi, trả về None",Đúng như kết quả mong đợi,Pass
+V2-375-BB-03,Room.clean,src/pretalx/schedule/models/room.py,Phân hoạch,hidden: P2 (True); pk: P1 (None); is_in_use: P2 (True),super().clean được stub,"hidden=True, pk=None, is_in_use=True","Không lỗi, trả về None",Đúng như kết quả mong đợi,Pass
+V2-375-BB-04,Room.clean,src/pretalx/schedule/models/room.py,Phân hoạch,hidden: P2 (True); pk: P2 (1); is_in_use: P1 (False),super().clean được stub,"hidden=True, pk=1, is_in_use=False","Không lỗi, trả về None",Đúng như kết quả mong đợi,Pass

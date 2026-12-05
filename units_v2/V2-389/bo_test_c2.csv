@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-389-WB-01,V2-389,ReviewPhase.clean,test_V2_389_ReviewPhase_clean.py,test_V2_389_C2_L268_false_missing_bound,L268→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-389-WB-02,V2-389,ReviewPhase.clean,test_V2_389_ReviewPhase_clean.py,test_V2_389_C2_L268_true_start_after_end,L268→L269 (Đúng),START → 1 → 2 → EXIT,Pass

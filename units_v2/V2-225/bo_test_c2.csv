@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-225-WB-01,V2-225,DedraftMixin.get_form_kwargs,test_V2_225_DedraftMixin_get_form_kwargs.py,test_v2_225_c2_branch_l356_false_skips_dedraft_key,L356→L358 (Sai),START → 1 → 3 → EXIT,Pass
+V2-225-WB-02,V2-225,DedraftMixin.get_form_kwargs,test_V2_225_DedraftMixin_get_form_kwargs.py,test_v2_225_c2_branch_l356_true_sets_dedraft_key,L356→L357 (Đúng),START → 1 → 2 → EXIT,Pass

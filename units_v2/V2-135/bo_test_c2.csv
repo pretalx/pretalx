@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-135-WB-01,V2-135,get_api_version_from_request,test_V2_135_get_api_version_from_request.py,test_V2_135_C2_branch_L60_false_L63_false,L60→L63 (Sai); L63→L67 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-135-WB-02,V2-135,get_api_version_from_request,test_V2_135_get_api_version_from_request.py,test_V2_135_C2_branch_L60_false_L63_true,L60→L63 (Sai); L63→L64 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-135-WB-03,V2-135,get_api_version_from_request,test_V2_135_get_api_version_from_request.py,test_V2_135_C2_branch_L60_true_unsupported,L60→L61 (Đúng),START → 1 → 2 → EXIT,Pass

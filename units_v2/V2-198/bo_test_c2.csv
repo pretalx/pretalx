@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-198-WB-01,V2-198,Review.display_score,test_V2_198_Review_display_score.py,test_c2_score_is_fractional_value,L173→L175 (Sai); L175→L177 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-198-WB-02,V2-198,Review.display_score,test_V2_198_Review_display_score.py,test_c2_score_is_integer_value,L173→L175 (Sai); L175→L176 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-198-WB-03,V2-198,Review.display_score,test_V2_198_Review_display_score.py,test_c2_score_is_none,L173→L174 (Đúng),START → 1 → 2 → EXIT,Pass

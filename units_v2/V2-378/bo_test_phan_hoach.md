@@ -1,0 +1,19 @@
+# V2-378 · `annotate_requires_signup` — Bộ test Phân hoạch (Equivalence Partitioning)
+
+- Source File: `src/pretalx/submission/domain/queries/submission.py` (dòng 218–236)
+- Test File: `kiemthu_tests/Unit_v2/bo_test_phan_hoach/test_V2_378_annotate_requires_signup.py`
+
+## 1. Bảng Phân hoạch (Equivalence Partitioning)
+
+| Input Variable | Valid Partitions | Invalid Partitions | Selected Boundaries |
+|---|---|---|---|
+| `queryset.query.annotations` | P1: đã chứa `"_annotated_requires_signup"`; P2: chưa chứa `"_annotated_requires_signup"` | | không có biên số – chỉ phân hoạch |
+| `target` | P1: `None` hoặc `""` (không tiền tố); P2: chuỗi không rỗng (vd. `"submission"`) | | độ dài chuỗi `target`: 0 (`""`, biên dưới), 1 (`"s"`, cận biên) |
+
+## 2. Bảng Test Case Phân hoạch
+
+| Test Case ID | Partition | Precondition | Input | Expected Output (EO) | Actual Output | Result |
+|---|---|---|---|---|---|---|
+| V2-378-BB-01 | `annotations`: P1; `target`: P1 | `queryset.query.annotations = {"_annotated_requires_signup": ...}` | `annotate_requires_signup(queryset, target=None)` | Trả về nguyên `queryset`, không gọi `queryset.annotate` | Đúng như kết quả mong đợi | Pass |
+| V2-378-BB-02 | `annotations`: P2; `target`: P1 | `queryset.query.annotations = {}` | `annotate_requires_signup(queryset, target=None)` | Gọi `queryset.annotate(_annotated_requires_signup=Case(...))` không tiền tố và trả về kết quả `annotate` | Đúng như kết quả mong đợi | Pass |
+| V2-378-BB-03 | `annotations`: P2; `target`: P2 | `queryset.query.annotations = {}` | `annotate_requires_signup(queryset, target="submission")` | Gọi `queryset.annotate(_annotated_requires_signup=Case(...))` với tiền tố `"submission__"` cho cả 4 `When` và trả về kết quả `annotate` | Đúng như kết quả mong đợi | Pass |

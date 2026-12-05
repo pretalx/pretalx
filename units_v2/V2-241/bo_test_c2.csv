@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-241-WB-01,V2-241,AvailabilitiesField.__init__,test_V2_241_AvailabilitiesField___init.py,test_V2_241_C2_branch_L512_false_skips_serialize,L512→L515 (Sai),START → 1 → 3 → EXIT,Pass
+V2-241-WB-02,V2-241,AvailabilitiesField.__init__,test_V2_241_AvailabilitiesField___init.py,test_V2_241_C2_branch_L512_true_serializes_initial,L512→L513 (Đúng),START → 1 → 2 → EXIT,Pass

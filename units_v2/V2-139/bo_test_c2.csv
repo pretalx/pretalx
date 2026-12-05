@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-139-WB-01,V2-139,FormFlowStep.get_files,test_V2_139_FormFlowStep_get_files.py,test_c2_loop_one_iteration_valid_no_dropped,L245→L246 (lặp); L245→L257 (thoát vòng lặp); L257→L260 (Sai),START → 1 → 2 → 1 → 3 → 5 → EXIT,Pass
+V2-139-WB-02,V2-139,FormFlowStep.get_files,test_V2_139_FormFlowStep_get_files.py,test_c2_loop_two_iterations_with_file_not_found_and_dropped_true,L245→L246 (lặp); L245→L257 (thoát vòng lặp); L257→L258 (Đúng),START → 1 → 2 → 1 → 3 → 4 → EXIT,Pass

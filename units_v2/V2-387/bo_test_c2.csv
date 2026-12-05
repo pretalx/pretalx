@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-387-WB-01,V2-387,Answer.save,test_V2_387_Answer_save.py,test_V2_387_C2_L520_false_answer_file_not_in_update_fields,L520→L523 (Sai),START → 1 → 3 → EXIT,Pass
+V2-387-WB-02,V2-387,Answer.save,test_V2_387_Answer_save.py,test_V2_387_C2_L520_true_answer_file_in_update_fields,L520→L521 (Đúng),START → 1 → 2 → EXIT,Pass

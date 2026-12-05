@@ -122,6 +122,23 @@
   "c2_measured_v2": {
     "covered_arcs": 12,
     "total_arcs": 12,
-    "c2_pct": 100.0
+    "c2_pct": 100.0,
+    "wb_selected_tcs": 4
+  },
+  "vg": 7,
+  "status": "completed",
+  "v2_blackbox_summary": {
+    "phan_hoach": {
+      "total": 5,
+      "passed": 4,
+      "xfailed": 1,
+      "failed": 0
+    },
+    "bien": {
+      "total": 10,
+      "passed": 9,
+      "xfailed": 1,
+      "failed": 0
+    }
   }
 }

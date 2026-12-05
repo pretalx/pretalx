@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-386-WB-01,V2-386,Question.icon_url,test_V2_386_Question_icon_url.py,test_V2_386_C2_L338_false_hide_icon,L338→thoát hàm (Sai),START → 1 → EXIT,Pass
+V2-386-WB-02,V2-386,Question.icon_url,test_V2_386_Question_icon_url.py,test_V2_386_C2_L338_true_show_icon,L338→L339 (Đúng),START → 1 → 2 → EXIT,Pass

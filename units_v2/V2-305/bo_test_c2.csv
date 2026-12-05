@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-305-WB-01,V2-305,WriteSessionMailForm.__init__,test_V2_305_WriteSessionMailForm___init.py,test_V2_305_C2_branch_L135_false_single_locale,L135→L139 (Sai),START → 1 → 3 → EXIT,Pass
+V2-305-WB-02,V2-305,WriteSessionMailForm.__init__,test_V2_305_WriteSessionMailForm___init.py,test_V2_305_C2_branch_L135_true_multiple_locales,L135→L136 (Đúng),START → 1 → 2 → EXIT,Pass

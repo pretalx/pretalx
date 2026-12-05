@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-369-WB-01,V2-369,SpeakerProfile.get_instance_data,test_V2_369_SpeakerProfile_get_instance_data.py,test_V2_369_C2_branch_L244_false_adding_skips_data,L244→L255 (Sai),START → 1 → 3 → EXIT,Pass
+V2-369-WB-02,V2-369,SpeakerProfile.get_instance_data,test_V2_369_SpeakerProfile_get_instance_data.py,test_V2_369_C2_branch_L244_true_not_adding_populates_data,L244→L245 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -1,0 +1,11 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+apply_signup_capacity_defaults,src/pretalx/schedule/domain/release.py,schedule,"P1: đối tượng schedule hợp lệ có event.get_feature_flag(""attendee_signup"") == True; P2: đối tượng schedule hợp lệ có event.get_feature_flag(""attendee_signup"") == False",P3: schedule=None → AttributeError,không có biên số – chỉ phân hoạch
+apply_signup_capacity_defaults,src/pretalx/schedule/domain/release.py,user,"P1: None (mặc định); P2: đối tượng user hợp lệ",—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-374-BB-01,apply_signup_capacity_defaults,src/pretalx/schedule/domain/release.py,Phân hoạch,schedule: P2 (attendee_signup=False); user: P1,"Stub Submission.objects.filter, annotate_requires_signup, apply_signup_capacity_changes","apply_signup_capacity_defaults(schedule_flag_off, user=None)","Trả về None, không truy vấn Submission và không gọi apply_signup_capacity_changes",Đúng như kết quả mong đợi,Pass
+V2-374-BB-02,apply_signup_capacity_defaults,src/pretalx/schedule/domain/release.py,Phân hoạch,schedule: P1 (attendee_signup=True); user: P1 (None),"Stub queryset trả về [sub1(room_capacity=50)], stub apply_signup_capacity_changes","apply_signup_capacity_defaults(schedule_flag_on, user=None)","Gọi apply_signup_capacity_changes(schedule.event, [(sub1, 50)], user=None)",Đúng như kết quả mong đợi,Pass
+V2-374-BB-03,apply_signup_capacity_defaults,src/pretalx/schedule/domain/release.py,Phân hoạch,schedule: P1 (attendee_signup=True); user: P2 (user),"Stub queryset trả về [sub1(room_capacity=30), sub2(room_capacity=80)]","apply_signup_capacity_defaults(schedule_flag_on, user=user)","Gọi apply_signup_capacity_changes(schedule.event, [(sub1, 30), (sub2, 80)], user=user)",Đúng như kết quả mong đợi,Pass
+V2-374-BB-04,apply_signup_capacity_defaults,src/pretalx/schedule/domain/release.py,Phân hoạch,schedule: P3 (None); user: P1,—,apply_signup_capacity_defaults(None),Ném AttributeError,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-290-WB-01,V2-290,remove_team_member,test_V2_290_remove_team_member.py,test_V2_290_C2_loop_one_and_multiple_times,L111→L114 (lặp); L111→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass

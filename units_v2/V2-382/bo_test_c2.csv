@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-382-WB-01,V2-382,delete_review,test_V2_382_delete_review.py,test_V2_382_C2_L27_loop_multiple_times,L27→L28 (lặp); L27→L29 (thoát vòng lặp),START → 1 → 2 → 1 → 3 → EXIT,Pass

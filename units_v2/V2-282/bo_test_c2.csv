@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-282-WB-01,V2-282,has_event_access_perm,test_V2_282_has_event_access_perm.py,test_c2_branch_request_user_has_perm_false_fallback_cases,L154→L156 (Sai),START → 1 → 3 → EXIT,Pass
+V2-282-WB-02,V2-282,has_event_access_perm,test_V2_282_has_event_access_perm.py,test_c2_branch_request_user_has_perm_true,L154→L155 (Đúng),START → 1 → 2 → EXIT,Pass

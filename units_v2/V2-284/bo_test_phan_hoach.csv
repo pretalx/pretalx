@@ -1,0 +1,9 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+AsyncFileDownloadMixin.start_async_download,src/pretalx/common/views/mixins.py,settings.CELERY_TASK_ALWAYS_EAGER,"P1: True (chạy đồng bộ) → gọi cached_file.refresh_from_db() và trả về self._serve_cached_file(request, cached_file); P2: False (chạy bất đồng bộ) → trả về redirect(f'{request.path}?async_id={result.id}')",không có,không có biên số – chỉ phân hoạch
+AsyncFileDownloadMixin.start_async_download,src/pretalx/common/views/mixins.py,request.path,"P1: đường dẫn URL hợp lệ (VD '/orga/export/') → tạo URL redirect {path}?async_id={result.id} khi eager=False",không có,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-284-BB-01,AsyncFileDownloadMixin.start_async_download,src/pretalx/common/views/mixins.py,Phân hoạch,CELERY_TASK_ALWAYS_EAGER: P1 (True),"Stub CachedFile, now, settings.CELERY_TASK_ALWAYS_EAGER=True, self._serve_cached_file trả về resp","AsyncFileDownloadMixin.start_async_download(view, request)","Gọi bind_to_session, save, start_async_task, refresh_from_db; trả về resp từ _serve_cached_file",Đúng như kết quả mong đợi,Pass
+V2-284-BB-02,AsyncFileDownloadMixin.start_async_download,src/pretalx/common/views/mixins.py,Phân hoạch,CELERY_TASK_ALWAYS_EAGER: P2 (False); request.path: P1,"Stub CachedFile, now, settings.CELERY_TASK_ALWAYS_EAGER=False, result.id='task-42', request.path='/orga/export/'","AsyncFileDownloadMixin.start_async_download(view, request)","Không gọi refresh_from_db và _serve_cached_file; trả về HTTP 302 redirect tới '/orga/export/?async_id=task-42'",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-276-WB-01,V2-276,CRUDView.reverse,test_V2_276_CRUDView_reverse.py,test_c2_branch_L496_L497_with_namespace,L496→L497 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-276-WB-02,V2-276,CRUDView.reverse,test_V2_276_CRUDView_reverse.py,test_c2_branch_L496_L498_without_namespace,L496→L498 (Sai),START → 1 → 3 → EXIT,Pass

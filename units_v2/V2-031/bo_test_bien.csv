@@ -1,0 +1,5 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-031-BB-09,JSONSerializer.format_value,src/pretalx/common/tables/export.py,Biên,len(list) = 0 ([]),self.locale = None,[],[],Đúng như kết quả mong đợi,Pass
+V2-031-BB-10,JSONSerializer.format_value,src/pretalx/common/tables/export.py,Cận biên,"len(list) = 1 ([Decimal('0.01')])",self.locale = None,[Decimal('0.01')],['0.01'],Đúng như kết quả mong đợi,Pass
+V2-031-BB-11,JSONSerializer.format_value,src/pretalx/common/tables/export.py,Biên,len(set) = 0 (set()),self.locale = None,set(),[],Đúng như kết quả mong đợi,Pass
+V2-031-BB-12,JSONSerializer.format_value,src/pretalx/common/tables/export.py,Cận biên,"len(set) = 1 ({1})",self.locale = None,{1},[1],Đúng như kết quả mong đợi,Pass

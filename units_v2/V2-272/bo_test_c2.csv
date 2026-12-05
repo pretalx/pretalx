@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-272-WB-01,V2-272,CRUDView.permission_denied,test_V2_272_CRUDView_permission_denied.py,test_c2_branch_L341_L346_returns_login_redirect,L341→L346 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-272-WB-02,V2-272,CRUDView.permission_denied,test_V2_272_CRUDView_permission_denied.py,test_c2_branch_L341_L347_raises_http404,L341→L347 (Sai),START → 1 → 3 → EXIT,Pass

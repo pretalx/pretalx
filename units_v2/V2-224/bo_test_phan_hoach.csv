@@ -1,0 +1,8 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+BaseCfPStep.get_prev_url,src/pretalx/cfp/flow/base.py,self.get_prev_applicable(request) (bước trước khả dụng với request),"P1: tồn tại bước trước (prev truthy) → trả về prev.get_step_url(request, query={""draft"": False}); P2: không có bước trước (prev là None) → trả về None",—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-224-BB-01,BaseCfPStep.get_prev_url,src/pretalx/cfp/flow/base.py,Phân hoạch,prev: P1 (có bước trước),"self.get_prev_applicable(request) trả về prev với get_step_url trả về ""/demo/submit/info/?draft=False""",get_prev_url(request),"Trả về ""/demo/submit/info/?draft=False"" và gọi prev.get_step_url(request, query={""draft"": False})",Đúng như kết quả mong đợi,Pass
+V2-224-BB-02,BaseCfPStep.get_prev_url,src/pretalx/cfp/flow/base.py,Phân hoạch,prev: P2 (không có bước trước),self.get_prev_applicable(request) trả về None,get_prev_url(request),Trả về None,Đúng như kết quả mong đợi,Pass

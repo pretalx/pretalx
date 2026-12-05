@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-230-WB-01,V2-230,SubmissionsEditView.formset,test_V2_230_SubmissionsEditView_formset.py,test_submissions_edit_view_formset_disabled_branch,L440→L441 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-230-WB-02,V2-230,SubmissionsEditView.formset,test_V2_230_SubmissionsEditView_formset.py,test_submissions_edit_view_formset_enabled_branches,L440→L442 (Sai),START → 1 → 3 → EXIT,Pass

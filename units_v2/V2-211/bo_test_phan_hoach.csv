@@ -1,0 +1,10 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+DocumentedI18nField.to_representation,src/pretalx/api/serializers/mixins.py,self.parent.context,"P1: có override_locale truthy (ví dụ {""override_locale"": ""en""}); P2: không có override_locale hoặc giá trị falsy ({}, {""override_locale"": """"}); P3: self.parent là None hoặc context là None",—,không có biên số – chỉ phân hoạch
+DocumentedI18nField.to_representation,src/pretalx/api/serializers/mixins.py,value,"P1: đối tượng có biểu diễn chuỗi (LazyI18nString, str, đối tượng tùy biến)",—,không có biên số – chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-211-BB-01,DocumentedI18nField.to_representation,src/pretalx/api/serializers/mixins.py,Phân hoạch,self.parent.context: P1; value: P1,"field.parent = SimpleNamespace(context={""override_locale"": ""de""}); stub super().to_representation",field.to_representation(value_obj),Trả về str(value_obj) và không gọi super().to_representation,Đúng như kết quả mong đợi,Pass
+V2-211-BB-02,DocumentedI18nField.to_representation,src/pretalx/api/serializers/mixins.py,Phân hoạch,self.parent.context: P2; value: P1,"field.parent = SimpleNamespace(context={}); stub super().to_representation trả về {""en"": ""Hello""}",field.to_representation(value_obj),"Trả về {""en"": ""Hello""} từ super().to_representation",Đúng như kết quả mong đợi,Pass
+V2-211-BB-03,DocumentedI18nField.to_representation,src/pretalx/api/serializers/mixins.py,Phân hoạch,self.parent.context: P3; value: P1,"field.parent = None; stub super().to_representation trả về {""en"": ""Hello""}",field.to_representation(value_obj),"Không lỗi AttributeError, ủy quyền super().to_representation và trả về {""en"": ""Hello""}",Đúng như kết quả mong đợi,Pass

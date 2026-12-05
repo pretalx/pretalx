@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-211-WB-01,V2-211,DocumentedI18nField.to_representation,test_V2_211_DocumentedI18nField_to_representation.py,test_V2_211_C2_branch_L34_false_no_override_calls_super,L34→L36 (Sai),START → 1 → 3 → EXIT,Pass
+V2-211-WB-02,V2-211,DocumentedI18nField.to_representation,test_V2_211_DocumentedI18nField_to_representation.py,test_V2_211_C2_branch_L34_true_override_locale_returns_str,L34→L35 (Đúng),START → 1 → 2 → EXIT,Pass

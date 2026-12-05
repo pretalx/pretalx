@@ -1,0 +1,6 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-171-BB-06,delivery_text,src/pretalx/mail/domain/render.py,Biên,signature: độ dài 0 (''),Không có,"mail(text='Hi', event=Event(signature=''))",'Hi',Đúng như kết quả mong đợi,Pass
+V2-171-BB-07,delivery_text,src/pretalx/mail/domain/render.py,Cận biên,signature: độ dài 1 ('a'),Không có,"mail(text='Hi', event=Event(signature='a'))",'Hi\n-- \na',Đúng như kết quả mong đợi,Pass
+V2-171-BB-08,delivery_text,src/pretalx/mail/domain/render.py,Cận biên,"signature: tiền tố '--' (2 ký tự, thiếu dấu cách cuối)",Không có,"mail(text='Hi', event=Event(signature='--'))",'Hi\n-- \n--',Đúng như kết quả mong đợi,Pass
+V2-171-BB-09,delivery_text,src/pretalx/mail/domain/render.py,Biên,"signature: tiền tố '-- ' (3 ký tự, .strip() xóa dấu cách cuối)",Không có,"mail(text='Hi', event=Event(signature='-- '))",'Hi\n-- \n-- ',Đúng như kết quả mong đợi,Pass
+V2-171-BB-10,delivery_text,src/pretalx/mail/domain/render.py,Cận biên,"signature: '-- x' (4 ký tự, sau .strip() bắt đầu bằng '-- ')",Không có,"mail(text='Hi', event=Event(signature='-- x'))",'Hi\n-- x',Đúng như kết quả mong đợi,Pass

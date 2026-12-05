@@ -1,0 +1,6 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-091-WB-01,V2-091,User.get_speaker,test_V2_091_User_get_speaker.py,test_c2_L214_false_L217_true_L219_true,L214→L217 (Sai); L217→L218 (Đúng); L219→L220 (Đúng),START → 1 → 3 → 4 → 5 → 6 → EXIT,Pass
+V2-091-WB-02,V2-091,User.get_speaker,test_V2_091_User_get_speaker.py,test_c2_L217_false_L228_false_create_new,L214→L217 (Sai); L217→L223 (Sai); L228→L230 (Sai),START → 1 → 3 → 7 → 8 → 10 → EXIT,Pass
+V2-091-WB-03,V2-091,User.get_speaker,test_V2_091_User_get_speaker.py,test_c2_L214_true_cache_hit,L214→L215 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-091-WB-04,V2-091,User.get_speaker,test_V2_091_User_get_speaker.py,test_c2_L217_false_L228_true_not_create,L214→L217 (Sai); L217→L223 (Sai); L228→L229 (Đúng),START → 1 → 3 → 7 → 8 → 9 → EXIT,Pass
+V2-091-WB-05,V2-091,User.get_speaker,test_V2_091_User_get_speaker.py,test_c2_L217_true_L219_false_db_found,L214→L217 (Sai); L217→L218 (Đúng); L219→L223 (Sai),START → 1 → 3 → 4 → 5 → 7 → EXIT,Pass

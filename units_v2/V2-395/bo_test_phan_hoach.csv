@@ -1,0 +1,8 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+Submission.score_categories,src/pretalx/submission/models/submission.py,self.track,"P1: None (không thuộc track nào); P2: đối tượng track cụ thể",,"không có biên số – chỉ phân hoạch"
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-395-BB-01,Submission.score_categories,src/pretalx/submission/models/submission.py,Phân hoạch,self.track: P1,"self.event.score_categories.filter(...).order_by(""id"") được stub",track=None,"Gọi filter(Q(limit_tracks__isnull=True), active=True).order_by(""id"") và trả về kết quả",Đúng như kết quả mong đợi,Pass
+V2-395-BB-02,Submission.score_categories,src/pretalx/submission/models/submission.py,Phân hoạch,self.track: P2,"self.event.score_categories.filter(...).order_by(""id"") được stub",track=track_obj,"Gọi filter(Q(limit_tracks__isnull=True) | Q(limit_tracks__in=[track_obj]), active=True).order_by(""id"") và trả về kết quả",Đúng như kết quả mong đợi,Pass

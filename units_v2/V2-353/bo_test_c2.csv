@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-353-WB-01,V2-353,SubmissionContent.object,test_V2_353_SubmissionContent_object.py,test_c2_branch_L549_to_L550_http404_new_path_returns_none,L549→L550 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-353-WB-02,V2-353,SubmissionContent.object,test_V2_353_SubmissionContent_object.py,test_c2_branch_L549_to_L551_http404_other_path_returns_not_found,L549→L551 (Sai),START → 1 → 3 → EXIT,Pass

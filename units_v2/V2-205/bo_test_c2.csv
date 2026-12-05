@@ -1,0 +1,2 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-205-WB-01,V2-205,ScheduleNoJsView.get_schedule_data,test_V2_205_ScheduleNoJsView_get_schedule_data.py,test_c2_loop_one_iteration,L287→L288 (lặp); L287→L292 (thoát vòng lặp),START → 1 → 2 → 1 → 3 → EXIT,Pass

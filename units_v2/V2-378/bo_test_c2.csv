@@ -1,0 +1,3 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-378-WB-01,V2-378,annotate_requires_signup,test_V2_378_annotate_requires_signup.py,test_V2_378_C2_L219_false_no_target,L219→L221 (Sai),START → 1 → 3 → EXIT,Pass
+V2-378-WB-02,V2-378,annotate_requires_signup,test_V2_378_annotate_requires_signup.py,test_V2_378_C2_L219_true_already_annotated,L219→L220 (Đúng),START → 1 → 2 → EXIT,Pass

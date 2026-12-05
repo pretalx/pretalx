@@ -1,0 +1,5 @@
+Test Case ID,Partition,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-184-BB-01,"role: P1 (""speaker"")",qs là stub QuerySet,"filter_by_accepted_role(qs, ""speaker"")","Trả về kết quả của qs.filter(accepted_submission_count__gt=0)",Đúng như kết quả mong đợi,Pass
+V2-184-BB-02,"role: P2 (""submitter"")",qs là stub QuerySet,"filter_by_accepted_role(qs, ""submitter"")","Trả về kết quả của qs.filter(accepted_submission_count=0)",Đúng như kết quả mong đợi,Pass
+V2-184-BB-03,"role: P3 ("""")",qs là stub QuerySet,"filter_by_accepted_role(qs, """")","Trả về chính qs, không gọi qs.filter",Đúng như kết quả mong đợi,Pass
+V2-184-BB-04,"role: P3 (None)",qs là stub QuerySet,"filter_by_accepted_role(qs, None)","Trả về chính qs, không gọi qs.filter",Đúng như kết quả mong đợi,Pass

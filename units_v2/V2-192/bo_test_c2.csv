@@ -1,0 +1,4 @@
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-192-WB-01,V2-192,question_answer_summary,test_V2_192_question_answer_summary.py,test_V2_192_C2_02_file_matches_second_case_loop_0_1_2,L219→L226 (không khớp); L226→L227 (khớp),START → 1 → 3 → 4 → EXIT,Pass
+V2-192-WB-02,V2-192,question_answer_summary,test_V2_192_question_answer_summary.py,test_V2_192_C2_01_choices_and_multiple_match_first_case,L219→L220 (khớp),START → 1 → 2 → EXIT,Pass
+V2-192-WB-03,V2-192,question_answer_summary,test_V2_192_question_answer_summary.py,test_V2_192_C2_03_other_variant_matches_wildcard_case,L219→L226 (không khớp); L226→L228 (không khớp),START → 1 → 3 → 5 → EXIT,Pass

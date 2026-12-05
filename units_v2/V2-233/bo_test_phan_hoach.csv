@@ -1,0 +1,8 @@
+=== EQUIVALENCE PARTITIONING TABLE (BẢNG PHÂN HOẠCH) ===
+Unit,Source File,Input Variable,Valid Partitions,Invalid Partitions,Selected Boundaries
+SubmissionInviteAcceptView.post,src/pretalx/cfp/views/user.py,self.can_accept_invite,P1: False → báo lỗi và redirect về self.request.event.urls.user; P2: True → chấp nhận lời mời và redirect về cfp:event.user.view,không có,không có biên số – kiểu bool chỉ phân hoạch
+
+=== PARTITION TEST CASES (BẢNG TEST CASE PHÂN HOẠCH) ===
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-233-BB-01,SubmissionInviteAcceptView.post,src/pretalx/cfp/views/user.py,Phân hoạch,self.can_accept_invite: P1,"can_accept_invite = False; event.urls.user = '/ev/me/'",view.post(request),"Gọi messages.error, không gọi accept_invitation/promote_on_invitation_match, redirect về '/ev/me/'",Đúng như kết quả mong đợi,Pass
+V2-233-BB-02,SubmissionInviteAcceptView.post,src/pretalx/cfp/views/user.py,Phân hoạch,self.can_accept_invite: P2,"can_accept_invite = True; invitation.email = 's@example.com'; event.slug = 'ev'",view.post(request),"Gọi accept_invitation, promote_on_invitation_match, messages.success, redirect về ('cfp:event.user.view', event='ev')",Đúng như kết quả mong đợi,Pass

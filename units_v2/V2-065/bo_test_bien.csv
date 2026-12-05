@@ -1,0 +1,5 @@
+Test Case ID,Unit,Source File,Technique,Partition / Boundary,Precondition,Input,Expected Output (EO),Actual Output,Result
+V2-065-BB-07,update_token_events,src/pretalx/person/domain/auth_token.py,Biên,"all_events=True, len(permitted) == 0",expires=None,"token (all_events=True, permitted=[])","Token hết hạn (expires=now), gọi save()",Đúng như kết quả mong đợi,Pass
+V2-065-BB-08,update_token_events,src/pretalx/person/domain/auth_token.py,Cận biên,"all_events=True, len(permitted) == 1",expires=None,"token (all_events=True, permitted=['e1'])","Không hết hạn, không gọi save()",Đúng như kết quả mong đợi,Pass
+V2-065-BB-09,update_token_events,src/pretalx/person/domain/auth_token.py,Biên,"all_events=False, số sự kiện còn lại sau khi gỡ == 0","limit_events=['e1'], permitted=[]",token,"Gỡ 'e1', token hết hạn, gọi save()",Đúng như kết quả mong đợi,Pass
+V2-065-BB-10,update_token_events,src/pretalx/person/domain/auth_token.py,Cận biên,"all_events=False, số sự kiện còn lại sau khi gỡ == 1","limit_events=['e1', 'e2'], permitted=['e1']",token,"Gỡ 'e2', còn 'e1', không hết hạn, không gọi save()",Đúng như kết quả mong đợi,Pass
