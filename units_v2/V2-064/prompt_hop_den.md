@@ -2,11 +2,13 @@
 
 Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **duy nhất vào đặc tả hành vi** của unit ở mục 3, hãy thiết kế **MỘT (01) bộ test hộp đen duy nhất** (`bo_test_hop_den`) kết hợp giữa **Phân hoạch lớp tương đương yếu** và **Kiểm thử giá trị biên mạnh**:
 
-1. Xác định rõ **phạm vi kiểm thử (kiểm thử biến đầu vào nào, như thế nào)** — chỉ xét biến đầu vào truyền vào, loại bỏ biến cục bộ trong thân hàm.
-2. Lập **Bảng 1 — Bảng Phân tích Biến đầu vào (`nom`, Bước nhảy `ε`, Các lớp tương đương & Giá trị biên mạnh `min-, min, min+, max-, max, max+`)**.
-3. Lập **Bảng 2 — Bảng Test Case Hộp đen hợp nhất** đánh mã tuần tự `V2-064-BB-01`, `V2-064-BB-02`, ... (đã khử trùng lặp giữa phần Phân hoạch yếu và phần Biên mạnh).
-4. Viết **1 file mã nguồn `pytest` duy nhất** tại `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_064_SubmissionTable___init.py` chạy độc lập trên mã nguồn gốc **pretalx** (không sửa mã nguồn `src/pretalx/`, không cấy lỗi).
+1. Xác định ngắn gọn **kiểm thử biến đầu vào nào** (chỉ xét biến truyền vào, bỏ biến cục bộ trong thân hàm).
+2. **Mục 1 — Phân tích giá trị biên (Biên mạnh)**: lập bảng riêng cho các biến đếm được / có thứ tự (nêu `nom`, bước `ε`, biên và 2 cận biên `{min-, min, min+, max-, max, max+}`), kèm 1 dòng ghi rõ các biến Bật/Tắt hoặc trạng thái còn lại không có biên số nên giữ ở mức bình thường `nom`.
+3. **Mục 2 — Phân tích phân hoạch tương đương (Phân hoạch yếu)**: lập bảng riêng cho **toàn bộ** biến đầu vào (bao gồm cả biến đã xét biên ở Mục 1), chia vùng hợp lệ / không hợp lệ và chọn 1 giá trị đại diện giữa vùng.
+4. **Mục 3 — Bảng Test Case Hộp đen hợp nhất**: gộp kết quả từ Mục 1 và Mục 2 thành **1 bảng duy nhất**, đánh mã `V2-064-BB-01`, `V2-064-BB-02`, ... (khử ca trùng).
+5. Viết **1 file mã nguồn `pytest` duy nhất** tại `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_064_SubmissionTable___init.py` chạy độc lập trên mã nguồn gốc **pretalx** (không sửa mã nguồn `src/pretalx/`, không cấy lỗi).
 
+- **Cách trình bày**: giải thích **ngắn gọn, dùng tiếng Việt dễ hiểu**, hạn chế thuật ngữ kỹ thuật chuyên sâu trong phần mô tả (vd: dùng *số ngôn ngữ*, *số loại bài nộp*, *chế độ ẩn danh*, *danh sách*, *bật/tắt* thay vì lặp lại từ chuyên ngành); chỉ giữ tên biến/hàm gốc khi cần đối chiếu ở cột `Input` hoặc code.
 - **Nguyên tắc hộp đen tuyệt đối**: Không đọc cấu trúc `if`/`else`/`for` trong mã nguồn để thiết kế test hay suy `EO`. Mọi **Đầu ra mong muốn (`EO` — Expected Output)** phải suy trực tiếp từ đặc tả; **Đầu ra thực tế (`RO` — Real Output / Actual Output)** lấy từ kết quả chạy thật trên mã nguồn gốc.
 
 ---
@@ -127,21 +129,27 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ---
 
-# 5. KẾT QUẢ CẦN TRẢ VỀ
+# 5. KẾT QUẢ CẦN TRẢ VỀ (NGẮN GỌN, ÍT THUẬT NGỮ KỸ THUẬT)
 
-**A. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)**
-- Liệt kê các biến đầu vào được kiểm thử, biến có biên vs biến chỉ phân hoạch, nguyên tắc `nom` & OFAT.
+**Mục 1 — Phân tích giá trị biên (Biên mạnh & cận biên)**
+- Nêu ngắn gọn: biến nào đếm được / có mốc số nên xét biên mạnh (giữ biến khác ở mức bình thường `nom`); các biến Bật/Tắt hoặc trạng thái còn lại không có biên số nên giữ cố định ở `nom`.
 
-**B. Bảng 1 — Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)**
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên (`min-, min, min+, max-, max, max+`) |
+|---|---|---|---|
+| `<Tên dễ hiểu (tên biến)>` | `<Số nguyên, ε = 1>` | `<giá trị nom>` | `<các mốc biên và 2 cận biên>` |
 
-| Input Variable | Type & Step (`ε`) | `nom` | Valid Partitions (Representative) | Invalid Partitions (Representative) | Robust Boundaries (`min-, min, min+, max-, max, max+`) |
-|---|---|---|---|---|---|
-| `<Tên biến>` | `<int, ε=1>` | `<giá trị nom>` | `P1: ... (đại diện: ...)` | `I1: ... (đại diện: ...)` hoặc `—` | `<các điểm biên mạnh>` hoặc `Không có biên số – chỉ phân hoạch` |
+*(Nếu hàm không có biến nào mang mốc số, ghi 1 dòng: "Không có biến mang biên số — các biến đầu vào chỉ áp dụng phân hoạch tương đương ở Mục 2.")*
 
-**C. Bảng 2 — Bảng Test Case Hộp đen hợp nhất (`bo_test_hop_den`)**
+**Mục 2 — Phân tích phân hoạch tương đương (Phân hoạch yếu — toàn bộ biến đầu vào)**
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Biến đầu vào | Vùng hợp lệ (kèm giá trị đại diện) | Vùng không hợp lệ |
+|---|---|---|
+| `<Tên dễ hiểu (tên biến)>` | `P1: ...; P2: ...` | `I1: ...` hoặc `—` |
+
+**Mục 3 — Bảng Test Case Hộp đen hợp nhất (1 bộ duy nhất)**
+
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-064-BB-01` | `Phân hoạch (All-nom)` / `Phân hoạch yếu` / `Biên` / `Cận biên` | `<biến & lớp/biên>` | `<dữ liệu nền / biến khác = nom>` | `<tham số gọi>` | `<đầu ra mong muốn theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / XFAIL / Fail)* |
+| `V2-064-BB-01` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến & vùng/biên>` | `<điều kiện nền / biến khác = nom>` | `<dữ liệu gọi hàm>` | `<kết quả mong muốn theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / XFAIL / Fail)* |
 
-**D. File test Pytest duy nhất**: đầy đủ docstring đầu file và mã Python hoàn chỉnh, dòng đầu ghi `# FILE: kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_064_SubmissionTable___init.py`.
+**Mục 4 — File test Pytest duy nhất**: đầy đủ docstring ngắn gọn đầu file (nêu biến kiểm thử) và mã Python hoàn chỉnh, dòng đầu ghi `# FILE: kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_064_SubmissionTable___init.py`.

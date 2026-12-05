@@ -1,32 +1,32 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-170 (`send_outbox_mails`)
+# Kiểm thử Hộp đen hợp nhất — V2-170 (`send_outbox_mails`)
 
 - **File nguồn:** `src/pretalx/mail/domain/queue.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_170_send_outbox_mails.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_170_send_outbox_mails.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `mail_pks (số mail DRAFT khớp trong event.queued_mails)` — Kiểu/bước: `datetime (ε = 1 giây)`, `nom`: `mốc thời gian giữa khoảng hợp lệ`, Biên & cận biên: số lượng mail DRAFT: 0 (Biên), 1 (Cận biên), 2 (Cận biên).
-  - ``mail_pks` (số mail `DRAFT` khớp trong `event.queued_mails`)` — Kiểu/bước: `datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số lượng mail `DRAFT`: 0 (Biên), 1 (Cận biên), 2 (Cận biên).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `progress`, `requestor`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Mail_pks (số mail DRAFT khớp trong event.queued_mails) | Ngày giờ (bước nhảy 1 giây) | mốc thời gian giữa khoảng hợp lệ | số lượng mail DRAFT: 0 (Biên), 1 (Cận biên), 2 (Cận biên) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `mail_pks (số mail DRAFT khớp trong event.queued_mails)` | datetime (ε = 1 giây) | mốc thời gian giữa khoảng hợp lệ | P1: 0 mail khớp → trả về {'count': 0}; P2: ≥1 mail khớp, gửi thành công; P3: ≥1 mail khớp, có mail lỗi khi send_draft → ghi log và tiếp tục | không có | số lượng mail DRAFT: 0 (Biên), 1 (Cận biên), 2 (Cận biên) |
-| `progress` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: None → không gọi callback; P2: callable (current, total) → gọi sau mỗi mail | không có | Không có biên số – chỉ phân hoạch |
-| `requestor` | datetime (YYYY-MM-DD HH:MM:SS) | Norm (mặc định hợp lệ) | P1: None; P2: đối tượng User → truyền xuống send_draft(mail, requestor=requestor) | không có | Không có biên số – chỉ phân hoạch |
-| ``mail_pks` (số mail `DRAFT` khớp trong `event.queued_mails`)` | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | - | - | số lượng mail `DRAFT`: 0 (Biên), 1 (Cận biên), 2 (Cận biên) |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Progress, Requestor.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Mail_pks (số mail DRAFT khớp trong event.queued_mails) | P1: 0 mail khớp → trả về {'count': 0}; P2: ≥1 mail khớp, gửi thành công; P3: ≥1 mail khớp, có mail lỗi khi send_draft → ghi log và tiếp tục | không có |
+| Progress | P1: None → không gọi callback; P2: callable (current, total) → gọi sau mỗi mail | không có |
+| Requestor | P1: None; P2: đối tượng User → truyền xuống send_draft(mail, requestor=requestor) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-170-BB-01` | Phân hoạch | mail_pks: P1; progress: P1; requestor: P1 | event.queued_mails không có mail DRAFT khớp | send_outbox_mails(event=ev, mail_pks=[]) | Trả về {'count': 0}, không gọi send_draft | Đúng như kết quả mong đợi | **Pass** |
 | `V2-170-BB-02` | Phân hoạch | mail_pks: P2; progress: P2; requestor: P2 | Có 2 mail DRAFT (pk 1, 2) | send_outbox_mails(event=ev, mail_pks=[1, 2], requestor=user, progress=cb) | Gọi send_draft 2 lần với requestor=user, gọi cb(1, 2) và cb(2, 2), trả về {'count': 2} | Đúng như kết quả mong đợi | **Pass** |

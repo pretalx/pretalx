@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-display_settings['texts']['agenda_session_below'],datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: chuỗi khác rỗng -> rich_text(text),P2: thiếu khóa 'texts' hoặc 'agenda_session_below'; P3: chuỗi rỗng; P4: texts=None,"độ dài: 0, 1, nom"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Display_settings['texts']['agenda_session_below'],datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"độ dài: 0, 1, nom"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Display_settings['texts']['agenda_session_below'],P1: chuỗi khác rỗng -> rich_text(text),P2: thiếu khóa 'texts' hoặc 'agenda_session_below'; P3: chuỗi rỗng; P4: texts=None
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U360-BB-01,Phân hoạch,display_settings['texts']['agenda_session_below']: P1,event.display_settings={'texts':{'agenda_session_below':'**Hi**'}},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về HTML rich_text chứa '<strong>Hi</strong>',Đúng như kết quả mong đợi,Pass
 U360-BB-02,Phân hoạch,display_settings['texts']['agenda_session_below']: P2,display_settings={},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về '',Đúng như kết quả mong đợi,Pass
 U360-BB-03,Phân hoạch,display_settings['texts']['agenda_session_below']: P3,texts={'agenda_session_below':''},"add_html_below_session_pages(sender=event, request=req, submission=s)",Trả về '',Đúng như kết quả mong đợi,Pass

@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: user đã lưu (pk) chỉ là reviewer; P2: user đã lưu không phải 'chỉ reviewer' (orga/reviewer kiêm can_change_submissions),P3: None; P4: user chưa lưu (pk=None),không có biên số – chỉ phân hoạch
-quyền xem speaker,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có orga_list hoặc reviewer_list_speakerprofile; P2: không,-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+User,P1: user đã lưu (pk) chỉ là reviewer; P2: user đã lưu không phải 'chỉ reviewer' (orga/reviewer kiêm can_change_submissions),P3: None; P4: user chưa lưu (pk=None)
+Quyền xem speaker,P1: có orga_list hoặc reviewer_list_speakerprofile; P2: không,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U246-BB-01,Phân hoạch,user: P1; quyền xem speaker: P1,"user chỉ thuộc team reviewer giới hạn Track1, có person.reviewer_list_speakerprofile","SubmissionTable.get_filter_options(event, user)",options['limit_tracks']==user.get_reviewer_tracks(event) (chứa Track1); options['can_view_speakers'] True; giữ các khóa từ super(),Đúng như kết quả mong đợi,Pass
 U246-BB-02,Phân hoạch,user: P2; quyền xem speaker: P2,"user thuộc team reviewer + can_change_submissions, không có quyền xem speaker","get_filter_options(event, user)",'limit_tracks' không có trong options; options['can_view_speakers'] False,Đúng như kết quả mong đợi,Pass
 U246-BB-03,Phân hoạch,user: P3,-,"get_filter_options(event, None)",options['can_view_speakers'] False; không có 'limit_tracks',Đúng như kết quả mong đợi,Pass

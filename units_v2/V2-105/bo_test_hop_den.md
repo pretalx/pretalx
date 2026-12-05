@@ -1,38 +1,35 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-105 (`get_language_scores`)
+# Kiểm thử Hộp đen hợp nhất — V2-105 (`get_language_scores`)
 
 - **File nguồn:** `src/pretalx/common/management/commands/update_translation_percentages.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_105_get_language_scores.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_105_get_language_scores.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `settings.LANGUAGES_INFORMATION` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số ngôn ngữ: 0 (biên), 1, 2 (cận biên).
-  - `po.translated_entries() so với pot_ids` — Kiểu/bước: `collection / int (ε = 1 phần tử)`, `nom`: `kích thước giữa miền hợp lệ`, Biên & cận biên: số mục khớp: 0, 1, total.
-  - `pot (total = len(pot_ids))` — Kiểu/bước: `str / độ dài (ε = 1 ký tự)`, `nom`: `chuỗi hợp lệ giữa miền`, Biên & cận biên: total = 0 (biên lỗi), total = 1 (cận biên hợp lệ).
-  - ``po.translated_entries()` so với `pot_ids`` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số mục khớp: 0, 1, `total`.
-  - ``pot` (`total = len(pot_ids)`)` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: `total = 0` (biên lỗi), `total = 1` (cận biên hợp lệ).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `gettext_module.find(...) (mo_path)`, ``gettext_module.find(...)` (`mo_path`)`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Settings.LANGUAGES_INFORMATION | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số ngôn ngữ: 0 (biên), 1, 2 (cận biên) |
+| Po.translated_entries() so với pot_ids | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số mục khớp: 0, 1, total |
+| Pot (total = len(pot_ids)) | Độ dài chuỗi (bước nhảy 1 ký tự) | chuỗi hợp lệ giữa miền | total = 0 (biên lỗi), total = 1 (cận biên hợp lệ) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `settings.LANGUAGES_INFORMATION` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: rỗng {}; P2: chứa "en"; P3: chứa mã ngôn ngữ khác "en" | — | số ngôn ngữ: 0 (biên), 1, 2 (cận biên) |
-| `gettext_module.find(...) (mo_path)` | domain / object (phân hoạch) | giá trị hợp lệ mặc định (xem Precondition) | P1: None (không có .mo); P2: có đường dẫn .mo | — | không có biên |
-| `po.translated_entries() so với pot_ids` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: không có mục nào khớp pot_ids (0%); P2: khớp một phần (gồm cả entry thừa ngoài pot_ids); P3: khớp toàn bộ (100%) | — | số mục khớp: 0, 1, total |
-| `pot (total = len(pot_ids))` | str / độ dài (ε = 1 ký tự) | chuỗi hợp lệ giữa miền | P1: total > 0 | P2: total == 0 (với ngôn ngữ có .mo → ZeroDivisionError) | total = 0 (biên lỗi), total = 1 (cận biên hợp lệ) |
-| ``po.translated_entries()` so với `pot_ids`` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | - | - | số mục khớp: 0, 1, `total` |
-| ``pot` (`total = len(pot_ids)`)` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | - | - | `total = 0` (biên lỗi), `total = 1` (cận biên hợp lệ) |
-| ``gettext_module.find(...)` (`mo_path`)` | int / miền có thứ tự | Norm (mặc định hợp lệ) | - | - | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Gettext_module.find(...) (mo_path).
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Settings.LANGUAGES_INFORMATION | P1: rỗng {}; P2: chứa "en"; P3: chứa mã ngôn ngữ khác "en" | — |
+| Gettext_module.find(...) (mo_path) | P1: None (không có .mo); P2: có đường dẫn .mo | — |
+| Po.translated_entries() so với pot_ids | P1: không có mục nào khớp pot_ids (0%); P2: khớp một phần (gồm cả entry thừa ngoài pot_ids); P3: khớp toàn bộ (100%) | — |
+| Pot (total = len(pot_ids)) | P1: total > 0 | P2: total == 0 (với ngôn ngữ có .mo → ZeroDivisionError) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-105-BB-01` | Phân hoạch | LANGUAGES_INFORMATION: P1 ({}) | pot có 2 mục | get_language_scores() | Trả về {} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-105-BB-02` | Phân hoạch | LANGUAGES_INFORMATION: P2 ({'en': {}}) | pot có 2 mục | get_language_scores() | Trả về {'en': 100} | Đúng như kết quả mong đợi | **Pass** |

@@ -1,11 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có event,P2: None,không có biên số – chỉ phân hoạch
-field có trong self.fields,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có; P2: đã bị loại bởi ?fields/omit,-,không có biên số – chỉ phân hoạch
-cfp.request_<field> / cfp.require_<field>,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: request=False (bỏ field); P2: request=True, require=False (optional); P3: request=True, require=True (required)",-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.event,P1: có event,P2: None
+Field có trong self.fields,P1: có; P2: đã bị loại bởi ?fields/omit,—
+Cfp.request_<field> / cfp.require_<field>,"P1: request=False (bỏ field); P2: request=True, require=False (optional); P3: request=True, require=True (required)",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U179-BB-01,Phân hoạch,event: P1; field: P1; cfp: P1,"cfp.request_avatar=False, request_availabilities=False",SpeakerOrgaSerializer(context có event),'avatar' và 'availabilities' bị pop khỏi fields,Đúng như kết quả mong đợi,Pass
 U179-BB-02,Phân hoạch,event: P1; field: P1; cfp: P2,"request_avatar=True, require_avatar=False",SpeakerOrgaSerializer(context có event),"'avatar' còn trong fields, required=False",Đúng như kết quả mong đợi,Pass
 U179-BB-03,Phân hoạch,event: P1; field: P2; cfp: P3,"request_availabilities=True, require_availabilities=True; cfp.request_avatar=False","SpeakerOrgaSerializer(context có event, omit=['avatar'])",Không lỗi KeyError ('avatar' bị bỏ qua vì không có trong fields); fields['availabilities'].required=True,Đúng như kết quả mong đợi,Pass

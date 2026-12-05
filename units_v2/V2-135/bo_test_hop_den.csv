@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-request.headers.get('pretalx-version'),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: phiên bản hợp lệ ('v1', 'v2', 'v-next'); P2: vắng/rỗng (None/'' → fallback)",P3: phiên bản đã gỡ ('LEGACY') hoặc không hỗ trợ ('v99') → APIException,không có biên số – chỉ phân hoạch
-request.auth,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: None; P2: có auth với version=''/None (tự động lưu version); P3: có auth với version hợp lệ đã đặt sẵn (không lưu lại),P4: có auth với version không hỗ trợ (khi không có header) → APIException,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Request.headers.get('pretalx-version'),"P1: phiên bản hợp lệ ('v1', 'v2', 'v-next'); P2: vắng/rỗng (None/'' → fallback)",P3: phiên bản đã gỡ ('LEGACY') hoặc không hỗ trợ ('v99') → APIException
+Request.auth,P1: None; P2: có auth với version=''/None (tự động lưu version); P3: có auth với version hợp lệ đã đặt sẵn (không lưu lại),P4: có auth với version không hỗ trợ (khi không có header) → APIException
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-135-BB-01,Phân hoạch,header: P1 ('v1'); auth: P1 (None),"headers={'pretalx-version': 'v1'}, auth=None",get_api_version_from_request(request),Trả về 'v1',Đúng như kết quả mong đợi,Pass
 V2-135-BB-02,Phân hoạch,header: P2 (None); auth: P3 (version='v1'),"headers={}, auth.version='v1'",get_api_version_from_request(request),"Trả về 'v1', KHÔNG gọi auth.save()",Đúng như kết quả mong đợi,Pass
 V2-135-BB-03,Phân hoạch,header: P2 (None); auth: P1 (None),"headers={}, auth=None",get_api_version_from_request(request),Trả về CURRENT_VERSION ('v2'),Đúng như kết quả mong đợi,Pass

@@ -1,37 +1,39 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-002 (`SubmissionOrgaForm.__init__`)
+# Kiểm thử Hộp đen hợp nhất — V2-002 (`SubmissionOrgaForm.__init__`)
 
 - **File nguồn:** `src/pretalx/submission/interfaces/forms/submission.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_002_SubmissionOrgaForm___init.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_002_SubmissionOrgaForm___init.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `event.content_locales` — Kiểu/bước: `list[str] / int (ε = 1)`, `nom`: `['en', 'de', 'fr'] (len = 3)`, Biên & cận biên: 0 ([]), 1 (['en']), 2 (['en', 'de']).
-  - `event.submission_types` (khi `duration.required = False`) — Kiểu/bước: `QuerySet / int (ε = 1)`, `nom`: `3 loại bài`, Biên & cận biên: 0 loại, 1 loại, 2 loại.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `instance`, `slot wip của instance (start not null)`, `anonymise`, `instance.anonymised (khi anonymise=True)`, `event.tags`, `feature flag present_multiple_times`, `event.has_active_tracks`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Số ngôn ngữ nội dung của sự kiện | Số lượng (bước nhảy 1) | 3 ngôn ngữ (Anh, Đức, Pháp) | 0 ngôn ngữ (cận dưới), 1 ngôn ngữ (biên), 2 ngôn ngữ (cận trên) |
+| Số loại bài nộp của sự kiện (khi thời lượng không bắt buộc) | Số lượng (bước nhảy 1) | 3 loại bài | 0 loại (cận dưới), 1 loại (biên), 2 loại (cận trên) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `event.content_locales` | list[str] / int (ε = 1) | ['en', 'de', 'fr'] (len = 3) | P1: len = 1; P2: len >= 2 | len = 0 (ngoài miền chuẩn) | 0 ([]), 1 (['en']), 2 (['en', 'de']) |
-| `event.submission_types` (với `duration.required`) | QuerySet / int (ε = 1) | 3 loại bài (duration không required) | P1: 1 type; P2: >=2 type và duration không required | 0 type (ngoài miền chuẩn) | 0 loại, 1 loại, 2 loại |
-| `instance` | Submission \| None (phân hoạch) | None (bài mới) | P1: None/đang adding; P2: đã lưu, state accepted/confirmed; P3: đã lưu, state khác | - | Không có biên số – chỉ phân hoạch |
-| `slot wip của instance (start not null)` | object / bool (phân hoạch) | không có slot | P1: có; P2: không | - | Không có biên số – chỉ phân hoạch |
-| `anonymise` | bool (không có cận biên) | False | P1: False; P2: True | - | Không có biên số – chỉ phân hoạch |
-| `instance.anonymised` (khi `anonymise=True`) | dict \| None (phân hoạch) | None | P1: có dữ liệu; P2: None/{} | - | Không có biên số – chỉ phân hoạch |
-| `event.tags` | QuerySet (phân hoạch) | rỗng | P1: có; P2: không | - | Không có biên số – chỉ phân hoạch |
-| `feature flag present_multiple_times` | bool (không có cận biên) | False (tắt) | P1: bật; P2: tắt | - | Không có biên số – chỉ phân hoạch |
-| `event.has_active_tracks` | bool (không có cận biên) | False (tắt) | P1: True; P2: False | - | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái bài nộp truyền vào, Lịch chiếu nháp của bài nộp, Chế độ ẩn danh, Dữ liệu ẩn danh đi kèm (khi bật chế độ ẩn danh), Nhãn (tag) của sự kiện, Tính năng trình bày nhiều lần, Chủ đề (track) đang hoạt động của sự kiện.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Số ngôn ngữ nội dung của sự kiện | P1: Đúng 1 ngôn ngữ; P2: Từ 2 ngôn ngữ trở lên | I1: 0 ngôn ngữ (danh sách rỗng) |
+| Số loại bài nộp của sự kiện (khi thời lượng không bắt buộc) | P1: Đúng 1 loại bài; P2: Từ 2 loại bài trở lên | I1: 0 loại bài (danh sách rỗng) |
+| Trạng thái bài nộp truyền vào | P1: Bài mới; P2: Đã duyệt / đã xác nhận; P3: Đã lưu ở trạng thái khác | — |
+| Lịch chiếu nháp của bài nộp | P1: Có lịch chiếu (đã có giờ bắt đầu); P2: Không có lịch | — |
+| Chế độ ẩn danh | P1: Tắt; P2: Bật | — |
+| Dữ liệu ẩn danh đi kèm (khi bật chế độ ẩn danh) | P1: Có dữ liệu ẩn danh; P2: Trống / không có | — |
+| Nhãn (tag) của sự kiện | P1: Có ít nhất 1 nhãn; P2: Không có nhãn nào | — |
+| Tính năng trình bày nhiều lần | P1: Bật; P2: Tắt | — |
+| Chủ đề (track) đang hoạt động của sự kiện | P1: Có chủ đề hoạt động; P2: Không có | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (13 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U003-BB-01` | Phân hoạch | instance: P1; anonymise: P1; event.tags: P2; present_multiple_times: P2; has_active_tracks: P2; content_locales: P1; submission_types: P2 | event có 2 type, duration không required, không tag, không track active, 1 content locale, flag present_multiple_times tắt | SubmissionOrgaForm(event) | Có field 'state' (không có choice 'draft', initial='submitted'); có room/start/end; không có tags, track, content_locale, slot_count; help_text duration có thêm duration_help | Đúng như kết quả mong đợi | **Pass** |
 | `U003-BB-02` | Phân hoạch | instance: P2; slot wip: P1; event.tags: P1; present_multiple_times: P1; has_active_tracks: P1; content_locales: P2; submission_types: P1 | instance accepted có slot wip room R1 start 10:00 end 10:30; event có tag T1, track active T1, content_locales ['en','de'], 1 type, flag present_multiple_times bật | SubmissionOrgaForm(event, instance=inst) | Không có 'state'; room.initial=R1, start/end initial = local_start/local_end; tags queryset={T1} required=False; có 'slot_count'; track queryset={T1}; content_locale.choices = named_content_locales; help_text duration không thêm duration_help | Đúng như kết quả mong đợi | **Pass** |

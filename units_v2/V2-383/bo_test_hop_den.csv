@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng đề xuất hợp lệ,-,không có biên số – chỉ phân hoạch
-user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: người dùng hợp lệ,-,không có biên số – chỉ phân hoạch
-đăng ký đã xác nhận của user cho submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: không tồn tại (None); P2: tồn tại (signup hợp lệ),-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Submission,P1: đối tượng đề xuất hợp lệ,—
+User,P1: người dùng hợp lệ,—
+Đăng ký đã xác nhận của user cho submission,P1: không tồn tại (None); P2: tồn tại (signup hợp lệ),—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-383-BB-01,Phân hoạch,submission: P1; user: P1; đăng ký: P1,"_lock_submission trả locked; get_confirmed_signup_for_user(locked, user) trả None","cancel_signup(submission, user=user)",Trả về None,Đúng như kết quả mong đợi,Pass
 V2-383-BB-02,Phân hoạch,submission: P1; user: P1; đăng ký: P2,"_lock_submission trả locked; get_confirmed_signup_for_user(locked, user) trả signup","cancel_signup(submission, user=user)","signup.state == AttendeeSignupStates.CANCELED, gọi signup.save(update_fields=[""state""]), gọi signup.log_action("".cancel"", person=user), trả về signup",Đúng như kết quả mong đợi,Pass

@@ -1,13 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-run1 & (start2 or end2),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: True → '├',-,Không có biên số – chỉ phân hoạch
-run2 & (start1 or end1),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: True → '┤',-,Không có biên số – chỉ phân hoạch
-any(start/end),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: có ít nhất 1 start/end → get_separator(end2,start2,start1,end1)",-,"số cờ True: 1, 2, 3, 4"
-run1 or run2 (không start/end),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: True → UD '│',-,Không có biên số – chỉ phân hoạch
-không gì cả,str / độ dài (int),Norm (mặc định hợp lệ),P1: fill_char ('-' hoặc ' '),-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Any(start/end),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"số cờ True: 1, 2, 3, 4"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Run1 & (start2 or end2),P1: True → '├',—
+Run2 & (start1 or end1),P1: True → '┤',—
+Any(start/end),"P1: có ít nhất 1 start/end → get_separator(end2,start2,start1,end1)",—
+Run1 or run2 (không start/end),P1: True → UD '│',—
+Không gì cả,P1: fill_char ('-' hoặc ' '),—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U101-BB-01,Phân hoạch,run1 & (start2 or end2): P1,-,"start2=talk, run1=talk, các tham số khác None, fill_char='-'",Trả về ['├'],Đúng như kết quả mong đợi,Pass
 U101-BB-02,Phân hoạch,run2 & (start1 or end1): P1,-,"end1=talk, run2=talk, các tham số khác None, fill_char='-'",Trả về ['┤'],Đúng như kết quả mong đợi,Pass
 U101-BB-03,Phân hoạch,any(start/end): P1,-,"start2=talk, start1=talk, run1=run2=None, end1=end2=None, fill_char='-'","Trả về ['┬'] (get_separator(False,True,True,False))",Đúng như kết quả mong đợi,Pass

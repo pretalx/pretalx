@@ -1,11 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-model,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: 'Submission' (gọi select_related('event')); P2: 'Answer' (gọi select_related 4 quan hệ); P3: 'Event' hoặc 'Profilepicture' (không gọi select_related),"P4: tên model không hợp lệ (vd 'Unknown', 'ProfilePicture') → trả về None",không có biên số – chỉ phân hoạch
-pk,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: tìm thấy bản ghi (queryset.first() != None),P2: không tìm thấy bản ghi (queryset.first() == None) → trả về None,không có biên số – chỉ phân hoạch
-field,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: thuộc tính tồn tại và truthy → trả về giá trị; P2: thuộc tính không tồn tại hoặc falsy ('', None) → trả về None",-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Model,P1: 'Submission' (gọi select_related('event')); P2: 'Answer' (gọi select_related 4 quan hệ); P3: 'Event' hoặc 'Profilepicture' (không gọi select_related),"P4: tên model không hợp lệ (vd 'Unknown', 'ProfilePicture') → trả về None"
+Pk,P1: tìm thấy bản ghi (queryset.first() != None),P2: không tìm thấy bản ghi (queryset.first() == None) → trả về None
+Field,"P1: thuộc tính tồn tại và truthy → trả về giá trị; P2: thuộc tính không tồn tại hoặc falsy ('', None) → trả về None",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-073-BB-01,Phân hoạch,model: P4 (không hợp lệ),-,"model='Unknown', pk=1, field='image'",Trả về None,Đúng như kết quả mong đợi,Pass
 V2-073-BB-02,Phân hoạch,model: P1 ('Submission'); pk: P1; field: P1,"Submission(pk=1, image='sub.png') tồn tại","model='Submission', pk=1, field='image'","Gọi select_related('event'), trả về 'sub.png'",Đúng như kết quả mong đợi,Pass
 V2-073-BB-03,Phân hoạch,model: P2 ('Answer'); pk: P1; field: P1,"Answer(pk=2, answer_file='ans.png') tồn tại","model='Answer', pk=2, field='answer_file'","Gọi select_related('question__event', 'submission', 'speaker', 'review'), trả về 'ans.png'",Đúng như kết quả mong đợi,Pass

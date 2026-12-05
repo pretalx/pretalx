@@ -1,8 +1,12 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-event.get_feature_flag('attendee_signup'),datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,P1: True -> không thêm exclude; P2: False -> thêm 'attendee_signup_required',-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Event.get_feature_flag('attendee_signup'),P1: True -> không thêm exclude; P2: False -> thêm 'attendee_signup_required',—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U363-BB-01,Phân hoạch,event.get_feature_flag('attendee_signup'): P1,event feature_flags attendee_signup=True; trước đó đã tạo 1 TrackTable với flag False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' không có trong table.exclude (Meta.exclude của lớp không bị mutate); table.exclude là list,Đúng như kết quả mong đợi,Pass
 U363-BB-02,Phân hoạch,event.get_feature_flag('attendee_signup'): P2,attendee_signup=False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' có trong table.exclude,Đúng như kết quả mong đợi,Pass

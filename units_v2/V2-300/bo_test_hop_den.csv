@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self._speaker,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng speaker khác None → ưu tiên dùng _speaker; P2: None → tra cứu theo event hoặc fallback self.user,không có,không có biên số – chỉ phân hoạch
-event,domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: None (mặc định) → không tra cứu speaker theo event; P2: đối tượng Event khác None → gọi self.user.get_speaker(event,create=False) khi _speaker is None,không có
-allow_empty,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: False (mặc định); P2: True (truyền nguyên vẹn vào get_display_name),không có,không có biên (bool)
-"self.user.get_speaker(event, create=False)",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: trả về speaker khác None; P2: trả về None → fallback self.user,không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Event,Trạng thái / đối tượng (không có biên số),mức bình thường (xem điều kiện nền),không có
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self._speaker,P1: đối tượng speaker khác None → ưu tiên dùng _speaker; P2: None → tra cứu theo event hoặc fallback self.user,không có
+Event,P1: None (mặc định) → không tra cứu speaker theo event; P2: đối tượng Event khác None → gọi self.user.get_speaker(event,create=False) khi _speaker is None
+Allow_empty,P1: False (mặc định); P2: True (truyền nguyên vẹn vào get_display_name),không có
+"Self.user.get_speaker(event, create=False)",P1: trả về speaker khác None; P2: trả về None → fallback self.user,không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-300-BB-01,Phân hoạch,self._speaker: P1; event: P1; allow_empty: P1,"self._speaker có tên ""Speaker A"", self.user có tên ""User A""","get_display_name(event=None, allow_empty=False)","Trả về ""Speaker A"", không gọi self.user.get_speaker",Đúng như kết quả mong đợi,Pass
 V2-300-BB-02,Phân hoạch,self._speaker: P1; event: P2; allow_empty: P2,"self._speaker có sẵn, event khác None","get_display_name(event=event, allow_empty=True)","Trả về tên từ self._speaker.get_display_name(allow_empty=True), không gọi self.user.get_speaker",Đúng như kết quả mong đợi,Pass
 V2-300-BB-03,Phân hoạch,self._speaker: P2; event: P2; get_speaker: P1; allow_empty: P1,"self._speaker=None, user.get_speaker(event, create=False) trả về speaker ""Event Speaker""","get_display_name(event=event, allow_empty=False)","Gọi get_speaker(event, create=False) và trả về ""Event Speaker""",Đúng như kết quả mong đợi,Pass

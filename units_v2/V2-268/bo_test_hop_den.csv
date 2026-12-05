@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-field,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: forms.ChoiceField (hoặc lớp con không phải ModelChoiceField, VD MultipleChoiceField) → dict(field.choices); P2: forms.ModelChoiceField (hoặc ModelMultipleChoiceField) → {}; P3: đối tượng không phải forms.ChoiceField (VD forms.CharField, None) → {}",không có,"`len(field.choices)` trên `ChoiceField`: 0 (biên dưới), 1 (cận biên dưới)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Field,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(field.choices)` trên `ChoiceField`: 0 (biên dưới), 1 (cận biên dưới)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Field,"P1: forms.ChoiceField (hoặc lớp con không phải ModelChoiceField, VD MultipleChoiceField) → dict(field.choices); P2: forms.ModelChoiceField (hoặc ModelMultipleChoiceField) → {}; P3: đối tượng không phải forms.ChoiceField (VD forms.CharField, None) → {}",không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-268-BB-01,Phân hoạch,field: P1 (ChoiceField),Không,"form_field_choices(forms.ChoiceField(choices=[(""a"", ""Alpha""), (""b"", ""Beta"")]))","{""a"": ""Alpha"", ""b"": ""Beta""}",Đúng như kết quả mong đợi,Pass
 V2-268-BB-02,Phân hoạch,field: P1 (MultipleChoiceField),Không,"form_field_choices(forms.MultipleChoiceField(choices=[(""x"", ""X"")]))","{""x"": ""X""}",Đúng như kết quả mong đợi,Pass
 V2-268-BB-03,Phân hoạch,field: P2 (ModelChoiceField),Không,form_field_choices(forms.ModelChoiceField(queryset=None)),{},Đúng như kết quả mong đợi,Pass

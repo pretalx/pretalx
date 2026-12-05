@@ -1,30 +1,31 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-147 (`GroupedSelectMultiple.optgroups`)
+# Kiểm thử Hộp đen hợp nhất — V2-147 (`GroupedSelectMultiple.optgroups`)
 
 - **File nguồn:** `src/pretalx/common/forms/widgets.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_147_GroupedSelectMultiple_optgroups.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_147_GroupedSelectMultiple_optgroups.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `self.choices` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số phần tử `len(choices)` = 0 (biên dưới), 1, 2.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `value & self.allow_multiple_selected`, ``value` & `self.allow_multiple_selected``.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Self.choices | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số phần tử `len(choices)` = 0 (biên dưới), 1, 2 |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `self.choices` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: rỗng [] → trả về []; P2: có choice_value=None → option_value="", group=None; P3: choice_value không có .instance → group=None; P4: choice_value có .instance và group_by trả về cùng nhóm / khác nhóm / None | — | số phần tử `len(choices)` = 0 (biên dưới), 1, 2 |
-| `value & self.allow_multiple_selected` | domain / object (phân hoạch) | giá trị hợp lệ mặc định (xem Precondition) | P1: không có mục nào khớp value → mọi selected=False; P2: nhiều mục khớp, allow_multiple_selected=True → tất cả khớp có selected=True; P3: nhiều mục khớp, allow_multiple_selected=False → chỉ mục khớp đầu tiên có selected=True | — | kiểu bool – không có biên |
-| ``value` & `self.allow_multiple_selected`` | bool | Norm (mặc định hợp lệ) | - | - | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Value & self.allow_multiple_selected.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Self.choices | P1: rỗng [] → trả về []; P2: có choice_value=None → option_value="", group=None; P3: choice_value không có .instance → group=None; P4: choice_value có .instance và group_by trả về cùng nhóm / khác nhóm / None | — |
+| Value & self.allow_multiple_selected | P1: không có mục nào khớp value → mọi selected=False; P2: nhiều mục khớp, allow_multiple_selected=True → tất cả khớp có selected=True; P3: nhiều mục khớp, allow_multiple_selected=False → chỉ mục khớp đầu tiên có selected=True | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-147-BB-01` | Phân hoạch | choices: P1 (rỗng) | self.choices = [] | optgroups("tracks", []) | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
 | `V2-147-BB-02` | Phân hoạch | choices: P2 (choice_value=None), P3 (không có .instance) | choices=[(None, "---"), ("1", "Plain")], value=[""] | optgroups("tracks", [""]) | 1 nhóm (None, [opt0, opt1], 0): opt0 có value="", selected=True, subindex=0; opt1 có value="1", selected=False, subindex=1 | Đúng như kết quả mong đợi | **Pass** |

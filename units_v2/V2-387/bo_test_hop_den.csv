@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-update_fields,date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,"P1: None; P2: iterable không chứa ""answer_file"" (vd. [""answer""], []); P3: iterable chứa ""answer_file"" (vd. [""answer_file""], (""answer_file"", ""question""))",-,không có biên số – chỉ phân hoạch
-self.answer_file.name,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,"P1: chuỗi tên tệp hợp lệ (vd. ""uploads/slides.pdf"")",-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Update_fields,"P1: None; P2: iterable không chứa ""answer_file"" (vd. [""answer""], []); P3: iterable chứa ""answer_file"" (vd. [""answer_file""], (""answer_file"", ""question""))",—
+Self.answer_file.name,"P1: chuỗi tên tệp hợp lệ (vd. ""uploads/slides.pdf"")",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-387-BB-01,Phân hoạch,update_fields: P1,"self.answer=""old"", super().save được stub",save(update_fields=None),"self.answer giữ nguyên ""old"", gọi super().save(update_fields=None) và trả về kết quả của super().save",Đúng như kết quả mong đợi,Pass
 V2-387-BB-02,Phân hoạch,update_fields: P2,"self.answer=""old"", super().save được stub","save(update_fields=[""question""])","self.answer giữ nguyên ""old"", gọi super().save(update_fields=[""question""])",Đúng như kết quả mong đợi,Pass
 V2-387-BB-03,Phân hoạch,update_fields: P3; self.answer_file.name: P1,"self.answer=""old"", self.answer_file.name=""uploads/slides.pdf"", super().save được stub","save(update_fields=[""answer_file""])","self.answer == ""file://uploads/slides.pdf"", gọi super().save(update_fields={""answer_file"", ""answer""})",Đúng như kết quả mong đợi,Pass

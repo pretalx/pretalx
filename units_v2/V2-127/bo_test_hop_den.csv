@@ -1,11 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-event.is_public,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True; P2: False → trả về False,—,không có biên số – chỉ phân hoạch
-event.get_feature_flag('show_featured'),datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,P1: 'never' → False; P2: 'always' → True (khi is_public=True); P3: giá trị khác (vd 'pre_schedule') → phụ thuộc is_agenda_visible và current_schedule,—,không có biên số – chỉ phân hoạch
-is_agenda_visible(user,datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,event) & event.current_schedule,P1: is_agenda_visible=False → True; P2: is_agenda_visible=True và current_schedule=None → True; P3: is_agenda_visible=True và current_schedule truthy → False,—
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Event.is_public,P1: True; P2: False → trả về False,—
+Event.get_feature_flag('show_featured'),P1: 'never' → False; P2: 'always' → True (khi is_public=True); P3: giá trị khác (vd 'pre_schedule') → phụ thuộc is_agenda_visible và current_schedule,—
+Is_agenda_visible(user,event) & event.current_schedule,P1: is_agenda_visible=False → True; P2: is_agenda_visible=True và current_schedule=None → True; P3: is_agenda_visible=True và current_schedule truthy → False
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-127-BB-01,Phân hoạch,is_public: P2; show_featured: P2,"event.is_public=False, show_featured='always'","are_featured_submissions_visible(user, event)",False,Đúng như kết quả mong đợi,Pass
 V2-127-BB-02,Phân hoạch,is_public: P1; show_featured: P1,"event.is_public=True, show_featured='never'","are_featured_submissions_visible(user, event)",False,Đúng như kết quả mong đợi,Pass
 V2-127-BB-03,Phân hoạch,is_public: P1; show_featured: P2,"event.is_public=True, show_featured='always'","are_featured_submissions_visible(user, event)",True,Đúng như kết quả mong đợi,Pass

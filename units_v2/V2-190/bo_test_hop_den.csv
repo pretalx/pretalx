@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-email,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: chưa tồn tại trong tập người dùng còn lại (không phân biệt hoa/thường) → không lỗi,"P2: đã tồn tại trong tập người dùng còn lại (khớp chính xác hoặc khác hoa/thường) → ValidationError cho trường ""email""",không có biên số – chỉ phân hoạch
-exclude_user,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: None (mặc định) → kiểm tra toàn bộ User; P2: đối tượng có pk → loại trừ bản ghi pk=exclude_user.pk,không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Email,P1: chưa tồn tại trong tập người dùng còn lại (không phân biệt hoa/thường) → không lỗi,"P2: đã tồn tại trong tập người dùng còn lại (khớp chính xác hoặc khác hoa/thường) → ValidationError cho trường ""email"""
+Exclude_user,P1: None (mặc định) → kiểm tra toàn bộ User; P2: đối tượng có pk → loại trừ bản ghi pk=exclude_user.pk,không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-190-BB-01,Phân hoạch,email: P1; exclude_user: P1,"DB giả có [User(pk=1, email=""alice@example.com"")]","validate_email_unique(""bob@example.com"")",Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass
 V2-190-BB-02,Phân hoạch,email: P2 (khớp chính xác); exclude_user: P1,"DB giả có [User(pk=1, email=""alice@example.com"")]","validate_email_unique(""alice@example.com"")","Ném ValidationError với khóa ""email""",Đúng như kết quả mong đợi,Pass
 V2-190-BB-03,Phân hoạch,email: P2 (khác hoa/thường); exclude_user: P1,"DB giả có [User(pk=1, email=""alice@example.com"")]","validate_email_unique(""ALICE@EXAMPLE.COM"")","Ném ValidationError với khóa ""email""",Đúng như kết quả mong đợi,Pass

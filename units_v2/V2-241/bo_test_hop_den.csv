@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng truthy; P2: None,không có,không có biên số – kiểm tra truthy/None
-instance,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng truthy; P2: None,không có,không có biên số – kiểm tra truthy/None
-kwargs['initial'],collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: không truyền (tự serialize nếu đủ event & instance); P2: có truyền sẵn (giữ nguyên),không có,không có biên số – chỉ phân hoạch
-kwargs['help_text'],collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: không truyền (mặc định default_help_text); P2: truyền chuỗi tùy chỉnh (giữ nguyên),không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Event,P1: đối tượng truthy; P2: None,không có
+Instance,P1: đối tượng truthy; P2: None,không có
+Tham số bổ sung['initial'],P1: không truyền (tự serialize nếu đủ event & instance); P2: có truyền sẵn (giữ nguyên),không có
+Tham số bổ sung['help_text'],P1: không truyền (mặc định default_help_text); P2: truyền chuỗi tùy chỉnh (giữ nguyên),không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-241-BB-01,Phân hoạch,event: P1; instance: P1; initial: P1; help_text: P1,"_serialize trả về '{""availabilities"": []}'","AvailabilitiesField(event=ev, instance=inst, resolution='15m')","Gọi _serialize(ev, inst) gán vào initial, help_text == default_help_text, added_help_text == default_help_text, lưu event/instance/resolution",Đúng như kết quả mong đợi,Pass
 V2-241-BB-02,Phân hoạch,event: P1; instance: P1; initial: P2; help_text: P2,"Truyền sẵn initial='custom', help_text='My help'","AvailabilitiesField(event=ev, instance=inst, initial='custom', help_text='My help')","Không gọi _serialize, giữ initial == 'custom' và help_text == 'My help'",Đúng như kết quả mong đợi,Pass
 V2-241-BB-03,Phân hoạch,event: P2 (None); instance: P1; initial: P1,event=None,"AvailabilitiesField(event=None, instance=inst)","Không gọi _serialize, initial là None",Đúng như kết quả mong đợi,Pass

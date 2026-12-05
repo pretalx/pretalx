@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-plain,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: kiểu str (chuỗi thường hoặc chuỗi rỗng),"P2: không phải str (ví dụ int, None, bytes) → TypeError",không có biên số – chỉ phân hoạch
-html,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: kiểu str (chuỗi thường hoặc chuỗi rỗng),"P2: không phải str (ví dụ None, int, bytes) → TypeError",không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Plain,P1: kiểu str (chuỗi thường hoặc chuỗi rỗng),"P2: không phải str (ví dụ int, None, bytes) → TypeError"
+Html,P1: kiểu str (chuỗi thường hoặc chuỗi rỗng),"P2: không phải str (ví dụ None, int, bytes) → TypeError"
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-269-BB-01,Phân hoạch,plain: P1; html: P1,Không,"EmailAlternativeString(""Hello"", ""<p>Hello</p>"")","Khởi tạo thành công, obj.plain == ""Hello"" và obj.html == ""<p>Hello</p>""",Đúng như kết quả mong đợi,Pass
 V2-269-BB-02,Phân hoạch,plain: P1 (rỗng); html: P1 (rỗng),Không,"EmailAlternativeString("""", """")","Khởi tạo thành công, obj.plain == """" và obj.html == """"",Đúng như kết quả mong đợi,Pass
 V2-269-BB-03,Phân hoạch,plain: P2; html: P1,Không,"EmailAlternativeString(123, ""<p>Hi</p>"")","Ném TypeError với thông báo chứa plain='int', html='str'",Đúng như kết quả mong đợi,Pass

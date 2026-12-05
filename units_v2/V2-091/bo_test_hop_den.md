@@ -1,32 +1,34 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-091 (`User.get_speaker`)
+# Kiểm thử Hộp đen hợp nhất — V2-091 (`User.get_speaker`)
 
 - **File nguồn:** `src/pretalx/person/models/user.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_091_User_get_speaker.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_091_User_get_speaker.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `self._speakers` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: `len(self._speakers)`: `0` (Cận biên `1-1`), `1` (Biên), `2` (Cận biên `1+1`).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `self.speaker_cache`, `self.profiles`, `create`, `origin`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Self._speakers | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(self._speakers)`: `0` (Cận biên `1-1`), `1` (Biên), `2` (Cận biên `1+1`) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `self.speaker_cache` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: chứa event.pk (cache hit); P2: không chứa event.pk (cache miss) | — | Không có biên số – chỉ phân hoạch |
-| `self._speakers` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: không có thuộc tính _speakers; P2: có _speakers gồm 1 phần tử với event_id == event.pk; P3: có _speakers gồm 1 phần tử với event_id != event.pk; P4: có _speakers với độ dài != 1 (0 hoặc ≥2) | — | `len(self._speakers)`: `0` (Cận biên `1-1`), `1` (Biên), `2` (Cận biên `1+1`) |
-| `self.profiles` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: tồn tại hồ sơ cho event; P2: không tồn tại (ObjectDoesNotExist) | — | Không có biên số – chỉ phân hoạch |
-| `create` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: True (tạo mới khi thiếu); P2: False (trả về None khi thiếu) | — | Không có biên số – chỉ phân hoạch |
-| `origin` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: mặc định SpeakerProfileOrigin.CFP; P2: giá trị SpeakerProfileOrigin khác | — | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.speaker_cache, Self.profiles, Create, Origin.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Self.speaker_cache | P1: chứa event.pk (cache hit); P2: không chứa event.pk (cache miss) | — |
+| Self._speakers | P1: không có thuộc tính _speakers; P2: có _speakers gồm 1 phần tử với event_id == event.pk; P3: có _speakers gồm 1 phần tử với event_id != event.pk; P4: có _speakers với độ dài != 1 (0 hoặc ≥2) | — |
+| Self.profiles | P1: tồn tại hồ sơ cho event; P2: không tồn tại (ObjectDoesNotExist) | — |
+| Create | P1: True (tạo mới khi thiếu); P2: False (trả về None khi thiếu) | — |
+| Origin | P1: mặc định SpeakerProfileOrigin.CFP; P2: giá trị SpeakerProfileOrigin khác | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-091-BB-01` | Phân hoạch | speaker_cache: P1 | self.speaker_cache={10: cached_spk} | User.get_speaker(self, event(pk=10)) | Trả về cached_spk, không truy vấn self.profiles | Đúng như kết quả mong đợi | **Pass** |
 | `V2-091-BB-02` | Phân hoạch | speaker_cache: P2; _speakers: P2 (len=1, khớp event_id) | self._speakers=[spk(event_id=10)], speaker_cache={} | User.get_speaker(self, event(pk=10)) | Lưu vào speaker_cache[10] và trả về spk, không truy vấn self.profiles | Đúng như kết quả mong đợi | **Pass** |

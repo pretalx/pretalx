@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.submissions,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng ([]) → không tạo field nào; P2: không rỗng (≥ 1 submission) → tạo 1 MultipleChoiceField cho mỗi submission,không có,"số lượng phần tử `len(self.submissions)`: 0 (biên 0 lần lặp), 1 (cận biên 1 lần lặp), 2 (cận biên nhiều lần lặp)"
-"self.review_mapping[""submission_to_assigned_reviewers""]",int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có khóa submission.id → field.initial lấy danh sách đã phân công; P2: không có khóa submission.id → field.initial == [],không có,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self.submissions,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số lượng phần tử `len(self.submissions)`: 0 (biên 0 lần lặp), 1 (cận biên 1 lần lặp), 2 (cận biên nhiều lần lặp)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.submissions,P1: rỗng ([]) → không tạo field nào; P2: không rỗng (≥ 1 submission) → tạo 1 MultipleChoiceField cho mỗi submission,không có
+"Self.review_mapping[""submission_to_assigned_reviewers""]",P1: có khóa submission.id → field.initial lấy danh sách đã phân công; P2: không có khóa submission.id → field.initial == [],không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-308-BB-01,Phân hoạch,self.submissions: P1 ([]),"submissions=[], review_mapping={""submission_to_assigned_reviewers"": {}}",ReviewerForProposalForm.__init__(form),form._review_choices_by_track == {} và form.fields == {},Đúng như kết quả mong đợi,Pass
 V2-308-BB-02,Phân hoạch,self.submissions: P2; review_mapping: P1 (có khóa),"submissions=[S1(id=10, code=""SUB1"", title=""Talk 1"", track=""T1"")], review_mapping có 10: [101, 102]",ReviewerForProposalForm.__init__(form),"form.fields[""SUB1""] là MultipleChoiceField có initial=[101, 102], label=""Talk 1"", required=False, widget là EnhancedSelectMultiple, choices đúng theo track ""T1""",Đúng như kết quả mong đợi,Pass
 V2-308-BB-03,Phân hoạch,self.submissions: P2; review_mapping: P2 (không có khóa),"submissions=[S2(id=20, code=""SUB2"", title=""Talk 2"", track=""T2"")], review_mapping không có khóa 20",ReviewerForProposalForm.__init__(form),"form.fields[""SUB2""] có initial == [], label=""Talk 2"", required=False",Đúng như kết quả mong đợi,Pass

@@ -1,29 +1,26 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-053 (`Command.handle`)
+# Kiểm thử Hộp đen hợp nhất — V2-053 (`Command.handle`)
 
 - **File nguồn:** `src/pretalx/common/management/commands/init.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_053_Command_handle.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_053_Command_handle.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh:** Không có biến mang miền biên số — chỉ kiểm thử phân hoạch lớp tương đương yếu.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `options['interactive']`, `biến môi trường (non-interactive)`, `create_organiser_with_team`.
+Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `options['interactive']` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: True → hỏi qua prompt; P2: False → đọc biến môi trường | - | không có biên số – chỉ phân hoạch |
-| `biến môi trường (non-interactive)` | str / độ dài (ε = 1 ký tự) | chuỗi hợp lệ giữa miền | P1: DJANGO_SUPERUSER_EMAIL, PRETALX_INIT_ORGANISER_NAME, PRETALX_INIT_ORGANISER_SLUG đều khác rỗng | P2: thiếu một biến; P3: biến = '' ; P4: thiếu DJANGO_SUPERUSER_PASSWORD | không có biên số – chỉ phân hoạch |
-| `create_organiser_with_team` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: thành công | P2: ValidationError (slug trùng/không hợp lệ) | không có biên số – chỉ phân hoạch |
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Options['interactive'] | P1: True → hỏi qua prompt; P2: False → đọc biến môi trường | — |
+| Biến môi trường (non-interactive) | P1: DJANGO_SUPERUSER_EMAIL, PRETALX_INIT_ORGANISER_NAME, PRETALX_INIT_ORGANISER_SLUG đều khác rỗng | P2: thiếu một biến; P3: biến = '' ; P4: thiếu DJANGO_SUPERUSER_PASSWORD |
+| Create_organiser_with_team | P1: thành công | P2: ValidationError (slug trùng/không hợp lệ) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U104-BB-01` | Phân hoạch | options['interactive']: P2; biến môi trường (non-interactive): P1; create_organiser_with_team: P1 | env đủ DJANGO_SUPERUSER_EMAIL, PRETALX_INIT_ORGANISER_NAME, PRETALX_INIT_ORGANISER_SLUG + DJANGO_SUPERUSER_PASSWORD; SITE_URL='https://pretalx.example.org' | call_command('init', '--no-input') | createsuperuser gọi với interactive=False; tạo Organiser slug theo env + team chứa user admin mới; stdout có 'Create your first event at https://pretalx.example.org/orga/event/new/' và URL team | Đúng như kết quả mong đợi | **Pass** |
 | `U104-BB-02` | Phân hoạch | options['interactive']: P1; create_organiser_with_team: P1 | mock get_nonempty trả name 'Org', slug 'org'; mock createsuperuser; chưa có organiser 'org' | call_command('init') | stdout có 'You can abort this command at any time using C-c, and it will save no data.'; tạo organiser 'org' + team; in 'Now that this is done, you can:'; không SystemExit | Đúng như kết quả mong đợi | **Pass** |

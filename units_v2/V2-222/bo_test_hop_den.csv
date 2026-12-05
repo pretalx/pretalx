@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-instance (trạng thái cho phép xoá & ràng buộc DB),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: can_delete_submission_type(instance) == True và super().perform_destroy thành công → xoá thành công,P2: can_delete_submission_type(instance) == False → ValidationError; P3: can_delete_submission_type(instance) == True nhưng super().perform_destroy ném ProtectedError → ValidationError,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Instance (trạng thái cho phép xoá & ràng buộc DB),P1: can_delete_submission_type(instance) == True và super().perform_destroy thành công → xoá thành công,P2: can_delete_submission_type(instance) == False → ValidationError; P3: can_delete_submission_type(instance) == True nhưng super().perform_destroy ném ProtectedError → ValidationError
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-222-BB-01,Phân hoạch,instance: P1,can_delete_submission_type trả về True; super().perform_destroy không lỗi,perform_destroy(instance),"Gọi super().perform_destroy(instance), trả về None",Đúng như kết quả mong đợi,Pass
 V2-222-BB-02,Phân hoạch,instance: P2,can_delete_submission_type trả về False,perform_destroy(instance),"Ném ValidationError(""This session type is in use in a proposal and cannot be deleted.""), không gọi super().perform_destroy",Đúng như kết quả mong đợi,Pass
 V2-222-BB-03,Phân hoạch,instance: P3,can_delete_submission_type trả về True; super().perform_destroy ném ProtectedError,perform_destroy(instance),"Ném ValidationError(""This session type is in use in a proposal and cannot be deleted."")",Đúng như kết quả mong đợi,Pass

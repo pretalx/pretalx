@@ -1,32 +1,34 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-101 (`AnswerSerializer.validate`)
+# Kiểm thử Hộp đen hợp nhất — V2-101 (`AnswerSerializer.validate`)
 
 - **File nguồn:** `src/pretalx/api/serializers/question.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_101_AnswerSerializer_validate.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_101_AnswerSerializer_validate.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `data['options'] – số phần tử khác nhau (len(set))` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: min=2,max=4: count 1, 2, 3, 4, 5; thêm 0.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `Input [self, data] → question (data hoặc fallback instance)`, `Input [self, data] → question.variant`, `data['answer_file'] (đuôi file)`, `Input [self, data] → question.allowed_file_types`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Data['options'] – số phần tử khác nhau (len(set)) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | min=2,max=4: count 1, 2, 3, 4, 5; thêm 0 |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `Input [self, data] → question (data hoặc fallback instance)` | date (YYYY-MM-DD) | Norm (mặc định hợp lệ) | P1: có trong data; P2: lấy từ self.instance khi partial update | - | Không có biên số – chỉ phân hoạch |
-| `Input [self, data] → question.variant` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...) | - | Không có biên số – chỉ phân hoạch |
-| `data['options'] – số phần tử khác nhau (len(set))` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: min_options<=count<=max_options; P2: min/max None (không giới hạn) | P3: count<min_options; P4: count>max_options | min=2,max=4: count 1, 2, 3, 4, 5; thêm 0 |
-| `data['answer_file'] (đuôi file)` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: không có file; P2: đuôi thuộc danh sách cho phép (không phân biệt hoa thường) | P3: đuôi không cho phép; P4: không có đuôi | Không có biên số – chỉ phân hoạch |
-| `Input [self, data] → question.allowed_file_types` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf') | P3: token lạ | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Question (data hoặc fallback instance), Question.variant, Data['answer_file'] (đuôi file), Question.allowed_file_types.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Question (data hoặc fallback instance) | P1: có trong data; P2: lấy từ self.instance khi partial update | — |
+| Question.variant | P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...) | — |
+| Data['options'] – số phần tử khác nhau (len(set)) | P1: min_options<=count<=max_options; P2: min/max None (không giới hạn) | P3: count<min_options; P4: count>max_options |
+| Data['answer_file'] (đuôi file) | P1: không có file; P2: đuôi thuộc danh sách cho phép (không phân biệt hoa thường) | P3: đuôi không cho phép; P4: không có đuôi |
+| Question.allowed_file_types | P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf') | P3: token lạ |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U112-BB-01` | Phân hoạch | question: P1; variant: P1; options: P1; file: P1; allowed: P1 | Question MULTIPLE min_options=2, max_options=4, có option o1..o5, allowed_file_types=None | data={'question': q, 'options': [o1,o2,o3]} (không có answer_file) | Trả về data không đổi | Đúng như kết quả mong đợi | **Pass** |
 | `U112-BB-02` | Phân hoạch | question: P2; variant: P2; file: P2; allowed: P2 | Answer hiện có với question FILE allowed_file_types=['image/*']; partial update | data={'answer_file': file tên 'photo.JPG'} (không có question) | Dùng instance.question; đuôi .jpg (lower) hợp lệ → trả về data | Đúng như kết quả mong đợi | **Pass** |

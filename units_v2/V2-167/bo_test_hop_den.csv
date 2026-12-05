@@ -1,12 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-event.wip_schedule.talks (số slot có start != None),datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,"P1: 0 slot (first() là None) → thoát sớm, không gọi _move_slots; P2: ≥1 slot → tính chênh lệch múi giờ",không có,"0 slot (Biên), 1 slot (Cận biên)"
-chênh lệch múi giờ (old_event.tz so với event.tz),date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,"P1: cùng offset (delta == 0) → không gọi _move_slots; P2: old_event.tz lớn hơn event.tz (delta > 0) → gọi _move_slots(event, delta, past=True); P3: old_event.tz nhỏ hơn event.tz (delta < 0) → gọi _move_slots(event, delta, past=True)",không có,"chênh lệch offset (độ phân giải phút theo _make_naive): 0 phút (Biên), +1 phút và -1 phút (Cận biên)"
-`event.wip_schedule.talks` (số slot có `start != None`),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"0 slot (Biên), 1 slot (Cận biên)"
-chênh lệch múi giờ (`old_event.tz` so với `event.tz`),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"chênh lệch offset (độ phân giải phút theo `_make_naive`): `0 phút` (Biên), `+1 phút` và `-1 phút` (Cận biên)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Event.wip_schedule.talks (số slot có start != None),Ngày giờ (bước nhảy 1 giây),mốc thời gian giữa khoảng hợp lệ,"0 slot (Biên), 1 slot (Cận biên)"
+Chênh lệch múi giờ (old_event.tz so với event.tz),Ngày (bước nhảy 1 ngày),mốc ngày giữa miền hợp lệ,"chênh lệch offset (độ phân giải phút theo _make_naive): 0 phút (Biên), +1 phút và -1 phút (Cận biên)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Event.wip_schedule.talks (số slot có start != None),"P1: 0 slot (first() là None) → thoát sớm, không gọi _move_slots; P2: ≥1 slot → tính chênh lệch múi giờ",không có
+Chênh lệch múi giờ (old_event.tz so với event.tz),"P1: cùng offset (delta == 0) → không gọi _move_slots; P2: old_event.tz lớn hơn event.tz (delta > 0) → gọi _move_slots(event, delta, past=True); P3: old_event.tz nhỏ hơn event.tz (delta < 0) → gọi _move_slots(event, delta, past=True)",không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-167-BB-01,Phân hoạch,talks: P1,Không có talk slot nào có start != None,"event(tz=UTC+2), old_event(tz=UTC)","Không gọi _move_slots, trả về None",Đúng như kết quả mong đợi,Pass
 V2-167-BB-02,Phân hoạch,talks: P2; chênh lệch tz: P1,first_slot.start = 2026-06-10 10:00:00+00:00,"event(tz=UTC+2), old_event(tz=UTC+2)","delta == 0, không gọi _move_slots, trả về None",Đúng như kết quả mong đợi,Pass
 V2-167-BB-03,Phân hoạch,talks: P2; chênh lệch tz: P2,first_slot.start = 2026-06-10 10:00:00+00:00,"event(tz=UTC), old_event(tz=UTC+2)","Gọi _move_slots(event, timedelta(hours=2), past=True)",Đúng như kết quả mong đợi,Pass

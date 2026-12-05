@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-file_field,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: truthy và có thuộc tính .url hợp lệ; P2: falsy (None, '') → trả về None; P3: truthy nhưng truy cập .url phát sinh AttributeError hoặc ValueError → trả về None",Không có,không có biên số – chỉ phân hoạch
-request,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: đối tượng HTTP request có build_absolute_uri(url) → trả về URL tuyệt đối; P2: None → trả về None,Không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+File_field,"P1: truthy và có thuộc tính .url hợp lệ; P2: falsy (None, '') → trả về None; P3: truthy nhưng truy cập .url phát sinh AttributeError hoặc ValueError → trả về None",Không có
+Request,P1: đối tượng HTTP request có build_absolute_uri(url) → trả về URL tuyệt đối; P2: None → trả về None,Không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-153-BB-01,Phân hoạch,file_field: P1; request: P1,"file_field.url = '/media/test.pdf', request có build_absolute_uri","CachedFile.build_absolute_url(file_field, request)",'https://example.com/media/test.pdf',Đúng như kết quả mong đợi,Pass
 V2-153-BB-02,Phân hoạch,file_field: P2 (None); request: P1,request hợp lệ,"CachedFile.build_absolute_url(None, request)",None,Đúng như kết quả mong đợi,Pass
 V2-153-BB-03,Phân hoạch,file_field: P2 (''); request: P1,request hợp lệ,"CachedFile.build_absolute_url('', request)",None,Đúng như kết quả mong đợi,Pass

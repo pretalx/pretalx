@@ -1,13 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-reply_to (tham số),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None/''/[] ; P2: str có dấu phẩy; P3: list,-,"số địa chỉ: 0, 1, 2"
-event,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: None (mail hệ thống); P2: Event,-,Không có biên số – chỉ phân hoạch
-mail_settings['smtp_use_custom'] / mail_from,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: False → sender=MAIL_FROM; P2: True + mail_from có giá trị; P3: True + mail_from rỗng,-,Không có biên số – chỉ phân hoạch
-mail_settings['reply_to'],int / số lượng phần tử,Norm (mặc định hợp lệ),P1: rỗng; P2: có giá trị,-,Không có biên số – chỉ phân hoạch
-event.email,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có giá trị; P2: rỗng,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Reply_to (tham số),Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số địa chỉ: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Reply_to (tham số),P1: None/''/[] ; P2: str có dấu phẩy; P3: list,—
+Event,P1: None (mail hệ thống); P2: Event,—
+Mail_settings['smtp_use_custom'] / mail_from,P1: False → sender=MAIL_FROM; P2: True + mail_from có giá trị; P3: True + mail_from rỗng,—
+Mail_settings['reply_to'],P1: rỗng; P2: có giá trị,—
+Event.email,P1: có giá trị; P2: rỗng,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U078-BB-01,Phân hoạch,reply_to (tham số): P2; event: P1,settings.MAIL_FROM='noreply@pretalx.org',"resolve_envelope(None, 'a@x.org,b@y.org')","('pretalx <noreply@pretalx.org>', ['a@x.org','b@y.org'], mailers.default)",Đúng như kết quả mong đợi,Pass
 U078-BB-02,Phân hoạch,reply_to (tham số): P1; event: P2; mail_settings['smtp_use_custom'] / mail_from: P1; mail_settings['reply_to']: P1; event.email: P1,"E.name='Conf', E.email='orga@conf.org', smtp_use_custom=False, reply_to=''","resolve_envelope(E, None)",sender=='Conf <noreply@pretalx.org>'; reply_to==['Conf <orga@conf.org>']; backend mailers.default,Đúng như kết quả mong đợi,Pass
 U078-BB-03,Phân hoạch,reply_to (tham số): P3; event: P2; mail_settings['smtp_use_custom'] / mail_from: P2; mail_settings['reply_to']: P2; event.email: P1,"E.name='Conf', E.email='orga@conf.org'; smtp_use_custom=True, mail_from='Team <team@conf.org>', mail_settings reply_to='help@conf.org'","resolve_envelope(E, ['x@y.org'])","sender=='Conf <team@conf.org>'; reply_to==['x@y.org'] (ưu tiên tham số, không định dạng lại); backend là CustomSMTPBackend",Đúng như kết quả mong đợi,Pass

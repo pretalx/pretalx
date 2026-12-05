@@ -1,15 +1,18 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-settings.LANGUAGES_INFORMATION,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: rỗng {}; P2: chứa ""en""; P3: chứa mã ngôn ngữ khác ""en""",—,"số ngôn ngữ: 0 (biên), 1, 2 (cận biên)"
-gettext_module.find(...) (mo_path),domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: None (không có .mo); P2: có đường dẫn .mo,—,không có biên
-po.translated_entries() so với pot_ids,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: không có mục nào khớp pot_ids (0%); P2: khớp một phần (gồm cả entry thừa ngoài pot_ids); P3: khớp toàn bộ (100%),—,"số mục khớp: 0, 1, total"
-pot (total = len(pot_ids)),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: total > 0,P2: total == 0 (với ngôn ngữ có .mo → ZeroDivisionError),"total = 0 (biên lỗi), total = 1 (cận biên hợp lệ)"
-`po.translated_entries()` so với `pot_ids`,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"số mục khớp: 0, 1, `total`"
-`pot` (`total = len(pot_ids)`),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"`total = 0` (biên lỗi), `total = 1` (cận biên hợp lệ)"
-`gettext_module.find(...)` (`mo_path`),int / miền có thứ tự,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Settings.LANGUAGES_INFORMATION,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số ngôn ngữ: 0 (biên), 1, 2 (cận biên)"
+Po.translated_entries() so với pot_ids,Số lượng phần tử (bước nhảy 1),kích thước giữa miền hợp lệ,"số mục khớp: 0, 1, total"
+Pot (total = len(pot_ids)),Độ dài chuỗi (bước nhảy 1 ký tự),chuỗi hợp lệ giữa miền,"total = 0 (biên lỗi), total = 1 (cận biên hợp lệ)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Settings.LANGUAGES_INFORMATION,"P1: rỗng {}; P2: chứa ""en""; P3: chứa mã ngôn ngữ khác ""en""",—
+Gettext_module.find(...) (mo_path),P1: None (không có .mo); P2: có đường dẫn .mo,—
+Po.translated_entries() so với pot_ids,P1: không có mục nào khớp pot_ids (0%); P2: khớp một phần (gồm cả entry thừa ngoài pot_ids); P3: khớp toàn bộ (100%),—
+Pot (total = len(pot_ids)),P1: total > 0,P2: total == 0 (với ngôn ngữ có .mo → ZeroDivisionError)
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-105-BB-01,Phân hoạch,LANGUAGES_INFORMATION: P1 ({}),pot có 2 mục,get_language_scores(),Trả về {},Đúng như kết quả mong đợi,Pass
 V2-105-BB-02,Phân hoạch,LANGUAGES_INFORMATION: P2 ({'en': {}}),pot có 2 mục,get_language_scores(),Trả về {'en': 100},Đúng như kết quả mong đợi,Pass
 V2-105-BB-03,Phân hoạch,LANGUAGES_INFORMATION: P3 ({'de': {}}); mo_path: P1 (None),gettext_module.find trả về None,get_language_scores(),Trả về {'de': 0},Đúng như kết quả mong đợi,Pass

@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-record.template,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: None → trả về None; P2: đối tượng template khác None → kiểm tra role,không có,Không có biên số – chỉ phân hoạch
-record.template.role,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: None / """" (falsy) → trả về None; P2: chuỗi role khác rỗng → trả về record.template.role",không có,"độ dài `len(role)`: 0 (`""""`), 1 (`""a""`)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Record.template.role,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `len(role)`: 0 (`""""`), 1 (`""a""`)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Record.template,P1: None → trả về None; P2: đối tượng template khác None → kiểm tra role,không có
+Record.template.role,"P1: None / """" (falsy) → trả về None; P2: chuỗi role khác rỗng → trả về record.template.role",không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-314-BB-01,Phân hoạch,record.template: P2; role: P2,"record.template = SimpleNamespace(role=""new_submission"")",value_template_role(record),"Trả về ""new_submission""",Đúng như kết quả mong đợi,Pass
 V2-314-BB-02,Phân hoạch,record.template: P2; role: P1 (None),record.template = SimpleNamespace(role=None),value_template_role(record),Trả về None,Đúng như kết quả mong đợi,Pass
 V2-314-BB-03,Phân hoạch,"record.template: P2; role: P1 ("""")","record.template = SimpleNamespace(role="""")",value_template_role(record),Trả về None,Đúng như kết quả mong đợi,Pass

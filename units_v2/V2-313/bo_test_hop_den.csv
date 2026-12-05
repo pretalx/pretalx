@@ -1,10 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-record.to_speakers.all(),int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng ([]); P2: không rỗng (≥ 1 speaker),không có,"số lượng speaker: 0 (biên rỗng), 1 (cận biên), 2 (nhiều phần tử)"
-record.to,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: rỗng ("""", None) → không nối thêm; P2: chuỗi không rỗng → nối thêm vào cuối danh sách",không có,"độ dài `len(record.to)`: 0 (`""""`), 1 (`""a""`)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Record.to_speakers.all(),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số lượng speaker: 0 (biên rỗng), 1 (cận biên), 2 (nhiều phần tử)"
+Record.to,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `len(record.to)`: 0 (`""""`), 1 (`""a""`)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Record.to_speakers.all(),P1: rỗng ([]); P2: không rỗng (≥ 1 speaker),không có
+Record.to,"P1: rỗng ("""", None) → không nối thêm; P2: chuỗi không rỗng → nối thêm vào cuối danh sách",không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-313-BB-01,Phân hoạch,to_speakers: P2; record.to: P2,"to_speakers=[Alice, Bob], record.to=""cc@example.com""",value_to_recipients(record),"Trả về [""Alice"", ""Bob"", ""cc@example.com""]",Đúng như kết quả mong đợi,Pass
 V2-313-BB-02,Phân hoạch,"to_speakers: P2; record.to: P1 ("""")","to_speakers=[Alice], record.to=""""",value_to_recipients(record),"Trả về [""Alice""]",Đúng như kết quả mong đợi,Pass
 V2-313-BB-03,Phân hoạch,to_speakers: P1 ([]); record.to: P2,"to_speakers=[], record.to=""only@example.com""",value_to_recipients(record),"Trả về [""only@example.com""]",Đúng như kết quả mong đợi,Pass

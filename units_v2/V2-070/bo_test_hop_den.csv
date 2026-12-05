@@ -1,11 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-extra_field,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: thuộc extra_flex_field_config['expand'][0]; P2: không thuộc extra_flex_field_config['expand'][0] → None,-,len(expand[0]): 0 và 1
-self._extra_flex_field_serializers,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: chưa có extra_field → khởi tạo & cache; P2: đã có extra_field → trả về đối tượng cache,-,Không có biên số – chỉ phân hoạch
-self.extra_flex_field_config (nested value[1]),int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: không có mục nào có value[1] chứa extra_field; P2: có mục với value[1] chứa extra_field → truyền vào settings[key],-,số khóa trong extra_flex_field_config: 1 và 2
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Extra_field,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,len(expand[0]): 0 và 1
+Self.extra_flex_field_config (nested value[1]),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,số khóa trong extra_flex_field_config: 1 và 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Extra_field,P1: thuộc extra_flex_field_config['expand'][0]; P2: không thuộc extra_flex_field_config['expand'][0] → None,—
+Self._extra_flex_field_serializers,P1: chưa có extra_field → khởi tạo & cache; P2: đã có extra_field → trả về đối tượng cache,—
+Self.extra_flex_field_config (nested value[1]),P1: không có mục nào có value[1] chứa extra_field; P2: có mục với value[1] chứa extra_field → truyền vào settings[key],—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-070-BB-01,Phân hoạch,extra_field: P2 (không thuộc expand),"extra_flex_field_config={'expand': (['speakers'], {})}",extra_field='answers',Trả về None,Đúng như kết quả mong đợi,Pass
 V2-070-BB-02,Phân hoạch,extra_field: P1; cache: P2 (đã cache),_extra_flex_field_serializers={'answers': cached_obj},extra_field='answers',"Trả về đúng cached_obj, không gọi _get_serializer_class_from_lazy_string",Đúng như kết quả mong đợi,Pass
 V2-070-BB-03,Phân hoạch,extra_field: P1; cache: P1; nested: P1 (không có nested config),"expand=(['answers'], {}), Meta.extra_expandable_fields={'answers': ('Lazy', {'many': True})}",extra_field='answers',"Khởi tạo serializer với many=True, context, parent=self; không biến đổi dict gốc; lưu cache và trả về",Đúng như kết quả mong đợi,Pass

@@ -1,11 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self có request,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có,P2: không có thuộc tính request,không có biên số – chỉ phân hoạch
-request.method,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: POST; P2: GET,-,không có biên số – chỉ phân hoạch
-POST avatar_action,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: 'upload'/'remove'/'select_N'; P2: 'keep'; P3: thiếu/rỗng,-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self có request,P1: có,P2: không có thuộc tính request
+Request.method,P1: POST; P2: GET,—
+POST avatar_action,P1: 'upload'/'remove'/'select_N'; P2: 'keep'; P3: thiếu/rỗng,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U202-BB-01,Phân hoạch,self có request: P1; request.method: P1; POST avatar_action: P1,cfp_session có data['profile'],"POST avatar_action='remove', set_data({'name':'A'})",cfp_session['data']['profile']['avatar_action']=='remove' và dữ liệu name được lưu,Đúng như kết quả mong đợi,Pass
 U202-BB-02,Phân hoạch,self có request: P1; request.method: P1; POST avatar_action: P2,như trên,"POST avatar_action='keep', set_data({'name':'A'})",Không lưu khóa avatar_action; name được lưu,Đúng như kết quả mong đợi,Pass
 U202-BB-03,Phân hoạch,self có request: P1; request.method: P1; POST avatar_action: P3,như trên,"POST không có avatar_action, set_data({'name':'A'})",Không lưu khóa avatar_action,Đúng như kết quả mong đợi,Pass

@@ -1,13 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-value,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: rỗng/None → True; P2: 'https://host[:port]',P3: scheme khác https (vd 'http://'),Không có biên số – chỉ phân hoạch
-settings.SITE_HOST,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: rỗng → True; P2: có giá trị,-,Không có biên số – chỉ phân hoạch
-custom_resolution,int / số lượng phần tử,Norm (mặc định hợp lệ),"P1: None (tự resolve); P2: tuple (canonical, ips) truyền sẵn",P3: resolve custom host lỗi OSError,Không có biên số – chỉ phân hoạch
-_resolve_host(SITE_HOST),int / số lượng phần tử,Norm (mặc định hợp lệ),P1: thành công,"P2: OSError → log warning, True",Không có biên số – chỉ phân hoạch
-so khớp,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: canonical bằng nhau; P2: ips giao nhau ≠ ∅; P3: không khớp gì,-,"¦custom_ips ∩ site_ips¦: 0, 1"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+So khớp,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"¦custom_ips ∩ site_ips¦: 0, 1"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Value,P1: rỗng/None → True; P2: 'https://host[:port]',P3: scheme khác https (vd 'http://')
+Settings.SITE_HOST,P1: rỗng → True; P2: có giá trị,—
+Custom_resolution,"P1: None (tự resolve); P2: tuple (canonical, ips) truyền sẵn",P3: resolve custom host lỗi OSError
+_resolve_host(SITE_HOST),P1: thành công,"P2: OSError → log warning, True"
+So khớp,P1: canonical bằng nhau; P2: ips giao nhau ≠ ∅; P3: không khớp gì,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U165-BB-01,Phân hoạch,value: P2; settings.SITE_HOST: P2; custom_resolution: P1; _resolve_host(SITE_HOST): P1; so khớp: P1,"SITE_HOST='pretalx.example.com'; mock _resolve_host: 'conf.example.org' → ('pretalx.example.com',{'1.1.1.1'}), 'pretalx.example.com' → ('pretalx.example.com',{'9.9.9.9'})","value='https://conf.example.org:8443', custom_resolution=None",True; _resolve_host được gọi với 'conf.example.org' (cắt 'https://' và ':8443'),Đúng như kết quả mong đợi,Pass
 U165-BB-02,Phân hoạch,value: P2; settings.SITE_HOST: P2; custom_resolution: P2; _resolve_host(SITE_HOST): P1; so khớp: P2,"SITE_HOST='pretalx.example.com'; _resolve_host(SITE_HOST)=('a',{'1.2.3.4','5.6.7.8'})","value='https://conf.example.org', custom_resolution=('b',{'1.2.3.4'})",True,Đúng như kết quả mong đợi,Pass
 U165-BB-03,Phân hoạch,value: P2; settings.SITE_HOST: P2; custom_resolution: P2; _resolve_host(SITE_HOST): P1; so khớp: P3,"SITE_HOST='pretalx.example.com'; _resolve_host(SITE_HOST)=('a',{'5.6.7.8'})","value='https://conf.example.org', custom_resolution=('b',{'9.9.9.9'})",False,Đúng như kết quả mong đợi,Pass

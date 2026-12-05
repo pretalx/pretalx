@@ -1,29 +1,31 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-044 (`CfPFlow.get_config`)
+# Kiểm thử Hộp đen hợp nhất — V2-044 (`CfPFlow.get_config`)
 
 - **File nguồn:** `src/pretalx/cfp/flow/flow.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_044_CfPFlow_get_config.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_044_CfPFlow_get_config.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `data` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: độ dài `str` (0 vs `"{}"`), số phần tử trong `data["steps"]` (0, 1, 2).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `json_compat`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Data | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `str` (0 vs `"{}"`), số phần tử trong `data["steps"]` (0, 1, 2) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `data` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: str JSON hợp lệ biểu diễn dict có steps là dict; P2: dict có steps là dict; P3: dict có steps không phải dict hoặc thiếu steps; P4: chuỗi rỗng "" hoặc giá trị không phải dict (None, list, JSON "[1,2]") → trả về {} | P5: str không rỗng sai cú pháp JSON → JSONDecodeError | độ dài `str` (0 vs `"{}"`), số phần tử trong `data["steps"]` (0, 1, 2) |
-| `json_compat` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: False (giữ nguyên dict); P2: True (chuyển qua json_roundtrip) | — | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Json_compat.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Data | P1: str JSON hợp lệ biểu diễn dict có steps là dict; P2: dict có steps là dict; P3: dict có steps không phải dict hoặc thiếu steps; P4: chuỗi rỗng "" hoặc giá trị không phải dict (None, list, JSON "[1,2]") → trả về {} | P5: str không rỗng sai cú pháp JSON → JSONDecodeError |
+| Json_compat | P1: False (giữ nguyên dict); P2: True (chuyển qua json_roundtrip) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-044-BB-01` | Phân hoạch | data: P1; json_compat: P1 | self._get_step_config_from_data trả về {"parsed": v} | data='{"steps": {"info": {"title": "A"}}}', json_compat=False | Trả về {"steps": {"info": {"parsed": {"title": "A"}}}} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-044-BB-02` | Phân hoạch | data: P2; json_compat: P2 | self._get_step_config_from_data trả về {"k": 1} | data={"steps": {"s1": 1}}, json_compat=True | Trả về {"steps": {"s1": {"k": 1}}} đã qua json_roundtrip | Đúng như kết quả mong đợi | **Pass** |

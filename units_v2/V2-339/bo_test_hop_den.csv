@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"request.event.cache.get(""schedule_export_cached_file"")",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: có ID file cache (truthy, vd ""cached-123""); P2: không có key (None) hoặc chuỗi rỗng """" (falsy)",không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+"Request.event.cache.get(""schedule_export_cached_file"")","P1: có ID file cache (truthy, vd ""cached-123""); P2: không có key (None) hoặc chuỗi rỗng """" (falsy)",không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-339-BB-01,Phân hoạch,cached_file_id: P1 (truthy),"cache.get(""schedule_export_cached_file"") trả ""cached-123"", stub CachedFile.objects.filter, orga_urls.html_export_download = ""/orga/event/e/schedule/export/html/download/""","view.post(request, event=""e"")","Gọi CachedFile.objects.filter(id=""cached-123"").delete(), gọi cache.delete(""schedule_export_cached_file""), trả về HttpResponseRedirect (302) tới ""/orga/event/e/schedule/export/html/download/""",Đúng như kết quả mong đợi,Pass
 V2-339-BB-02,Phân hoạch,cached_file_id: P2 (None),"cache.get(""schedule_export_cached_file"") trả None, stub CachedFile.objects.filter","view.post(request, event=""e"")","Không gọi CachedFile.objects.filter và không gọi cache.delete, trả về HttpResponseRedirect (302) tới html_export_download",Đúng như kết quả mong đợi,Pass
 V2-339-BB-03,Phân hoạch,"cached_file_id: P2 ("""")","cache.get(""schedule_export_cached_file"") trả """", stub CachedFile.objects.filter","view.post(request, event=""e"")","Không gọi CachedFile.objects.filter và không gọi cache.delete, trả về HttpResponseRedirect (302) tới html_export_download",Đúng như kết quả mong đợi,Pass

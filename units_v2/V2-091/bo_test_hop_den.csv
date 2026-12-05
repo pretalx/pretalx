@@ -1,13 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.speaker_cache,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: chứa event.pk (cache hit); P2: không chứa event.pk (cache miss),—,Không có biên số – chỉ phân hoạch
-self._speakers,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: không có thuộc tính _speakers; P2: có _speakers gồm 1 phần tử với event_id == event.pk; P3: có _speakers gồm 1 phần tử với event_id != event.pk; P4: có _speakers với độ dài != 1 (0 hoặc ≥2),—,"`len(self._speakers)`: `0` (Cận biên `1-1`), `1` (Biên), `2` (Cận biên `1+1`)"
-self.profiles,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: tồn tại hồ sơ cho event; P2: không tồn tại (ObjectDoesNotExist),—,Không có biên số – chỉ phân hoạch
-create,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True (tạo mới khi thiếu); P2: False (trả về None khi thiếu),—,Không có biên số – chỉ phân hoạch
-origin,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: mặc định SpeakerProfileOrigin.CFP; P2: giá trị SpeakerProfileOrigin khác,—,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self._speakers,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(self._speakers)`: `0` (Cận biên `1-1`), `1` (Biên), `2` (Cận biên `1+1`)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.speaker_cache,P1: chứa event.pk (cache hit); P2: không chứa event.pk (cache miss),—
+Self._speakers,P1: không có thuộc tính _speakers; P2: có _speakers gồm 1 phần tử với event_id == event.pk; P3: có _speakers gồm 1 phần tử với event_id != event.pk; P4: có _speakers với độ dài != 1 (0 hoặc ≥2),—
+Self.profiles,P1: tồn tại hồ sơ cho event; P2: không tồn tại (ObjectDoesNotExist),—
+Create,P1: True (tạo mới khi thiếu); P2: False (trả về None khi thiếu),—
+Origin,P1: mặc định SpeakerProfileOrigin.CFP; P2: giá trị SpeakerProfileOrigin khác,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-091-BB-01,Phân hoạch,speaker_cache: P1,self.speaker_cache={10: cached_spk},"User.get_speaker(self, event(pk=10))","Trả về cached_spk, không truy vấn self.profiles",Đúng như kết quả mong đợi,Pass
 V2-091-BB-02,Phân hoạch,"speaker_cache: P2; _speakers: P2 (len=1, khớp event_id)","self._speakers=[spk(event_id=10)], speaker_cache={}","User.get_speaker(self, event(pk=10))","Lưu vào speaker_cache[10] và trả về spk, không truy vấn self.profiles",Đúng như kết quả mong đợi,Pass
 V2-091-BB-03,Phân hoạch,"speaker_cache: P2; _speakers: P3 (len=1, lệch event_id); profiles: P1","self._speakers=[spk(event_id=99)], profiles trả về db_spk","User.get_speaker(self, event(pk=10))","Truy vấn DB, gán db_spk.user=self, db_spk.event=event, lưu speaker_cache[10], trả về db_spk",Đúng như kết quả mong đợi,Pass

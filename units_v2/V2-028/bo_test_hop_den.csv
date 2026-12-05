@@ -1,17 +1,18 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-request.auth.has_any_write_permission(),int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True,P2: False → PermissionDenied,Không có biên số – chỉ phân hoạch
-request.data['file'],domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: có đối tượng file,P2: None / thiếu → ValidationError,không có biên số
-file_obj.size,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: 0 <= size <= FILE_UPLOAD_DEFAULT_LIMIT,P2: size > FILE_UPLOAD_DEFAULT_LIMIT → ValidationError,"`limit - 1`, `limit`, `limit + 1`"
-file_obj.content_type,str / độ dài (int),Norm (mặc định hợp lệ),"P1: thuộc allowed_types và không phải ảnh (vd. application/pdf); P2: thuộc allowed_types và là ảnh (image/png, có thể kèm ; charset=...)",P3: không thuộc allowed_types → ValidationError,Không có biên số – chỉ phân hoạch
-file_obj.name (phần mở rộng),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: đuôi khớp allowed_extensions (không phân biệt hoa thường),P2: đuôi không khớp → ValidationError,không có biên số
-Nội dung ảnh (khi là IMAGE_UPLOAD_TYPES),date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,P1: validate_image thành công,P2: validate_image ném DjangoValidationError → ValidationError,không có biên số
-"request.data[""file""]",int / miền có thứ tự,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
-`file_obj.name` (phần mở rộng),int / miền có thứ tự,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
-Nội dung ảnh (khi là `IMAGE_UPLOAD_TYPES`),date (YYYY-MM-DD),Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+File_obj.size,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"`limit - 1`, `limit`, `limit + 1`"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Request.auth.has_any_write_permission(),P1: True,P2: False → PermissionDenied
+Request.data['file'],P1: có đối tượng file,P2: None / thiếu → ValidationError
+File_obj.size,P1: 0 <= size <= FILE_UPLOAD_DEFAULT_LIMIT,P2: size > FILE_UPLOAD_DEFAULT_LIMIT → ValidationError
+File_obj.content_type,"P1: thuộc allowed_types và không phải ảnh (vd. application/pdf); P2: thuộc allowed_types và là ảnh (image/png, có thể kèm ; charset=...)",P3: không thuộc allowed_types → ValidationError
+File_obj.name (phần mở rộng),P1: đuôi khớp allowed_extensions (không phân biệt hoa thường),P2: đuôi không khớp → ValidationError
+Nội dung ảnh (khi là IMAGE_UPLOAD_TYPES),P1: validate_image thành công,P2: validate_image ném DjangoValidationError → ValidationError
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-028-BB-01,Phân hoạch,write_permission: P2,has_any_write_permission() == False,post(request),Raise PermissionDenied,Đúng như kết quả mong đợi,Pass
 V2-028-BB-02,Phân hoạch,write_permission: P1; file: P2,request.data = {},post(request),Raise ValidationError('No file has been submitted.'),Đúng như kết quả mong đợi,Pass
 V2-028-BB-03,Phân hoạch,file_obj.size: P2,FILE_UPLOAD_DEFAULT_LIMIT = 1000,file.size = 5000,Raise ValidationError (cảnh báo kích thước),Đúng như kết quả mong đợi,Pass

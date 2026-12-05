@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-key,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: ∈ acceptable_css_properties → hợp lệ; P2: tiền tố background/border/margin/padding → kiểm tra giá trị,P3: thuộc tính khác → ValidationError,Không có biên số – chỉ phân hoạch
-từng giá trị trong style[key] (tách bởi ' '),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: ∈ acceptable_css_keywords; P2: khớp valid_css_values (#hex thường, rgb(), số+đơn vị, tối đa 4 chữ số)",P3: không khớp → ValidationError,"số chữ số trước đơn vị (regex \d{0,2}\.?\d{0,2}): 4 chữ số (9999px) hợp lệ, 5 chữ số (10000px) không hợp lệ"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Từng giá trị trong style[key] (tách bởi ' '),Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số chữ số trước đơn vị (regex \d{0,2}\.?\d{0,2}): 4 chữ số (9999px) hợp lệ, 5 chữ số (10000px) không hợp lệ"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Key,P1: ∈ acceptable_css_properties → hợp lệ; P2: tiền tố background/border/margin/padding → kiểm tra giá trị,P3: thuộc tính khác → ValidationError
+Từng giá trị trong style[key] (tách bởi ' '),"P1: ∈ acceptable_css_keywords; P2: khớp valid_css_values (#hex thường, rgb(), số+đơn vị, tối đa 4 chữ số)",P3: không khớp → ValidationError
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U187-BB-01,Phân hoạch,key: P1,style={'color':'red'},"validate_key(key='color', style=style)",Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass
 U187-BB-02,Phân hoạch,key: P2; từng giá trị trong style[key] (tách bởi ' '): P1,style={'margin-top':'auto'},"validate_key(key='margin-top', style=style)",Trả về None,Đúng như kết quả mong đợi,Pass
 U187-BB-03,Phân hoạch,key: P2; từng giá trị trong style[key] (tách bởi ' '): P2,style={'background':'#ff0000'},"validate_key(key='background', style=style)",Trả về None,Đúng như kết quả mong đợi,Pass

@@ -1,29 +1,26 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-121 (`ReviewAssignment.get_form`)
+# Kiểm thử Hộp đen hợp nhất — V2-121 (`ReviewAssignment.get_form`)
 
 - **File nguồn:** `src/pretalx/orga/views/review.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_121_ReviewAssignment_get_form.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_121_ReviewAssignment_get_form.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh:** Không có biến mang miền biên số — chỉ kiểm thử phân hoạch lớp tương đương yếu.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `self.form_type`, `self.request (HTMX)`, `self.request.method`.
+Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `self.form_type` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: 'submission' → ReviewerForProposalForm; P2: khác 'submission' (vd 'reviewer') → ProposalForReviewerForm | — | không có biên số – chỉ phân hoạch |
-| `self.request (HTMX)` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: is_htmx(request) = False (không lọc submissions/reviewers); P2: is_htmx(request) = True (lọc theo POST.get('_field', '')) | — | không có biên số – chỉ phân hoạch |
-| `self.request.method` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: 'POST' → truyền request.POST và request.FILES; P2: khác 'POST' (vd 'GET') → truyền None và None | — | không có biên số – chỉ phân hoạch |
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Self.form_type | P1: 'submission' → ReviewerForProposalForm; P2: khác 'submission' (vd 'reviewer') → ProposalForReviewerForm | — |
+| Self.request (HTMX) | P1: is_htmx(request) = False (không lọc submissions/reviewers); P2: is_htmx(request) = True (lọc theo POST.get('_field', '')) | — |
+| Self.request.method | P1: 'POST' → truyền request.POST và request.FILES; P2: khác 'POST' (vd 'GET') → truyền None và None | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-121-BB-01` | Phân hoạch | form_type: P1; HTMX: P1; method: P2 | is_htmx trả về False | form_type='submission', method='GET' | Khởi tạo ReviewerForProposalForm(None, files=None, event=..., prefix='submission', review_mapping=...) không có submissions | Đúng như kết quả mong đợi | **Pass** |
 | `V2-121-BB-02` | Phân hoạch | form_type: P2; HTMX: P1; method: P1 | is_htmx trả về False | form_type='reviewer', method='POST', POST={'a': '1'}, FILES={'f': 'x'} | Khởi tạo ProposalForReviewerForm(POST, files=FILES, event=..., prefix='reviewer', review_mapping=...) không có reviewers | Đúng như kết quả mong đợi | **Pass** |

@@ -1,17 +1,18 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-Quyền xuất (can_export),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True,P2: False → Http404,không có biên số (bool)
-list_url (table_class.get_list_url),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: chuỗi URL hợp lệ (vd. '/orga/list/'),P2: None / '' → Http404,không có biên số
-filterset & table_filter,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: filterset là None; P2: filterset có filter có initial != None và chưa có trong query (gán EMPTY_VALUE); P3: filterset có filter không thỏa điều kiện,—,"số filter trong filterset.filters: 0, 1"
-table_export.ordering,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng / None; P2: không rỗng (vd. ['title']),—,"số phần tử `len(ordering)`: `0`, `1`"
-query sau tổng hợp,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: rỗng → redirect list_url; P2: có tham số → redirect list_url?query,—,không có biên số
-`filterset` & `table_filter`,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"số filter trong `filterset.filters`: `0`, `1`"
-Quyền xuất (`can_export`),int / số lượng phần tử,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
-`list_url` (`table_class.get_list_url`),str / độ dài (int),Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
-`query` sau tổng hợp,int / số lượng phần tử,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Filterset & table_filter,Số lượng phần tử (bước nhảy 1),kích thước giữa miền hợp lệ,"số filter trong filterset.filters: 0, 1"
+Table_export.ordering,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số phần tử `len(ordering)`: `0`, `1`"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Quyền xuất (can_export),P1: True,P2: False → Http404
+List_url (table_class.get_list_url),P1: chuỗi URL hợp lệ (vd. '/orga/list/'),P2: None / '' → Http404
+Filterset & table_filter,P1: filterset là None; P2: filterset có filter có initial != None và chưa có trong query (gán EMPTY_VALUE); P3: filterset có filter không thỏa điều kiện,—
+Table_export.ordering,P1: rỗng / None; P2: không rỗng (vd. ['title']),—
+Query sau tổng hợp,P1: rỗng → redirect list_url; P2: có tham số → redirect list_url?query,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-025-BB-01,Phân hoạch,can_export: P2,can_export trả về False,get(request),Raise Http404,Đúng như kết quả mong đợi,Pass
 V2-025-BB-02,Phân hoạch,can_export: P1; list_url: P2,get_list_url trả về '',get(request),Raise Http404,Đúng như kết quả mong đợi,Pass
 V2-025-BB-03,Phân hoạch,can_export: P1; list_url: P1; filterset: P1; ordering: P1; query: P1,"filters={}, filterset=None, ordering=[]",get(request),Redirect tới '/orga/list/' (không có '?'),Đúng như kết quả mong đợi,Pass

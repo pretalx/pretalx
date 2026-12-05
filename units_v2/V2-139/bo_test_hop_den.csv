@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"self.cfp_session[""files""][self.identifier]",str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: không có khóa identifier hoặc {} → trả về None; P2: có ≥1 mục hợp lệ {field: {""tmp_name"": ..., ...}}","P3: mục thiếu khóa ""tmp_name"" → KeyError","số mục `len(saved_files)` = 0 (biên dưới), 1 (cận biên), 2 (cận biên)"
-self.file_storage.open(tmp_name),str / độ dài (int),Norm (mặc định hợp lệ),"P1: mở thành công mọi file → trả về dict[str, UploadedFile]; P2: một phần file ném FileNotFoundError → trả về các file còn lại & dọn session; P3: mọi file ném FileNotFoundError → trả về None & dọn session thành {}",—,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+"Self.cfp_session[""files""][self.identifier]",Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số mục `len(saved_files)` = 0 (biên dưới), 1 (cận biên), 2 (cận biên)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+"Self.cfp_session[""files""][self.identifier]","P1: không có khóa identifier hoặc {} → trả về None; P2: có ≥1 mục hợp lệ {field: {""tmp_name"": ..., ...}}","P3: mục thiếu khóa ""tmp_name"" → KeyError"
+Self.file_storage.open(tmp_name),"P1: mở thành công mọi file → trả về dict[str, UploadedFile]; P2: một phần file ném FileNotFoundError → trả về các file còn lại & dọn session; P3: mọi file ném FileNotFoundError → trả về None & dọn session thành {}",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-139-BB-01,Phân hoạch,saved_files: P1 (chưa có khóa identifier),"cfp_session={""files"": {}}, identifier=""info""",FormFlowStep.get_files(step),"Trả về None; cfp_session[""files""] vẫn là {}",Đúng như kết quả mong đợi,Pass
 V2-139-BB-02,Phân hoạch,saved_files: P2; file_storage.open: P1 (tất cả mở thành công),"saved_files={""avatar"": {""tmp_name"": ""tmp1"", ""name"": ""a.png"", ""content_type"": ""image/png"", ""size"": 4}}, open(""tmp1"") trả về BytesIO(b""data"")",FormFlowStep.get_files(step),"Trả về {""avatar"": UploadedFile(name=""a.png"", size=4)}; ""tmp_name"" vẫn còn trong saved_files[""avatar""]",Đúng như kết quả mong đợi,Pass
 V2-139-BB-03,Phân hoạch,"saved_files: P2; file_storage.open: P2 (1 thành công, 1 FileNotFoundError)","saved_files gồm ""ok"" (tmp_ok) và ""missing"" (tmp_miss); open(""tmp_miss"") ném FileNotFoundError",FormFlowStep.get_files(step),"Trả về dict chỉ chứa ""ok""; cfp_session[""files""][""info""] chỉ còn khóa ""ok""",Đúng như kết quả mong đợi,Pass

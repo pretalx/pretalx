@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"getattr(self, self.code_property, None)",int / số lượng phần tử,Norm (mặc định hợp lệ),"P1: đã có mã (truthy, vd ""EXIST1"") → lưu trực tiếp; P2: chưa có mã (None hoặc """") → sinh mã với retry",không có,Không có biên số – chỉ phân hoạch
-"kwargs[""update_fields""]",date (YYYY-MM-DD) (ε = 1 ngày),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: không truyền ""update_fields""; P2: truyền ""update_fields"" (vd [""name""]) → hợp nhất thêm self.code_property",không có,"độ dài `update_fields`: 0 (`[]`), 1 (`[""name""]`)"
-Số lần IntegrityError liên tiếp khi super().save(),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: 0 lần (thành công ngay lần 1); P2: 1–2 lần (reset mã thành None và thử lại thành công),P3: >= 3 lần (lần 3 attempt == 2 vẫn lỗi → ném lại IntegrityError),"0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng)"
-Số lần `IntegrityError` liên tiếp khi `super().save()`,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+"Tham số bổ sung[""update_fields""]",date (YYYY-MM-DD) (ε = 1 ngày),mức bình thường giữa vùng hợp lệ,"độ dài `update_fields`: 0 (`[]`), 1 (`[""name""]`)"
+Số lần IntegrityError liên tiếp khi super().save(),Số lượng phần tử (bước nhảy 1),kích thước giữa miền hợp lệ,"0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+"Getattr(self, self.code_property, None)","P1: đã có mã (truthy, vd ""EXIST1"") → lưu trực tiếp; P2: chưa có mã (None hoặc """") → sinh mã với retry",không có
+"Tham số bổ sung[""update_fields""]","P1: không truyền ""update_fields""; P2: truyền ""update_fields"" (vd [""name""]) → hợp nhất thêm self.code_property",không có
+Số lần IntegrityError liên tiếp khi super().save(),P1: 0 lần (thành công ngay lần 1); P2: 1–2 lần (reset mã thành None và thử lại thành công),P3: >= 3 lần (lần 3 attempt == 2 vẫn lỗi → ném lại IntegrityError)
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-075-BB-01,Phân hoạch,code: P1; update_fields: P1; IntegrityError: P1,"Đối tượng GenerateCode có code=""EXIST1"", code_property=""code""",obj.save(force_insert=True),"Gọi thẳng super().save(force_insert=True), không gọi assign_code(), giữ nguyên code=""EXIST1""",Đúng như kết quả mong đợi,Pass
 V2-075-BB-02,Phân hoạch,code: P2; update_fields: P1; IntegrityError: P1,"Đối tượng có code=None, super().save() thành công lần đầu",obj.save(),"Gọi assign_code() 1 lần, gọi super().save() trong transaction.atomic() và trả về kết quả",Đúng như kết quả mong đợi,Pass
 V2-075-BB-03,Phân hoạch,code: P2; update_fields: P2; IntegrityError: P1,"Đối tượng có code=None, super().save() thành công lần đầu","obj.save(update_fields=[""title""])","kwargs[""update_fields""] trở thành {""code"", ""title""}, gọi assign_code() 1 lần và lưu thành công",Đúng như kết quả mong đợi,Pass

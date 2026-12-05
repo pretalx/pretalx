@@ -1,15 +1,19 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"Input [self, request, event, pk] → talk (wip slot theo pk)",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,K1: tồn tại,K2: không tồn tại (None),không có biên số – chỉ phân hoạch
-data['start'],datetime (ε = 1 giây),mốc thời gian giữa khoảng hợp lệ,S1: ISO hợp lệ → move; S2: thiếu/rỗng → unschedule,S3: chuỗi sai định dạng,không có biên số – chỉ phân hoạch
-data['room'] / talk.room,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,R1: room visible (từ data hoặc talk.room),R2: không có room (data và talk.room đều None); R3: room hidden,không có biên số – chỉ phân hoạch
-data['end'] / data['duration'],int (ε = 1),giá trị nguyên giữa miền hợp lệ,D1: end ISO; D2: duration số; D3: cả hai thiếu,D4: duration không phải số,không có biên số – chỉ phân hoạch
-"Input [self, request, event, pk] → talk.submission",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,B1: None (break) ; B2: có submission,-,không có biên số – chỉ phân hoạch
-data['title'] (với break),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,L1: chuỗi khác rỗng → cập nhật description; L2: ''/thiếu → giữ nguyên,-,không có biên số – chỉ phân hoạch
-event.cfp.request_availabilities,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,V1: True; V2: False,-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Talk (wip slot theo pk),K1: tồn tại,K2: không tồn tại (None)
+Data['start'],S1: ISO hợp lệ → move; S2: thiếu/rỗng → unschedule,S3: chuỗi sai định dạng
+Data['room'] / talk.room,R1: room visible (từ data hoặc talk.room),R2: không có room (data và talk.room đều None); R3: room hidden
+Data['end'] / data['duration'],D1: end ISO; D2: duration số; D3: cả hai thiếu,D4: duration không phải số
+Talk.submission,B1: None (break) ; B2: có submission,—
+Data['title'] (với break),L1: chuỗi khác rỗng → cập nhật description; L2: ''/thiếu → giữ nguyên,—
+Event.cfp.request_availabilities,V1: True; V2: False,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U144-BB-01,Phân hoạch,talk: K1; start: S1; room: R1 (data.room); end/duration: D3; talk.submission: B2; request_availabilities: V1,user orga quyền schedule.update_talkslot; event E; room R1 (pk=5) visible; talk slot T (pk=7) của submission ABC ở R1 10:00; room R3 (pk=8) visible; cfp.request_availabilities=True,"PATCH /talks/7/ {'start':'2026-12-10T11:00:00+01:00','room':8,'title':'X'}","move_slot: T.room=R3, start=11:00, end/duration None; title 'X' bị bỏ qua (talk có submission, JSON title = str(ABC.title)); get_talk_warnings gọi với with_speakers=True; 200 JSON serialize_slot room=8, start iso, warnings list; task apply_async được gọi",Đúng như kết quả mong đợi,Pass
 U144-BB-02,Phân hoạch,talk: K1; start: S1; room: R1 (talk.room); end/duration: D2; talk.submission: B1; title: L1; request_availabilities: V2,user orga quyền schedule.update_talkslot; event E; room R1 (pk=5) visible; talk slot T (pk=7) của submission ABC ở R1 10:00; slot break B (pk=9) description 'Coffee' ở R1; cfp.request_availabilities=False,"PATCH /talks/9/ {'start':'2026-12-10T15:00:00+01:00','duration':'45','title':'Lunch'}","move_slot giữ room R1, start 15:00, duration=45 → B.end=15:45; B.description='Lunch' được lưu (update_fields description, updated); get_talk_warnings với with_speakers=False; 200 JSON title 'Lunch'",Đúng như kết quả mong đợi,Pass
 U144-BB-03,Phân hoạch,talk: K1; start: S1; room: R1 (talk.room); end/duration: D1; talk.submission: B1; title: L2,user orga quyền schedule.update_talkslot; event E; room R1 (pk=5) visible; talk slot T (pk=7) của submission ABC ở R1 10:00; slot break B (pk=9) description 'Coffee' ở R1,"PATCH /talks/9/ {'start':'2026-12-10T15:00:00+01:00','end':'2026-12-10T16:00:00+01:00','title':''}","B.start=15:00, B.end=16:00; description giữ 'Coffee'; 200 JSON title 'Coffee'",Đúng như kết quả mong đợi,Pass

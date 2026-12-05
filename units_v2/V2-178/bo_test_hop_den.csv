@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-`dashboard_tile.send_robust` responses,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"số lượng response: 0, 1, 2; độ dài list response: 0 (`[]`), 1 (`[t1]`)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Dashboard_tile.send_robust responses,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"số lượng response: 0, 1, 2; độ dài list response: 0 (`[]`), 1 (`[t1]`)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Dashboard_tile.send_robust responses,Theo điều kiện đầu vào hợp lệ,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-178-BB-01,Phân hoạch yếu,responses: P1 (rỗng),self.request.event = ev,send_robust trả về [],"Trả về [], gọi send_robust(sender=ev)",Đúng như kết quả mong đợi,Pass
 V2-178-BB-02,Phân hoạch yếu,responses: P2 (list),self.request.event = ev,"send_robust trả về [(""r1"", [{""a"": 1}, {""b"": 2}])]","Trả về [{""a"": 1}, {""b"": 2}]",Đúng như kết quả mong đợi,Pass
 V2-178-BB-03,Phân hoạch yếu,responses: P3 (non-list),self.request.event = ev,"send_robust trả về [(""r1"", {""a"": 1})]","Trả về [{""a"": 1}]",Đúng như kết quả mong đợi,Pass

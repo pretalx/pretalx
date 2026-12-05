@@ -1,30 +1,32 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-196 (`SubmissionInfoForm.save`)
+# Kiểm thử Hộp đen hợp nhất — V2-196 (`SubmissionInfoForm.save`)
 
 - **File nguồn:** `src/pretalx/submission/interfaces/forms/submission.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_196_SubmissionInfoForm_save.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_196_SubmissionInfoForm_save.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `self.default_values` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số phần tử: `0` (biên), `1` và `2` (cận biên vòng lặp).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `commit`, `self.cleaned_data`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Self.default_values | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử: `0` (biên), `1` và `2` (cận biên vòng lặp) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `commit` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: True; P2: False | không có | Không có biên số – chỉ phân hoạch |
-| `self.default_values` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: dict rỗng {}; P2: dict có ≥ 1 cặp (key, value) | không có | số phần tử: `0` (biên), `1` và `2` (cận biên vòng lặp) |
-| `self.cleaned_data` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: chứa khóa "image"; P2: không chứa khóa "image" | không có | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Commit, Self.cleaned_data.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Commit | P1: True; P2: False | không có |
+| Self.default_values | P1: dict rỗng {}; P2: dict có ≥ 1 cặp (key, value) | không có |
+| Self.cleaned_data | P1: chứa khóa "image"; P2: không chứa khóa "image" | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-196-BB-01` | Phân hoạch | commit: P1; default_values: P2; cleaned_data: P1 | stub super().save, self.default_values={"title": "Talk"}, self.cleaned_data={"image": "img.png"} | form.save(commit=True) | Gán instance.title = "Talk", gọi super().save(commit=True), gọi instance.process_image("image"), trả về kết quả từ super().save | Đúng như kết quả mong đợi | **Pass** |
 | `V2-196-BB-02` | Phân hoạch | commit: P1; default_values: P1; cleaned_data: P2 | stub super().save, self.default_values={}, self.cleaned_data={"title": "X"} | form.save(commit=True) | Không gán thêm thuộc tính nào, gọi super().save(commit=True), không gọi process_image, trả về result | Đúng như kết quả mong đợi | **Pass** |

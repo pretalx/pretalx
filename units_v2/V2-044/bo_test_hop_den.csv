@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-data,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: str JSON hợp lệ biểu diễn dict có steps là dict; P2: dict có steps là dict; P3: dict có steps không phải dict hoặc thiếu steps; P4: chuỗi rỗng """" hoặc giá trị không phải dict (None, list, JSON ""[1,2]"") → trả về {}",P5: str không rỗng sai cú pháp JSON → JSONDecodeError,"độ dài `str` (0 vs `""{}""`), số phần tử trong `data[""steps""]` (0, 1, 2)"
-json_compat,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: False (giữ nguyên dict); P2: True (chuyển qua json_roundtrip),—,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Data,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `str` (0 vs `""{}""`), số phần tử trong `data[""steps""]` (0, 1, 2)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Data,"P1: str JSON hợp lệ biểu diễn dict có steps là dict; P2: dict có steps là dict; P3: dict có steps không phải dict hoặc thiếu steps; P4: chuỗi rỗng """" hoặc giá trị không phải dict (None, list, JSON ""[1,2]"") → trả về {}",P5: str không rỗng sai cú pháp JSON → JSONDecodeError
+Json_compat,P1: False (giữ nguyên dict); P2: True (chuyển qua json_roundtrip),—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-044-BB-01,Phân hoạch,data: P1; json_compat: P1,"self._get_step_config_from_data trả về {""parsed"": v}","data='{""steps"": {""info"": {""title"": ""A""}}}', json_compat=False","Trả về {""steps"": {""info"": {""parsed"": {""title"": ""A""}}}}",Đúng như kết quả mong đợi,Pass
 V2-044-BB-02,Phân hoạch,data: P2; json_compat: P2,"self._get_step_config_from_data trả về {""k"": 1}","data={""steps"": {""s1"": 1}}, json_compat=True","Trả về {""steps"": {""s1"": {""k"": 1}}} đã qua json_roundtrip",Đúng như kết quả mong đợi,Pass
 V2-044-BB-03,Phân hoạch,data: P3; json_compat: P1,self hợp lệ,"data={""steps"": [""invalid""]}, json_compat=False","Trả về {""steps"": {}}",Đúng như kết quả mong đợi,Pass

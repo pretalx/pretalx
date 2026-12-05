@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-Accept header,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: thiếu/rỗng; P2: '*/*' (có space); P3: chứa text/html hoặc */* kèm khác; P4: text/plain; P5: application/xml|text/xml; P6: application/json; P7: loại khác (image/png),-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Accept header,P1: thiếu/rỗng; P2: '*/*' (có space); P3: chứa text/html hoặc */* kèm khác; P4: text/plain; P5: application/xml|text/xml; P6: application/json; P7: loại khác (image/png),—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U102-BB-01,Phân hoạch,Accept header: P1,event có schedule công khai,GET không header Accept,Trả về get_text(): response text/plain (lịch ASCII),Đúng như kết quả mong đợi,Pass
 U102-BB-02,Phân hoạch,Accept header: P2,như trên,Accept=' */* ',Trả về get_text() (strip khớp '*/*'),Đúng như kết quả mong đợi,Pass
 U102-BB-03,Phân hoạch,Accept header: P3,như trên,"Accept='text/html,application/xhtml+xml'",Gọi super().get(): HTML 200 render template schedule,Đúng như kết quả mong đợi,Pass

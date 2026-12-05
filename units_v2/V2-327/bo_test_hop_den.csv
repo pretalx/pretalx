@@ -1,11 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-form.get_speakers(...),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: danh sách rỗng [] → không gửi/tạo nháp mail; P2: có diễn giả không thiếu câu hỏi (missing rỗng) → bỏ qua, không tạo nháp mail; P3: có diễn giả thiếu câu hỏi (missing khác rỗng) → render mail và save_draft",không có phân hoạch không hợp lệ,"số diễn giả `len(people)` (biên vòng lặp): 0, 1, 2"
-form.cleaned_data['questions'],collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: khác rỗng (truthy) → dùng trực tiếp, không gọi get_question_queryset(); P2: rỗng / None (falsy) → fallback sang form.get_question_queryset()",không có phân hoạch không hợp lệ,không có biên số
-"form.cleaned_data[""questions""]",int / số lượng phần tử,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Form.get_speakers(...),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"số diễn giả `len(people)` (biên vòng lặp): 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Form.get_speakers(...),"P1: danh sách rỗng [] → không gửi/tạo nháp mail; P2: có diễn giả không thiếu câu hỏi (missing rỗng) → bỏ qua, không tạo nháp mail; P3: có diễn giả thiếu câu hỏi (missing khác rỗng) → render mail và save_draft",không có phân hoạch không hợp lệ
+Form.cleaned_data['questions'],"P1: khác rỗng (truthy) → dùng trực tiếp, không gọi get_question_queryset(); P2: rỗng / None (falsy) → fallback sang form.get_question_queryset()",không có phân hoạch không hợp lệ
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-327-BB-01,Phân hoạch,people: P1; questions: P1,people = []; cleaned_data['questions'] = [q1],view.form_valid(form),"Không gọi missing_questions_for_speaker, render_template_to_mail, save_draft; trả về super().form_valid(form)",Đúng như kết quả mong đợi,Pass
 V2-327-BB-02,Phân hoạch,people: P2; questions: P1,people = [p1]; missing_questions_for_speaker -> []; cleaned_data['questions'] = [q1],view.form_valid(form),"Không gọi render_template_to_mail, save_draft; không gọi get_question_queryset(); trả về super().form_valid(form)",Đúng như kết quả mong đợi,Pass
 V2-327-BB-03,Phân hoạch,people: P3; questions: P1,"people = [p1]; missing_questions_for_speaker -> [q1, q2]; cleaned_data['questions'] = [q1, q2]",view.form_valid(form),"Render mail với data['questions'] == '- Q1\n- Q2', locale=p1.effective_locale, gọi save_draft(mail, to_speakers=[p1]), trả về super().form_valid(form)",Đúng như kết quả mong đợi,Pass

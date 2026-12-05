@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-record.filters,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: None hoặc {} → trả về 0; P2: khác rỗng, mọi giá trị sau _as_values khớp defaults.get(param) → trả về 0; P3: khác rỗng, có ít nhất 1 phần tử khác defaults.get(param) (hoặc param không có trong defaults) → trả về số phần tử khác mặc định",không có phân hoạch không hợp lệ,"độ dài `len(record.filters)`: 0, 1, 2"
-record.table_class,int / miền có thứ tự,Norm (mặc định hợp lệ),P1: lớp bảng hợp lệ (hoặc None) truyền vào self.get_filter_defaults,không có phân hoạch không hợp lệ,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Record.filters,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `len(record.filters)`: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Record.filters,"P1: None hoặc {} → trả về 0; P2: khác rỗng, mọi giá trị sau _as_values khớp defaults.get(param) → trả về 0; P3: khác rỗng, có ít nhất 1 phần tử khác defaults.get(param) (hoặc param không có trong defaults) → trả về số phần tử khác mặc định",không có phân hoạch không hợp lệ
+Record.table_class,P1: lớp bảng hợp lệ (hoặc None) truyền vào self.get_filter_defaults,không có phân hoạch không hợp lệ
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-320-BB-01,Phân hoạch,record.filters: P1 (None),record = SimpleNamespace(filters=None,table_class=FakeTable),"TableExportTable.count_filters(self_gia, record)","0, không gọi get_filter_defaults",Đúng như kết quả mong đợi
 V2-320-BB-02,Phân hoạch,record.filters: P2,defaults = {'state': ['submitted']}; record.filters = {'state': ['submitted']},"TableExportTable.count_filters(self_gia, record)",0,Đúng như kết quả mong đợi,Pass
 V2-320-BB-03,Phân hoạch,record.filters: P3,"defaults = {'state': ['submitted']}; record.filters = {'state': ['accepted'], 'track': '1'}","TableExportTable.count_filters(self_gia, record)",2,Đúng như kết quả mong đợi,Pass

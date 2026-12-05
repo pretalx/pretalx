@@ -1,13 +1,18 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"tag_form (tags, action)",int / số lượng phần tử,Norm (mặc định hợp lệ),"F1: tags ⊆ event.tags, action ∈ {add, remove}",F2: tags rỗng/thiếu; F3: action ngoài choices (vd 'toggle'),Không có biên số – chỉ phân hoạch
-"Input [self, request] → action",int / số lượng phần tử,Norm (mặc định hợp lệ),A1: 'add'; A2: 'remove',-,Không có biên số – chỉ phân hoạch
-khoá s-<code> với value=='on',int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),K1: có ≥1,K2: không có (hoặc value khác 'on'),"số code chọn: 0, 1, 2"
-số submission khớp code trong queryset (count),int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),N1: >=1,N0: 0,"0, 1, 2"
-next url (get_next_url),datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),X1: có next hợp lệ → redirect; X2: không có → render lại,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Khoá s-<code> với value=='on',int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số code chọn: 0, 1, 2"
+Số submission khớp code trong danh sách (count),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+"Tag_form (tags, action)","F1: tags ⊆ event.tags, action ∈ {add, remove}",F2: tags rỗng/thiếu; F3: action ngoài choices (vd 'toggle')
+Action,A1: 'add'; A2: 'remove',—
+Khoá s-<code> với value=='on',K1: có ≥1,K2: không có (hoặc value khác 'on')
+Số submission khớp code trong danh sách (count),N1: >=1,N0: 0
+Next url (get_next_url),X1: có next hợp lệ → redirect; X2: không có → render lại,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U099-BB-01,Phân hoạch,tag_form: F1; action: A1; khoá s-: K1; count: N1; next: X2,"event E có tag T1; submission A, B (SUBMITTED); user orga có quyền orga_update_submission","POST tags=T1, action=add, s-A=on",A.tags chứa T1; message success 'Added tags to 1 proposals.'; 200 render (không có next),Đúng như kết quả mong đợi,Pass
 U099-BB-02,Phân hoạch,tag_form: F1; action: A2; khoá s-: K1; count: N1; next: X1,"event E có tag T1; submission A, B (SUBMITTED); user orga có quyền orga_update_submission; A đã có T1","POST /?next=/orga/event/e/submissions/ với tags=T1, action=remove, s-A=on (next đọc từ query string)",A không còn T1; message success 'Removed tags from 1 proposals.'; 302 redirect tới /orga/event/e/submissions/,Đúng như kết quả mong đợi,Pass
 U099-BB-03,Phân hoạch,tag_form: F2,"event E có tag T1; submission A, B (SUBMITTED); user orga có quyền orga_update_submission","POST action=add (không có tags), s-A=on",message error error_saving_changes; 200 render lại (self.get); A không đổi tag,Đúng như kết quả mong đợi,Pass

@@ -1,15 +1,21 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-has_filters,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True; P2: False,-,Không có biên số – chỉ phân hoạch
-cleaned_data['submissions'],int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng; P2: ≥1 code,-,"số code: 0, 1"
-cleaned_data['speakers'],int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng; P2: ≥1 speaker,-,"0, 1"
-tổ hợp người nhận,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: ít nhất một trong has_filters/submissions/speakers,P2: cả ba rỗng → ValidationError,Không có biên số – chỉ phân hoạch
-event.current_schedule,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: None; P2: có, submission có slot visible; P3: có nhưng không slot visible",-,"số slot: 0, 1, 2"
-managed_recipients,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: None/khác; P2: 'exclude' (giữ speaker có user_id); P3: 'only' (giữ speaker không user_id),-,Không có biên số – chỉ phân hoạch
-Input [self] → speaker.effective_email,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có; P2: không → unreachable_recipients (không trùng),-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Cleaned_data['submissions'],int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số code: 0, 1"
+Cleaned_data['speakers'],int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"0, 1"
+Event.current_schedule,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số slot: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Has_filters,P1: True; P2: False,—
+Cleaned_data['submissions'],P1: rỗng; P2: ≥1 code,—
+Cleaned_data['speakers'],P1: rỗng; P2: ≥1 speaker,—
+Tổ hợp người nhận,P1: ít nhất một trong has_filters/submissions/speakers,P2: cả ba rỗng → ValidationError
+Event.current_schedule,"P1: None; P2: có, submission có slot visible; P3: có nhưng không slot visible",—
+Managed_recipients,P1: None/khác; P2: 'exclude' (giữ speaker có user_id); P3: 'only' (giữ speaker không user_id),—
+Speaker.effective_email,P1: có; P2: không → unreachable_recipients (không trùng),—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U013-BB-01,Phân hoạch,has_filters: P1; cleaned_data['submissions']: P1; cleaned_data['speakers']: P1; tổ hợp người nhận: P1; event.current_schedule: P1; managed_recipients: P1; speaker.effective_email: P1,"filtered_submissions=[sub A (speakers S1,S2 đều có email)]; event không có current_schedule","has_filters=True, submissions=[], speakers=[], managed_recipients=None","form.is_valid()==True; _recipients==[{'submission':A,'speaker':S1},{'submission':A,'speaker':S2}]; unreachable_recipients==[]",Đúng như kết quả mong đợi,Pass
 U013-BB-02,Phân hoạch,has_filters: P2; cleaned_data['submissions']: P2; cleaned_data['speakers']: P2; tổ hợp người nhận: P1; event.current_schedule: P2; managed_recipients: P2; speaker.effective_email: P2,"sub B code='ABC' có speaker S3 (user_id=5, effective_email=''); current_schedule có slot X (is_visible=True) của B; S4.user_id=None","has_filters=False, submissions=['ABC'], speakers=[S4], managed_recipients='exclude'","_recipients==[{'submission':B,'slot':X,'speaker':S3}] (entry của S4 bị loại); unreachable_recipients==[S3]",Đúng như kết quả mong đợi,Pass
 U013-BB-03,Phân hoạch,has_filters: P1; cleaned_data['submissions']: P1; cleaned_data['speakers']: P2; tổ hợp người nhận: P1; event.current_schedule: P3; managed_recipients: P3; speaker.effective_email: P1,"filtered_submissions=[sub A (speaker S7 user_id=None, có email)]; current_schedule có, A chỉ có slot is_visible=False; S1.user_id=5, S5.user_id=None, đều có email","has_filters=True, speakers=[S1,S5], managed_recipients='only'","_recipients==[{'submission':A,'speaker':S7},{'speaker':S5}] (entry của A không có khoá 'slot'; S1 bị loại); unreachable_recipients==[]",Đúng như kết quả mong đợi,Pass

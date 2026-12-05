@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.published,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None (WIP); P2: có thời điểm,-,"published của bản khác: self-1s, =self, self+1s"
-các schedule khác của event,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có bản publish trước; P2: không có,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self.published,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"published của bản khác: self-1s, =self, self+1s"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.published,P1: None (WIP); P2: có thời điểm,—
+Các schedule khác của event,P1: có bản publish trước; P2: không có,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U387-BB-01,Phân hoạch,published: P1; others: P1,"v1 (t1), v2 (t2>t1), WIP",wip.previous_schedule,v2,Đúng như kết quả mong đợi,Pass
 U387-BB-02,Phân hoạch,published: P2; others: P2,v1 là bản đầu tiên (chỉ có thêm WIP),v1.previous_schedule,None,Đúng như kết quả mong đợi,Pass
 U387-BB-03,Biên,published khác = self,v1.published == v2.published,v2.previous_schedule,None (published__lt nghiêm ngặt),Đúng như kết quả mong đợi,Pass

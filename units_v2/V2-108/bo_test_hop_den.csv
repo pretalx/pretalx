@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-start / end có giá trị,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),"P1: cả hai có; P2: start có, end None → chỉ start; P3: cả hai None → ''","P4: start None, end có",Không có biên số – chỉ phân hoạch
-cùng ngày (theo timezone hiện hành),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: cùng ngày → định dạng ngắn '–'; P2: khác ngày → ' – ',-,end = start-ngày 23:59:59 (cùng ngày) / 00:00:00 ngày kế (khác ngày)
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Cùng ngày (theo timezone hiện hành),datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,end = start-ngày 23:59:59 (cùng ngày) / 00:00:00 ngày kế (khác ngày)
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Start / end có giá trị,"P1: cả hai có; P2: start có, end None → chỉ start; P3: cả hai None → ''","P4: start None, end có"
+Cùng ngày (theo timezone hiện hành),P1: cùng ngày → định dạng ngắn '–'; P2: khác ngày → ' – ',—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U158-BB-01,Phân hoạch,start / end có giá trị: P1; cùng ngày (theo timezone hiện hành): P1,activate timezone 'Europe/Berlin',"start=2025-05-01 08:00 UTC, end=2025-05-01 10:00 UTC","'<span class=""timerange-block"">{SHORT_DATE} {time 10:00}–{time 12:00}</span>' (separator '–' không khoảng trắng)",Đúng như kết quả mong đợi,Pass
 U158-BB-02,Phân hoạch,start / end có giá trị: P1; cùng ngày (theo timezone hiện hành): P2,activate 'Europe/Berlin' (UTC+2),"start=2025-05-01 20:00 UTC, end=2025-05-01 22:30 UTC","Ngày local khác (01/05 22:00 và 02/05 00:30) → dùng SHORT_DATETIME_FORMAT cho cả hai, separator ' – '",Đúng như kết quả mong đợi,Pass
 U158-BB-03,Phân hoạch,start / end có giá trị: P2,timezone UTC,"start=2025-05-01 10:00 UTC, end=None","Trả về render_time(start,'SHORT_DATETIME_FORMAT') (thẻ <time> chứa ngày giờ ngắn)",Đúng như kết quả mong đợi,Pass

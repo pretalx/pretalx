@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-f,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: None → trả về None; P2: đối tượng có temporary_file_path() trỏ tới ảnh hợp lệ; P3: đối tượng có read() và seek() (reset về 0 trước và sau verify) với ảnh hợp lệ; P4: đối tượng có read() nhưng không có seek() với ảnh hợp lệ; P5: dict {""content"": bytes} với ảnh hợp lệ",P6: ảnh gây DecompressionBombError/DecompressionBombWarning → ValidationError (quá nhiều pixel); P7: nội dung không phải ảnh / ảnh hỏng → ValidationError (invalid/corrupted image),không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+F,"P1: None → trả về None; P2: đối tượng có temporary_file_path() trỏ tới ảnh hợp lệ; P3: đối tượng có read() và seek() (reset về 0 trước và sau verify) với ảnh hợp lệ; P4: đối tượng có read() nhưng không có seek() với ảnh hợp lệ; P5: dict {""content"": bytes} với ảnh hợp lệ",P6: ảnh gây DecompressionBombError/DecompressionBombWarning → ValidationError (quá nhiều pixel); P7: nội dung không phải ảnh / ảnh hỏng → ValidationError (invalid/corrupted image)
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-051-BB-01,Phân hoạch,f: P1,—,f=None,Trả về None,Đúng như kết quả mong đợi,Pass
 V2-051-BB-02,Phân hoạch,f: P2,_open_image trả về ảnh hợp lệ,"f có temporary_file_path() -> ""/tmp/a.png""","Trả về None, gọi verify()",Đúng như kết quả mong đợi,Pass
 V2-051-BB-03,Phân hoạch,f: P3,_open_image trả về ảnh hợp lệ,"f là BytesIO(b""img"") (có read và seek)","Trả về None, f.seek(0) được gọi trước và sau verify",Đúng như kết quả mong đợi,Pass

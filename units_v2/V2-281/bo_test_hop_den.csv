@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"request.headers[""HX-Current-URL""]",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: URL cùng host & scheme, không có query → trả về path; P2: URL cùng host & scheme, có query → trả về path?query","P3: thiếu header hoặc chuỗi rỗng """" → None; P4: URL khác host → None; P5: URL dùng http:// khi request.is_secure()=True → None",không có biên số – chỉ phân hoạch
-request.is_secure(),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: False (cho phép http/https); P2: True (chỉ cho phép https),không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+"Request.headers[""HX-Current-URL""]","P1: URL cùng host & scheme, không có query → trả về path; P2: URL cùng host & scheme, có query → trả về path?query","P3: thiếu header hoặc chuỗi rỗng """" → None; P4: URL khác host → None; P5: URL dùng http:// khi request.is_secure()=True → None"
+Request.is_secure(),P1: False (cho phép http/https); P2: True (chỉ cho phép https),không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-281-BB-01,Phân hoạch,HX-Current-URL: P1; is_secure: P1,"host='example.com', is_secure=False",HX-Current-URL='http://example.com/orga/events/',Trả về '/orga/events/',Đúng như kết quả mong đợi,Pass
 V2-281-BB-02,Phân hoạch,HX-Current-URL: P2; is_secure: P2,"host='example.com', is_secure=True",HX-Current-URL='https://example.com/orga/events/?page=2&q=test',Trả về '/orga/events/?page=2&q=test',Đúng như kết quả mong đợi,Pass
 V2-281-BB-03,Phân hoạch,HX-Current-URL: P3,"host='example.com', is_secure=False",headers={} (thiếu HX-Current-URL),Trả về None,Đúng như kết quả mong đợi,Pass

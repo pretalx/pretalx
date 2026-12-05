@@ -1,32 +1,34 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-081 (`resolve_envelope`)
+# Kiểm thử Hộp đen hợp nhất — V2-081 (`resolve_envelope`)
 
 - **File nguồn:** `src/pretalx/mail/domain/smtp.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_081_resolve_envelope.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_081_resolve_envelope.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `reply_to (tham số)` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số địa chỉ: 0, 1, 2.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `event`, `mail_settings['smtp_use_custom'] / mail_from`, `mail_settings['reply_to']`, `event.email`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Reply_to (tham số) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số địa chỉ: 0, 1, 2 |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `reply_to (tham số)` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: None/''/[] ; P2: str có dấu phẩy; P3: list | - | số địa chỉ: 0, 1, 2 |
-| `event` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: None (mail hệ thống); P2: Event | - | Không có biên số – chỉ phân hoạch |
-| `mail_settings['smtp_use_custom'] / mail_from` | datetime (YYYY-MM-DD HH:MM:SS) | Norm (mặc định hợp lệ) | P1: False → sender=MAIL_FROM; P2: True + mail_from có giá trị; P3: True + mail_from rỗng | - | Không có biên số – chỉ phân hoạch |
-| `mail_settings['reply_to']` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: rỗng; P2: có giá trị | - | Không có biên số – chỉ phân hoạch |
-| `event.email` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: có giá trị; P2: rỗng | - | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Event, Mail_settings['smtp_use_custom'] / mail_from, Mail_settings['reply_to'], Event.email.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Reply_to (tham số) | P1: None/''/[] ; P2: str có dấu phẩy; P3: list | — |
+| Event | P1: None (mail hệ thống); P2: Event | — |
+| Mail_settings['smtp_use_custom'] / mail_from | P1: False → sender=MAIL_FROM; P2: True + mail_from có giá trị; P3: True + mail_from rỗng | — |
+| Mail_settings['reply_to'] | P1: rỗng; P2: có giá trị | — |
+| Event.email | P1: có giá trị; P2: rỗng | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U078-BB-01` | Phân hoạch | reply_to (tham số): P2; event: P1 | settings.MAIL_FROM='noreply@pretalx.org' | resolve_envelope(None, 'a@x.org,b@y.org') | ('pretalx <noreply@pretalx.org>', ['a@x.org','b@y.org'], mailers.default) | Đúng như kết quả mong đợi | **Pass** |
 | `U078-BB-02` | Phân hoạch | reply_to (tham số): P1; event: P2; mail_settings['smtp_use_custom'] / mail_from: P1; mail_settings['reply_to']: P1; event.email: P1 | E.name='Conf', E.email='orga@conf.org', smtp_use_custom=False, reply_to='' | resolve_envelope(E, None) | sender=='Conf <noreply@pretalx.org>'; reply_to==['Conf <orga@conf.org>']; backend mailers.default | Đúng như kết quả mong đợi | **Pass** |

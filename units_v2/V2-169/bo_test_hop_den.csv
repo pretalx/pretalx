@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.cleaned_data['custom_domain'] so với self.initial.get('custom_domain'),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: không đổi sau chuẩn hóa → trả về value, bỏ qua DNS; P2: đổi sang domain mới hợp lệ; P3: xóa domain (đổi sang rỗng/None)",P4: đổi sang domain không hợp lệ (validate_custom_domain ném ValidationError),không có biên số – chỉ phân hoạch
-trạng thái trỏ DNS (custom_domain_points_to_site),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True (đã trỏ tới SITE_HOST) → không có cảnh báo; P2: False (chưa trỏ tới SITE_HOST) → đặt self.custom_domain_warning,không có,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.cleaned_data['custom_domain'] so với self.initial.get('custom_domain'),"P1: không đổi sau chuẩn hóa → trả về value, bỏ qua DNS; P2: đổi sang domain mới hợp lệ; P3: xóa domain (đổi sang rỗng/None)",P4: đổi sang domain không hợp lệ (validate_custom_domain ném ValidationError)
+Trạng thái trỏ DNS (custom_domain_points_to_site),P1: True (đã trỏ tới SITE_HOST) → không có cảnh báo; P2: False (chưa trỏ tới SITE_HOST) → đặt self.custom_domain_warning,không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-169-BB-01,Phân hoạch,domain: P1,initial={'custom_domain': 'https://conf.example.com/'},cleaned_data={'custom_domain': 'https://conf.example.com'},"Trả về 'https://conf.example.com', không gọi validate_custom_domain, không đặt custom_domain_warning",Đúng như kết quả mong đợi,Pass
 V2-169-BB-02,Phân hoạch,domain: P2; DNS: P1,"initial={}, custom_domain_points_to_site trả về True",cleaned_data={'custom_domain': 'https://new.example.com'},"Trả về 'https://new.example.com', không đặt custom_domain_warning",Đúng như kết quả mong đợi,Pass
 V2-169-BB-03,Phân hoạch,domain: P2; DNS: P2,"initial={}, custom_domain_points_to_site trả về False",cleaned_data={'custom_domain': 'https://unpointed.example.com'},"Trả về 'https://unpointed.example.com', self.custom_domain_warning chứa domain và settings.SITE_HOST",Đúng như kết quả mong đợi,Pass

@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-old_value/new_value,str / độ dài (int),Norm (mặc định hợp lệ),P1: cả hai str khác rỗng → diff,"P2: một bên None/''; P3: kiểu khác str (int, list)",Không có biên số – chỉ phân hoạch
-threshold,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None/0 → luôn diff; P2: >0 → chỉ diff khi len(old) hoặc len(new) >= threshold,-,"len = threshold-1, threshold, threshold+1"
-markdown,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: True → render markdown nếu phát hiện; P2: False,-,Không có biên số – chỉ phân hoạch
-nội dung,str / độ dài (int),Norm (mặc định hợp lệ),P1: văn bản thường; P2: chứa markdown; P3: chứa ký tự HTML,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Threshold,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"len = threshold-1, threshold, threshold+1"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Old_value/new_value,P1: cả hai str khác rỗng → diff,"P2: một bên None/''; P3: kiểu khác str (int, list)"
+Threshold,P1: None/0 → luôn diff; P2: >0 → chỉ diff khi len(old) hoặc len(new) >= threshold,—
+Markdown,P1: True → render markdown nếu phát hiện; P2: False,—
+Nội dung,P1: văn bản thường; P2: chứa markdown; P3: chứa ký tự HTML,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U017-BB-01,Phân hoạch,old_value/new_value: P1; threshold: P1; markdown: P1; nội dung: P1,-,"render_diff('hello world', 'hello there')",is_diff True; old_html chứa 'hello ' và '<del>world</del>'; new_html chứa '<ins>there</ins>',Đúng như kết quả mong đợi,Pass
 U017-BB-02,Phân hoạch,old_value/new_value: P1; threshold: P2; markdown: P1; nội dung: P2,-,"render_diff('line1\nold *x*', 'line1\nnew *x*', threshold=5)",is_diff True (len >= 5); old_html/new_html đã qua render_markdown (có thẻ <p>/<em>) chứa <del>old</del>/<ins>new</ins>,Đúng như kết quả mong đợi,Pass
 U017-BB-03,Phân hoạch,old_value/new_value: P1; threshold: P1; markdown: P2; nội dung: P3,-,"render_diff('a <b>', 'a <c>', markdown=False)","is_diff True; HTML chứa '&lt;b&gt;' / '&lt;c&gt;', không có thẻ <b> thô",Đúng như kết quả mong đợi,Pass

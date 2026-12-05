@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-type(activitylog.content_object),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: Submission; P2: SubmissionComment; P3: Review; P4: Question; P5: AnswerOption; P6: Answer; P7: CfP; P8: MailTemplate; P9: QueuedMail; P10: SpeakerProfile; P11: Event; P12: model khác có urls/orga_urls và __str__ riêng,"P13: None hoặc model không có __str__ riêng/không có urls → ('','','')",không có biên số – chỉ phân hoạch
-submission.state,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: accepted/confirmed → 'Session'; P2: trạng thái khác → 'Proposal',-,không có biên số – chỉ phân hoạch
-Answer.submission,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có → url submission; P2: None → url question,-,không có biên số – chỉ phân hoạch
-Input [activitylog] → link_text,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: khác rỗng → escape; P2: rỗng → dùng url,-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Type(activitylog.content_object),P1: Submission; P2: SubmissionComment; P3: Review; P4: Question; P5: AnswerOption; P6: Answer; P7: CfP; P8: MailTemplate; P9: QueuedMail; P10: SpeakerProfile; P11: Event; P12: model khác có urls/orga_urls và __str__ riêng,"P13: None hoặc model không có __str__ riêng/không có urls → ('','','')"
+Submission.state,P1: accepted/confirmed → 'Session'; P2: trạng thái khác → 'Proposal',—
+Answer.submission,P1: có → url submission; P2: None → url question,—
+Link_text,P1: khác rỗng → escape; P2: rỗng → dùng url,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U045-BB-01,Phân hoạch,type(activitylog.content_object): P1; submission.state: P2; link_text: P1,Submission state='submitted' title='A <b>',activitylog_object_parts(log),"Trả về ('Proposal', submission.orga_urls.base, 'A &lt;b&gt;')",Đúng như kết quả mong đợi,Pass
 U045-BB-02,Phân hoạch,type(activitylog.content_object): P1; submission.state: P1; link_text: P1,Submission state='accepted' title='A',activitylog_object_parts(log),text=='Session',Đúng như kết quả mong đợi,Pass
 U045-BB-03,Phân hoạch,type(activitylog.content_object): P2; submission.state: P1; link_text: P1,SubmissionComment pk=7 của submission confirmed,activitylog_object_parts(log),url==submission.orga_urls.comments+'#comment-7'; text 'Session'; link_text=escape(title),Đúng như kết quả mong đợi,Pass

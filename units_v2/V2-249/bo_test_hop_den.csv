@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-"options[""email""]",int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: danh sách rỗng [] → không gửi email; P2: danh sách có >= 1 địa chỉ, gửi thành công → ghi stdout (SUCCESS); P3: gặp OSError khi gửi → ghi stderr (ERROR); P4: gặp smtplib.SMTPException khi gửi → ghi stderr (ERROR)","P5: options thiếu khóa ""email"" → KeyError","số phần tử `options[""email""]` (vòng lặp `for`): 0 phần tử (min), 1 phần tử (min+1), 2 phần tử"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+"Options[""email""]",int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số phần tử `options[""email""]` (vòng lặp `for`): 0 phần tử (min), 1 phần tử (min+1), 2 phần tử"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+"Options[""email""]","P1: danh sách rỗng [] → không gửi email; P2: danh sách có >= 1 địa chỉ, gửi thành công → ghi stdout (SUCCESS); P3: gặp OSError khi gửi → ghi stderr (ERROR); P4: gặp smtplib.SMTPException khi gửi → ghi stderr (ERROR)","P5: options thiếu khóa ""email"" → KeyError"
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-249-BB-01,Phân hoạch,"options[""email""]: P1","Stub self (stdout, stderr, style), stub task_send_transient.apply",handle(email=[]),"Không gọi apply, stdout và stderr rỗng",Đúng như kết quả mong đợi,Pass
 V2-249-BB-02,Phân hoạch,"options[""email""]: P2",Stub task_send_transient.apply thành công,"handle(email=[""a@example.com""])","Gọi apply với to=[""a@example.com""], html=None; ghi ""Test email sent to a@example.com"" ra stdout; stderr rỗng",Đúng như kết quả mong đợi,Pass
 V2-249-BB-03,Phân hoạch,"options[""email""]: P3","Stub task_send_transient.apply ném OSError(""conn refused"")","handle(email=[""a@example.com""])","Không văng lỗi; ghi ""Failed to send test email to a@example.com: conn refused"" ra stderr; stdout rỗng",Đúng như kết quả mong đợi,Pass

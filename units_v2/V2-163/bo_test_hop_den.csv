@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-status_code,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: 4031 -> handle_csrf_failure; P2: 500 -> handle_500; P3: 400/403/404 -> error_view_function,"P4: mã khác (401, 405, 4030, 4032...) -> KeyError","399, 400, 401; 402, 403, 404, 405; 499, 500, 501; 4030, 4031, 4032"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Status_code,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"399, 400, 401; 402, 403, 404, 405; 499, 500, 501; 4030, 4031, 4032"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Status_code,P1: 4031 -> handle_csrf_failure; P2: 500 -> handle_500; P3: 400/403/404 -> error_view_function,"P4: mã khác (401, 405, 4030, 4032...) -> KeyError"
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U276-BB-01,Phân hoạch,status_code: P1,-,error_view(4031),Trả đúng đối tượng hàm handle_csrf_failure,Đúng như kết quả mong đợi,Pass
 U276-BB-02,Phân hoạch,status_code: P2,-,error_view(500),Trả đúng hàm handle_500,Đúng như kết quả mong đợi,Pass
 U276-BB-03,Phân hoạch,status_code: P3,-,error_view(404)(request),"Hàm trả về gọi handle_404(request, exception=Http404()); response status 404",Đúng như kết quả mong đợi,Pass

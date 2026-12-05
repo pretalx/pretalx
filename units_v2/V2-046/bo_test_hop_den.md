@@ -1,34 +1,36 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-046 (`InfoStep.get_resource_formset`)
+# Kiểm thử Hộp đen hợp nhất — V2-046 (`InfoStep.get_resource_formset`)
 
 - **File nguồn:** `src/pretalx/cfp/flow/steps.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_046_InfoStep_get_resource_formset.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_046_InfoStep_get_resource_formset.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `self._get_stored_resource_files()` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số lượng file lưu tạm: 0, 1, 2.
-  - `self.cfp_session["data"]["info__resources"]` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số phần tử `stored`: 0 vs 1.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `self._resources_enabled`, `submission`, `from_storage`, `self.request.method`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Self._get_stored_resource_files() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số lượng file lưu tạm: 0, 1, 2 |
+| Self.cfp_session["data"]["info__resources"] | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử `stored`: 0 vs 1 |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `self._resources_enabled` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: False → trả về None; P2: True → tạo formset | — | Không có biên số – chỉ phân hoạch |
-| `submission` | int / miền có thứ tự | Norm (mặc định hợp lệ) | P1: đối tượng có resources.all(); P2: None → dùng Resource.objects.none() | — | Không có biên số – chỉ phân hoạch |
-| `from_storage` | bool | Norm (mặc định hợp lệ) | P1: False; P2: True | — | Không có biên số – chỉ phân hoạch |
-| `self.request.method` | int / miền có thứ tự | Norm (mặc định hợp lệ) | P1: "POST"; P2: khác "POST" (vd "GET") | — | Không có biên số – chỉ phân hoạch |
-| `self._get_stored_resource_files()` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: rỗng {}; P2: có key mới (chưa có trong FILES); P3: có key trùng FILES (giữ file mới upload) | — | số lượng file lưu tạm: 0, 1, 2 |
-| `self.cfp_session["data"]["info__resources"]` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: không rỗng; P2: rỗng / không tồn tại | — | số phần tử `stored`: 0 vs 1 |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self._resources_enabled, Submission, From_storage, Self.request.method.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Self._resources_enabled | P1: False → trả về None; P2: True → tạo formset | — |
+| Submission | P1: đối tượng có resources.all(); P2: None → dùng Resource.objects.none() | — |
+| From_storage | P1: False; P2: True | — |
+| Self.request.method | P1: "POST"; P2: khác "POST" (vd "GET") | — |
+| Self._get_stored_resource_files() | P1: rỗng {}; P2: có key mới (chưa có trong FILES); P3: có key trùng FILES (giữ file mới upload) | — |
+| Self.cfp_session["data"]["info__resources"] | P1: không rỗng; P2: rỗng / không tồn tại | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-046-BB-01` | Phân hoạch | _resources_enabled: P1 | _resources_enabled=False | submission=None, from_storage=False | Trả về None | Đúng như kết quả mong đợi | **Pass** |
 | `V2-046-BB-02` | Phân hoạch | _resources_enabled: P2; submission: P1; from_storage: P1; method: P1; stored_files: P2 | POST có FILES={"f1": new1}, stored files {"f2": old2} | submission=sub, from_storage=False | Formset với data=POST, files={"f1": new1, "f2": old2}, queryset=sub.resources.all(), prefix="resource" | Đúng như kết quả mong đợi | **Pass** |

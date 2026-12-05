@@ -1,11 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-event.locales,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: len(event.locales) <= 1 → không gán subject.help_text; P2: len(event.locales) > 1 → gán subject.help_text đa ngôn ngữ,không có,"`len(event.locales)`: 0 (dưới biên), 1 (biên ngưỡng `> 1`), 2 (cận biên `1 + 1`)"
-filtered_submissions,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: None → fallback event.submissions.none(); P2: khác None → giữ nguyên đối tượng truyền vào,không có,Không có biên số – chỉ phân hoạch
-has_filters,bool,Norm (mặc định hợp lệ),P1: False (mặc định); P2: True,không có,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Event.locales,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(event.locales)`: 0 (dưới biên), 1 (biên ngưỡng `> 1`), 2 (cận biên `1 + 1`)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Event.locales,P1: len(event.locales) <= 1 → không gán subject.help_text; P2: len(event.locales) > 1 → gán subject.help_text đa ngôn ngữ,không có
+Filtered_submissions,P1: None → fallback event.submissions.none(); P2: khác None → giữ nguyên đối tượng truyền vào,không có
+Has_filters,P1: False (mặc định); P2: True,không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-305-BB-01,Phân hoạch,"event.locales: P1 ([""en""]); filtered_submissions: P1 (None); has_filters: P1 (False)","event có 1 locale ""en"", 2 submissions; stub super().__init__, submitters_for_event, filter_reachable","WriteSessionMailForm.__init__(form, event=event)",filtered_submissions là event.submissions.none(); has_filters is False; submissions.choices khớp danh sách; subject.help_text giữ nguyên; warnings == []; label_from_instance(obj) trả về obj.get_display_name(),Đúng như kết quả mong đợi,Pass
 V2-305-BB-02,Phân hoạch,"event.locales: P2 ([""en"", ""de""]); filtered_submissions: P2 (custom_qs); has_filters: P2 (True)","event có 2 locales [""en"", ""de""], truyền filtered_submissions=custom_qs, has_filters=True","WriteSessionMailForm.__init__(form, event=event, filtered_submissions=custom_qs, has_filters=True)",filtered_submissions is custom_qs; has_filters is True; subject.help_text chứa hướng dẫn đa ngôn ngữ; warnings == [],Đúng như kết quả mong đợi,Pass
 V2-305-BB-03,Cận biên,"len(event.locales) = 0 (1 - 1, P1)","event.locales = [], subject.help_text = """" ban đầu","WriteSessionMailForm.__init__(form, event=event)","subject.help_text == """" (không gán hướng dẫn đa ngôn ngữ)",Đúng như kết quả mong đợi,Pass

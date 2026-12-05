@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-columns,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: không chứa ""tags"", ""resources"" và không giao slot_columns; P2: chứa ""tags""/""resources"", không giao slot_columns; P3: giao slot_columns khác rỗng (không chứa ""tags""/""resources""); P4: chứa cả ""tags""/""resources"" và giao slot_columns",không có phân hoạch lỗi kiểu với đầu vào là set[str],"số cột `len(columns)` = 0, 1; số cột thuộc `slot_columns` = 0, 1, 2"
-self.event,int / miền có thứ tự,Norm (mặc định hợp lệ),P1: event khác None (truthy); P2: event = None (falsy),không có phân hoạch không hợp lệ,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Columns,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số cột `len(columns)` = 0, 1; số cột thuộc `slot_columns` = 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Columns,"P1: không chứa ""tags"", ""resources"" và không giao slot_columns; P2: chứa ""tags""/""resources"", không giao slot_columns; P3: giao slot_columns khác rỗng (không chứa ""tags""/""resources""); P4: chứa cả ""tags""/""resources"" và giao slot_columns",không có phân hoạch lỗi kiểu với đầu vào là set[str]
+Self.event,P1: event khác None (truthy); P2: event = None (falsy),không có phân hoạch không hợp lệ
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-317-BB-01,Phân hoạch,columns: P1; self.event: P1,self.event = event,"column_prefetches({'title', 'state'})","[], không gọi current_slots_prefetch",Đúng như kết quả mong đợi,Pass
 V2-317-BB-02,Phân hoạch,columns: P2; self.event: P1,self.event = event,"column_prefetches({'tags', 'resources'})","['tags', 'resources'], không gọi current_slots_prefetch",Đúng như kết quả mong đợi,Pass
 V2-317-BB-03,Phân hoạch,columns: P3; self.event: P1,self.event = event; stub current_slots_prefetch(event) -> slot_pf,column_prefetches({'room'}),[slot_pf],Đúng như kết quả mong đợi,Pass

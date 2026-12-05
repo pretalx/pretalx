@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-activitylog.action_type,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: thuộc TEMPLATE_LOG_NAMES; P2: thuộc LOG_ALIASES; P3: thuộc LOG_NAMES trực tiếp; P4: không thuộc bảng nào → None,—,không có biên số
-activitylog.data (khi action_type thuộc TEMPLATE_LOG_NAMES),str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: dict đủ placeholder → format; P2: dict thiếu placeholder → fallback; P3: không phải dict (None/list) → fallback,—,không có biên số
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Activitylog.action_type,P1: thuộc TEMPLATE_LOG_NAMES; P2: thuộc LOG_ALIASES; P3: thuộc LOG_NAMES trực tiếp; P4: không thuộc bảng nào → None,—
+Activitylog.data (khi action_type thuộc TEMPLATE_LOG_NAMES),P1: dict đủ placeholder → format; P2: dict thiếu placeholder → fallback; P3: không phải dict (None/list) → fallback,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-150-BB-01,Phân hoạch,action_type: P1 (TEMPLATE_LOG_NAMES); data: P1 (dict đủ placeholder),"TEMPLATE_LOG_NAMES={""evt.del"": ""Event {name} ({slug}) deleted.""}","default_activitylog_display(None, log(action_type=""evt.del"", data={""name"": ""Conf"", ""slug"": ""c26"", ""extra"": 1}))","""Event Conf (c26) deleted.""",Đúng như kết quả mong đợi,Pass
 V2-150-BB-02,Phân hoạch,action_type: P1 (TEMPLATE_LOG_NAMES); data: P2 (dict thiếu placeholder),"TEMPLATE_LOG_NAMES={""evt.del"": ""Event {name} ({slug})""}, LOG_NAMES={""evt.del"": ""Fallback text""}","default_activitylog_display(None, log(action_type=""evt.del"", data={""name"": ""Conf""}))","""Fallback text""",Đúng như kết quả mong đợi,Pass
 V2-150-BB-03,Phân hoạch,action_type: P1 (TEMPLATE_LOG_NAMES); data: P3 (None),"TEMPLATE_LOG_NAMES={""evt.del"": ""Event {name}""}, LOG_NAMES={}","default_activitylog_display(None, log(action_type=""evt.del"", data=None))",None,Đúng như kết quả mong đợi,Pass

@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-app_configs,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: None → gọi _postgres_version_messages(); P2: danh sách rỗng [] → gọi _postgres_version_messages(); P3: danh sách không rỗng [cfg1, ...] → trả về []",không có,"độ dài danh sách `app_configs`: 0 (`[]`, biên) vs 1 (`[cfg1]`, cận biên)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+App_configs,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài danh sách `app_configs`: 0 (`[]`, biên) vs 1 (`[cfg1]`, cận biên)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+App_configs,"P1: None → gọi _postgres_version_messages(); P2: danh sách rỗng [] → gọi _postgres_version_messages(); P3: danh sách không rỗng [cfg1, ...] → trả về []",không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-235-BB-01,Phân hoạch,app_configs: P1 (None),_postgres_version_messages() trả về [Warning('pretalx.W007')],check_postgres_version_deploy(None),Trả về [Warning('pretalx.W007')],Đúng như kết quả mong đợi,Pass
 V2-235-BB-02,Phân hoạch,app_configs: P2 ([]),_postgres_version_messages() trả về [Warning('pretalx.W007')],check_postgres_version_deploy([]),Trả về [Warning('pretalx.W007')],Đúng như kết quả mong đợi,Pass
 V2-235-BB-03,Phân hoạch,app_configs: P3 (không rỗng),_postgres_version_messages() trả về [Warning('pretalx.W007')],"check_postgres_version_deploy(['app1', 'app2'])",Trả về [] và không gọi _postgres_version_messages(),Đúng như kết quả mong đợi,Pass

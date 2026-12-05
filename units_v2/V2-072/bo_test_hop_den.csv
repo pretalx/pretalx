@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-token.split_contents() (số bit thuộc tính),int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: 0 thuộc tính → {}; P2: >=1 cặp name=value hợp lệ,-,"0, 1, 2 thuộc tính"
-dạng của mỗi bit,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: 'name=value' (value có thể chứa '='),P2: không có '='; P3: 'name=' value rỗng,Không có biên số – chỉ phân hoạch
-name so với props,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: name ∈ props,P2: name ∉ props (props rỗng → 'none'); P3: name trùng lặp,Không có biên số – chỉ phân hoạch
-slots,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: () → không in Slots; P2: có slot → in ' Slots: ...',-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Token.split_contents() (số bit thuộc tính),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"0, 1, 2 thuộc tính"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Token.split_contents() (số bit thuộc tính),P1: 0 thuộc tính → {}; P2: >=1 cặp name=value hợp lệ,—
+Dạng của mỗi bit,P1: 'name=value' (value có thể chứa '='),P2: không có '='; P3: 'name=' value rỗng
+Name so với props,P1: name ∈ props,P2: name ∉ props (props rỗng → 'none'); P3: name trùng lặp
+Slots,P1: () → không in Slots; P2: có slot → in ' Slots: ...',—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U131-BB-01,Phân hoạch,token.split_contents() (số bit thuộc tính): P2; dạng của mỗi bit: P1; name so với props: P1; slots: P2,"parser mock compile_filter; props={'href'}, slots=('body',)","token ""{% link href='a=b' %}""","Trả về {'href': parser.compile_filter(""'a=b'"")} (tách ở dấu '=' đầu tiên)",Đúng như kết quả mong đợi,Pass
 U131-BB-02,Phân hoạch,dạng của mỗi bit: P2,props={'label'},token '{% button label %}',"TemplateSyntaxError: ""{% button %} takes attribute=value pairs, but got 'label'.""",Đúng như kết quả mong đợi,Pass
 U131-BB-03,Phân hoạch,dạng của mỗi bit: P3,props={'label'},token '{% button label= %}',"TemplateSyntaxError: ""{% button %} takes attribute=value pairs, but got 'label='.""",Đúng như kết quả mong đợi,Pass

@@ -1,14 +1,18 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-skip_logging,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: False; P2: True,-,không có biên số – chỉ phân hoạch
-"Input [self, form, skip_logging] → _has_super (lớp cha có form_valid)",collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có; P2: không -> _save_form,-,không có biên số – chỉ phân hoạch
-self.object,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: None; P2: đã tồn tại, có get_instance_data, _state.adding=False; P3: _state.adding=True; P4: không có get_instance_data",-,không có biên số – chỉ phân hoạch
-"Input [self, form, skip_logging] → action / permission_action",date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,-,không có biên số – chỉ phân hoạch
-form.has_changed(),collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: True; P2: False,-,không có biên số – chỉ phân hoạch
-object.log_action,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có; P2: không,-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Skip_logging,P1: False; P2: True,—
+_has_super (lớp cha có form_valid),P1: có; P2: không -> _save_form,—
+Self.object,"P1: None; P2: đã tồn tại, có get_instance_data, _state.adding=False; P3: _state.adding=True; P4: không có get_instance_data",—
+Action / permission_action,P1: create/update -> 'saved'; P2: delete -> 'deleted'; P3: khác/None -> không message,—
+Form.has_changed(),P1: True; P2: False,—
+Object.log_action,P1: có; P2: không,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U062-BB-01,Phân hoạch,skip_logging: P2; _has_super (lớp cha có form_valid): P2,View chỉ kế thừa FormLoggingMixin; form ModelForm hợp lệ; get_success_url='/ok/',"form_valid(form, skip_logging=True)","form.save() được gọi; self.object=form.instance; trả redirect 302 '/ok/'; không message, không log",Đúng như kết quả mong đợi,Pass
 U062-BB-02,Phân hoạch,skip_logging: P1; _has_super (lớp cha có form_valid): P1; self.object: P2; action / permission_action: P1; form.has_changed(): P1; object.log_action: P1,View kế thừa ModelFormMixin; self.object = Submission đã lưu title='A'; user orga; action='update',form_valid(form) với form đổi title='B',"Trả kết quả super().form_valid(form); messages.success 'saved'; object.log_action('.update', person=user, orga=True, old_data={...title:'A'}, new_data={...title:'B'}); 1 ActivityLog mới",Đúng như kết quả mong đợi,Pass
 U062-BB-03,Phân hoạch,skip_logging: P1; _has_super (lớp cha có form_valid): P2; self.object: P1; action / permission_action: P1; form.has_changed(): P1; object.log_action: P1,View chỉ kế thừa FormLoggingMixin; self.object=None; action='create'; get_success_url='/ok/',"form_valid(form) với form tạo mới hợp lệ, has_changed=True","Không truy vấn đối tượng cũ; _save_form lưu và redirect '/ok/'; messages.success 'saved'; log_action('.create', person=user, orga=True) không có old_data/new_data",Đúng như kết quả mong đợi,Pass

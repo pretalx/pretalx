@@ -1,33 +1,33 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-102 (`FormFlowStep.get_form`)
+# Kiểm thử Hộp đen hợp nhất — V2-102 (`FormFlowStep.get_form`)
 
 - **File nguồn:** `src/pretalx/cfp/flow/base.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_102_FormFlowStep_get_form.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_102_FormFlowStep_get_form.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `self.get_files() (stored_files)` — Kiểu/bước: `collection / int (ε = 1 phần tử)`, `nom`: `kích thước giữa miền hợp lệ`, Biên & cận biên: số phần tử stored_files trong nhánh POST: 0 (biên), 1, 2 (cận biên).
-  - ``self.get_files()` (`stored_files`)` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số phần tử `stored_files` trong nhánh POST: 0 (biên), 1, 2 (cận biên).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `from_storage`, `self.request.method`, `self.get_form_data()`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Self.get_files() (stored_files) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số phần tử stored_files trong nhánh POST: 0 (biên), 1, 2 (cận biên) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `from_storage` | bool | Norm (mặc định hợp lệ) | P1: False; P2: True | — | Không có biên số – chỉ phân hoạch |
-| `self.request.method` | int / miền có thứ tự | Norm (mặc định hợp lệ) | P1: "GET"; P2: "POST" (khác "GET") | — | Không có biên số – chỉ phân hoạch |
-| `self.get_form_data()` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: None / {} (rỗng); P2: dict có dữ liệu | — | Không có biên số – chỉ phân hoạch |
-| `self.get_files() (stored_files)` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: None / {} (rỗng); P2: có phần tử chưa tồn tại trong FILES và chưa bị clear; P3: có phần tử trùng khóa trong FILES; P4: có phần tử bị _is_cleared(key)=True | — | số phần tử stored_files trong nhánh POST: 0 (biên), 1, 2 (cận biên) |
-| ``self.get_files()` (`stored_files`)` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | - | - | số phần tử `stored_files` trong nhánh POST: 0 (biên), 1, 2 (cận biên) |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* From_storage, Self.request.method, Self.get_form_data().
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| From_storage | P1: False; P2: True | — |
+| Self.request.method | P1: "GET"; P2: "POST" (khác "GET") | — |
+| Self.get_form_data() | P1: None / {} (rỗng); P2: dict có dữ liệu | — |
+| Self.get_files() (stored_files) | P1: None / {} (rỗng); P2: có phần tử chưa tồn tại trong FILES và chưa bị clear; P3: có phần tử trùng khóa trong FILES; P4: có phần tử bị _is_cleared(key)=True | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-102-BB-01` | Phân hoạch | method: P1 (GET); from_storage: P1 (False); get_form_data: P1 ({}) | initial={'title': 'Init'}, stored_files={'f1': file1} | get_form(from_storage=False) | form_class nhận data=None, initial={'title': 'Init'}, files=None; gọi _annotate_stored_filenames(form, stored_files); trả về form | Đúng như kết quả mong đợi | **Pass** |
 | `V2-102-BB-02` | Phân hoạch | method: P1 (GET); from_storage: P1 (False); get_form_data: P2 ({'title': 'Saved'}) | stored_files={'f1': file1} | get_form(from_storage=False) | form_class nhận data={'title': 'Saved'}, initial={}, files={'f1': file1}; gọi _annotate_stored_filenames | Đúng như kết quả mong đợi | **Pass** |

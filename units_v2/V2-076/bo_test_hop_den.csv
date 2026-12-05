@@ -1,10 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-sa[0] (chuỗi địa chỉ IP),domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),"P1: Multicast (vd 224.0.0.1); P2: Loopback (vd 127.0.0.1); P3: Link-local (vd 169.254.1.1); P4: Private (vd 10.0.0.1); P5: CGNAT RFC 6598 100.64.0.0/10 (vd 100.64.0.1); P6: Public (vd 8.8.8.8, 2606:4700:4700::1111)","P7: Chuỗi không phải IP hợp lệ (vd ""not-an-ip"") → ValueError","CGNAT 100.64.0.0/10: 100.63.255.255, 100.64.0.0, 100.127.255.255, 100.128.0.0; Multicast: 223.255.255.255, 224.0.0.0"
-`sa[0]` (chuỗi địa chỉ IP),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"CGNAT `100.64.0.0/10`: `100.63.255.255`, `100.64.0.0`, `100.127.255.255`, `100.128.0.0`; Multicast: `223.255.255.255`, `224.0.0.0`"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Sa[0] (chuỗi địa chỉ IP),Trạng thái / đối tượng (không có biên số),mức bình thường (xem điều kiện nền),"CGNAT 100.64.0.0/10: 100.63.255.255, 100.64.0.0, 100.127.255.255, 100.128.0.0; Multicast: 223.255.255.255, 224.0.0.0"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Sa[0] (chuỗi địa chỉ IP),"P1: Multicast (vd 224.0.0.1); P2: Loopback (vd 127.0.0.1); P3: Link-local (vd 169.254.1.1); P4: Private (vd 10.0.0.1); P5: CGNAT RFC 6598 100.64.0.0/10 (vd 100.64.0.1); P6: Public (vd 8.8.8.8, 2606:4700:4700::1111)","P7: Chuỗi không phải IP hợp lệ (vd ""not-an-ip"") → ValueError"
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-076-BB-01,Phân hoạch,sa[0]: P1 (Multicast),Không,"should_block_access((""224.0.0.1"", 80))","(True, ""Request to multicast address 224.0.0.1 blocked"")",Đúng như kết quả mong đợi,Pass
 V2-076-BB-02,Phân hoạch,sa[0]: P2 (Loopback),Không,"should_block_access((""127.0.0.1"", 80))","(True, ""Request to local address 127.0.0.1 blocked"")",Đúng như kết quả mong đợi,Pass
 V2-076-BB-03,Phân hoạch,sa[0]: P3 (Link-local),Không,"should_block_access((""169.254.1.1"", 80))","(True, ""Request to local address 169.254.1.1 blocked"")",Đúng như kết quả mong đợi,Pass

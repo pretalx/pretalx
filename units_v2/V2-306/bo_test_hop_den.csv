@@ -1,12 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.cleaned_data,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: không tồn tại / None / {} → False; P2: dict hợp lệ có dữ liệu,không có,Không có biên số – chỉ phân hoạch
-"cleaned_data[""speakers""]",str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng / thiếu khóa → False; P2: không rỗng (≥ 1 speaker) → kiểm tra tiếp submission recipients,không có,"`len(speakers)`: 0 (biên rỗng), 1 (cận biên)"
-"cleaned_data[""submissions""]",str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng / thiếu khóa; P2: không rỗng (≥ 1 submission) → False,không có,"`len(submissions)`: 0 (biên rỗng), 1 (cận biên)"
-self.has_filters,bool,Norm (mặc định hợp lệ),P1: False; P2: True → False,không có,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+"Cleaned_data[""speakers""]",Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(speakers)`: 0 (biên rỗng), 1 (cận biên)"
+"Cleaned_data[""submissions""]",Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(submissions)`: 0 (biên rỗng), 1 (cận biên)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.cleaned_data,P1: không tồn tại / None / {} → False; P2: dict hợp lệ có dữ liệu,không có
+"Cleaned_data[""speakers""]",P1: rỗng / thiếu khóa → False; P2: không rỗng (≥ 1 speaker) → kiểm tra tiếp submission recipients,không có
+"Cleaned_data[""submissions""]",P1: rỗng / thiếu khóa; P2: không rỗng (≥ 1 submission) → False,không có
+Self.has_filters,P1: False; P2: True → False,không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-306-BB-01,Phân hoạch,cleaned_data: P1 (không có thuộc tính),"self không có cleaned_data, has_filters=False",form.speaker_only_recipients,Trả về False,Đúng như kết quả mong đợi,Pass
 V2-306-BB-02,Phân hoạch,cleaned_data: P2; speakers: P1 (rỗng),"cleaned_data={""speakers"": [], ""submissions"": []}, has_filters=False",form.speaker_only_recipients,Trả về False,Đúng như kết quả mong đợi,Pass
 V2-306-BB-03,Phân hoạch,cleaned_data: P2; speakers: P2; submissions: P1; has_filters: P1,"cleaned_data={""speakers"": [""s1""], ""submissions"": []}, has_filters=False",form.speaker_only_recipients,Trả về True,Đúng như kết quả mong đợi,Pass

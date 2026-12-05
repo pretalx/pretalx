@@ -1,36 +1,38 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-054 (`SessionMiddleware.process_response`)
+# Kiểm thử Hộp đen hợp nhất — V2-054 (`SessionMiddleware.process_response`)
 
 - **File nguồn:** `src/pretalx/common/middleware/domains.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_054_SessionMiddleware_process_response.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_054_SessionMiddleware_process_response.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `response.status_code` — Kiểu/bước: `int / miền có thứ tự (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: 499, 500, 501 (mốc 500).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `request.session`, `cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng`, `session.accessed`, `session.modified / SESSION_SAVE_EVERY_REQUEST`, `get_expire_at_browser_close()`, `session.save()`, `request.scheme`, `request.host (cookie domain)`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Response.status_code | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | 499, 500, 501 (mốc 500) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `request.session` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: có session hợp lệ (accessed/modified/is_empty) | P2: request không có session (AttributeError) | Không có biên số – chỉ phân hoạch |
-| `cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: có cookie & session rỗng; P2: không cookie & rỗng; P3: session không rỗng | - | Không có biên số – chỉ phân hoạch |
-| `session.accessed` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: True; P2: False | - | Không có biên số – chỉ phân hoạch |
-| `session.modified / SESSION_SAVE_EVERY_REQUEST` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: modified=True; P2: modified=False & SAVE_EVERY_REQUEST=True; P3: cả hai False | - | Không có biên số – chỉ phân hoạch |
-| `get_expire_at_browser_close()` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: False (cookie có max_age/expires); P2: True (cookie phiên) | - | Không có biên số – chỉ phân hoạch |
-| `response.status_code` | int / miền có thứ tự (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: != 500 (lưu session); P2: == 500 (bỏ qua lưu) | - | 499, 500, 501 (mốc 500) |
-| `session.save()` | date (YYYY-MM-DD) | Norm (mặc định hợp lệ) | P1: lưu thành công; P2: ném UpdateError -> create() | - | Không có biên số – chỉ phân hoạch |
-| `request.scheme` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: https (secure=True); P2: http (secure=False) | - | Không có biên số – chỉ phân hoạch |
-| `request.host (cookie domain)` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: host không có dấu chấm -> None; P2: host == domain mặc định -> SESSION_COOKIE_DOMAIN; P3: custom domain -> None | - | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Request.session, Cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng, Session.accessed, Session.modified / SESSION_SAVE_EVERY_REQUEST, Get_expire_at_browser_close(), Session.save(), Request.scheme, Request.host (cookie domain).
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Request.session | P1: có session hợp lệ (accessed/modified/is_empty) | P2: request không có session (AttributeError) |
+| Cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng | P1: có cookie & session rỗng; P2: không cookie & rỗng; P3: session không rỗng | — |
+| Session.accessed | P1: True; P2: False | — |
+| Session.modified / SESSION_SAVE_EVERY_REQUEST | P1: modified=True; P2: modified=False & SAVE_EVERY_REQUEST=True; P3: cả hai False | — |
+| Get_expire_at_browser_close() | P1: False (cookie có max_age/expires); P2: True (cookie phiên) | — |
+| Response.status_code | P1: != 500 (lưu session); P2: == 500 (bỏ qua lưu) | — |
+| Session.save() | P1: lưu thành công; P2: ném UpdateError -> create() | — |
+| Request.scheme | P1: https (secure=True); P2: http (secure=False) | — |
+| Request.host (cookie domain) | P1: host không có dấu chấm -> None; P2: host == domain mặc định -> SESSION_COOKIE_DOMAIN; P3: custom domain -> None | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U072-BB-01` | Phân hoạch | request.session: P1; cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng: P3; session.accessed: P1; session.modified / SESSION_SAVE_EVERY_REQUEST: P1; get_expire_at_browser_close(): P1; response.status_code: P1; session.save(): P1; request.scheme: P1; request.host (cookie domain): P2 | session có dữ liệu, accessed=True, modified=True, get_expiry_age()=1209600, expire_at_browser_close=False; request https, Host = SITE_NETLOC (pretalx.example.com) | response=HttpResponse(status=200) | Header Vary chứa 'Cookie'; session.save() được gọi; Set-Cookie pretalx_session=<session_key>; Max-Age=1209600; có Expires; Secure; Domain=SESSION_COOKIE_DOMAIN; SameSite=SESSION_COOKIE_SAMESITE | Đúng như kết quả mong đợi | **Pass** |
 | `U072-BB-02` | Phân hoạch | request.session: P1; cookie SESSION_COOKIE_NAME trong request.COOKIES + session rỗng: P2; session.accessed: P2; session.modified / SESSION_SAVE_EVERY_REQUEST: P3 | không có cookie pretalx_session; session rỗng, accessed=False, modified=False, SESSION_SAVE_EVERY_REQUEST=False | response 200 | Response không có Set-Cookie và không có header Vary; session.save không được gọi | Đúng như kết quả mong đợi | **Pass** |

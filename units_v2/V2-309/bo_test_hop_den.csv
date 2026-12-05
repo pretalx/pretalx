@@ -1,8 +1,12 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-can_delete_profile,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: truthy (True, 1) -> giữ field delete_profile; P2: falsy (False mặc định, None, 0) -> bỏ field",-,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Can_delete_profile,"P1: truthy (True, 1) -> giữ field delete_profile; P2: falsy (False mặc định, None, 0) -> bỏ field",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U358-BB-01,Phân hoạch,can_delete_profile: P1,-,RemoveSpeakerForm(can_delete_profile=True),"'delete_profile' có trong form.fields, required=False",Đúng như kết quả mong đợi,Pass
 U358-BB-02,Phân hoạch,can_delete_profile: P2,-,"RemoveSpeakerForm(can_delete_profile=None, data={'delete_profile':'on'})",Field 'delete_profile' bị bỏ; form.is_valid() True và cleaned_data không có 'delete_profile',Đúng như kết quả mong đợi,Pass

@@ -1,13 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-context['public_resources'],int / số lượng phần tử,Norm (mặc định hợp lệ),P1: thiếu (True); P2: True; P3: False,-,Không có biên số – chỉ phân hoạch
-resource.url,str / độ dài (int),Norm (mặc định hợp lệ),P1: link có giá trị; P2: file upload (url build từ base),"P3: url rỗng/None (không link, không file)",Không có biên số – chỉ phân hoạch
-resource.is_public,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True; P2: False,-,Không có biên số – chỉ phân hoạch
-resource.link (khóa sắp xếp),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: link chuỗi; P2: link None/'' (sắp như ''),-,"số resource: 0, 1, 2"
-expand 'resources',int / số lượng phần tử,Norm (mặc định hợp lệ),P1: không; P2: có,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Resource.link (khóa sắp xếp),Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số resource: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Context['public_resources'],P1: thiếu (True); P2: True; P3: False,—
+Resource.url,P1: link có giá trị; P2: file upload (url build từ base),"P3: url rỗng/None (không link, không file)"
+Resource.is_public,P1: True; P2: False,—
+Resource.link (khóa sắp xếp),P1: link chuỗi; P2: link None/'' (sắp như ''),—
+Expand 'resources',P1: không; P2: có,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U113-BB-01,Phân hoạch,context: P1; url: P1; public: P1; sort: P1; expand: P1,"r1 public link='https://b.org', r2 public link='https://a.org'",context={},"Trả về [r2.pk, r1.pk] (sắp theo link)",Đúng như kết quả mong đợi,Pass
 U113-BB-02,Phân hoạch,context: P2; url: P2; public: P1; sort: P2; expand: P2,"r5 public là file upload (link=None, url build từ base); ?expand=resources",context={'public_resources': True},"Trả về list dict serialize của r5 (link None sắp như '', không lỗi)",Đúng như kết quả mong đợi,Pass
 U113-BB-03,Phân hoạch,context: P3; url: P1; public: P2; sort: P1; expand: P1,r3 private link='https://c.org',context={'public_resources': False},Trả về [r3.pk],Đúng như kết quả mong đợi,Pass

@@ -1,9 +1,13 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.event,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None (falsy) → trả []; P2: event hợp lệ có 0 ContentType trong ActivityLog → trả []; P3: event hợp lệ có nhiều ContentType → danh sách FilterChoice sắp xếp tăng dần theo str(label),không có,"số lượng `ContentType` trả về: 0 (biên dưới), 1 (cận biên dưới), 2 (cần sắp xếp)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self.event,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số lượng `ContentType` trả về: 0 (biên dưới), 1 (cận biên dưới), 2 (cần sắp xếp)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.event,P1: None (falsy) → trả []; P2: event hợp lệ có 0 ContentType trong ActivityLog → trả []; P3: event hợp lệ có nhiều ContentType → danh sách FilterChoice sắp xếp tăng dần theo str(label),không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-263-BB-01,Phân hoạch,self.event: P1,self.event = None,ObjectTypeFilter.get_choices(fake),Trả về [] và không truy vấn ActivityLog,Đúng như kết quả mong đợi,Pass
 V2-263-BB-02,Phân hoạch,self.event: P2,"self.event = ev, ActivityLog/ContentType trả rỗng []",ObjectTypeFilter.get_choices(fake),Trả về [],Đúng như kết quả mong đợi,Pass
 V2-263-BB-03,Phân hoạch,self.event: P3,"self.event = ev, ContentType gồm id=2 (nhãn ""Track"") và id=1 (nhãn ""Event"")",ObjectTypeFilter.get_choices(fake),"[FilterChoice(value=""1"", label=""Event""), FilterChoice(value=""2"", label=""Track"")] (đã sắp xếp tăng dần theo nhãn)",Đúng như kết quả mong đợi,Pass

@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.export_table_class,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có class -> None; P2: None -> TablePickerForm,-,Không có biên số – chỉ phân hoạch
-choices,int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,choices: 0
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Choices,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,choices: 0
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.export_table_class,P1: có class -> None; P2: None -> TablePickerForm,—
+Choices,Theo điều kiện đầu vào hợp lệ,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U374-BB-01,Phân hoạch,self.export_table_class: P1,view.export_table_class=SubmissionTable,view.table_picker_form,None,Đúng như kết quả mong đợi,Pass
 U374-BB-02,Phân hoạch,self.export_table_class: P2,"export_table_class=None; export_table_choices=[('SubmissionTable','Sessions'),('SpeakerTable','Speakers')]",view.table_picker_form,Instance TablePickerForm với choices == export_table_choices (2 mục),Đúng như kết quả mong đợi,Pass
 U374-BB-03,Biên,choices: 0,export_table_class=None; export_table_choices=[],view.table_picker_form,TablePickerForm với choices rỗng (không None),Đúng như kết quả mong đợi,Pass

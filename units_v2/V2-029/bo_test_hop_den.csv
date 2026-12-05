@@ -1,10 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-data,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: LazyI18nString; P2: Promise (gettext_lazy); P3: str; P4: dict (có sẵn bản dịch một phần hoặc đầy đủ); P5: kiểu khác (None, int)",—,"độ dài chuỗi `data`: `""""` (0 ký tự), `""a""` (1 ký tự)"
-locales,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng []; P2: chỉ chứa 'en'; P3: chứa locale khác 'en' chưa có trong data; P4: chứa locale khác 'en' đã có trong data,—,"số phần tử `len(locales)`: `0`, `1`"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Data,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài chuỗi `data`: `""""` (0 ký tự), `""a""` (1 ký tự)"
+Locales,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số phần tử `len(locales)`: `0`, `1`"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Data,"P1: LazyI18nString; P2: Promise (gettext_lazy); P3: str; P4: dict (có sẵn bản dịch một phần hoặc đầy đủ); P5: kiểu khác (None, int)",—
+Locales,P1: rỗng []; P2: chỉ chứa 'en'; P3: chứa locale khác 'en' chưa có trong data; P4: chứa locale khác 'en' đã có trong data,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-029-BB-01,Phân hoạch,data: P1,s = LazyI18nString({'en': 'Hi'}),"i18n_string(s, ['en', 'de'])",Trả về chính đối tượng s,Đúng như kết quả mong đợi,Pass
 V2-029-BB-02,Phân hoạch,data: P2; locales: P3,gettext_lazy('Hello'),"i18n_string(gettext_lazy('Hello'), ['en', 'de'])",LazyI18nString có data['en'] == 'Hello' và data['de'] được dịch từ 'Hello',Đúng như kết quả mong đợi,Pass
 V2-029-BB-03,Phân hoạch,data: P3; locales: P3,—,"i18n_string('Title', ['en', 'fr'])",LazyI18nString có 'en': 'Title' và 'fr' được dịch,Đúng như kết quả mong đợi,Pass

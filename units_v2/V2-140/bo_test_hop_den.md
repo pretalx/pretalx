@@ -1,34 +1,35 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-140 (`InfoStep.is_valid`)
+# Kiểm thử Hộp đen hợp nhất — V2-140 (`InfoStep.is_valid`)
 
 - **File nguồn:** `src/pretalx/cfp/flow/steps.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_140_InfoStep_is_valid.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_140_InfoStep_is_valid.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `self.request.POST` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: số khóa trong `POST`: 0 (biên dưới), 1, 2.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `super().is_valid()`, `self._resources_enabled`, `self.resource_formset.is_valid()`, `self.set_formset_files(formset)`, `self._resources_required & _formset_has_resources`, ``self._resources_required` & `_formset_has_resources``.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Self.request.POST | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số khóa trong `POST`: 0 (biên dưới), 1, 2 |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `super().is_valid()` | bool | Norm (mặc định hợp lệ) | P1: True; P2: False | — | Không có biên số – chỉ phân hoạch |
-| `self._resources_enabled` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: False → trả về form_valid ngay; P2: True → kiểm tra formset tài nguyên | — | Không có biên số – chỉ phân hoạch |
-| `self.resource_formset.is_valid()` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: True; P2: False | — | Không có biên số – chỉ phân hoạch |
-| `self.request.POST` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: không có khóa "resource-"; P2: có khóa "resource-" lẫn khóa khác → chỉ lưu khóa "resource-" | — | số khóa trong `POST`: 0 (biên dưới), 1, 2 |
-| `self.set_formset_files(formset)` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: chạy bình thường; P2: ném ValidationError → formset_valid = False | — | Không có biên số – chỉ phân hoạch |
-| `self._resources_required & _formset_has_resources` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: required=False; P2: required=True, has=True; P3: required=True, has=False → thêm lỗi "Please add at least one resource." | — | kiểu bool – không có biên |
-| ``self._resources_required` & `_formset_has_resources`` | int / số lượng phần tử | Norm (mặc định hợp lệ) | - | - | Không có biên số – chỉ phân hoạch |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Super().is_valid(), Self._resources_enabled, Self.resource_formset.is_valid(), Self.set_formset_files(formset), Self._resources_required & _formset_has_resources.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Super().is_valid() | P1: True; P2: False | — |
+| Self._resources_enabled | P1: False → trả về form_valid ngay; P2: True → kiểm tra formset tài nguyên | — |
+| Self.resource_formset.is_valid() | P1: True; P2: False | — |
+| Self.request.POST | P1: không có khóa "resource-"; P2: có khóa "resource-" lẫn khóa khác → chỉ lưu khóa "resource-" | — |
+| Self.set_formset_files(formset) | P1: chạy bình thường; P2: ném ValidationError → formset_valid = False | — |
+| Self._resources_required & _formset_has_resources | P1: required=False; P2: required=True, has=True; P3: required=True, has=False → thêm lỗi "Please add at least one resource." | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-140-BB-01` | Phân hoạch | _resources_enabled: P1 (False), super().is_valid(): P1 (True) | super().is_valid()=True, _resources_enabled=False | step.is_valid() | Trả về True; không ghi cfp_session["data"]["info__resources"] | Đúng như kết quả mong đợi | **Pass** |
 | `V2-140-BB-02` | Phân hoạch | _resources_enabled: P1 (False), super().is_valid(): P2 (False) | super().is_valid()=False, _resources_enabled=False | step.is_valid() | Trả về False | Đúng như kết quả mong đợi | **Pass** |

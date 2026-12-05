@@ -1,13 +1,17 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-request.event_access_user,domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: đã cache (User hoặc None); P2: chưa cache (không có thuộc tính),—,không có biên
-request.user.is_authenticated,domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: False; P2: True,—,không có biên (bool)
-request.is_orga_url,domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: False/không có; P2: True,—,không có biên (bool)
-request.resolver_match.view_name,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: ∈ EVENT_ACCESS_VIEWS; P2: ∉ EVENT_ACCESS_VIEWS hoặc None,—,không có biên
-parent_session_key trong request.session,domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),"P1: không có (None); P2: có key, phiên cha hợp lệ & user đã xác thực; P3: có key, user chưa xác thực; P4: có key, phiên cha ném ngoại lệ",—,không có biên
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Request.event_access_user,P1: đã cache (User hoặc None); P2: chưa cache (không có thuộc tính),—
+Request.user.is_authenticated,P1: False; P2: True,—
+Request.is_orga_url,P1: False/không có; P2: True,—
+Request.resolver_match.view_name,P1: ∈ EVENT_ACCESS_VIEWS; P2: ∉ EVENT_ACCESS_VIEWS hoặc None,—
+Parent_session_key trong request.session,"P1: không có (None); P2: có key, phiên cha hợp lệ & user đã xác thực; P3: có key, user chưa xác thực; P4: có key, phiên cha ném ngoại lệ",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-109-BB-01,Phân hoạch,event_access_user: P1 (đã cache),request.event_access_user = cached_user (và None),get_event_access_user(request),Trả về đúng giá trị đã cache và không truy cập session,Đúng như kết quả mong đợi,Pass
 V2-109-BB-02,Phân hoạch,event_access_user: P2; user.is_authenticated: P2 (True),request.user.is_authenticated = True,get_event_access_user(request),Trả về None và gán request.event_access_user = None,Đúng như kết quả mong đợi,Pass
 V2-109-BB-03,Phân hoạch,event_access_user: P2; is_orga_url: P2 (True),"is_authenticated=False, is_orga_url=True, view_name hợp lệ, có session key",get_event_access_user(request),Trả về None và cache None,Đúng như kết quả mong đợi,Pass

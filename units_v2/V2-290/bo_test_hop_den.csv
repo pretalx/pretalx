@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-member.api_tokens (tập token hoạt động khớp bộ lọc),date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,P1: rỗng (0 token) → chỉ xóa thành viên và ghi log; P2: không rỗng (>= 1 token) → cập nhật update_token_events cho từng token,không có,"số lượng token khớp vòng lặp: 0, 1, 2"
-"team, member, actor",domain / object (phân hoạch),giá trị hợp lệ mặc định (xem Precondition),P1: các đối tượng hợp lệ,không có,không có biên số
-`member.api_tokens` (tập token hoạt động khớp `all_events=True` hoặc `limit_events__in=team.events`),date (YYYY-MM-DD) (ε = 1 ngày),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"số lượng token khớp vòng lặp: 0, 1, 2"
-"`team`, `member`, `actor`",int / miền có thứ tự,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Member.api_tokens (tập token hoạt động khớp bộ lọc),Ngày (bước nhảy 1 ngày),mốc ngày giữa miền hợp lệ,"số lượng token khớp vòng lặp: 0, 1, 2"
+Member.api_tokens (tập token hoạt động khớp all_events=True hoặc limit_events__in=team.events),date (YYYY-MM-DD) (ε = 1 ngày),mức bình thường giữa vùng hợp lệ,"số lượng token khớp vòng lặp: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Member.api_tokens (tập token hoạt động khớp bộ lọc),P1: rỗng (0 token) → chỉ xóa thành viên và ghi log; P2: không rỗng (>= 1 token) → cập nhật update_token_events cho từng token,không có
+"Team, member, actor",P1: các đối tượng hợp lệ,không có
+Member.api_tokens (tập token hoạt động khớp all_events=True hoặc limit_events__in=team.events),Theo điều kiện đầu vào hợp lệ,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-290-BB-01,Phân hoạch,member.api_tokens: P1; team/member/actor: P1,member.api_tokens.active().filter(...) trả về [],"remove_team_member(team=team, member=member, actor=actor)",Xóa member khỏi team.members; ghi log 'pretalx.team.remove_member' đúng actor và data; không gọi update_token_events; trả về None,Đúng như kết quả mong đợi,Pass
 V2-290-BB-02,Phân hoạch,member.api_tokens: P2; team/member/actor: P1,"member.api_tokens.active().filter(...) trả về [token1, token2]","remove_team_member(team=team, member=member, actor=actor)","Xóa member, ghi log đúng actor và data; gọi update_token_events cho token1 và token2; trả về None",Đúng như kết quả mong đợi,Pass
 V2-290-BB-03,Biên,số token khớp = 0,member.api_tokens.active().filter(...) trả về [],"remove_team_member(team=team, member=member, actor=actor)",update_token_events không được gọi (0 lần); trả về None,Đúng như kết quả mong đợi,Pass

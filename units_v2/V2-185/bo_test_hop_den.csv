@@ -1,8 +1,12 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-185-BB-01,Phân hoạch yếu,fields: P1 (không có avatar/availabilities); name: P1,"super().save, apply_speaker_profile_changes, transaction.atomic được stub","fields={}, cleaned_data={""name"": ""Alice""}, initial={""email"": ""old@x.com""}","instance.name == ""Alice"", gọi super().save(commit=True), gọi apply_speaker_profile_changes(instance, changed_data, old_email=""old@x.com""), trả về instance",Đúng như kết quả mong đợi,Pass
 V2-185-BB-02,Phân hoạch yếu,"fields: P2 (chỉ có ""avatar"")",Stub sẵn,"fields={""avatar"": avatar_field}, cleaned_data={""name"": ""Bob"", ""avatar"": ""img.png""}","Gọi avatar_field.save(instance, user, ""img.png""), gọi apply_speaker_profile_changes, trả về instance",Đúng như kết quả mong đợi,Pass
 V2-185-BB-03,Phân hoạch yếu,"fields: P3 (chỉ có ""availabilities"")",Stub sẵn,"fields={""availabilities"": avail_field}, cleaned_data={""name"": ""Carol"", ""availabilities"": [""slot1""]}","Gọi avail_field.save(instance, [""slot1""]), gọi apply_speaker_profile_changes, trả về instance",Đúng như kết quả mong đợi,Pass

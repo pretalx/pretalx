@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-filters,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: dict rỗng {} → {}; P2: dict có phần tử ánh xạ thành công (cả new_param và new_values đều khác rỗng) → giữ lại; P3: dict có phần tử ánh xạ ra new_param falsy hoặc new_values rỗng → bị loại bỏ,Không có,"số phần tử của `filters`: 0 (rỗng), 1 (1 phần tử), 2 (nhiều phần tử)"
-**maps,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: các bảng ánh xạ chứa khóa khớp; P2: các bảng ánh xạ rỗng,Không có,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Filters,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số phần tử của `filters`: 0 (rỗng), 1 (1 phần tử), 2 (nhiều phần tử)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Filters,P1: dict rỗng {} → {}; P2: dict có phần tử ánh xạ thành công (cả new_param và new_values đều khác rỗng) → giữ lại; P3: dict có phần tử ánh xạ ra new_param falsy hoặc new_values rỗng → bị loại bỏ,Không có
+**maps,P1: các bảng ánh xạ chứa khóa khớp; P2: các bảng ánh xạ rỗng,Không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-154-BB-01,Phân hoạch,filters: P1 ({}); maps: P2,Các map rỗng,"remap_filters({}, **maps)",{},Đúng như kết quả mong đợi,Pass
 V2-154-BB-02,Phân hoạch,filters: P2; maps: P1,track_map={1: obj(pk=10)},"remap_filters({'track': ['1']}, **maps)",{'track': ['10']},Đúng như kết quả mong đợi,Pass
 V2-154-BB-03,Phân hoạch,filters: P3 (new_values rỗng); maps: P2,track_map={},"remap_filters({'track': ['99']}, **maps)",{},Đúng như kết quả mong đợi,Pass

@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.request.event,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: có event khác None (có event.locales); P2: None hoặc không có thuộc tính event,không có,không có biên số – chỉ phân hoạch
-self.form_class,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,P1: lớp con của PretalxI18nModelForm; P2: lớp khác không kế thừa PretalxI18nModelForm,P3: không phải type (khi event khác None) → TypeError,không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.request.event,P1: có event khác None (có event.locales); P2: None hoặc không có thuộc tính event,không có
+Self.form_class,P1: lớp con của PretalxI18nModelForm; P2: lớp khác không kế thừa PretalxI18nModelForm,P3: không phải type (khi event khác None) → TypeError
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-274-BB-01,Phân hoạch,event: P1; form_class: P1,"event = SimpleNamespace(locales=[""en"", ""de""]), SubForm(PretalxI18nModelForm)",CRUDView.get_form_kwargs(self_gia),"Trả về {""locales"": [""en"", ""de""], ""event"": event}",Đúng như kết quả mong đợi,Pass
 V2-274-BB-02,Phân hoạch,event: P2; form_class: P1,"request không có event, SubForm(PretalxI18nModelForm)",CRUDView.get_form_kwargs(self_gia),Trả về {},Đúng như kết quả mong đợi,Pass
 V2-274-BB-03,Phân hoạch,event: P1; form_class: P2,"event khác None, PlainForm không kế thừa PretalxI18nModelForm",CRUDView.get_form_kwargs(self_gia),Trả về {},Đúng như kết quả mong đợi,Pass

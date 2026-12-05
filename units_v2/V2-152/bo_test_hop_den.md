@@ -1,29 +1,26 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-152 (`StaleTolerantGenericForeignKeyDescriptor.__get__`)
+# Kiểm thử Hộp đen hợp nhất — V2-152 (`StaleTolerantGenericForeignKeyDescriptor.__get__`)
 
 - **File nguồn:** `src/pretalx/common/models/fields.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh:** Không có biến mang miền biên số — chỉ kiểm thử phân hoạch lớp tương đương yếu.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `instance`, `content type của instance`, `instance._state.fetch_mode`.
+Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `instance` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: None (truy cập qua class) → super | - | không có biên số – chỉ phân hoạch |
-| `content type của instance` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: model còn cài đặt; P2: content_type_id None | P3: model đã bị gỡ (model_class() None) → None | không có biên số – chỉ phân hoạch |
-| `instance._state.fetch_mode` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: khác FETCH_RAISE; P2: FETCH_RAISE → tạm đổi FETCH_ONE | - | không có biên số – chỉ phân hoạch |
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Instance | P1: None (truy cập qua class) → super | — |
+| Content type của instance | P1: model còn cài đặt; P2: content_type_id None | P3: model đã bị gỡ (model_class() None) → None |
+| Instance._state.fetch_mode | P1: khác FETCH_RAISE; P2: FETCH_RAISE → tạm đổi FETCH_ONE | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U206-BB-01` | Phân hoạch | instance: P1 | - | ActivityLog.content_object (truy cập qua class) | Trả về chính descriptor (hành vi của GenericForeignKeyDescriptor) | Đúng như kết quả mong đợi | **Pass** |
 | `U206-BB-02` | Phân hoạch | content type của instance: P1; instance._state.fetch_mode: P1 | log trỏ Submission tồn tại; fetch_mode mặc định | log.content_object | Trả về đối tượng Submission | Đúng như kết quả mong đợi | **Pass** |

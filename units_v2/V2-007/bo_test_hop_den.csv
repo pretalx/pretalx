@@ -1,16 +1,20 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-value (kiểu),int / số lượng phần tử,Norm (mặc định hợp lệ),P1: dict,"P2: không phải dict (None, str)",Không có biên số – chỉ phân hoạch
-"Input [self, value, initial] → action",int / số lượng phần tử,Norm (mặc định hợp lệ),P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None,Không có biên số – chỉ phân hoạch
-required,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True; P2: False,-,Không có biên số – chỉ phân hoạch
-current_picture,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có; P2: None,-,Không có biên số – chỉ phân hoạch
-upload_only,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: False; P2: True,-,Không có biên số – chỉ phân hoạch
-"Input [self, value, initial] → pk trong select_<pk>",int / số lượng phần tử,Norm (mặc định hợp lệ),P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại",Không có biên số – chỉ phân hoạch
-"Input [self, value, initial] → file (khi upload)",int / số lượng phần tử,Norm (mặc định hợp lệ),"P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng,Không có biên số – chỉ phân hoạch
-"Input [self, value, initial] → file.size (MAX_SIZE=10485760)",int / miền có thứ tự (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: size <= MAX_SIZE,P2: size > MAX_SIZE,"max-1=10485759, max=10485760, max+1=10485761"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+File.size (MAX_SIZE=10485760),int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"max-1=10485759, max=10485760, max+1=10485761"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Value (kiểu),P1: dict,"P2: không phải dict (None, str)"
+Action,P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None
+Required,P1: True; P2: False,—
+Current_picture,P1: có; P2: None,—
+Upload_only,P1: False; P2: True,—
+Pk trong select_<pk>,P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại"
+File (khi upload),"P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng
+File.size (MAX_SIZE=10485760),P1: size <= MAX_SIZE,P2: size > MAX_SIZE
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U041-BB-01,Phân hoạch,value: P1; action: P1; required: P2; current_picture: P2; upload_only: P1,"required=False, current_picture=None, upload_only=False",{'action':'keep'},trả None,Đúng như kết quả mong đợi,Pass
 U041-BB-02,Phân hoạch,value: P1; action: P1; required: P1; current_picture: P1,"required=True, current_picture=<pic>",{'action':'keep'},trả None,Đúng như kết quả mong đợi,Pass
 U041-BB-03,Phân hoạch,action: P2; required: P2,required=False,{'action':'remove'},trả False,Đúng như kết quả mong đợi,Pass

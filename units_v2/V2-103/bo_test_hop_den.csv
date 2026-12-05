@@ -1,11 +1,15 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.resource_formset,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None (falsy); P2: formset truthy có forms rỗng; P3: formset truthy có forms không rỗng,—,"`len(formset.forms)`: 0 (biên), 1, 2 (cận biên)"
-self._get_stored_resource_files(),int / miền có thứ tự,Norm (mặc định hợp lệ),"P1: có khóa f""{form.prefix}-resource"" khớp; P2: không có khóa khớp",—,Không có biên số – chỉ phân hoạch
-self._resources_enabled,bool,Norm (mặc định hợp lệ),P1: False; P2: True,—,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self.resource_formset,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(formset.forms)`: 0 (biên), 1, 2 (cận biên)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.resource_formset,P1: None (falsy); P2: formset truthy có forms rỗng; P3: formset truthy có forms không rỗng,—
+Self._get_stored_resource_files(),"P1: có khóa f""{form.prefix}-resource"" khớp; P2: không có khóa khớp",—
+Self._resources_enabled,P1: False; P2: True,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-103-BB-01,Phân hoạch,resource_formset: P1 (None); _resources_enabled: P1 (False),super().get_context_data trả về {'base': 1},get_context_data(extra='x'),"{'base': 1, 'extra': 'x', 'resource_formset': None, 'resources_enabled': False}; không có 'force_multipart'",Đúng như kết quả mong đợi,Pass
 V2-103-BB-02,Phân hoạch,resource_formset: P1 (None); _resources_enabled: P2 (True),super().get_context_data trả về {},get_context_data(),"result['resources_enabled'] is True, result['force_multipart'] is True, result['resource_formset'] is None",Đúng như kết quả mong đợi,Pass
 V2-103-BB-03,Phân hoạch,resource_formset: P3; stored_files: P1 (khớp khóa); _resources_enabled: P2 (True),"form.prefix='resource-0', stored_files={'resource-0-resource': file(name='slides.pdf')}",get_context_data(),"widget.stored_filename == 'slides.pdf', result['force_multipart'] is True, result['resource_formset'] is formset",Đúng như kết quả mong đợi,Pass

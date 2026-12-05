@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-talk,date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,P1: talk là None (falsy) → bỏ qua kiểm tra; P2: talk là đối tượng Submission hợp lệ (truthy),không có (lỗi phụ thuộc quan hệ với speaker),không có biên số/độ dài/ngày-giờ – chỉ phân hoạch
-speaker,date (ε = 1 ngày),mốc ngày giữa miền hợp lệ,P1: speaker là None (falsy) → bỏ qua kiểm tra; P2: speaker thuộc danh sách talk.speakers (exists() == True) → hợp lệ,P3: speaker không thuộc danh sách talk.speakers (exists() == False) → ValidationError,không có biên số/độ dài/ngày-giờ – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở Mục 2
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Talk,P1: talk là None (falsy) → bỏ qua kiểm tra; P2: talk là đối tượng Submission hợp lệ (truthy),không có (lỗi phụ thuộc quan hệ với speaker)
+Speaker,P1: speaker là None (falsy) → bỏ qua kiểm tra; P2: speaker thuộc danh sách talk.speakers (exists() == True) → hợp lệ,P3: speaker không thuộc danh sách talk.speakers (exists() == False) → ValidationError
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-399-BB-01,Phân hoạch,talk: P1; speaker: P2,speaker có pk=10,"validate_speaker_on_talk(talk=None, speaker=speaker)",Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass
 V2-399-BB-02,Phân hoạch,talk: P2; speaker: P1,talk có danh sách speakers=[pk=10],"validate_speaker_on_talk(talk=talk, speaker=None)",Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass
 V2-399-BB-03,Phân hoạch,talk: P1; speaker: P1,Không,"validate_speaker_on_talk(talk=None, speaker=None)",Trả về None (không lỗi),Đúng như kết quả mong đợi,Pass

@@ -1,36 +1,33 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-019 (`EventMiddleware.__call__`)
+# Kiểm thử Hộp đen hợp nhất — V2-019 (`EventMiddleware.__call__`)
 
 - **File nguồn:** `src/pretalx/common/middleware/event.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_019_EventMiddleware___call.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_019_EventMiddleware___call.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh:** Không có biến mang miền biên số — chỉ kiểm thử phân hoạch lớp tương đương yếu.
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `Input [self, request] → host (X-Forwarded-Host/Host/SERVER_NAME)`, `request.path_info resolve`, `Input [self, request] → url.namespaces`, `request.event (slug trong URL)`, `kết quả _handle_domain`, `Input [self, request] → plugin trong URL`, `Input [self, request] → is_exempt (CORS)`, `Access-Control-Allow-Origin trong response`, `request.user trên trang orga`, `event.custom_domain trên trang /orga`.
+Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `Input [self, request] → host (X-Forwarded-Host/Host/SERVER_NAME)` | str / độ dài (ε = 1 ký tự) | chuỗi hợp lệ giữa miền | P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True | - | không có biên số – chỉ phân hoạch |
-| `request.path_info resolve` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: resolve được | P2: Resolver404 (đường dẫn không tồn tại) | không có biên số – chỉ phân hoạch |
-| `Input [self, request] → url.namespaces` | datetime (ε = 1 giây) | mốc thời gian giữa khoảng hợp lệ | P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/) | - | không có biên số – chỉ phân hoạch |
-| `request.event (slug trong URL)` | str / độ dài (ε = 1 ký tự) | chuỗi hợp lệ giữa miền | P1: có event; P2: không có slug event | P3: slug không tồn tại -> Http404 | không có biên số – chỉ phân hoạch |
-| `kết quả _handle_domain` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: None (đi tiếp); P2: response redirect (trả ngay) | P3: ném Http404/DisallowedHost | không có biên số – chỉ phân hoạch |
-| `Input [self, request] → plugin trong URL` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: plugin có trong event.plugin_list; P2: plugin visible=False | P3: plugin visible không bật cho event -> Http404 | không có biên số – chỉ phân hoạch |
-| `Input [self, request] → is_exempt (CORS)` | datetime (ε = 1 giây) | mốc thời gian giữa khoảng hợp lệ | P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt | - | không có biên số – chỉ phân hoạch |
-| `Access-Control-Allow-Origin trong response` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: chưa có -> đặt '*'; P2: đã có -> giữ nguyên | - | không có biên số – chỉ phân hoạch |
-| `request.user trên trang orga` | str / độ dài (ε = 1 ký tự) | chuỗi hợp lệ giữa miền | P1: đã đăng nhập; P2: ẩn danh & url_name ngoài UNAUTHENTICATED_ORGA_URLS | - | không có biên số – chỉ phân hoạch |
-| `event.custom_domain trên trang /orga` | date (ε = 1 ngày) | mốc ngày giữa miền hợp lệ | P1: có custom_domain -> _csp_update form-action; P2: không có | - | không có biên số – chỉ phân hoạch |
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Host (X-Forwarded-Host/Host/SERVER_NAME) | P1: Host 'domain'; P2: 'domain:port'; P3: X-Forwarded-Host khi USE_X_FORWARDED_HOST=True | — |
+| Request.path_info resolve | P1: resolve được | P2: Resolver404 (đường dẫn không tồn tại) |
+| Url.namespaces | P1: agenda/cfp công khai; P2: orga; P3: plugins/<tên>; P4: api (path /api/) | — |
+| Request.event (slug trong URL) | P1: có event; P2: không có slug event | P3: slug không tồn tại -> Http404 |
+| Kết quả _handle_domain | P1: None (đi tiếp); P2: response redirect (trả ngay) | P3: ném Http404/DisallowedHost |
+| Plugin trong URL | P1: plugin có trong event.plugin_list; P2: plugin visible=False | P3: plugin visible không bật cho event -> Http404 |
+| Is_exempt (CORS) | P1: agenda url_name export/event.css/widget.messages; P2: path /api/; P3: không exempt | — |
+| Access-Control-Allow-Origin trong response | P1: chưa có -> đặt '*'; P2: đã có -> giữ nguyên | — |
+| Request.user trên trang orga | P1: đã đăng nhập; P2: ẩn danh & url_name ngoài UNAUTHENTICATED_ORGA_URLS | — |
+| Event.custom_domain trên trang /orga | P1: có custom_domain -> _csp_update form-action; P2: không có | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U031-BB-01` | Phân hoạch | host (X-Forwarded-Host/Host/SERVER_NAME): P1; request.path_info resolve: P1; url.namespaces: P1; request.event (slug trong URL): P1; kết quả _handle_domain: P1; is_exempt (CORS): P3 | Event 'democon' công khai, không custom_domain; Host = SITE_NETLOC; DEBUG=False | GET /democon/schedule/ (agenda, url_name không exempt) | get_response được gọi trong scope(event=democon); request.event=democon, request.organiser=democon.organiser, request.uses_custom_domain=False, request.is_orga_url=False; response KHÔNG có header Access-Control-Allow-Origin | Đúng như kết quả mong đợi | **Pass** |
 | `U031-BB-02` | Phân hoạch | host (X-Forwarded-Host/Host/SERVER_NAME): P3; request.path_info resolve: P1; url.namespaces: P1; request.event (slug trong URL): P1; kết quả _handle_domain: P1; is_exempt (CORS): P1; Access-Control-Allow-Origin trong response: P1 | settings.USE_X_FORWARDED_HOST=True; Event 'democon' công khai có lịch đã phát hành, không custom_domain | GET /democon/schedule/export/schedule.json (url_name 'export'); Headers Host='internal', X-Forwarded-Host='pretalx.example.com' | request.host='pretalx.example.com' (lấy từ X-Forwarded-Host); get_response được gọi; response có header Access-Control-Allow-Origin='*' | Đúng như kết quả mong đợi | **Pass** |

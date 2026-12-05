@@ -1,31 +1,33 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-392 (`Submission.integer_uuid`)
+# Kiểm thử Hộp đen hợp nhất — V2-392 (`Submission.integer_uuid`)
 
 - **File nguồn:** `src/pretalx/submission/models/submission.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_392_Submission_integer_uuid.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_392_Submission_integer_uuid.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `độ dài code` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: len: 0, 1, 5, 6, 7.
-  - `giá trị mỗi ký tự (chỉ số)` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: 'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `ký tự trong code`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Độ dài code | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | len: 0, 1, 5, 6, 7 |
+| Giá trị mỗi ký tự (chỉ số) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | 'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `ký tự trong code` | str / độ dài (int) | Norm (mặc định hợp lệ) | P1: thuộc charset 34 ký tự (A..Z trừ I,O + 3789 + 124560) | P2: ký tự ngoài charset (thường, 'I','O') | Không có biên số – chỉ phân hoạch |
-| `độ dài code` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: 6 (chuẩn); P2: 0..5 | P3: >=7 (vượt int32) | len: 0, 1, 5, 6, 7 |
-| `giá trị mỗi ký tự (chỉ số)` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: từ 'A'=0 đến '0'=33 | - | 'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max) |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Ký tự trong code.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Ký tự trong code | P1: thuộc charset 34 ký tự (A..Z trừ I,O + 3789 + 124560) | P2: ký tự ngoài charset (thường, 'I','O') |
+| Độ dài code | P1: 6 (chuẩn); P2: 0..5 | P3: >=7 (vượt int32) |
+| Giá trị mỗi ký tự (chỉ số) | P1: từ 'A'=0 đến '0'=33 | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U309-BB-01` | Phân hoạch | ký tự: P1; độ dài: P1; giá trị ký tự: P1 | - | code='ABCDEF' | 1*34^4+2*34^3+3*34^2+4*34+5 = 1336336+78608+3468+136+5 = 1418553 | Đúng như kết quả mong đợi | **Pass** |
 | `U309-BB-02` | Phân hoạch | ký tự: P1; độ dài: P2 | - | code='BA' | 34 (1*34 + 0) | Đúng như kết quả mong đợi | **Pass** |

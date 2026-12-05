@@ -1,33 +1,33 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-075 (`GenerateCode.save`)
+# Kiểm thử Hộp đen hợp nhất — V2-075 (`GenerateCode.save`)
 
 - **File nguồn:** `src/pretalx/common/models/mixins.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_075_GenerateCode_save.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_075_GenerateCode_save.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `kwargs["update_fields"]` — Kiểu/bước: `date (YYYY-MM-DD) (ε = 1 ngày)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: độ dài `update_fields`: 0 (`[]`), 1 (`["name"]`).
-  - `Số lần IntegrityError liên tiếp khi super().save()` — Kiểu/bước: `collection / int (ε = 1 phần tử)`, `nom`: `kích thước giữa miền hợp lệ`, Biên & cận biên: 0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng).
-  - `Số lần `IntegrityError` liên tiếp khi `super().save()`` — Kiểu/bước: `int / số lượng phần tử (ε = 1)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: 0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `getattr(self, self.code_property, None)`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Tham số bổ sung["update_fields"] | date (YYYY-MM-DD) (ε = 1 ngày) | mức bình thường giữa vùng hợp lệ | độ dài `update_fields`: 0 (`[]`), 1 (`["name"]`) |
+| Số lần IntegrityError liên tiếp khi super().save() | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | 0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `getattr(self, self.code_property, None)` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: đã có mã (truthy, vd "EXIST1") → lưu trực tiếp; P2: chưa có mã (None hoặc "") → sinh mã với retry | không có | Không có biên số – chỉ phân hoạch |
-| `kwargs["update_fields"]` | date (YYYY-MM-DD) (ε = 1 ngày) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: không truyền "update_fields"; P2: truyền "update_fields" (vd ["name"]) → hợp nhất thêm self.code_property | không có | độ dài `update_fields`: 0 (`[]`), 1 (`["name"]`) |
-| `Số lần IntegrityError liên tiếp khi super().save()` | collection / int (ε = 1 phần tử) | kích thước giữa miền hợp lệ | P1: 0 lần (thành công ngay lần 1); P2: 1–2 lần (reset mã thành None và thử lại thành công) | P3: >= 3 lần (lần 3 attempt == 2 vẫn lỗi → ném lại IntegrityError) | 0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng) |
-| `Số lần `IntegrityError` liên tiếp khi `super().save()`` | int / số lượng phần tử (ε = 1) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | - | - | 0, 1, 2 (biên thành công tối đa), 3 (cận biên vượt ngưỡng) |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Getattr(self, self.code_property, None).
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Getattr(self, self.code_property, None) | P1: đã có mã (truthy, vd "EXIST1") → lưu trực tiếp; P2: chưa có mã (None hoặc "") → sinh mã với retry | không có |
+| Tham số bổ sung["update_fields"] | P1: không truyền "update_fields"; P2: truyền "update_fields" (vd ["name"]) → hợp nhất thêm self.code_property | không có |
+| Số lần IntegrityError liên tiếp khi super().save() | P1: 0 lần (thành công ngay lần 1); P2: 1–2 lần (reset mã thành None và thử lại thành công) | P3: >= 3 lần (lần 3 attempt == 2 vẫn lỗi → ném lại IntegrityError) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-075-BB-01` | Phân hoạch | code: P1; update_fields: P1; IntegrityError: P1 | Đối tượng GenerateCode có code="EXIST1", code_property="code" | obj.save(force_insert=True) | Gọi thẳng super().save(force_insert=True), không gọi assign_code(), giữ nguyên code="EXIST1" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-075-BB-02` | Phân hoạch | code: P2; update_fields: P1; IntegrityError: P1 | Đối tượng có code=None, super().save() thành công lần đầu | obj.save() | Gọi assign_code() 1 lần, gọi super().save() trong transaction.atomic() và trả về kết quả | Đúng như kết quả mong đợi | **Pass** |

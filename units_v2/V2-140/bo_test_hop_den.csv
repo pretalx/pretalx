@@ -1,15 +1,18 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-super().is_valid(),bool,Norm (mặc định hợp lệ),P1: True; P2: False,—,Không có biên số – chỉ phân hoạch
-self._resources_enabled,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: False → trả về form_valid ngay; P2: True → kiểm tra formset tài nguyên,—,Không có biên số – chỉ phân hoạch
-self.resource_formset.is_valid(),int / số lượng phần tử,Norm (mặc định hợp lệ),P1: True; P2: False,—,Không có biên số – chỉ phân hoạch
-self.request.POST,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: không có khóa ""resource-""; P2: có khóa ""resource-"" lẫn khóa khác → chỉ lưu khóa ""resource-""",—,"số khóa trong `POST`: 0 (biên dưới), 1, 2"
-self.set_formset_files(formset),int / số lượng phần tử,Norm (mặc định hợp lệ),P1: chạy bình thường; P2: ném ValidationError → formset_valid = False,—,Không có biên số – chỉ phân hoạch
-self._resources_required & _formset_has_resources,collection / int (ε = 1 phần tử),kích thước giữa miền hợp lệ,"P1: required=False; P2: required=True, has=True; P3: required=True, has=False → thêm lỗi ""Please add at least one resource.""",—,kiểu bool – không có biên
-`self._resources_required` & `_formset_has_resources`,int / số lượng phần tử,Norm (mặc định hợp lệ),-,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self.request.POST,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số khóa trong `POST`: 0 (biên dưới), 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Super().is_valid(),P1: True; P2: False,—
+Self._resources_enabled,P1: False → trả về form_valid ngay; P2: True → kiểm tra formset tài nguyên,—
+Self.resource_formset.is_valid(),P1: True; P2: False,—
+Self.request.POST,"P1: không có khóa ""resource-""; P2: có khóa ""resource-"" lẫn khóa khác → chỉ lưu khóa ""resource-""",—
+Self.set_formset_files(formset),P1: chạy bình thường; P2: ném ValidationError → formset_valid = False,—
+Self._resources_required & _formset_has_resources,"P1: required=False; P2: required=True, has=True; P3: required=True, has=False → thêm lỗi ""Please add at least one resource.""",—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-140-BB-01,Phân hoạch,"_resources_enabled: P1 (False), super().is_valid(): P1 (True)","super().is_valid()=True, _resources_enabled=False",step.is_valid(),"Trả về True; không ghi cfp_session[""data""][""info__resources""]",Đúng như kết quả mong đợi,Pass
 V2-140-BB-02,Phân hoạch,"_resources_enabled: P1 (False), super().is_valid(): P2 (False)","super().is_valid()=False, _resources_enabled=False",step.is_valid(),Trả về False,Đúng như kết quả mong đợi,Pass
 V2-140-BB-03,Phân hoạch,"_resources_enabled: P2, formset.is_valid(): P1, POST: P2, set_formset_files: P1, required/has: P2","form_valid=True, formset_valid=True, POST={""resource-0-link"": ""https://a"", ""title"": ""x""}, required=True, has_resources=True",step.is_valid(),"Trả về True; info__resources == {""resource-0-link"": ""https://a""}; non_form_errors rỗng",Đúng như kết quả mong đợi,Pass

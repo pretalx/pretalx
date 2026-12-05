@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-schedule.version,str / độ dài (int),Norm (mặc định hợp lệ),P1: truthy (vd '1.0') → with_accepted=False; P2: falsy (None/'') → with_accepted=True,không có,Không có biên số – chỉ phân hoạch
-ScheduleData(...).data,date (YYYY-MM-DD) (ε = 1 ngày),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: danh sách rỗng [] → {'data': []}; P2: ≥ 1 ngày có 'rooms' → gom & sắp xếp talks,P3: ngày thiếu khóa 'rooms' → KeyError,"số ngày `len(data)`: 0, 1, 2"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+ScheduleData(...).data,date (YYYY-MM-DD) (ε = 1 ngày),mức bình thường giữa vùng hợp lệ,"số ngày `len(data)`: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Schedule.version,P1: truthy (vd '1.0') → with_accepted=False; P2: falsy (None/'') → with_accepted=True,không có
+ScheduleData(...).data,P1: danh sách rỗng [] → {'data': []}; P2: ≥ 1 ngày có 'rooms' → gom & sắp xếp talks,P3: ngày thiếu khóa 'rooms' → KeyError
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-205-BB-01,Phân hoạch,version: P1; data: P1,"schedule.version = '1.0', data = []",ScheduleNoJsView.get_schedule_data(view),"{'data': []}, with_accepted=False",Đúng như kết quả mong đợi,Pass
 V2-205-BB-02,Phân hoạch,version: P2; data: P2,"schedule.version = None, 1 ngày có 2 phòng",ScheduleNoJsView.get_schedule_data(view),"Xóa 'rooms', 'talks' được sắp xếp đúng, with_accepted=True",Đúng như kết quả mong đợi,Pass
 V2-205-BB-03,Phân hoạch,version: P1; data: P3 (Invalid),1 ngày thiếu khóa 'rooms',ScheduleNoJsView.get_schedule_data(view),Ném KeyError,Đúng như kết quả mong đợi,Pass

@@ -1,35 +1,37 @@
-# Bộ kiểm thử Hộp đen hợp nhất — V2-012 (`talk_card`)
+# Kiểm thử Hộp đen hợp nhất — V2-012 (`talk_card`)
 
 - **File nguồn:** `src/pretalx/agenda/views/ascii.py`
-- **File pytest hộp đen:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_012_talk_card.py`
-- **Phương pháp (Giáo trình Kiểm thử phần mềm, Chương 5):**
-  - **Phân hoạch lớp tương đương yếu (Weak ECT — Mục 5.3.2.1):** Mỗi lớp hợp lệ xuất hiện ít nhất 1 lần; mỗi lớp không hợp lệ kiểm thử riêng lẻ với các biến còn lại ở `nom` (Mục 5.3.4).
-  - **Kiểm thử giá trị biên mạnh (Robust BVA — Mục 5.2.2.1, Hình 5.4):** `{min-, min, min+, nom, max-, max, max+}` (hoặc `{B-ε, B, B+ε}`) theo nguyên tắc OFAT quanh giá trị chuẩn `nom`.
-  - **Không cấy lỗi (no mutation testing).**
+- **File test chạy tự động:** `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_012_talk_card.py`
+- **Cách làm:** Chỉ kiểm thử **biến đầu vào truyền vào hàm** (không xét biến nội bộ). Tách rõ phân tích **Biên mạnh** (Mục 1) và **Phân hoạch yếu** (Mục 2), rồi gộp thành **1 bảng test case duy nhất** (Mục 3). Không cấy lỗi.
 
-## 1. Phạm vi kiểm thử (Kiểm thử biến gì, như thế nào)
+## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-- **Nguyên tắc phạm vi:** Chỉ kiểm thử các **biến đầu vào truyền vào** hàm/phương thức (không kiểm thử biến cục bộ trong thân hàm).
-- **Biến đầu vào có xét biên mạnh (OFAT quanh `nom`):**
-  - `talk.duration (phút) -> height=duration//5-1` — Kiểu/bước: `float / Decimal (2 chữ số thập phân) (ε = 0.01)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35).
-  - `số dòng tiêu đề sau wrap (text_width=col_width-4)` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1.
-  - `talk & col_width (độ dài title so với chiều cao ô)` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: 2, 3, 4, 5.
-  - `độ dài speaker_str so với cutoff` — Kiểu/bước: `str / độ dài (int) (ε = 1 ký tự)`, `nom`: `Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input)`, Biên & cận biên: cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20).
-- **Biến đầu vào chỉ phân hoạch (giữ cố định tại `nom` khi xét biên):** `talk.submission`.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
 
-## 2. Bảng Phân tích Biến đầu vào (`nom` – Bước `ε` – Phân hoạch – Biên mạnh)
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Talk.duration (phút) -> height=duration//5-1 | float / Decimal (2 chữ số thập phân) (ε = 0.01) | mức bình thường giữa vùng hợp lệ | duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35) |
+| Số dòng tiêu đề sau wrap (text_width=col_width-4) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1 |
+| Talk & col_width (độ dài title so với chiều cao ô) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | 2, 3, 4, 5 |
+| Độ dài speaker_str so với cutoff | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20) |
 
-| Input Variable | Type & Step (ε) | nom | Valid Partitions | Invalid Partitions | Robust Boundaries (min-, min, min+, max-, max, max+) |
-|---|---|---|---|---|---|
-| `talk.duration (phút) -> height=duration//5-1` | float / Decimal (2 chữ số thập phân) (ε = 0.01) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: duration<=30 (height<=5, max_title_lines=1); P2: duration>30 (height>5, max_title_lines=height-4) | P3: duration<10 (height<=0) | duration: 5, 10, 30, 35, 60 (mốc height=5 ⇔ duration 30: 25/30/35) |
-| `talk.submission` | int / số lượng phần tử | Norm (mặc định hợp lệ) | P1: có submission; P2: None (break, dùng description) | - | Không có biên số – chỉ phân hoạch |
-| `số dòng tiêu đề sau wrap (text_width=col_width-4)` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: <= max_title_lines; P2: > max_title_lines (cắt, thêm '…') | - | len title = text_width, text_width+1 (1 dòng / 2 dòng) với max_title_lines=1 |
-| `talk & col_width (độ dài title so với chiều cao ô)` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: <=3 (gộp speaker+locale 1 dòng); P2: >3 (tách dòng); P3: >4 (thêm dòng trống) | - | 2, 3, 4, 5 |
-| `độ dài speaker_str so với cutoff` | str / độ dài (int) (ε = 1 ký tự) | Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input) | P1: <= cutoff; P2: > cutoff (cắt + '…'); P3: rỗng | - | cutoff-1, cutoff, cutoff+1 (cutoff=12 khi gộp, 16 khi tách với col_width=20) |
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Talk.submission.
+
+## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
+
+Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+
+| Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
+|---|---|---|
+| Talk.duration (phút) -> height=duration//5-1 | P1: duration<=30 (height<=5, max_title_lines=1); P2: duration>30 (height>5, max_title_lines=height-4) | P3: duration<10 (height<=0) |
+| Talk.submission | P1: có submission; P2: None (break, dùng description) | — |
+| Số dòng tiêu đề sau wrap (text_width=col_width-4) | P1: <= max_title_lines; P2: > max_title_lines (cắt, thêm '…') | — |
+| Talk & col_width (độ dài title so với chiều cao ô) | P1: <=3 (gộp speaker+locale 1 dòng); P2: >3 (tách dòng); P3: >4 (thêm dòng trống) | — |
+| Độ dài speaker_str so với cutoff | P1: <= cutoff; P2: > cutoff (cắt + '…'); P3: rỗng | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 
-| Test Case ID | Technique | Variable / Partition / Boundary | Precondition | Input | EO | RO (Actual Output) | Result |
+| Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `U039-BB-01` | Phân hoạch | talk.duration (phút) -> height=duration//5-1: P1; talk.submission: P1; số dòng tiêu đề sau wrap (text_width=col_width-4): P1; height_after_title: P1; độ dài speaker_str so với cutoff: P1 | submission title='Talk', display_speaker_names='Alice', content_locale='en' | duration=25 (height=4), col_width=20 | Yield 5 dòng: tiêu đề '  \033[1mTalk' + 12 space + '\033[0m  '; dòng trống 20 space; dòng gộp speaker+locale '  \033[33mAlice' + 7 space + '\033[0m  \033[38;5;246men\033[0m  '; 2 dòng trống. Không có dòng trống đầu (height=4 không >4) | Đúng như kết quả mong đợi | **Pass** |
 | `U039-BB-02` | Phân hoạch | talk.duration (phút) -> height=duration//5-1: P2; talk.submission: P1; số dòng tiêu đề sau wrap (text_width=col_width-4): P2; height_after_title: P2; độ dài speaker_str so với cutoff: P2 | title wrap thành 3 dòng với text_width=16 (vd 'Alpha beta gamma delta epsilon zeta eta theta'); speaker 17 ký tự 'ABCDEFGHIJKLMNOPQ'; locale 'en' | duration=35 (height=6), col_width=20 | max_title_lines=2 → tiêu đề còn 2 dòng, dòng 2 kết thúc '…' và dài <= 16 ký tự; height_after_title=4 → speaker và locale tách 2 dòng; speaker_str = 'ABCDEFGHIJKLMNO…' (cutoff=16); tổng 7 dòng (trống, 2 tiêu đề, trống, speaker, locale, trống) | Đúng như kết quả mong đợi | **Pass** |

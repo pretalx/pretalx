@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-sender,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),P1: Event; P2: None,P3: đối tượng không phải Event → ValueError,Không có biên số – chỉ phân hoạch
-self.receivers / cache,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: có receiver,P2: không receiver hoặc cache NO_RECEIVERS → [],Không có biên số – chỉ phân hoạch
-app_cache,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: đã có; P2: rỗng → _populate_app_cache(),-,Không có biên số – chỉ phân hoạch
-_is_active từng receiver,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: True → gọi và thu kết quả; P2: False → bỏ,-,"số receiver hoạt động: 0, 1, 2"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+_is_active từng receiver,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"số receiver hoạt động: 0, 1, 2"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Sender,P1: Event; P2: None,P3: đối tượng không phải Event → ValueError
+Self.receivers / cache,P1: có receiver,P2: không receiver hoặc cache NO_RECEIVERS → []
+App_cache,P1: đã có; P2: rỗng → _populate_app_cache(),—
+_is_active từng receiver,P1: True → gọi và thu kết quả; P2: False → bỏ,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U134-BB-01,Phân hoạch,sender: P2; self.receivers / cache: P1; app_cache: P2; _is_active từng receiver: P2,app_cache rỗng; chỉ 1 receiver plugin 'pretalx_pages.signals.r2',signal.send(sender=None),_populate_app_cache được gọi 1 lần trước khi duyệt receiver; r2 không được gọi; trả về [],Đúng như kết quả mong đợi,Pass
 U134-BB-02,Phân hoạch,sender: P3,signal có receiver,signal.send(sender='abc'),ValueError 'Sender needs to be an event.',Đúng như kết quả mong đợi,Pass
 U134-BB-03,Phân hoạch,self.receivers / cache: P2,signal mới không có receiver,signal.send(sender=event),Trả về [],Đúng như kết quả mong đợi,Pass

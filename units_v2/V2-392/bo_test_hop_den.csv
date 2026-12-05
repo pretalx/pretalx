@@ -1,11 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-ký tự trong code,str / độ dài (int),Norm (mặc định hợp lệ),"P1: thuộc charset 34 ký tự (A..Z trừ I,O + 3789 + 124560)","P2: ký tự ngoài charset (thường, 'I','O')",Không có biên số – chỉ phân hoạch
-độ dài code,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: 6 (chuẩn); P2: 0..5,P3: >=7 (vượt int32),"len: 0, 1, 5, 6, 7"
-giá trị mỗi ký tự (chỉ số),str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: từ 'A'=0 đến '0'=33,-,"'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Độ dài code,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"len: 0, 1, 5, 6, 7"
+Giá trị mỗi ký tự (chỉ số),Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Ký tự trong code,"P1: thuộc charset 34 ký tự (A..Z trừ I,O + 3789 + 124560)","P2: ký tự ngoài charset (thường, 'I','O')"
+Độ dài code,P1: 6 (chuẩn); P2: 0..5,P3: >=7 (vượt int32)
+Giá trị mỗi ký tự (chỉ số),P1: từ 'A'=0 đến '0'=33,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 U309-BB-01,Phân hoạch,ký tự: P1; độ dài: P1; giá trị ký tự: P1,-,code='ABCDEF',1*34^4+2*34^3+3*34^2+4*34+5 = 1336336+78608+3468+136+5 = 1418553,Đúng như kết quả mong đợi,Pass
 U309-BB-02,Phân hoạch,ký tự: P1; độ dài: P2,-,code='BA',34 (1*34 + 0),Đúng như kết quả mong đợi,Pass
 U309-BB-03,Phân hoạch,ký tự: P2,-,code='abcdef',Raise KeyError('a') [NGHI LỖI: không xử lý ký tự ngoài charset],XFAIL (NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)),XFAIL

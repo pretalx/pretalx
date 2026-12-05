@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-other_cfp,datetime (YYYY-MM-DD HH:MM:SS),Norm (mặc định hợp lệ),"P1: có đủ 6 thuộc tính (headline, text, opening, deadline, settings, fields)",P2: thiếu thuộc tính cần sao chép → AttributeError,Không có biên số – chỉ phân hoạch
-skip_attributes,int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: None hoặc rỗng → sao chép đủ 6 thuộc tính; P2: chứa một phần trong 6 thuộc tính → bỏ qua các thuộc tính đó; P3: chứa đủ 6 thuộc tính → không sao chép thuộc tính nào; P4: chứa tên ngoài danh sách 6 thuộc tính → sao chép đủ 6 thuộc tính,không có,"số thuộc tính bị bỏ qua: 0, 1, 5, 6"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Skip_attributes,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số thuộc tính bị bỏ qua: 0, 1, 5, 6"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Other_cfp,"P1: có đủ 6 thuộc tính (headline, text, opening, deadline, settings, fields)",P2: thiếu thuộc tính cần sao chép → AttributeError
+Skip_attributes,P1: None hoặc rỗng → sao chép đủ 6 thuộc tính; P2: chứa một phần trong 6 thuộc tính → bỏ qua các thuộc tính đó; P3: chứa đủ 6 thuộc tính → không sao chép thuộc tính nào; P4: chứa tên ngoài danh sách 6 thuộc tính → sao chép đủ 6 thuộc tính,không có
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-197-BB-01,Phân hoạch,other_cfp: P1; skip_attributes: P1 (None),self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=None)","Cả 6 thuộc tính của self bằng other_cfp, self.save() được gọi 1 lần",Đúng như kết quả mong đợi,Pass
 V2-197-BB-02,Phân hoạch,other_cfp: P1; skip_attributes: P2,self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=['deadline', 'settings'])",deadline và settings giữ nguyên; 4 thuộc tính còn lại bằng other_cfp; gọi self.save(),Đúng như kết quả mong đợi,Pass
 V2-197-BB-03,Phân hoạch,other_cfp: P1; skip_attributes: P3,self và other_cfp có 6 thuộc tính khác nhau,"CfP.copy_data_from(self, other_cfp, skip_attributes=['headline','text','opening','deadline','settings','fields'])",Cả 6 thuộc tính của self giữ nguyên; vẫn gọi self.save() 1 lần,Đúng như kết quả mong đợi,Pass

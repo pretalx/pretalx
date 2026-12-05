@@ -1,10 +1,14 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-review.answers.all(),int / số lượng phần tử (ε = 1),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),P1: rỗng []; P2: có >= 1 câu trả lời (Answer),-,"số câu trả lời: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử)"
-person,int / số lượng phần tử,Norm (mặc định hợp lệ),P1: None (mặc định); P2: đối tượng User cụ thể,-,Không có biên số – chỉ phân hoạch
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Review.answers.all(),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số câu trả lời: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử)"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Review.answers.all(),P1: rỗng []; P2: có >= 1 câu trả lời (Answer),—
+Person,P1: None (mặc định); P2: đối tượng User cụ thể,—
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-382-BB-01,Phân hoạch,answers: P1; person: P1,transaction.atomic được stub; review.answers.all() trả [],delete_review(review),"Không xóa câu trả lời nào; gọi review.delete(log_kwargs={""person"": None, ""orga"": True}); trả None",Đúng như kết quả mong đợi,Pass
 V2-382-BB-02,Phân hoạch,answers: P2; person: P2,"transaction.atomic được stub; review.answers.all() trả [a1, a2]","delete_review(review, person=user)","Gọi a1.delete(skip_log=True), a2.delete(skip_log=True) rồi gọi review.delete(log_kwargs={""person"": user, ""orga"": True}); trả None",Đúng như kết quả mong đợi,Pass
 V2-382-BB-03,Biên,len(review.answers.all()) = 0 (biên dưới vòng lặp),transaction.atomic được stub,answers=[],"0 lần gọi answer.delete, 1 lần gọi review.delete",Đúng như kết quả mong đợi,Pass

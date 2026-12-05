@@ -1,12 +1,16 @@
-﻿=== UNIFIED BLACK-BOX VARIABLE ANALYSIS (PHÂN TÍCH BIẾN: NOM - PHÂN HOẠCH - BIÊN MẠNH) ===
-Input Variable,Type & Step (ε),nom,Valid Partitions,Invalid Partitions,"Robust Boundaries (min-, min, min+, max-, max, max+)"
-self.name,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),"P1: chuỗi không rỗng (độ dài ≥ 1) → ưu tiên trả về; P2: chuỗi rỗng """" hoặc None → dự phòng sang self.user.name",—,"độ dài `self.name`: 0 (`""""`) vs 1 (`""A""`)"
-self.user / self.user.name,str / độ dài (ε = 1 ký tự),chuỗi hợp lệ giữa miền,P1: self.user có và self.user.name không rỗng; P2: self.user là None hoặc self.user.name rỗng/None,—,"độ dài self.user.name: 0 ("""") vs 1 (""B"")"
-allow_empty,bool,Norm (mặc định hợp lệ),P1: False (mặc định); P2: True,— (kiểu bool),Không có biên số – chỉ phân hoạch
-`self.user` / `self.user.name`,str / độ dài (int) (ε = 1 ký tự),Giá trị an toàn ở giữa miền hợp lệ (xem cột Precondition/Input),-,-,"độ dài `self.user.name`: 0 (`""""`) vs 1 (`""B""`)"
+﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
+Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
+Self.name,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `self.name`: 0 (`""""`) vs 1 (`""A""`)"
+Self.user / self.user.name,Độ dài chuỗi (bước nhảy 1 ký tự),chuỗi hợp lệ giữa miền,"độ dài self.user.name: 0 ("""") vs 1 (""B"")"
 
-=== UNIFIED BLACK-BOX TEST CASES (BẢNG TEST CASE HỘP ĐEN HỢP NHẤT) ===
-Test Case ID,Technique,Variable / Partition / Boundary,Precondition,Input,EO,RO (Actual Output),Result
+=== MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
+Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
+Self.name,"P1: chuỗi không rỗng (độ dài ≥ 1) → ưu tiên trả về; P2: chuỗi rỗng """" hoặc None → dự phòng sang self.user.name",—
+Self.user / self.user.name,P1: self.user có và self.user.name không rỗng; P2: self.user là None hoặc self.user.name rỗng/None,—
+Allow_empty,P1: False (mặc định); P2: True,— (kiểu bool)
+
+=== MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
+Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
 V2-368-BB-01,Phân hoạch,self.name: P1; self.user: P1; allow_empty: P1,—,"self.name=""Alice"", self.user.name=""Bob"", allow_empty=False","Trả về ""Alice""",Đúng như kết quả mong đợi,Pass
 V2-368-BB-02,Phân hoạch,self.name: P2; self.user: P1; allow_empty: P1,—,"self.name="""", self.user.name=""Bob"", allow_empty=False","Trả về ""Bob""",Đúng như kết quả mong đợi,Pass
 V2-368-BB-03,Phân hoạch,self.name: P2; self.user: P2 (user=None); allow_empty: P2,—,"self.name=None, self.user=None, allow_empty=True","Trả về """"",Đúng như kết quả mong đợi,Pass
