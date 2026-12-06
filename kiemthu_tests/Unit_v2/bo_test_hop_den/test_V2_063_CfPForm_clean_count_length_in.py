@@ -1,8 +1,8 @@
 """V2-063 (CfPForm.clean_count_length_in) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.instance.fields (key & config)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.cleaned_data["count_length_in"]
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Giới hạn max_length cấu hình, Giới hạn min_length cấu hình, Số trường trong self.instance.fields
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Đơn vị đếm độ dài (count_length_in), Tên khóa trường cấu hình (field_key), Giới hạn DB của trường (model_field.max_length)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -118,3 +118,9 @@ def test_v2_063_bb_12_min_length_plus_one_raises(monkeypatch):
     form = _make_form_bva({"title": {"min_length": 201, "max_length": None}})
     with pytest.raises(forms.ValidationError):
         CfPForm.clean_count_length_in(form)
+
+
+def test_v2_063_bb_13_min_length_minus_one(monkeypatch):
+    _patch_title_200(monkeypatch)
+    form = _make_form_bva({"title": {"min_length": 199, "max_length": None}})
+    assert CfPForm.clean_count_length_in(form) == "chars"

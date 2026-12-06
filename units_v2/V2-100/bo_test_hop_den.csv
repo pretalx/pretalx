@@ -1,13 +1,13 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Min_number,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"0, 1, 2"
-Max_number,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"max so với min: min-1, =min, min+1"
+Số lựa chọn tối thiểu (min_number),Số nguyên (bước nhảy 1),2,"0 (biên falsy, không thể < 0), 1 (cận biên 0+1), 2 (cận biên 0+2)"
+Số lựa chọn tối đa (max_number),Số nguyên (bước nhảy 1),4,"0 (biên falsy, không thể < 0), 1 (cận biên 0+1); so với min=2: 2 (=min), 3 (min+1); so với min=3: 2 (min-1)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Min_number,P1: None/0; P2: >=1,—
-Max_number,P1: None/0; P2: >=1,—
-Text,P1: rỗng/None; P2: có nội dung,—
+Số lựa chọn tối thiểu (min_number),P1: None hoặc 0 (không giới hạn dưới); P2: số nguyên >= 1,—
+Số lựa chọn tối đa (max_number),P1: None hoặc 0 (không giới hạn trên); P2: số nguyên >= 1,—
+Văn bản trợ giúp gốc (text),P1: rỗng hoặc None; P2: chuỗi có nội dung,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -18,3 +18,6 @@ U147-BB-04,Phân hoạch,min_number: P1; max_number: P2; text: P1,-,"text='', mi
 U147-BB-05,Biên,max_number: =min (P2),-,"text='', min=2, max=2",'Please select exactly 2 options.',Đúng như kết quả mong đợi,Pass
 U147-BB-06,Cận biên,max_number: min+1 (P2),-,"text='Pick', min=2, max=3",'Pick Please select between 2 and 3 options.',Đúng như kết quả mong đợi,Pass
 U147-BB-07,Cận biên,max_number: min-1 (P2),-,"text='', min=3, max=2",'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max],XFAIL (NGHI LỖI: không kiểm tra min>max),XFAIL
+U147-BB-08,Cận biên,min_number: 1 (0+1 với max=4),-,"text='Pick', min=1, max=4",'Pick Please select between 1 and 4 options.',Đúng như kết quả mong đợi,Pass
+U147-BB-09,Biên,max_number: 0 (biên falsy; không thể < 0),-,"text='Pick', min=None, max=0",'Pick' (giữ nguyên),Đúng như kết quả mong đợi,Pass
+U147-BB-10,Cận biên,max_number: 1 (0+1 với min=None),-,"text='', min=None, max=1",'Please select at most 1 options.',Đúng như kết quả mong đợi,Pass

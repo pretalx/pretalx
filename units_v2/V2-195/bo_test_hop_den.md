@@ -10,11 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Value (unpack low/high) | Trạng thái / đối tượng (không có biên số) | mức bình thường (xem điều kiện nền) | xem low và high |
-| Low (phần tử 1 của value) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | 0 (biên), 1 (cận biên trên) |
-| High (phần tử 2 của value so với self.max_count) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | 0, max_count - 1, max_count, max_count + 1 |
-| Value (unpack low, high) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | xem `low` và `high` |
-| High (phần tử 2 của value, so với self.max_count) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `0`, `max_count - 1`, `max_count`, `max_count + 1` |
+| Cận dưới số lượt đánh giá (low trong value) | Số nguyên (bước nhảy 1) | 2 | 0 (không thể < 0, không lọc cận dưới), 1 (bắt đầu lọc cận dưới) |
+| Cận trên số lượt đánh giá (high trong value) | Số nguyên (bước nhảy 1) | 5 | 0 (không thể < 0), 9 (max_count - 1), 10 (max_count), 11 (max_count + 1) với self.max_count = 10 |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Tập dữ liệu đầu vào (qs), Cặp giá trị khoảng truyền vào (value), Ngưỡng tối đa của bộ lọc (self.max_count).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -22,11 +21,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Value (unpack low/high) | P1: tuple 2 phần tử (low, high) | P2: không phải iterable (VD None → TypeError); P3: độ dài != 2 (VD (1,) → ValueError) |
-| Low (phần tử 1 của value) | P1: low > 0 (truthy → lọc review_count__gte=low); P2: low == 0 hoặc None (falsy → không lọc cận dưới) | không có |
-| High (phần tử 2 của value so với self.max_count) | P1: high is not None và high < self.max_count (lọc review_count__lte=high); P2: high is None; P3: high >= self.max_count (không lọc cận trên) | không có |
-| Value (unpack low, high) | Theo điều kiện đầu vào hợp lệ | — |
-| High (phần tử 2 của value, so với self.max_count) | Theo điều kiện đầu vào hợp lệ | — |
+| Tập dữ liệu đầu vào (qs) | P1: Đối tượng QuerySet hỗ trợ phương thức filter | — |
+| Cặp giá trị khoảng truyền vào (value) | P1: Bộ gồm đúng 2 phần tử (low và high) | P2: Không phải kiểu lặp được (vd None → TypeError); P3: Số phần tử khác 2 (vd 1 phần tử → ValueError) |
+| Cận dưới số lượt đánh giá (low trong value) | P1: Số nguyên dương (≥ 1 → lọc review_count__gte=low); P2: Bằng 0 hoặc None (không lọc cận dưới) | — |
+| Cận trên số lượt đánh giá (high trong value) | P1: Khác None và nhỏ hơn self.max_count (lọc review_count__lte=high); P2: Bằng None (không lọc cận trên); P3: Lớn hơn hoặc bằng self.max_count (không lọc cận trên) | — |
+| Ngưỡng tối đa của bộ lọc (self.max_count) | P1: Số nguyên dương làm ngưỡng trên (vd 10) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 

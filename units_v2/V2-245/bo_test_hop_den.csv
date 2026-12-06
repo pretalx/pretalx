@@ -1,10 +1,10 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Value,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"mốc chuyển ngày/năm (`YYYY-MM-DD HH:MM:SS`, bước `±1 giây`): `2025-12-31 23:59:59`, `2026-01-01 00:00:00`, `2026-01-01 00:00:01`"
+Giá trị ngày giờ đầu vào (value),Ngày giờ (bước nhảy 1 giây),2025-05-09 14:05:30,"2025-12-31 23:59:59 (-1 giây), 2026-01-01 00:00:00 (giao thừa), 2026-01-01 00:00:01 (+1 giây)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Value,"P1: dt.datetime → định dạng ""YYYY-MM-DDTHH:MM""; P2: dt.date (không phải datetime) → trả về nguyên value; P3: str → trả về nguyên chuỗi; P4: None hoặc """" (falsy) → trả về nguyên value",không có
+Giá trị ngày giờ đầu vào (value),"P1: đối tượng ngày giờ (dt.datetime) → định dạng ""YYYY-MM-DDTHH:MM""; P2: đối tượng ngày (dt.date, không phải datetime) → trả về nguyên value; P3: chuỗi → trả về nguyên chuỗi; P4: None hoặc chuỗi rỗng """" → trả về nguyên value",không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

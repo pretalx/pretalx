@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Status_code | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | 399, 400, 401; 402, 403, 404, 405; 499, 500, 501; 4030, 4031, 4032 |
+| Mã trạng thái (status_code) | Số nguyên (bước nhảy 1) | 404 | quanh 400: 399, 400, 401; quanh 403 và 404: 402, 403, 404, 405; quanh 500: 499, 500, 501; quanh 4031: 4030, 4031, 4032 |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Status_code | P1: 4031 -> handle_csrf_failure; P2: 500 -> handle_500; P3: 400/403/404 -> error_view_function | P4: mã khác (401, 405, 4030, 4032...) -> KeyError |
+| Mã trạng thái (status_code) | P1: 4031 → trả về handle_csrf_failure; P2: 500 → trả về handle_500; P3: 400 hoặc 403 hoặc 404 → trả về hàm xử lý lỗi tương ứng | P4: mã khác (vd 399, 401, 402, 405, 418, 499, 501, 4030, 4032) → ném KeyError |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 

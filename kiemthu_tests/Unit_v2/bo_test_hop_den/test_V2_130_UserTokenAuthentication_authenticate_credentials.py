@@ -1,8 +1,8 @@
 """V2-130 (UserTokenAuthentication.authenticate_credentials) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): token.last_used (so với timestamp - 1 phút), `token.last_used` (so với `timestamp - 1 phút`)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): key (tra cứu trong model.objects.active()), token.user (quyền is_any_organiser), `key` (tra cứu trong `model.objects.active()`), `token.user` (quyền `is_any_organiser`)
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): token.last_used
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): key, token.user
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

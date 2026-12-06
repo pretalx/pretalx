@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.available_columns | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(available_columns)`: 0 (biên `> 0` sai), 1 (cận biên `0+1`, `> 0` đúng) |
+| Số cột khả dụng (self.available_columns) | Số lượng phần tử (bước nhảy 1) | 2 cột | 0 (rỗng, không thể < 0), 1 (1 cột khả dụng) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.configurable, Self.default_columns.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Cho phép cấu hình (`self.configurable`), Danh sách cột mặc định (`self.default_columns`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.configurable | P1: False → trả về None; P2: True → tiếp tục kiểm tra cột | Không có |
-| Self.default_columns | P1: falsy ([] hoặc None); P2: truthy (VD: ['title']) | Không có |
-| Self.available_columns | P1: rỗng (len == 0); P2: không rỗng (len > 0) | Không có |
+| Cho phép cấu hình (self.configurable) | P1: False → trả về None; P2: True → tiếp tục kiểm tra cột | Không có |
+| Danh sách cột mặc định (self.default_columns) | P1: rỗng hoặc None; P2: có ít nhất 1 cột (vd ['title']) | Không có |
+| Danh sách cột khả dụng (self.available_columns) | P1: rỗng (0 cột); P2: có ít nhất 1 cột (> 0 cột) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Options | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số option: 0, 1, 2 |
+| Số lựa chọn (options) | Số lượng phần tử (bước nhảy 1) | 3 lựa chọn | 0, 1, 2 lựa chọn (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Question.variant, Answer (text), Boolean_answer, Datetime answer có tz, Answer_file.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Loại câu hỏi (question.variant), Nội dung trả lời (answer), Câu trả lời đúng/sai (boolean_answer), Múi giờ chuỗi ngày giờ, Tệp đính kèm (answer_file).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,12 +20,12 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Question.variant | P1: number/string/text/url; P2: boolean; P3: date; P4: datetime; P5: file; P6: choices/multiple_choice | — |
-| Answer (text) | P1: có giá trị; P2: None/'' | P3: chuỗi ngày không hợp lệ (date/datetime) |
-| Boolean_answer | P1: True; P2: False; P3: None | — |
-| Datetime answer có tz | P1: aware; P2: naive (gán tz event) | — |
-| Answer_file | P1: có; P2: không | — |
-| Options | P1: 0 option; P2: >=1 | — |
+| Loại câu hỏi (question.variant) | P1: number/string/text/url; P2: boolean; P3: date; P4: datetime; P5: file; P6: choices/multiple_choice | — |
+| Nội dung trả lời (answer) | P1: có giá trị; P2: None hoặc chuỗi rỗng | P3: chuỗi ngày không hợp lệ (khi loại câu hỏi là date/datetime) |
+| Câu trả lời đúng/sai (boolean_answer) | P1: True; P2: False; P3: None | — |
+| Múi giờ chuỗi ngày giờ | P1: có múi giờ (aware); P2: không có múi giờ (naive) | — |
+| Tệp đính kèm (answer_file) | P1: có tệp; P2: không có tệp | — |
+| Số lựa chọn (options) | P1: 0 lựa chọn; P2: từ 1 lựa chọn trở lên | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (15 ca)
 

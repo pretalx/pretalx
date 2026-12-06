@@ -1,8 +1,8 @@
 """V2-108 (datetimerange) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): cùng ngày (theo timezone hiện hành)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): start / end có giá trị
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): thời điểm kết thúc (end)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): thời điểm bắt đầu (start), múi giờ hiện tại (timezone)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -61,7 +61,7 @@ def test_U158_BB_05():
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('end, same_day', [(_d(1, 23, 59, 59), True), (_d(2, 0), False)], ids=['U158-BB-06', 'U158-BB-07'])
+@pytest.mark.parametrize('end, same_day', [(_d(1, 23, 59, 59), True), (_d(2, 0), False), (_d(2, 0, 0, 1), False)], ids=['U158-BB-06', 'U158-BB-07', 'U158-BB-08'])
 def test_datetimerange_day_boundary(end, same_day):
     with timezone.override("UTC"):
         start = _d(1, 10)

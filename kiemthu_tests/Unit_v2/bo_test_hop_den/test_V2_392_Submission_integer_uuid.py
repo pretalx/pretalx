@@ -59,7 +59,7 @@ def test_integer_uuid_overflow_8(code):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('code, expected', [('AAAAAA', 0), ('000000', 34 ** 6 - 1), ('AAAAAB', 1), ('000006', 1544804414), ('BAAAA', 1336336)], ids=['U309-BB-05', 'U309-BB-06', 'U309-BB-08', 'U309-BB-09', 'U309-BB-11'])
+@pytest.mark.parametrize('code, expected', [('AAAAAA', 0), ('000000', 34 ** 6 - 1), ('AAAAAB', 1), ('000006', 1544804414), ('BAAAA', 1336336), ('S', 16)], ids=['U309-BB-05', 'U309-BB-06', 'U309-BB-08', 'U309-BB-09', 'U309-BB-11', 'U309-BB-12'])
 def test_integer_uuid_bva(code, expected):
     assert Submission(code=code).integer_uuid == expected
 

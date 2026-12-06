@@ -14,13 +14,15 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Trạng thái custom_css trước/sau yield | P1: old_data.get("custom_css") == new_data.get("custom_css") → không gọi custom_css_text; P2: khác nhau → thay cả hai bằng custom_css_text(...) | — |
-| Force & kết quả obj.log_action | P1: force=False, log=None → gọi log_action 1 lần; P2: force=True, log truthy → gọi log_action 1 lần; P3: force=True, log=None → gọi log_action lần 2 không có old_data/new_data | — |
+| Thay đổi CSS tùy chỉnh (custom_css) | P1: giữ nguyên trước và sau cập nhật → không gọi custom_css_text; P2: có thay đổi → thay bằng custom_css_text(...) | Không áp dụng |
+| Danh sách biểu mẫu bổ sung (forms) | P1: rỗng (); P2: có biểu mẫu truyền thêm | Không áp dụng |
+| Cờ ép ghi nhật ký (force) | P1: False (mặc định); P2: True | Không áp dụng |
+| Kết quả ghi nhật ký lần đầu (obj.log_action) | P1: trả về bản ghi khác rỗng (truthy → ghi 1 lần); P2: trả về None (falsy → ghi lần 2 nếu force=True) | Không áp dụng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (3 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-149-BB-01` | Phân hoạch | custom_css: P1 (không đổi); force/log: P1 (force=False, log=None) | old_data={"a": 1}, new_data={"a": 2}, log_action trả về None | with log_settings_changes(obj, "act", person=u): pass | Không gọi custom_css_text; gọi obj.log_action 1 lần với old_data, new_data, orga=True | Đúng như kết quả mong đợi | **Pass** |
-| `V2-149-BB-02` | Phân hoạch | custom_css: P2 (thay đổi); force/log: P2 (force=True, log=truthy) | old_data={"custom_css": "a.css"}, new_data={"custom_css": "b.css"}, log_action trả về log | with log_settings_changes(obj, "act", person=u, forms=(f1,), force=True): pass | Gọi custom_css_text cho old_obj và obj; gọi log_action 1 lần với nội dung CSS | Đúng như kết quả mong đợi | **Pass** |
-| `V2-149-BB-03` | Phân hoạch | custom_css: P1 (không đổi); force/log: P3 (force=True, log=None) | old_data == new_data, log_action trả về None | with log_settings_changes(obj, "act", person=u, force=True): pass | Gọi obj.log_action 2 lần: lần 1 có old_data/new_data, lần 2 chỉ có (action, person=u, orga=True) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-149-BB-01` | Phân hoạch | custom_css: P1 (không đổi); forms: P1; force: P1 (False); log_action: P2 (None) | old_data={"a": 1}, new_data={"a": 2}, log_action trả về None | with log_settings_changes(obj, "act", person=u): pass | Không gọi custom_css_text; gọi obj.log_action 1 lần với old_data, new_data, orga=True | Đúng như kết quả mong đợi | **Pass** |
+| `V2-149-BB-02` | Phân hoạch | custom_css: P2 (thay đổi); forms: P2; force: P2 (True); log_action: P1 (truthy) | old_data={"custom_css": "a.css"}, new_data={"custom_css": "b.css"}, log_action trả về log | with log_settings_changes(obj, "act", person=u, forms=(f1,), force=True): pass | Gọi custom_css_text cho old_obj và obj; gọi log_action 1 lần với nội dung CSS | Đúng như kết quả mong đợi | **Pass** |
+| `V2-149-BB-03` | Phân hoạch | custom_css: P1 (không đổi); forms: P1; force: P2 (True); log_action: P2 (None) | old_data == new_data, log_action trả về None | with log_settings_changes(obj, "act", person=u, force=True): pass | Gọi obj.log_action 2 lần: lần 1 có old_data/new_data, lần 2 chỉ có (action, person=u, orga=True) | Đúng như kết quả mong đợi | **Pass** |

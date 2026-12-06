@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Filters | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử list: 0, 1, 2 |
+| Số phần tử của giá trị danh sách trong filters | Số lượng phần tử (bước nhảy 1) | 2 phần tử | 0 (rỗng, không thể < 0), 1 (1 phần tử), 2 (2 phần tử) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Filters | P1: None; P2: {} ; P3: dict giá trị scalar; P4: dict giá trị list/tuple | — |
+| Bộ lọc đầu vào (filters) | P1: None → QueryDict rỗng sửa được; P2: từ điển rỗng {} → QueryDict rỗng; P3: từ điển có giá trị đơn (chuỗi hoặc số) → lưu chuỗi đơn; P4: từ điển có giá trị danh sách hoặc tuple → gọi setlist với từng phần tử dạng chuỗi | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

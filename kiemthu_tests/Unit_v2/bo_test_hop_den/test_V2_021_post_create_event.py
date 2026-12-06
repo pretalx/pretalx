@@ -169,3 +169,17 @@ def test_U140_BB_06(event, user, mocker):
     )
     assert event.display_settings["header_pattern"] == "topo"
     save.assert_called_once_with(update_fields=["display_settings"])
+
+
+def test_U140_BB_07(event, user, mocker):
+    _control_team(user, event.organiser)
+    event.display_settings = {"header_pattern": ""}
+    save, _ = _spy_event(mocker, event)
+    domain.post_create_event(
+        event,
+        user=user,
+        display_settings={"header_pattern": "topo", "imprint_url": "https://example.org"},
+    )
+    assert event.display_settings["header_pattern"] == "topo"
+    assert event.display_settings["imprint_url"] == "https://example.org"
+    save.assert_called_once_with(update_fields=["display_settings"])

@@ -6,7 +6,14 @@
 
 ## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
+
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Danh sách phản hồi từ signal.send_robust | Số lượng phần tử (bước nhảy 1) | 3 phản hồi | 0 (biên, không thể < 0), 1, 2 (cận biên) |
+| Danh sách giá trị trong một response dạng list | Số lượng phần tử (bước nhảy 1) | 3 phần tử | 0 (biên, không thể < 0), 1, 2 (cận biên) |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Từ điển đối số truyền vào (kwargs).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -14,8 +21,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Signal (kết quả send_robust(**tham số bổ sung)) | P1: danh sách rỗng []; P2: chứa response là giá trị đơn không phải Exception và không phải list; P3: chứa response là list (gồm phần tử thường và/hoặc Exception); P4: chứa response là Exception đơn lẻ | — |
-| Tham số bổ sung | P1: dict rỗng {} hoặc có đối số hợp lệ | P2: không phải mapping (vd None) → TypeError |
+| Danh sách phản hồi từ signal.send_robust | P1: rỗng []; P2: chứa giá trị đơn không phải Exception và không phải list; P3: chứa phần tử là list; P4: chứa Exception đơn lẻ | — |
+| Danh sách giá trị trong một response dạng list | P1: rỗng []; P2: chỉ chứa giá trị thường; P3: chứa cả giá trị thường và Exception | — |
+| Từ điển đối số truyền vào (kwargs) | P1: dict rỗng {} hoặc có đối số hợp lệ | P2: không phải kiểu ánh xạ (ví dụ None) gây lỗi TypeError |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 

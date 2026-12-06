@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.score | float / Decimal (2 chữ số thập phân) (ε = 0.01) | mức bình thường giữa vùng hợp lệ | quanh 0 (`-0.01`, `0.00`, `0.01`) và quanh số nguyên 1 (`0.99`, `1.00`, `1.01`) |
+| Điểm đánh giá (self.score) | Số thập phân 2 chữ số (bước nhảy 0.01) | 2.50 | quanh mốc 0: -0.01, 0.00, 0.01; quanh mốc nguyên 1: 0.99, 1.00, 1.01 |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.score | P1: None → "×"; P2: số nguyên hoặc thập phân có phần thập phân = 0 → str(int(score)); P3: số thập phân có phần thập phân ≠ 0 → str(score) | P4: chuỗi không phải số → ValueError |
+| Điểm đánh giá (self.score) | P1: Giá trị None (trả về "×"); P2: Số nguyên hoặc số thập phân có phần lẻ bằng 0 (trả về chuỗi số nguyên); P3: Số thập phân có phần lẻ khác 0 (giữ nguyên phần thập phân) | P4: Chuỗi không phải số (ném ValueError) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 

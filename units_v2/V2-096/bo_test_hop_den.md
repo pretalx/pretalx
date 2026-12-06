@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Submission.sorted_speakers | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử `sorted_speakers`: `0` (Biên), `1` (Cận biên), `2` (Cận biên) |
+| Danh sách diễn giả (`submission.sorted_speakers`) | Số lượng phần tử (bước nhảy 1) | 3 diễn giả | `0` (biên rỗng, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Submission.state, Speaker.user_id.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái bài nộp (`submission.state`), Mã tài khoản diễn giả (`speaker.user_id`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Submission.state | P1: SubmissionStates.ACCEPTED → role SUBMISSION_ACCEPT; P2: SubmissionStates.REJECTED → role SUBMISSION_REJECT; P3: trạng thái khác (vd. SUBMITTED, CONFIRMED) → thoát sớm, không gửi mail | — |
-| Submission.sorted_speakers | P1: danh sách rỗng ([]); P2: danh sách không rỗng (≥1 diễn giả) | — |
-| Speaker.user_id | P1: có user_id (truthy) → render và lưu draft; P2: None / falsy (managed speaker) → bỏ qua | — |
+| Trạng thái bài nộp (`submission.state`) | P1: SubmissionStates.ACCEPTED → mẫu SUBMISSION_ACCEPT; P2: SubmissionStates.REJECTED → mẫu SUBMISSION_REJECT; P3: trạng thái khác (vd. SUBMITTED, CONFIRMED) → thoát sớm, không gửi mail | — |
+| Danh sách diễn giả (`submission.sorted_speakers`) | P1: danh sách rỗng ([]); P2: danh sách không rỗng (≥1 diễn giả) | — |
+| Mã tài khoản diễn giả (`speaker.user_id`) | P1: có user_id (truthy) → tạo và lưu nháp; P2: None / falsy (diễn giả quản lý hộ) → bỏ qua | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

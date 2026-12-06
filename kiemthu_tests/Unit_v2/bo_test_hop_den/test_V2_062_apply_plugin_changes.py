@@ -142,3 +142,16 @@ def test_v2_062_bb_10_uninstall_two_plugins(monkeypatch):
     p2.app.uninstalled.assert_called_once_with(event)
     assert event.plugins == ""
     event.save.assert_called_once_with(update_fields=["plugins"])
+
+
+def test_v2_062_bb_11_uninstall_single_plugin(monkeypatch):
+    p1, p2 = _make_plugin_bva("p1"), _make_plugin_bva("p2")
+    monkeypatch.setattr(plugins_mod, "get_all_plugins", lambda event: [p1, p2])
+    event = _make_event(["p1"])
+
+    apply_plugin_changes(event, [])
+
+    p1.app.uninstalled.assert_called_once_with(event)
+    p2.app.uninstalled.assert_not_called()
+    assert event.plugins == ""
+    event.save.assert_called_once_with(update_fields=["plugins"])

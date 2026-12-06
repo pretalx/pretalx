@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.order_function_lookup | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử của `order_function_lookup`: 0 (min), 1 (min+1), 2 (nhiều phần tử) |
+| Số trường sắp xếp trong self.order_function_lookup | Số lượng phần tử (bước nhảy 1) | 2 trường | 0 (rỗng, không thể < 0), 1 (1 trường), 2 (2 trường) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Descending, Danh sách.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Hướng sắp xếp giảm dần (`descending`), Tập truy vấn (`queryset`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.order_function_lookup | P1: dict rỗng {} → không annotate, trả về (queryset, []); P2: dict có tên trường đơn; P3: dict có tên trường chứa '__' | Không có |
-| Descending | P1: False → không có tiền tố '-'; P2: True → có tiền tố '-' | Không có |
-| Danh sách | P1: đối tượng có phương thức annotate(**kwargs) | Không có |
+| Bảng ánh xạ hàm sắp xếp (self.order_function_lookup) | P1: từ điển rỗng {} → không gọi annotate, trả về (queryset, []); P2: từ điển có tên trường đơn (vd 'title'); P3: từ điển có tên trường lồng nhau chứa '__' (vd 'speaker__name') | Không có |
+| Hướng sắp xếp giảm dần (descending) | P1: False (tăng dần) → khóa không có dấu '-'; P2: True (giảm dần) → khóa có tiền tố '-' | Không có |
+| Tập truy vấn (queryset) | P1: đối tượng hỗ trợ gọi annotate(**kwargs) trả về queryset mới | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

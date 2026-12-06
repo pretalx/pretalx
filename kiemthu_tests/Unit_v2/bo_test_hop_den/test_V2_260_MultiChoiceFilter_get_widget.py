@@ -1,8 +1,8 @@
 """V2-260 (MultiChoiceFilter.get_widget) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.choices
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.with_counts, self.label
+  - Biến xét biên mạnh (OFAT): số lựa chọn (self.choices), số đếm của lựa chọn (choice.count)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.with_counts, self.label, self._colors()
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -111,3 +111,17 @@ def test_V2_260_BB_07():
     widget = MultiChoiceFilter.get_widget(fake)
     assert len(widget.choices) == 1
     assert widget.choices[0][1].count == 1
+
+def test_V2_260_BB_08():
+    fake = _make_filter_bva(
+        with_counts=True,
+        label="Tags",
+        choices=[
+            FilterChoice("a", "Alpha", count=5),
+            FilterChoice("b", "Beta", count=5),
+        ],
+    )
+    widget = MultiChoiceFilter.get_widget(fake)
+    assert len(widget.choices) == 2
+    assert widget.choices[0][1].count == 5
+    assert widget.choices[1][1].count == 5

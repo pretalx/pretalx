@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Request.resolver_match | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử `namespaces` giao `{"orga", "plugins"}`: 0 (biên) vs 1 (cận biên) |
+| Số namespace khớp vùng quản trị (request.resolver_match.namespaces) | Số lượng phần tử (bước nhảy 1) | 1 namespace (['orga']) | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Request.user.is_anonymous, Request.path_info (khi qua điều kiện if).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái ẩn danh (request.user.is_anonymous), Đường dẫn yêu cầu (request.path_info).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Request.resolver_match | P1: khác None và namespaces có 'orga' hoặc 'plugins'; P2: khác None và namespaces không giao {'orga', 'plugins'}; P3: None | không có |
-| Request.user.is_anonymous | P1: False (đã đăng nhập); P2: True (ẩn danh) | không có |
-| Request.path_info (khi qua điều kiện if) | P1: đường dẫn resolve được → {'url_name': <tên>}; P2: đường dẫn gây Http404 → {'url_name': ''} | không có |
+| Thông tin định tuyến (request.resolver_match) | P1: khác None và namespaces có 'orga' hoặc 'plugins'; P2: khác None và namespaces không chứa 'orga' hay 'plugins'; P3: None → trả về {} | không có |
+| Trạng thái ẩn danh (request.user.is_anonymous) | P1: False (đã đăng nhập) → tiếp tục kiểm tra đường dẫn; P2: True (ẩn danh) → trả về {} | không có |
+| Đường dẫn yêu cầu (request.path_info) | P1: đường dẫn khớp URL → {'url_name': <tên>}; P2: đường dẫn không khớp (ném Http404) → {'url_name': ''} | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

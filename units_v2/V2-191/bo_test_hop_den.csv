@@ -1,11 +1,11 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-"All_slots (danh sách TalkSlot cùng (submission_id, schedule_id) sắp theo start)",Ngày giờ (bước nhảy 1 giây),mốc thời gian giữa khoảng hợp lệ,"len(all_slots): 0 (1-1, bất thường), 1 (biên trả về """"), 2 (1+1, trả về ""-0"" / ""-1"")"
+Số khung giờ của bài nộp trong lịch (all_slots),Số lượng phần tử (bước nhảy 1),3 khung giờ,"0 (1 - 1, không thể < 0, ném ValueError), 1 (ngưỡng trả về rỗng), 2 (1 + 1, trả về chỉ số)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-"Self.event.get_feature_flag(""present_multiple_times"")","P1: False → trả về """"; P2: True → truy vấn all_slots",không có
-"All_slots (danh sách TalkSlot cùng (submission_id, schedule_id) sắp theo start)","P1: len == 1 (chứa self) → """"; P2: len >= 2 (chứa self ở vị trí i) → f""-{i}""",P3: len == 0 hoặc không chứa self → ValueError
+"Cờ trình bày nhiều lần (self.event.get_feature_flag(""present_multiple_times""))","P1: Tắt (False → trả về chuỗi rỗng); P2: Bật (True → kiểm tra danh sách khung giờ)",—
+Số khung giờ của bài nộp trong lịch (all_slots),"P1: Đúng 1 khung giờ chứa bản thân (trả về chuỗi rỗng); P2: Từ 2 khung giờ trở lên chứa bản thân ở vị trí i (trả về f""-{i}"")","P3: Rỗng (0 khung giờ) hoặc không chứa bản thân (ném ValueError)"
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

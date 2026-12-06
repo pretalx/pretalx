@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.submission.pk | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | `pk = 0` (biên), `pk = 1` (cận biên) |
-| Self.submission.comments.count() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `count = 0` (biên), `count = 1` (cận biên) |
+| Mã bài nộp (self.submission.pk) | Số nguyên (bước nhảy 1) | 42 | 0 (chưa lưu, không thể < 0); 1 (nhỏ nhất hợp lệ) |
+| Số bình luận của bài nộp (self.submission.comments.count()) | Số lượng phần tử (bước nhảy 1) | 5 bình luận | 0 bình luận (không thể < 0); 1 bình luận |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.submission, Get_feature_flag("use_submission_comments").
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Đối tượng bài nộp (self.submission), Cờ bật bình luận bài nộp (use_submission_comments).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,10 +21,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.submission | P1: đối tượng tồn tại (truthy); P2: None → trả về None | Không có |
-| Self.submission.pk | P1: pk > 0 (truthy); P2: None hoặc 0 (falsy) → trả về None | Không có |
-| Get_feature_flag("use_submission_comments") | P1: True; P2: False → trả về None | Không có |
-| Self.submission.comments.count() | P1: count >= 0 (vd 5) | Không có |
+| Đối tượng bài nộp (self.submission) | P1: có đối tượng bài nộp; P2: không có bài nộp (None) | Không có |
+| Mã bài nộp (self.submission.pk) | P1: số nguyên dương (>= 1) | P2: chưa lưu hoặc bằng 0 (None hoặc 0) |
+| Cờ bật bình luận bài nộp (use_submission_comments) | P1: bật (True); P2: tắt (False) | Không có |
+| Số bình luận của bài nộp (comments.count()) | P1: từ 0 bình luận trở lên (>= 0) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

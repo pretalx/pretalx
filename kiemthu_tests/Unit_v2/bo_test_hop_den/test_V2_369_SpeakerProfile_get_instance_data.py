@@ -2,7 +2,13 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh: Không có biến mang biên số — chỉ phân hoạch tương đương yếu.
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self._state.adding, self.name & self.user (khi adding=False), self.profile_picture_id & self.profile_picture.avatar (khi adding=False)
+  - Biến phân hoạch tương đương:
+    * Trạng thái bản ghi mới (self._state.adding)
+    * Tên hồ sơ diễn giả (self.name)
+    * Email hồ sơ diễn giả (self.email)
+    * Tài khoản liên kết (self.user)
+    * Mã ảnh đại diện (self.profile_picture_id)
+    * Tệp ảnh đại diện (self.profile_picture.avatar)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

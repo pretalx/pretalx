@@ -1,14 +1,14 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Placeholders (từ self.get_valid_placeholders(ignore_data=True)),Số lượng phần tử (bước nhảy 1),kích thước giữa miền hợp lệ,"Số lượng placeholder: 0 ({}), 1, 2"
-Placeholder.required_context,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(required_context)`: 0 (`[]`), 1"
+Số lượng placeholder từ get_valid_placeholders(ignore_data=True),Số lượng phần tử (bước nhảy 1),3 placeholder,"0 (không thể < 0), 1, 2"
+Số ngữ cảnh bắt buộc của placeholder (required_context),Số lượng phần tử (bước nhảy 1),3 ngữ cảnh,"0 (không thể < 0), 1, 2"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Placeholders (từ self.get_valid_placeholders(ignore_data=True)),P1: Rỗng {} → defaultdict(list) rỗng; P2: Không rỗng,không có
-Placeholder.is_visible,P1: False → bỏ qua; P2: True → render sample + escape HTML + phân nhóm,không có
-Placeholder.required_context,"P1: Khớp 1 khóa trong specificity (""slot"", ""submission"", ""user"", ""event"", ""other""); P2: Khớp nhiều khóa (vd [""event"", ""slot""]) → ưu tiên khóa đứng trước (""slot""); P3: Không khớp khóa nào (vd [], [""custom""]) → vào nhóm ""other""",không có
-Placeholder.render_sample(self.event),P1: Chuỗi thường; P2: Chuỗi chứa HTML (<b>x</b>) → escape thành &lt;b&gt;x&lt;/b&gt;,không có
+Từ điển placeholder từ get_valid_placeholders(ignore_data=True),P1: Rỗng {} → defaultdict(list) rỗng; P2: Không rỗng,không có
+Trạng thái hiển thị (placeholder.is_visible),P1: False → bỏ qua; P2: True → render mẫu và phân nhóm,không có
+Danh sách ngữ cảnh bắt buộc (placeholder.required_context),"P1: Khớp 1 khóa trong specificity (""slot"", ""submission"", ""user"", ""event"", ""other""); P2: Khớp nhiều khóa (vd [""event"", ""slot""]) → ưu tiên khóa đứng trước (""slot""); P3: Không khớp khóa nào (vd [], [""custom""]) → vào nhóm ""other""",không có
+Chuỗi mẫu kết xuất từ render_sample(self.event),P1: Chuỗi thường; P2: Chuỗi chứa HTML (<b>x</b>) → escape thành &lt;b&gt;x&lt;/b&gt;,không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -22,3 +22,4 @@ V2-082-BB-07,Cận biên,"len(placeholders) = 1 (min+1, P2)","1 placeholder hi�
 V2-082-BB-08,Cận biên,len(placeholders) = 2 (nhiều phần tử cùng nhóm),"2 placeholder hiển thị cùng required_context=[""submission""]",MailTemplateForm.grouped_placeholders.func(form),"dict(result) == {""submission"": [p1, p2]}",Đúng như kết quả mong đợi,Pass
 V2-082-BB-09,Biên,"len(required_context) = 0 ([], rơi vào other)",1 placeholder hiển thị với required_context=[],MailTemplateForm.grouped_placeholders.func(form),"dict(result) == {""other"": [p1]}",Đúng như kết quả mong đợi,Pass
 V2-082-BB-10,Cận biên,"len(required_context) = 1 ([""slot""])","1 placeholder hiển thị với required_context=[""slot""]",MailTemplateForm.grouped_placeholders.func(form),"dict(result) == {""slot"": [p1]}",Đúng như kết quả mong đợi,Pass
+V2-082-BB-11,Cận biên,"len(required_context) = 2 ([""event"", ""submission""])","1 placeholder hiển thị với required_context=[""event"", ""submission""]",MailTemplateForm.grouped_placeholders.func(form),"dict(result) == {""submission"": [p1]} (ưu tiên ""submission"" trước ""event"")",Đúng như kết quả mong đợi,Pass

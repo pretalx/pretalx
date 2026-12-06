@@ -66,6 +66,16 @@ def test_U182_BB_04():
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('args, expected', [(('', 0, 0), ''), (('', 1, None, 'chars'), 'Please write at least 1 characters.'), (('', None, 1, 'chars'), 'Please write at most 1 characters.')], ids=['U182-BB-05', 'U182-BB-06', 'U182-BB-07'])
+@pytest.mark.parametrize(
+    "args, expected",
+    [
+        (("", 0, 0), ""),
+        (("", 1, None, "chars"), "Please write at least 1 characters."),
+        (("", None, 1, "chars"), "Please write at most 1 characters."),
+        (("", 2, None, "chars"), "Please write at least 2 characters."),
+        (("", None, 2, "chars"), "Please write at most 2 characters."),
+    ],
+    ids=["U182-BB-05", "U182-BB-06", "U182-BB-07", "U182-BB-08", "U182-BB-09"],
+)
 def test_get_help_text_bva(args, expected):
     assert RequestRequire.get_help_text(*args) == expected

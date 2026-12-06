@@ -10,9 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.choices | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(self.choices)`: 0 (biên dưới), 1 (cận biên dưới); `choice.count`: 0, 1 |
+| Số lựa chọn (self.choices) | Số lượng phần tử (bước nhảy 1) | 1 lựa chọn | 0 lựa chọn (min, không thể < 0), 1 lựa chọn (cận biên dưới), 2 lựa chọn (nhiều lựa chọn) |
+| Số đếm của lựa chọn (choice.count) | Số nguyên (bước nhảy 1) | 5 | 0 (min, không thể < 0 khi đếm, dùng choice.count or 0), 1 (cận biên dưới > 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.with_counts, Self.label.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Hiển thị bộ đếm (self.with_counts), Nhãn tiêu đề (self.label), Trường màu sắc (self._colors()).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,18 +21,21 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.with_counts | P1: True → SelectMultipleWithCount kèm CountableOption; P2: False → EnhancedSelectMultiple | không có |
-| Self.label | P1: chuỗi không rỗng → attrs["title"] = str(label); P2: None hoặc "" → attrs["title"] = "" | không có |
-| Self.choices | P1: danh sách rỗng []; P2: danh sách có lựa chọn với count > 0; P3: danh sách có lựa chọn với count = None (chuyển thành 0 khi with_counts=True) | không có |
+| Hiển thị bộ đếm (self.with_counts) | P1: True → dùng SelectMultipleWithCount kèm CountableOption; P2: False → dùng EnhancedSelectMultiple | không có |
+| Nhãn tiêu đề (self.label) | P1: chuỗi không rỗng → gán vào attrs["title"]; P2: None hoặc chuỗi rỗng "" → attrs["title"] = "" | không có |
+| Danh sách lựa chọn (self.choices) | P1: danh sách rỗng [] → widget.choices rỗng; P2: có từ 1 lựa chọn trở lên → chuyển đổi từng lựa chọn | không có |
+| Số đếm của lựa chọn (choice.count) | P1: số nguyên dương (>= 1) → giữ nguyên giá trị đếm; P2: 0 hoặc None → quy về 0 khi with_counts=True | không có |
+| Trường màu sắc (self._colors()) | P1: có tên trường màu (vd "color"); P2: None | không có |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-260-BB-01` | Phân hoạch | with_counts: P1; label: P1; choices: P2 | self._colors() -> "color" | with_counts=True, label="Track", choices=[FilterChoice("t1", "Main", count=5)] | Trả về SelectMultipleWithCount, attrs={"title": "Track", "data-deferred": "true"}, widget.choices == [("t1", CountableOption("Main", 5))] | Đúng như kết quả mong đợi | **Pass** |
-| `V2-260-BB-02` | Phân hoạch | with_counts: P1; label: P2; choices: P3 | self._colors() -> None | with_counts=True, label=None, choices=[FilterChoice("t2", "Other", count=None)] | Trả về SelectMultipleWithCount, attrs["title"] == "", widget.choices[0][1].count == 0 | Đúng như kết quả mong đợi | **Pass** |
-| `V2-260-BB-03` | Phân hoạch | with_counts: P2; label: P1; choices: P2 | self._colors() -> None | with_counts=False, label="State", choices=[FilterChoice("acc", "Accepted", count=3)] | Trả về EnhancedSelectMultiple, attrs={"title": "State", "data-deferred": "true"}, widget.choices == [("acc", "Accepted")] | Đúng như kết quả mong đợi | **Pass** |
-| `V2-260-BB-04` | Phân hoạch | with_counts: P2; label: P2; choices: P1 | self._colors() -> None | with_counts=False, label="", choices=[] | Trả về EnhancedSelectMultiple, attrs["title"] == "", widget.choices == [] | Đúng như kết quả mong đợi | **Pass** |
-| `V2-260-BB-05` | Biên | len(self.choices) = 0 (with_counts=True) | self._colors() -> None | with_counts=True, label="Tags", choices=[] | Trả về SelectMultipleWithCount, widget.choices == [] | Đúng như kết quả mong đợi | **Pass** |
-| `V2-260-BB-06` | Cận biên | len(self.choices) = 1, choice.count = 0 (biên dưới count) | self._colors() -> None | with_counts=True, label="Tags", choices=[FilterChoice("a", "Alpha", count=0)] | len(widget.choices) == 1, widget.choices[0][1].count == 0 | Đúng như kết quả mong đợi | **Pass** |
-| `V2-260-BB-07` | Cận biên | len(self.choices) = 1, choice.count = 1 (cận biên dưới count) | self._colors() -> None | with_counts=True, label="Tags", choices=[FilterChoice("a", "Alpha", count=1)] | len(widget.choices) == 1, widget.choices[0][1].count == 1 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-01` | Phân hoạch | with_counts: P1; label: P1; choices: P2; count: P1; _colors: P1 | self._colors() -> "color" | with_counts=True, label="Track", choices=[FilterChoice("t1", "Main", count=5)] | Trả về SelectMultipleWithCount, attrs={"title": "Track", "data-deferred": "true"}, widget.choices == [("t1", CountableOption("Main", 5))] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-02` | Phân hoạch | with_counts: P1; label: P2; choices: P2; count: P2 (None); _colors: P2 | self._colors() -> None | with_counts=True, label=None, choices=[FilterChoice("t2", "Other", count=None)] | Trả về SelectMultipleWithCount, attrs["title"] == "", widget.choices[0][1].count == 0 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-03` | Phân hoạch | with_counts: P2; label: P1; choices: P2; _colors: P2 | self._colors() -> None | with_counts=False, label="State", choices=[FilterChoice("acc", "Accepted", count=3)] | Trả về EnhancedSelectMultiple, attrs={"title": "State", "data-deferred": "true"}, widget.choices == [("acc", "Accepted")] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-04` | Phân hoạch | with_counts: P2; label: P2; choices: P1; _colors: P2 | self._colors() -> None | with_counts=False, label="", choices=[] | Trả về EnhancedSelectMultiple, attrs["title"] == "", widget.choices == [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-05` | Biên | len(self.choices) = 0 (min, không thể < 0) | self._colors() -> None | with_counts=True, label="Tags", choices=[] | Trả về SelectMultipleWithCount, widget.choices == [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-06` | Biên | len(self.choices) = 1; choice.count = 0 (min, không thể < 0) | self._colors() -> None | with_counts=True, label="Tags", choices=[FilterChoice("a", "Alpha", count=0)] | len(widget.choices) == 1, widget.choices[0][1].count == 0 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-07` | Cận biên | len(self.choices) = 1; choice.count = 1 (cận biên dưới) | self._colors() -> None | with_counts=True, label="Tags", choices=[FilterChoice("a", "Alpha", count=1)] | len(widget.choices) == 1, widget.choices[0][1].count == 1 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-260-BB-08` | Cận biên | len(self.choices) = 2 (nhiều lựa chọn) | self._colors() -> None | with_counts=True, label="Tags", choices=[FilterChoice("a", "Alpha", count=5), FilterChoice("b", "Beta", count=5)] | len(widget.choices) == 2, cả hai lựa chọn đều có count == 5 | Đúng như kết quả mong đợi | **Pass** |

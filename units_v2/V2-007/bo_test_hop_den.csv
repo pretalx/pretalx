@@ -1,17 +1,17 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-File.size (MAX_SIZE=10485760),int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"max-1=10485759, max=10485760, max+1=10485761"
+Kích thước tệp tải lên (file.size),Số nguyên (bước nhảy 1),1024 byte,"10485759 byte (cận dưới), 10485760 byte (biên tối đa 10 MB), 10485761 byte (cận trên)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Value (kiểu),P1: dict,"P2: không phải dict (None, str)"
-Action,P1: 'keep'/vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',P5: chuỗi không xác định ('foo'); P6: None
-Required,P1: True; P2: False,—
-Current_picture,P1: có; P2: None,—
-Upload_only,P1: False; P2: True,—
-Pk trong select_<pk>,P1: số nguyên của ProfilePicture thuộc user,"P2: không phải số ('abc',''); P3: pk của user khác/không tồn tại"
-File (khi upload),"P1: có, đuôi ảnh + content_type ảnh, ảnh hợp lệ",P2: None; P3: đuôi/content_type không hợp lệ; P4: ảnh hỏng
-File.size (MAX_SIZE=10485760),P1: size <= MAX_SIZE,P2: size > MAX_SIZE
+Kiểu dữ liệu đầu vào (value),P1: Từ điển (dict),I1: Không phải từ điển (None hoặc chuỗi)
+Hành động yêu cầu (action),P1: 'keep' hoặc vắng; P2: 'remove'; P3: 'select_<pk>'; P4: 'upload',I1: Chuỗi không xác định ('foo'); I2: None
+Cờ bắt buộc có ảnh (required),P1: Bật (True); P2: Tắt (False),—
+Ảnh đại diện hiện tại (current_picture),P1: Đã có ảnh; P2: Chưa có (None),—
+Chế độ chỉ cho tải lên (upload_only),P1: Tắt (False); P2: Bật (True),—
+Mã ảnh chọn sẵn (pk trong select_<pk>),P1: Số nguyên thuộc ảnh của người dùng hiện tại,I1: Không phải số nguyên ('abc'); I2: Mã ảnh không tồn tại hoặc thuộc người dùng khác
+Tệp ảnh tải lên (file),P1: Có tệp đúng đuôi ảnh và kiểu MIME và nội dung ảnh hợp lệ,I1: Không có tệp (None); I2: Đuôi tệp hoặc kiểu MIME không hợp lệ; I3: Nội dung tệp ảnh bị hỏng
+Kích thước tệp tải lên (file.size),P1: Nhỏ hơn hoặc bằng 10485760 byte (10 MB),I1: Lớn hơn 10485760 byte
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -21,14 +21,14 @@ U041-BB-03,Phân hoạch,action: P2; required: P2,required=False,{'action':'remo
 U041-BB-04,Phân hoạch,action: P3; pk trong select_<pk>: P1; upload_only: P1,upload_only=False; user u1 có ProfilePicture pk=7,{'action':'select_7'},trả ProfilePicture pk=7,Đúng như kết quả mong đợi,Pass
 U041-BB-05,Phân hoạch,action: P3; upload_only: P2,upload_only=True,{'action':'select_7'},ValidationError 'Invalid picture selection.' code='invalid',Đúng như kết quả mong đợi,Pass
 U041-BB-06,Phân hoạch,action: P4; file: P1; file.size: P1,required=False,"{'action':'upload','file':SimpleUploadedFile('a.png', <png hợp lệ>, 'image/png')} (size ~1KB)",trả về chính file đó,Đúng như kết quả mong đợi,Pass
-U041-BB-07,Phân hoạch,value: P2,-,value=None,trả None,Đúng như kết quả mong đợi,Pass
-U041-BB-08,Phân hoạch,action: P5,-,{'action':'foo'},"kỳ vọng ValidationError invalid; thực tế trả None (coi như keep) [NGHI LỖI: action không hợp lệ bị bỏ qua im lặng, bỏ qua cả kiểm tra required]",XFAIL (NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)),XFAIL
-U041-BB-09,Phân hoạch,action: P6,-,{'action':None},kỳ vọng ValidationError/None; thực tế AttributeError ('NoneType' has no attribute 'startswith') [NGHI LỖI],XFAIL (NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None),XFAIL
-U041-BB-10,Phân hoạch,pk trong select_<pk>: P2,upload_only=False,{'action':'select_abc'},ValidationError 'Invalid picture selection.' code='invalid',Đúng như kết quả mong đợi,Pass
-U041-BB-11,Phân hoạch,pk trong select_<pk>: P3,upload_only=False; pk=8 thuộc user khác,{'action':'select_8'},ValidationError 'Invalid picture selection.' code='invalid',Đúng như kết quả mong đợi,Pass
-U041-BB-12,Phân hoạch,file: P2,-,"{'action':'upload','file':None}",ValidationError 'No file was uploaded.' code='required',Đúng như kết quả mong đợi,Pass
-U041-BB-13,Phân hoạch,file: P3,-,upload file 'a.png' content_type='application/pdf',"ValidationError 'Please upload an image file (JPG, PNG, GIF, or WebP).' code='invalid'",Đúng như kết quả mong đợi,Pass
-U041-BB-14,Phân hoạch,file: P4,-,"upload 'a.png', image/png, nội dung b'xx'",ValidationError 'Upload a valid image. ...' (từ validate_image),Đúng như kết quả mong đợi,Pass
-U041-BB-15,Biên,size: max,size=10485760,"{'action':'upload','file':f}",trả f,Đúng như kết quả mong đợi,Pass
-U041-BB-16,Cận biên,size: max-1,"file png hợp lệ, size mock=10485759","{'action':'upload','file':f}",trả f,Đúng như kết quả mong đợi,Pass
-U041-BB-17,Cận biên,file.size: P2 – max+1=10485761,size=10485761,"{'action':'upload','file':f}","ValidationError 'Please do not upload files larger than 10 MB!' code='invalid' [NGHI LỖI: chuỗi '10 MB' cố định, sai nếu cấu hình files.upload_limit khác 10]",Đúng như kết quả mong đợi,Pass
+U041-BB-07,Phân hoạch,value: I1,-,value=None,trả None,Đúng như kết quả mong đợi,Pass
+U041-BB-08,Phân hoạch,action: I1,-,{'action':'foo'},"kỳ vọng ValidationError invalid; thực tế trả None (coi như keep) [NGHI LỖI: action không hợp lệ bị bỏ qua im lặng, bỏ qua cả kiểm tra required]",XFAIL (NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)),XFAIL
+U041-BB-09,Phân hoạch,action: I2,-,{'action':None},kỳ vọng ValidationError/None; thực tế AttributeError ('NoneType' has no attribute 'startswith') [NGHI LỖI],XFAIL (NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None),XFAIL
+U041-BB-10,Phân hoạch,pk trong select_<pk>: I1,upload_only=False,{'action':'select_abc'},ValidationError 'Invalid picture selection.' code='invalid',Đúng như kết quả mong đợi,Pass
+U041-BB-11,Phân hoạch,pk trong select_<pk>: I2,upload_only=False; pk=8 thuộc user khác,{'action':'select_8'},ValidationError 'Invalid picture selection.' code='invalid',Đúng như kết quả mong đợi,Pass
+U041-BB-12,Phân hoạch,file: I1,-,"{'action':'upload','file':None}",ValidationError 'No file was uploaded.' code='required',Đúng như kết quả mong đợi,Pass
+U041-BB-13,Phân hoạch,file: I2,-,upload file 'a.png' content_type='application/pdf',"ValidationError 'Please upload an image file (JPG, PNG, GIF, or WebP).' code='invalid'",Đúng như kết quả mong đợi,Pass
+U041-BB-14,Phân hoạch,file: I3,-,"upload 'a.png', image/png, nội dung b'xx'",ValidationError 'Upload a valid image. ...' (từ validate_image),Đúng như kết quả mong đợi,Pass
+U041-BB-15,Biên,file.size: 10485760 byte (biên tối đa),size=10485760,"{'action':'upload','file':f}",trả f,Đúng như kết quả mong đợi,Pass
+U041-BB-16,Cận biên,file.size: 10485759 byte (cận dưới),"file png hợp lệ, size mock=10485759","{'action':'upload','file':f}",trả f,Đúng như kết quả mong đợi,Pass
+U041-BB-17,Cận biên,file.size: 10485761 byte (cận trên, vùng I1),size=10485761,"{'action':'upload','file':f}","ValidationError 'Please do not upload files larger than 10 MB!' code='invalid' [NGHI LỖI: chuỗi '10 MB' cố định, sai nếu cấu hình files.upload_limit khác 10]",Đúng như kết quả mong đợi,Pass

@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Filterset & table_filter | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số filter trong filterset.filters: 0, 1 |
-| Table_export.ordering | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số phần tử `len(ordering)`: `0`, `1` |
+| Số bộ lọc trong filterset (filterset.filters) | Số lượng phần tử (bước nhảy 1) | 3 bộ lọc | 0, 1 bộ lọc (không thể < 0) |
+| Số trường sắp xếp (table_export.ordering) | Số lượng phần tử (bước nhảy 1) | 2 trường | 0, 1 trường (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Quyền xuất (can_export), List_url (table_class.get_list_url), Query sau tổng hợp.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Quyền xuất (can_export), Đường dẫn danh sách (list_url), Giá trị mặc định của bộ lọc (table_filter), Tham số lọc đầu vào (table_export.filters).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,11 +21,12 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Quyền xuất (can_export) | P1: True | P2: False → Http404 |
-| List_url (table_class.get_list_url) | P1: chuỗi URL hợp lệ (vd. '/orga/list/') | P2: None / '' → Http404 |
-| Filterset & table_filter | P1: filterset là None; P2: filterset có filter có initial != None và chưa có trong query (gán EMPTY_VALUE); P3: filterset có filter không thỏa điều kiện | — |
-| Table_export.ordering | P1: rỗng / None; P2: không rỗng (vd. ['title']) | — |
-| Query sau tổng hợp | P1: rỗng → redirect list_url; P2: có tham số → redirect list_url?query | — |
+| Quyền xuất (can_export) | P1: Có quyền (True) | P2: Không có quyền (False) → Http404 |
+| Đường dẫn danh sách (list_url) | P1: Chuỗi đường dẫn hợp lệ (vd '/orga/list/') | P2: Rỗng hoặc None → Http404 |
+| Số bộ lọc trong filterset (filterset.filters) | P1: None hoặc 0 bộ lọc; P2: có từ 1 bộ lọc trở lên | — |
+| Giá trị mặc định của bộ lọc (table_filter) | P1: có giá trị mặc định và chưa có trong query (gán EMPTY_VALUE); P2: không có giá trị mặc định hoặc đã có trong query | — |
+| Số trường sắp xếp (table_export.ordering) | P1: 0 trường (rỗng/None); P2: có từ 1 trường trở lên (vd ['title']) | — |
+| Tham số lọc đầu vào (table_export.filters) | P1: rỗng; P2: có tham số lọc | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

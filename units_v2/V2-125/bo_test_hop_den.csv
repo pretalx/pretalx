@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Slot._meta.fields,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"số phần tử `slot._meta.fields`: 0, 1, 2"
+Danh sách trường của slot (slot._meta.fields),Số lượng phần tử (bước nhảy 1),4 trường,"0 (biên, không thể < 0), 1, 2 (cận biên)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Slot._meta.fields,"P1: rỗng []; P2: chỉ gồm 'id' và/hoặc 'schedule' (bỏ qua toàn bộ); P3: gồm trường thường (vd room_id, start) kèm 'id' và 'schedule'",—
-Schedule,P1: đối tượng lịch đích bất kỳ → gán vào new_slot.schedule,—
-Save,P1: True → gọi new_slot.save(); P2: False → không gọi new_slot.save(),—
+Danh sách trường của slot (slot._meta.fields),"P1: rỗng []; P2: chỉ gồm 'id' hoặc 'schedule' (bị bỏ qua); P3: gồm trường thường (như room_id, start) kèm hoặc không kèm 'id' và 'schedule'",—
+Lịch trình đích (schedule),P1: đối tượng lịch đích bất kỳ (gán vào new_slot.schedule),—
+Cờ lưu cơ sở dữ liệu (save),P1: True (gọi new_slot.save()); P2: False (không gọi new_slot.save()),—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

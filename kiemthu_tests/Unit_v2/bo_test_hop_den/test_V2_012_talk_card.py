@@ -120,3 +120,15 @@ def test_U039_BB_11():
 def test_U039_BB_12():
     lines = list(talk_card(_talk(speakers="ABCDEFGHIJKLM", duration=25), 20))
     assert "ABCDEFGHIJK…" in lines[2]
+
+
+def test_V2_012_BB_13():
+    lines = list(talk_card(_talk(title="A" * 15, duration=30), 20))
+    assert "A" * 15 in lines[1]
+    assert "…" not in lines[1]
+
+
+def test_V2_012_BB_14():
+    lines = list(talk_card(_talk(speakers="ABCDEFGHIJK", duration=25), 20))
+    assert "ABCDEFGHIJK" in lines[2]
+    assert "…" not in lines[2]

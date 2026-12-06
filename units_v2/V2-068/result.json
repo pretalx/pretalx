@@ -102,8 +102,8 @@
       "passed": 9,
       "xfailed": 0,
       "failed": 0,
-      "weak_ect_tcs": 5,
-      "robust_bva_tcs": 4
+      "weak_ect_tcs": 9,
+      "robust_bva_tcs": 0
     }
   }
 }

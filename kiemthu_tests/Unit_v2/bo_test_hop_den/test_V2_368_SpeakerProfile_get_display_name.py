@@ -1,8 +1,12 @@
 """V2-368 (SpeakerProfile.get_display_name) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.name, self.user / self.user.name, `self.user` / `self.user.name`
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): allow_empty
+  - Biến xét biên mạnh (OFAT):
+    * Tên hồ sơ diễn giả (self.name): Độ dài chuỗi (ε = 1 ký tự), nom = "Nguyen Van A" (12 ký tự), biên = 0, 1
+    * Tên tài khoản người dùng (self.user.name): Độ dài chuỗi (ε = 1 ký tự), nom = "Nguyen Van B" (12 ký tự), biên = 0, 1
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên):
+    * Tài khoản liên kết (self.user)
+    * Cho phép rỗng (allow_empty)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

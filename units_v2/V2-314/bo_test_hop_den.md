@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Record.template.role | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `len(role)`: 0 (`""`), 1 (`"a"`) |
+| Vai trò của mẫu thư (record.template.role) | Độ dài chuỗi (bước nhảy 1 ký tự) | 14 ký tự | 0, 1 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Record.template.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Mẫu thư gắn với bản ghi (record.template).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Record.template | P1: None → trả về None; P2: đối tượng template khác None → kiểm tra role | không có |
-| Record.template.role | P1: None / "" (falsy) → trả về None; P2: chuỗi role khác rỗng → trả về record.template.role | không có |
+| Mẫu thư gắn với bản ghi (record.template) | P1: None (trả về None); P2: có đối tượng mẫu thư (kiểm tra tiếp role) | không có |
+| Vai trò của mẫu thư (record.template.role) | P1: None hoặc chuỗi rỗng (trả về None); P2: chuỗi khác rỗng (trả về đúng chuỗi role) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

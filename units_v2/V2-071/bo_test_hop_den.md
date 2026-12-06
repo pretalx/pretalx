@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Validated_data["assigned_reviewers"] | date (YYYY-MM-DD) (ε = 1 ngày) | mức bình thường giữa vùng hợp lệ | len(assigned_reviewers): 0 ([]) và 1 ([r1]) |
-| Validated_data["tags"] | date (YYYY-MM-DD) (ε = 1 ngày) | mức bình thường giữa vùng hợp lệ | len(tags): 0 ([]) và 1 ([t1]) |
+| Số người duyệt được gán (assigned_reviewers) | Số lượng phần tử (bước nhảy 1) | 2 người duyệt | 0 (không thể < 0), 1 |
+| Số thẻ gắn kèm (tags) | Số lượng phần tử (bước nhảy 1) | 2 thẻ | 0 (không thể < 0), 1 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Validated_data["get_duration"], Validated_data["content_locale"], Validated_data["image"].
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Thời lượng bài nộp (`get_duration`), Ngôn ngữ nội dung (`content_locale`), Ảnh đính kèm (`image`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,11 +21,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Validated_data["get_duration"] | P1: có khóa 'get_duration' → chuyển sang 'duration'; P2: không có khóa 'get_duration' | — |
-| Validated_data["content_locale"] | P1: chuỗi khác rỗng → giữ nguyên; P2: thiếu hoặc rỗng/None → lấy self.event.locale | — |
-| Validated_data["assigned_reviewers"] | P1: danh sách khác None → gọi assigned_reviewers.set(...); P2: None hoặc không có → không gọi set() | — |
-| Validated_data["image"] | P1: giá trị truthy → gọi self._store_image(submission image); P2: None/falsy → không gọi _store_image | — |
-| Validated_data["tags"] | P1: danh sách khác rỗng; P2: None/rỗng → truyền () | — |
+| Thời lượng bài nộp (get_duration) | P1: có khóa 'get_duration' → chuyển sang 'duration'; P2: không có khóa 'get_duration' | — |
+| Ngôn ngữ nội dung (content_locale) | P1: chuỗi khác rỗng → giữ nguyên; P2: thiếu hoặc rỗng hoặc None → lấy self.event.locale | — |
+| Số người duyệt được gán (assigned_reviewers) | P1: danh sách khác None (0 hoặc >= 1 phần tử) → gọi assigned_reviewers.set(...); P2: None hoặc không truyền → không gọi set() | — |
+| Ảnh đính kèm (image) | P1: giá trị hợp lệ (truthy) → gọi self._store_image(...); P2: None hoặc rỗng → không gọi _store_image | — |
+| Số thẻ gắn kèm (tags) | P1: danh sách từ 1 thẻ trở lên; P2: None hoặc rỗng (0 thẻ) → truyền () | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
@@ -34,5 +34,5 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-071-BB-01` | Phân hoạch | get_duration: P1; content_locale: P1; assigned_reviewers: P1; image: P1; tags: P1 | event.locale='en', request.user=u1 | validated_data={'title': 'Talk', 'get_duration': 45, 'content_locale': 'vi', 'tags': [t1], 'assigned_reviewers': [r1], 'image': img} | Submission nhận duration=45, content_locale='vi'; create_submission nhận tags=[t1], orga=True; gọi assigned_reviewers.set([r1]); gọi _store_image(sub, img); trả về sub | Đúng như kết quả mong đợi | **Pass** |
 | `V2-071-BB-02` | Phân hoạch | get_duration: P2; content_locale: P2 (thiếu); assigned_reviewers: P2 (None); image: P2 (None); tags: P2 (None) | event.locale='en', request.user=u1 | validated_data={'title': 'Talk'} | Submission nhận content_locale='en', không có duration; create_submission nhận tags=(); không gọi assigned_reviewers.set và _store_image | Đúng như kết quả mong đợi | **Pass** |
 | `V2-071-BB-03` | Phân hoạch | content_locale: P2 (chuỗi rỗng ''); image: P2 (falsy '') | event.locale='de', request.user=u1 | validated_data={'title': 'Talk', 'content_locale': '', 'image': ''} | Submission nhận content_locale='de'; không gọi _store_image | Đúng như kết quả mong đợi | **Pass** |
-| `V2-071-BB-04` | Biên | len(assigned_reviewers) == 0 ([] khác None) và len(tags) == 0 ([]) | event.locale='en', request.user=u1 | validated_data={'title': 'Talk', 'assigned_reviewers': [], 'tags': []} | Gọi assigned_reviewers.set([]); create_submission nhận tags=() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-071-BB-05` | Cận biên | len(assigned_reviewers) == 1 ([r1]) và len(tags) == 1 ([t1]) | event.locale='en', request.user=u1 | validated_data={'title': 'Talk', 'assigned_reviewers': [r1], 'tags': [t1]} | Gọi assigned_reviewers.set([r1]); create_submission nhận tags=[t1] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-071-BB-04` | Biên | Số người duyệt được gán = 0 ([]) và Số thẻ gắn kèm = 0 ([]) | event.locale='en', request.user=u1 | validated_data={'title': 'Talk', 'assigned_reviewers': [], 'tags': []} | Gọi assigned_reviewers.set([]); create_submission nhận tags=() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-071-BB-05` | Cận biên | Số người duyệt được gán = 1 ([r1]) và Số thẻ gắn kèm = 1 ([t1]) | event.locale='en', request.user=u1 | validated_data={'title': 'Talk', 'assigned_reviewers': [r1], 'tags': [t1]} | Gọi assigned_reviewers.set([r1]); create_submission nhận tags=[t1] | Đúng như kết quả mong đợi | **Pass** |

@@ -1,8 +1,8 @@
 """V2-111 (Event.clean) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): date_from vs date_to
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): slug, _state.adding, locale vs locales
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): date_from
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): slug, _state.adding, date_to, locale, locales
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -40,7 +40,7 @@ SLUG_TAKEN = (
 
 LOCALE_MSG = "Your default language needs to be one of your active languages."
 
-@pytest.mark.parametrize('existing, slug, date_from, date_to, locale, locales, error', [(None, 'MyConf', D(2026, 6, 10), D(2026, 6, 12), 'en', ['en'], None), (None, '', None, D(2026, 6, 12), 'en', ['en'], None), ('myconf', 'MyConf', D(2026, 6, 10), D(2026, 6, 12), 'en', ['en'], ('slug', SLUG_TAKEN)), (None, 'newconf', D(2026, 6, 13), D(2026, 6, 12), 'en', ['en'], ('date_from', phrases.orga.event_date_start_invalid)), (None, 'newconf', D(2026, 6, 10), D(2026, 6, 12), 'de', ['en', 'fr'], ('locale', LOCALE_MSG))], ids=['U120-BB-01', 'U120-BB-03', 'U120-BB-04', 'U120-BB-05', 'U120-BB-06'])
+@pytest.mark.parametrize('existing, slug, date_from, date_to, locale, locales, error', [(None, 'MyConf', D(2026, 6, 10), D(2026, 6, 12), 'en', ['en'], None), (None, '', None, D(2026, 6, 12), 'en', ['en'], None), ('myconf', 'MyConf', D(2026, 6, 10), D(2026, 6, 12), 'en', ['en'], ('slug', SLUG_TAKEN)), (None, 'newconf', D(2026, 6, 13), D(2026, 6, 12), 'en', ['en'], ('date_from', phrases.orga.event_date_start_invalid)), (None, 'newconf', D(2026, 6, 10), D(2026, 6, 12), 'de', ['en', 'fr'], ('locale', LOCALE_MSG)), (None, 'newconf', D(2026, 6, 10), None, '', ['en'], None)], ids=['U120-BB-01', 'U120-BB-03', 'U120-BB-04', 'U120-BB-05', 'U120-BB-06', 'U120-BB-10'])
 def test_event_clean_new(organiser, existing, slug, date_from, date_to, locale, locales, error):
     if existing:
         EventFactory(slug=existing)

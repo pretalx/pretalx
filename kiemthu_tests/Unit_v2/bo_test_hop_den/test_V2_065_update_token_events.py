@@ -1,8 +1,8 @@
 """V2-065 (update_token_events) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): token.user.get_events_with_any_permission(), token.limit_events so với permitted
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): token.user.is_administrator, token.all_events
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Số sự kiện người dùng còn quyền, Số sự kiện hợp lệ còn lại trong limit_events
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Quyền quản trị viên (is_administrator), Phạm vi toàn bộ sự kiện (all_events)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

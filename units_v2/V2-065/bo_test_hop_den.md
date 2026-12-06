@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Token.user.get_events_with_any_permission() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số sự kiện còn quyền: 0 và 1 |
-| Token.limit_events so với permitted | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số sự kiện còn lại trong limit_events sau khi gỡ: 0 và 1 |
+| Số sự kiện người dùng còn quyền | Số lượng phần tử (bước nhảy 1) | 3 sự kiện | 0 (không thể < 0), 1 |
+| Số sự kiện hợp lệ trong token.limit_events | Số lượng phần tử (bước nhảy 1) | 3 sự kiện | 0 (không thể < 0), 1 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Token.user.is_administrator, Token.all_events.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Quyền quản trị viên (`is_administrator`), Phạm vi toàn bộ sự kiện (`all_events`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,22 +21,22 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Token.user.is_administrator | P1: True → return sớm; P2: False | — |
-| Token.all_events | P1: True; P2: False | — |
-| Token.user.get_events_with_any_permission() | P1: rỗng; P2: không rỗng | — |
-| Token.limit_events so với permitted | P1: limit_events ⊆ permitted (to_remove rỗng); P2: giao một phần (còn lại ≥ 1 sau khi gỡ); P3: không giao (còn lại 0 sau khi gỡ) | — |
+| Quyền quản trị viên (is_administrator) | P1: True → thoát sớm; P2: False | — |
+| Phạm vi toàn bộ sự kiện (all_events) | P1: True; P2: False | — |
+| Số sự kiện người dùng còn quyền | P1: 0 sự kiện (rỗng); P2: từ 1 sự kiện trở lên | — |
+| Danh sách sự kiện giới hạn (token.limit_events) | P1: toàn bộ còn quyền (không cần gỡ); P2: còn ít nhất 1 sự kiện sau khi gỡ; P3: không còn sự kiện nào sau khi gỡ (0 sự kiện) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-065-BB-01` | Phân hoạch | is_administrator: P1 (True) | all_events=True, permitted=[] | token (admin) | Trả về None, không đặt expires, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-02` | Phân hoạch | is_administrator: P2; all_events: P1; permitted: P1 (rỗng) | expires=None | token (all_events=True, permitted=[]) | token.expires == now(), gọi token.save(update_fields=['expires']) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-03` | Phân hoạch | is_administrator: P2; all_events: P1; permitted: P2 (có sự kiện) | expires=None | token (all_events=True, permitted=[e1]) | token.expires vẫn None, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-04` | Phân hoạch | is_administrator: P2; all_events: P2; limit_events: P1 (to_remove rỗng) | limit_events=[e1], permitted=[e1, e2] | token | Không gọi remove(), không gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-05` | Phân hoạch | is_administrator: P2; all_events: P2; limit_events: P2 (còn lại 1 sự kiện) | limit_events=[e1, e2], permitted=[e1] | token | Gỡ e2 khỏi limit_events, không đặt expires, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-06` | Phân hoạch | is_administrator: P2; all_events: P2; limit_events: P3 (còn lại 0 sự kiện) | limit_events=[e2], permitted=[e1] | token | Gỡ e2, đặt token.expires == now(), gọi token.save(update_fields=['expires']) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-07` | Biên | all_events=True, len(permitted) == 0 | expires=None | token (all_events=True, permitted=[]) | Token hết hạn (expires=now), gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-08` | Cận biên | all_events=True, len(permitted) == 1 | expires=None | token (all_events=True, permitted=['e1']) | Không hết hạn, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-09` | Biên | all_events=False, số sự kiện còn lại sau khi gỡ == 0 | limit_events=['e1'], permitted=[] | token | Gỡ 'e1', token hết hạn, gọi save() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-065-BB-10` | Cận biên | all_events=False, số sự kiện còn lại sau khi gỡ == 1 | limit_events=['e1', 'e2'], permitted=['e1'] | token | Gỡ 'e2', còn 'e1', không hết hạn, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-02` | Phân hoạch | is_administrator: P2; all_events: P1; Số sự kiện còn quyền: P1 (rỗng) | expires=None | token (all_events=True, permitted=[]) | token.expires == now(), gọi token.save(update_fields=['expires']) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-03` | Phân hoạch | is_administrator: P2; all_events: P1; Số sự kiện còn quyền: P2 (có sự kiện) | expires=None | token (all_events=True, permitted=[e1]) | token.expires vẫn None, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-04` | Phân hoạch | is_administrator: P2; all_events: P2; token.limit_events: P1 (không cần gỡ) | limit_events=[e1], permitted=[e1, e2] | token | Không gọi remove(), không gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-05` | Phân hoạch | is_administrator: P2; all_events: P2; token.limit_events: P2 (còn lại 1 sự kiện) | limit_events=[e1, e2], permitted=[e1] | token | Gỡ e2 khỏi limit_events, không đặt expires, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-06` | Phân hoạch | is_administrator: P2; all_events: P2; token.limit_events: P3 (còn lại 0 sự kiện) | limit_events=[e2], permitted=[e1] | token | Gỡ e2, đặt token.expires == now(), gọi token.save(update_fields=['expires']) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-07` | Biên | Số sự kiện người dùng còn quyền = 0 | all_events=True, expires=None | token (all_events=True, permitted=[]) | Token hết hạn (expires=now), gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-08` | Cận biên | Số sự kiện người dùng còn quyền = 1 | all_events=True, expires=None | token (all_events=True, permitted=['e1']) | Không hết hạn, không gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-09` | Biên | Số sự kiện hợp lệ trong token.limit_events = 0 | all_events=False, limit_events=['e1'], permitted=[] | token | Gỡ 'e1', token hết hạn, gọi save() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-065-BB-10` | Cận biên | Số sự kiện hợp lệ trong token.limit_events = 1 | all_events=False, limit_events=['e1', 'e2'], permitted=['e1'] | token | Gỡ 'e2', còn 'e1', không hết hạn, không gọi save() | Đúng như kết quả mong đợi | **Pass** |

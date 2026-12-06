@@ -1,10 +1,10 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Filters,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số phần tử list: 0, 1, 2"
+Số phần tử của giá trị danh sách trong filters,Số lượng phần tử (bước nhảy 1),2 phần tử,"0 (rỗng, không thể < 0), 1 (1 phần tử), 2 (2 phần tử)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Filters,P1: None; P2: {} ; P3: dict giá trị scalar; P4: dict giá trị list/tuple,—
+Bộ lọc đầu vào (filters),P1: None → QueryDict rỗng sửa được; P2: từ điển rỗng {} → QueryDict rỗng; P3: từ điển có giá trị đơn (chuỗi hoặc số) → lưu chuỗi đơn; P4: từ điển có giá trị danh sách hoặc tuple → gọi setlist với từng phần tử dạng chuỗi,Không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

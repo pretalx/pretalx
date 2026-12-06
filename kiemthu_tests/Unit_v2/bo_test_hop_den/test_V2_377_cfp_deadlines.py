@@ -1,8 +1,11 @@
 """V2-377 (cfp_deadlines) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): submission_types_by_deadline(event)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): event.cfp.deadline, event.tz
+  - Biến xét biên mạnh (OFAT):
+    * Danh sách hạn theo loại bài nộp (submission_types_by_deadline(event)): Số lượng phần tử (ε = 1), nom = 2 mốc hạn, biên = 0 (không thể < 0), 1, 2
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên):
+    * Hạn nộp chung của sự kiện (event.cfp.deadline): nom = None
+    * Múi giờ sự kiện (event.tz): nom = UTC
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -11,7 +14,6 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from pretalx.submission.domain import cfp as cfp_mod
 from pretalx.submission.domain.cfp import cfp_deadlines
-from datetime import datetime, timezone
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 

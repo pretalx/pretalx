@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Min_number | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1, 2 |
-| Max_number | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | max so với min: min-1, =min, min+1 |
+| Số lựa chọn tối thiểu (`min_number`) | Số nguyên (bước nhảy 1) | 2 | `0` (biên falsy, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) |
+| Số lựa chọn tối đa (`max_number`) | Số nguyên (bước nhảy 1) | 4 | `0` (biên falsy, không thể < 0), `1` (cận biên `0+1`); so với `min=2`: `2` (`=min`), `3` (`min+1`); so với `min=3`: `2` (`min-1`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Text.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Văn bản trợ giúp gốc (`text`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,11 +21,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Min_number | P1: None/0; P2: >=1 | — |
-| Max_number | P1: None/0; P2: >=1 | — |
-| Text | P1: rỗng/None; P2: có nội dung | — |
+| Số lựa chọn tối thiểu (`min_number`) | P1: None hoặc 0 (không giới hạn dưới); P2: số nguyên >= 1 | — |
+| Số lựa chọn tối đa (`max_number`) | P1: None hoặc 0 (không giới hạn trên); P2: số nguyên >= 1 | — |
+| Văn bản trợ giúp gốc (`text`) | P1: rỗng hoặc None; P2: chuỗi có nội dung | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -36,3 +36,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U147-BB-05` | Biên | max_number: =min (P2) | - | text='', min=2, max=2 | 'Please select exactly 2 options.' | Đúng như kết quả mong đợi | **Pass** |
 | `U147-BB-06` | Cận biên | max_number: min+1 (P2) | - | text='Pick', min=2, max=3 | 'Pick Please select between 2 and 3 options.' | Đúng như kết quả mong đợi | **Pass** |
 | `U147-BB-07` | Cận biên | max_number: min-1 (P2) | - | text='', min=3, max=2 | 'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max] | XFAIL (NGHI LỖI: không kiểm tra min>max) | **XFAIL** |
+| `U147-BB-08` | Cận biên | min_number: 1 (0+1 với max=4) | - | text='Pick', min=1, max=4 | 'Pick Please select between 1 and 4 options.' | Đúng như kết quả mong đợi | **Pass** |
+| `U147-BB-09` | Biên | max_number: 0 (biên falsy; không thể < 0) | - | text='Pick', min=None, max=0 | 'Pick' (giữ nguyên) | Đúng như kết quả mong đợi | **Pass** |
+| `U147-BB-10` | Cận biên | max_number: 1 (0+1 với min=None) | - | text='', min=None, max=1 | 'Please select at most 1 options.' | Đúng như kết quả mong đợi | **Pass** |

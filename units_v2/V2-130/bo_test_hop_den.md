@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Token.last_used (so với timestamp - 1 phút) | Ngày giờ (bước nhảy 1 giây) | mốc thời gian giữa khoảng hợp lệ | timestamp - 60 giây (bước ±1 giây: 11:58:59, 11:59:00, 11:59:01 với now = 12:00:00) |
+| Lần dùng cuối của token (token.last_used) | Ngày giờ (bước nhảy 1 giây) | 2025-01-15 11:50:00 | 11:58:59, 11:59:00, 11:59:01 (với now = 2025-01-15 12:00:00) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Key (tra cứu trong model.objects.active()), Token.user (quyền is_any_organiser).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Khóa token (key), Người dùng của token (token.user).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Key (tra cứu trong model.objects.active()) | P1: khớp token đang hoạt động | P2: không tồn tại / không hoạt động (DoesNotExist → AuthenticationFailed) |
-| Token.user (quyền is_any_organiser) | P1: người dùng là organiser (True) | P2: không phải organiser (False → AuthenticationFailed) |
-| Token.last_used (so với timestamp - 1 phút) | P1: None (chưa từng dùng → cập nhật & lưu); P2: < timestamp - 1 phút (cũ hơn 1 phút → cập nhật & lưu); P3: >= timestamp - 1 phút (trong vòng 1 phút → không lưu) | Không áp dụng |
+| Khóa token (key) | P1: khớp token đang hoạt động | P2: không tồn tại hoặc hết hiệu lực (DoesNotExist → AuthenticationFailed) |
+| Người dùng của token (token.user) | P1: người dùng là organiser (True) | P2: không phải organiser (False → AuthenticationFailed) |
+| Lần dùng cuối của token (token.last_used) | P1: None (chưa từng dùng → cập nhật & lưu); P2: < timestamp - 1 phút (cũ hơn 1 phút → cập nhật & lưu); P3: >= timestamp - 1 phút (trong vòng 1 phút → không lưu) | Không áp dụng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

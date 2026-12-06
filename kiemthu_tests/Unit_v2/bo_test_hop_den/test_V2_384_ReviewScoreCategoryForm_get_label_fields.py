@@ -1,8 +1,11 @@
 """V2-384 (ReviewScoreCategoryForm.get_label_fields) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.label_fields
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): trường self[f"value_{id}"], self[f"label_{id}"], trường `self[f"value_{id}"]`, `self[f"label_{id}"]`
+  - Biến xét biên mạnh (OFAT):
+    * Danh sách cấu hình điểm nhãn (self.label_fields): Số lượng phần tử (ε = 1), nom = 3 mục điểm, biên = 0 (không thể < 0), 1, 2
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên):
+    * Trường giá trị điểm (self[f"value_{score_id}"])
+    * Trường nhãn điểm (self[f"label_{score_id}"])
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -76,3 +79,11 @@ def test_V2_384_BB_06_two_items_near_boundary():
         ("v1", "l1"),
         ("v2", "l2"),
     ]
+
+def test_V2_384_BB_07_missing_value_key_raises_key_error():
+    form = _FakeForm(
+        label_fields=[{"score": SimpleNamespace(id=99)}],
+        fields={"label_99": "l99"},
+    )
+    with pytest.raises(KeyError):
+        list(ReviewScoreCategoryForm.get_label_fields(form))

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self._speakers | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(self._speakers)`: `0` (Cận biên `1-1`), `1` (Biên), `2` (Cận biên `1+1`) |
+| Danh sách diễn giả tải sẵn (`self._speakers`) | Số lượng phần tử (bước nhảy 1) | 3 diễn giả | `0` (cận biên `1-1`, không thể < 0), `1` (biên `== 1`), `2` (cận biên `1+1`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.speaker_cache, Self.profiles, Create, Origin.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Bộ nhớ đệm diễn giả (`self.speaker_cache`), Hồ sơ diễn giả trong CSDL (`self.profiles`), Tự tạo hồ sơ khi thiếu (`create`), Nguồn gốc hồ sơ (`origin`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,11 +20,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.speaker_cache | P1: chứa event.pk (cache hit); P2: không chứa event.pk (cache miss) | — |
-| Self._speakers | P1: không có thuộc tính _speakers; P2: có _speakers gồm 1 phần tử với event_id == event.pk; P3: có _speakers gồm 1 phần tử với event_id != event.pk; P4: có _speakers với độ dài != 1 (0 hoặc ≥2) | — |
-| Self.profiles | P1: tồn tại hồ sơ cho event; P2: không tồn tại (ObjectDoesNotExist) | — |
-| Create | P1: True (tạo mới khi thiếu); P2: False (trả về None khi thiếu) | — |
-| Origin | P1: mặc định SpeakerProfileOrigin.CFP; P2: giá trị SpeakerProfileOrigin khác | — |
+| Bộ nhớ đệm diễn giả (`self.speaker_cache`) | P1: chứa event.pk (trúng cache); P2: không chứa event.pk (trượt cache) | — |
+| Danh sách diễn giả tải sẵn (`self._speakers`) | P1: không có thuộc tính _speakers; P2: có 1 phần tử với event_id == event.pk; P3: có 1 phần tử với event_id != event.pk; P4: có độ dài != 1 (0 hoặc ≥2) | — |
+| Hồ sơ diễn giả trong CSDL (`self.profiles`) | P1: tồn tại hồ sơ cho event; P2: không tồn tại (ObjectDoesNotExist) | — |
+| Tự tạo hồ sơ khi thiếu (`create`) | P1: True (tạo mới khi thiếu); P2: False (trả về None khi thiếu) | — |
+| Nguồn gốc hồ sơ (`origin`) | P1: mặc định SpeakerProfileOrigin.CFP; P2: giá trị SpeakerProfileOrigin khác | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

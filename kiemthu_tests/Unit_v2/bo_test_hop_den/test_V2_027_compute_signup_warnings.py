@@ -1,7 +1,8 @@
 """V2-027 (compute_signup_warnings) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): no_capacity_slots, scheduled_slots (room_capacity, explicit_capacity, signup_count), schedule.previous_schedule, `scheduled_slots` (`room_capacity`, `explicit_capacity`, `signup_count`)
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): no_capacity_slots, room_capacity, signup_count, dropped_with_attendees
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): explicit_capacity, schedule.previous_schedule
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

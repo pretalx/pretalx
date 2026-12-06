@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Reviewers | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử queryset: 0, 1, nhiều (phân biệt 'is not None') |
-| Đội reviewer của event | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số team: 0, 1, 2 (trùng track) |
+| Danh sách người duyệt truyền vào (reviewers) | Số lượng phần tử (bước nhảy 1) | 3 người duyệt | 0 (biên, không thể < 0), 1, 2 (cận biên) |
+| Danh sách đội duyệt của sự kiện (teams) | Số lượng phần tử (bước nhảy 1) | 3 đội duyệt | 0 (biên, không thể < 0), 1, 2 (cận biên) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Review_mapping, Submissions, Event.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Bản đồ phân công (review_mapping), Danh sách bài nộp truyền vào (submissions), Sự kiện (event).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,13 +21,13 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Review_mapping | P1: dict khác rỗng -> giữ nguyên; P2: None hoặc {} -> {} | — |
-| Reviewers | P1: None -> event.reviewers.order_by('name'); P2: queryset truyền vào (kể cả rỗng) -> dùng nguyên | — |
-| Submissions | P1: None -> event.submissions.order_by('title'); P2: queryset truyền vào | — |
-| Đội reviewer của event | P1: team có limit_tracks -> thành viên vào reviewers_by_track[track]; P2: team không limit_tracks -> reviewers_by_track[None]; P3: không có team | — |
-| Event | P1: Event hợp lệ | P2: event=None (mặc định) |
+| Bản đồ phân công (review_mapping) | P1: dict khác rỗng (giữ nguyên); P2: None hoặc {} (gán {}) | — |
+| Danh sách người duyệt truyền vào (reviewers) | P1: None (lấy event.reviewers theo tên); P2: QuerySet truyền vào (kể cả rỗng) | — |
+| Danh sách bài nộp truyền vào (submissions) | P1: None (lấy event.submissions theo tiêu đề); P2: QuerySet truyền vào | — |
+| Danh sách đội duyệt của sự kiện (teams) | P1: đội có giới hạn track; P2: đội không giới hạn track; P3: không có đội nào | — |
+| Sự kiện (event) | P1: Event hợp lệ | P2: event=None (mặc định gây AttributeError) |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -38,3 +38,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U166-BB-05` | Biên | reviewers: 0 phần tử (P2) | event có 2 reviewer | ReviewAssignmentForm(event=demo, reviewers=User.objects.none()) | form.reviewers rỗng (không fallback về event.reviewers vì không phải None) | Đúng như kết quả mong đợi | **Pass** |
 | `U166-BB-06` | Cận biên | reviewers: 1 phần tử | event có 2 reviewer u1,u2 | ReviewAssignmentForm(event=demo, reviewers=User.objects.filter(pk=u1.pk)) | list(form.reviewers)==[u1] | Đúng như kết quả mong đợi | **Pass** |
 | `U166-BB-07` | Cận biên | số team: 2 trùng track | team A {u1} limit Track1; team B {u2} limit Track1 | ReviewAssignmentForm(event=demo) | reviewers_by_track[Track1]=={u1,u2} (hợp tập) | Đúng như kết quả mong đợi | **Pass** |
+| `U166-BB-08` | Cận biên | reviewers: 2 phần tử | event có 3 reviewer u1,u2,u3 | ReviewAssignmentForm(event=demo, reviewers=User.objects.filter(pk__in=[u1.pk, u2.pk]).order_by('name')) | list(form.reviewers) có đúng 2 phần tử [u1, u2] | Đúng như kết quả mong đợi | **Pass** |
+| `U166-BB-09` | Biên | số team: 0 (không thể < 0) | event demo không có team reviewer | ReviewAssignmentForm(event=demo) | len(form.reviewers_by_track)==0 | Đúng như kết quả mong đợi | **Pass** |
+| `U166-BB-10` | Cận biên | số team: 1 | team A {u1} limit Track1 | ReviewAssignmentForm(event=demo) | form.reviewers_by_track[Track1]=={u1} | Đúng như kết quả mong đợi | **Pass** |

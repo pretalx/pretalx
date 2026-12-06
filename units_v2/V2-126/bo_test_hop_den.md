@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Số loại bài nộp.count() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `count`: 0 (min, xóa field), 1 (min+1, giữ field), 2 |
+| Số lượng loại bài nộp (event.submission_types.count()) | Số lượng phần tử (bước nhảy 1) | 3 loại bài nộp | 0 (biên, không thể < 0), 1, 2 (cận biên) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Instance.target (QuestionTarget), Có chủ đề đang hoạt động, Option_formset.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Đối tượng câu hỏi (self.instance.target), Cờ có chủ đề hoạt động (event.has_active_tracks), Formset tùy chọn (option_formset).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Instance.target (QuestionTarget) | P1: QuestionTarget.SUBMISSION; P2: QuestionTarget.SPEAKER; P3: QuestionTarget.REVIEWER | — |
-| Có chủ đề đang hoạt động | P1: True (giữ tracks khi target là SUBMISSION); P2: False (xóa tracks) | — |
-| Số loại bài nộp.count() | P1: > 0 (giữ submission_types khi target là SUBMISSION); P2: 0 (xóa submission_types) | — |
-| Option_formset | P1: None (mặc định); P2: đối tượng formset | — |
+| Đối tượng câu hỏi (self.instance.target) | P1: QuestionTarget.SUBMISSION; P2: QuestionTarget.SPEAKER; P3: QuestionTarget.REVIEWER | — |
+| Cờ có chủ đề hoạt động (event.has_active_tracks) | P1: True (giữ tracks khi target là SUBMISSION); P2: False (xóa tracks) | — |
+| Số lượng loại bài nộp (event.submission_types.count()) | P1: lớn hơn 0 (giữ submission_types khi target là SUBMISSION); P2: bằng 0 (xóa submission_types) | — |
+| Formset tùy chọn (option_formset) | P1: None (mặc định); P2: đối tượng formset | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

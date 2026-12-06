@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Review.answers.all() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số câu trả lời: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử) |
+| Danh sách câu trả lời của đánh giá (`review.answers.all()`) | Số lượng phần tử (bước nhảy 1) | 3 câu trả lời | 0 câu trả lời (không thể < 0), 1 câu trả lời, 2 câu trả lời |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Person.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Người thực hiện xóa (`person` = `None`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Review.answers.all() | P1: rỗng []; P2: có >= 1 câu trả lời (Answer) | — |
-| Person | P1: None (mặc định); P2: đối tượng User cụ thể | — |
+| Danh sách câu trả lời của đánh giá (`review.answers.all()`) | P1: rỗng `[]`; P2: có ≥ 1 câu trả lời (`Answer`) | — |
+| Người thực hiện xóa (`person`) | P1: `None` (mặc định); P2: đối tượng người dùng cụ thể | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
@@ -29,6 +29,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 |---|---|---|---|---|---|---|---|
 | `V2-382-BB-01` | Phân hoạch | answers: P1; person: P1 | transaction.atomic được stub; review.answers.all() trả [] | delete_review(review) | Không xóa câu trả lời nào; gọi review.delete(log_kwargs={"person": None, "orga": True}); trả None | Đúng như kết quả mong đợi | **Pass** |
 | `V2-382-BB-02` | Phân hoạch | answers: P2; person: P2 | transaction.atomic được stub; review.answers.all() trả [a1, a2] | delete_review(review, person=user) | Gọi a1.delete(skip_log=True), a2.delete(skip_log=True) rồi gọi review.delete(log_kwargs={"person": user, "orga": True}); trả None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-382-BB-03` | Biên | len(review.answers.all()) = 0 (biên dưới vòng lặp) | transaction.atomic được stub | answers=[] | 0 lần gọi answer.delete, 1 lần gọi review.delete | Đúng như kết quả mong đợi | **Pass** |
-| `V2-382-BB-04` | Cận biên | len(review.answers.all()) = 1 (min + 1) | transaction.atomic được stub | answers=[a1] | 1 lần gọi a1.delete(skip_log=True), sau đó gọi review.delete | Đúng như kết quả mong đợi | **Pass** |
-| `V2-382-BB-05` | Cận biên | len(review.answers.all()) = 2 (min + 2) | transaction.atomic được stub | answers=[a1, a2] | 2 lần gọi delete(skip_log=True) cho a1, a2, sau đó gọi review.delete | Đúng như kết quả mong đợi | **Pass** |
+| `V2-382-BB-03` | Biên | số câu trả lời = 0 (không thể < 0) | transaction.atomic được stub | answers=[] | 0 lần gọi answer.delete, 1 lần gọi review.delete | Đúng như kết quả mong đợi | **Pass** |
+| `V2-382-BB-04` | Cận biên | số câu trả lời = 1 | transaction.atomic được stub | answers=[a1] | 1 lần gọi a1.delete(skip_log=True), sau đó gọi review.delete | Đúng như kết quả mong đợi | **Pass** |
+| `V2-382-BB-05` | Cận biên | số câu trả lời = 2 | transaction.atomic được stub | answers=[a1, a2] | 2 lần gọi delete(skip_log=True) cho a1, a2, sau đó gọi review.delete | Đúng như kết quả mong đợi | **Pass** |

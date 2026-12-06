@@ -1,8 +1,8 @@
 """V2-071 (SubmissionOrgaSerializer.create) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): validated_data["assigned_reviewers"], validated_data["tags"]
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): validated_data["get_duration"], validated_data["content_locale"], validated_data["image"]
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Số người duyệt được gán (assigned_reviewers), Số thẻ gắn kèm (tags)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Thời lượng bài nộp (get_duration), Ngôn ngữ nội dung (content_locale), Ảnh đính kèm (image)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Len(settings.ADMINS) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | 0 (min-1), 1 (min), 2 (min+1) |
+| Số email quản trị (settings.ADMINS) | Số lượng phần tử (bước nhảy 1) | 3 email | 0 email (rỗng, không thể < 0); 1 email; 2 email |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Kết quả task_send_transient.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Kết quả gửi thư (task_send_transient).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Len(settings.ADMINS) | P2: >=1 -> gửi mail | P1: 0 (rỗng) -> báo lỗi |
-| Kết quả task_send_transient | P1: thành công | P2: OSError; P3: smtplib.SMTPException; P4: exception khác |
+| Số email quản trị (settings.ADMINS) | P2: có ít nhất 1 email (>= 1 email) | P1: danh sách rỗng (0 email) |
+| Kết quả gửi thư (task_send_transient) | P1: gửi thành công | P2: lỗi kết nối hệ thống (OSError); P3: lỗi giao thức thư (SMTPException); P4: lỗi không mong đợi khác |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -34,3 +34,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U287-BB-05` | Phân hoạch | kết quả task_send_transient: P4 | ADMINS=['a@x.org']; apply ném ValueError('x') | POST | Exception lan ra ngoài (HTTP 500), không bắt | Đúng như kết quả mong đợi | **Pass** |
 | `U287-BB-06` | Biên | ADMINS: 1 | ADMINS=['a@x.org']; task mock thành công | POST | task_send_transient.apply gọi với to=['a@x.org']; messages.success 'Test email sent successfully to: a@x.org'; redirect admin.dashboard | Đúng như kết quả mong đợi | **Pass** |
 | `U287-BB-07` | Cận biên | ADMINS: 2 | ADMINS=['a@x.org','b@x.org']; task thành công | POST | messages.success '... to: a@x.org, b@x.org' | Đúng như kết quả mong đợi | **Pass** |
+| `U287-BB-08` | Biên | ADMINS: 0 (rỗng, không thể < 0) | settings.ADMINS=[]; task mock thành công | POST | messages.error 'No administrator email addresses are configured. ...'; không gọi task_send_transient.apply; redirect admin.dashboard | Đúng như kết quả mong đợi | **Pass** |

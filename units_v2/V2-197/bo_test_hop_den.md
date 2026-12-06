@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Skip_attributes | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số thuộc tính bị bỏ qua: 0, 1, 5, 6 |
+| Số thuộc tính bỏ qua (skip_attributes) | Số lượng phần tử (bước nhảy 1) | 3 thuộc tính | 0 (không thể < 0), 1, 5, 6 (tối đa 6 thuộc tính có thể sao chép) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Other_cfp.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Đối tượng CfP nguồn (other_cfp).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Other_cfp | P1: có đủ 6 thuộc tính (headline, text, opening, deadline, settings, fields) | P2: thiếu thuộc tính cần sao chép → AttributeError |
-| Skip_attributes | P1: None hoặc rỗng → sao chép đủ 6 thuộc tính; P2: chứa một phần trong 6 thuộc tính → bỏ qua các thuộc tính đó; P3: chứa đủ 6 thuộc tính → không sao chép thuộc tính nào; P4: chứa tên ngoài danh sách 6 thuộc tính → sao chép đủ 6 thuộc tính | không có |
+| Đối tượng CfP nguồn (other_cfp) | P1: Có đủ 6 thuộc tính (headline, text, opening, deadline, settings, fields) | P2: Thiếu ít nhất 1 thuộc tính cần sao chép (ném AttributeError) |
+| Danh sách thuộc tính bỏ qua (skip_attributes) | P1: None hoặc rỗng (sao chép đủ 6 thuộc tính); P2: Chứa một phần trong 6 thuộc tính (bỏ qua các thuộc tính đó); P3: Chứa đủ cả 6 thuộc tính (không sao chép thuộc tính nào); P4: Chứa tên ngoài danh sách 6 thuộc tính (vẫn sao chép đủ 6 thuộc tính) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

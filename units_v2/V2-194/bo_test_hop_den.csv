@@ -1,16 +1,16 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Submission.title (độ dài sau escape),Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"len=199, 200, 201"
-Submission.abstract,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"len=139, 140, 141"
-Submission.notes,int / miền có thứ tự (ε = 1),mức bình thường giữa vùng hợp lệ,"len=140, 141"
+Độ dài tiêu đề bài nộp (submission.title),Độ dài chuỗi (bước nhảy 1 ký tự),50 ký tự,"199, 200, 201"
+Độ dài tóm tắt bài nộp (submission.abstract),Độ dài chuỗi (bước nhảy 1 ký tự),80 ký tự,"139, 140, 141"
+Độ dài ghi chú bài nộp (submission.notes),Độ dài chuỗi (bước nhảy 1 ký tự),60 ký tự,"139, 140, 141"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Submission.title (độ dài sau escape),P1: len <= 200; P2: len > 200 (cắt còn 199 + '…'),—
-Submission.abstract,P1: rỗng/None (bỏ đoạn); P2: len <= 140; P3: len > 140 (cắt),—
-Submission.notes,P1: rỗng/None; P2: len <= 140; P3: len > 140,—
-Sorted_speakers,P1: 0 speaker; P2: >=1,—
-Ký tự đặc biệt trong text,P1: '-' (thêm &hairsp;); P2: '<' '&' (escape),—
+Độ dài tiêu đề bài nộp (submission.title),P1: Độ dài sau xử lý ≤ 200 ký tự (giữ nguyên); P2: Độ dài > 200 ký tự (cắt còn 199 ký tự + '…'),—
+Độ dài tóm tắt bài nộp (submission.abstract),P1: Rỗng hoặc None (không vẽ đoạn); P2: Độ dài ≤ 140 ký tự (giữ nguyên); P3: Độ dài > 140 ký tự (cắt còn 139 ký tự + '…'),—
+Độ dài ghi chú bài nộp (submission.notes),P1: Rỗng hoặc None (không vẽ đoạn); P2: Độ dài ≤ 140 ký tự (giữ nguyên); P3: Độ dài > 140 ký tự (cắt còn 139 ký tự + '…'),—
+Số diễn giả của bài nộp (submission.sorted_speakers),P1: Không có diễn giả (0 người); P2: Có từ 1 diễn giả trở lên,—
+Ký tự đặc biệt trong văn bản,P1: Chứa dấu gạch nối '-' (chèn khoảng trắng mảnh &hairsp;); P2: Chứa '<' hoặc '&' (thoát ký tự HTML),—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -20,8 +20,11 @@ U255-BB-03,Phân hoạch,title: P1; abstract: P3; notes: P3; sorted_speakers: P2
 U255-BB-04,Phân hoạch,title: P1; ký tự: P2,title='A & C<',card.draw(),Text title = 'A &amp; C&lt;' (đã escape),Đúng như kết quả mong đợi,Pass
 U255-BB-05,Phân hoạch,title: P1; ký tự: P2 (sát biên),"title='a'*197 + '&b' (199 ký tự gốc, 203 sau escape)",card.draw(),"Mong đợi không cắt (gốc < 200); thực tế cắt sau escape thành '...&am…' làm hỏng entity [NGHI LỖI: _text cắt chuỗi sau khi escape, đếm sai độ dài và có thể cắt giữa entity HTML]","XFAIL (NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML)",XFAIL
 U255-BB-06,Biên,title: len=200 (P1),title='a'*200,card.draw(),Paragraph title text = 'a'*200 không cắt,Đúng như kết quả mong đợi,Pass
-U255-BB-07,Biên,abstract: len=140 (P2),abstract='b'*140,card.draw(),Không cắt,Đúng như kết quả mong đợi,Pass
+U255-BB-07,Biên,abstract: len=140 (P2),abstract='b'*140,card.draw(),Paragraph abstract text = 'b'*140 không cắt,Đúng như kết quả mong đợi,Pass
 U255-BB-08,Cận biên,title: len=201 (P2),title='a'*201,card.draw(),Paragraph title = 'a'*199 + '…',Đúng như kết quả mong đợi,Pass
-U255-BB-09,Cận biên,title: len=199 (P1),title='a'*199,card.draw(),Không cắt,Đúng như kết quả mong đợi,Pass
-U255-BB-10,Cận biên,abstract: len=141 (P3) / 139 (P2),abstract='b'*141 (và 'b'*139),card.draw(),141 -> 'b'*139+'…'; 139 -> giữ nguyên,Đúng như kết quả mong đợi,Pass
-U255-BB-11,Cận biên,notes: len=141 (P3),notes='n'*141,card.draw(),'n'*139+'…',Đúng như kết quả mong đợi,Pass
+U255-BB-09,Cận biên,title: len=199 (P1),title='a'*199,card.draw(),Paragraph title text = 'a'*199 không cắt,Đúng như kết quả mong đợi,Pass
+U255-BB-10,Cận biên,abstract: len=141 (P3),abstract='b'*141,card.draw(),Paragraph abstract = 'b'*139 + '…',Đúng như kết quả mong đợi,Pass
+U255-BB-11,Cận biên,notes: len=141 (P3),notes='n'*141,card.draw(),Paragraph notes = 'n'*139 + '…',Đúng như kết quả mong đợi,Pass
+U255-BB-12,Cận biên,abstract: len=139 (P2),abstract='b'*139,card.draw(),Paragraph abstract text = 'b'*139 không cắt,Đúng như kết quả mong đợi,Pass
+U255-BB-13,Biên,notes: len=140 (P2),notes='n'*140,card.draw(),Paragraph notes text = 'n'*140 không cắt,Đúng như kết quả mong đợi,Pass
+U255-BB-14,Cận biên,notes: len=139 (P2),notes='n'*139,card.draw(),Paragraph notes text = 'n'*139 không cắt,Đúng như kết quả mong đợi,Pass

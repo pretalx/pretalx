@@ -55,7 +55,18 @@ def test_V2_031_BB_06_decimal():
     s = _StubSerializer()
     assert s.format_value(Decimal("12.34")) == "12.34"
 
-@pytest.mark.parametrize("val", [None, True, 42, 3.14, "abc", {"k": 1}])
+@pytest.mark.parametrize(
+    "val",
+    [None, True, 42, 3.14, "abc", {"k": 1}],
+    ids=[
+        "V2-031-BB-07a",
+        "V2-031-BB-07b",
+        "V2-031-BB-07c",
+        "V2-031-BB-07d",
+        "V2-031-BB-07e",
+        "V2-031-BB-07f",
+    ],
+)
 def test_V2_031_BB_07_json_primitives(val):
     s = _StubSerializer()
     assert s.format_value(val) == val

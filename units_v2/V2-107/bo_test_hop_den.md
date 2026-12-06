@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Danh sách TableExport của source | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số TableExport: 0 (biên), 1, 2 (cận biên) |
+| Danh sách TableExport của source | Số lượng phần tử (bước nhảy 1) | 3 TableExport | số TableExport: 0 (biên, không thể < 0), 1, 2 (cận biên) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Other (slug sự kiện nguồn).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Slug sự kiện nguồn (other).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Other (slug sự kiện nguồn) | P1: không khớp Event nào (source is None); P2: khớp 1 Event (không phân biệt hoa thường) | — |
-| Danh sách TableExport của source | P1: rỗng []; P2: có bản ghi với columns/ordering/filters đầy đủ; P3: có bản ghi với columns/ordering/filters là None | — |
+| Slug sự kiện nguồn (other) | P1: không khớp Event nào (source is None); P2: khớp 1 Event (không phân biệt hoa thường) | — |
+| Danh sách TableExport của source | P1: rỗng []; P2: có bản ghi với columns và ordering và filters đầy đủ; P3: có bản ghi với columns và ordering và filters là None | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

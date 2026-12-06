@@ -4,10 +4,11 @@ Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở M�
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Instance (trạng thái cho phép xoá & ràng buộc DB),P1: can_delete_track(instance) == True và super().perform_destroy thành công → xoá thành công,P2: can_delete_track(instance) == False → ValidationError; P3: can_delete_track(instance) == True nhưng super().perform_destroy ném ProtectedError → ValidationError
+Điều kiện cho phép xóa (can_delete_track),P1: được phép xóa (True) → tiếp tục xóa trong CSDL,P2: đang được sử dụng trong bài nộp (False) → ném ValidationError
+Kết quả xóa trong CSDL (super().perform_destroy),P1: xóa thành công (không lỗi) → trả về None,P2: vi phạm ràng buộc khóa ngoại (ProtectedError) → ném ValidationError
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-V2-223-BB-01,Phân hoạch,instance: P1,can_delete_track trả về True; super().perform_destroy không lỗi,perform_destroy(instance),"Gọi super().perform_destroy(instance), trả về None",Đúng như kết quả mong đợi,Pass
-V2-223-BB-02,Phân hoạch,instance: P2,can_delete_track trả về False,perform_destroy(instance),"Ném ValidationError(""This track is in use in a proposal and cannot be deleted.""), không gọi super().perform_destroy",Đúng như kết quả mong đợi,Pass
-V2-223-BB-03,Phân hoạch,instance: P3,can_delete_track trả về True; super().perform_destroy ném ProtectedError,perform_destroy(instance),"Ném ValidationError(""This track is in use in a proposal and cannot be deleted."")",Đúng như kết quả mong đợi,Pass
+V2-223-BB-01,Phân hoạch,điều kiện xóa: P1; kết quả xóa CSDL: P1,can_delete_track trả về True; super().perform_destroy không lỗi,perform_destroy(instance),"Gọi super().perform_destroy(instance), trả về None",Đúng như kết quả mong đợi,Pass
+V2-223-BB-02,Phân hoạch,điều kiện xóa: P2 (False),can_delete_track trả về False,perform_destroy(instance),"Ném ValidationError(""This track is in use in a proposal and cannot be deleted.""), không gọi super().perform_destroy",Đúng như kết quả mong đợi,Pass
+V2-223-BB-03,Phân hoạch,điều kiện xóa: P1; kết quả xóa CSDL: P2 (ProtectedError),can_delete_track trả về True; super().perform_destroy ném ProtectedError,perform_destroy(instance),"Ném ValidationError(""This track is in use in a proposal and cannot be deleted."")",Đúng như kết quả mong đợi,Pass

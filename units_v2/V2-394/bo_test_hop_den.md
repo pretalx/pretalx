@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.slot.start | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | `slot.start == now()`, `now() - 1s`, `now() + 1s` |
+| Thời điểm bắt đầu (self.slot.start) | Ngày giờ (bước nhảy 1 giây) | 2026-06-01 10:00:00 | 2026-06-01 11:59:59 (now - 1 giây), 2026-06-01 12:00:00 (now), 2026-06-01 12:00:01 (now + 1 giây) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.slot.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Lịch chiếu (`self.slot`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.slot | P1: None; P2: đối tượng slot hợp lệ | — |
-| Self.slot.start | P1: None; P2: datetime < now() (quá khứ); P3: datetime >= now() (hiện tại / tương lai) | — |
+| Lịch chiếu (self.slot) | P1: None (chưa xếp lịch); P2: có đối tượng lịch chiếu | — |
+| Thời điểm bắt đầu (self.slot.start) | P1: None; P2: trước thời điểm hiện tại (< now); P3: từ thời điểm hiện tại trở đi (>= now) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

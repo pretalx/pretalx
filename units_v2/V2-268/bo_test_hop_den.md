@@ -10,7 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Field | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(field.choices)` trên `ChoiceField`: 0 (biên dưới), 1 (cận biên dưới) |
+| Số lượng lựa chọn của trường (field.choices) | Số lượng phần tử (bước nhảy 1) | 2 lựa chọn | 0 (biên dưới, không thể < 0), 1 (cận biên dưới) |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trường biểu mẫu (field).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,16 +20,17 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Field | P1: forms.ChoiceField (hoặc lớp con không phải ModelChoiceField, VD MultipleChoiceField) → dict(field.choices); P2: forms.ModelChoiceField (hoặc ModelMultipleChoiceField) → {}; P3: đối tượng không phải forms.ChoiceField (VD forms.CharField, None) → {} | không có |
+| Trường biểu mẫu (field) | P1: Trường ChoiceField hoặc lớp con không phải ModelChoiceField; P2: Trường ModelChoiceField hoặc lớp con; P3: Kiểu trường khác (ví dụ CharField) hoặc None | không có |
+| Số lượng lựa chọn của trường (field.choices) | P1: 0 lựa chọn (danh sách rỗng); P2: Từ 1 lựa chọn trở lên | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-268-BB-01` | Phân hoạch | field: P1 (ChoiceField) | Không | form_field_choices(forms.ChoiceField(choices=[("a", "Alpha"), ("b", "Beta")])) | {"a": "Alpha", "b": "Beta"} | Đúng như kết quả mong đợi | **Pass** |
+| `V2-268-BB-01` | Phân hoạch | field: P1 (ChoiceField); số lựa chọn: P2 | Không | form_field_choices(forms.ChoiceField(choices=[("a", "Alpha"), ("b", "Beta")])) | {"a": "Alpha", "b": "Beta"} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-268-BB-02` | Phân hoạch | field: P1 (MultipleChoiceField) | Không | form_field_choices(forms.MultipleChoiceField(choices=[("x", "X")])) | {"x": "X"} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-268-BB-03` | Phân hoạch | field: P2 (ModelChoiceField) | Không | form_field_choices(forms.ModelChoiceField(queryset=None)) | {} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-268-BB-04` | Phân hoạch | field: P3 (CharField) | Không | form_field_choices(forms.CharField()) | {} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-268-BB-05` | Phân hoạch | field: P3 (None) | Không | form_field_choices(None) | {} | Đúng như kết quả mong đợi | **Pass** |
-| `V2-268-BB-06` | Biên | len(field.choices) = 0 (biên dưới) | Không | form_field_choices(forms.ChoiceField(choices=[])) | {} | Đúng như kết quả mong đợi | **Pass** |
+| `V2-268-BB-06` | Biên | len(field.choices) = 0 (biên dưới, không thể < 0) | Không | form_field_choices(forms.ChoiceField(choices=[])) | {} | Đúng như kết quả mong đợi | **Pass** |
 | `V2-268-BB-07` | Cận biên | len(field.choices) = 1 (cận biên dưới) | Không | form_field_choices(forms.ChoiceField(choices=[("k", "Val")])) | {"k": "Val"} | Đúng như kết quả mong đợi | **Pass** |

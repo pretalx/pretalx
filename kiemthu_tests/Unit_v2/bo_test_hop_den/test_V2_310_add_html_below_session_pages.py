@@ -77,3 +77,9 @@ def test_below_length(event, text):
     result = call_below(event)
     assert result == rich_text(text)
     assert result != ""
+
+
+@pytest.mark.django_db
+def test_U360_BB_07_boundary_empty_text(event):
+    event.display_settings = {"texts": {"agenda_session_below": ""}}
+    assert call_below(event) == ""

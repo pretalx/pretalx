@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| User | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | `user.pk` (`int`): `0` (biên dưới falsy), `1` (cận biên dưới truthy) |
+| Mã người dùng (user.pk) | Số nguyên (bước nhảy 1) | 5 | 0 (biên dưới không hợp lệ), 1 (biên nhỏ nhất hợp lệ), 2 (cận biên trên của 1) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Event.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Sự kiện (event), Người dùng (user), Loại mục tiêu câu hỏi (cls.question_target).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,16 +20,19 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Event | P1: đối tượng event hợp lệ (truthy); P2: None (falsy) → [] | không có |
-| User | P1: đối tượng có user.pk truthy (≥1); P2: None → []; P3: đối tượng có user.pk falsy (None/0) → [] | không có |
+| Sự kiện (event) | P1: Có đối tượng sự kiện hợp lệ; P2: Không có (None) | không có |
+| Người dùng (user) | P1: Có đối tượng người dùng hợp lệ; P2: Không có (None) | không có |
+| Mã người dùng (user.pk) | P1: Số nguyên từ 1 trở lên | P2: Rỗng (None) hoặc bằng 0 |
+| Loại mục tiêu câu hỏi (cls.question_target) | P1: Chuỗi phân loại hợp lệ (ví dụ "submission", "speaker") | không có |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-264-BB-01` | Phân hoạch | event: P2; user: P1 | Lớp con có question_target = "submission" | get_questions(None, User(pk=5)) | [] | Đúng như kết quả mong đợi | **Pass** |
 | `V2-264-BB-02` | Phân hoạch | event: P1; user: P2 | Lớp con có question_target = "submission" | get_questions(event, None) | [] | Đúng như kết quả mong đợi | **Pass** |
-| `V2-264-BB-03` | Phân hoạch | event: P1; user: P3 | Lớp con có question_target = "submission" | get_questions(event, User(pk=None)) | [] | Đúng như kết quả mong đợi | **Pass** |
-| `V2-264-BB-04` | Phân hoạch | event: P1; user: P1 | Lớp con có question_target = "speaker", questions_for_user stubbed | get_questions(event, User(pk=5)) | Kết quả từ questions_for_user(event, user).filter(target="speaker") | Đúng như kết quả mong đợi | **Pass** |
-| `V2-264-BB-05` | Biên | user.pk = 0 (biên dưới falsy) | Lớp con có question_target = "submission" | get_questions(event, User(pk=0)) | [] (không gọi questions_for_user) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-264-BB-06` | Cận biên | user.pk = 1 (cận biên dưới truthy) | Lớp con có question_target = "submission", questions_for_user stubbed | get_questions(event, User(pk=1)) | Gọi questions_for_user(event, user).filter(target="submission") và trả về kết quả | Đúng như kết quả mong đợi | **Pass** |
+| `V2-264-BB-03` | Phân hoạch | event: P1; user.pk: P2 (None) | Lớp con có question_target = "submission" | get_questions(event, User(pk=None)) | [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-264-BB-04` | Phân hoạch | event: P1; user: P1; user.pk: P1; question_target: P1 | Lớp con có question_target = "speaker", questions_for_user stubbed | get_questions(event, User(pk=5)) | Kết quả từ questions_for_user(event, user).filter(target="speaker") | Đúng như kết quả mong đợi | **Pass** |
+| `V2-264-BB-05` | Biên | user.pk = 0 (biên dưới không hợp lệ) | Lớp con có question_target = "submission" | get_questions(event, User(pk=0)) | [] (không gọi questions_for_user) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-264-BB-06` | Biên | user.pk = 1 (biên nhỏ nhất hợp lệ) | Lớp con có question_target = "submission", questions_for_user stubbed | get_questions(event, User(pk=1)) | Gọi questions_for_user(event, user).filter(target="submission") và trả về ["submission:1"] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-264-BB-07` | Cận biên | user.pk = 2 (cận biên trên của 1) | Lớp con có question_target = "submission", questions_for_user stubbed | get_questions(event, User(pk=2)) | Gọi questions_for_user(event, user).filter(target="submission") và trả về ["submission:2"] | Đúng như kết quả mong đợi | **Pass** |

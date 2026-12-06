@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.text | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `len(self.text)`: 0 (`""`, biên bỏ qua), 1 (`"a"`, cận biên kiểm tra) |
+| Nội dung mẫu thư (self.text) | Độ dài chuỗi (bước nhảy 1 ký tự) | 50 ký tự | 0, 1 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.event_id.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Mã sự kiện gắn với mẫu (self.event_id).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.text | P1: rỗng ("", None) → bỏ qua kiểm tra liên kết; P2: khác rỗng, không có liên kết rỗng → hợp lệ | P3: khác rỗng, chứa liên kết có href rỗng → ValidationError({"text": ...}) |
-| Self.event_id | P1: None / 0 (falsy) → bỏ qua kiểm tra liên kết; P2: ID hợp lệ (truthy) → thực hiện kiểm tra khi self.text khác rỗng | không có |
+| Nội dung mẫu thư (self.text) | P1: rỗng hoặc None (bỏ qua kiểm tra liên kết); P2: khác rỗng và không chứa liên kết rỗng | P3: khác rỗng và chứa liên kết có href rỗng (ném ValidationError) |
+| Mã sự kiện gắn với mẫu (self.event_id) | P1: None hoặc 0 (bỏ qua kiểm tra liên kết); P2: mã số hợp lệ khác 0 | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

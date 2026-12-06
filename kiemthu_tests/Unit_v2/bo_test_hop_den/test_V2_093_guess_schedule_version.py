@@ -32,6 +32,7 @@ def test_V2_093_BB_02_dot_separator_numeric_suffix():
         ("v1-9", "v1-10"),
         ("rel_2", "rel_3"),
     ),
+    ids=["V2-093-BB-03a", "V2-093-BB-03b", "V2-093-BB-03c"],
 )
 def test_V2_093_BB_03_other_separators_numeric_suffix(current, expected):
     assert guess_schedule_version(_make_event(current)) == expected

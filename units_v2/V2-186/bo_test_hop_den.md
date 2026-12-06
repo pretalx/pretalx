@@ -10,8 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Data["subject"] (từ super().clean()) | Ngày (bước nhảy 1 ngày) | mốc ngày giữa miền hợp lệ | độ dài subject: 0 ("", bỏ qua) vs 1 ("a", gọi kiểm tra) |
-| Data["text"] (từ super().clean()) | Ngày (bước nhảy 1 ngày) | mốc ngày giữa miền hợp lệ | độ dài text: 0 ("", bỏ qua) vs 1 ("a", gọi kiểm tra) |
+| Tiêu đề thư mời (data["subject"]) | Độ dài chuỗi (bước nhảy 1 ký tự) | 20 ký tự | 0 (không thể < 0, bỏ qua kiểm tra), 1 (gọi kiểm tra) |
+| Nội dung thư mời (data["text"]) | Độ dài chuỗi (bước nhảy 1 ký tự) | 50 ký tự | 0 (không thể < 0, bỏ qua kiểm tra), 1 (gọi kiểm tra) |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Mẫu email (self.template).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -19,8 +21,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Data["subject"] (từ super().clean()) | P1: chuỗi không rỗng hợp lệ → gọi validate_invitation_text(..., require_invitation_link=False); P2: rỗng "" / None / vắng mặt → bỏ qua | P3: chuỗi không hợp lệ → validate_invitation_text ném forms.ValidationError → gọi self.add_error("subject", exc) |
-| Data["text"] (từ super().clean()) | P1: chuỗi không rỗng hợp lệ → gọi validate_invitation_text(..., require_invitation_link=True); P2: rỗng "" / None / vắng mặt → bỏ qua | P3: chuỗi không hợp lệ → validate_invitation_text ném forms.ValidationError → gọi self.add_error("text", exc) |
+| Tiêu đề thư mời (data["subject"]) | P1: Chuỗi không rỗng hợp lệ (kiểm tra không bắt buộc liên kết mời); P2: Chuỗi rỗng, None hoặc vắng mặt (bỏ qua kiểm tra) | P3: Chuỗi không hợp lệ khiến validate_invitation_text báo lỗi (gắn lỗi vào trường subject) |
+| Nội dung thư mời (data["text"]) | P1: Chuỗi không rỗng hợp lệ (kiểm tra bắt buộc có liên kết mời); P2: Chuỗi rỗng, None hoặc vắng mặt (bỏ qua kiểm tra) | P3: Chuỗi không hợp lệ khiến validate_invitation_text báo lỗi (gắn lỗi vào trường text) |
+| Mẫu email (self.template) | P1: Đối tượng mẫu email hợp lệ dùng để lấy danh sách biến thay thế | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| To (sau filter_recipients) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số địa chỉ: 0, 1 |
+| Số lượng người nhận sau lọc (to) | Số lượng phần tử (bước nhảy 1) | 2 địa chỉ | 0, 1 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Event, Backend.send_messages.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Sự kiện (event), Kết quả gửi qua máy chủ thư (backend.send_messages).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| To (sau filter_recipients) | P1: rỗng → no-op; P2: ≥1 địa chỉ | — |
-| Event | P1: None; P2: Event | — |
-| Backend.send_messages | P1: thành công | P2: ném SMTPException → propagate |
+| Số lượng người nhận sau lọc (to) | P1: danh sách rỗng (0 địa chỉ) → không gửi; P2: từ 1 địa chỉ trở lên → gửi thư | không có |
+| Sự kiện (event) | P1: None (dùng cấu hình mặc định); P2: có đối tượng sự kiện (dùng cấu hình riêng) | không có |
+| Kết quả gửi qua máy chủ thư (backend.send_messages) | P1: gửi thành công | P2: ném lỗi SMTPException (lan truyền lên caller) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

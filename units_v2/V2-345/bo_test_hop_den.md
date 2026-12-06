@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Số warnings | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1, 2 |
+| Số cảnh báo quyền sau khi gỡ thành viên (check_access_permissions) | Số lượng phần tử (bước nhảy 1) | 3 cảnh báo | 0 cảnh báo (rỗng, không thể < 0); 1 cảnh báo; 2 cảnh báo |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Kết quả remove_team_member/check_access_permissions.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Kết quả gỡ thành viên (remove_team_member).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Kết quả remove_team_member/check_access_permissions | P1: thành công | P2: ValidationError (mất team có can_change_teams); P3: IntegrityError |
-| Số warnings | P1: 0; P2: >=1 | — |
+| Kết quả gỡ thành viên (remove_team_member) | P1: gỡ thành viên thành công | P2: vi phạm ràng buộc nhóm quản trị (ValidationError); P3: lỗi toàn vẹn dữ liệu (IntegrityError) |
+| Danh sách cảnh báo quyền (check_access_permissions) | P1: rỗng (0 cảnh báo); P2: có ít nhất 1 cảnh báo (>= 1 cảnh báo) | Không có |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -33,3 +33,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U290-BB-04` | Phân hoạch | kết quả remove_team_member/check_access_permissions: P3 | remove_team_member ném IntegrityError('dup') | POST xóa m | messages.error 'dup'; redirect action_back_url; không có warning | Đúng như kết quả mong đợi | **Pass** |
 | `U290-BB-05` | Biên | warnings: 1 | check_access_permissions trả [('code','w1')] | POST xóa m | 1 messages.warning 'w1'; success; redirect | Đúng như kết quả mong đợi | **Pass** |
 | `U290-BB-06` | Cận biên | warnings: 2 | trả [('c1','w1'),('c2','w2')] | POST xóa m | 2 messages.warning 'w1','w2' theo thứ tự | Đúng như kết quả mong đợi | **Pass** |
+| `U290-BB-07` | Biên | warnings: 0 (rỗng, không thể < 0) | check_access_permissions trả [] | POST xóa m | 0 messages.warning; messages.success; redirect action_back_url | Đúng như kết quả mong đợi | **Pass** |

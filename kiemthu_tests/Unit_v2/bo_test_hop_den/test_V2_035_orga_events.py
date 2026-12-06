@@ -1,8 +1,8 @@
 """V2-035 (orga_events) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): request.path, phản hồi signal nav_event
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): request.user, request.event, request.path so với nav_settings[*]['url'], event.custom_domain, quyền + event.is_public, request.session['child_session_<pk>']
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): đường dẫn yêu cầu (request.path), số mục điều hướng từ nav_event
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): người dùng (request.user), sự kiện (request.event), danh sách mục cài đặt (nav_settings), tên miền riêng (event.custom_domain), trạng thái công khai (event.is_public), quyền người dùng trên sự kiện, khóa phiên con (child_session_<pk>)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -178,3 +178,22 @@ def test_U035_BB_11(signals):
 def test_U035_BB_12(event):
     request = make_request(event, user=_user(), path="/orga")
     assert cp.orga_events(request) == {}
+
+def test_U035_BB_13(signals):
+    request = make_request(None, user=_user(), path="/orga/a")
+    del request.event
+    assert cp.orga_events(request) == {"settings": settings, "nav_global": []}
+
+@pytest.mark.django_db
+def test_U035_BB_14(event, signals):
+    signals["nav_event"].send_robust.return_value = [(None, [])]
+    request = make_request(event, user=_user(), path="/orga/event/demo/")
+    ctx = cp.orga_events(request)
+    assert ctx["nav_event"] == []
+
+@pytest.mark.django_db
+def test_U035_BB_15(event, signals):
+    signals["nav_event"].send_robust.return_value = [(None, ["a"])]
+    request = make_request(event, user=_user(), path="/orga/event/demo/")
+    ctx = cp.orga_events(request)
+    assert ctx["nav_event"] == ["a"]

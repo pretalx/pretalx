@@ -10,7 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Warnings (từ check_access_permissions(self.request.organiser)) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số lượng phần tử vòng lặp for: 0 (biên), 1 và 2 (cận biên) |
+| Số cảnh báo quyền sau khi xóa (check_access_permissions) | Số lượng phần tử (bước nhảy 1) | 2 cảnh báo | 0 cảnh báo (rỗng, không thể < 0); 1 cảnh báo; 2 cảnh báo |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Nhóm cần xóa (self.object), Người thực hiện (self.request.user), Ban tổ chức (self.request.organiser).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Warnings (từ check_access_permissions(self.request.organiser)) | P1: danh sách rỗng [] → không phát cảnh báo; P2: danh sách có >= 1 cặp (__, message) → phát messages.warning cho từng phần tử | Không có |
+| Nhóm cần xóa (self.object) | P1: đối tượng nhóm hợp lệ | Không có |
+| Người thực hiện (self.request.user) | P1: đối tượng người dùng hợp lệ | Không có |
+| Ban tổ chức (self.request.organiser) | P1: đối tượng ban tổ chức hợp lệ | Không có |
+| Danh sách cảnh báo quyền (check_access_permissions) | P1: danh sách rỗng (0 cảnh báo); P2: danh sách có ít nhất 1 cảnh báo (>= 1 cảnh báo) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 

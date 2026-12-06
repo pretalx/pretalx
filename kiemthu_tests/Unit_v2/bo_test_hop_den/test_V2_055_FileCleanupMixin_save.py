@@ -133,3 +133,10 @@ def test_V2_055_BB_09_empty_update_fields_still_checks():
     obj, cleanups = _make_model_bva(("f1",), pre, {"f1": SimpleNamespace(path="/b")})
     assert obj.save(update_fields=[]) == "ok"
     assert cleanups == [("f1", "/a")]
+
+
+def test_V2_055_BB_10_update_fields_len_1_checks():
+    pre = SimpleNamespace(f1=SimpleNamespace(path="/a"))
+    obj, cleanups = _make_model_bva(("f1",), pre, {"f1": SimpleNamespace(path="/b")})
+    assert obj.save(update_fields=["f1"]) == "ok"
+    assert cleanups == [("f1", "/a")]

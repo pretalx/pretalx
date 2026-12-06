@@ -1,7 +1,7 @@
 """V2-191 (TalkSlot.id_suffix) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): all_slots (danh sách TalkSlot cùng (submission_id, schedule_id) sắp theo start), `all_slots` (danh sách `TalkSlot` cùng `(submission_id, schedule_id)` sắp theo `start`)
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): all_slots (danh sách TalkSlot cùng submission_id và schedule_id)
   - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.event.get_feature_flag("present_multiple_times")
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.

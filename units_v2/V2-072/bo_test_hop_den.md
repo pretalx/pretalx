@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Token.split_contents() (số bit thuộc tính) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1, 2 thuộc tính |
+| Số thuộc tính trong thẻ template | Số lượng phần tử (bước nhảy 1) | 2 thuộc tính | 0 (không thể < 0), 1, 2 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Dạng của mỗi bit, Name so với props, Slots.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Định dạng mỗi thuộc tính, Tên thuộc tính so với `props`, Danh sách slot (`slots`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,21 +20,21 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Token.split_contents() (số bit thuộc tính) | P1: 0 thuộc tính → {}; P2: >=1 cặp name=value hợp lệ | — |
-| Dạng của mỗi bit | P1: 'name=value' (value có thể chứa '=') | P2: không có '='; P3: 'name=' value rỗng |
-| Name so với props | P1: name ∈ props | P2: name ∉ props (props rỗng → 'none'); P3: name trùng lặp |
-| Slots | P1: () → không in Slots; P2: có slot → in ' Slots: ...' | — |
+| Số thuộc tính trong thẻ template | P1: 0 thuộc tính → {}; P2: từ 1 thuộc tính trở lên | — |
+| Định dạng mỗi thuộc tính | P1: đúng dạng 'tên=giá_trị' (giá trị có thể chứa '=') | P2: không có dấu '='; P3: có '=' nhưng giá trị rỗng |
+| Tên thuộc tính so với props | P1: thuộc props và chưa xuất hiện | P2: không thuộc props (kể cả khi props rỗng); P3: tên thuộc tính trùng lặp |
+| Danh sách slot (slots) | P1: rỗng () → không in Slots; P2: có ít nhất 1 slot → in ' Slots: ...' | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U131-BB-01` | Phân hoạch | token.split_contents() (số bit thuộc tính): P2; dạng của mỗi bit: P1; name so với props: P1; slots: P2 | parser mock compile_filter; props={'href'}, slots=('body',) | token "{% link href='a=b' %}" | Trả về {'href': parser.compile_filter("'a=b'")} (tách ở dấu '=' đầu tiên) | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-02` | Phân hoạch | dạng của mỗi bit: P2 | props={'label'} | token '{% button label %}' | TemplateSyntaxError: "{% button %} takes attribute=value pairs, but got 'label'." | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-03` | Phân hoạch | dạng của mỗi bit: P3 | props={'label'} | token '{% button label= %}' | TemplateSyntaxError: "{% button %} takes attribute=value pairs, but got 'label='." | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-04` | Phân hoạch | name so với props: P2; slots: P1 | props={'label','color'}, slots=() | token "{% button size='sm' %}" | TemplateSyntaxError: "{% button %} got an unknown attribute 'size'. Accepted attributes: color, label." | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-05` | Phân hoạch | name so với props: P2 (props rỗng); slots: P2 | props=set(), slots=('footer','body') | token "{% card x='1' %}" | TemplateSyntaxError: "{% card %} got an unknown attribute 'x'. Accepted attributes: none. Slots: body, footer." | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-06` | Phân hoạch | name so với props: P3 | props={'label'} | token "{% button label='a' label='b' %}" | TemplateSyntaxError: "{% button %} got the attribute 'label' twice." | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-07` | Biên | token.split_contents() (số bit thuộc tính): P1 / số thuộc tính: 0; slots: P1 | parser mock compile_filter; props={'label','color'}, slots=() | token '{% button %}' | Trả về {} | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-08` | Cận biên | token.split_contents() (số bit thuộc tính): P2 / số thuộc tính: 1 | như trên | token "{% button label='Save' %}" | Trả về {'label': parser.compile_filter("'Save'")}; compile_filter gọi 1 lần với "'Save'" | Đúng như kết quả mong đợi | **Pass** |
-| `U131-BB-09` | Cận biên | token.split_contents() (số bit thuộc tính): P2 / số thuộc tính: 2 | như trên | token "{% button label='Save' color='danger' %}" | Trả về dict 2 khóa 'label','color' | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-01` | Phân hoạch | Số thuộc tính: P2; Định dạng: P1; Tên thuộc tính: P1; slots: P2 | parser mock compile_filter; props={'href'}, slots=('body',) | token "{% link href='a=b' %}" | Trả về {'href': parser.compile_filter("'a=b'")} (tách ở dấu '=' đầu tiên) | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-02` | Phân hoạch | Định dạng mỗi thuộc tính: P2 (thiếu '=') | props={'label'} | token '{% button label %}' | TemplateSyntaxError: "{% button %} takes attribute=value pairs, but got 'label'." | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-03` | Phân hoạch | Định dạng mỗi thuộc tính: P3 (giá trị rỗng) | props={'label'} | token '{% button label= %}' | TemplateSyntaxError: "{% button %} takes attribute=value pairs, but got 'label='." | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-04` | Phân hoạch | Tên thuộc tính: P2; slots: P1 | props={'label','color'}, slots=() | token "{% button size='sm' %}" | TemplateSyntaxError: "{% button %} got an unknown attribute 'size'. Accepted attributes: color, label." | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-05` | Phân hoạch | Tên thuộc tính: P2 (props rỗng); slots: P2 | props=set(), slots=('footer','body') | token "{% card x='1' %}" | TemplateSyntaxError: "{% card %} got an unknown attribute 'x'. Accepted attributes: none. Slots: body, footer." | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-06` | Phân hoạch | Tên thuộc tính: P3 (trùng lặp) | props={'label'} | token "{% button label='a' label='b' %}" | TemplateSyntaxError: "{% button %} got the attribute 'label' twice." | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-07` | Biên | Số thuộc tính trong thẻ template = 0; slots: P1 | parser mock compile_filter; props={'label','color'}, slots=() | token '{% button %}' | Trả về {} | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-08` | Cận biên | Số thuộc tính trong thẻ template = 1 | parser mock compile_filter; props={'label','color'}, slots=() | token "{% button label='Save' %}" | Trả về {'label': parser.compile_filter("'Save'")}; compile_filter gọi 1 lần | Đúng như kết quả mong đợi | **Pass** |
+| `U131-BB-09` | Cận biên | Số thuộc tính trong thẻ template = 2 | parser mock compile_filter; props={'label','color'}, slots=() | token "{% button label='Save' color='danger' %}" | Trả về dict 2 khóa 'label', 'color' | Đúng như kết quả mong đợi | **Pass** |

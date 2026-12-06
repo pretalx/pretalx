@@ -1,8 +1,9 @@
 """V2-247 (Command.build_cfp_stage) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Input [self] → target_talk_submissions (random_int 40..65), Input [self] → target_workshop_submissions (13..20), Input [self] → target_speaker_count, event.cfp.deadline so với now(), số lần thêm speaker phụ (random_int 5..15)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Input [self] → submission_types của event
+  - Biến xét biên mạnh (OFAT): target_talk_submissions, target_workshop_submissions,
+    target_speaker_count, event.cfp.deadline, số lần thêm diễn giả phụ
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): loại bài nộp của sự kiện (submission_types)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -129,3 +130,44 @@ def test_build_cfp_stage_deadline_boundaries(mocker, delta_seconds, expected_max
     cmd, _, _, sub_times = _setup_cfp_cmd(mocker, deadline, [40, 13, 29, 5])
     cmd.build_cfp_stage()
     assert all(expected_max - dt.timedelta(days=20) <= t <= expected_max for _, t in sub_times)
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "talk, workshop, speaker, extra",
+    [
+        (41, 16, 40, 10),
+        (64, 16, 45, 10),
+        (52, 14, 40, 10),
+        (52, 19, 40, 10),
+        (40, 13, 30, 5),
+        (40, 13, 47, 5),
+        (65, 20, 47, 15),
+        (65, 20, 48, 15),
+        (65, 20, 76, 15),
+        (52, 16, 40, 6),
+        (52, 16, 40, 14),
+    ],
+    ids=[
+        "U088-BB-11",
+        "U088-BB-12",
+        "U088-BB-13",
+        "U088-BB-14",
+        "U088-BB-15",
+        "U088-BB-16",
+        "U088-BB-17",
+        "U088-BB-18",
+        "U088-BB-19",
+        "U088-BB-20",
+        "U088-BB-21",
+    ],
+)
+@freeze_time("2025-05-01 12:00:00")
+def test_build_cfp_stage_near_boundaries(mocker, talk, workshop, speaker, extra):
+    deadline = timezone.now() - dt.timedelta(days=10)
+    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(mocker, deadline, [talk, workshop, speaker, extra])
+    cmd.build_cfp_stage()
+    assert mock_sp.call_count == speaker
+    assert mock_sub.call_count == talk + workshop
+    assert sum(1 for n, _ in sub_times if n == "Talk") == talk
+    assert sum(1 for n, _ in sub_times if n == "Workshop") == workshop
+    assert cmd.shared_sub.speakers.add.call_count == extra

@@ -76,3 +76,7 @@ def test_V2_044_BB_11_steps_two_items():
     assert CfPFlow.get_config(flow, {"steps": {"s1": 1, "s2": 2}}, json_compat=False) == {
         "steps": {"s1": 1, "s2": 2}
     }
+
+def test_V2_044_BB_12_one_char_json_string():
+    flow = _make_flow_bva()
+    assert CfPFlow.get_config(flow, "1", json_compat=False) == {}

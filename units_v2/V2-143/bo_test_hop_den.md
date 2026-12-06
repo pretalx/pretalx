@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Settings.ADMINS (số phần tử) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1, 2 |
+| Danh sách quản trị viên (settings.ADMINS) | Số lượng phần tử (bước nhảy 1) | 3 địa chỉ | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* App_configs.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Danh sách ứng dụng kiểm tra (app_configs).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| App_configs | P1: None hoặc [] (falsy) → kiểm tra cấu hình | P2: danh sách app config khác rỗng → bỏ qua, trả [] |
-| Settings.ADMINS (số phần tử) | P1: len=0 → cảnh báo I002; P2: len>=1 → [] | — |
+| Danh sách ứng dụng kiểm tra (app_configs) | P1: None hoặc [] (falsy) → kiểm tra cấu hình | P2: danh sách app config khác rỗng → bỏ qua, trả [] |
+| Danh sách quản trị viên (settings.ADMINS) | P1: rỗng (0 phần tử → cảnh báo I002); P2: có từ 1 phần tử trở lên → [] | Không áp dụng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (4 ca)
 

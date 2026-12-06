@@ -10,13 +10,13 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Teams có member (member_count>0) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | member_count: 0, 1 |
-| Team can_change_teams | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số team: 0, 1 |
-| Team can_create_events | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1 |
-| Team can_change_organiser_settings | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1 |
-| Organiser.events / quyền theo event | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số event: 0, 1, 2 |
+| Số thành viên trong nhóm (member_count) | Số lượng phần tử (bước nhảy 1) | 2 thành viên | 0, 1 thành viên (không thể < 0; >0 mới được tính) |
+| Số nhóm có quyền đổi nhóm (can_change_teams) | Số lượng phần tử (bước nhảy 1) | 2 nhóm | 0, 1 nhóm (không thể < 0; 0 báo lỗi) |
+| Số nhóm có quyền tạo sự kiện (can_create_events) | Số lượng phần tử (bước nhảy 1) | 2 nhóm | 0, 1 nhóm (không thể < 0; 0 cảnh báo) |
+| Số nhóm có quyền sửa cài đặt đơn vị (can_change_organiser_settings) | Số lượng phần tử (bước nhảy 1) | 2 nhóm | 0, 1 nhóm (không thể < 0; 0 cảnh báo) |
+| Số sự kiện của đơn vị (organiser.events) | Số lượng phần tử (bước nhảy 1) | 2 sự kiện | 0, 1, 2 sự kiện (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Exclude_team.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Nhóm bị loại trừ (exclude_team), Quyền truy cập sự kiện của nhóm.
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -24,12 +24,13 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Teams có member (member_count>0) | P1: ≥1 team có member; P2: team 0 member (bị bỏ qua) | — |
-| Exclude_team | P1: None; P2: một team của organiser | — |
-| Team can_change_teams | P1: có ≥1 | P2: không có → ValidationError |
-| Team can_create_events | P1: có; P2: không có → warning no_can_create_events | — |
-| Team can_change_organiser_settings | P1: có; P2: không → warning no_can_change_organiser_settings | — |
-| Organiser.events / quyền theo event | P1: không event; P2: mọi event có team (all_events hoặc limit_events) có can_change_event_settings; P3: event có team truy cập nhưng không team nào can_change_event_settings → warning | P4: event không có team nào truy cập → ValidationError |
+| Số thành viên trong nhóm (member_count) | P1: có từ 1 thành viên trở lên; P2: nhóm 0 thành viên (bị bỏ qua) | — |
+| Nhóm bị loại trừ (exclude_team) | P1: không loại trừ (None); P2: chỉ định một nhóm của đơn vị | — |
+| Số nhóm có quyền đổi nhóm (can_change_teams) | P1: có từ 1 nhóm trở lên | P2: 0 nhóm → ValidationError |
+| Số nhóm có quyền tạo sự kiện (can_create_events) | P1: có từ 1 nhóm trở lên; P2: 0 nhóm → cảnh báo no_can_create_events | — |
+| Số nhóm có quyền sửa cài đặt đơn vị (can_change_organiser_settings) | P1: có từ 1 nhóm trở lên; P2: 0 nhóm → cảnh báo no_can_change_organiser_settings | — |
+| Số sự kiện của đơn vị (organiser.events) | P1: 0 sự kiện; P2: có từ 1 sự kiện trở lên | — |
+| Quyền truy cập sự kiện của nhóm | P1: mọi sự kiện có nhóm truy cập và có quyền sửa cài đặt; P2: sự kiện có nhóm truy cập nhưng không có quyền sửa cài đặt → cảnh báo | P3: sự kiện không có nhóm nào truy cập → ValidationError |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

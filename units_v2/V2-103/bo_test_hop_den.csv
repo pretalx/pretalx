@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Self.resource_formset,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(formset.forms)`: 0 (biên), 1, 2 (cận biên)"
+Tập biểu mẫu tài nguyên (self.resource_formset),Số lượng phần tử (bước nhảy 1),3 biểu mẫu,"số biểu mẫu (len(formset.forms)): 0 (biên rỗng, không thể < 0), 1 (cận biên 0+1), 2 (cận biên 0+2)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Self.resource_formset,P1: None (falsy); P2: formset truthy có forms rỗng; P3: formset truthy có forms không rỗng,—
-Self._get_stored_resource_files(),"P1: có khóa f""{form.prefix}-resource"" khớp; P2: không có khóa khớp",—
-Self._resources_enabled,P1: False; P2: True,—
+Tập biểu mẫu tài nguyên (self.resource_formset),P1: None (falsy); P2: formset truthy có danh sách forms rỗng; P3: formset truthy có forms không rỗng,—
+Tệp tài nguyên đã lưu (self._get_stored_resource_files()),"P1: có khóa f""{form.prefix}-resource"" khớp; P2: không có khóa khớp",—
+Bật tính năng tài nguyên (self._resources_enabled),P1: False; P2: True,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

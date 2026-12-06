@@ -1,8 +1,8 @@
 """V2-080 (EventForm.__init__) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): get_fonts(instance)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): is_administrator, feature_flag show_featured, instance.custom_domain, settings.LANGUAGES / visible + plugin_locales
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số phông chữ trả về từ get_fonts(instance)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): is_administrator, feature_flag show_featured, instance.custom_domain, trạng thái visible của ngôn ngữ, plugin_locales
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

@@ -1,7 +1,8 @@
 """V2-186 (SpeakerInviteForm.clean) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): data["subject"] (từ super().clean()), data["text"] (từ super().clean()), `data["subject"]` (từ `super().clean()`), `data["text"]` (từ `super().clean()`)
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): data["subject"] (từ super().clean()), data["text"] (từ super().clean())
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.template
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

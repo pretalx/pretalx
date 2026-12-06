@@ -14,15 +14,16 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Data & key | P1: key có trong data với giá trị khác rỗng; P2: key có trong data với giá trị falsy (None/''/0); P3: key không có trong data | Không áp dụng |
-| Self.instance | P1: khác None và có thuộc tính key; P2: khác None nhưng không có thuộc tính key; P3: None | Không áp dụng |
+| Từ điển dữ liệu cập nhật (data) | P1: chứa khóa với giá trị khác rỗng; P2: chứa khóa với giá trị rỗng hoặc giả (None, '', 0); P3: không chứa khóa | Không áp dụng |
+| Tên khóa cần lấy (key) | P1: tên trường tồn tại trong data hoặc instance; P2: tên trường không tồn tại trong cả hai | Không áp dụng |
+| Đối tượng gốc (self.instance) | P1: khác None và có thuộc tính tương ứng; P2: khác None nhưng không có thuộc tính tương ứng; P3: None | Không áp dụng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-132-BB-01` | Phân hoạch | data/key: P1; self.instance: P1 | self.instance = SimpleNamespace(title='Old') | get_with_fallback({'title': 'New'}, 'title') | 'New' (ưu tiên data) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-132-BB-02` | Phân hoạch | data/key: P2 (giá trị falsy); self.instance: P1 | self.instance = SimpleNamespace(title='Old') | get_with_fallback({'title': None}, 'title') | None (không fallback về 'Old') | Đúng như kết quả mong đợi | **Pass** |
-| `V2-132-BB-03` | Phân hoạch | data/key: P3; self.instance: P1 | self.instance = SimpleNamespace(title='Old') | get_with_fallback({}, 'title') | 'Old' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-132-BB-04` | Phân hoạch | data/key: P3; self.instance: P2 | self.instance = SimpleNamespace(other=1) | get_with_fallback({}, 'title') | None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-132-BB-05` | Phân hoạch | data/key: P3; self.instance: P3 (None) | self.instance = None | get_with_fallback({}, 'title') | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-132-BB-01` | Phân hoạch | data: P1; key: P1; self.instance: P1 | self.instance = SimpleNamespace(title='Old') | get_with_fallback({'title': 'New'}, 'title') | 'New' (ưu tiên data) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-132-BB-02` | Phân hoạch | data: P2 (giá trị falsy); key: P1; self.instance: P1 | self.instance = SimpleNamespace(title='Old') | get_with_fallback({'title': None}, 'title') | None (không fallback về 'Old') | Đúng như kết quả mong đợi | **Pass** |
+| `V2-132-BB-03` | Phân hoạch | data: P3; key: P1; self.instance: P1 | self.instance = SimpleNamespace(title='Old') | get_with_fallback({}, 'title') | 'Old' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-132-BB-04` | Phân hoạch | data: P3; key: P2; self.instance: P2 | self.instance = SimpleNamespace(other=1) | get_with_fallback({}, 'title') | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-132-BB-05` | Phân hoạch | data: P3; key: P2; self.instance: P3 (None) | self.instance = None | get_with_fallback({}, 'title') | None | Đúng như kết quả mong đợi | **Pass** |

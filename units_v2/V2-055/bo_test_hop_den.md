@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Tham số bổ sung["update_fields"] | date (YYYY-MM-DD) (ε = 1 ngày) | mức bình thường giữa vùng hợp lệ | số phần tử `update_fields` (0 vs 1) |
-| Pre_save_instance (truy vấn DB) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số trường trong self._file_fields (0, 1, 2) |
+| Số phần tử danh sách trường cập nhật (update_fields) | Số lượng phần tử (bước nhảy 1) | 1 trường | 0, 1 (không thể < 0) |
+| Số trường file của model (self._file_fields) | Số lượng phần tử (bước nhảy 1) | 1 trường | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self._state.adding.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái tạo mới (self._state.adding), Bản ghi cũ trong CSDL (pre_save_instance).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,11 +21,12 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self._state.adding | P1: True (bản ghi mới → bỏ qua cleanup); P2: False (cập nhật) | — |
-| Tham số bổ sung["update_fields"] | P1: None/rỗng (kiểm tra tất cả _file_fields); P2: không giao với _file_fields (bỏ qua cleanup); P3: có giao với _file_fields (kiểm tra cleanup) | — |
-| Pre_save_instance (truy vấn DB) | P1: tồn tại, old_value khác new_value.path → gọi _schedule_file_cleanup; P2: tồn tại, old_value là None hoặc cùng path hoặc new_value là None → không cleanup; P3: ném ObjectDoesNotExist → gọi super().save trực tiếp | — |
+| Trạng thái tạo mới (self._state.adding) | P1: True (bản ghi mới → bỏ qua dọn file); P2: False (cập nhật) | — |
+| Danh sách trường cập nhật (update_fields) | P1: None hoặc rỗng (kiểm tra tất cả _file_fields); P2: không giao với _file_fields (bỏ qua dọn file); P3: có giao với _file_fields (kiểm tra dọn file) | — |
+| Số trường file của model (self._file_fields) | P1: 0 trường; P2: 1 trường; P3: ≥ 2 trường | — |
+| Bản ghi cũ trong CSDL (pre_save_instance) | P1: tồn tại, đường dẫn file cũ khác mới → gọi _schedule_file_cleanup; P2: tồn tại, file cũ rỗng hoặc cùng đường dẫn hoặc file mới rỗng → không dọn file; P3: ném ObjectDoesNotExist → gọi super().save trực tiếp | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -34,7 +35,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-055-BB-03` | Phân hoạch | adding: P2; update_fields: P3; pre_save: P1 | old.avatar.path="/old.png", new.avatar.path="/new.png" | save(update_fields=["avatar"]) | Gọi super().save() và _schedule_file_cleanup(field="avatar", path="/old.png") | Đúng như kết quả mong đợi | **Pass** |
 | `V2-055-BB-04` | Phân hoạch | adding: P2; update_fields: P1; pre_save: P2 | old.avatar.path="/same.png", new.avatar.path="/same.png" | save() | Gọi super().save(), không gọi _schedule_file_cleanup | Đúng như kết quả mong đợi | **Pass** |
 | `V2-055-BB-05` | Phân hoạch | adding: P2; update_fields: P1; pre_save: P3 | objects.get ném ObjectDoesNotExist | save() | Gọi super().save(), không gọi _schedule_file_cleanup | Đúng như kết quả mong đợi | **Pass** |
-| `V2-055-BB-06` | Biên | self._file_fields độ dài 0 (()) | _state.adding=False, _file_fields=() | save() | Gọi super().save(), 0 lần cleanup | Đúng như kết quả mong đợi | **Pass** |
-| `V2-055-BB-07` | Cận biên | self._file_fields độ dài 1 (thay đổi path) | _file_fields=("f1",), old.f1.path="/a", new.f1.path="/b" | save() | Gọi _schedule_file_cleanup đúng 1 lần cho "f1" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-055-BB-08` | Cận biên | self._file_fields độ dài 2 (cả 2 thay đổi path) | _file_fields=("f1", "f2"), cả 2 đổi path | save() | Gọi _schedule_file_cleanup đúng 2 lần cho "f1" và "f2" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-055-BB-09` | Biên | update_fields=[] (độ dài 0, falsy) | _file_fields=("f1",), old.f1.path="/a", new.f1.path="/b" | save(update_fields=[]) | Không bỏ qua cleanup; gọi _schedule_file_cleanup cho "f1" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-055-BB-06` | Biên | self._file_fields có 0 phần tử | _state.adding=False, _file_fields=() | save() | Gọi super().save(), 0 lần cleanup | Đúng như kết quả mong đợi | **Pass** |
+| `V2-055-BB-07` | Cận biên | self._file_fields có 1 phần tử | _file_fields=("f1",), old.f1.path="/a", new.f1.path="/b" | save() | Gọi _schedule_file_cleanup đúng 1 lần cho "f1" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-055-BB-08` | Cận biên | self._file_fields có 2 phần tử | _file_fields=("f1", "f2"), cả 2 đổi path | save() | Gọi _schedule_file_cleanup đúng 2 lần cho "f1" và "f2" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-055-BB-09` | Biên | update_fields có 0 phần tử ([]) | _file_fields=("f1",), old.f1.path="/a", new.f1.path="/b" | save(update_fields=[]) | Không bỏ qua cleanup; gọi _schedule_file_cleanup cho "f1" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-055-BB-10` | Cận biên | update_fields có 1 phần tử (['f1']) | _file_fields=("f1",), old.f1.path="/a", new.f1.path="/b" | save(update_fields=["f1"]) | Có giao với _file_fields; gọi _schedule_file_cleanup cho "f1" | Đúng như kết quả mong đợi | **Pass** |

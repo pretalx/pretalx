@@ -10,9 +10,11 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.instance.fields (key & config) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | length so với model_field.max_length (200): 199, 200, 201; len(fields): 0, 1 |
+| Giới hạn max_length cấu hình | Số nguyên (bước nhảy 1) | 100 | So với giới hạn DB (200): 199, 200, 201 |
+| Giới hạn min_length cấu hình | Số nguyên (bước nhảy 1) | 50 | So với giới hạn DB (200): 199, 200, 201 |
+| Số trường trong self.instance.fields | Số lượng phần tử (bước nhảy 1) | 2 trường | 0 (không thể < 0), 1 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.cleaned_data["count_length_in"].
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Đơn vị đếm độ dài (`count_length_in`), Tên khóa trường cấu hình (`field_key`), Giới hạn DB của trường (`model_field.max_length`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,22 +22,27 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.cleaned_data["count_length_in"] | P1: khác 'chars' (vd 'words') → trả về ngay; P2: 'chars' → kiểm tra các trường | — |
-| Self.instance.fields (key & config) | P1: rỗng; P2: khóa ngoài CONFIGURABLE_LENGTH_FIELDS → bỏ qua; P3: khóa trong CONFIGURABLE_LENGTH_FIELDS với model_field.max_length=None → bỏ qua; P4: khóa trong CONFIGURABLE_LENGTH_FIELDS với length <= max_length → hợp lệ | P5: khóa trong CONFIGURABLE_LENGTH_FIELDS với min_length > max_length hoặc max_length > model_field.max_length → ValidationError |
+| Đơn vị đếm độ dài (count_length_in) | P1: khác 'chars' (vd 'words') → trả về ngay; P2: 'chars' → kiểm tra các trường | — |
+| Số trường trong self.instance.fields | P1: 0 trường (rỗng); P2: từ 1 trường trở lên | — |
+| Tên khóa trường cấu hình (field_key) | P1: ngoài CONFIGURABLE_LENGTH_FIELDS → bỏ qua; P2: thuộc CONFIGURABLE_LENGTH_FIELDS | — |
+| Giới hạn DB của trường (model_field.max_length) | P1: không giới hạn (None hoặc 0) → bỏ qua; P2: có giới hạn dương (vd 200) | — |
+| Giới hạn max_length cấu hình | P1: None hoặc <= model_field.max_length | P2: > model_field.max_length → ném ValidationError |
+| Giới hạn min_length cấu hình | P1: None hoặc <= model_field.max_length | P2: > model_field.max_length → ném ValidationError |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (13 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-063-BB-01` | Phân hoạch | count_length_in: P1 | instance.fields={'title': {'max_length': 500}} | cleaned_data={'count_length_in': 'words'} | Trả về 'words' (không lỗi) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-02` | Phân hoạch | count_length_in: P2; fields: P1 | instance.fields={} | cleaned_data={'count_length_in': 'chars'} | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-03` | Phân hoạch | count_length_in: P2; fields: P2 | instance.fields={'unknown_field': {'max_length': 9999}} | cleaned_data={'count_length_in': 'chars'} | Bỏ qua khóa ngoài danh sách, trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-04` | Phân hoạch | count_length_in: P2; fields: P3 | get_length_field('abstract').max_length=None; fields={'abstract': {'max_length': 5000}} | cleaned_data={'count_length_in': 'chars'} | Bỏ qua trường không có max_length, trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-05` | Phân hoạch | count_length_in: P2; fields: P4 | get_length_field('title').max_length=200; fields={'title': {'min_length': 10, 'max_length': 150}} | cleaned_data={'count_length_in': 'chars'} | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-06` | Phân hoạch | count_length_in: P2; fields: P5 (max_length vượt) | get_length_field('title').max_length=200; fields={'title': {'min_length': 10, 'max_length': 250}} | cleaned_data={'count_length_in': 'chars'} | Ném forms.ValidationError chứa 250 và 200 | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-07` | Phân hoạch | count_length_in: P2; fields: P5 (min_length vượt, max_length=None) | get_length_field('title').max_length=200; fields={'title': {'min_length': 220, 'max_length': None}} | cleaned_data={'count_length_in': 'chars'} | Ném forms.ValidationError chứa 220 và 200 | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-08` | Cận biên | max_length - 1 = 199 (hợp lệ) | get_length_field('title').max_length=200 | fields={'title': {'max_length': 199}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-09` | Biên | max_length = 200 (đúng bằng giới hạn, hợp lệ) | get_length_field('title').max_length=200 | fields={'title': {'max_length': 200}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-10` | Cận biên | max_length + 1 = 201 (vượt giới hạn 1 đơn vị) | get_length_field('title').max_length=200 | fields={'title': {'max_length': 201}}, count_length_in='chars' | Ném forms.ValidationError | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-11` | Biên | min_length = 200 (đúng bằng giới hạn, hợp lệ) | get_length_field('title').max_length=200 | fields={'title': {'min_length': 200, 'max_length': None}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-063-BB-12` | Cận biên | min_length = 201 (vượt giới hạn 1 đơn vị) | get_length_field('title').max_length=200 | fields={'title': {'min_length': 201, 'max_length': None}}, count_length_in='chars' | Ném forms.ValidationError | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-02` | Biên | Số trường trong self.instance.fields = 0 (P1) | instance.fields={} | cleaned_data={'count_length_in': 'chars'} | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-03` | Phân hoạch | count_length_in: P2; field_key: P1 | instance.fields={'unknown_field': {'max_length': 9999}} | cleaned_data={'count_length_in': 'chars'} | Bỏ qua khóa ngoài danh sách, trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-04` | Phân hoạch | count_length_in: P2; model_field.max_length: P1 | get_length_field('abstract').max_length=None; fields={'abstract': {'max_length': 5000}} | cleaned_data={'count_length_in': 'chars'} | Bỏ qua trường không có max_length, trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-05` | Cận biên | Số trường trong self.instance.fields = 1; max_length & min_length: P1 | get_length_field('title').max_length=200; fields={'title': {'min_length': 10, 'max_length': 150}} | cleaned_data={'count_length_in': 'chars'} | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-06` | Phân hoạch | max_length cấu hình: P2 (vượt giới hạn DB) | get_length_field('title').max_length=200; fields={'title': {'min_length': 10, 'max_length': 250}} | cleaned_data={'count_length_in': 'chars'} | Ném forms.ValidationError chứa 250 và 200 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-07` | Phân hoạch | min_length cấu hình: P2 (vượt giới hạn DB) | get_length_field('title').max_length=200; fields={'title': {'min_length': 220, 'max_length': None}} | cleaned_data={'count_length_in': 'chars'} | Ném forms.ValidationError chứa 220 và 200 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-08` | Cận biên | Giới hạn max_length cấu hình = 199 (200 - 1) | get_length_field('title').max_length=200 | fields={'title': {'max_length': 199}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-09` | Biên | Giới hạn max_length cấu hình = 200 (đúng biên) | get_length_field('title').max_length=200 | fields={'title': {'max_length': 200}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-10` | Cận biên | Giới hạn max_length cấu hình = 201 (200 + 1) | get_length_field('title').max_length=200 | fields={'title': {'max_length': 201}}, count_length_in='chars' | Ném forms.ValidationError | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-11` | Biên | Giới hạn min_length cấu hình = 200 (đúng biên) | get_length_field('title').max_length=200 | fields={'title': {'min_length': 200, 'max_length': None}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-12` | Cận biên | Giới hạn min_length cấu hình = 201 (200 + 1) | get_length_field('title').max_length=200 | fields={'title': {'min_length': 201, 'max_length': None}}, count_length_in='chars' | Ném forms.ValidationError | Đúng như kết quả mong đợi | **Pass** |
+| `V2-063-BB-13` | Cận biên | Giới hạn min_length cấu hình = 199 (200 - 1) | get_length_field('title').max_length=200 | fields={'title': {'min_length': 199, 'max_length': None}}, count_length_in='chars' | Trả về 'chars' | Đúng như kết quả mong đợi | **Pass** |

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Columns | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số cột `len(columns)` = 0, 1; số cột thuộc `slot_columns` = 0, 1, 2 |
+| Số lượng cột hiển thị (columns) | Số lượng phần tử (bước nhảy 1) | 3 cột | 0 cột (rỗng, không thể < 0); 1 cột thuộc nhóm phòng và lịch; 2 cột thuộc nhóm phòng và lịch |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.event.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Sự kiện hiện tại (self.event).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Columns | P1: không chứa "tags", "resources" và không giao slot_columns; P2: chứa "tags"/"resources", không giao slot_columns; P3: giao slot_columns khác rỗng (không chứa "tags"/"resources"); P4: chứa cả "tags"/"resources" và giao slot_columns | không có phân hoạch lỗi kiểu với đầu vào là set[str] |
-| Self.event | P1: event khác None (truthy); P2: event = None (falsy) | không có phân hoạch không hợp lệ |
+| Tập cột hiển thị (columns) | P1: chỉ gồm cột thường (không chứa tags hay resources và không thuộc nhóm phòng hay lịch); P2: chứa tags hoặc resources (không có cột phòng hay lịch); P3: có ít nhất 1 cột phòng hay lịch (không chứa tags hay resources); P4: chứa cả tags hoặc resources và cột phòng hay lịch | Không có |
+| Sự kiện hiện tại (self.event) | P1: có sự kiện; P2: không có sự kiện (None) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

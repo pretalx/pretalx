@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.choices | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử `self.choices`: 0, 1, 2 |
-| Value | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số phần tử `value`: 0, 1, 2 |
+| Danh sách lựa chọn ngôn ngữ (self.choices) | Số lượng phần tử (bước nhảy 1) | 3 lựa chọn | 0 (biên, không thể < 0), 1, 2 (cận biên) |
+| Danh sách giá trị đang chọn (value) | Số lượng phần tử (bước nhảy 1) | 2 giá trị | 0 (biên, không thể < 0), 1, 2 (cận biên) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Attrs.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Tên trường HTML (name), Thuộc tính HTML bổ sung (attrs).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,11 +21,12 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.choices | P1: rỗng []; P2: chỉ gồm ngôn ngữ official=True; P3: chỉ gồm ngôn ngữ official=False/không có khóa 'official'; P4: gồm cả official=True và official=False | P5: chứa mã ngôn ngữ không có trong settings.LANGUAGES_INFORMATION → KeyError |
-| Value | P1: chứa str(option_value) → selected=True; P2: không chứa str(option_value) (hoặc rỗng) → selected=False | — |
-| Attrs | P1: None; P2: dict thuộc tính HTML truyền vào create_option | — |
+| Danh sách lựa chọn ngôn ngữ (self.choices) | P1: rỗng []; P2: chỉ gồm ngôn ngữ chính thức (official=True); P3: chỉ gồm ngôn ngữ cộng đồng (official=False hoặc thiếu khóa); P4: gồm cả chính thức và cộng đồng | P5: chứa mã ngôn ngữ không có trong settings.LANGUAGES_INFORMATION (ném KeyError) |
+| Tên trường HTML (name) | P1: chuỗi tên trường hợp lệ (ví dụ 'locale') | — |
+| Danh sách giá trị đang chọn (value) | P1: chứa str(option_value); P2: không chứa str(option_value) hoặc rỗng | — |
+| Thuộc tính HTML bổ sung (attrs) | P1: None; P2: dict thuộc tính HTML truyền vào create_option | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -39,3 +40,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-118-BB-08` | Cận biên | số phần tử self.choices: 2 (vòng lặp 2 lần) | en, de đều official | choices=[('en', 'English'), ('de', 'German')], value=['en', 'de'] | 1 nhóm official chứa 2 option (index=0, 1), cả hai selected=True | Đúng như kết quả mong đợi | **Pass** |
 | `V2-118-BB-09` | Biên | số phần tử value: 0 (min) | en, vi hợp lệ | choices=[('en', 'English'), ('vi', 'Vietnamese')], value=[] | Không có option nào selected=True | Đúng như kết quả mong đợi | **Pass** |
 | `V2-118-BB-10` | Cận biên | số phần tử value: 1 (min+1) | en, vi hợp lệ | choices=[('en', 'English'), ('vi', 'Vietnamese')], value=['en'] | Chỉ option 'en' có selected=True, 'vi' có selected=False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-118-BB-11` | Cận biên | số phần tử value: 2 | en, vi hợp lệ | choices=[('en', 'English'), ('vi', 'Vietnamese')], value=['en', 'vi'] | Cả option 'en' và 'vi' đều có selected=True | Đúng như kết quả mong đợi | **Pass** |

@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): reply_to (tham số)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): event, mail_settings['smtp_use_custom'] / mail_from, mail_settings['reply_to'], event.email
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): event, smtp_use_custom, mail_settings['mail_from'], mail_settings['reply_to'], event.email
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -100,3 +100,6 @@ def test_U078_BB_07(mailers):
 
 def test_U078_BB_08(mailers):
     assert resolve_envelope(make_event(), "a@x.org,,b@y.org")[1] == ["a@x.org", "b@y.org"]
+
+def test_U078_BB_09(mailers):
+    assert resolve_envelope(None, ["a@x.org"])[1] == ["a@x.org"]

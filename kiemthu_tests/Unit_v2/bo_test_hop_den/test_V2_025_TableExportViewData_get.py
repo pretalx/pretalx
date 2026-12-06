@@ -1,8 +1,8 @@
 """V2-025 (TableExportViewData.get) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): filterset & table_filter, table_export.ordering, `filterset` & `table_filter`
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Quyền xuất (can_export), list_url (table_class.get_list_url), query sau tổng hợp, Quyền xuất (`can_export`), `list_url` (`table_class.get_list_url`), `query` sau tổng hợp
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): filterset.filters, table_export.ordering
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): can_export, list_url, table_filter, table_export.filters
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

@@ -6,36 +6,36 @@
 
 ## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
+Hàm chỉ có các biến trạng thái rời rạc (có slot / `None` và ký tự lấp đầy), không có biến mang biên số.
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Any(start/end) | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | số cờ True: 1, 2, 3, 4 |
-
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Run1 & (start2 or end2), Run2 & (start1 or end1), Run1 or run2 (không start/end), Không gì cả.
+| Không có biến mang biên số | — | — | Chỉ áp dụng phân hoạch ở Mục 2 |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
-Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xét biên ở Mục 1). Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
+Chia vùng cho **toàn bộ biến đầu vào**. Mỗi vùng hợp lệ xuất hiện ít nhất 1 lần; mỗi vùng không hợp lệ kiểm thử riêng lẻ với các biến khác ở mức bình thường.
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Run1 & (start2 or end2) | P1: True → '├' | — |
-| Run2 & (start1 or end1) | P1: True → '┤' | — |
-| Any(start/end) | P1: có ít nhất 1 start/end → get_separator(end2,start2,start1,end1) | — |
-| Run1 or run2 (không start/end) | P1: True → UD '│' | — |
-| Không gì cả | P1: fill_char ('-' hoặc ' ') | — |
+| Bài bắt đầu phòng trái (start1) | P1: có slot (khác None); P2: None | — |
+| Bài bắt đầu phòng phải (start2) | P1: có slot (khác None); P2: None | — |
+| Bài kết thúc phòng trái (end1) | P1: có slot (khác None); P2: None | — |
+| Bài kết thúc phòng phải (end2) | P1: có slot (khác None); P2: None | — |
+| Bài đang chạy phòng trái (run1) | P1: có slot (khác None); P2: None | — |
+| Bài đang chạy phòng phải (run2) | P1: có slot (khác None); P2: None | — |
+| Ký tự lấp đầy (fill_char) | P1: '-' (gạch ngang); P2: ' ' (khoảng trắng) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U101-BB-01` | Phân hoạch | run1 & (start2 or end2): P1 | - | start2=talk, run1=talk, các tham số khác None, fill_char='-' | Trả về ['├'] | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-02` | Phân hoạch | run2 & (start1 or end1): P1 | - | end1=talk, run2=talk, các tham số khác None, fill_char='-' | Trả về ['┤'] | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-03` | Phân hoạch | any(start/end): P1 | - | start2=talk, start1=talk, run1=run2=None, end1=end2=None, fill_char='-' | Trả về ['┬'] (get_separator(False,True,True,False)) | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-04` | Phân hoạch | run1 or run2 (không start/end): P1 | - | run1=talk, các tham số khác None, fill_char='-' | Trả về ['│'] | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-05` | Phân hoạch | không gì cả: P1 | - | tất cả None, fill_char=' ' | Trả về [' '] | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-06` | Biên | any(start/end): P1 (biên số cờ True=1) | - | start1=talk, các khác None | Trả về ['┐'] (get_separator(False,False,True,False)) | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-07` | Biên | any(start/end): P1 (biên số cờ True=4) | - | end2=start2=start1=end1=talk, run1=run2=None | Trả về ['┼'] (tổng cờ >=3) | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-08` | Cận biên | any(start/end): P1 (cận biên số cờ True=2) | - | end2=talk, end1=talk, các khác None | Trả về ['┴'] | Đúng như kết quả mong đợi | **Pass** |
-| `U101-BB-09` | Cận biên | any(start/end): P1 (cận biên số cờ True=3) | - | end2=start2=start1=talk, end1=None, run1=run2=None | Trả về ['┼'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-01` | Phân hoạch | run1: P1; start2: P1 (ưu tiên nhánh '├') | - | start2='t', run1='t', các tham số khác None, fill_char='-' | Trả về ['├'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-02` | Phân hoạch | run2: P1; end1: P1 (ưu tiên nhánh '┤') | - | end1='t', run2='t', các tham số khác None, fill_char='-' | Trả về ['┤'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-03` | Phân hoạch | start1: P1; start2: P1; run1 và run2: P2 | - | start1='t', start2='t', các tham số khác None, fill_char='-' | Trả về ['┬'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-04` | Phân hoạch | run1: P1; start1/start2/end1/end2: P2 | - | run1='t', các tham số khác None, fill_char='-' | Trả về ['│'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-05` | Phân hoạch | start1..run2: P2; fill_char: P2 | - | tất cả None, fill_char=' ' | Trả về [' '] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-06` | Phân hoạch | start1: P1; các tham số khác: P2 | - | start1='t', các tham số khác None, fill_char='-' | Trả về ['┐'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-07` | Phân hoạch | start1/start2/end1/end2: P1; run1/run2: P2 | - | start1='t', start2='t', end1='t', end2='t', run1=run2=None, fill_char='-' | Trả về ['┼'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-08` | Phân hoạch | end1: P1; end2: P1; các tham số khác: P2 | - | end1='t', end2='t', các tham số khác None, fill_char='-' | Trả về ['┴'] | Đúng như kết quả mong đợi | **Pass** |
+| `U101-BB-09` | Phân hoạch | start1/start2/end2: P1; end1/run1/run2: P2 | - | start1='t', start2='t', end2='t', end1=run1=run2=None, fill_char='-' | Trả về ['┼'] | Đúng như kết quả mong đợi | **Pass** |

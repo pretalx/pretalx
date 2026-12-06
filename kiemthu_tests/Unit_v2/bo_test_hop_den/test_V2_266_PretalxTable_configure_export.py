@@ -91,15 +91,31 @@ def _make_table_bva(default_cols):
 
 def test_V2_266_BB_04():
     fake, calls = _make_table_bva(["code"])
-    PretalxTable.configure_export(fake, [], ordering=[])
+    PretalxTable.configure_export(fake, [], ordering=["-title", "state"])
     assert calls["set_columns"] == ["code"]
-    assert calls["applied"] is None
-    assert fake._ordering_applied is False
+    assert calls["applied"] == ["-title", "state"]
+    assert fake._order_by == OrderByTuple(["-title", "state"])
+    assert fake._ordering_applied is True
 
 def test_V2_266_BB_05():
     fake, calls = _make_table_bva(["code"])
-    PretalxTable.configure_export(fake, ["title"], ordering=["title"])
+    PretalxTable.configure_export(fake, ["title"], ordering=["-title", "state"])
     assert calls["set_columns"] == ["title"]
+    assert calls["applied"] == ["-title", "state"]
+    assert fake._order_by == OrderByTuple(["-title", "state"])
+    assert fake._ordering_applied is True
+
+def test_V2_266_BB_06():
+    fake, calls = _make_table_bva(["code"])
+    PretalxTable.configure_export(fake, ["title", "state"], ordering=[])
+    assert calls["set_columns"] == ["title", "state"]
+    assert calls["applied"] is None
+    assert fake._ordering_applied is False
+
+def test_V2_266_BB_07():
+    fake, calls = _make_table_bva(["code"])
+    PretalxTable.configure_export(fake, ["title", "state"], ordering=["title"])
+    assert calls["set_columns"] == ["title", "state"]
     assert calls["applied"] == ["title"]
     assert fake._order_by == OrderByTuple(["title"])
     assert fake._ordering_applied is True

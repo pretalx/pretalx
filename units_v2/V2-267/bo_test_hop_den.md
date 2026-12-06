@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Value | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(value)` khi là `list`/`tuple`: 0 (biên dưới), 1 (cận biên dưới), 2 (có dấu `", "`) |
+| Số phần tử của giá trị danh sách (value) | Số lượng phần tử (bước nhảy 1) | 3 phần tử | 0 (biên dưới, không thể < 0), 1 (cận biên dưới, không có dấu phẩy), 2 (cận biên có dấu ", ") |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Choices.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Bảng ánh xạ lựa chọn (choices).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Choices | P1: dict có khóa khớp với giá trị đầu vào; P2: dict rỗng hoặc không có khóa khớp → giữ nguyên giá trị gốc | không có |
-| Value | P1: list hoặc tuple gồm các phần tử có/không khớp choices → chuỗi nối bởi ", "; P2: giá trị đơn khớp choices → nhãn tương ứng; P3: giá trị đơn không khớp choices → chính value | không có |
+| Bảng ánh xạ lựa chọn (choices) | P1: Từ điển có khóa khớp với giá trị đầu vào; P2: Từ điển rỗng hoặc không có khóa khớp (giữ nguyên giá trị gốc) | không có |
+| Giá trị cần chuyển đổi (value) | P1: Danh sách (list) hoặc bộ (tuple) các giá trị; P2: Giá trị đơn có trong bảng ánh xạ; P3: Giá trị đơn không có trong bảng ánh xạ (hoặc None) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 
@@ -32,6 +32,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-267-BB-03` | Phân hoạch | choices: P1; value: P2 | choices={"open": "Open"} | resolve_choices(choices, "open") | "Open" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-267-BB-04` | Phân hoạch | choices: P2; value: P3 | choices={"open": "Open"} | resolve_choices(choices, "closed") | "closed" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-267-BB-05` | Phân hoạch | choices: P2; value: P3 (None) | choices={} | resolve_choices(choices, None) | None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-267-BB-06` | Biên | len(value) = 0 (list rỗng) | choices={"a": "A"} | resolve_choices(choices, []) | "" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-267-BB-06` | Biên | len(value) = 0 (biên dưới, không thể < 0) | choices={"a": "A"} | resolve_choices(choices, []) | "" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-267-BB-07` | Cận biên | len(value) = 1 (1 phần tử, không có dấu phẩy) | choices={"a": "A"} | resolve_choices(choices, ["a"]) | "A" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-267-BB-08` | Cận biên | len(value) = 2 (2 phần tử, có dấu ", ") | choices={"a": "A", "b": "B"} | resolve_choices(choices, ["a", "b"]) | "A, B" | Đúng như kết quả mong đợi | **Pass** |

@@ -1,11 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Value,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `list` availability (0, 1, 2); độ dài chuỗi rỗng `""""` (0)"
+Số khoảng thời gian rảnh (value dạng danh sách),Số lượng phần tử (bước nhảy 1),2 khoảng,"Mốc rỗng 0: 0, 1 (không thể < 0)"
+Độ dài chuỗi đầu vào (value dạng chuỗi),Độ dài chuỗi (bước nhảy 1 ký tự),"48 ký tự ('{""availabilities"": [{""start"": ""s1"", ""end"": ""e1""}]}')","Mốc rỗng 0 ký tự: 0 (""""), 1 (""a"") (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Value,"P1: list hợp lệ (tự bọc thành {""availabilities"": value} rồi json.dumps); P2: dict hợp lệ (chuyển qua json.dumps); P3: str JSON hợp lệ; P4: rỗng (""""/None) khi required=False → []","P5: danh sách rỗng khi required=True → ValidationError(code=""required_availability""); P6: dữ liệu không hợp lệ làm _validate_availability ném ValidationError"
-Self.required,P1: False; P2: True,—
+Giá trị đầu vào (value),"P1: Danh sách hợp lệ (tự bọc thành {""availabilities"": value}); P2: Dict hợp lệ; P3: Chuỗi JSON hợp lệ; P4: Chuỗi rỗng """" hoặc None khi required=False → []","P5: Danh sách rỗng khi required=True → ValidationError(code=""required_availability""); P6: Dữ liệu sai định dạng làm _validate_availability hoặc JSON parse báo lỗi"
+Trường bắt buộc (self.required),P1: Tắt (False); P2: Bật (True),—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -15,8 +16,9 @@ V2-049-BB-03,Phân hoạch,value: P3; required: P1,event.id=5,"value='{""availab
 V2-049-BB-04,Phân hoạch,value: P4; required: P1,required=False,"value=""""",Trả về [],Đúng như kết quả mong đợi,Pass
 V2-049-BB-05,Phân hoạch,value: P5; required: P2,required=True,value=[],"Ném ValidationError với code=""required_availability""",Đúng như kết quả mong đợi,Pass
 V2-049-BB-06,Phân hoạch,value: P6; required: P1,"_validate_availability ném ValidationError(""bad"")","value=[{""bad"": 1}]","Ném ValidationError(""bad"")",Đúng như kết quả mong đợi,Pass
-V2-049-BB-07,Biên,"value là list độ dài 0 ([]), required=False",required=False,value=[],Trả về [] (vòng lặp 0 lần),Đúng như kết quả mong đợi,Pass
-V2-049-BB-08,Biên,"value là list độ dài 0 ([]), required=True",required=True,value=[],"Ném ValidationError (code=""required_availability"")",Đúng như kết quả mong đợi,Pass
-V2-049-BB-09,Cận biên,value là list độ dài 1,required=True,"value=[{""start"": ""s1"", ""end"": ""e1""}]",Trả về 1 Availability,Đúng như kết quả mong đợi,Pass
-V2-049-BB-10,Cận biên,value là list độ dài 2,required=True,"value=[{""start"": ""s1"", ""end"": ""e1""}, {""start"": ""s2"", ""end"": ""e2""}]",Trả về 2 Availability,Đúng như kết quả mong đợi,Pass
-V2-049-BB-11,Biên,"value là chuỗi rỗng """" (độ dài 0), required=False",required=False,"value=""""",Trả về [],Đúng như kết quả mong đợi,Pass
+V2-049-BB-07,Biên,"value dạng danh sách: 0 phần tử ([]), required=False",required=False,value=[],Trả về [] (vòng lặp 0 lần),Đúng như kết quả mong đợi,Pass
+V2-049-BB-08,Biên,"value dạng danh sách: 0 phần tử ([]), required=True",required=True,value=[],"Ném ValidationError (code=""required_availability"")",Đúng như kết quả mong đợi,Pass
+V2-049-BB-09,Cận biên,value dạng danh sách: 1 phần tử,required=True,"value=[{""start"": ""s1"", ""end"": ""e1""}]",Trả về 1 Availability,Đúng như kết quả mong đợi,Pass
+V2-049-BB-10,Cận biên,value dạng danh sách: 2 phần tử,required=True,"value=[{""start"": ""s1"", ""end"": ""e1""}, {""start"": ""s2"", ""end"": ""e2""}]",Trả về 2 Availability,Đúng như kết quả mong đợi,Pass
+V2-049-BB-11,Biên,"độ dài chuỗi value: 0 ký tự (""""), required=False",required=False,"value=""""",Trả về [],Đúng như kết quả mong đợi,Pass
+V2-049-BB-12,Cận biên,"độ dài chuỗi value: 1 ký tự (""a""), required=False",required=False,"value=""a""",Chuỗi không rỗng đi qua _parse_availabilities_json → ném json.JSONDecodeError,Đúng như kết quả mong đợi,Pass

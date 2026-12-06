@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.submissions | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số lượng phần tử `len(self.submissions)`: 0 (biên 0 lần lặp), 1 (cận biên 1 lần lặp), 2 (cận biên nhiều lần lặp) |
+| Số bài nộp cần phân công (self.submissions) | Số lượng phần tử (bước nhảy 1) | 3 bài nộp | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.review_mapping["submission_to_assigned_reviewers"].
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Danh sách người đánh giá đã phân công (self.review_mapping).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.submissions | P1: rỗng ([]) → không tạo field nào; P2: không rỗng (≥ 1 submission) → tạo 1 MultipleChoiceField cho mỗi submission | không có |
-| Self.review_mapping["submission_to_assigned_reviewers"] | P1: có khóa submission.id → field.initial lấy danh sách đã phân công; P2: không có khóa submission.id → field.initial == [] | không có |
+| Số bài nộp cần phân công (self.submissions) | P1: rỗng (0 bài nộp và không tạo trường nhập); P2: từ 1 bài nộp trở lên (tạo 1 trường chọn cho mỗi bài) | không có |
+| Danh sách người đánh giá đã phân công (self.review_mapping) | P1: có khóa mã bài nộp (lấy danh sách phân công sẵn); P2: không có khóa mã bài nộp (mặc định rỗng) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

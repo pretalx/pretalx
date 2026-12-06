@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.choices, value
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): attrs
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): name, attrs
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -164,3 +164,17 @@ def test_V2_118_BB_10(monkeypatch):
     )
     assert groups[0][1][0]["selected"] is True
     assert groups[1][1][0]["selected"] is False
+
+def test_V2_118_BB_11(monkeypatch):
+    monkeypatch.setattr(
+        settings,
+        "LANGUAGES_INFORMATION",
+        {"en": {"official": True}, "vi": {"official": False}},
+    )
+    groups = LanguageWidgetMixin.optgroups(
+        _make_widget_bva([("en", "English"), ("vi", "Vietnamese")]),
+        "locale",
+        ["en", "vi"],
+    )
+    assert groups[0][1][0]["selected"] is True
+    assert groups[1][1][0]["selected"] is True

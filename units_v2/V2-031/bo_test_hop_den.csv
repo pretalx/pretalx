@@ -1,11 +1,11 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Value,float / Decimal (2 chữ số thập phân) (ε = 0.01),mức bình thường giữa vùng hợp lệ,"số phần tử của `list`/`tuple`/`set`: `0`, `1`"
+Số phần tử của tập hợp đầu vào (value),Số lượng phần tử (bước nhảy 1),3 phần tử,"0, 1 phần tử (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Value,"P1: LazyI18nString; P2: tập hợp (list/tuple/set); P3: dt.datetime; P4: dt.date / dt.time; P5: Decimal; P6: kiểu JSON nguyên thủy (None, bool, int, float, str, dict); P7: đối tượng kiểu khác",—
-Self.locale,P1: truthy (vd. 'en'); P2: falsy (None / ''),—
+Giá trị đầu vào (value),"P1: LazyI18nString; P2: tập hợp (list, tuple, set); P3: ngày giờ (datetime); P4: ngày hoặc giờ (date, time); P5: số thập phân (Decimal); P6: kiểu JSON cơ bản (None, bool, int, float, str, dict); P7: đối tượng kiểu khác",—
+Ngôn ngữ định dạng (self.locale),P1: có mã ngôn ngữ (vd 'en'); P2: rỗng hoặc None,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -15,7 +15,12 @@ V2-031-BB-03,Phân hoạch,value: P2 (tuple),self.locale = None,"(Decimal('1.50'
 V2-031-BB-04,Phân hoạch,value: P3 (dt.datetime),_localize_datetime trả về datetime đã localize,"dt.datetime(2026, 6, 1, 10, 30, 0, tzinfo=dt.UTC)",Chuỗi ISO từ _localize_datetime(value).isoformat(),Đúng như kết quả mong đợi,Pass
 V2-031-BB-05,Phân hoạch,"value: P4 (dt.date, dt.time)",—,"dt.date(2026, 6, 1) và dt.time(14, 5, 0)",'2026-06-01' và '14:05:00',Đúng như kết quả mong đợi,Pass
 V2-031-BB-06,Phân hoạch,value: P5 (Decimal),—,Decimal('12.34'),'12.34',Đúng như kết quả mong đợi,Pass
-V2-031-BB-07,Phân hoạch,value: P6 (nguyên thủy JSON),—,"None, True, 42, 3.14, 'abc', {'k': 1}",Trả về nguyên giá trị ban đầu,Đúng như kết quả mong đợi,Pass
+V2-031-BB-07a,Phân hoạch,value: P6 (None),—,None,Trả về None,Đúng như kết quả mong đợi,Pass
+V2-031-BB-07b,Phân hoạch,value: P6 (bool),—,True,Trả về True,Đúng như kết quả mong đợi,Pass
+V2-031-BB-07c,Phân hoạch,value: P6 (int),—,42,Trả về 42,Đúng như kết quả mong đợi,Pass
+V2-031-BB-07d,Phân hoạch,value: P6 (float),—,3.14,Trả về 3.14,Đúng như kết quả mong đợi,Pass
+V2-031-BB-07e,Phân hoạch,value: P6 (str),—,'abc',Trả về 'abc',Đúng như kết quả mong đợi,Pass
+V2-031-BB-07f,Phân hoạch,value: P6 (dict),—,"{'k': 1}","Trả về {'k': 1}",Đúng như kết quả mong đợi,Pass
 V2-031-BB-08,Phân hoạch,value: P7 (đối tượng tùy ý),class Obj: __str__ -> 'custom',Obj(),'custom',Đúng như kết quả mong đợi,Pass
 V2-031-BB-09,Biên,len(list) = 0 ([]),self.locale = None,[],[],Đúng như kết quả mong đợi,Pass
 V2-031-BB-10,Cận biên,len(list) = 1 ([Decimal('0.01')]),self.locale = None,[Decimal('0.01')],['0.01'],Đúng như kết quả mong đợi,Pass

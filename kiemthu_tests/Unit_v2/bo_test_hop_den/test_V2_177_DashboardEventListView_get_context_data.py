@@ -112,3 +112,9 @@ def test_V2_177_BB_09_near_boundary_two_current_events(monkeypatch):
     ctx = _run(monkeypatch, [e1, e2])
     assert ctx["current_orga_events"] == [e2, e1]
     assert ctx["past_orga_events"] == []
+
+def test_V2_177_BB_10_near_boundary_one_current_event(monkeypatch):
+    e1 = SimpleNamespace(date_to=date(2026, 6, 20))
+    ctx = _run(monkeypatch, [e1])
+    assert ctx["current_orga_events"] == [e1]
+    assert ctx["past_orga_events"] == []

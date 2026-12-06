@@ -10,8 +10,8 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Độ dài code | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | len: 0, 1, 5, 6, 7 |
-| Giá trị mỗi ký tự (chỉ số) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | 'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max) |
+| Độ dài code | Độ dài chuỗi (bước nhảy 1 ký tự) | 6 ký tự | 0, 1 (không thể < 0); 5, 6, 7 |
+| Giá trị mỗi ký tự (chỉ số) | Số nguyên (bước nhảy 1) | 16 (ký tự 'S') | 'A'=0 (min), 'B'=1, '6'=32, '0'=33 (max) |
 
 *Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Ký tự trong code.
 
@@ -21,11 +21,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Ký tự trong code | P1: thuộc charset 34 ký tự (A..Z trừ I,O + 3789 + 124560) | P2: ký tự ngoài charset (thường, 'I','O') |
-| Độ dài code | P1: 6 (chuẩn); P2: 0..5 | P3: >=7 (vượt int32) |
-| Giá trị mỗi ký tự (chỉ số) | P1: từ 'A'=0 đến '0'=33 | — |
+| Ký tự trong code | P1: thuộc bảng mã 34 ký tự (A..Z trừ I, O + 3, 7, 8, 9, 1, 2, 4, 5, 6, 0) | P2: ký tự ngoài bảng mã (chữ thường, 'I', 'O') |
+| Độ dài code | P1: 6 ký tự (chuẩn); P2: từ 0 đến 5 ký tự | P3: từ 7 ký tự trở lên (vượt giới hạn int32) |
+| Giá trị mỗi ký tự (chỉ số) | P1: từ 'A' (0) đến '0' (33) | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -40,3 +40,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U309-BB-09` | Cận biên | giá trị ký tự: max-1 | - | code='000006' | 1544804414 | Đúng như kết quả mong đợi | **Pass** |
 | `U309-BB-10` | Cận biên | độ dài: len=7 (P3) | - | code='0000000' | 34**7-1 = 52523350143 > 2**31-1 [NGHI LỖI: vượt giới hạn int32 Engelsystem] | XFAIL (NGHI LỖI: vượt giới hạn int32 Engelsystem) | **XFAIL** |
 | `U309-BB-11` | Cận biên | độ dài: len=5 (P2) | - | code='BAAAA' | 34**4 = 1336336 | Đúng như kết quả mong đợi | **Pass** |
+| `U309-BB-12` | Cận biên | độ dài: len=1 (0 + 1) | - | code='S' | 16 | Đúng như kết quả mong đợi | **Pass** |

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.get_files() (stored_files) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số phần tử stored_files trong nhánh POST: 0 (biên), 1, 2 (cận biên) |
+| Danh sách tệp đã lưu (`self.get_files()`) | Số lượng phần tử (bước nhảy 1) | 3 tệp | `0` (biên rỗng, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) trong nhánh POST |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* From_storage, Self.request.method, Self.get_form_data().
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Nạp từ bộ nhớ tạm (`from_storage`), Phương thức yêu cầu (`self.request.method`), Dữ liệu biểu mẫu đã lưu (`self.get_form_data()`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| From_storage | P1: False; P2: True | — |
-| Self.request.method | P1: "GET"; P2: "POST" (khác "GET") | — |
-| Self.get_form_data() | P1: None / {} (rỗng); P2: dict có dữ liệu | — |
-| Self.get_files() (stored_files) | P1: None / {} (rỗng); P2: có phần tử chưa tồn tại trong FILES và chưa bị clear; P3: có phần tử trùng khóa trong FILES; P4: có phần tử bị _is_cleared(key)=True | — |
+| Nạp từ bộ nhớ tạm (`from_storage`) | P1: False; P2: True | — |
+| Phương thức yêu cầu (`self.request.method`) | P1: "GET"; P2: "POST" (khác "GET") | — |
+| Dữ liệu biểu mẫu đã lưu (`self.get_form_data()`) | P1: None / {} (rỗng); P2: dict có dữ liệu | — |
+| Danh sách tệp đã lưu (`self.get_files()`) | P1: None / {} (rỗng); P2: có phần tử chưa tồn tại trong FILES và chưa bị xóa; P3: có phần tử trùng khóa trong FILES; P4: có phần tử đã bị xóa (`_is_cleared(key)=True`) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 

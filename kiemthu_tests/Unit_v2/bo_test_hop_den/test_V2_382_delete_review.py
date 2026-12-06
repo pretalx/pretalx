@@ -1,8 +1,10 @@
 """V2-382 (delete_review) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): review.answers.all()
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): person
+  - Biến xét biên mạnh (OFAT):
+    * Danh sách câu trả lời của đánh giá (review.answers.all()): Số lượng phần tử (ε = 1), nom = 3 câu trả lời, biên = 0 (không thể < 0), 1, 2
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên):
+    * Người thực hiện xóa (person): nom = None
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

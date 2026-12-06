@@ -1,11 +1,11 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Filters,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số phần tử của `filters`: 0 (rỗng), 1 (1 phần tử), 2 (nhiều phần tử)"
+Số cặp lọc trong filters,Số lượng phần tử (bước nhảy 1),2 cặp lọc,"0 (rỗng, không thể < 0), 1 (1 cặp lọc), 2 (2 cặp lọc)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Filters,P1: dict rỗng {} → {}; P2: dict có phần tử ánh xạ thành công (cả new_param và new_values đều khác rỗng) → giữ lại; P3: dict có phần tử ánh xạ ra new_param falsy hoặc new_values rỗng → bị loại bỏ,Không có
-**maps,P1: các bảng ánh xạ chứa khóa khớp; P2: các bảng ánh xạ rỗng,Không có
+Bộ lọc đầu vào (filters),P1: từ điển rỗng {} → trả về {}; P2: từ điển có cặp ánh xạ thành công (cả khóa mới và danh sách giá trị mới đều khác rỗng) → giữ lại; P3: từ điển có cặp ánh xạ ra khóa rỗng hoặc danh sách giá trị rỗng → bỏ qua,Không có
+Bảng ánh xạ truyền vào (maps),P1: các bảng ánh xạ chứa khóa khớp để đổi ID; P2: các bảng ánh xạ rỗng (không khớp khóa),Không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

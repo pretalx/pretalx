@@ -10,7 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Dashboard_tile.send_robust responses | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | số lượng response: 0, 1, 2; độ dài list response: 0 (`[]`), 1 (`[t1]`) |
+| Số phản hồi plugin (dashboard_tile.send_robust) | Số lượng phần tử (bước nhảy 1) | 3 phản hồi | 0 (không thể < 0), 1, 2 |
+| Số tile trong phản hồi dạng danh sách | Số lượng phần tử (bước nhảy 1) | 2 tile | 0 (không thể < 0), 1 |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Sự kiện hiện tại (self.request.event), Kiểu dữ liệu mỗi phản hồi plugin.
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +21,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Dashboard_tile.send_robust responses | Theo điều kiện đầu vào hợp lệ | — |
+| Sự kiện hiện tại (self.request.event) | P1: Đối tượng sự kiện hiện tại truyền làm sender cho signal | — |
+| Số phản hồi plugin (dashboard_tile.send_robust) | P1: Không có phản hồi (0 phần tử); P2: Có từ 1 phản hồi trở lên | — |
+| Kiểu dữ liệu mỗi phản hồi plugin | P1: Dạng danh sách (list); P2: Không phải danh sách (vd dict); P3: Hỗn hợp cả dạng danh sách và không phải danh sách | — |
+| Số tile trong phản hồi dạng danh sách | P1: Danh sách rỗng (0 phần tử); P2: Danh sách có từ 1 phần tử trở lên | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

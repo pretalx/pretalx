@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.request.POST
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): super().is_valid(), self._resources_enabled, self.resource_formset.is_valid(), self.set_formset_files(formset), self._resources_required & _formset_has_resources, `self._resources_required` & `_formset_has_resources`
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): super().is_valid(), self._resources_enabled, self.resource_formset.is_valid(), self.set_formset_files, self._resources_required, self._formset_has_resources
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -176,3 +176,15 @@ def test_V2_140_BB_09_near_boundary_two_post_items(monkeypatch):
     step = _StubInfoStep_bva({"resource-0-desc": "slides", "other": "ignore"})
     assert step.is_valid() is True
     assert step.cfp_session["data"]["info__resources"] == {"resource-0-desc": "slides"}
+
+def test_V2_140_BB_10_formset_invalid_returns_false(monkeypatch):
+    monkeypatch.setattr(FormFlowStep, "is_valid", lambda self: True)
+    formset = _FakeFormset(valid=False)
+    step = _StubInfoStep(
+        resources_enabled=True,
+        resources_required=True,
+        has_resources=False,
+        formset=formset,
+    )
+    assert step.is_valid() is False
+    assert formset.non_form_errors() == []

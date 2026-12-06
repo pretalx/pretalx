@@ -1,8 +1,11 @@
 """V2-357 (SubmissionStats.raw_submission_timeline_data) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.submissions, Tập bản ghi ActivityLog khớp (số ngày khác nhau theo event.tz), Tập bản ghi `ActivityLog` khớp (số ngày khác nhau theo `event.tz`)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.request.event.tz
+  - Biến xét biên mạnh (OFAT):
+    * Danh sách bài nộp (self.submissions): Số lượng phần tử (ε = 1), nom = 3 bài nộp, biên = 0 (không thể < 0), 1
+    * Số ngày khác nhau của nhật ký (ActivityLog): Số lượng phần tử (ε = 1), nom = 3 ngày, biên = 0, 1, 2
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên):
+    * Múi giờ sự kiện (self.request.event.tz): nom = UTC
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -152,4 +155,24 @@ def test_V2_357_BVA_04(monkeypatch):
     assert res == [
         {"x": "2026-05-10", "y": 1},
         {"x": "2026-05-11", "y": 1},
+    ]
+
+def test_V2_357_BVA_05_zero_submissions_boundary(monkeypatch):
+    res = _run_with_logs(monkeypatch, logs=[], submissions=[])
+    assert res is None
+
+def test_V2_357_BVA_06_one_submission_near_boundary(monkeypatch):
+    logs = [
+        SimpleNamespace(timestamp=datetime(2026, 5, 1, 10, 0, 0, tzinfo=timezone.utc)),
+        SimpleNamespace(timestamp=datetime(2026, 5, 3, 10, 0, 0, tzinfo=timezone.utc)),
+    ]
+    res = _run_with_logs(
+        monkeypatch,
+        logs=logs,
+        submissions=[SimpleNamespace(id=1)],
+    )
+    assert res == [
+        {"x": "2026-05-01", "y": 1},
+        {"x": "2026-05-02", "y": 0},
+        {"x": "2026-05-03", "y": 1},
     ]

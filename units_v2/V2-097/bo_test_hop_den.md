@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Instance.tracks.all() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số lượng track: `0` (Biên), `1` (Cận biên), `2` (Cận biên) |
-| Instance.loại bài nộp.all() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số lượng loại bài: `0` (Biên), `1` (Cận biên), `2` (Cận biên) |
+| Danh sách chủ đề (`instance.tracks.all()`) | Số lượng phần tử (bước nhảy 1) | 3 chủ đề | `0` (biên rỗng, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) |
+| Danh sách loại bài nộp (`instance.submission_types.all()`) | Số lượng phần tử (bước nhảy 1) | 3 loại bài | `0` (biên rỗng, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Instance.valid_until, Tham số bổ sung["initial"].
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Thời hạn hiệu lực (`instance.valid_until`), Giá trị khởi tạo bổ sung (`kwargs["initial"]`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,10 +21,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Instance.tracks.all() | P1: rỗng ([]); P2: không rỗng (≥1 track) | — |
-| Instance.loại bài nộp.all() | P1: rỗng ([]); P2: không rỗng (≥1 loại bài) | — |
-| Instance.valid_until | P1: None (không ghi hạn); P2: đối tượng datetime (ghi hạn YYYY-MM-DD HH:MM) | — |
-| Tham số bổ sung["initial"] | P1: không truyền ({}); P2: truyền sẵn dict có khóa khác (giữ nguyên khóa cũ + thêm subject, text) | — |
+| Danh sách chủ đề (`instance.tracks.all()`) | P1: rỗng ([]); P2: không rỗng (≥1 chủ đề) | — |
+| Danh sách loại bài nộp (`instance.submission_types.all()`) | P1: rỗng ([]); P2: không rỗng (≥1 loại bài) | — |
+| Thời hạn hiệu lực (`instance.valid_until`) | P1: None (không ghi hạn); P2: đối tượng datetime (ghi hạn YYYY-MM-DD HH:MM) | — |
+| Giá trị khởi tạo bổ sung (`kwargs["initial"]`) | P1: không truyền ({}); P2: truyền sẵn dict có khóa khác (giữ nguyên khóa cũ + thêm subject, text) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

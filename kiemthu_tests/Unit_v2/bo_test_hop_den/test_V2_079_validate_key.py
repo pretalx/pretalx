@@ -29,7 +29,7 @@ def test_U187_BB_05():
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('key, value', [('padding', '9999px')], ids=['U187-BB-07'])
+@pytest.mark.parametrize('key, value', [('padding', '9999px'), ('padding', '999px')], ids=['U187-BB-07', 'U187-BB-09'])
 def test_validate_key_valid_bva(key, value):
     assert validate_key(key=key, style={key: value}) is None
 

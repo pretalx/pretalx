@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.pictures.all() | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số lượng phần tử vòng lặp: 0, 1, 2 |
+| Danh sách ảnh của người dùng (`self.pictures.all()`) | Số lượng phần tử (bước nhảy 1) | 3 ảnh | 0 ảnh (không thể < 0), 1 ảnh, 2 ảnh |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.pictures.all() | P1: danh sách rỗng (0 ảnh) → không xóa ảnh nào, gọi super().delete_files(); P2: danh sách có ≥ 1 ảnh → gọi delete() trên từng ảnh rồi gọi super().delete_files() | — |
+| Danh sách ảnh của người dùng (`self.pictures.all()`) | P1: danh sách rỗng (0 ảnh) → không xóa ảnh nào, gọi `super().delete_files()`; P2: danh sách có ≥ 1 ảnh → gọi `delete()` trên từng ảnh rồi gọi `super().delete_files()` | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
@@ -26,6 +26,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 |---|---|---|---|---|---|---|---|
 | `V2-371-BB-01` | Phân hoạch | self.pictures.all(): P1 | super().delete_files được stub trả về "done" | self.pictures.all() trả về [] | Không có ảnh nào bị xóa; gọi super().delete_files() và trả về "done" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-371-BB-02` | Phân hoạch | self.pictures.all(): P2 | super().delete_files được stub trả về "done" | self.pictures.all() trả về [pic1, pic2] | pic1.delete() và pic2.delete() đều được gọi 1 lần; gọi super().delete_files() và trả về "done" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-371-BB-03` | Biên | số ảnh = 0 (vòng lặp 0 lần) | super().delete_files được stub trả về True | self.pictures.all() == [] | Vòng lặp không chạy, trả về True | Đúng như kết quả mong đợi | **Pass** |
+| `V2-371-BB-03` | Biên | số ảnh = 0 (không thể < 0) | super().delete_files được stub trả về True | self.pictures.all() == [] | Vòng lặp không chạy, trả về True | Đúng như kết quả mong đợi | **Pass** |
 | `V2-371-BB-04` | Cận biên | số ảnh = 1 (vòng lặp 1 lần) | super().delete_files được stub trả về True | self.pictures.all() == [pic1] | pic1.delete() gọi 1 lần, trả về True | Đúng như kết quả mong đợi | **Pass** |
-| `V2-371-BB-05` | Cận biên | số ảnh = 2 (vòng lặp nhiều lần) | super().delete_files được stub trả về True | self.pictures.all() == [pic1, pic2] | pic1.delete() và pic2.delete() mỗi hàm gọi 1 lần, trả về True | Đúng như kết quả mong đợi | **Pass** |
+| `V2-371-BB-05` | Cận biên | số ảnh = 2 (vòng lặp 2 lần) | super().delete_files được stub trả về True | self.pictures.all() == [pic1, pic2] | pic1.delete() và pic2.delete() mỗi hàm gọi 1 lần, trả về True | Đúng như kết quả mong đợi | **Pass** |

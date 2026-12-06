@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.default_values | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử: `0` (biên), `1` và `2` (cận biên vòng lặp) |
+| Số cặp giá trị mặc định (self.default_values) | Số lượng phần tử (bước nhảy 1) | 3 cặp | 0 (không thể < 0, vòng lặp 0 lần), 1 (vòng lặp 1 lần), 2 (vòng lặp 2 lần) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Commit, Self.cleaned_data.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Cờ lưu cơ sở dữ liệu (commit), Dữ liệu đã làm sạch (self.cleaned_data), Tham số bổ sung (**kwargs).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Commit | P1: True; P2: False | không có |
-| Self.default_values | P1: dict rỗng {}; P2: dict có ≥ 1 cặp (key, value) | không có |
-| Self.cleaned_data | P1: chứa khóa "image"; P2: không chứa khóa "image" | không có |
+| Cờ lưu cơ sở dữ liệu (commit) | P1: True (lưu xuống cơ sở dữ liệu); P2: False (chưa lưu xuống cơ sở dữ liệu) | — |
+| Số cặp giá trị mặc định (self.default_values) | P1: Từ điển rỗng (0 cặp); P2: Từ điển có từ 1 cặp giá trị trở lên | — |
+| Dữ liệu đã làm sạch (self.cleaned_data) | P1: Có chứa khóa "image"; P2: Không chứa khóa "image" | — |
+| Tham số bổ sung (**kwargs) | P1: Không có hoặc có các tham số phụ truyền tiếp cho lớp cha | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.cfp_session["files"][self.identifier] | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số mục `len(saved_files)` = 0 (biên dưới), 1 (cận biên), 2 (cận biên) |
+| Danh sách tệp đã lưu theo bước (self.cfp_session["files"][self.identifier]) | Số lượng phần tử (bước nhảy 1) | 3 tệp | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.file_storage.open(tmp_name).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Khóa định danh bước (self.identifier), Hàm mở tệp tạm (self.file_storage.open).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.cfp_session["files"][self.identifier] | P1: không có khóa identifier hoặc {} → trả về None; P2: có ≥1 mục hợp lệ {field: {"tmp_name": ..., ...}} | P3: mục thiếu khóa "tmp_name" → KeyError |
-| Self.file_storage.open(tmp_name) | P1: mở thành công mọi file → trả về dict[str, UploadedFile]; P2: một phần file ném FileNotFoundError → trả về các file còn lại & dọn session; P3: mọi file ném FileNotFoundError → trả về None & dọn session thành {} | — |
+| Danh sách tệp đã lưu theo bước (self.cfp_session["files"][self.identifier]) | P1: không có khóa bước hoặc rỗng {} → trả về None; P2: có ≥1 mục hợp lệ {field: {"tmp_name": ..., ...}} | P3: mục thiếu khóa "tmp_name" → KeyError |
+| Khóa định danh bước (self.identifier) | P1: có mặt trong cfp_session["files"]; P2: chưa có mặt trong cfp_session["files"] | Không áp dụng |
+| Hàm mở tệp tạm (self.file_storage.open) | P1: mở thành công mọi file → trả về dict[str, UploadedFile]; P2: một phần file ném FileNotFoundError → trả về các file còn lại & dọn session; P3: mọi file ném FileNotFoundError → trả về None & dọn session thành {} | Không áp dụng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

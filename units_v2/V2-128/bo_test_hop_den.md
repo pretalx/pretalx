@@ -10,7 +10,8 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Data | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | `len(data)` = 0, 1, 2; số talk trong 1 ngày = 0, 1, 2 |
+| Số ngày trong lịch (data) | Số lượng phần tử (bước nhảy 1) | 3 ngày | 0, 1, 2 (không thể < 0) |
+| Số talk trong ngày (talks) | Số lượng phần tử (bước nhảy 1) | 3 talk | 0, 1, 2 (không thể < 0) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +19,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Data | P1: danh sách rỗng []; P2: có ngày nhưng không có talk nào (rooms=[] hoặc thiếu key talks/rỗng); P3: có ngày chứa talk có submission (có diễn giả); P4: có ngày chứa talk có submission không có diễn giả (display_speaker_names=''); P5: có ngày chứa talk không có submission (break/slot dùng description); P6: nhiều talk ở nhiều phòng chưa sắp xếp theo start | Không xét kiểu sai ngoài hợp đồng |
+| Danh sách ngày trong lịch (data) | P1: danh sách rỗng []; P2: có ngày nhưng không có talk nào (rooms=[] hoặc thiếu key talks/rỗng); P3: có ngày chứa talk có submission (có diễn giả); P4: có ngày chứa talk có submission không có diễn giả (display_speaker_names=''); P5: có ngày chứa talk không có submission (break/slot dùng description); P6: nhiều talk ở nhiều phòng chưa sắp xếp theo start | Không xét kiểu sai ngoài hợp đồng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 

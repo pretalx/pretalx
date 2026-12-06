@@ -1,8 +1,8 @@
 """V2-290 (remove_team_member) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): member.api_tokens (tập token hoạt động khớp bộ lọc), `member.api_tokens` (tập token hoạt động khớp `all_events=True` hoặc `limit_events__in=team.events`)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): team, member, actor, `team`, `member`, `actor`
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Số token API hoạt động khớp bộ lọc (member.api_tokens)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): team, member, actor
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

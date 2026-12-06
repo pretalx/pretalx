@@ -10,7 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self._previous (chuỗi bước trước) & is_applicable(request) | Trạng thái / đối tượng (không có biên số) | mức bình thường (xem điều kiện nền) | Độ sâu chuỗi _previous = 0, 1, 2 bước |
+| Độ dài chuỗi bước trước (self._previous) | Số lượng phần tử (bước nhảy 1) | 3 bước | 0, 1, 2 (không thể < 0) |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái khả dụng bước trước (is_applicable), Yêu cầu HTTP (request).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,16 +20,18 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self._previous (chuỗi bước trước) & is_applicable(request) | P1: không có _previous hoặc _previous=None; P2: _previous tồn tại và is_applicable(request)==True; P3: _previous tồn tại, is_applicable(request)==False, nhưng có bước trước nữa khả dụng; P4: _previous tồn tại, mọi bước trước đều có is_applicable(request)==False | Không áp dụng |
+| Bước trước (self._previous) | P1: không có thuộc tính hoặc bằng None; P2: có 1 bước trước; P3: có từ 2 bước trước trở lên | Không áp dụng |
+| Trạng thái khả dụng bước trước (is_applicable) | P1: bước kế trước khả dụng (True); P2: bước kế trước không khả dụng nhưng bước xa hơn khả dụng; P3: tất cả bước trước đều không khả dụng (False) | Không áp dụng |
+| Yêu cầu HTTP (request) | P1: đối tượng yêu cầu hợp lệ truyền vào bước trước | Không áp dụng |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-138-BB-01` | Phân hoạch | _previous: P1 (không có thuộc tính _previous) | step = BaseCfPStep(event) chưa gắn _previous | step.get_prev_applicable(request) | None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-138-BB-02` | Phân hoạch | _previous: P2 (is_applicable=True) | step._previous = prev1, prev1.is_applicable(request) -> True | step.get_prev_applicable(request) | Trả về prev1 | Đúng như kết quả mong đợi | **Pass** |
-| `V2-138-BB-03` | Phân hoạch | _previous: P3 (prev1 không khả dụng, prev2 khả dụng) | step._previous = prev1, prev1._previous = prev2, prev1.is_applicable=False, prev2.is_applicable=True | step.get_prev_applicable(request) | Trả về prev2 | Đúng như kết quả mong đợi | **Pass** |
-| `V2-138-BB-04` | Phân hoạch | _previous: P4 (tất cả bước trước không khả dụng) | step._previous = prev1, prev1._previous = prev2, cả prev1 và prev2 có is_applicable=False | step.get_prev_applicable(request) | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-138-BB-01` | Phân hoạch | _previous: P1 (không có thuộc tính _previous); request: P1 | step = BaseCfPStep(event) chưa gắn _previous | step.get_prev_applicable(request) | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-138-BB-02` | Phân hoạch | _previous: P2; is_applicable: P1 (True); request: P1 | step._previous = prev1, prev1.is_applicable(request) -> True | step.get_prev_applicable(request) | Trả về prev1 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-138-BB-03` | Phân hoạch | _previous: P3; is_applicable: P2 (prev1 False và prev2 True); request: P1 | step._previous = prev1, prev1._previous = prev2, prev1.is_applicable=False, prev2.is_applicable=True | step.get_prev_applicable(request) | Trả về prev2 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-138-BB-04` | Phân hoạch | _previous: P3; is_applicable: P3 (tất cả False); request: P1 | step._previous = prev1, prev1._previous = prev2, cả prev1 và prev2 có is_applicable=False | step.get_prev_applicable(request) | None | Đúng như kết quả mong đợi | **Pass** |
 | `V2-138-BB-05` | Biên | Độ sâu chuỗi _previous = 0 (_previous = None) | step._previous = None | step.get_prev_applicable(request) | None | Đúng như kết quả mong đợi | **Pass** |
 | `V2-138-BB-06` | Cận biên | Độ sâu chuỗi _previous = 1 (1 bước trước; khả dụng) | step._previous = s1, s1.is_applicable=True, s1._previous = None | step.get_prev_applicable(request) | Trả về s1 | Đúng như kết quả mong đợi | **Pass** |
 | `V2-138-BB-07` | Cận biên | Độ sâu chuỗi _previous = 2 (bước 1 không khả dụng; bước 2 khả dụng) | step._previous = s1 (False), s1._previous = s2 (True) | step.get_prev_applicable(request) | Trả về s2 | Đúng như kết quả mong đợi | **Pass** |

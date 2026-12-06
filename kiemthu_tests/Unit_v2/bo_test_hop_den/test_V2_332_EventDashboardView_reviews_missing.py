@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh: Không có biến mang biên số — chỉ phân hoạch tương đương yếu.
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.request.user & self.request.event (vai trò reviewer qua user_reviewer_teams_in_event), Tập bài chưa review của user trong event (khi P2)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.request.user, self.request.event, unreviewed_submissions_for_user
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

@@ -68,3 +68,11 @@ def test_V2_078_BB_11_boundary_three_leading_spaces():
 def test_V2_078_BB_12_near_boundary_four_leading_spaces():
     pp = markdown_engine().preprocessors["breakless_lists"]
     assert pp.run(["Intro", "    - a"]) == ["Intro", "    - a"]
+
+def test_V2_078_BB_13_near_boundary_one_leading_space():
+    pp = markdown_engine().preprocessors["breakless_lists"]
+    assert pp.run(["Intro", " - a"]) == ["Intro", "", " - a"]
+
+def test_V2_078_BB_14_near_boundary_two_leading_spaces():
+    pp = markdown_engine().preprocessors["breakless_lists"]
+    assert pp.run(["Intro", "  - a"]) == ["Intro", "", "  - a"]

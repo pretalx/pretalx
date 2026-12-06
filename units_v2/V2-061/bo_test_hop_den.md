@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.tham số bổ sung | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số khóa không phải pk/code trong kwargs: 0 ({}) và 1 ({'event': 'demo'}) |
+| Số tham số URL (self.kwargs) | Số lượng phần tử (bước nhảy 1) | 1 tham số | 0, 1 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.create_permission_required, Self._check_permission(create_perm), Self._check_permission(write_perm).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Quyền tạo mới yêu cầu (create_permission_required), Kết quả kiểm tra quyền tạo (_check_permission(create_perm)), Kết quả kiểm tra quyền ghi (_check_permission(write_perm)).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.tham số bổ sung | P1: khác rỗng và không chứa 'pk', 'code' → nhánh tạo mới; P2: chứa 'pk' hoặc 'code' → nhánh sửa/xem; P3: rỗng hoặc None → nhánh sửa/xem | — |
-| Self.create_permission_required | P1: chuỗi quyền khác rỗng; P2: None / chuỗi rỗng | — |
-| Self._check_permission(create_perm) | P1: True → 'create'; P2: False → Http404 | — |
-| Self._check_permission(write_perm) | P1: True → 'create' hoặc 'edit'; P2: False → 'view' | — |
+| Tham số URL (self.kwargs) | P1: khác rỗng và không chứa khóa 'pk' hay 'code' → nhánh tạo mới; P2: chứa khóa 'pk' hoặc 'code' → nhánh sửa hoặc xem; P3: rỗng hoặc None → nhánh sửa hoặc xem | — |
+| Quyền tạo mới yêu cầu (create_permission_required) | P1: chuỗi tên quyền khác rỗng; P2: None hoặc chuỗi rỗng | — |
+| Kết quả kiểm tra quyền tạo (_check_permission(create_perm)) | P1: True → 'create'; P2: False → ném Http404 | — |
+| Kết quả kiểm tra quyền ghi (_check_permission(write_perm)) | P1: True → 'create' hoặc 'edit'; P2: False → 'view' | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 
@@ -36,5 +36,5 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-061-BB-05` | Phân hoạch | self.kwargs: P2 (có 'pk'); check(write): P1 | write_permission_required='event.update', _check_permission('event.update')=True | kwargs={'event': 'demo', 'pk': 1} | Trả về 'edit' | Đúng như kết quả mong đợi | **Pass** |
 | `V2-061-BB-06` | Phân hoạch | self.kwargs: P2 (có 'code'); check(write): P2 | write_permission_required='event.update', _check_permission('event.update')=False | kwargs={'event': 'demo', 'code': 'ABC123'} | Trả về 'view' | Đúng như kết quả mong đợi | **Pass** |
 | `V2-061-BB-07` | Phân hoạch | self.kwargs: P3 (None); check(write): P1 | write_permission_required='event.update', _check_permission('event.update')=True | kwargs=None | Trả về 'edit' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-061-BB-08` | Biên | len(self.kwargs) == 0 (rỗng, falsy) | create_permission_required=None, write_permission_required='event.update', _check_permission('event.update')=True | kwargs={} | Trả về 'edit' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-061-BB-09` | Cận biên | len(self.kwargs) == 1 (khác rỗng, không chứa pk/code) | create_permission_required=None, write_permission_required='event.update', _check_permission('event.update')=True | kwargs={'event': 'demo'} | Trả về 'create' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-061-BB-08` | Biên | Số tham số URL = 0 ({}) | create_permission_required=None, write_permission_required='event.update', _check_permission('event.update')=True | kwargs={} | Trả về 'edit' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-061-BB-09` | Cận biên | Số tham số URL = 1 (không chứa pk hoặc code) | create_permission_required=None, write_permission_required='event.update', _check_permission('event.update')=True | kwargs={'event': 'demo'} | Trả về 'create' | Đúng như kết quả mong đợi | **Pass** |

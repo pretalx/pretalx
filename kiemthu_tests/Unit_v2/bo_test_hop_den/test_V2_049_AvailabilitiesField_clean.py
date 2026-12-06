@@ -103,3 +103,8 @@ def test_V2_049_BB_10_list_len_2(monkeypatch):
 def test_V2_049_BB_11_empty_str_len_0(monkeypatch):
     field = _make_field_bva(monkeypatch, required=False)
     assert field.clean("") == []
+
+def test_V2_049_BB_12_str_len_1_invalid_json(monkeypatch):
+    field = _make_field_bva(monkeypatch, required=False)
+    with pytest.raises(json.JSONDecodeError):
+        field.clean("a")

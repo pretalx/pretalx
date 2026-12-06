@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Choices | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | choices: 0 |
+| Số lựa chọn bảng xuất (self.export_table_choices) | Số lượng phần tử (bước nhảy 1) | 2 lựa chọn | 0 lựa chọn (rỗng, không thể < 0); 1 lựa chọn |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.export_table_class.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Lớp bảng xuất đã chọn (self.export_table_class).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.export_table_class | P1: có class -> None; P2: None -> TablePickerForm | — |
-| Choices | Theo điều kiện đầu vào hợp lệ | — |
+| Lớp bảng xuất đã chọn (self.export_table_class) | P1: đã chọn lớp bảng (khác None); P2: chưa chọn lớp bảng (None) | Không có |
+| Danh sách lựa chọn bảng xuất (self.export_table_choices) | P1: danh sách rỗng (0 lựa chọn); P2: danh sách có ít nhất 1 lựa chọn (>= 1 lựa chọn) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (4 ca)
 

@@ -127,3 +127,8 @@ def test_V2_110_BVA_05_status_400_not_redirected(monkeypatch):
     result, resp, _, calls = _run_with_status(monkeypatch, 400)
     assert result is resp
     assert calls == []
+
+def test_V2_110_BVA_06_status_398_redirected(monkeypatch):
+    result, _, marker, calls = _run_with_status(monkeypatch, 398)
+    assert result is marker
+    assert calls == ["/next"]

@@ -1,15 +1,15 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Options,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số option: 0, 1, 2"
+Số lựa chọn (options),Số lượng phần tử (bước nhảy 1),3 lựa chọn,"0, 1, 2 lựa chọn (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Question.variant,P1: number/string/text/url; P2: boolean; P3: date; P4: datetime; P5: file; P6: choices/multiple_choice,—
-Answer (text),P1: có giá trị; P2: None/'',P3: chuỗi ngày không hợp lệ (date/datetime)
-Boolean_answer,P1: True; P2: False; P3: None,—
-Datetime answer có tz,P1: aware; P2: naive (gán tz event),—
-Answer_file,P1: có; P2: không,—
-Options,P1: 0 option; P2: >=1,—
+Loại câu hỏi (question.variant),P1: number/string/text/url; P2: boolean; P3: date; P4: datetime; P5: file; P6: choices/multiple_choice,—
+Nội dung trả lời (answer),P1: có giá trị; P2: None hoặc chuỗi rỗng,P3: chuỗi ngày không hợp lệ (khi loại câu hỏi là date/datetime)
+Câu trả lời đúng/sai (boolean_answer),P1: True; P2: False; P3: None,—
+Múi giờ chuỗi ngày giờ,P1: có múi giờ (aware); P2: không có múi giờ (naive),—
+Tệp đính kèm (answer_file),P1: có tệp; P2: không có tệp,—
+Số lựa chọn (options),P1: 0 lựa chọn; P2: từ 1 lựa chọn trở lên,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

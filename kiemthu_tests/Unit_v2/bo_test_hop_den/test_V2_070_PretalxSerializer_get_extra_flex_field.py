@@ -1,8 +1,8 @@
 """V2-070 (PretalxSerializer.get_extra_flex_field) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): extra_field, self.extra_flex_field_config (nested value[1])
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self._extra_flex_field_serializers
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Số phần tử trong danh sách expand, Số khóa cấu hình bổ sung ngoài 'expand'
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Tên trường mở rộng (extra_field), Bộ nhớ đệm serializer (_extra_flex_field_serializers), Cấu hình con cho extra_field (value[1])
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

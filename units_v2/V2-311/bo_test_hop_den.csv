@@ -1,11 +1,11 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Đội reviewer của user trong event,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số team: 0, 1, 2"
+Số lượng nhóm đánh giá của người dùng (reviewer_teams),Số lượng phần tử (bước nhảy 1),2 nhóm,"0, 1, 2 (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Đội reviewer của user trong event,P1: không có team; P2: tất cả team force_hide_speaker_names=True; P3: có ít nhất 1 team không force_hide,—
-Event.active_review_phase,P1: None; P2: phase.can_see_speaker_names=True; P3: =False,—
+Số lượng nhóm đánh giá của người dùng (reviewer_teams),P1: không có nhóm nào (0 nhóm); P2: tất cả nhóm đều ép ẩn tên diễn giả; P3: có ít nhất 1 nhóm không ép ẩn tên,không có
+Giai đoạn đánh giá đang hoạt động (event.active_review_phase),P1: không có (None); P2: cho phép xem tên diễn giả; P3: không cho phép xem tên diễn giả,không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

@@ -114,3 +114,14 @@ def test_test_mail_success_bva(event, settings, mail_mocks, admins):
     msg = messages.success.call_args.args[1]
     assert msg == "Test email sent successfully to: " + ", ".join(admins)
     assert response.url == reverse("orga:admin.dashboard")
+
+@pytest.mark.django_db
+def test_U287_BB_08_boundary_zero_admins(event, settings, mail_mocks):
+    task, messages = mail_mocks
+    response = post(event, settings, [])
+    assert str(messages.error.call_args.args[1]).startswith(
+        "No administrator email addresses are configured."
+    )
+    assert response.status_code == 302
+    assert response.url == reverse("orga:admin.dashboard")
+    task.apply.assert_not_called()

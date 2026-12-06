@@ -1,8 +1,8 @@
 """V2-087 (ComposeMailBaseView.get_form_kwargs) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.form_class.base_fields & khóa khớp trong self.request.GET, `self.form_class.base_fields` & khóa khớp trong `self.request.GET`
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): "template" trong self.request.GET & kết quả MailTemplate, get_send_mail_exceptions(self.request), `"template"` trong `self.request.GET` & kết quả `MailTemplate`
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số trường trong self.form_class.base_fields
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): tham số "template" trong self.request.GET, kết quả MailTemplate, khóa khớp trong self.request.GET, get_send_mail_exceptions(self.request)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

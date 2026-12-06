@@ -10,7 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Result (render_failures = result.get("render_failures", 0)) | Ngày giờ (bước nhảy 1 giây) | mốc thời gian giữa khoảng hợp lệ | int bước ±1: 0 (biên không cảnh báo), 1 (cận biên 0+1 / biên số ít), 2 (cận biên 1+1 / biên số nhiều) |
+| Số email tạo thất bại (`result["render_failures"]`) | Số nguyên (bước nhảy 1) | 5 | 0 (không cảnh báo, không thể < 0); 1 (cảnh báo số ít); 2 (cảnh báo số nhiều) |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Yêu cầu HTTP (request).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Result (render_failures = result.get("render_failures", 0)) | P1: không có key "render_failures" hoặc bằng 0 (không có lỗi render); P2: render_failures == 1 (cảnh báo số ít); P3: render_failures >= 2 (cảnh báo số nhiều) | không có |
+| Yêu cầu HTTP (request) | P1: đối tượng yêu cầu HTTP hợp lệ | Không có |
+| Giá trị lỗi kết xuất trong kết quả (result) | P1: không có khóa hoặc bằng 0; P2: bằng 1 (cảnh báo số ít); P3: từ 2 trở lên (cảnh báo số nhiều) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

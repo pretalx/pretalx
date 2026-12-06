@@ -10,8 +10,8 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.start | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | `start == end`, `end = start - 1s`, `end = start + 1s` |
-| Self.end | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | `end == start`, `end = start - 1s`, `end = start + 1s` |
+| Thời điểm bắt đầu (`self.start`) | Ngày giờ (bước nhảy 1 giây) | `2026-06-01 12:00:00 UTC` | so với `self.end = 2026-06-05 12:00:00 UTC`: `2026-06-05 11:59:59 UTC` (`B - 1 giây`), `2026-06-05 12:00:00 UTC` (`B`), `2026-06-05 12:00:01 UTC` (`B + 1 giây`) |
+| Thời điểm kết thúc (`self.end`) | Ngày giờ (bước nhảy 1 giây) | `2026-06-05 12:00:00 UTC` | so với `self.start = 2026-06-01 12:00:00 UTC`: `2026-06-01 11:59:59 UTC` (`B - 1 giây`), `2026-06-01 12:00:00 UTC` (`B`), `2026-06-01 12:00:01 UTC` (`B + 1 giây`) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -19,18 +19,21 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.start | P1: None; P2: datetime với start <= end (hoặc end is None) | P3: datetime với start > end (khi end khác None) |
-| Self.end | P1: None; P2: datetime với end >= start (hoặc start is None) | P3: datetime với end < start (khi start khác None) |
+| Thời điểm bắt đầu (`self.start`) | P1: `None`; P2: ngày giờ với `start <= end` (hoặc `end is None`) | I1: ngày giờ với `start > end` (khi `end` khác `None`) |
+| Thời điểm kết thúc (`self.end`) | P1: `None`; P2: ngày giờ với `end >= start` (hoặc `start is None`) | I1: ngày giờ với `end < start` (khi `start` khác `None`) |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-389-BB-01` | Phân hoạch | start: P1; end: P1 | super().clean được stub | start=None, end=None | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-02` | Phân hoạch | start: P2; end: P1 | super().clean được stub | start=2026-06-01 12:00:00, end=None | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-03` | Phân hoạch | start: P1; end: P2 | super().clean được stub | start=None, end=2026-06-02 12:00:00 | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-04` | Phân hoạch | start: P2; end: P2 | super().clean được stub | start=2026-06-01 12:00:00, end=2026-06-05 12:00:00 | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-05` | Phân hoạch | start: P3; end: P3 | super().clean được stub | start=2026-06-05 12:00:00, end=2026-06-01 12:00:00 | ValidationError tại trường "end" với thông báo "The end of a phase has to be after its start." | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-06` | Biên | end == start (2026-06-01 12:00:00) | super().clean được stub | start=2026-06-01 12:00:00, end=2026-06-01 12:00:00 | Không lỗi, trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-07` | Cận biên | end = start - 1 giây (2026-06-01 11:59:59) | super().clean được stub | start=2026-06-01 12:00:00, end=2026-06-01 11:59:59 | ValidationError tại trường "end" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-389-BB-08` | Cận biên | end = start + 1 giây (2026-06-01 12:00:01) | super().clean được stub | start=2026-06-01 12:00:00, end=2026-06-01 12:00:01 | Không lỗi, trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-01` | Phân hoạch | self.start: P1; self.end: P1 | super().clean được stub | start=None, end=None | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-02` | Phân hoạch | self.start: P2; self.end: P1 | super().clean được stub | start=2026-06-01 12:00:00, end=None | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-03` | Phân hoạch | self.start: P1; self.end: P2 | super().clean được stub | start=None, end=2026-06-02 12:00:00 | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-04` | Phân hoạch | self.start: P2; self.end: P2 | super().clean được stub | start=2026-06-01 12:00:00, end=2026-06-05 12:00:00 | Không lỗi, trả về None, gọi super().clean() | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-05` | Phân hoạch | self.start: I1; self.end: I1 | super().clean được stub | start=2026-06-05 12:00:00, end=2026-06-01 12:00:00 | ValidationError tại trường "end" với thông báo "The end of a phase has to be after its start." | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-06` | Biên | self.end = B (2026-06-01 12:00:00 UTC) | super().clean được stub; self.start = 2026-06-01 12:00:00 UTC | start=2026-06-01 12:00:00, end=2026-06-01 12:00:00 | Không lỗi, trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-07` | Cận biên | self.end = B - 1 giây (2026-06-01 11:59:59 UTC) | super().clean được stub; self.start = 2026-06-01 12:00:00 UTC | start=2026-06-01 12:00:00, end=2026-06-01 11:59:59 | ValidationError tại trường "end" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-08` | Cận biên | self.end = B + 1 giây (2026-06-01 12:00:01 UTC) | super().clean được stub; self.start = 2026-06-01 12:00:00 UTC | start=2026-06-01 12:00:00, end=2026-06-01 12:00:01 | Không lỗi, trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-09` | Cận biên | self.start = B - 1 giây (2026-06-05 11:59:59 UTC) | super().clean được stub; self.end = 2026-06-05 12:00:00 UTC | start=2026-06-05 11:59:59, end=2026-06-05 12:00:00 | Không lỗi, trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-10` | Biên | self.start = B (2026-06-05 12:00:00 UTC) | super().clean được stub; self.end = 2026-06-05 12:00:00 UTC | start=2026-06-05 12:00:00, end=2026-06-05 12:00:00 | Không lỗi, trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-389-BB-11` | Cận biên | self.start = B + 1 giây (2026-06-05 12:00:01 UTC) | super().clean được stub; self.end = 2026-06-05 12:00:00 UTC | start=2026-06-05 12:00:01, end=2026-06-05 12:00:00 | ValidationError tại trường "end" | Đúng như kết quả mong đợi | **Pass** |

@@ -4,10 +4,12 @@ Không có biến mang biên số,—,—,Chỉ áp dụng phân hoạch ở M�
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Email so với team.members & team.invites,"P1: chưa là thành viên và chưa được mời → tạo TeamInvite, gọi send_team_invite(invite) và trả về invite",P2: đã tồn tại trong team.members (so khớp email__iexact) → ValidationError; P3: chưa là thành viên nhưng đã tồn tại trong team.invites (so khớp email__iexact) → ValidationError
+Danh sách thành viên nhóm (team.members),P1: chưa chứa địa chỉ email cần mời (so khớp không phân biệt hoa thường),P2: đã chứa địa chỉ email cần mời → ném ValidationError
+Danh sách lời mời nhóm (team.invites),P1: chưa chứa địa chỉ email cần mời (so khớp không phân biệt hoa thường),P2: đã chứa địa chỉ email cần mời → ném ValidationError
+Địa chỉ email người được mời (email),P1: chuỗi email hợp lệ dùng để đối chiếu không phân biệt hoa thường và tạo lời mời,Không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-V2-168-BB-01,Phân hoạch,email: P2,team.members có alice@example.com,"create_team_invite(team=team, email='ALICE@example.com')","Ném ValidationError('This user is already a member of the team.'), không gọi TeamInvite.objects.create và send_team_invite",Đúng như kết quả mong đợi,Pass
-V2-168-BB-02,Phân hoạch,email: P3,team.members không có bob@example.com; team.invites đã có bob@example.com,"create_team_invite(team=team, email='Bob@example.com')","Ném ValidationError('This user has already been invited to the team.'), không gọi TeamInvite.objects.create và send_team_invite",Đúng như kết quả mong đợi,Pass
-V2-168-BB-03,Phân hoạch,email: P1,team.members và team.invites đều không có new@example.com,"create_team_invite(team=team, email='new@example.com')","Tạo invite qua TeamInvite.objects.create(team=team, email='new@example.com'), gọi send_team_invite(invite) và trả về invite",Đúng như kết quả mong đợi,Pass
+V2-168-BB-01,Phân hoạch,team.members: P2; email: P1,team.members có alice@example.com,"create_team_invite(team=team, email='ALICE@example.com')","Ném ValidationError('This user is already a member of the team.'), không gọi TeamInvite.objects.create và send_team_invite",Đúng như kết quả mong đợi,Pass
+V2-168-BB-02,Phân hoạch,team.members: P1; team.invites: P2; email: P1,team.members không có bob@example.com; team.invites đã có bob@example.com,"create_team_invite(team=team, email='Bob@example.com')","Ném ValidationError('This user has already been invited to the team.'), không gọi TeamInvite.objects.create và send_team_invite",Đúng như kết quả mong đợi,Pass
+V2-168-BB-03,Phân hoạch,team.members: P1; team.invites: P1; email: P1,team.members và team.invites đều không có new@example.com,"create_team_invite(team=team, email='new@example.com')","Tạo invite qua TeamInvite.objects.create(team=team, email='new@example.com'), gọi send_team_invite(invite) và trả về invite",Đúng như kết quả mong đợi,Pass

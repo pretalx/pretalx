@@ -117,13 +117,14 @@ def test_V2_105_BB_06_empty_pot_raises_zero_division(settings, monkeypatch):
 def _entry_bva(msgid):
     return SimpleNamespace(msgid=msgid, msgctxt=None)
 
-def _setup(settings, monkeypatch, languages, mo_map, po_map):
+def _setup(settings, monkeypatch, languages, mo_map, po_map, pot_entries=None):
     settings.LOCALE_PATHS = [Path("/fake/locale")]
     settings.LANGUAGES_INFORMATION = languages
+    pot_data = [_entry_bva("a"), _entry_bva("b")] if pot_entries is None else pot_entries
 
     def fake_pofile(path_str):
         if path_str.endswith("django.pot"):
-            return [_entry_bva("a"), _entry_bva("b")]
+            return pot_data
         return SimpleNamespace(translated_entries=lambda: po_map[path_str])
 
     monkeypatch.setattr(mod.polib, "pofile", fake_pofile)
@@ -163,4 +164,24 @@ def test_V2_105_BVA_06_translated_two_of_two(settings, monkeypatch):
     mo = str(Path("/fake/locale/de/LC_MESSAGES/django.mo"))
     po = str(Path(mo).with_suffix(".po"))
     _setup(settings, monkeypatch, {"de": {}}, {"de": mo}, {po: [_entry_bva("a"), _entry_bva("b")]})
+    assert mod.get_language_scores() == {"de": 100}
+
+def test_V2_105_BVA_07_pot_zero_entries(settings, monkeypatch):
+    mo = str(Path("/fake/locale/de/LC_MESSAGES/django.mo"))
+    po = str(Path(mo).with_suffix(".po"))
+    _setup(settings, monkeypatch, {"de": {}}, {"de": mo}, {po: []}, pot_entries=[])
+    with pytest.raises(ZeroDivisionError):
+        mod.get_language_scores()
+
+def test_V2_105_BVA_08_pot_one_entry(settings, monkeypatch):
+    mo = str(Path("/fake/locale/de/LC_MESSAGES/django.mo"))
+    po = str(Path(mo).with_suffix(".po"))
+    _setup(
+        settings,
+        monkeypatch,
+        {"de": {}},
+        {"de": mo},
+        {po: [_entry_bva("a")]},
+        pot_entries=[_entry_bva("a")],
+    )
     assert mod.get_language_scores() == {"de": 100}

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.paginated_rows | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `len(self.paginated_rows)`: 0, 1, 2 |
+| Số dòng hiển thị trên trang (self.paginated_rows) | Số lượng phần tử (bước nhảy 1) | 5 dòng | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Record.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Bản ghi diễn giả (record).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Record | P1: đã có thuộc tính visible_submissions → trả về trực tiếp không prefetch; P2: chưa có thuộc tính visible_submissions và thuộc self.paginated_rows → gọi prefetch_related_objects rồi trả về | P3: chưa có visible_submissions và không nằm trong self.paginated_rows → AttributeError |
-| Self.paginated_rows | P1: danh sách có ≥ 1 dòng chứa record | P2: danh sách rỗng [] khi record chưa có visible_submissions → AttributeError |
+| Bản ghi diễn giả (record) | P1: đã có sẵn danh sách bài nộp hiển thị (trả về trực tiếp); P2: chưa có danh sách và nằm trong trang hiện tại (nạp trước rồi trả về) | P3: chưa có danh sách và không nằm trong trang hiện tại (ném AttributeError) |
+| Số dòng hiển thị trên trang (self.paginated_rows) | P1: có từ 1 dòng trở lên chứa bản ghi | P2: danh sách rỗng khi bản ghi chưa có danh sách (ném AttributeError) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

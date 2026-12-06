@@ -1,22 +1,25 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Date_from vs date_to,date (YYYY-MM-DD) (ε = 1 ngày),mức bình thường giữa vùng hợp lệ,"date_from = date_to-1 ngày, date_to, date_to+1 ngày"
+Ngày bắt đầu (self.date_from),Ngày (bước nhảy 1 ngày),2026-06-10,"2026-06-11 (biên - 1 ngày), 2026-06-12 (biên: bằng date_to = 2026-06-12), 2026-06-13 (biên + 1 ngày)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Slug,P1: chữ thường; P2: có chữ hoa (bị lowercase); P3: rỗng/None,P4: trùng slug event khác → ValidationError
-_state.adding,P1: True (exclude_event=None); P2: False (exclude self),—
-Date_from vs date_to,P1: date_from < date_to; P2: date_from == date_to; P3: một trong hai None,P4: date_from > date_to
-Locale vs locales,P1: locale ∈ locales; P2: locale hoặc locales rỗng,P3: locale ∉ locales
+Mã định danh sự kiện (self.slug),P1: chữ thường duy nhất; P2: có chữ hoa (được chuyển về chữ thường); P3: rỗng hoặc None,P4: trùng với sự kiện khác
+Cờ tạo mới (self._state.adding),P1: True (không loại trừ bản ghi nào); P2: False (loại trừ chính sự kiện đang sửa),—
+Ngày bắt đầu (self.date_from),P1: nhỏ hơn date_to; P2: bằng date_to; P3: rỗng (None),P4: lớn hơn date_to
+Ngày kết thúc (self.date_to),P1: ngày hợp lệ (>= date_from); P2: rỗng (None),P3: nhỏ hơn date_from
+Ngôn ngữ mặc định (self.locale),P1: nằm trong self.locales; P2: rỗng hoặc None,P3: không nằm trong self.locales (khi self.locales khác rỗng)
+Danh sách ngôn ngữ hoạt động (self.locales),P1: chứa self.locale; P2: rỗng,P3: khác rỗng nhưng không chứa self.locale
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U120-BB-01,Phân hoạch,slug: P2; _state.adding: P1; date_from vs date_to: P1; locale vs locales: P1,"event mới, slug 'myconf' chưa tồn tại","slug='MyConf', date 2026-06-10→2026-06-12, locale='en', locales=['en']",Không lỗi; event.slug == 'myconf',Đúng như kết quả mong đợi,Pass
-U120-BB-02,Phân hoạch,slug: P1; _state.adding: P2; date_from vs date_to: P2; locale vs locales: P2,event đã lưu với slug 'myconf',"gọi clean() trên chính event đó: slug='myconf', date_from=date_to=2026-06-12, locale='de', locales=[]",Không lỗi (tự loại trừ chính nó; locales rỗng nên bỏ qua kiểm tra locale),Đúng như kết quả mong đợi,Pass
-U120-BB-03,Phân hoạch,slug: P3; _state.adding: P1; date_from vs date_to: P3; locale vs locales: P1,event mới,"slug='', date_from=None, date_to=2026-06-12, locale='en', locales=['en']",Không lỗi (slug rỗng bỏ qua kiểm tra trùng; không so sánh ngày),Đúng như kết quả mong đợi,Pass
-U120-BB-04,Phân hoạch,slug: P4; _state.adding: P1; date_from vs date_to: P1; locale vs locales: P1,đã có event slug 'myconf',"event mới slug='MyConf', date 06-10→06-12, locale='en', locales=['en']","ValidationError {'slug': 'This short name is already taken, ...'}",Đúng như kết quả mong đợi,Pass
-U120-BB-05,Phân hoạch,slug: P1; _state.adding: P1; date_from vs date_to: P4; locale vs locales: P1,-,"slug='newconf', date_from=2026-06-13, date_to=2026-06-12, locale='en', locales=['en']",ValidationError {'date_from': phrases.orga.event_date_start_invalid},Đúng như kết quả mong đợi,Pass
-U120-BB-06,Phân hoạch,slug: P1; _state.adding: P1; date_from vs date_to: P1; locale vs locales: P3,-,"slug='newconf', date 06-10→06-12, locale='de', locales=['en','fr']",ValidationError {'locale': 'Your default language needs to be one of your active languages.'},Đúng như kết quả mong đợi,Pass
-U120-BB-07,Biên,date: date_from == date_to,-,date_from=date_to=2026-06-12,Không lỗi,Đúng như kết quả mong đợi,Pass
-U120-BB-08,Cận biên,date: date_from = date_to - 1 ngày,-,"date_from=2026-06-11, date_to=2026-06-12",Không lỗi,Đúng như kết quả mong đợi,Pass
-U120-BB-09,Cận biên,date: date_from = date_to + 1 ngày,-,"date_from=2026-06-13, date_to=2026-06-12",ValidationError {'date_from': phrases.orga.event_date_start_invalid},Đúng như kết quả mong đợi,Pass
+U120-BB-01,Phân hoạch,slug: P2; _state.adding: P1; date_from: P1; date_to: P1; locale: P1; locales: P1,"event mới, slug 'myconf' chưa tồn tại","slug='MyConf', date 2026-06-10→2026-06-12, locale='en', locales=['en']",Không lỗi; event.slug == 'myconf',Đúng như kết quả mong đợi,Pass
+U120-BB-02,Phân hoạch,slug: P1; _state.adding: P2; date_from: P2; date_to: P1; locale: P1; locales: P2,event đã lưu với slug 'myconf',"gọi clean() trên chính event đó: slug='myconf', date_from=date_to=2026-06-12, locale='de', locales=[]",Không lỗi (tự loại trừ chính nó; locales rỗng nên bỏ qua kiểm tra locale),Đúng như kết quả mong đợi,Pass
+U120-BB-03,Phân hoạch,slug: P3; _state.adding: P1; date_from: P3; date_to: P1; locale: P1; locales: P1,event mới,"slug='', date_from=None, date_to=2026-06-12, locale='en', locales=['en']",Không lỗi (slug rỗng bỏ qua kiểm tra trùng; không so sánh ngày),Đúng như kết quả mong đợi,Pass
+U120-BB-04,Phân hoạch,slug: P4; _state.adding: P1; date_from: P1; date_to: P1; locale: P1; locales: P1,đã có event slug 'myconf',"event mới slug='MyConf', date 06-10→06-12, locale='en', locales=['en']","ValidationError {'slug': 'This short name is already taken, ...'}",Đúng như kết quả mong đợi,Pass
+U120-BB-05,Phân hoạch,slug: P1; _state.adding: P1; date_from: P4; date_to: P3; locale: P1; locales: P1,-,"slug='newconf', date_from=2026-06-13, date_to=2026-06-12, locale='en', locales=['en']",ValidationError {'date_from': phrases.orga.event_date_start_invalid},Đúng như kết quả mong đợi,Pass
+U120-BB-06,Phân hoạch,slug: P1; _state.adding: P1; date_from: P1; date_to: P1; locale: P3; locales: P3,-,"slug='newconf', date 06-10→06-12, locale='de', locales=['en','fr']",ValidationError {'locale': 'Your default language needs to be one of your active languages.'},Đúng như kết quả mong đợi,Pass
+U120-BB-07,Biên,date_from = 2026-06-12 (bằng date_to),-,"date_from=2026-06-12, date_to=2026-06-12",Không lỗi,Đúng như kết quả mong đợi,Pass
+U120-BB-08,Cận biên,date_from = 2026-06-11 (date_to - 1 ngày),-,"date_from=2026-06-11, date_to=2026-06-12",Không lỗi,Đúng như kết quả mong đợi,Pass
+U120-BB-09,Cận biên,date_from = 2026-06-13 (date_to + 1 ngày),-,"date_from=2026-06-13, date_to=2026-06-12",ValidationError {'date_from': phrases.orga.event_date_start_invalid},Đúng như kết quả mong đợi,Pass
+U120-BB-10,Phân hoạch,slug: P1; _state.adding: P1; date_from: P1; date_to: P2; locale: P2; locales: P1,event mới,"slug='newconf', date_from=2026-06-10, date_to=None, locale='', locales=['en']",Không lỗi (date_to rỗng bỏ qua so sánh ngày; locale rỗng bỏ qua kiểm tra locale),Đúng như kết quả mong đợi,Pass

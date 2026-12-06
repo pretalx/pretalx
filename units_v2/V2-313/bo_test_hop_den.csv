@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Record.to_speakers.all(),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số lượng speaker: 0 (biên rỗng), 1 (cận biên), 2 (nhiều phần tử)"
-Record.to,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `len(record.to)`: 0 (`""""`), 1 (`""a""`)"
+Số lượng diễn giả nhận thư (record.to_speakers.all()),Số lượng phần tử (bước nhảy 1),2 diễn giả,"0, 1, 2 (không thể < 0)"
+Chuỗi địa chỉ người nhận bổ sung (record.to),Độ dài chuỗi (bước nhảy 1 ký tự),15 ký tự,"0, 1 (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Record.to_speakers.all(),P1: rỗng ([]); P2: không rỗng (≥ 1 speaker),không có
-Record.to,"P1: rỗng ("""", None) → không nối thêm; P2: chuỗi không rỗng → nối thêm vào cuối danh sách",không có
+Số lượng diễn giả nhận thư (record.to_speakers.all()),P1: rỗng (0 diễn giả); P2: từ 1 diễn giả trở lên,không có
+Chuỗi địa chỉ người nhận bổ sung (record.to),P1: rỗng hoặc None (không nối thêm); P2: chuỗi khác rỗng (nối thêm vào cuối danh sách),không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

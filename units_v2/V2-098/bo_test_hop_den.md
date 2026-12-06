@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.effective_signup_capacity | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `capacity = 0` và `capacity = 10` |
-| Self.confirmed_signup_count | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | với `capacity = 10`: `9` (`capacity-1`), `10` (`capacity`), `11` (`capacity+1`); với `capacity = 0`: `0`, `1` |
+| Sức chứa đăng ký tối đa (`self.effective_signup_capacity`) | Số nguyên (bước nhảy 1) | 10 | `0` (biên nhỏ nhất, không thể < 0), `1` (cận biên `0+1`) |
+| Số lượt đăng ký đã xác nhận (`self.confirmed_signup_count`) | Số nguyên (bước nhảy 1) | 5 | với `capacity = 10`: `9` (`capacity-1`), `10` (`=capacity`), `11` (`capacity+1`); với `capacity = 0`: `0` (không thể < 0), `1` (`0+1`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self._annotated_signup_status, Self.event.get_feature_flag("attendee_signup"), Self.requires_signup.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái tính sẵn (`self._annotated_signup_status`), Cờ tính năng đăng ký (`self.event.get_feature_flag("attendee_signup")`), Yêu cầu đăng ký (`self.requires_signup`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,13 +21,13 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self._annotated_signup_status | P1: có thuộc tính _annotated_signup_status (trả về trực tiếp, kể cả None); P2: không có thuộc tính | — |
-| Self.event.get_feature_flag("attendee_signup") | P1: True; P2: False → None | — |
-| Self.requires_signup | P1: True; P2: False → None | — |
-| Self.effective_signup_capacity | P1: None (không giới hạn → OPEN); P2: số nguyên >= 0 | — |
-| Self.confirmed_signup_count | P1: < capacity → OPEN; P2: >= capacity → FULL | — |
+| Trạng thái tính sẵn (`self._annotated_signup_status`) | P1: có thuộc tính _annotated_signup_status (trả về trực tiếp, kể cả None); P2: không có thuộc tính | — |
+| Cờ tính năng đăng ký (`self.event.get_feature_flag("attendee_signup")`) | P1: True; P2: False → None | — |
+| Yêu cầu đăng ký (`self.requires_signup`) | P1: True; P2: False → None | — |
+| Sức chứa đăng ký tối đa (`self.effective_signup_capacity`) | P1: None (không giới hạn → OPEN); P2: số nguyên >= 0 | — |
+| Số lượt đăng ký đã xác nhận (`self.confirmed_signup_count`) | P1: < capacity → OPEN; P2: >= capacity → FULL | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (13 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -43,3 +43,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-098-BB-10` | Cận biên | confirmed_signup_count == capacity + 1 (11, capacity=10, P2) | attendee_signup=True, requires_signup=True, effective_signup_capacity=10 | confirmed_signup_count=11 | SignupStatus.FULL | Đúng như kết quả mong đợi | **Pass** |
 | `V2-098-BB-11` | Biên | capacity == 0, confirmed_signup_count == 0 (biên 0, P2) | attendee_signup=True, requires_signup=True, effective_signup_capacity=0 | confirmed_signup_count=0 | SignupStatus.FULL | Đúng như kết quả mong đợi | **Pass** |
 | `V2-098-BB-12` | Cận biên | capacity == 0, confirmed_signup_count == 1 (0 + 1, P2) | attendee_signup=True, requires_signup=True, effective_signup_capacity=0 | confirmed_signup_count=1 | SignupStatus.FULL | Đúng như kết quả mong đợi | **Pass** |
+| `V2-098-BB-13` | Cận biên | capacity == 1 (0 + 1, P2), confirmed_signup_count == 0 | attendee_signup=True, requires_signup=True, effective_signup_capacity=1 | confirmed_signup_count=0 | SignupStatus.OPEN | Đúng như kết quả mong đợi | **Pass** |

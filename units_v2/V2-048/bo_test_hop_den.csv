@@ -1,21 +1,22 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Nodelist,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"độ dài `nodelist` (0, 1, 2); độ dài `node.child_nodelists` (0, 1, 2)"
+Số phần tử của danh sách nút (nodelist),Số lượng phần tử (bước nhảy 1),2 nút,"Mốc rỗng 0: 0, 1 (không thể < 0)"
+Số danh sách con của nút thường (child_nodelists),Số lượng phần tử (bước nhảy 1),2 thuộc tính,"Mốc rỗng 0: 0, 1 (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Nodelist,P1: rỗng []; P2: chứa SlotNode trực tiếp; P3: chứa ComponentNode (kể cả chứa SlotNode bên trong — phải bỏ qua); P4: chứa node thường có child_nodelists trỏ tới danh sách con chứa SlotNode; P5: chứa node thường có child_nodelists trỏ tới thuộc tính None/rỗng hoặc child_nodelists=[],—
+Danh sách nút đầu vào (nodelist),P1: Rỗng []; P2: Chứa SlotNode trực tiếp; P3: Chứa ComponentNode (kể cả có SlotNode bên trong — bỏ qua); P4: Chứa nút thường có child_nodelists trỏ tới danh sách con chứa SlotNode; P5: Chứa nút thường có child_nodelists rỗng hoặc trỏ tới thuộc tính None/rỗng,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-V2-048-BB-01,Phân hoạch,nodelist: P1,—,nodelist=[],:[ ],Đúng như kết quả mong đợi,Pass
+V2-048-BB-01,Phân hoạch,nodelist: P1,—,nodelist=[],[],Đúng như kết quả mong đợi,Pass
 V2-048-BB-02,Phân hoạch,nodelist: P2,s1 là SlotNode,nodelist=[s1],[s1],Đúng như kết quả mong đợi,Pass
 V2-048-BB-03,Phân hoạch,nodelist: P3,comp là ComponentNode có nodelist=[inner_slot],nodelist=[comp],[] (không duyệt vào ComponentNode),Đúng như kết quả mong đợi,Pass
-V2-048-BB-04,Phân hoạch,nodelist: P4,"wrapper là node thường có child_nodelists=(""nodelist_true"",) với nodelist_true=[s_nested]",nodelist=[wrapper],[s_nested],Đúng như kết quả mong đợi,Pass
-V2-048-BB-05,Phân hoạch,nodelist: P5,"wrapper là node thường có child_nodelists=(""missing"", ""empty"") với empty=[]",nodelist=[wrapper],[],Đúng như kết quả mong đợi,Pass
-V2-048-BB-06,Biên,nodelist độ dài 0 ([]),—,nodelist=[],:[ ],Đúng như kết quả mong đợi,Pass
-V2-048-BB-07,Cận biên,nodelist độ dài 1,s1 là SlotNode,nodelist=[s1],[s1],Đúng như kết quả mong đợi,Pass
-V2-048-BB-08,Cận biên,nodelist độ dài 2,"s1, s2 là SlotNode","nodelist=[s1, s2]","[s1, s2]",Đúng như kết quả mong đợi,Pass
-V2-048-BB-09,Biên,node.child_nodelists độ dài 0 (()),node thường có child_nodelists=(),nodelist=[node],[],Đúng như kết quả mong đợi,Pass
-V2-048-BB-10,Cận biên,node.child_nodelists độ dài 1,"node thường có child_nodelists=(""a"",), a=[s1]",nodelist=[node],[s1],Đúng như kết quả mong đợi,Pass
-V2-048-BB-11,Cận biên,node.child_nodelists độ dài 2,"node thường có child_nodelists=(""a"", ""b""), a=[s1], b=[s2]",nodelist=[node],"[s1, s2]",Đúng như kết quả mong đợi,Pass
+V2-048-BB-04,Phân hoạch,nodelist: P4,"wrapper là nút thường có child_nodelists=(""nodelist_true"",) với nodelist_true=[s_nested]",nodelist=[wrapper],[s_nested],Đúng như kết quả mong đợi,Pass
+V2-048-BB-05,Phân hoạch,nodelist: P5,"wrapper là nút thường có child_nodelists=(""missing"", ""empty"") với empty=[]",nodelist=[wrapper],[],Đúng như kết quả mong đợi,Pass
+V2-048-BB-06,Biên,nodelist: 0 nút ([]),—,nodelist=[],[],Đúng như kết quả mong đợi,Pass
+V2-048-BB-07,Cận biên,nodelist: 1 nút,s1 là SlotNode,nodelist=[s1],[s1],Đúng như kết quả mong đợi,Pass
+V2-048-BB-08,Cận biên,nodelist: 2 nút,"s1, s2 là SlotNode","nodelist=[s1, s2]","[s1, s2]",Đúng như kết quả mong đợi,Pass
+V2-048-BB-09,Biên,child_nodelists: 0 thuộc tính (()),nút thường có child_nodelists=(),nodelist=[node],[],Đúng như kết quả mong đợi,Pass
+V2-048-BB-10,Cận biên,child_nodelists: 1 thuộc tính,"nút thường có child_nodelists=(""a"",), a=[s1]",nodelist=[node],[s1],Đúng như kết quả mong đợi,Pass
+V2-048-BB-11,Cận biên,child_nodelists: 2 thuộc tính,"nút thường có child_nodelists=(""a"", ""b""), a=[s1], b=[s2]",nodelist=[node],"[s1, s2]",Đúng như kết quả mong đợi,Pass

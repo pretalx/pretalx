@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Value | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | ngày chuyển năm/năm nhuận (`YYYY-MM-DD`, bước `±1 ngày`): `2024-02-28`, `2024-02-29`, `2024-03-01`, `2024-12-31`, `2025-01-01` |
+| Giá trị ngày đầu vào (value) | Ngày (bước nhảy 1 ngày) | 2025-05-09 | Mốc ngày nhuận: 2024-02-28 (-1 ngày), 2024-02-29, 2024-03-01 (+1 ngày); mốc cuối năm: 2024-12-30 (-1 ngày), 2024-12-31, 2025-01-01 (+1 ngày) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,9 +18,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Value | P1: dt.date → định dạng "YYYY-MM-DD"; P2: dt.datetime → định dạng "YYYY-MM-DD"; P3: str → trả về nguyên chuỗi; P4: None hoặc "" (falsy) → trả về nguyên value; P5: kiểu khác (vd: int) → trả về nguyên value | không có |
+| Giá trị ngày đầu vào (value) | P1: đối tượng ngày (dt.date) → định dạng "YYYY-MM-DD"; P2: đối tượng ngày giờ (dt.datetime) → định dạng "YYYY-MM-DD"; P3: chuỗi → trả về nguyên chuỗi; P4: None hoặc chuỗi rỗng "" → trả về nguyên value; P5: kiểu khác (vd: số nguyên) → trả về nguyên value | không có |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -33,5 +33,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-244-BB-07` | Cận biên | value: 2024-02-28 (trước ngày nhuận -1 ngày) | Khởi tạo đối tượng self giả | format_value(dt.date(2024, 2, 28)) | "2024-02-28" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-244-BB-08` | Biên | value: 2024-02-29 (ngày nhuận cuối tháng 2) | Khởi tạo đối tượng self giả | format_value(dt.date(2024, 2, 29)) | "2024-02-29" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-244-BB-09` | Cận biên | value: 2024-03-01 (sau ngày nhuận +1 ngày) | Khởi tạo đối tượng self giả | format_value(dt.date(2024, 3, 1)) | "2024-03-01" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-244-BB-10` | Biên | value: 2024-12-31 (ngày cuối năm) | Khởi tạo đối tượng self giả | format_value(dt.date(2024, 12, 31)) | "2024-12-31" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-244-BB-11` | Cận biên | value: 2025-01-01 (ngày đầu năm +1 ngày) | Khởi tạo đối tượng self giả | format_value(dt.date(2025, 1, 1)) | "2025-01-01" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-244-BB-10` | Cận biên | value: 2024-12-30 (trước ngày cuối năm -1 ngày) | Khởi tạo đối tượng self giả | format_value(dt.date(2024, 12, 30)) | "2024-12-30" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-244-BB-11` | Biên | value: 2024-12-31 (ngày cuối năm) | Khởi tạo đối tượng self giả | format_value(dt.date(2024, 12, 31)) | "2024-12-31" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-244-BB-12` | Cận biên | value: 2025-01-01 (ngày đầu năm +1 ngày) | Khởi tạo đối tượng self giả | format_value(dt.date(2025, 1, 1)) | "2025-01-01" | Đúng như kết quả mong đợi | **Pass** |

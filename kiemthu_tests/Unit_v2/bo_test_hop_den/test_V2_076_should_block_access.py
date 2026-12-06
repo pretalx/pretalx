@@ -79,3 +79,9 @@ def test_V2_076_BB_14_multicast_min():
         True,
         "Request to multicast address 224.0.0.0 blocked",
     )
+
+def test_V2_076_BB_15_cgnat_below_max():
+    assert should_block_access(("100.127.255.254", 80)) == (
+        True,
+        "Request to RFC 6598 address 100.127.255.254 blocked",
+    )

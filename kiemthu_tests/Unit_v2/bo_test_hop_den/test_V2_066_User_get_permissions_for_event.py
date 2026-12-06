@@ -1,8 +1,8 @@
 """V2-066 (User.get_permissions_for_event) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): team liên quan
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): event_permission_cache[event.pk], is_administrator, team.is_reviewer & limit_track_pks
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Số nhóm áp dụng cho sự kiện
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Bộ nhớ đệm quyền sự kiện (event_permission_cache), Quyền quản trị viên (is_administrator), Phạm vi sự kiện của nhóm (all_events), Quyền duyệt bài của nhóm (is_reviewer), Giới hạn chủ đề duyệt bài (limit_track_pks)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

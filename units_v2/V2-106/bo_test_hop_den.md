@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Apps.get_app_configs() | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số app trong `get_app_configs()`: 0 (biên), 1, 2 (cận biên) |
+| Danh sách ứng dụng đã cài (`apps.get_app_configs()`) | Số lượng phần tử (bước nhảy 1) | 3 ứng dụng | `0` (biên rỗng, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Event, Settings.HIGHLIGHTED_PLUGINS.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Sự kiện lọc (`event`), Danh sách plugin nổi bật (`settings.HIGHLIGHTED_PLUGINS`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Event | P1: None; P2: đối tượng event (truthy) | — |
-| Apps.get_app_configs() | P1: rỗng []; P2: app không có PretalxPluginMeta; P3: app có PretalxPluginMeta không có is_available; P4: app có is_available(event)=True; P5: app có is_available(event)=False | — |
-| Settings.HIGHLIGHTED_PLUGINS | P1: không chứa app.name; P2: chứa app.name | — |
+| Sự kiện lọc (`event`) | P1: None; P2: đối tượng event (truthy) | — |
+| Danh sách ứng dụng đã cài (`apps.get_app_configs()`) | P1: rỗng []; P2: app không có PretalxPluginMeta; P3: app có PretalxPluginMeta không có is_available; P4: app có is_available(event)=True; P5: app có is_available(event)=False | — |
+| Danh sách plugin nổi bật (`settings.HIGHLIGHTED_PLUGINS`) | P1: không chứa app.name; P2: chứa app.name | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

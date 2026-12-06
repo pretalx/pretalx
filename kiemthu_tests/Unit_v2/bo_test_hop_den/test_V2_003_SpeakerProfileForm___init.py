@@ -122,3 +122,11 @@ def test_U001_BB_06():
     profile = SpeakerFactory(event=event)
     form = SpeakerProfileForm(instance=profile, event=event, is_orga=True)
     assert "locale" not in form.fields
+
+
+@pytest.mark.django_db
+def test_V2_003_BB_07():
+    event = _event(locales=())
+    profile = SpeakerFactory(event=event)
+    form = SpeakerProfileForm(instance=profile, event=event, is_orga=True)
+    assert "locale" not in form.fields

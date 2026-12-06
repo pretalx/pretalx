@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Profile.answers | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử `answers`: 0 (Biên), 1 (Cận biên), 2 (Cận biên) |
+| Số câu trả lời của hồ sơ (`profile.answers`) | Số lượng phần tử (bước nhảy 1) | 3 câu trả lời | 0 (không thể < 0), 1, 2 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Profile.is_managed, Profile.submissions.exists(), Profile.profile_picture, User.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái quản lý (`profile.is_managed`), Tồn tại bài nộp (`profile.submissions.exists()`), Ảnh đại diện (`profile.profile_picture`), Người thực hiện xóa (`user`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,11 +20,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Profile.is_managed | P1: True (hồ sơ managed → cho phép xóa) | P2: False → ValueError |
-| Profile.submissions.exists() | P1: False (không có bài nộp → cho phép xóa) | P2: True (có bài nộp) → ValueError |
-| Profile.answers | P1: rỗng (0 phần tử); P2: không rỗng (≥1 phần tử) | — |
-| Profile.profile_picture | P1: None (không có ảnh); P2: có đối tượng ảnh (gọi save(update_fields=["updated"])) | — |
-| User | P1: None (mặc định); P2: đối tượng User | — |
+| Trạng thái quản lý (`profile.is_managed`) | P1: `True` (hồ sơ được quản lý → cho phép xóa) | P2: `False` → `ValueError` |
+| Tồn tại bài nộp (`profile.submissions.exists()`) | P1: `False` (không có bài nộp → cho phép xóa) | P2: `True` (có bài nộp) → `ValueError` |
+| Danh sách câu trả lời (`profile.answers`) | P1: rỗng (0 phần tử); P2: không rỗng (từ 1 phần tử trở lên) | — |
+| Ảnh đại diện (`profile.profile_picture`) | P1: `None` (không có ảnh); P2: có đối tượng ảnh (gọi `save(update_fields=["updated"])`) | — |
+| Người thực hiện xóa (`user`) | P1: `None` (mặc định); P2: đối tượng `User` | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

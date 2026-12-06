@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Record.filters | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `len(record.filters)`: 0, 1, 2 |
+| Số bộ lọc đang áp dụng (record.filters) | Số lượng phần tử (bước nhảy 1) | 3 bộ lọc | 0 bộ lọc (rỗng, không thể < 0); 1 bộ lọc; 2 bộ lọc |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Record.table_class.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Lớp bảng xuất (record.table_class).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,14 +20,14 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Record.filters | P1: None hoặc {} → trả về 0; P2: khác rỗng, mọi giá trị sau _as_values khớp defaults.get(param) → trả về 0; P3: khác rỗng, có ít nhất 1 phần tử khác defaults.get(param) (hoặc param không có trong defaults) → trả về số phần tử khác mặc định | không có phân hoạch không hợp lệ |
-| Record.table_class | P1: lớp bảng hợp lệ (hoặc None) truyền vào self.get_filter_defaults | không có phân hoạch không hợp lệ |
+| Bộ lọc của bản xuất (record.filters) | P1: không có hoặc rỗng (None hoặc {}); P2: khác rỗng nhưng mọi giá trị khớp mặc định; P3: khác rỗng và có ít nhất 1 bộ lọc khác mặc định | Không có |
+| Lớp bảng xuất (record.table_class) | P1: lớp bảng hợp lệ (hoặc None) truyền vào hàm lấy mặc định | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-320-BB-01` | Phân hoạch | record.filters: P1 (None) | record = SimpleNamespace(filters=None | table_class=FakeTable) | TableExportTable.count_filters(self_gia, record) | 0, không gọi get_filter_defaults | **Đúng như kết quả mong đợi** |
+| `V2-320-BB-01` | Phân hoạch | record.filters: P1 (None) | record = SimpleNamespace(filters=None, table_class=FakeTable) | TableExportTable.count_filters(self_gia, record) | 0, không gọi get_filter_defaults | Đúng như kết quả mong đợi | **Pass** |
 | `V2-320-BB-02` | Phân hoạch | record.filters: P2 | defaults = {'state': ['submitted']}; record.filters = {'state': ['submitted']} | TableExportTable.count_filters(self_gia, record) | 0 | Đúng như kết quả mong đợi | **Pass** |
 | `V2-320-BB-03` | Phân hoạch | record.filters: P3 | defaults = {'state': ['submitted']}; record.filters = {'state': ['accepted'], 'track': '1'} | TableExportTable.count_filters(self_gia, record) | 2 | Đúng như kết quả mong đợi | **Pass** |
 | `V2-320-BB-04` | Phân hoạch | record.filters: P3 (hỗn hợp trùng và khác mặc định) | defaults = {'state': ['submitted'], 'q': ['abc']}; record.filters = {'state': 'submitted', 'q': 'xyz'} | TableExportTable.count_filters(self_gia, record) | 1 | Đúng như kết quả mong đợi | **Pass** |

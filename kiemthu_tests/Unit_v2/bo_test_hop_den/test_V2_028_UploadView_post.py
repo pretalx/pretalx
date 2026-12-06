@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): file_obj.size
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): request.auth.has_any_write_permission(), request.data['file'], file_obj.content_type, file_obj.name (phần mở rộng), Nội dung ảnh (khi là IMAGE_UPLOAD_TYPES), request.data["file"], `file_obj.name` (phần mở rộng), Nội dung ảnh (khi là `IMAGE_UPLOAD_TYPES`)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): request.auth.has_any_write_permission(), request.data['file'], file_obj.content_type, file_obj.name, nội dung ảnh
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -130,3 +130,13 @@ def test_V2_028_BB_10_size_equal_limit():
 def test_V2_028_BB_11_size_limit_plus_1():
     with pytest.raises(ValidationError):
         _call(1001)
+
+
+def test_V2_028_BB_12_size_zero():
+    resp = _call(0)
+    assert resp.status_code == 201
+
+
+def test_V2_028_BB_13_size_one():
+    resp = _call(1)
+    assert resp.status_code == 201

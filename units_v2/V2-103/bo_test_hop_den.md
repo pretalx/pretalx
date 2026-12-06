@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.resource_formset | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(formset.forms)`: 0 (biên), 1, 2 (cận biên) |
+| Tập biểu mẫu tài nguyên (`self.resource_formset`) | Số lượng phần tử (bước nhảy 1) | 3 biểu mẫu | số biểu mẫu (`len(formset.forms)`): `0` (biên rỗng, không thể < 0), `1` (cận biên `0+1`), `2` (cận biên `0+2`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self._get_stored_resource_files(), Self._resources_enabled.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Tệp tài nguyên đã lưu (`self._get_stored_resource_files()`), Bật tính năng tài nguyên (`self._resources_enabled`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.resource_formset | P1: None (falsy); P2: formset truthy có forms rỗng; P3: formset truthy có forms không rỗng | — |
-| Self._get_stored_resource_files() | P1: có khóa f"{form.prefix}-resource" khớp; P2: không có khóa khớp | — |
-| Self._resources_enabled | P1: False; P2: True | — |
+| Tập biểu mẫu tài nguyên (`self.resource_formset`) | P1: None (falsy); P2: formset truthy có danh sách forms rỗng; P3: formset truthy có forms không rỗng | — |
+| Tệp tài nguyên đã lưu (`self._get_stored_resource_files()`) | P1: có khóa `f"{form.prefix}-resource"` khớp; P2: không có khóa khớp | — |
+| Bật tính năng tài nguyên (`self._resources_enabled`) | P1: False; P2: True | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

@@ -1,7 +1,7 @@
 """V2-082 (MailTemplateForm.grouped_placeholders) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): placeholders (từ self.get_valid_placeholders(ignore_data=True)), placeholder.required_context, `placeholders` (từ `self.get_valid_placeholders(ignore_data=True)`)
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số lượng placeholder từ get_valid_placeholders(ignore_data=True), số ngữ cảnh bắt buộc (placeholder.required_context)
   - Biến phân hoạch tương đương (giữ tại nom khi xét biên): placeholder.is_visible, placeholder.render_sample(self.event)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
@@ -103,3 +103,8 @@ def test_V2_082_BB_10_near_boundary_single_required_context():
     p1 = _ph(["slot"])
     res = MailTemplateForm.grouped_placeholders.func(_form({"a": p1}))
     assert dict(res) == {"slot": [p1]}
+
+def test_V2_082_BB_11_near_boundary_two_required_contexts():
+    p1 = _ph(["event", "submission"])
+    res = MailTemplateForm.grouped_placeholders.func(_form({"a": p1}))
+    assert dict(res) == {"submission": [p1]}

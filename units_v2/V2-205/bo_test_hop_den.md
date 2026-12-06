@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| ScheduleData(...).data | date (YYYY-MM-DD) (ε = 1 ngày) | mức bình thường giữa vùng hợp lệ | số ngày `len(data)`: 0, 1, 2 |
+| Số ngày lịch trong dữ liệu (ScheduleData.data) | Số lượng phần tử (bước nhảy 1) | 3 ngày | 0, 1 (không thể < 0); lặp 2 ngày |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Schedule.version.
+*Các biến còn lại chỉ là trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Phiên bản lịch (schedule.version).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Schedule.version | P1: truthy (vd '1.0') → with_accepted=False; P2: falsy (None/'') → with_accepted=True | không có |
-| ScheduleData(...).data | P1: danh sách rỗng [] → {'data': []}; P2: ≥ 1 ngày có 'rooms' → gom & sắp xếp talks | P3: ngày thiếu khóa 'rooms' → KeyError |
+| Phiên bản lịch (schedule.version) | P1: đã phát hành (chuỗi khác rỗng, vd '1.0') → gọi ScheduleData với with_accepted=False; P2: chưa phát hành (None hoặc '') → gọi ScheduleData với with_accepted=True | không có |
+| Danh sách ngày lịch (ScheduleData.data) | P1: danh sách rỗng [] → trả về {'data': []}; P2: có ≥ 1 ngày có khóa 'rooms' → bỏ 'rooms', gom và sắp xếp talks | P3: phần tử ngày thiếu khóa 'rooms' → ném KeyError |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Obj | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số phần tử của `obj.speakers.all()`: `0`, `1`, `2` (biên vòng lặp `any(...)`) |
+| Số diễn giả (obj.speakers.all()) | Số lượng phần tử (bước nhảy 1) | 2 diễn giả | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* User.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Người dùng (`user`), Đối tượng bài nộp (`obj`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| User | P1: ẩn danh (is_anonymous=True); P2: đã đăng nhập (is_anonymous=False) có pk khớp speaker; P3: đã đăng nhập (is_anonymous=False) có pk không khớp speaker nào | — |
-| Obj | P1: None (hoặc obj.submission=None); P2: chưa lưu (_state.adding=True); P3: submission đã lưu (_state.adding=False); P4: đối tượng bọc có .submission đã lưu | — |
+| Người dùng (user) | P1: ẩn danh (is_anonymous=True); P2: đã đăng nhập (is_anonymous=False) có pk khớp diễn giả; P3: đã đăng nhập (is_anonymous=False) có pk không khớp diễn giả nào | — |
+| Đối tượng bài nộp (obj) | P1: None (hoặc obj.submission=None); P2: chưa lưu (_state.adding=True); P3: bài nộp đã lưu (_state.adding=False); P4: đối tượng bọc có .submission đã lưu | — |
+| Số diễn giả (obj.speakers.all()) | P1: rỗng (0 diễn giả); P2: có ít nhất 1 diễn giả (>= 1) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

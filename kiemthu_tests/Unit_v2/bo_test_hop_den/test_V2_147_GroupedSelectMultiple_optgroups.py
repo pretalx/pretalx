@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self.choices
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): value & self.allow_multiple_selected, `value` & `self.allow_multiple_selected`
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self.group_by, value, self.allow_multiple_selected
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

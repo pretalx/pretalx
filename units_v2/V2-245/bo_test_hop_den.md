@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Value | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | mốc chuyển ngày/năm (`YYYY-MM-DD HH:MM:SS`, bước `±1 giây`): `2025-12-31 23:59:59`, `2026-01-01 00:00:00`, `2026-01-01 00:00:01` |
+| Giá trị ngày giờ đầu vào (value) | Ngày giờ (bước nhảy 1 giây) | 2025-05-09 14:05:30 | 2025-12-31 23:59:59 (-1 giây), 2026-01-01 00:00:00 (giao thừa), 2026-01-01 00:00:01 (+1 giây) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Value | P1: dt.datetime → định dạng "YYYY-MM-DDTHH:MM"; P2: dt.date (không phải datetime) → trả về nguyên value; P3: str → trả về nguyên chuỗi; P4: None hoặc "" (falsy) → trả về nguyên value | không có |
+| Giá trị ngày giờ đầu vào (value) | P1: đối tượng ngày giờ (dt.datetime) → định dạng "YYYY-MM-DDTHH:MM"; P2: đối tượng ngày (dt.date, không phải datetime) → trả về nguyên value; P3: chuỗi → trả về nguyên chuỗi; P4: None hoặc chuỗi rỗng "" → trả về nguyên value | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

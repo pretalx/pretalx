@@ -84,3 +84,6 @@ def test_V2_098_BB_11_zero_capacity_zero_confirmed():
 
 def test_V2_098_BB_12_zero_capacity_one_confirmed():
     assert Submission.signup_status.func(_make_sub_bva(0, 1)) == SignupStatus.FULL
+
+def test_V2_098_BB_13_one_capacity_zero_confirmed():
+    assert Submission.signup_status.func(_make_sub_bva(1, 0)) == SignupStatus.OPEN

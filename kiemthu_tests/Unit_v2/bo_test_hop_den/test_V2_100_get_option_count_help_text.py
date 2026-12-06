@@ -27,7 +27,17 @@ def test_get_option_count_help_text(text, min_number, max_number, expected):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('text, min_number, max_number, expected', [('', 2, 2, 'Please select exactly 2 options.'), ('Pick', 2, 3, 'Pick Please select between 2 and 3 options.')], ids=['U147-BB-05', 'U147-BB-06'])
+@pytest.mark.parametrize(
+    'text, min_number, max_number, expected',
+    [
+        ('', 2, 2, 'Please select exactly 2 options.'),
+        ('Pick', 2, 3, 'Pick Please select between 2 and 3 options.'),
+        ('Pick', 1, 4, 'Pick Please select between 1 and 4 options.'),
+        ('Pick', None, 0, 'Pick'),
+        ('', None, 1, 'Please select at most 1 options.'),
+    ],
+    ids=['U147-BB-05', 'U147-BB-06', 'U147-BB-08', 'U147-BB-09', 'U147-BB-10'],
+)
 def test_get_option_count_help_text_bva(text, min_number, max_number, expected):
     assert get_option_count_help_text(text, min_number, max_number) == expected
 

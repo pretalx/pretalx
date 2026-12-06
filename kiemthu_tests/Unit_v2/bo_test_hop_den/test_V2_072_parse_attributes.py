@@ -1,8 +1,8 @@
 """V2-072 (parse_attributes) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): token.split_contents() (số bit thuộc tính)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): dạng của mỗi bit, name so với props, slots
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): Số thuộc tính trong thẻ template
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Định dạng mỗi thuộc tính, Tên thuộc tính so với props, Danh sách slot (slots)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

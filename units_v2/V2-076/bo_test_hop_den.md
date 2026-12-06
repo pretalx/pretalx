@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Sa[0] (chuỗi địa chỉ IP) | Trạng thái / đối tượng (không có biên số) | mức bình thường (xem điều kiện nền) | CGNAT 100.64.0.0/10: 100.63.255.255, 100.64.0.0, 100.127.255.255, 100.128.0.0; Multicast: 223.255.255.255, 224.0.0.0 |
+| Địa chỉ IPv4 đầu vào (`sa[0]`) | Số nguyên 32-bit địa chỉ IPv4 (bước nhảy 1 địa chỉ) | 8.8.8.8 | CGNAT 100.64.0.0/10: 100.63.255.255, 100.64.0.0, 100.64.0.1, 100.127.255.254, 100.127.255.255, 100.128.0.0; Multicast: 223.255.255.255, 224.0.0.0, 224.0.0.1 |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,9 +18,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Sa[0] (chuỗi địa chỉ IP) | P1: Multicast (vd 224.0.0.1); P2: Loopback (vd 127.0.0.1); P3: Link-local (vd 169.254.1.1); P4: Private (vd 10.0.0.1); P5: CGNAT RFC 6598 100.64.0.0/10 (vd 100.64.0.1); P6: Public (vd 8.8.8.8, 2606:4700:4700::1111) | P7: Chuỗi không phải IP hợp lệ (vd "not-an-ip") → ValueError |
+| Địa chỉ IP đầu vào (`sa[0]`) | P1: Multicast (vd 224.0.0.1); P2: Loopback (vd 127.0.0.1); P3: Link-local (vd 169.254.1.1); P4: Private (vd 10.0.0.1); P5: CGNAT RFC 6598 100.64.0.0/10 (vd 100.64.0.1); P6: Public (vd 8.8.8.8, 2606:4700:4700::1111) | P7: Chuỗi không phải IP hợp lệ (vd "not-an-ip") → ValueError |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (14 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (15 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -38,3 +38,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-076-BB-12` | Cận biên | CGNAT max+1: 100.128.0.0 (ngoài 100.64.0.0/10, P6) | Không | should_block_access(("100.128.0.0", 80)) | (False, None) | Đúng như kết quả mong đợi | **Pass** |
 | `V2-076-BB-13` | Cận biên | Multicast min-1: 223.255.255.255 (Public, P6) | Không | should_block_access(("223.255.255.255", 80)) | (False, None) | Đúng như kết quả mong đợi | **Pass** |
 | `V2-076-BB-14` | Biên | Multicast min: 224.0.0.0 (đầu dải multicast, P1) | Không | should_block_access(("224.0.0.0", 80)) | (True, "Request to multicast address 224.0.0.0 blocked") | Đúng như kết quả mong đợi | **Pass** |
+| `V2-076-BB-15` | Cận biên | CGNAT max-1: 100.127.255.254 (trong 100.64.0.0/10, P5) | Không | should_block_access(("100.127.255.254", 80)) | (True, "Request to RFC 6598 address 100.127.255.254 blocked") | Đúng như kết quả mong đợi | **Pass** |

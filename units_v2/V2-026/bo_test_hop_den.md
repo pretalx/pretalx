@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Khoá s-<code> với value=='on' | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số code chọn: 0, 1, 2 |
-| Số submission khớp code trong danh sách (count) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | 0, 1, 2 |
+| Số bài nộp được chọn (khoá s-`<code>` = 'on') | Số lượng phần tử (bước nhảy 1) | 3 bài nộp | 0, 1, 2 bài nộp (không thể < 0) |
+| Số bài nộp khớp mã trong sự kiện | Số lượng phần tử (bước nhảy 1) | 3 bài nộp | 0, 1, 2 bài nộp (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Tag_form (tags, action), Action, Next url (get_next_url).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Danh sách nhãn (tags), Hành động (action), Đường dẫn chuyển hướng (next).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,11 +21,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Tag_form (tags, action) | F1: tags ⊆ event.tags, action ∈ {add, remove} | F2: tags rỗng/thiếu; F3: action ngoài choices (vd 'toggle') |
-| Action | A1: 'add'; A2: 'remove' | — |
-| Khoá s-<code> với value=='on' | K1: có ≥1 | K2: không có (hoặc value khác 'on') |
-| Số submission khớp code trong danh sách (count) | N1: >=1 | N0: 0 |
-| Next url (get_next_url) | X1: có next hợp lệ → redirect; X2: không có → render lại | — |
+| Danh sách nhãn (tags) | P1: có ít nhất 1 nhãn thuộc sự kiện | P2: rỗng hoặc thiếu nhãn → báo lỗi biểu mẫu |
+| Hành động (action) | P1: 'add' (thêm nhãn); P2: 'remove' (gỡ nhãn) | P3: ngoài danh sách cho phép (vd 'toggle') → báo lỗi biểu mẫu |
+| Số bài nộp được chọn (khoá s-`<code>` = 'on') | P1: có từ 1 bài nộp trở lên | P2: 0 bài nộp hoặc giá trị khác 'on' → cảnh báo chưa chọn bài |
+| Số bài nộp khớp mã trong sự kiện | P1: có từ 1 bài nộp khớp trở lên | P2: 0 bài nộp khớp (mã không tồn tại) |
+| Đường dẫn chuyển hướng (next) | P1: có đường dẫn hợp lệ → chuyển hướng; P2: không có → hiển thị lại trang | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

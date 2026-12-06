@@ -14,10 +14,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Mail._state.adding | P1: True (mail chưa lưu CSDL) → tiếp tục gửi | P2: False (mail đã lưu CSDL) → RuntimeError |
-| Mail.to | P1: có ≥1 người nhận hợp lệ sau to_recipients → lên lịch gửi | P2: rỗng / không có người nhận → ValueError |
-| Force_global_backend & mail.event | P1: force_global_backend=False, có mail.event → event_id=mail.event.pk; P2: force_global_backend=True, có mail.event → event_id=None; P3: force_global_backend=False, mail.event=None → event_id=None | không có |
-| Trạng thái broker (apply_async) | P1: lên lịch thành công → gán mail.sent, mail.state = SENT | P2: ném OSError hoặc OperationalError → ghi logger.exception, không đổi mail.sent/mail.state |
+| Trạng thái chưa lưu của email (mail._state.adding) | P1: True (email chưa lưu CSDL) → tiếp tục gửi | P2: False (email đã lưu CSDL) → ném RuntimeError |
+| Người nhận email (mail.to) | P1: có ít nhất 1 địa chỉ hợp lệ sau to_recipients → lên lịch gửi | P2: rỗng hoặc không có địa chỉ hợp lệ → ném ValueError |
+| Ép dùng cấu hình gửi toàn cục (force_global_backend) | P1: False (dùng cấu hình của mail.event nếu có); P2: True (luôn truyền event_id=None) | Không có |
+| Sự kiện gắn với email (mail.event) | P1: có đối tượng sự kiện (có pk); P2: None (không gắn sự kiện → event_id=None) | Không có |
+| Trạng thái hàng đợi gửi mail (apply_async) | P1: lên lịch thành công → cập nhật mail.sent và mail.state = SENT | P2: ném OSError hoặc OperationalError → ghi log lỗi và không đổi mail.sent hoặc mail.state |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 
@@ -25,7 +26,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 |---|---|---|---|---|---|---|---|
 | `V2-172-BB-01` | Phân hoạch | adding: P2 | mail._state.adding = False | send_transient(mail) | Ném RuntimeError('send_transient must not be called on a persisted mail') | Đúng như kết quả mong đợi | **Pass** |
 | `V2-172-BB-02` | Phân hoạch | adding: P1; mail.to: P2 | mail._state.adding = True, mail.to = '' | send_transient(mail) | Ném ValueError('send_transient called with empty mail.to') | Đúng như kết quả mong đợi | **Pass** |
-| `V2-172-BB-03` | Phân hoạch | adding: P1; mail.to: P1; force_global_backend & event: P1; broker: P1 | mail.event = Event(pk=7) | send_transient(mail, force_global_backend=False) | Gọi apply_async với event_id=7, ignore_result=True; gán mail.sent và mail.state == QueuedMailStates.SENT | Đúng như kết quả mong đợi | **Pass** |
-| `V2-172-BB-04` | Phân hoạch | adding: P1; mail.to: P1; force_global_backend & event: P2; broker: P1 | mail.event = Event(pk=7) | send_transient(mail, force_global_backend=True) | Gọi apply_async với event_id=None; gán mail.sent và mail.state == QueuedMailStates.SENT | Đúng như kết quả mong đợi | **Pass** |
-| `V2-172-BB-05` | Phân hoạch | adding: P1; mail.to: P1; force_global_backend & event: P3; broker: P1 | mail.event = None | send_transient(mail) | Gọi apply_async với event_id=None; gán mail.sent và mail.state == QueuedMailStates.SENT | Đúng như kết quả mong đợi | **Pass** |
+| `V2-172-BB-03` | Phân hoạch | adding: P1; mail.to: P1; force_global_backend: P1; mail.event: P1; broker: P1 | mail.event = Event(pk=7) | send_transient(mail, force_global_backend=False) | Gọi apply_async với event_id=7, ignore_result=True; gán mail.sent và mail.state == QueuedMailStates.SENT | Đúng như kết quả mong đợi | **Pass** |
+| `V2-172-BB-04` | Phân hoạch | adding: P1; mail.to: P1; force_global_backend: P2; mail.event: P1; broker: P1 | mail.event = Event(pk=7) | send_transient(mail, force_global_backend=True) | Gọi apply_async với event_id=None; gán mail.sent và mail.state == QueuedMailStates.SENT | Đúng như kết quả mong đợi | **Pass** |
+| `V2-172-BB-05` | Phân hoạch | adding: P1; mail.to: P1; force_global_backend: P1; mail.event: P2; broker: P1 | mail.event = None | send_transient(mail) | Gọi apply_async với event_id=None; gán mail.sent và mail.state == QueuedMailStates.SENT | Đúng như kết quả mong đợi | **Pass** |
 | `V2-172-BB-06` | Phân hoạch | adding: P1; mail.to: P1; broker: P2 | apply_async ném OperationalError | send_transient(mail) | Ghi logger.exception, trả về None, mail.sent vẫn là None và mail.state không đổi thành SENT | Đúng như kết quả mong đợi | **Pass** |

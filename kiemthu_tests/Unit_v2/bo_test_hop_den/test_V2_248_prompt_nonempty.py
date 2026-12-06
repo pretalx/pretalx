@@ -1,7 +1,7 @@
 """V2-248 (prompt_nonempty) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): dữ liệu nhập từ input(), dữ liệu nhập từ `input()`
+  - Biến xét biên mạnh (OFAT): độ dài chuỗi nhập từ input(), số lần nhập rỗng liên tiếp từ input()
   - Biến phân hoạch tương đương (giữ tại nom khi xét biên): prompt
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
@@ -83,3 +83,14 @@ def test_v2_248_bva_loop_iterations(monkeypatch, inputs, expected_calls):
     monkeypatch.setattr(builtins, "input", fake_input)
     assert prompt_nonempty("P: ") == "a"
     assert len(prompts) == expected_calls
+
+def test_v2_248_bb_08_near_boundary_two_char_input(monkeypatch):
+    prompts = []
+
+    def fake_input(msg):
+        prompts.append(msg)
+        return "ab"
+
+    monkeypatch.setattr(builtins, "input", fake_input)
+    assert prompt_nonempty("P: ") == "ab"
+    assert len(prompts) == 1

@@ -10,8 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Event.wip_schedule.talks (số slot có start != None) | Ngày giờ (bước nhảy 1 giây) | mốc thời gian giữa khoảng hợp lệ | 0 slot (Biên), 1 slot (Cận biên) |
-| Chênh lệch múi giờ (old_event.tz so với event.tz) | Ngày (bước nhảy 1 ngày) | mốc ngày giữa miền hợp lệ | chênh lệch offset (độ phân giải phút theo _make_naive): 0 phút (Biên), +1 phút và -1 phút (Cận biên) |
+| Số lịch nói đã xếp (event.wip_schedule.talks có start) | Số lượng phần tử (bước nhảy 1) | 1 slot | 0 slot (không có lịch nói nào, không thể < 0), 1 slot |
+| Độ lệch múi giờ theo phút (old_event.tz trừ event.tz) | Số nguyên (bước nhảy 1) | 120 phút | -1 phút, 0 phút, +1 phút |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Múi giờ mới (`event.tz`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -19,17 +21,18 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Event.wip_schedule.talks (số slot có start != None) | P1: 0 slot (first() là None) → thoát sớm, không gọi _move_slots; P2: ≥1 slot → tính chênh lệch múi giờ | không có |
-| Chênh lệch múi giờ (old_event.tz so với event.tz) | P1: cùng offset (delta == 0) → không gọi _move_slots; P2: old_event.tz lớn hơn event.tz (delta > 0) → gọi _move_slots(event, delta, past=True); P3: old_event.tz nhỏ hơn event.tz (delta < 0) → gọi _move_slots(event, delta, past=True) | không có |
+| Số lịch nói đã xếp (event.wip_schedule.talks có start) | P1: 0 slot → thoát sớm không gọi _move_slots; P2: có ít nhất 1 slot → tính độ lệch múi giờ | Không có |
+| Múi giờ mới của sự kiện (event.tz) | P1: thông tin múi giờ hợp lệ (vd UTC) | Không có |
+| Múi giờ cũ của sự kiện (old_event.tz) | P1: cùng độ lệch giờ với event.tz (delta == 0) → không gọi _move_slots; P2: lớn hơn event.tz (delta > 0) → gọi _move_slots với delta dương; P3: nhỏ hơn event.tz (delta < 0) → gọi _move_slots với delta âm | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-167-BB-01` | Phân hoạch | talks: P1 | Không có talk slot nào có start != None | event(tz=UTC+2), old_event(tz=UTC) | Không gọi _move_slots, trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-167-BB-02` | Phân hoạch | talks: P2; chênh lệch tz: P1 | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC+2), old_event(tz=UTC+2) | delta == 0, không gọi _move_slots, trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-167-BB-03` | Phân hoạch | talks: P2; chênh lệch tz: P2 | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC), old_event(tz=UTC+2) | Gọi _move_slots(event, timedelta(hours=2), past=True) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-167-BB-04` | Phân hoạch | talks: P2; chênh lệch tz: P3 | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC+3), old_event(tz=UTC+1) | Gọi _move_slots(event, timedelta(hours=-2), past=True) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-167-BB-02` | Phân hoạch | talks: P2; event.tz: P1; old_event.tz: P1 | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC+2), old_event(tz=UTC+2) | delta == 0, không gọi _move_slots, trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-167-BB-03` | Phân hoạch | talks: P2; event.tz: P1; old_event.tz: P2 | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC), old_event(tz=UTC+2) | Gọi _move_slots(event, timedelta(hours=2), past=True) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-167-BB-04` | Phân hoạch | talks: P2; event.tz: P1; old_event.tz: P3 | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC+3), old_event(tz=UTC+1) | Gọi _move_slots(event, timedelta(hours=-2), past=True) | Đúng như kết quả mong đợi | **Pass** |
 | `V2-167-BB-05` | Biên | talks: 0 slot (start != None) | wip_schedule.talks rỗng | event(tz=UTC+00:00), old_event(tz=UTC+00:01) | Không gọi _move_slots, trả về None | Đúng như kết quả mong đợi | **Pass** |
 | `V2-167-BB-06` | Cận biên | talks: 1 slot (start != None); offset: +1 phút | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC), old_event(tz=UTC+00:01) | Gọi _move_slots(event, timedelta(minutes=1), past=True) | Đúng như kết quả mong đợi | **Pass** |
 | `V2-167-BB-07` | Biên | offset: 0 phút (delta == 0) | first_slot.start = 2026-06-10 10:00:00+00:00 | event(tz=UTC), old_event(tz=UTC) | Không gọi _move_slots, trả về None | Đúng như kết quả mong đợi | **Pass** |

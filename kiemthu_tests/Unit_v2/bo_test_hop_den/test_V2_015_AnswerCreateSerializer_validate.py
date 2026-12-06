@@ -1,8 +1,8 @@
 """V2-015 (AnswerCreateSerializer.validate) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): options (khi variant ∈ {CHOICES, MULTIPLE}), `options` (khi `variant` ∈ `{CHOICES, MULTIPLE}`)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): question.variant, trường target bắt buộc (submission / speaker / review theo question.target), các trường target khác question.target, trường target bắt buộc (`submission` / `speaker` / `review` theo `question.target`), các trường target khác `question.target`
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số lượng lựa chọn (options)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): question.variant, trường đích bắt buộc, các trường đích khác
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

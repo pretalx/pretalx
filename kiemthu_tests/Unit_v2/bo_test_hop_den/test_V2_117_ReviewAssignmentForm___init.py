@@ -119,3 +119,24 @@ def test_U166_BB_07(event, make_reviewer):
     u2 = make_reviewer(tracks=[t1])
     form = ReviewAssignmentForm(event=event)
     assert form.reviewers_by_track[t1] == {u1, u2}
+
+@pytest.mark.django_db
+def test_U166_BB_08(event, make_reviewer):
+    u1 = make_reviewer(user=UserFactory(name="Alice"))
+    u2 = make_reviewer(user=UserFactory(name="Bob"))
+    make_reviewer(user=UserFactory(name="Charlie"))
+    qs = User.objects.filter(pk__in=[u1.pk, u2.pk]).order_by("name")
+    form = ReviewAssignmentForm(event=event, reviewers=qs)
+    assert list(form.reviewers) == [u1, u2]
+
+@pytest.mark.django_db
+def test_U166_BB_09(event):
+    form = ReviewAssignmentForm(event=event)
+    assert len(form.reviewers_by_track) == 0
+
+@pytest.mark.django_db
+def test_U166_BB_10(event, make_reviewer):
+    t1 = TrackFactory(event=event)
+    u1 = make_reviewer(tracks=[t1])
+    form = ReviewAssignmentForm(event=event)
+    assert form.reviewers_by_track[t1] == {u1}

@@ -1,8 +1,8 @@
 """V2-068 (get_line_parts) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): any(start/end)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): run1 & (start2 or end2), run2 & (start1 or end1), run1 or run2 (không start/end), không gì cả
+  - Biến xét biên mạnh: Không có biến mang biên số — chỉ phân hoạch tương đương yếu.
+  - Biến phân hoạch tương đương: start1, start2, end1, end2, run1, run2, fill_char
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Options_data | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `options_data`: 0 (biên dưới), 1 (cận biên), 2 (nhiều phần tử) |
+| Danh sách lựa chọn (`options_data`) | Số lượng phần tử (bước nhảy 1) | 3 lựa chọn | 0 phần tử (không thể < 0), 1 phần tử, 2 phần tử |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Question.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Câu hỏi (`question`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Question | P1: đối tượng câu hỏi có options.all().delete() và options.create(...) hợp lệ | — |
-| Options_data | P1: danh sách rỗng []; P2: danh sách có >= 1 dict hợp lệ (answer, tùy chọn position, identifier) | P3: None (không thể duyệt -> TypeError) |
+| Câu hỏi (`question`) | P1: đối tượng câu hỏi có `options.all().delete()` và `options.create(...)` hợp lệ | — |
+| Danh sách lựa chọn (`options_data`) | P1: danh sách rỗng `[]`; P2: danh sách có ≥ 1 từ điển thuộc tính hợp lệ (`answer`, tùy chọn `position`, `identifier`) | I1: `None` (không thể lặp -> `TypeError`) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 
@@ -29,7 +29,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 |---|---|---|---|---|---|---|---|
 | `V2-381-BB-01` | Phân hoạch | question: P1; options_data: P1 | transaction.atomic được stub | replace_question_options(question=q, options_data=[]) | Gọi q.options.all().delete(), không gọi q.options.create, trả về None | Đúng như kết quả mong đợi | **Pass** |
 | `V2-381-BB-02` | Phân hoạch | question: P1; options_data: P2 | transaction.atomic được stub | replace_question_options(question=q, options_data=[{"answer": "Yes", "position": 0}, {"answer": "No", "position": 1, "identifier": "no"}]) | Xóa cũ trước, sau đó gọi q.options.create 2 lần đúng tham số theo thứ tự, trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-381-BB-03` | Phân hoạch | question: P1; options_data: P3 | transaction.atomic được stub | replace_question_options(question=q, options_data=None) | Ném TypeError | Đúng như kết quả mong đợi | **Pass** |
-| `V2-381-BB-04` | Biên | len(options_data) = 0 (biên dưới vòng lặp) | transaction.atomic được stub | options_data=[] | Gọi delete() 1 lần, create() 0 lần | Đúng như kết quả mong đợi | **Pass** |
-| `V2-381-BB-05` | Cận biên | len(options_data) = 1 (min + 1) | transaction.atomic được stub | options_data=[{"answer": "A"}] | Gọi delete() 1 lần, create(answer="A") 1 lần | Đúng như kết quả mong đợi | **Pass** |
-| `V2-381-BB-06` | Cận biên | len(options_data) = 2 (min + 2) | transaction.atomic được stub | options_data=[{"answer": "A"}, {"answer": "B"}] | Gọi delete() 1 lần, create 2 lần theo đúng thứ tự "A", "B" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-381-BB-03` | Phân hoạch | question: P1; options_data: I1 | transaction.atomic được stub | replace_question_options(question=q, options_data=None) | Ném TypeError | Đúng như kết quả mong đợi | **Pass** |
+| `V2-381-BB-04` | Biên | số phần tử options_data = 0 (không thể < 0) | transaction.atomic được stub | options_data=[] | Gọi delete() 1 lần, create() 0 lần | Đúng như kết quả mong đợi | **Pass** |
+| `V2-381-BB-05` | Cận biên | số phần tử options_data = 1 | transaction.atomic được stub | options_data=[{"answer": "A"}] | Gọi delete() 1 lần, create(answer="A") 1 lần | Đúng như kết quả mong đợi | **Pass** |
+| `V2-381-BB-06` | Cận biên | số phần tử options_data = 2 | transaction.atomic được stub | options_data=[{"answer": "A"}, {"answer": "B"}] | Gọi delete() 1 lần, create 2 lần theo đúng thứ tự "A", "B" | Đúng như kết quả mong đợi | **Pass** |

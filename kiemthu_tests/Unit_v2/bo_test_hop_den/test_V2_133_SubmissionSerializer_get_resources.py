@@ -1,8 +1,8 @@
 """V2-133 (SubmissionSerializer.get_resources) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): resource.link (khóa sắp xếp)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): context['public_resources'], resource.url, resource.is_public, expand 'resources'
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số tài nguyên của bài nộp (obj.resources)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): context['public_resources'], resource.url, resource.is_public, resource.link, expand 'resources'
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -62,3 +62,10 @@ def test_U113_BB_06():
     sub = SubmissionFactory()
     r1 = Resource.objects.create(submission=sub, link="https://b.org", is_public=True)
     assert SubmissionSerializer(context={}).get_resources(sub) == [r1.pk]
+
+@pytest.mark.django_db
+def test_U113_BB_07():
+    sub = SubmissionFactory()
+    r1 = Resource.objects.create(submission=sub, link="https://b.org", is_public=True)
+    r2 = Resource.objects.create(submission=sub, link="https://a.org", is_public=True)
+    assert SubmissionSerializer(context={}).get_resources(sub) == [r2.pk, r1.pk]

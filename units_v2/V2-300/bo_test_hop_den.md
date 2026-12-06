@@ -6,13 +6,7 @@
 
 ## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
-
-| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
-|---|---|---|---|
-| Event | Trạng thái / đối tượng (không có biên số) | mức bình thường (xem điều kiện nền) | không có |
-
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self._speaker, Allow_empty, Self.user.get_speaker(event, create=False).
+Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +14,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self._speaker | P1: đối tượng speaker khác None → ưu tiên dùng _speaker; P2: None → tra cứu theo event hoặc fallback self.user | không có |
-| Event | P1: None (mặc định) → không tra cứu speaker theo event; P2: đối tượng Event khác None → gọi self.user.get_speaker(event | create=False) khi _speaker is None |
-| Allow_empty | P1: False (mặc định); P2: True (truyền nguyên vẹn vào get_display_name) | không có |
-| Self.user.get_speaker(event, create=False) | P1: trả về speaker khác None; P2: trả về None → fallback self.user | không có |
+| Hồ sơ diễn giả mặc định (self._speaker) | P1: có sẵn đối tượng diễn giả → ưu tiên dùng trực tiếp; P2: None → tra cứu theo sự kiện hoặc dùng người dùng gốc | không có |
+| Sự kiện (event) | P1: None (mặc định) → không tra cứu theo sự kiện; P2: có đối tượng sự kiện → gọi tra cứu khi chưa có hồ sơ diễn giả | không có |
+| Cho phép rỗng (allow_empty) | P1: False (mặc định); P2: True (truyền nguyên vẹn vào hàm lấy tên hiển thị) | không có |
+| Kết quả tra cứu diễn giả theo sự kiện | P1: tìm thấy đối tượng diễn giả; P2: None → dùng tên hiển thị của người dùng gốc | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 

@@ -1,8 +1,8 @@
 """V2-345 (TeamMemberDelete.post) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số warnings
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): kết quả remove_team_member/check_access_permissions
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): check_access_permissions(self.request.organiser)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): remove_team_member
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -129,7 +129,7 @@ def test_U290_BB_04(team_ctx, mocker):
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('warnings', [[('code', 'w1')], [('c1', 'w1'), ('c2', 'w2')]], ids=['U290-BB-05', 'U290-BB-06'])
+@pytest.mark.parametrize('warnings', [[], [('code', 'w1')], [('c1', 'w1'), ('c2', 'w2')]], ids=['U290-BB-07', 'U290-BB-05', 'U290-BB-06'])
 def test_team_member_delete_warnings_bva(team_ctx, mocker, warnings):
     client, team, member, url = team_ctx
     mocker.patch("pretalx.orga.views.organiser.check_access_permissions", return_value=warnings)

@@ -10,8 +10,8 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Data | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài chuỗi `data`: `""` (0 ký tự), `"a"` (1 ký tự) |
-| Locales | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số phần tử `len(locales)`: `0`, `1` |
+| Độ dài chuỗi đầu vào (data) | Độ dài chuỗi (bước nhảy 1 ký tự) | 10 ký tự | 0 ký tự (`""`), 1 ký tự (`"a"`) (không thể < 0) |
+| Số ngôn ngữ đích (locales) | Số lượng phần tử (bước nhảy 1) | 3 ngôn ngữ | 0, 1 ngôn ngữ (không thể < 0) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -19,8 +19,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Data | P1: LazyI18nString; P2: Promise (gettext_lazy); P3: str; P4: dict (có sẵn bản dịch một phần hoặc đầy đủ); P5: kiểu khác (None, int) | — |
-| Locales | P1: rỗng []; P2: chỉ chứa 'en'; P3: chứa locale khác 'en' chưa có trong data; P4: chứa locale khác 'en' đã có trong data | — |
+| Dữ liệu đầu vào (data) | P1: LazyI18nString; P2: Promise (gettext_lazy); P3: chuỗi thường (str); P4: từ điển (dict) có sẵn bản dịch một phần hoặc đầy đủ; P5: kiểu khác (None, int) | — |
+| Danh sách ngôn ngữ đích (locales) | P1: danh sách rỗng []; P2: chỉ chứa 'en'; P3: chứa ngôn ngữ khác 'en' chưa có trong data; P4: chứa ngôn ngữ khác 'en' đã có trong data | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
 

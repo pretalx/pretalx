@@ -1,7 +1,8 @@
 """V2-138 (BaseCfPStep.get_prev_applicable) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): self._previous (chuỗi bước trước) & is_applicable(request), `self._previous` (chuỗi bước trước) & `is_applicable(request)`
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): độ dài chuỗi bước trước (self._previous)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): trạng thái khả dụng bước trước (is_applicable), request
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

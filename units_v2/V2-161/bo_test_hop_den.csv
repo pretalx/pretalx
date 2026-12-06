@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Self.available_columns,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(available_columns)`: 0 (biên `> 0` sai), 1 (cận biên `0+1`, `> 0` đúng)"
+Số cột khả dụng (self.available_columns),Số lượng phần tử (bước nhảy 1),2 cột,"0 (rỗng, không thể < 0), 1 (1 cột khả dụng)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Self.configurable,P1: False → trả về None; P2: True → tiếp tục kiểm tra cột,Không có
-Self.default_columns,P1: falsy ([] hoặc None); P2: truthy (VD: ['title']),Không có
-Self.available_columns,P1: rỗng (len == 0); P2: không rỗng (len > 0),Không có
+Cho phép cấu hình (self.configurable),P1: False → trả về None; P2: True → tiếp tục kiểm tra cột,Không có
+Danh sách cột mặc định (self.default_columns),P1: rỗng hoặc None; P2: có ít nhất 1 cột (vd ['title']),Không có
+Danh sách cột khả dụng (self.available_columns),P1: rỗng (0 cột); P2: có ít nhất 1 cột (> 0 cột),Không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

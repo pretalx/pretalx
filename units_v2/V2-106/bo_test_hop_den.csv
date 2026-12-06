@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Apps.get_app_configs(),int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số app trong `get_app_configs()`: 0 (biên), 1, 2 (cận biên)"
+Danh sách ứng dụng đã cài (apps.get_app_configs()),Số lượng phần tử (bước nhảy 1),3 ứng dụng,"0 (biên rỗng, không thể < 0), 1 (cận biên 0+1), 2 (cận biên 0+2)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Event,P1: None; P2: đối tượng event (truthy),—
-Apps.get_app_configs(),P1: rỗng []; P2: app không có PretalxPluginMeta; P3: app có PretalxPluginMeta không có is_available; P4: app có is_available(event)=True; P5: app có is_available(event)=False,—
-Settings.HIGHLIGHTED_PLUGINS,P1: không chứa app.name; P2: chứa app.name,—
+Sự kiện lọc (event),P1: None; P2: đối tượng event (truthy),—
+Danh sách ứng dụng đã cài (apps.get_app_configs()),P1: rỗng []; P2: app không có PretalxPluginMeta; P3: app có PretalxPluginMeta không có is_available; P4: app có is_available(event)=True; P5: app có is_available(event)=False,—
+Danh sách plugin nổi bật (settings.HIGHLIGHTED_PLUGINS),P1: không chứa app.name; P2: chứa app.name,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

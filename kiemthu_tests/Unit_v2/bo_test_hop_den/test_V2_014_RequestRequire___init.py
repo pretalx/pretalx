@@ -1,8 +1,8 @@
 """V2-014 (RequestRequire.__init__) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): min_length / max_length, cfp.tag_limits (min,max)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Input [self] → visibility của field, field có trong form, count_length_in, field 'tags'
+    - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): min_length, max_length, giới hạn số thẻ tối thiểu, giới hạn số thẻ tối đa
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Input [self] → visibility của field, field có trong form, count_length_in, field 'tags', original_help_text của tags
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -160,3 +160,52 @@ def test_U061_BB_08():
     assert f.widget.attrs["data-minlength"] == 1
     assert f.widget.attrs["data-count-in"] == "chars"
     assert "Please write at least 1 characters." in f.help_text
+
+@pytest.mark.django_db
+def test_U061_BB_09():
+    event = _cfp(
+        EventFactory(),
+        abstract={"visibility": "required", "min_length": None, "max_length": 1},
+    )
+    form = _make_rr_form(event)
+    f = form.fields["abstract"]
+    assert f.widget.attrs["data-maxlength"] == 1
+    assert "data-minlength" not in f.widget.attrs
+    assert f.widget.attrs["data-count-in"] == "chars"
+    assert "Please write at most 1 characters." in f.help_text
+
+@pytest.mark.django_db
+def test_U061_BB_10():
+    event = _cfp(
+        EventFactory(),
+        abstract={"visibility": "required", "min_length": 10, "max_length": 100},
+        tags=(0, 0),
+    )
+    form = _make_rr_form(event, tags_help="Pick tags")
+    tags = form.fields["tags"]
+    assert not _has_partial(tags, "validate_tag_count")
+    assert tags.help_text == "Pick tags"
+
+@pytest.mark.django_db
+def test_U061_BB_11():
+    event = _cfp(
+        EventFactory(),
+        abstract={"visibility": "required", "min_length": 10, "max_length": 100},
+        tags=(1, None),
+    )
+    form = _make_rr_form(event, tags_help="")
+    tags = form.fields["tags"]
+    assert _has_partial(tags, "validate_tag_count")
+    assert "Please select at least 1 tags." in tags.help_text
+
+@pytest.mark.django_db
+def test_U061_BB_12():
+    event = _cfp(
+        EventFactory(),
+        abstract={"visibility": "required", "min_length": 10, "max_length": 100},
+        tags=(None, 1),
+    )
+    form = _make_rr_form(event, tags_help="")
+    tags = form.fields["tags"]
+    assert _has_partial(tags, "validate_tag_count")
+    assert "Please select at most 1 tags." in tags.help_text

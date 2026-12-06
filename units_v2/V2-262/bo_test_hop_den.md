@@ -14,15 +14,17 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Name / self.filters | P1: name không có trong self.filters → False; P2: name có trong self.filters → đánh giá has_value(value) and not is_default(value) | không có |
-| Trạng thái table_filter & self.values[name] | P1: has_value=True, is_default=False → True; P2: has_value=True, is_default=True → False; P3: has_value=False → False | P4: thiếu khóa name trong self.values → KeyError |
+| Bộ lọc theo tên (self.filters.get(name)) | P1: không có trong self.filters (None) → trả về False; P2: tồn tại trong self.filters → kiểm tra tiếp giá trị | không có |
+| Giá trị bộ lọc (self.values[name]) | P1: có khóa name trong self.values | P2: thiếu khóa name trong self.values → ném KeyError |
+| Trạng thái có giá trị (table_filter.has_value) | P1: trả về True → kiểm tra tiếp is_default; P2: trả về False → trả về False | không có |
+| Trạng thái mặc định (table_filter.is_default) | P1: trả về False (khác mặc định) → trả về True; P2: trả về True (đang là mặc định) → trả về False | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-262-BB-01` | Phân hoạch | name/filters: P1 | self.filters = {}, self.values = {} | is_set("unknown") | False | Đúng như kết quả mong đợi | **Pass** |
-| `V2-262-BB-02` | Phân hoạch | name/filters: P2; trạng thái: P1 | filters={"state": f} (has_value=True, is_default=False), values={"state": "acc"} | is_set("state") | True | Đúng như kết quả mong đợi | **Pass** |
-| `V2-262-BB-03` | Phân hoạch | name/filters: P2; trạng thái: P2 | filters={"state": f} (has_value=True, is_default=True), values={"state": "all"} | is_set("state") | False | Đúng như kết quả mong đợi | **Pass** |
-| `V2-262-BB-04` | Phân hoạch | name/filters: P2; trạng thái: P3 | filters={"state": f} (has_value=False, is_default=False), values={"state": None} | is_set("state") | False | Đúng như kết quả mong đợi | **Pass** |
-| `V2-262-BB-05` | Phân hoạch | name/filters: P2; trạng thái: P4 | filters={"state": f}, values={} | is_set("state") | Ném KeyError | Đúng như kết quả mong đợi | **Pass** |
+| `V2-262-BB-01` | Phân hoạch | self.filters.get(name): P1 | self.filters = {}, self.values = {} | is_set("unknown") | False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-262-BB-02` | Phân hoạch | self.filters.get(name): P2; self.values: P1; has_value: P1; is_default: P1 | filters={"state": f} (has_value=True, is_default=False), values={"state": "acc"} | is_set("state") | True | Đúng như kết quả mong đợi | **Pass** |
+| `V2-262-BB-03` | Phân hoạch | self.filters.get(name): P2; self.values: P1; has_value: P1; is_default: P2 | filters={"state": f} (has_value=True, is_default=True), values={"state": "all"} | is_set("state") | False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-262-BB-04` | Phân hoạch | self.filters.get(name): P2; self.values: P1; has_value: P2; is_default: P1 | filters={"state": f} (has_value=False, is_default=False), values={"state": None} | is_set("state") | False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-262-BB-05` | Phân hoạch | self.filters.get(name): P2; self.values: P2 | filters={"state": f}, values={} | is_set("state") | Ném KeyError | Đúng như kết quả mong đợi | **Pass** |

@@ -48,3 +48,13 @@ def test_V2_396_BB_08_near_boundary_count_capacity_minus_1():
 def test_V2_396_BB_09_near_boundary_count_capacity_plus_1():
     sub = SimpleNamespace(effective_signup_capacity=10, confirmed_signup_count=11)
     assert Submission.signup_places_left.func(sub) == 0
+
+
+def test_V2_396_BB_10_boundary_count_zero():
+    sub = SimpleNamespace(effective_signup_capacity=10, confirmed_signup_count=0)
+    assert Submission.signup_places_left.func(sub) == 10
+
+
+def test_V2_396_BB_11_near_boundary_count_one():
+    sub = SimpleNamespace(effective_signup_capacity=10, confirmed_signup_count=1)
+    assert Submission.signup_places_left.func(sub) == 9

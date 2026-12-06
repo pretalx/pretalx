@@ -1,14 +1,18 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-No_capacity_slots,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số phần tử: `0`, `1`"
-"Scheduled_slots (room_capacity, explicit_capacity, signup_count)",Số lượng phần tử (bước nhảy 1),kích thước giữa miền hợp lệ,"room_capacity vs current_capacity: ==, +1, -1; signup_count vs room_capacity: ==, +1, -1"
-Schedule.previous_schedule,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"số submission bị loại có attendee: `0`, `1`"
+Số phiên yêu cầu đăng ký chưa có sức chứa,Số lượng phần tử (bước nhảy 1),2 phiên,"0, 1 phiên (không thể < 0)"
+Sức chứa phòng (room_capacity),Số nguyên (bước nhảy 1),30 chỗ,"current_capacity - 1, current_capacity, current_capacity + 1 (vd 29, 30, 31 với current_capacity = 30)"
+Số người đăng ký đã xác nhận (signup_count),Số nguyên (bước nhảy 1),20 người,"room_capacity - 1, room_capacity, room_capacity + 1 (vd 29, 30, 31 với room_capacity = 30)"
+Số bài bị bỏ khỏi lịch có người đăng ký,Số lượng phần tử (bước nhảy 1),2 bài,"0, 1 bài (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-No_capacity_slots,P1: rỗng; P2: có ≥ 1 slot yêu cầu signup nhưng không có sức chứa,—
-"Scheduled_slots (room_capacity, explicit_capacity, signup_count)",P1: rỗng; P2: room_capacity <= current_capacity và signup_count <= room_capacity (không cảnh báo); P3: room_capacity > current_capacity (cảnh báo signup_room_too_large); P4: signup_count > room_capacity (cảnh báo signup_overfull); P5: explicit_capacity is None (dùng room_capacity),—
-Schedule.previous_schedule,P1: None; P2: có previous_schedule nhưng không có dropped_ids; P3: có dropped_ids nhưng không có attendee; P4: có dropped_ids và có attendee (signup_count > 0),—
+Số phiên yêu cầu đăng ký chưa có sức chứa,P1: 0 phiên; P2: có từ 1 phiên trở lên,—
+Sức chứa phòng (room_capacity),P1: nhỏ hơn hoặc bằng sức chứa hiệu lực (không cảnh báo); P2: lớn hơn sức chứa hiệu lực (cảnh báo phòng quá lớn),—
+Sức chứa riêng của bài nộp (explicit_capacity),P1: có giá trị số nguyên; P2: None (dùng sức chứa phòng),—
+Số người đăng ký đã xác nhận (signup_count),P1: nhỏ hơn hoặc bằng sức chứa phòng (không cảnh báo); P2: lớn hơn sức chứa phòng (cảnh báo quá tải),—
+Lịch trước đó (schedule.previous_schedule),P1: None (không có lịch trước); P2: có lịch trước nhưng không có bài bị bỏ; P3: có lịch trước và có bài bị bỏ,—
+Số bài bị bỏ khỏi lịch có người đăng ký,P1: 0 bài (không cảnh báo); P2: có từ 1 bài trở lên (cảnh báo bài bị bỏ có người đăng ký),—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

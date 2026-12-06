@@ -1,8 +1,8 @@
 """V2-114 (custom_domain_points_to_site) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): so khớp
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): value, settings.SITE_HOST, custom_resolution, _resolve_host(SITE_HOST)
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số lượng IP trùng khớp (custom_ips)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): value, settings.SITE_HOST, custom_resolution, _resolve_host(SITE_HOST), canonical
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -93,7 +93,7 @@ def test_U165_BB_08(mocker, settings, caplog):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('site_res, custom_res, expected', [(('a', {'1.2.3.4', '5.6.7.8'}), ('b', {'1.2.3.4'}), True), (('a', {'5.6.7.8'}), ('b', {'1.2.3.4'}), False)], ids=['U165-BB-09', 'U165-BB-10'])
+@pytest.mark.parametrize('site_res, custom_res, expected', [(('a', {'1.2.3.4', '5.6.7.8'}), ('b', {'1.2.3.4'}), True), (('a', {'5.6.7.8'}), ('b', {'1.2.3.4'}), False), (('a', {'1.2.3.4', '5.6.7.8', '9.9.9.9'}), ('b', {'1.2.3.4', '5.6.7.8'}), True)], ids=['U165-BB-09', 'U165-BB-10', 'U165-BB-11'])
 def test_custom_domain_with_resolution_bva(mocker, settings, site_res, custom_res, expected):
     settings.SITE_HOST = SITE
     _resolver(mocker, {SITE: site_res})

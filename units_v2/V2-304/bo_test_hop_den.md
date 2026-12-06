@@ -10,8 +10,8 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Reviewer_teams (event_reviewer_teams(self.event)) | Độ dài chuỗi (bước nhảy 1 ký tự) | chuỗi hợp lệ giữa miền | độ dài len(reviewer_teams): 0 (biên rỗng), 1 (cận biên không rỗng) |
-| Other_teams (self.event.teams.exclude(is_reviewer=True)) | Độ dài chuỗi (bước nhảy 1 ký tự) | chuỗi hợp lệ giữa miền | độ dài len(other_teams): 0 (biên rỗng), 1 (cận biên không rỗng) |
+| Số lượng nhóm đánh giá (reviewer_teams) | Số lượng phần tử (bước nhảy 1) | 2 nhóm | 0, 1 (không thể < 0) |
+| Số lượng nhóm khác (other_teams) | Số lượng phần tử (bước nhảy 1) | 2 nhóm | 0, 1 (không thể < 0) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -19,8 +19,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Reviewer_teams (event_reviewer_teams(self.event)) | P1: không rỗng (≥ 1 nhóm reviewer); P2: rỗng (0 nhóm reviewer) | không có |
-| Other_teams (self.event.teams.exclude(is_reviewer=True)) | P1: không rỗng (≥ 1 nhóm khác); P2: rỗng (0 nhóm khác) | không có |
+| Số lượng nhóm đánh giá (reviewer_teams) | P1: từ 1 nhóm trở lên; P2: rỗng (0 nhóm) | không có |
+| Số lượng nhóm khác (other_teams) | P1: từ 1 nhóm trở lên; P2: rỗng (0 nhóm) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

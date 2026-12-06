@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Event.locales,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"`len(event.locales)`: 0 (dưới biên), 1 (biên ngưỡng `> 1`), 2 (cận biên `1 + 1`)"
+Số ngôn ngữ của sự kiện (event.locales),Số lượng phần tử (bước nhảy 1),2 ngôn ngữ,"0, 1, 2 (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Event.locales,P1: len(event.locales) <= 1 → không gán subject.help_text; P2: len(event.locales) > 1 → gán subject.help_text đa ngôn ngữ,không có
-Filtered_submissions,P1: None → fallback event.submissions.none(); P2: khác None → giữ nguyên đối tượng truyền vào,không có
-Has_filters,P1: False (mặc định); P2: True,không có
+Số ngôn ngữ của sự kiện (event.locales),P1: tối đa 1 ngôn ngữ (không gán gợi ý đa ngôn ngữ); P2: từ 2 ngôn ngữ trở lên (gán gợi ý đa ngôn ngữ),không có
+Danh sách bài nộp đã lọc (filtered_submissions),P1: None (dùng danh sách rỗng mặc định); P2: khác None (giữ nguyên danh sách truyền vào),không có
+Trạng thái có bộ lọc (has_filters),P1: False (mặc định); P2: True,không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

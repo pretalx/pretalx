@@ -10,6 +10,7 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 import pytest
+from django.core.exceptions import ValidationError
 from django.db import transaction
 import pretalx.event.domain.organiser as org_mod
 from pretalx.event.domain.organiser import create_organiser_with_team
@@ -90,6 +91,40 @@ def test_V2_287_BB_03_default_users_none_should_create_empty_team(monkeypatch):
 
     assert organiser.slug == "pycon"
     assert team.added == []
+
+def test_V2_287_BB_07_invalid_name_raises_validation_error(monkeypatch):
+    created_orgs, created_teams = _stub_deps(monkeypatch)
+    orig_init = org_mod.Organiser.__init__
+
+    def init_with_validation(self, *, name, slug):
+        orig_init(self, name=name, slug=slug)
+        if not name:
+            self.full_clean.side_effect = ValidationError("Name is required")
+
+    monkeypatch.setattr(org_mod.Organiser, "__init__", init_with_validation)
+
+    with pytest.raises(ValidationError):
+        create_organiser_with_team(name="", slug="pycon", users=[])
+
+    created_orgs[0].save.assert_not_called()
+    assert created_teams == []
+
+def test_V2_287_BB_08_invalid_slug_raises_validation_error(monkeypatch):
+    created_orgs, created_teams = _stub_deps(monkeypatch)
+    orig_init = org_mod.Organiser.__init__
+
+    def init_with_validation(self, *, name, slug):
+        orig_init(self, name=name, slug=slug)
+        if " " in slug or not slug:
+            self.full_clean.side_effect = ValidationError("Invalid slug")
+
+    monkeypatch.setattr(org_mod.Organiser, "__init__", init_with_validation)
+
+    with pytest.raises(ValidationError):
+        create_organiser_with_team(name="PyCon", slug="invalid slug", users=[])
+
+    created_orgs[0].save.assert_not_called()
+    assert created_teams == []
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.email | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài `self.email`: 0 (`""`) vs 1 (`"A"`) |
+| Email người dùng (`self.email`) | Độ dài chuỗi (bước nhảy 1 ký tự) | `"user@example.com"` (16 ký tự) | 0 ký tự (`""`) (không thể < 0), 1 ký tự (`"A"`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self._state.adding.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Trạng thái bản ghi mới (`self._state.adding` = `True`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.email | P1: chuỗi không rỗng (độ dài ≥ 1, có chữ hoa/khoảng trắng) → chuẩn hóa lower().strip(); P2: chuỗi rỗng "" hoặc None → giữ nguyên | — |
-| Self._state.adding | P1: True → exclude_user=None; P2: False → exclude_user=self | — (kiểu bool) |
+| Email người dùng (`self.email`) | P1: chuỗi không rỗng (độ dài ≥ 1, có chữ hoa/khoảng trắng) → chuẩn hóa `lower().strip()`; P2: chuỗi rỗng `""` hoặc `None` → giữ nguyên | — |
+| Trạng thái bản ghi mới (`self._state.adding`) | P1: `True` → `exclude_user=None`; P2: `False` → `exclude_user=self` | — (kiểu bool) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

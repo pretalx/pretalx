@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh: Không có biến mang biên số — chỉ phân hoạch tương đương yếu.
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): request.POST["session"] & dữ liệu SessionStore, request.POST["target"]
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): khóa phiên từ biểu mẫu (request.POST["session"]), dữ liệu phiên cha (parentdata trong SessionStore), đích chuyển hướng (request.POST["target"])
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

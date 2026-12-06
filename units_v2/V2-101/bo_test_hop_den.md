@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Data['options'] – số phần tử khác nhau (len(set)) | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | min=2,max=4: count 1, 2, 3, 4, 5; thêm 0 |
+| Số lựa chọn khác nhau trong `data['options']` | Số lượng phần tử (bước nhảy 1) | 3 lựa chọn | với `min=2, max=4`: `0` (biên rỗng, không thể < 0), `1` (`min-1`), `2` (`=min`), `4` (`=max`), `5` (`max+1`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Question (data hoặc fallback instance), Question.variant, Data['answer_file'] (đuôi file), Question.allowed_file_types.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Câu hỏi (`data` hoặc lấy từ `instance`), Loại câu hỏi (`question.variant`), Đuôi tệp đính kèm (`data['answer_file']`), Loại tệp được phép (`question.allowed_file_types`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,11 +20,11 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Question (data hoặc fallback instance) | P1: có trong data; P2: lấy từ self.instance khi partial update | — |
-| Question.variant | P1: MULTIPLE; P2: FILE; P3: khác (TEXT, CHOICES, ...) | — |
-| Data['options'] – số phần tử khác nhau (len(set)) | P1: min_options<=count<=max_options; P2: min/max None (không giới hạn) | P3: count<min_options; P4: count>max_options |
-| Data['answer_file'] (đuôi file) | P1: không có file; P2: đuôi thuộc danh sách cho phép (không phân biệt hoa thường) | P3: đuôi không cho phép; P4: không có đuôi |
-| Question.allowed_file_types | P1: None/[] (mặc định DOCUMENT_UPLOAD_TYPES); P2: token hợp lệ ('image/*', 'application/pdf') | P3: token lạ |
+| Câu hỏi (`data` hoặc lấy từ `instance`) | P1: có trong data; P2: lấy từ self.instance khi cập nhật một phần | — |
+| Loại câu hỏi (`question.variant`) | P1: MULTIPLE; P2: FILE; P3: loại khác (TEXT, CHOICES, ...) | — |
+| Số lựa chọn khác nhau trong `data['options']` | P1: min_options <= số lượng <= max_options; P2: min/max là None (không giới hạn) | P3: số lượng < min_options; P4: số lượng > max_options |
+| Đuôi tệp đính kèm (`data['answer_file']`) | P1: không có tệp; P2: đuôi thuộc danh sách cho phép (không phân biệt hoa thường) | P3: đuôi không cho phép; P4: không có đuôi |
+| Loại tệp được phép (`question.allowed_file_types`) | P1: None hoặc [] (mặc định DOCUMENT_UPLOAD_TYPES); P2: giá trị hợp lệ ('image/*', 'application/pdf') | P3: giá trị lạ (không tồn tại) |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (12 ca)
 

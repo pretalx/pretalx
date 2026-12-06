@@ -27,11 +27,11 @@
   },
   "v2_blackbox_summary": {
     "hop_den": {
-      "total": 11,
-      "passed": 9,
+      "total": 13,
+      "passed": 11,
       "xfailed": 2,
       "failed": 0,
-      "weak_ect_tcs": 6,
+      "weak_ect_tcs": 8,
       "robust_bva_tcs": 5
     }
   }

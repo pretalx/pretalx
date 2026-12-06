@@ -14,8 +14,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.request.user & self.request.event (vai trò reviewer qua user_reviewer_teams_in_event) | P1: không thuộc reviewer team nào (rỗng); P2: thuộc ít nhất 1 reviewer team (không rỗng) | không có |
-| Tập bài chưa review của user trong event (khi P2) | P1: có bài chưa review (count() > 0); P2: không còn bài chưa review (count() == 0) | không có |
+| Người dùng hiện tại (self.request.user) | P1: thuộc ít nhất 1 nhóm phản biện trong sự kiện; P2: không thuộc nhóm phản biện nào trong sự kiện | Không có |
+| Sự kiện hiện tại (self.request.event) | P1: có sự kiện hợp lệ | Không có |
+| Số bài chưa đánh giá (unreviewed_submissions_for_user) | P1: có bài chưa đánh giá (lớn hơn 0); P2: không còn bài chưa đánh giá (bằng 0) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (3 ca)
 

@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Event.speakers | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | số phần tử `len(event.speakers)`: 0, 1, 2 |
+| Số lượng diễn giả (event.speakers) | Số lượng phần tử (bước nhảy 1) | 3 diễn giả | 0, 1 (không thể < 0); lặp 2 diễn giả |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Event.speakers | P1: danh sách rỗng [] → generator rỗng; P2: danh sách có ≥ 1 speaker có đủ urls.public và urls.talks_ical → yield 2 URL mỗi speaker | P3: None (không iterable) → TypeError; P4: speaker thiếu thuộc tính urls → AttributeError |
+| Danh sách diễn giả (event.speakers) | P1: danh sách rỗng [] → không phát sinh URL; P2: danh sách có ≥ 1 diễn giả đủ urls.public và urls.talks_ical → phát sinh 2 URL mỗi diễn giả | P3: None (không lặp được) → ném TypeError; P4: diễn giả thiếu thuộc tính urls → ném AttributeError |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

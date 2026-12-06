@@ -70,3 +70,14 @@ def test_V2_264_BB_06(monkeypatch):
         lambda event, user: SimpleNamespace(filter=lambda target: [f"{target}:{user.pk}"]),
     )
     assert _DummyTable_bva.get_questions(ev, usr) == ["submission:1"]
+
+def test_V2_264_BB_07(monkeypatch):
+    ev = SimpleNamespace(pk=1)
+    usr = SimpleNamespace(pk=2)
+
+    monkeypatch.setattr(
+        table_module,
+        "questions_for_user",
+        lambda event, user: SimpleNamespace(filter=lambda target: [f"{target}:{user.pk}"]),
+    )
+    assert _DummyTable_bva.get_questions(ev, usr) == ["submission:2"]

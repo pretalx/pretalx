@@ -1,11 +1,11 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Self.slot.start,datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây),mức bình thường giữa vùng hợp lệ,"`slot.start == now()`, `now() - 1s`, `now() + 1s`"
+Thời điểm bắt đầu (self.slot.start),Ngày giờ (bước nhảy 1 giây),2026-06-01 10:00:00,"2026-06-01 11:59:59 (now - 1 giây), 2026-06-01 12:00:00 (now), 2026-06-01 12:00:01 (now + 1 giây)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Self.slot,P1: None; P2: đối tượng slot hợp lệ,—
-Self.slot.start,P1: None; P2: datetime < now() (quá khứ); P3: datetime >= now() (hiện tại / tương lai),—
+Lịch chiếu (self.slot),P1: None (chưa xếp lịch); P2: có đối tượng lịch chiếu,—
+Thời điểm bắt đầu (self.slot.start),P1: None; P2: trước thời điểm hiện tại (< now); P3: từ thời điểm hiện tại trở đi (>= now),—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

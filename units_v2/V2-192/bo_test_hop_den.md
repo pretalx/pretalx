@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Question.answers (sau lọc theo talks, speakers) | Số lượng phần tử (bước nhảy 1) | kích thước giữa miền hợp lệ | số lượng câu trả lời trong nhánh FILE: 0, 1, 2 |
+| Số câu trả lời đã lọc của câu hỏi (question.answers) | Số lượng phần tử (bước nhảy 1) | 3 câu trả lời | 0 (không thể < 0), 1, 2 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Question.variant.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Loại câu hỏi (question.variant), Tập bài nộp lọc (talks), Tập diễn giả lọc (speakers).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Question.variant | P1: QuestionVariant.CHOICES hoặc QuestionVariant.MULTIPLE → nhóm theo options, options__answer; P2: QuestionVariant.FILE → danh sách {"answer": a, "count": 1}; P3: các biến thể khác (TEXT, STRING, NUMBER, BOOLEAN, ...) → nhóm theo answer | không có |
-| Question.answers (sau lọc theo talks, speakers) | P1: không rỗng (≥ 1 câu trả lời); P2: rỗng (0 câu trả lời) | không có |
+| Loại câu hỏi (question.variant) | P1: CHOICES hoặc MULTIPLE (nhóm theo lựa chọn); P2: FILE (liệt kê từng tệp với count = 1); P3: Các loại khác như TEXT (nhóm theo nội dung trả lời) | — |
+| Số câu trả lời đã lọc của câu hỏi (question.answers) | P1: Có từ 1 câu trả lời trở lên; P2: Rỗng (0 câu trả lời) | — |
+| Tập bài nộp lọc (talks) | P1: Danh sách hoặc tập bài nộp truyền vào bộ lọc và count_missing_answers | — |
+| Tập diễn giả lọc (speakers) | P1: Danh sách hoặc tập diễn giả truyền vào bộ lọc và count_missing_answers | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

@@ -6,7 +6,13 @@
 
 ## 1. Phân tích giá trị biên (Biên mạnh & cận biên)
 
-Hàm này **không có biến đầu vào mang mốc biên số** (các biến đều là Bật/Tắt hoặc trạng thái rời rạc), nên chỉ áp dụng phân hoạch tương đương ở Mục 2.
+Chỉ các biến **đếm được / có thứ tự số** mới lấy được biên và 2 cận biên (`biên - ε`, `biên`, `biên + ε`). Khi thử từng mốc biên của 1 biến, tất cả các biến còn lại giữ nguyên ở mức bình thường (`nom`).
+
+| Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
+|---|---|---|---|
+| Chữ ký sự kiện (mail.event.mail_settings['signature']) | Độ dài chuỗi (bước nhảy 1 ký tự) | 12 ký tự | 0 ký tự (rỗng, không thể < 0), 1 ký tự ("a"); quanh tiền tố "-- " (3 ký tự): 2 ký tự ("--"), 3 ký tự ("-- "), 4 ký tự ("-- x") |
+
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Nội dung email (`mail.text`), Sự kiện của email (`mail.event`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -14,18 +20,19 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Mail.event | P1: None → trả về nguyên mail.text; P2: có đối tượng event → kiểm tra mail_settings['signature'] | không có |
-| Mail.event.mail_settings['signature'] | P1: rỗng ('' / None) → trả về nguyên mail.text; P2: không rỗng và sig.strip().startswith('-- ') là True → nối trực tiếp \n{sig}; P3: không rỗng và sig.strip().startswith('-- ') là False → nối \n-- \n{sig} | không có |
+| Nội dung email (mail.text) | P1: chuỗi văn bản bất kỳ (vd 'Hello') | Không có |
+| Sự kiện của email (mail.event) | P1: None → trả về nguyên mail.text; P2: có đối tượng event → kiểm tra chữ ký trong mail_settings | Không có |
+| Chữ ký sự kiện (mail.event.mail_settings['signature']) | P1: rỗng ('' hoặc None) → trả về nguyên mail.text; P2: không rỗng và sau strip bắt đầu bằng '-- ' → nối trực tiếp \n{sig}; P3: không rỗng và sau strip không bắt đầu bằng '-- ' → chèn tiền tố \n-- \n{sig} | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-171-BB-01` | Phân hoạch | mail.event: P1 | Không có | mail(text='Hello', event=None) | 'Hello' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-171-BB-02` | Phân hoạch | mail.event: P2; signature: P1 | Không có | mail(text='Hello', event=Event(signature='')) | 'Hello' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-171-BB-03` | Phân hoạch | mail.event: P2; signature: P2 | Không có | mail(text='Hello', event=Event(signature='-- \nTeam')) | 'Hello\n-- \nTeam' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-171-BB-04` | Phân hoạch | mail.event: P2; signature: P2 (có khoảng trắng đầu) | Không có | mail(text='Hello', event=Event(signature='  -- \nTeam')) | 'Hello\n  -- \nTeam' | Đúng như kết quả mong đợi | **Pass** |
-| `V2-171-BB-05` | Phân hoạch | mail.event: P2; signature: P3 | Không có | mail(text='Hello', event=Event(signature='Best regards')) | 'Hello\n-- \nBest regards' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-171-BB-01` | Phân hoạch | mail.text: P1; mail.event: P1 | Không có | mail(text='Hello', event=None) | 'Hello' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-171-BB-02` | Phân hoạch | mail.text: P1; mail.event: P2; signature: P1 | Không có | mail(text='Hello', event=Event(signature='')) | 'Hello' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-171-BB-03` | Phân hoạch | mail.text: P1; mail.event: P2; signature: P2 | Không có | mail(text='Hello', event=Event(signature='-- \nTeam')) | 'Hello\n-- \nTeam' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-171-BB-04` | Phân hoạch | mail.text: P1; mail.event: P2; signature: P2 (có khoảng trắng đầu) | Không có | mail(text='Hello', event=Event(signature='  -- \nTeam')) | 'Hello\n  -- \nTeam' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-171-BB-05` | Phân hoạch | mail.text: P1; mail.event: P2; signature: P3 | Không có | mail(text='Hello', event=Event(signature='Best regards')) | 'Hello\n-- \nBest regards' | Đúng như kết quả mong đợi | **Pass** |
 | `V2-171-BB-06` | Biên | signature: độ dài 0 ('') | Không có | mail(text='Hi', event=Event(signature='')) | 'Hi' | Đúng như kết quả mong đợi | **Pass** |
 | `V2-171-BB-07` | Cận biên | signature: độ dài 1 ('a') | Không có | mail(text='Hi', event=Event(signature='a')) | 'Hi\n-- \na' | Đúng như kết quả mong đợi | **Pass** |
 | `V2-171-BB-08` | Cận biên | signature: tiền tố '--' (2 ký tự, thiếu dấu cách cuối) | Không có | mail(text='Hi', event=Event(signature='--')) | 'Hi\n-- \n--' | Đúng như kết quả mong đợi | **Pass** |

@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| State của submission dùng access code | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số submission: 0, 1 |
+| Số bài nộp khác nháp dùng mã truy cập (self.object.submissions) | Số lượng phần tử (bước nhảy 1) | 2 bài nộp | 0 bài nộp (rỗng, không thể < 0); 1 bài nộp |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.action.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Hành động của trang (self.action), Trạng thái bài nộp dùng mã (state).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.action | P1: 'detail' hoặc 'update' -> thêm submissions; P2: khác ('list','create') | — |
-| State của submission dùng access code | P1: khác DRAFT -> hiện; P2: DRAFT -> loại | — |
+| Hành động của trang (self.action) | P1: xem chi tiết hoặc chỉnh sửa ('detail' hoặc 'update'); P2: hành động khác ('list' hoặc 'create') | Không có |
+| Trạng thái bài nộp dùng mã (state) | P1: khác bản nháp (được hiển thị); P2: bản nháp DRAFT (bị loại) | Không có |
+| Số bài nộp dùng mã truy cập (submissions) | P1: rỗng (0 bài nộp); P2: có ít nhất 1 bài nộp (>= 1 bài) | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 

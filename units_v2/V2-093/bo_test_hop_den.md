@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Event.current_schedule.version | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài chuỗi/hậu tố: `0` (`""`, `"1."`) và `1` (`"0"`, `"1.0"`); giá trị số hậu tố `0`, `1`, `9`→`10` |
+| Phiên bản lịch hiện tại (`event.current_schedule.version`) | Độ dài chuỗi (bước nhảy 1 ký tự) | `"1.2"` | độ dài chuỗi/hậu tố: `0` (`""`, `"1."`, không thể < 0), `1` (`"0"`, `"1.0"`, cận biên `0+1`); giá trị hậu tố `0` (`"1.0"`), `9` (`"0.9"`→`"0.10"`) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Event.current_schedule.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Lịch phát hành hiện tại (`event.current_schedule`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,16 +20,18 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Event.current_schedule | P1: None → "0.1"; P2: có lịch hiện tại (.version) | — |
-| Event.current_schedule.version | P1: chứa dấu phân cách (,, ., -, _) và hậu tố là chữ số → tăng hậu tố lên +1; P2: chứa dấu phân cách nhưng hậu tố không phải chữ số → ""; P3: không có dấu phân cách và là chuỗi chữ số → tăng lên +1; P4: không có dấu phân cách và không phải chữ số / chuỗi rỗng → "" | — |
+| Lịch phát hành hiện tại (`event.current_schedule`) | P1: None → "0.1"; P2: có lịch hiện tại (.version) | — |
+| Phiên bản lịch hiện tại (`event.current_schedule.version`) | P1: chứa dấu phân cách (,, ., -, _) và hậu tố chữ số → tăng hậu tố lên +1; P2: chứa dấu phân cách nhưng hậu tố không phải số → ""; P3: thuần chữ số không dấu phân cách → tăng +1; P4: không dấu phân cách và không phải số / chuỗi rỗng → "" | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (13 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
 | `V2-093-BB-01` | Phân hoạch | current_schedule: P1 (None) | event.current_schedule=None | guess_schedule_version(event) | "0.1" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-093-BB-02` | Phân hoạch | current_schedule: P2; version: P1 (dấu .) | version="1.2" | guess_schedule_version(event) | "1.3" | Đúng như kết quả mong đợi | **Pass** |
-| `V2-093-BB-03` | Phân hoạch | current_schedule: P2; version: P1 (dấu ,, -, _) | version="1,4" / "v1-9" / "rel_2" | guess_schedule_version(event) | "1,5" / "v1-10" / "rel_3" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-093-BB-03a` | Phân hoạch | current_schedule: P2; version: P1 (dấu ,) | version="1,4" | guess_schedule_version(event) | "1,5" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-093-BB-03b` | Phân hoạch | current_schedule: P2; version: P1 (dấu -) | version="v1-9" | guess_schedule_version(event) | "v1-10" | Đúng như kết quả mong đợi | **Pass** |
+| `V2-093-BB-03c` | Phân hoạch | current_schedule: P2; version: P1 (dấu _) | version="rel_2" | guess_schedule_version(event) | "rel_3" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-093-BB-04` | Phân hoạch | current_schedule: P2; version: P2 (hậu tố không phải số) | version="1.alpha" | guess_schedule_version(event) | "" | Đúng như kết quả mong đợi | **Pass** |
 | `V2-093-BB-05` | Phân hoạch | current_schedule: P2; version: P3 (thuần chữ số, không dấu phân cách) | version="5" | guess_schedule_version(event) | Mong đợi "6"; thực tế trả về "_6" do biến separator giữ giá trị cuối "_" sau vòng lặp for [NGHI LỖI] | XFAIL (NGHI LỖI: biến vòng lặp separator bị rò thành "_" khi không có dấu phân cách) | **XFAIL** |
 | `V2-093-BB-06` | Phân hoạch | current_schedule: P2; version: P4 (chữ, không dấu phân cách) | version="draft" | guess_schedule_version(event) | "" | Đúng như kết quả mong đợi | **Pass** |

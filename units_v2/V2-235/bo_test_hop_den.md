@@ -10,7 +10,7 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| App_configs | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | độ dài danh sách `app_configs`: 0 (`[]`, biên) vs 1 (`[cfg1]`, cận biên) |
+| Số lượng cấu hình ứng dụng (app_configs) | Số lượng phần tử (bước nhảy 1) | 2 cấu hình | 0, 1 (không thể < 0) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -18,7 +18,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| App_configs | P1: None → gọi _postgres_version_messages(); P2: danh sách rỗng [] → gọi _postgres_version_messages(); P3: danh sách không rỗng [cfg1, ...] → trả về [] | không có |
+| Danh sách cấu hình ứng dụng (app_configs) | P1: None → gọi _postgres_version_messages(); P2: danh sách rỗng [] → gọi _postgres_version_messages(); P3: danh sách có ≥ 1 cấu hình → bỏ qua kiểm tra và trả về [] | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 

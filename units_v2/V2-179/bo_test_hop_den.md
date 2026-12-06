@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.danh sách (số lượng mail mail_count) | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `mail_count`: 0 (biên rỗng), 1 (cận biên số ít), 2 (cận biên số nhiều) |
+| Số lượng thư cần xóa (self.queryset) | Số lượng phần tử (bước nhảy 1) | 3 thư | 0 (không thể < 0, báo lỗi), 1 (số ít), 2 (số nhiều) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.action_back_url.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Đường dẫn quay lại (self.action_back_url), Người thực hiện (self.request.user), Yêu cầu HTTP (request).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.danh sách (số lượng mail mail_count) | Theo điều kiện đầu vào hợp lệ | — |
-| Self.action_back_url | Theo điều kiện đầu vào hợp lệ | — |
+| Số lượng thư cần xóa (self.queryset) | P1: Rỗng (0 thư → báo lỗi, không xóa); P2: Đúng 1 thư (thông báo số ít); P3: Từ 2 thư trở lên (thông báo số nhiều) | — |
+| Đường dẫn quay lại (self.action_back_url) | P1: Chuỗi URL chuyển hướng hợp lệ sau khi xử lý | — |
+| Người thực hiện (self.request.user) | P1: Tài khoản người dùng hợp lệ để ghi nhật ký xóa | — |
+| Yêu cầu HTTP (request) | P1: Đối tượng yêu cầu HTTP hợp lệ để gắn thông báo | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

@@ -1,20 +1,22 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Team liên quan,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số team: 0, 1, 2"
+Số nhóm áp dụng cho sự kiện,Số lượng phần tử (bước nhảy 1),2 nhóm,"0 (không thể < 0), 1, 2"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Event_permission_cache[event.pk],P1: có 'permissions' → trả cache; P2: không có/không có khóa,—
-Is_administrator,P1: True (thêm 5 quyền admin); P2: False,—
-Team liên quan,P1: cùng organiser & all_events; P2: cùng organiser & event trong limit_events; P3: organiser khác/không gồm event (loại),—
-Team.is_reviewer & limit_track_pks,P1: không reviewer; P2: reviewer không giới hạn track ('__all__'); P3: reviewer có giới hạn track,—
+Bộ nhớ đệm quyền sự kiện (event_permission_cache),P1: đã có khóa 'permissions' → trả từ cache; P2: chưa có khóa 'permissions',—
+Quyền quản trị viên (is_administrator),P1: True (thêm 5 quyền quản trị); P2: False,—
+Số nhóm áp dụng cho sự kiện,P1: 0 nhóm (rỗng); P2: từ 1 nhóm trở lên,—
+Phạm vi sự kiện của nhóm (all_events),P1: cùng tổ chức và áp dụng mọi sự kiện; P2: cùng tổ chức và chứa sự kiện trong limit_event_pks; P3: khác tổ chức hoặc không chứa sự kiện (bị loại),—
+Quyền duyệt bài của nhóm (is_reviewer),P1: True (nhóm duyệt bài); P2: False (không phải nhóm duyệt bài),—
+Giới hạn chủ đề duyệt bài (limit_track_pks),P1: rỗng (duyệt mọi chủ đề → '__all__'); P2: có ít nhất 1 chủ đề giới hạn,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U080-BB-01,Phân hoạch,event_permission_cache[event.pk]: P1,event_permission_cache {E.pk: {'permissions': {'x'}}},get_permissions_for_event(E),Trả {'x'} không truy vấn team,Đúng như kết quả mong đợi,Pass
-U080-BB-02,Phân hoạch,event_permission_cache[event.pk]: P2; is_administrator: P1; team liên quan: P3,user là administrator; thuộc team của organiser khác với permission_set {'is_reviewer'},get_permissions_for_event(E),"Trả đúng {'can_create_events','can_change_teams','can_change_organiser_settings','can_change_event_settings','can_change_submissions'} (không có 'is_reviewer'); cache reviewer_team_pks == set()",Đúng như kết quả mong đợi,Pass
-U080-BB-03,Phân hoạch,event_permission_cache[event.pk]: P2; is_administrator: P2; team liên quan: P1; team.is_reviewer & limit_track_pks: P2,"team cùng organiser all_events, is_reviewer, limit_track_pks rỗng, permission_set {'is_reviewer'}",get_permissions_for_event(E),Trả {'is_reviewer'}; cache reviewer_team_pks == {'__all__'},Đúng như kết quả mong đợi,Pass
-U080-BB-04,Phân hoạch,event_permission_cache[event.pk]: P2; is_administrator: P2; team liên quan: P2; team.is_reviewer & limit_track_pks: P3,"team pk=7 cùng organiser, limit_events=[E], is_reviewer, limit_track_pks=[t1], permission_set {'is_reviewer'}",get_permissions_for_event(E),Trả {'is_reviewer'}; cache reviewer_team_pks == {7},Đúng như kết quả mong đợi,Pass
-U080-BB-05,Biên,event_permission_cache[event.pk]: P2; is_administrator: P2 (biên số team=0),"user không admin, không team",get_permissions_for_event(E),"Trả set(); cache[E.pk]=={'permissions': set(), 'reviewer_team_pks': set()}",Đúng như kết quả mong đợi,Pass
-U080-BB-06,Cận biên,team liên quan: P1; team.is_reviewer & limit_track_pks: P1 (cận biên số team=1),"1 team all_events không reviewer, permission_set {'can_change_submissions'}",get_permissions_for_event(E),Trả {'can_change_submissions'}; reviewer_team_pks set(),Đúng như kết quả mong đợi,Pass
-U080-BB-07,Cận biên,team.is_reviewer & limit_track_pks: P2 (cận biên số team=2),"2 team: A reviewer không giới hạn track, B reviewer giới hạn track",get_permissions_for_event(E),reviewer_team_pks=={'__all__'} (bỏ qua team B),Đúng như kết quả mong đợi,Pass
+U080-BB-01,Phân hoạch,event_permission_cache: P1,event_permission_cache {E.pk: {'permissions': {'x'}}},get_permissions_for_event(E),Trả {'x'} không truy vấn team,Đúng như kết quả mong đợi,Pass
+U080-BB-02,Phân hoạch,event_permission_cache: P2; is_administrator: P1; Phạm vi sự kiện của nhóm: P3,user là administrator; thuộc team của organiser khác với permission_set {'is_reviewer'},get_permissions_for_event(E),"Trả đúng {'can_create_events','can_change_teams','can_change_organiser_settings','can_change_event_settings','can_change_submissions'} (không có 'is_reviewer'); cache reviewer_team_pks == set()",Đúng như kết quả mong đợi,Pass
+U080-BB-03,Phân hoạch,event_permission_cache: P2; is_administrator: P2; Phạm vi sự kiện: P1; is_reviewer: P1; limit_track_pks: P1,"team cùng organiser all_events, is_reviewer=True, limit_track_pks rỗng",get_permissions_for_event(E),Trả {'is_reviewer'}; cache reviewer_team_pks == {'__all__'},Đúng như kết quả mong đợi,Pass
+U080-BB-04,Phân hoạch,event_permission_cache: P2; is_administrator: P2; Phạm vi sự kiện: P2; is_reviewer: P1; limit_track_pks: P2,"team cùng organiser, limit_events=[E], is_reviewer=True, limit_track_pks=[t1]",get_permissions_for_event(E),Trả {'is_reviewer'}; cache reviewer_team_pks == {team.pk},Đúng như kết quả mong đợi,Pass
+U080-BB-05,Biên,Số nhóm áp dụng cho sự kiện = 0,"user không admin, không team",get_permissions_for_event(E),"Trả set(); cache[E.pk]=={'permissions': set(), 'reviewer_team_pks': set()}",Đúng như kết quả mong đợi,Pass
+U080-BB-06,Cận biên,Số nhóm áp dụng cho sự kiện = 1; is_reviewer: P2,"1 team all_events không reviewer, permission_set {'can_change_submissions'}",get_permissions_for_event(E),Trả {'can_change_submissions'}; reviewer_team_pks == set(),Đúng như kết quả mong đợi,Pass
+U080-BB-07,Cận biên,Số nhóm áp dụng cho sự kiện = 2; limit_track_pks: P1 và P2,"2 team: A reviewer không giới hạn track, B reviewer giới hạn track",get_permissions_for_event(E),reviewer_team_pks == {'__all__'} (bỏ qua team B),Đúng như kết quả mong đợi,Pass

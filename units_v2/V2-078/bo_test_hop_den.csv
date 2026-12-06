@@ -1,12 +1,13 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Lines của BreaklessListPreprocessor.run(lines),Số lượng phần tử (bước nhảy 1),kích thước giữa miền hợp lệ,"Số dòng lines: 0, 1, 2; Số khoảng trắng thụt lề đầu dòng LIST_INTERRUPT_RE: 0, 3 (khớp), 4 (không khớp)"
+Số dòng danh sách đầu vào (lines),Số lượng phần tử (bước nhảy 1),3 dòng,"0 (không thể < 0), 1, 2"
+Số khoảng trắng thụt lề đầu dòng mục danh sách,Số nguyên (bước nhảy 1),1 khoảng trắng,"0 (tối thiểu khớp; không thể < 0), 1, 2, 3 (tối đa khớp), 4 (không khớp)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
 Lời gọi markdown_engine(),P1: Gọi lần đầu (sau cache_clear()) → khởi tạo markdown.Markdown kèm các extension; P2: Gọi lại → trả về cùng instance được cache,không có
-Lines của BreaklessListPreprocessor.run(lines),"P1: Danh sách rỗng []; P2: Dòng thường theo sau bởi 1 mục list (- a, * a, + a, 1. a) → chèn """" trước mục đầu; P3: Nhiều mục list liên tiếp → chỉ chèn 1 """" trước mục đầu; P4: Danh sách ngắt bởi dòng trống/khoảng trắng rồi có danh sách mới → reset và chèn """" cho danh sách mới; P5: Dòng thường không phải list → giữ nguyên",không có
-Text truyền vào engine.reset().convert(text),P1: Cú pháp gạch ngang ~~text~~ → <del>text</del>; P2: Danh sách không có dòng trống phía trước → sinh <ul><li>...</li></ul>,không có
+Danh sách dòng đầu vào (lines),"P1: Danh sách rỗng []; P2: Dòng thường theo sau bởi 1 mục list (- a, * a, + a, 1. a) → chèn """" trước mục đầu; P3: Nhiều mục list liên tiếp → chỉ chèn 1 """" trước mục đầu; P4: Danh sách ngắt bởi dòng trống rồi có danh sách mới → reset và chèn """" cho danh sách mới; P5: Dòng thường không phải list → giữ nguyên",không có
+Văn bản đầu vào cho convert (text),P1: Cú pháp gạch ngang ~~text~~ → <del>text</del>; P2: Danh sách không có dòng trống phía trước → sinh <ul><li>...</li></ul>,không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
@@ -22,3 +23,5 @@ V2-078-BB-09,Cận biên,len(lines) = 2 (2 mục list liên tiếp),Preprocessor
 V2-078-BB-10,Biên,"Thụt lề 0 khoảng trắng (^ {0,3}, min khớp)",Preprocessor breakless_lists,"pp.run([""Intro"", ""- a""])","[""Intro"", """", ""- a""]",Đúng như kết quả mong đợi,Pass
 V2-078-BB-11,Biên,"Thụt lề 3 khoảng trắng (^ {0,3}, max khớp)",Preprocessor breakless_lists,"pp.run([""Intro"", ""   - a""])","[""Intro"", """", ""   - a""]",Đúng như kết quả mong đợi,Pass
 V2-078-BB-12,Cận biên,"Thụt lề 4 khoảng trắng (max+1, không khớp LIST_INTERRUPT_RE)",Preprocessor breakless_lists,"pp.run([""Intro"", ""    - a""])","[""Intro"", ""    - a""]",Đúng như kết quả mong đợi,Pass
+V2-078-BB-13,Cận biên,"Thụt lề 1 khoảng trắng (min+1, khớp LIST_INTERRUPT_RE)",Preprocessor breakless_lists,"pp.run([""Intro"", "" - a""])","[""Intro"", """", "" - a""]",Đúng như kết quả mong đợi,Pass
+V2-078-BB-14,Cận biên,"Thụt lề 2 khoảng trắng (max-1, khớp LIST_INTERRUPT_RE)",Preprocessor breakless_lists,"pp.run([""Intro"", ""  - a""])","[""Intro"", """", ""  - a""]",Đúng như kết quả mong đợi,Pass

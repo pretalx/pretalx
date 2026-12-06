@@ -10,8 +10,8 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.effective_signup_capacity | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `capacity = 0`, `capacity = 1` |
-| Self.confirmed_signup_count | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `count = capacity - 1`, `count = capacity`, `count = capacity + 1` |
+| Sức chứa đăng ký (self.effective_signup_capacity) | Số nguyên (bước nhảy 1) | 10 | 0, 1 (không thể < 0) |
+| Số lượt đã xác nhận (self.confirmed_signup_count) | Số nguyên (bước nhảy 1) | 5 | 0, 1 (không thể < 0); 9, 10, 11 (tại sức chứa = 10) |
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -19,10 +19,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.effective_signup_capacity | P1: None (không giới hạn); P2: int >= 0 với capacity > confirmed_signup_count; P3: int >= 0 với capacity <= confirmed_signup_count | — |
-| Self.confirmed_signup_count | P1: < capacity (còn chỗ); P2: == capacity (vừa đủ); P3: > capacity (vượt sức chứa) | — |
+| Sức chứa đăng ký (self.effective_signup_capacity) | P1: None (không giới hạn); P2: số nguyên >= 0 còn chỗ (> số đã xác nhận); P3: số nguyên >= 0 hết chỗ (<= số đã xác nhận) | — |
+| Số lượt đã xác nhận (self.confirmed_signup_count) | P1: từ 0 đến < sức chứa (còn chỗ); P2: bằng sức chứa (vừa đủ); P3: lớn hơn sức chứa (vượt sức chứa) | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (9 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -35,3 +35,5 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-396-BB-07` | Biên | confirmed_signup_count == capacity (10) | effective_signup_capacity=10 | confirmed_signup_count=10 | 0 | Đúng như kết quả mong đợi | **Pass** |
 | `V2-396-BB-08` | Cận biên | confirmed_signup_count = capacity - 1 (9) | effective_signup_capacity=10 | confirmed_signup_count=9 | 1 | Đúng như kết quả mong đợi | **Pass** |
 | `V2-396-BB-09` | Cận biên | confirmed_signup_count = capacity + 1 (11) | effective_signup_capacity=10 | confirmed_signup_count=11 | 0 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-396-BB-10` | Biên | confirmed_signup_count = 0 (biên dưới không âm) | effective_signup_capacity=10 | confirmed_signup_count=0 | 10 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-396-BB-11` | Cận biên | confirmed_signup_count = 1 (0 + 1) | effective_signup_capacity=10 | confirmed_signup_count=1 | 9 | Đúng như kết quả mong đợi | **Pass** |

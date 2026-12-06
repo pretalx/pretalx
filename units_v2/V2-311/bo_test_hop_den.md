@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Đội reviewer của user trong event | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | số team: 0, 1, 2 |
+| Số lượng nhóm đánh giá của người dùng (reviewer_teams) | Số lượng phần tử (bước nhảy 1) | 2 nhóm | 0, 1, 2 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Event.active_review_phase.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Giai đoạn đánh giá đang hoạt động (event.active_review_phase).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Đội reviewer của user trong event | P1: không có team; P2: tất cả team force_hide_speaker_names=True; P3: có ít nhất 1 team không force_hide | — |
-| Event.active_review_phase | P1: None; P2: phase.can_see_speaker_names=True; P3: =False | — |
+| Số lượng nhóm đánh giá của người dùng (reviewer_teams) | P1: không có nhóm nào (0 nhóm); P2: tất cả nhóm đều ép ẩn tên diễn giả; P3: có ít nhất 1 nhóm không ép ẩn tên | không có |
+| Giai đoạn đánh giá đang hoạt động (event.active_review_phase) | P1: không có (None); P2: cho phép xem tên diễn giả; P3: không cho phép xem tên diễn giả | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (6 ca)
 

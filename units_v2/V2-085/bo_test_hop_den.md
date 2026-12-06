@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Get_send_mail_exceptions(request) | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | Số lượng lỗi `len(errors)`: 0, 1, 2 |
+| Số lỗi trả về từ `get_send_mail_exceptions(request)` | Số lượng phần tử (bước nhảy 1) | 0 lỗi | 0 (không lỗi; không thể < 0), 1, 2 |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Truy vấn queued_mails.get(pk=...), Mail.state, Request.headers.get("HX-Request").
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Kết quả tìm thư theo mã (`queued_mails.get`), Trạng thái thư (`mail.state`), Tiêu đề yêu cầu HTMX (`HX-Request`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,10 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Truy vấn queued_mails.get(pk=...) | P1: Tìm thấy mail | P2: Ném QueuedMail.DoesNotExist → báo lỗi + redirect outbox |
-| Mail.state | P1: QueuedMailStates.DRAFT → tiếp tục kiểm tra gửi | P2: Khác DRAFT (vd QueuedMailStates.SENT) → báo lỗi đã gửi + redirect outbox |
-| Get_send_mail_exceptions(request) | P1: Rỗng [] → tiến hành send_draft | P2: Không rỗng (1+ lỗi) → ghi từng lỗi + redirect outbox |
-| Request.headers.get("HX-Request") | P1: Truthy (vd "true") → HttpResponse(200) + header HX-Trigger: updateSidebarCount; P2: Falsy/không có → messages.success + redirect outbox | không có |
+| Kết quả tìm thư theo mã (`queued_mails.get`) | P1: Tìm thấy thư | P2: Ném `QueuedMail.DoesNotExist` → báo lỗi và chuyển hướng về `outbox` |
+| Trạng thái thư (`mail.state`) | P1: `QueuedMailStates.DRAFT` → tiếp tục kiểm tra gửi | P2: Khác `DRAFT` (vd `QueuedMailStates.SENT`) → báo lỗi đã gửi và chuyển hướng về `outbox` |
+| Danh sách lỗi gửi thư (`get_send_mail_exceptions`) | P1: Rỗng `[]` → tiến hành gửi thư | P2: Không rỗng (từ 1 lỗi trở lên) → ghi từng lỗi và chuyển hướng về `outbox` |
+| Tiêu đề yêu cầu HTMX (`HX-Request`) | P1: Có giá trị đúng (vd `"true"`) → `HttpResponse(200)` kèm `HX-Trigger`; P2: Rỗng hoặc không có → ghi thông báo thành công và chuyển hướng về `outbox` | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

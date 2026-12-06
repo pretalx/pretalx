@@ -155,13 +155,53 @@ def test_U014_BB_07():
     assert data[0]["first_start"] is None and data[0]["last_end"] is None
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('date_to, indexes', [(10, [1]), (11, [1, 2])], ids=['U014-BB-08', 'U014-BB-12'])
+@pytest.mark.parametrize(
+    "date_to, indexes",
+    [(9, []), (10, [1]), (11, [1, 2])],
+    ids=["V2-008-BB-17", "U014-BB-08", "U014-BB-12"],
+)
 def test_schedule_data_day_count(date_to, indexes):
     event = _event(date_to=date_to)
     assert [d["index"] for d in ScheduleData(event.wip_schedule).data] == indexes
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('start, expected_index', [pytest.param(B(11, 3, 0), 1, marks=pytest.mark.xfail(reason='NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau', strict=True)), (B(10, 10), 1), (B(12, 10), 3), (B(11, 2, 59), 1), pytest.param(B(11, 3, 1), 1, marks=pytest.mark.xfail(reason='NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau', strict=True)), (B(9, 10), None), (B(13, 10), None)], ids=['U014-BB-09', 'U014-BB-10', 'U014-BB-11', 'U014-BB-13', 'U014-BB-14', 'U014-BB-15', 'U014-BB-16'])
+@pytest.mark.parametrize(
+    "start, expected_index",
+    [
+        pytest.param(
+            B(11, 3, 0),
+            1,
+            marks=pytest.mark.xfail(
+                reason="NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau",
+                strict=True,
+            ),
+        ),
+        (B(10, 10), 1),
+        (B(11, 10), 2),
+        (B(12, 10), 3),
+        (B(11, 2, 59), 1),
+        pytest.param(
+            B(11, 3, 1),
+            1,
+            marks=pytest.mark.xfail(
+                reason="NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau",
+                strict=True,
+            ),
+        ),
+        (B(9, 10), None),
+        (B(13, 10), None),
+    ],
+    ids=[
+        "U014-BB-09",
+        "U014-BB-10",
+        "V2-008-BB-18",
+        "U014-BB-11",
+        "U014-BB-13",
+        "U014-BB-14",
+        "U014-BB-15",
+        "U014-BB-16",
+    ],
+)
 def test_schedule_data_day_assignment(start, expected_index):
     event = _event()
     talk = _slot(event, RoomFactory(event=event), start)

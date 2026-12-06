@@ -1,23 +1,24 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Threshold,Độ dài chuỗi (bước nhảy 1 ký tự),mức bình thường giữa vùng hợp lệ,"len = threshold-1, threshold, threshold+1"
+Độ dài chuỗi so với ngưỡng (với threshold = 10),Độ dài chuỗi (bước nhảy 1 ký tự),15 ký tự,"9, 10, 11 ký tự (mốc threshold = 10)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Old_value/new_value,P1: cả hai str khác rỗng → diff,"P2: một bên None/''; P3: kiểu khác str (int, list)"
-Threshold,P1: None/0 → luôn diff; P2: >0 → chỉ diff khi len(old) hoặc len(new) >= threshold,—
-Markdown,P1: True → render markdown nếu phát hiện; P2: False,—
-Nội dung,P1: văn bản thường; P2: chứa markdown; P3: chứa ký tự HTML,—
+Giá trị cũ (old_value),P1: chuỗi khác rỗng,"P2: None hoặc chuỗi rỗng ''; P3: kiểu khác chuỗi (int, list)"
+Giá trị mới (new_value),P1: chuỗi khác rỗng,"P2: None hoặc chuỗi rỗng ''; P3: kiểu khác chuỗi (int, list)"
+Ngưỡng độ dài tối thiểu (threshold),P1: None hoặc 0 (luôn so sánh); P2: số nguyên dương (chỉ so sánh khi có chuỗi dài ≥ threshold),—
+Bật hiển thị Markdown (markdown),P1: True (render Markdown nếu phát hiện); P2: False (không render Markdown),—
+Định dạng nội dung chuỗi,P1: văn bản thường; P2: chứa cú pháp Markdown; P3: chứa ký tự HTML,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U017-BB-01,Phân hoạch,old_value/new_value: P1; threshold: P1; markdown: P1; nội dung: P1,-,"render_diff('hello world', 'hello there')",is_diff True; old_html chứa 'hello ' và '<del>world</del>'; new_html chứa '<ins>there</ins>',Đúng như kết quả mong đợi,Pass
-U017-BB-02,Phân hoạch,old_value/new_value: P1; threshold: P2; markdown: P1; nội dung: P2,-,"render_diff('line1\nold *x*', 'line1\nnew *x*', threshold=5)",is_diff True (len >= 5); old_html/new_html đã qua render_markdown (có thẻ <p>/<em>) chứa <del>old</del>/<ins>new</ins>,Đúng như kết quả mong đợi,Pass
-U017-BB-03,Phân hoạch,old_value/new_value: P1; threshold: P1; markdown: P2; nội dung: P3,-,"render_diff('a <b>', 'a <c>', markdown=False)","is_diff True; HTML chứa '&lt;b&gt;' / '&lt;c&gt;', không có thẻ <b> thô",Đúng như kết quả mong đợi,Pass
-U017-BB-04,Phân hoạch,old_value/new_value: P2 (None/None),-,"render_diff(None, None)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
-U017-BB-05,Phân hoạch,"old_value/new_value: P2 (một bên None, markdown)",-,"render_diff(None, '**x**')","{'is_diff': False, 'new_html': render_markdown('**x**')} (chứa '<strong>x</strong>'); không có old_html",Đúng như kết quả mong đợi,Pass
-U017-BB-06,Phân hoạch,"old_value/new_value: P2 (một bên '', markdown=False)",-,"render_diff('', '**x**', markdown=False)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
-U017-BB-07,Phân hoạch,old_value/new_value: P3,-,"render_diff(1, 2)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
-U017-BB-08,Biên,threshold: len = threshold (P2),-,"render_diff('a'*10, 'b'*9, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass
-U017-BB-09,Cận biên,threshold: len = threshold-1,-,"render_diff('a'*9, 'b'*9, threshold=10)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
-U017-BB-10,Cận biên,threshold: len = threshold+1,-,"render_diff('a'*11, 'b'*11, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass
+U017-BB-01,Phân hoạch,old_value: P1; new_value: P1; threshold: P1; markdown: P1; nội dung: P1,-,"render_diff('hello world', 'hello there')",is_diff True; old_html chứa 'hello ' và '<del>world</del>'; new_html chứa '<ins>there</ins>',Đúng như kết quả mong đợi,Pass
+U017-BB-02,Phân hoạch,old_value: P1; new_value: P1; threshold: P2; markdown: P1; nội dung: P2,-,"render_diff('line1\nold *x*', 'line1\nnew *x*', threshold=5)",is_diff True (len >= 5); old_html/new_html đã qua render_markdown (có thẻ <p>/<em>) chứa <del>old</del>/<ins>new</ins>,Đúng như kết quả mong đợi,Pass
+U017-BB-03,Phân hoạch,old_value: P1; new_value: P1; threshold: P1; markdown: P2; nội dung: P3,-,"render_diff('a <b>', 'a <c>', markdown=False)","is_diff True; HTML chứa '&lt;b&gt;' / '&lt;c&gt;', không có thẻ <b> thô",Đúng như kết quả mong đợi,Pass
+U017-BB-04,Phân hoạch,old_value: P2; new_value: P2,-,"render_diff(None, None)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
+U017-BB-05,Phân hoạch,old_value: P2; new_value: P1; markdown: P1; nội dung: P2,-,"render_diff(None, '**x**')","{'is_diff': False, 'new_html': render_markdown('**x**')} (chứa '<strong>x</strong>'); không có old_html",Đúng như kết quả mong đợi,Pass
+U017-BB-06,Phân hoạch,old_value: P2; new_value: P1; markdown: P2,-,"render_diff('', '**x**', markdown=False)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
+U017-BB-07,Phân hoạch,old_value: P3; new_value: P3,-,"render_diff(1, 2)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
+U017-BB-08,Biên,Độ dài chuỗi = 10 (= threshold),-,"render_diff('a'*10, 'b'*9, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass
+U017-BB-09,Cận biên,Độ dài chuỗi = 9 (threshold - 1),-,"render_diff('a'*9, 'b'*9, threshold=10)",Trả về {'is_diff': False},Đúng như kết quả mong đợi,Pass
+U017-BB-10,Cận biên,Độ dài chuỗi = 11 (threshold + 1),-,"render_diff('a'*11, 'b'*11, threshold=10)",is_diff True,Đúng như kết quả mong đợi,Pass

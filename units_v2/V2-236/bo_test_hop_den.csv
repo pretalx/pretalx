@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Request.resolver_match,int / số lượng phần tử (ε = 1),mức bình thường giữa vùng hợp lệ,"số phần tử `namespaces` giao `{""orga"", ""plugins""}`: 0 (biên) vs 1 (cận biên)"
+Số namespace khớp vùng quản trị (request.resolver_match.namespaces),Số lượng phần tử (bước nhảy 1),1 namespace (['orga']),"0, 1, 2 (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Request.resolver_match,"P1: khác None và namespaces có 'orga' hoặc 'plugins'; P2: khác None và namespaces không giao {'orga', 'plugins'}; P3: None",không có
-Request.user.is_anonymous,P1: False (đã đăng nhập); P2: True (ẩn danh),không có
-Request.path_info (khi qua điều kiện if),P1: đường dẫn resolve được → {'url_name': <tên>}; P2: đường dẫn gây Http404 → {'url_name': ''},không có
+Thông tin định tuyến (request.resolver_match),P1: khác None và namespaces có 'orga' hoặc 'plugins'; P2: khác None và namespaces không chứa 'orga' hay 'plugins'; P3: None → trả về {},không có
+Trạng thái ẩn danh (request.user.is_anonymous),P1: False (đã đăng nhập) → tiếp tục kiểm tra đường dẫn; P2: True (ẩn danh) → trả về {},không có
+Đường dẫn yêu cầu (request.path_info),P1: đường dẫn khớp URL → {'url_name': <tên>}; P2: đường dẫn không khớp (ném Http404) → {'url_name': ''},không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result

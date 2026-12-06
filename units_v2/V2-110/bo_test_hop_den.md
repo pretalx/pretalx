@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Response.status_code | int / miền có thứ tự (ε = 1) | mức bình thường giữa vùng hợp lệ | `299`, `300`, `301`, `399`, `400` |
+| Mã trạng thái phản hồi (response.status_code) | Số nguyên (bước nhảy 1) | 302 | 299, 300, 301 (quanh biên dưới 300); 398, 399, 400 (quanh biên trên 399) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.use_confirm_dialog, Response.headers.get('Location'), Self._apply_dialog_templates(response).
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Cờ bật hộp thoại xác nhận (self.use_confirm_dialog), Header Location của phản hồi (response.headers.get('Location')), Kết quả áp dụng mẫu hộp thoại (_apply_dialog_templates).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,12 +20,12 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.use_confirm_dialog | P1: False; P2: True | — |
-| Response.status_code | P1: < 300 (vd. 200); P2: [300, 400) (vd. 302); P3: >= 400 (vd. 400) | — |
-| Response.headers.get('Location') | P1: có URL khác rỗng; P2: không có / rỗng | — |
-| Self._apply_dialog_templates(response) | P1: True; P2: False | — |
+| Cờ bật hộp thoại xác nhận (self.use_confirm_dialog) | P1: False; P2: True | — |
+| Mã trạng thái phản hồi (response.status_code) | P1: dưới 300 (vd 200); P2: từ 300 đến 399 (vd 302); P3: từ 400 trở lên (vd 400) | — |
+| Header Location của phản hồi (response.headers.get('Location')) | P1: có URL khác rỗng; P2: không có hoặc rỗng | — |
+| Kết quả áp dụng mẫu hộp thoại (_apply_dialog_templates) | P1: True; P2: False | — |
 
-## 3. Bảng Test Case Hộp đen hợp nhất (10 ca)
+## 3. Bảng Test Case Hộp đen hợp nhất (11 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
@@ -39,3 +39,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `V2-110-BVA-03` | Cận biên | status_code = 301 (cận biên dưới trong khoảng) | use_confirm_dialog=True, Location='/next' | view.dispatch(req) | Gọi htmx_redirect('/next') | Đúng như kết quả mong đợi | **Pass** |
 | `V2-110-BVA-04` | Biên | status_code = 399 (biên trên trong khoảng) | use_confirm_dialog=True, Location='/next' | view.dispatch(req) | Gọi htmx_redirect('/next') | Đúng như kết quả mong đợi | **Pass** |
 | `V2-110-BVA-05` | Cận biên | status_code = 400 (biên trên ngoài khoảng) | use_confirm_dialog=True, Location='/next', _apply_dialog_templates=False | view.dispatch(req) | Không gọi htmx_redirect; trả về response gốc | Đúng như kết quả mong đợi | **Pass** |
+| `V2-110-BVA-06` | Cận biên | status_code = 398 (cận biên dưới mốc 399 trong khoảng) | use_confirm_dialog=True, Location='/next' | view.dispatch(req) | Gọi htmx_redirect('/next') | Đúng như kết quả mong đợi | **Pass** |

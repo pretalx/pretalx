@@ -10,10 +10,10 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Cleaned_data["speakers"] | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(speakers)`: 0 (biên rỗng), 1 (cận biên) |
-| Cleaned_data["submissions"] | Độ dài chuỗi (bước nhảy 1 ký tự) | mức bình thường giữa vùng hợp lệ | `len(submissions)`: 0 (biên rỗng), 1 (cận biên) |
+| Số diễn giả được chọn (cleaned_data["speakers"]) | Số lượng phần tử (bước nhảy 1) | 2 diễn giả | 0, 1 (không thể < 0) |
+| Số bài nộp được chọn (cleaned_data["submissions"]) | Số lượng phần tử (bước nhảy 1) | 2 bài nộp | 0, 1 (không thể < 0) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.cleaned_data, Self.has_filters.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Dữ liệu biểu mẫu đã làm sạch (self.cleaned_data), Trạng thái có bộ lọc (self.has_filters).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,10 +21,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.cleaned_data | P1: không tồn tại / None / {} → False; P2: dict hợp lệ có dữ liệu | không có |
-| Cleaned_data["speakers"] | P1: rỗng / thiếu khóa → False; P2: không rỗng (≥ 1 speaker) → kiểm tra tiếp submission recipients | không có |
-| Cleaned_data["submissions"] | P1: rỗng / thiếu khóa; P2: không rỗng (≥ 1 submission) → False | không có |
-| Self.has_filters | P1: False; P2: True → False | không có |
+| Dữ liệu biểu mẫu đã làm sạch (self.cleaned_data) | P1: không tồn tại hoặc None hoặc rỗng (trả về False); P2: từ điển hợp lệ có dữ liệu | không có |
+| Số diễn giả được chọn (cleaned_data["speakers"]) | P1: rỗng hoặc thiếu khóa (trả về False); P2: từ 1 diễn giả trở lên | không có |
+| Số bài nộp được chọn (cleaned_data["submissions"]) | P1: rỗng hoặc thiếu khóa; P2: từ 1 bài nộp trở lên (trả về False) | không có |
+| Trạng thái có bộ lọc (self.has_filters) | P1: False; P2: True (trả về False) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (8 ca)
 

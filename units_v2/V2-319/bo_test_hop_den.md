@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Self.request_user | int / số lượng phần tử (ε = 1) | mức bình thường giữa vùng hợp lệ | `self.request_user.pk`: `0` (biên falsy), `1` (cận biên truthy nhỏ nhất) |
+| Mã người dùng (self.request_user.pk) | Số nguyên (bước nhảy 1) | 42 | 0 (biên chưa lưu, không thể < 0); 1 (cận biên nhỏ nhất hợp lệ) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Self.event.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Người dùng hiện tại (self.request_user), Sự kiện hiện tại (self.event).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,8 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.request_user | P1: None → trả về Review.objects.none(); P2: user chưa có pk (pk=None hoặc pk=0) → trả về Review.objects.none(); P3: user có pk hợp lệ (pk > 0) → trả về values_list('submission_id', flat=True) | không có phân hoạch không hợp lệ |
-| Self.event | P1: đối tượng Event hợp lệ | không có phân hoạch không hợp lệ |
+| Người dùng hiện tại (self.request_user) | P1: có đối tượng người dùng; P2: không có người dùng (None) | Không có |
+| Mã người dùng (self.request_user.pk) | P1: số nguyên dương (>= 1) | P2: chưa lưu hoặc bằng 0 (None hoặc 0) |
+| Sự kiện hiện tại (self.event) | P1: có sự kiện hợp lệ | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 

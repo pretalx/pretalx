@@ -88,12 +88,12 @@
   "status": "completed",
   "v2_blackbox_summary": {
     "hop_den": {
-      "total": 7,
-      "passed": 6,
+      "total": 10,
+      "passed": 9,
       "xfailed": 1,
       "failed": 0,
       "weak_ect_tcs": 4,
-      "robust_bva_tcs": 3
+      "robust_bva_tcs": 6
     }
   }
 }

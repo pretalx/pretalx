@@ -1,8 +1,8 @@
 """V2-085 (OutboxSend.single_send) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): get_send_mail_exceptions(request)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Truy vấn queued_mails.get(pk=...), mail.state, request.headers.get("HX-Request"), Truy vấn `queued_mails.get(pk=...)`
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): số lỗi trả về từ get_send_mail_exceptions(request)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): kết quả queued_mails.get(pk=...), mail.state, request.headers.get("HX-Request")
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

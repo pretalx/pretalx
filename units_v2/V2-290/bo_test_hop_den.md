@@ -10,10 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Member.api_tokens (tập token hoạt động khớp bộ lọc) | Ngày (bước nhảy 1 ngày) | mốc ngày giữa miền hợp lệ | số lượng token khớp vòng lặp: 0, 1, 2 |
-| Member.api_tokens (tập token hoạt động khớp all_events=True hoặc limit_events__in=team.events) | date (YYYY-MM-DD) (ε = 1 ngày) | mức bình thường giữa vùng hợp lệ | số lượng token khớp vòng lặp: 0, 1, 2 |
+| Số token API hoạt động khớp bộ lọc (member.api_tokens) | Số lượng phần tử (bước nhảy 1) | 2 token | 0 (biên dưới, không thể < 0), 1 (cận biên dưới), 2 (cận biên trên của 1) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Team, member, actor.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Nhóm quyền (team), Thành viên bị xóa (member), Người thực hiện (actor).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -21,16 +20,17 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Member.api_tokens (tập token hoạt động khớp bộ lọc) | P1: rỗng (0 token) → chỉ xóa thành viên và ghi log; P2: không rỗng (>= 1 token) → cập nhật update_token_events cho từng token | không có |
-| Team, member, actor | P1: các đối tượng hợp lệ | không có |
-| Member.api_tokens (tập token hoạt động khớp all_events=True hoặc limit_events__in=team.events) | Theo điều kiện đầu vào hợp lệ | — |
+| Nhóm quyền (team) | P1: Đối tượng nhóm hợp lệ có danh sách thành viên, hàm ghi nhật ký và danh sách sự kiện | không có |
+| Thành viên bị xóa (member) | P1: Đối tượng người dùng hợp lệ có mã, tên hiển thị, email và tập token API | không có |
+| Người thực hiện (actor) | P1: Đối tượng người dùng thực hiện thao tác xóa | không có |
+| Số token API hoạt động khớp bộ lọc (member.api_tokens) | P1: Rỗng (0 token khớp, không gọi cập nhật token); P2: Có từ 1 token khớp trở lên (cập nhật sự kiện cho từng token) | không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-290-BB-01` | Phân hoạch | member.api_tokens: P1; team/member/actor: P1 | member.api_tokens.active().filter(...) trả về [] | remove_team_member(team=team, member=member, actor=actor) | Xóa member khỏi team.members; ghi log 'pretalx.team.remove_member' đúng actor và data; không gọi update_token_events; trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-290-BB-02` | Phân hoạch | member.api_tokens: P2; team/member/actor: P1 | member.api_tokens.active().filter(...) trả về [token1, token2] | remove_team_member(team=team, member=member, actor=actor) | Xóa member, ghi log đúng actor và data; gọi update_token_events cho token1 và token2; trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-290-BB-03` | Biên | số token khớp = 0 | member.api_tokens.active().filter(...) trả về [] | remove_team_member(team=team, member=member, actor=actor) | update_token_events không được gọi (0 lần); trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-290-BB-04` | Cận biên | số token khớp = 1 | member.api_tokens.active().filter(...) trả về [token1] | remove_team_member(team=team, member=member, actor=actor) | update_token_events được gọi đúng 1 lần với token1; trả về None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-290-BB-05` | Cận biên | số token khớp = 2 | member.api_tokens.active().filter(...) trả về [token1, token2] | remove_team_member(team=team, member=member, actor=actor) | update_token_events được gọi 2 lần với token1, token2; trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-290-BB-01` | Phân hoạch | team: P1; member: P1; actor: P1; member.api_tokens: P1 | member.api_tokens.active().filter(...) trả về [] | remove_team_member(team=team, member=member, actor=actor) | Xóa member khỏi team.members; ghi log 'pretalx.team.remove_member' đúng actor và data; không gọi update_token_events; trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-290-BB-02` | Phân hoạch | team: P1; member: P1; actor: P1; member.api_tokens: P2 | member.api_tokens.active().filter(...) trả về [token1, token2] | remove_team_member(team=team, member=member, actor=actor) | Xóa member, ghi log đúng actor và data; gọi update_token_events cho token1 và token2; trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-290-BB-03` | Biên | số token khớp = 0 (biên dưới, không thể < 0) | member.api_tokens.active().filter(...) trả về [] | remove_team_member(team=team, member=member, actor=actor) | update_token_events không được gọi (0 lần); trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-290-BB-04` | Cận biên | số token khớp = 1 (cận biên dưới) | member.api_tokens.active().filter(...) trả về [token1] | remove_team_member(team=team, member=member, actor=actor) | update_token_events được gọi đúng 1 lần với token1; trả về None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-290-BB-05` | Cận biên | số token khớp = 2 (cận biên trên của 1) | member.api_tokens.active().filter(...) trả về [token1, token2] | remove_team_member(team=team, member=member, actor=actor) | update_token_events được gọi 2 lần với token1, token2; trả về None | Đúng như kết quả mong đợi | **Pass** |

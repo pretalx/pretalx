@@ -2,7 +2,7 @@
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
   - Biến xét biên mạnh: Không có biến mang biên số — chỉ phân hoạch tương đương yếu.
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): self._target vs self.object.state, form.cleaned_data['pending'], self.object.pending_state (khi _target == state và pending=False), Kết quả self.do(...), Cặp chuyển trạng thái (current, new_state) & pending_emails.exists() (khi pending=False)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): trạng thái đích (self._target), cờ lưu trạng thái chờ (pending), trạng thái chờ hiện có (pending_state), kết quả thực thi chuyển trạng thái (self.do), email nháp liên quan (pending_emails)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """

@@ -14,15 +14,16 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Self.user_id & self.user.code | P1: user_id truthy và user.code khác rỗng → prefix 'user'; P2: user_id truthy nhưng user.code rỗng/None → fallback sang self.code; P3: user_id là None/falsy → dùng self.code | — |
-| Self.code | P1: chuỗi khác rỗng → prefix 'speaker' (khi không có user.code); P2: rỗng '' hoặc None → trả về None nếu không có user.code | — |
+| Mã người dùng liên kết (self.user_id) | P1: có giá trị (truthy); P2: None hoặc falsy | — |
+| Mã định danh của user (self.user.code) | P1: chuỗi khác rỗng (dùng tiền tố 'user' khi có user_id); P2: rỗng '' hoặc None (dùng lại self.code) | — |
+| Mã hồ sơ diễn giả (self.code) | P1: chuỗi khác rỗng (dùng tiền tố 'speaker' khi không có user.code); P2: rỗng '' hoặc None (trả về None nếu cũng không có user.code) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (5 ca)
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-124-BB-01` | Phân hoạch | user_id & user.code: P1; self.code: P1 | instance_id = UUID(...) | user_id=1, user.code='USR1', code='SPK1' | str(uuid5(instance_id, 'user:USR1')) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-124-BB-02` | Phân hoạch | user_id & user.code: P2; self.code: P1 | instance_id = UUID(...) | user_id=1, user.code='', code='SPK1' | str(uuid5(instance_id, 'speaker:SPK1')) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-124-BB-03` | Phân hoạch | user_id & user.code: P3; self.code: P1 | instance_id = UUID(...) | user_id=None, user=None, code='SPK2' | str(uuid5(instance_id, 'speaker:SPK2')) | Đúng như kết quả mong đợi | **Pass** |
-| `V2-124-BB-04` | Phân hoạch | user_id & user.code: P3; self.code: P2 | instance_id = UUID(...) | user_id=None, user=None, code='' | None | Đúng như kết quả mong đợi | **Pass** |
-| `V2-124-BB-05` | Phân hoạch | user_id & user.code: P2; self.code: P2 | instance_id = UUID(...) | user_id=5, user.code=None, code=None | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-124-BB-01` | Phân hoạch | user_id: P1; user.code: P1; self.code: P1 | instance_id = UUID(...) | user_id=1, user.code='USR1', code='SPK1' | str(uuid5(instance_id, 'user:USR1')) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-124-BB-02` | Phân hoạch | user_id: P1; user.code: P2; self.code: P1 | instance_id = UUID(...) | user_id=1, user.code='', code='SPK1' | str(uuid5(instance_id, 'speaker:SPK1')) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-124-BB-03` | Phân hoạch | user_id: P2; self.code: P1 | instance_id = UUID(...) | user_id=None, user=None, code='SPK2' | str(uuid5(instance_id, 'speaker:SPK2')) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-124-BB-04` | Phân hoạch | user_id: P2; self.code: P2 | instance_id = UUID(...) | user_id=None, user=None, code='' | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-124-BB-05` | Phân hoạch | user_id: P1; user.code: P2; self.code: P2 | instance_id = UUID(...) | user_id=5, user.code=None, code=None | None | Đúng như kết quả mong đợi | **Pass** |

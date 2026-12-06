@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Slot._meta.fields | datetime (YYYY-MM-DD HH:MM:SS) (ε = 1 giây) | mức bình thường giữa vùng hợp lệ | số phần tử `slot._meta.fields`: 0, 1, 2 |
+| Danh sách trường của slot (slot._meta.fields) | Số lượng phần tử (bước nhảy 1) | 4 trường | 0 (biên, không thể < 0), 1, 2 (cận biên) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Schedule, Save.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Lịch trình đích (schedule), Cờ lưu cơ sở dữ liệu (save).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Slot._meta.fields | P1: rỗng []; P2: chỉ gồm 'id' và/hoặc 'schedule' (bỏ qua toàn bộ); P3: gồm trường thường (vd room_id, start) kèm 'id' và 'schedule' | — |
-| Schedule | P1: đối tượng lịch đích bất kỳ → gán vào new_slot.schedule | — |
-| Save | P1: True → gọi new_slot.save(); P2: False → không gọi new_slot.save() | — |
+| Danh sách trường của slot (slot._meta.fields) | P1: rỗng []; P2: chỉ gồm 'id' hoặc 'schedule' (bị bỏ qua); P3: gồm trường thường (như room_id, start) kèm hoặc không kèm 'id' và 'schedule' | — |
+| Lịch trình đích (schedule) | P1: đối tượng lịch đích bất kỳ (gán vào new_slot.schedule) | — |
+| Cờ lưu cơ sở dữ liệu (save) | P1: True (gọi new_slot.save()); P2: False (không gọi new_slot.save()) | — |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

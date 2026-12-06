@@ -1,8 +1,8 @@
 """V2-036 (EventDashboardView.get_context_data) — Bộ test Hộp đen hợp nhất (Weak ECT + Robust BVA).
 
 Phạm vi kiểm thử (chỉ kiểm thử biến đầu vào truyền vào, KHÔNG kiểm thử biến cục bộ):
-  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): ngày hôm nay so với event.date_from/date_to, Input [self] → talk_count / accepted_count / confirmed_count, Input [self] → submission_count, Input [self] → speaker_count, priority của tile (sắp xếp)
-  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): Input [self] → can_change_settings & is_public
+  - Biến xét biên mạnh {min-, min, min+, nom, max-, max, max+} (OFAT): ngày hiện tại (today), số buổi đã lên lịch (talk_count), số bài được chấp nhận (accepted_count), số bài nộp (submission_count), số diễn giả (speaker_count), độ ưu tiên của ô plugin (priority)
+  - Biến phân hoạch tương đương (giữ tại nom khi xét biên): số ngày diễn ra sự kiện, quyền sửa cài đặt sự kiện (can_change_settings), trạng thái công khai của sự kiện (event.is_public)
 Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân hoạch lớp tương đương yếu (5.3.2.1)
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
@@ -228,3 +228,24 @@ def test_U065_BB_15(mocker):
     assert tile["large"] == 1 and tile["priority"] == 56
     assert tile["url"] == event.orga_urls.speakers + "?role=speaker"
     assert _tile(ctx, "submitter") is None and _tile(ctx, "submitters") is None
+
+@pytest.mark.django_db
+def test_U065_BB_16(mocker):
+    event = _event()
+    sub = SubmissionFactory(event=event, state=SubmissionStates.CONFIRMED)
+    TalkSlotFactory(submission=sub, is_visible=True)
+    with scope(event=event):
+        freeze_schedule(event.wip_schedule, "v1", notify_speakers=False)
+    ctx = _ctx(event, mocker)
+    tile = _tile(ctx, "session")
+    assert tile["large"] == 1 and tile["priority"] == 55
+    assert {str(x["label"]): (x["count"], x["color"]) for x in tile["legend"]} == {
+        "confirmed": (1, "success"),
+        "unconfirmed": (0, "neutral"),
+    }
+
+@pytest.mark.django_db
+def test_U065_BB_17(mocker):
+    plugin = {"large": "p", "priority": 1}
+    ctx = _ctx(_event(), mocker, plugin_tiles=[plugin])
+    assert ctx["tiles"][0] is plugin

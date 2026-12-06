@@ -10,9 +10,9 @@ Chỉ các biến **đếm được / có thứ tự số** mới lấy được
 
 | Biến đầu vào | Kiểu & bước nhảy (`ε`) | Giá trị bình thường (`nom`) | Biên & cận biên xét kiểm thử |
 |---|---|---|---|
-| Mail_pks (số mail DRAFT khớp trong event.queued_mails) | Ngày giờ (bước nhảy 1 giây) | mốc thời gian giữa khoảng hợp lệ | số lượng mail DRAFT: 0 (Biên), 1 (Cận biên), 2 (Cận biên) |
+| Số email nháp khớp với mail_pks | Số lượng phần tử (bước nhảy 1) | 2 email | 0 (không có mail khớp, không thể < 0), 1 (1 mail), 2 (2 mail) |
 
-*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Progress, Requestor.
+*Các biến còn lại chỉ là Bật/Tắt hoặc trạng thái rời rạc (không có biên số), nên giữ cố định ở mức bình thường khi thử biên:* Sự kiện chứa hàng đợi email (`event`), Hàm theo dõi tiến trình (`progress`), Người yêu cầu gửi (`requestor`).
 
 ## 2. Phân tích phân hoạch tương đương (Phân hoạch yếu)
 
@@ -20,9 +20,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Biến đầu vào | Vùng hợp lệ | Vùng không hợp lệ |
 |---|---|---|
-| Mail_pks (số mail DRAFT khớp trong event.queued_mails) | P1: 0 mail khớp → trả về {'count': 0}; P2: ≥1 mail khớp, gửi thành công; P3: ≥1 mail khớp, có mail lỗi khi send_draft → ghi log và tiếp tục | không có |
-| Progress | P1: None → không gọi callback; P2: callable (current, total) → gọi sau mỗi mail | không có |
-| Requestor | P1: None; P2: đối tượng User → truyền xuống send_draft(mail, requestor=requestor) | không có |
+| Danh sách mã mail cần gửi (mail_pks) | P1: không khớp email nháp nào (0 mail) → trả về {'count': 0}; P2: khớp ít nhất 1 email nháp và gửi thành công; P3: khớp ít nhất 1 email nháp nhưng có email lỗi khi gửi → ghi log và tiếp tục gửi email sau | Không có |
+| Sự kiện chứa hàng đợi email (event) | P1: đối tượng sự kiện có danh sách queued_mails hỗ trợ lọc trạng thái DRAFT | Không có |
+| Hàm theo dõi tiến trình (progress) | P1: None → không gọi hàm báo tiến trình; P2: hàm callback hợp lệ → gọi (current/total) sau mỗi email | Không có |
+| Người yêu cầu gửi (requestor) | P1: None; P2: đối tượng người dùng → truyền tiếp xuống send_draft | Không có |
 
 ## 3. Bảng Test Case Hộp đen hợp nhất (7 ca)
 

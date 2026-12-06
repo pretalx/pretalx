@@ -1,12 +1,12 @@
 ﻿=== MUC 1: PHAN TICH GIA TRI BIEN (BIEN MANH & CAN BIEN) ===
 Biến đầu vào,Kiểu & bước nhảy (ε),Giá trị bình thường (nom),Biên & cận biên
-Reviewer_teams (event_reviewer_teams(self.event)),Độ dài chuỗi (bước nhảy 1 ký tự),chuỗi hợp lệ giữa miền,"độ dài len(reviewer_teams): 0 (biên rỗng), 1 (cận biên không rỗng)"
-Other_teams (self.event.teams.exclude(is_reviewer=True)),Độ dài chuỗi (bước nhảy 1 ký tự),chuỗi hợp lệ giữa miền,"độ dài len(other_teams): 0 (biên rỗng), 1 (cận biên không rỗng)"
+Số lượng nhóm đánh giá (reviewer_teams),Số lượng phần tử (bước nhảy 1),2 nhóm,"0, 1 (không thể < 0)"
+Số lượng nhóm khác (other_teams),Số lượng phần tử (bước nhảy 1),2 nhóm,"0, 1 (không thể < 0)"
 
 === MUC 2: PHAN TICH PHAN HOACH TUONG DUONG (TOAN BO BIEN DAU VAO) ===
 Biến đầu vào,Vùng hợp lệ,Vùng không hợp lệ
-Reviewer_teams (event_reviewer_teams(self.event)),P1: không rỗng (≥ 1 nhóm reviewer); P2: rỗng (0 nhóm reviewer),không có
-Other_teams (self.event.teams.exclude(is_reviewer=True)),P1: không rỗng (≥ 1 nhóm khác); P2: rỗng (0 nhóm khác),không có
+Số lượng nhóm đánh giá (reviewer_teams),P1: từ 1 nhóm trở lên; P2: rỗng (0 nhóm),không có
+Số lượng nhóm khác (other_teams),P1: từ 1 nhóm trở lên; P2: rỗng (0 nhóm),không có
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
