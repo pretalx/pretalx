@@ -97,10 +97,7 @@ def test_answer_serializer_file_invalid(allowed, filename, expected_msg):
     assert expected_msg in str(exc.value.detail["answer_file"])
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: token lạ trong allowed_file_types gây KeyError không được bắt",
-    strict=True,
-)
+# NGHI LỖI: token lạ trong allowed_file_types gây KeyError không được bắt
 def test_U112_BB_07():
     event = EventFactory()
     q = QuestionFactory(event=event, variant=QuestionVariant.FILE, allowed_file_types=["foo/bar"])

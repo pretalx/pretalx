@@ -63,7 +63,7 @@ def test_below_empty(event, settings):
     assert call_below(event) == ""
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: không xử lý texts=None (AttributeError)", strict=True)
+# NGHI LỖI: không xử lý texts=None (AttributeError)
 def test_U360_BB_04(event):
     event.display_settings = {"texts": None}
     assert call_below(event) == ""

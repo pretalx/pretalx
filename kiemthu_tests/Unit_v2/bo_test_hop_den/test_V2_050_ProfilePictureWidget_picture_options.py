@@ -87,10 +87,7 @@ def test_U071_BB_04(mocker):
     assert opts["other_pictures"] == []
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: is_current trả None thay vì False khi current_picture=None",
-    strict=True,
-)
+# NGHI LỖI: is_current trả None thay vì False khi current_picture=None
 def test_U071_BB_05():
     user = UserFactory()
     e1, e2 = EventFactory(), EventFactory()

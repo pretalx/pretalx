@@ -1,5 +1,4 @@
 # Chạy kiểm thử tái lập cho V2-187 (UserApiToken.has_endpoint_permission)
-$ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $py = Join-Path $root '.venv\Scripts\python.exe'
 Push-Location (Join-Path $root 'kiemthu_tests')

@@ -72,7 +72,7 @@ def test_U255_BB_04(draw):
     assert draw(title="A & C<")[3][0] == "A &amp; C&lt;"
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML", strict=True)
+# NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML
 def test_U255_BB_05(draw):
     assert draw(title="a" * 197 + "&b")[3][0] == "a" * 197 + "&amp;b"
 

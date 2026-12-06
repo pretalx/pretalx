@@ -1,5 +1,4 @@
 # Chạy kiểm thử tái lập cho V2-247 (Command.build_cfp_stage)
-$ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $py = Join-Path $root '.venv\Scripts\python.exe'
 Push-Location (Join-Path $root 'kiemthu_tests')

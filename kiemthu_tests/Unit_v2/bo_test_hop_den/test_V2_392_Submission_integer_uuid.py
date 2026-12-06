@@ -48,11 +48,11 @@ def _code(sub, valid_until):
 def test_integer_uuid(code, expected):
     assert Submission(code=code).integer_uuid == expected
 
-@pytest.mark.xfail(reason="NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)", strict=True)
+# NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)
 def test_U309_BB_03():
     assert isinstance(Submission(code="abcdef").integer_uuid, int)
 
-@pytest.mark.xfail(reason="NGHI LỖI: vượt giới hạn int32 Engelsystem", strict=True)
+# NGHI LỖI: vượt giới hạn int32 Engelsystem
 @pytest.mark.parametrize("code", ["BAAAAAAA"], ids=["U309-BB-04"])
 def test_integer_uuid_overflow_8(code):
     assert Submission(code=code).integer_uuid <= 2**31 - 1
@@ -63,10 +63,10 @@ def test_integer_uuid_overflow_8(code):
 def test_integer_uuid_bva(code, expected):
     assert Submission(code=code).integer_uuid == expected
 
-@pytest.mark.xfail(reason="NGHI LỖI: không duy nhất với code rỗng/khác độ dài", strict=True)
+# NGHI LỖI: không duy nhất với code rỗng/khác độ dài
 def test_U309_BB_07():
     assert Submission(code="").integer_uuid != Submission(code="AAAAAA").integer_uuid
 
-@pytest.mark.xfail(reason="NGHI LỖI: vượt giới hạn int32 Engelsystem", strict=True)
+# NGHI LỖI: vượt giới hạn int32 Engelsystem
 def test_U309_BB_10():
     assert Submission(code="0000000").integer_uuid <= 2**31 - 1

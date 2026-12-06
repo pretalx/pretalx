@@ -14,23 +14,22 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_021c994efc46e982_question_py.html#t11",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-100/c2_html/z_021c994efc46e982_question_py.html#t11",
+    "c2_unit_index_html": "units_v2/V2-100/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 10,
     "passed": 9,
-    "xfailed": 1,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 1,
     "pass_rate_pct": 90.0,
-    "xfail_rate_pct": 10.0,
+    "fail_rate_pct": 10.0,
     "weak_ect_tcs": 4,
     "robust_bva_tcs": 6,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U147_BB_07",
-        "reason": "NGHI LỖI: không kiểm tra min>max"
+        "detail": "AssertionError: assert 'Please select between 3 and 2 options.' != 'Please select between 3 and 2 options.'\n +  where 'Please select between 3 and 2 options.' = get_option_count_help_text('', 3, 2)"
       }
     ]
   },

@@ -151,7 +151,7 @@ def test_U065_BB_04(mocker):
     assert "running_day" not in ctx
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: priority 0 bị coi là 100", strict=True)
+# NGHI LỖI: priority 0 bị coi là 100
 def test_U065_BB_05(mocker):
     plugin = {"large": "p", "priority": 0}
     ctx = _ctx(_event(), mocker, plugin_tiles=[plugin])
@@ -200,7 +200,7 @@ def test_dashboard_until_start(mocker, today, large, small):
     assert "running_day" not in ctx
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: số ít/nhiều theo talk_count chứ không theo large", strict=True)
+# NGHI LỖI: số ít/nhiều theo talk_count chứ không theo large
 def test_U065_BB_13(mocker):
     event = _event()
     SubmissionFactory(event=event, state="accepted")

@@ -203,7 +203,7 @@ def test_review_save_next(event, rv, two, extra):
     assert resp.status_code == 302 and resp.url == def_.orga_urls.reviews
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: không loại trùng pk trong ignore list", strict=True)
+# NGHI LỖI: không loại trùng pk trong ignore list
 def test_U216_BB_06(event, rv, two):
     abc, _ = two
     request, _ = _rs_post(event, rv, abc, {"review_submit": "skip_for_now"}, {_key(event): [abc.pk]})

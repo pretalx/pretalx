@@ -14,23 +14,22 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_90be0f0979b2c912_steps_py.html#t427",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-141/c2_html/z_90be0f0979b2c912_steps_py.html#t427",
+    "c2_unit_index_html": "units_v2/V2-141/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 5,
     "passed": 4,
-    "xfailed": 1,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 1,
     "pass_rate_pct": 80.0,
-    "xfail_rate_pct": 20.0,
+    "fail_rate_pct": 20.0,
     "weak_ect_tcs": 5,
     "robust_bva_tcs": 0,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U202_BB_05",
-        "reason": "NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; self.request.method ném AttributeError khi step chưa gán request"
+        "detail": "AttributeError: 'NoneType' object has no attribute 'method'"
       }
     ]
   },

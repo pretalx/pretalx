@@ -14,27 +14,26 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_bbf77c76ef6ca513_exporters_py.html#t65",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-008/c2_html/z_bbf77c76ef6ca513_exporters_py.html#t65",
+    "c2_unit_index_html": "units_v2/V2-008/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 18,
     "passed": 16,
-    "xfailed": 2,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 2,
     "pass_rate_pct": 88.89,
-    "xfail_rate_pct": 11.11,
+    "fail_rate_pct": 11.11,
     "weak_ect_tcs": 6,
     "robust_bva_tcs": 12,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_schedule_data_day_assignment[U014-BB-09]",
-        "reason": "NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau"
+        "detail": "AssertionError: assert 2 == 1\n +  where 2 = _day_index_of(dict_values([{'index': 1, 'start': datetime.datetime(2026, 6, 10, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))...26, 6, 13, 3, 59, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')), 'first_start': None, 'last_end': None, 'rooms': []}]), "
       },
       {
         "test": "test_schedule_data_day_assignment[U014-BB-14]",
-        "reason": "NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau"
+        "detail": "AssertionError: assert 2 == 1\n +  where 2 = _day_index_of(dict_values([{'index': 1, 'start': datetime.datetime(2026, 6, 10, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))...26, 6, 13, 3, 59, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')), 'first_start': None, 'last_end': None, 'rooms': []}]), "
       }
     ]
   },

@@ -14,35 +14,34 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_9aa3b45462f8f99f_submission_py.html#t508",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-392/c2_html/z_9aa3b45462f8f99f_submission_py.html#t508",
+    "c2_unit_index_html": "units_v2/V2-392/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 12,
     "passed": 8,
-    "xfailed": 4,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 4,
     "pass_rate_pct": 66.67,
-    "xfail_rate_pct": 33.33,
+    "fail_rate_pct": 33.33,
     "weak_ect_tcs": 4,
     "robust_bva_tcs": 8,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U309_BB_03",
-        "reason": "NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)"
+        "detail": "KeyError: 'a'"
       },
       {
         "test": "test_integer_uuid_overflow_8[U309-BB-04]",
-        "reason": "NGHI LỖI: vượt giới hạn int32 Engelsystem"
+        "detail": "AssertionError: assert 52523350144 <= ((2 ** 31) - 1)\n +  where 52523350144 = <Submission: Submission(code=BAAAAAAA, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=BAAAAAAA, title=, state=submitted)> = Submission(code='BAAAAAAA')"
       },
       {
         "test": "test_U309_BB_07",
-        "reason": "NGHI LỖI: không duy nhất với code rỗng/khác độ dài"
+        "detail": "AssertionError: assert 0 != 0\n +  where 0 = <Submission: Submission(code=, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=, title=, state=submitted)> = Submission(code='')\n +  and   0 = <Submission: Submission(code=AAAAAA, title=, state=submitted)>.integer_uuid\n +   "
       },
       {
         "test": "test_U309_BB_10",
-        "reason": "NGHI LỖI: vượt giới hạn int32 Engelsystem"
+        "detail": "AssertionError: assert 52523350143 <= ((2 ** 31) - 1)\n +  where 52523350143 = <Submission: Submission(code=0000000, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=0000000, title=, state=submitted)> = Submission(code='0000000')"
       }
     ]
   },

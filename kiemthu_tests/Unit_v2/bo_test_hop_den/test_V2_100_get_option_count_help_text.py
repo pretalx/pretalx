@@ -41,6 +41,6 @@ def test_get_option_count_help_text(text, min_number, max_number, expected):
 def test_get_option_count_help_text_bva(text, min_number, max_number, expected):
     assert get_option_count_help_text(text, min_number, max_number) == expected
 
-@pytest.mark.xfail(reason="NGHI LỖI: không kiểm tra min>max", strict=True)
+# NGHI LỖI: không kiểm tra min>max
 def test_U147_BB_07():
     assert get_option_count_help_text("", 3, 2) != "Please select between 3 and 2 options."

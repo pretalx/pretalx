@@ -65,10 +65,7 @@ def test_custom_domain_no_resolve(mocker, settings, site_host, value):
     assert custom_domain_points_to_site(value) is True
     mock.assert_not_called()
 
-@pytest.mark.xfail(
-    reason="NGHI LỖI: value[len('https://'):] giả định scheme https, với 'http://' host bị sai",
-    strict=True,
-)
+# NGHI LỖI: value[len('https://'):] giả định scheme https, với 'http://' host bị sai
 def test_U165_BB_06(mocker, settings):
     settings.SITE_HOST = SITE
     mock = mocker.patch(f"{MOD}._resolve_host", return_value=("x", {"1.1.1.1"}))

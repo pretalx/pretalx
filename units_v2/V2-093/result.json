@@ -14,27 +14,26 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_bf88e7a8d4be116f_release_py.html#t26",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-093/c2_html/z_bf88e7a8d4be116f_release_py.html#t26",
+    "c2_unit_index_html": "units_v2/V2-093/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 13,
     "passed": 11,
-    "xfailed": 2,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 2,
     "pass_rate_pct": 84.62,
-    "xfail_rate_pct": 15.38,
+    "fail_rate_pct": 15.38,
     "weak_ect_tcs": 8,
     "robust_bva_tcs": 5,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_V2_093_BB_05_pure_digits_without_separator",
-        "reason": "NGHI LỖI: vòng lặp for separator không reset separator khi không có dấu phân cách, trả về '_6' thay vì '6'"
+        "detail": "AssertionError: assert '_6' == '6'\n  \n  - 6\n  + _6"
       },
       {
         "test": "test_V2_093_BB_08_single_digit_zero_no_separator",
-        "reason": "NGHI LỖI: version='0' không có dấu phân cách nên separator bị rò thành '_', trả về '_1' thay vì '1'"
+        "detail": "AssertionError: assert '_1' == '1'\n  \n  - 1\n  + _1"
       }
     ]
   },

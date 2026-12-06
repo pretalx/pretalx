@@ -14,23 +14,22 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_a294fc499f9f06f8_organiser_py.html#t13",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-287/c2_html/z_a294fc499f9f06f8_organiser_py.html#t13",
+    "c2_unit_index_html": "units_v2/V2-287/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 8,
     "passed": 7,
-    "xfailed": 1,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 1,
     "pass_rate_pct": 87.5,
-    "xfail_rate_pct": 12.5,
+    "fail_rate_pct": 12.5,
     "weak_ect_tcs": 5,
     "robust_bva_tcs": 3,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_V2_287_BB_03_default_users_none_should_create_empty_team",
-        "reason": "NGHI LỖI: tham số mặc định users=None gây TypeError tại vòng lặp for user in users"
+        "detail": "TypeError: 'NoneType' object is not iterable"
       }
     ]
   },

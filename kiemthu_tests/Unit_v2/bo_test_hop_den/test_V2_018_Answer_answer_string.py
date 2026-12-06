@@ -80,7 +80,7 @@ def test_answer_string_options(db, variant, labels, expected):
         answer.options.add(AnswerOptionFactory(question=question, answer=label))
     assert answer.answer_string == expected
 
-@pytest.mark.xfail(reason="NGHI LỖI: answer_string trả None, không phải chuỗi", strict=True)
+# NGHI LỖI: answer_string trả None, không phải chuỗi
 def test_U068_BB_12(make_answer):
     assert make_answer("date", answer=None).answer_string == ""
 

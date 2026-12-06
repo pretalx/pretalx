@@ -14,23 +14,22 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_9fd91acc8086b9f1_columns_py.html#t376",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-030/c2_html/z_9fd91acc8086b9f1_columns_py.html#t376",
+    "c2_unit_index_html": "units_v2/V2-030/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 10,
     "passed": 9,
-    "xfailed": 1,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 1,
     "pass_rate_pct": 90.0,
-    "xfail_rate_pct": 10.0,
+    "fail_rate_pct": 10.0,
     "weak_ect_tcs": 10,
     "robust_bva_tcs": 0,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U047_BB_10",
-        "reason": "NGHI LỖI: table.context=None gây AttributeError"
+        "detail": "AttributeError: 'NoneType' object has no attribute 'get'"
       }
     ]
   },

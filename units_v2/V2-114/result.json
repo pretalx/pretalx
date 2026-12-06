@@ -14,23 +14,22 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_dd4c0353e3b23c66_event_py.html#t114",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-114/c2_html/z_dd4c0353e3b23c66_event_py.html#t114",
+    "c2_unit_index_html": "units_v2/V2-114/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 11,
     "passed": 10,
-    "xfailed": 1,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 1,
     "pass_rate_pct": 90.91,
-    "xfail_rate_pct": 9.09,
+    "fail_rate_pct": 9.09,
     "weak_ect_tcs": 8,
     "robust_bva_tcs": 3,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U165_BB_06",
-        "reason": "NGHI LỖI: value[len('https://'):] giả định scheme https, với 'http://' host bị sai"
+        "detail": "AssertionError: assert 'onf.example.org' == 'conf.example.org'\n  \n  - conf.example.org\n  ? -\n  + onf.example.org"
       }
     ]
   },

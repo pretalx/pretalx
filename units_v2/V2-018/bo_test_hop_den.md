@@ -42,7 +42,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U068-BB-09` | Phân hoạch | variant: P5; answer_file: P1 | Q file | answer_file='q/x.pdf' | URL file (vd '/media/q/x.pdf') | Đúng như kết quả mong đợi | **Pass** |
 | `U068-BB-10` | Phân hoạch | variant: P5; answer_file: P2 | Q file | không có answer_file | '' | Đúng như kết quả mong đợi | **Pass** |
 | `U068-BB-11` | Phân hoạch | variant: P6; options: P2 | Q choices | options A('Red') | 'Red' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-12` | Phân hoạch | variant: P3; answer: P2 | Q date | answer=None | fromisoformat('None') lỗi -> trả về None thay vì '' [NGHI LỖI: answer_string trả None, không phải chuỗi] | XFAIL (NGHI LỖI: answer_string trả None, không phải chuỗi) | **XFAIL** |
+| `U068-BB-12` | Phân hoạch | variant: P3; answer: P2 | Q date | answer=None | fromisoformat('None') lỗi -> trả về None thay vì '' [NGHI LỖI: answer_string trả None, không phải chuỗi] | Fail (NGHI LỖI: answer_string trả None, không phải chuỗi) | **Fail** |
 | `U068-BB-13` | Phân hoạch | answer: P3 | Q date | answer='not-a-date' | Trả về nguyên 'not-a-date' | Đúng như kết quả mong đợi | **Pass** |
 | `U068-BB-14` | Biên | options: 0 (P1) | Q choices | không option | '' | Đúng như kết quả mong đợi | **Pass** |
 | `U068-BB-15` | Cận biên | options: 2 (P2) | Q multiple_choice | options A('Red'), B('Blue') | 'Red, Blue' | Đúng như kết quả mong đợi | **Pass** |

@@ -69,7 +69,7 @@ def test_U088_BB_02(mocker):
     assert all(now_dt - dt.timedelta(days=20) <= t <= now_dt for _, t in sub_times)
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: không xử lý cfp không có deadline", strict=True)
+# NGHI LỖI: không xử lý cfp không có deadline
 def test_U088_BB_03(mocker):
     cmd, _, _, _ = _setup_cfp_cmd(mocker, None, [40, 13, 29, 5])
     cmd.build_cfp_stage()

@@ -123,6 +123,6 @@ def test_question_value_scalar(variant, answer, answer_string, expected):
     assert result == expected
     assert type(result) is type(expected)
 
-@pytest.mark.xfail(reason="NGHI LỖI: Decimal(None) gây TypeError (chỉ bắt InvalidOperation)", strict=True)
+# NGHI LỖI: Decimal(None) gây TypeError (chỉ bắt InvalidOperation)
 def test_U027_BB_14():
     assert _value(_answer("number", answer=None)) is None

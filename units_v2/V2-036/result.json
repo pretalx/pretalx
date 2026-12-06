@@ -14,27 +14,26 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_a57fafee680c8735_dashboard_py.html#t314",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-036/c2_html/z_a57fafee680c8735_dashboard_py.html#t314",
+    "c2_unit_index_html": "units_v2/V2-036/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 17,
     "passed": 15,
-    "xfailed": 2,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 2,
     "pass_rate_pct": 88.24,
-    "xfail_rate_pct": 11.76,
+    "fail_rate_pct": 11.76,
     "weak_ect_tcs": 4,
     "robust_bva_tcs": 13,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U065_BB_05",
-        "reason": "NGHI LỖI: priority 0 bị coi là 100"
+        "detail": "AssertionError: assert {'large': 9, 'small': 'days until event start', 'priority': 10} is {'large': 'p', 'priority': 0}"
       },
       {
         "test": "test_U065_BB_13",
-        "reason": "NGHI LỖI: số ít/nhiều theo talk_count chứ không theo large"
+        "detail": "AssertionError: assert 'sessions' == 'session'\n  \n  - session\n  + sessions\n  ?        +"
       }
     ]
   },

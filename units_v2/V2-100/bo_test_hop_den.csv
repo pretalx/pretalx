@@ -17,7 +17,7 @@ U147-BB-03,Phân hoạch,min_number: P2; max_number: P1; text: P1,-,"text=None, 
 U147-BB-04,Phân hoạch,min_number: P1; max_number: P2; text: P1,-,"text='', min=0, max=4",'Please select at most 4 options.',Đúng như kết quả mong đợi,Pass
 U147-BB-05,Biên,max_number: =min (P2),-,"text='', min=2, max=2",'Please select exactly 2 options.',Đúng như kết quả mong đợi,Pass
 U147-BB-06,Cận biên,max_number: min+1 (P2),-,"text='Pick', min=2, max=3",'Pick Please select between 2 and 3 options.',Đúng như kết quả mong đợi,Pass
-U147-BB-07,Cận biên,max_number: min-1 (P2),-,"text='', min=3, max=2",'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max],XFAIL (NGHI LỖI: không kiểm tra min>max),XFAIL
+U147-BB-07,Cận biên,max_number: min-1 (P2),-,"text='', min=3, max=2",'Please select between 3 and 2 options.' [NGHI LỖI: không kiểm tra min>max],Fail (NGHI LỖI: không kiểm tra min>max),Fail
 U147-BB-08,Cận biên,min_number: 1 (0+1 với max=4),-,"text='Pick', min=1, max=4",'Pick Please select between 1 and 4 options.',Đúng như kết quả mong đợi,Pass
 U147-BB-09,Biên,max_number: 0 (biên falsy; không thể < 0),-,"text='Pick', min=None, max=0",'Pick' (giữ nguyên),Đúng như kết quả mong đợi,Pass
 U147-BB-10,Cận biên,max_number: 1 (0+1 với min=None),-,"text='', min=None, max=1",'Please select at most 1 options.',Đúng như kết quả mong đợi,Pass

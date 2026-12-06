@@ -190,7 +190,7 @@ def test_U144_BB_04(ev, user, room, task):
     assert resp.status_code == 200 and data["start"] is None and task.apply_async.called
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: không kiểm tra talk None -> AttributeError", strict=True)
+# NGHI LỖI: không kiểm tra talk None -> AttributeError
 def test_U144_BB_05(ev, user, room, task):
     _talk(ev, room, at(9), at(9, 30))
     with pytest.raises(Http404):
@@ -199,7 +199,7 @@ def test_U144_BB_05(ev, user, room, task):
 @pytest.mark.django_db
 @pytest.mark.parametrize("body", [{"start": "abc"}, {"start": "2026-12-10T12:00:00+01:00", "duration": "x"}],
                          ids=["U144-BB-06", "U144-BB-09"])
-@pytest.mark.xfail(reason="NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400", strict=True)
+# NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400
 def test_talkupdate_bad_input(ev, user, room, task, body):
     slot, _ = _talk(ev, room, at(9), at(9, 30))
     resp, _ = _patch(ev, user, slot.pk, body)

@@ -40,10 +40,7 @@ def test_V2_093_BB_03_other_separators_numeric_suffix(current, expected):
 def test_V2_093_BB_04_separator_non_numeric_suffix():
     assert guess_schedule_version(_make_event("1.alpha")) == ""
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="NGHI LỖI: vòng lặp for separator không reset separator khi không có dấu phân cách, trả về '_6' thay vì '6'",
-)
+# NGHI LỖI: vòng lặp for separator không reset separator khi không có dấu phân cách, trả về '_6' thay vì '6'
 def test_V2_093_BB_05_pure_digits_without_separator():
     assert guess_schedule_version(_make_event("5")) == "6"
 
@@ -58,10 +55,7 @@ def _make_event_bva(version):
 def test_V2_093_BB_07_empty_version_string():
     assert guess_schedule_version(_make_event_bva("")) == ""
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="NGHI LỖI: version='0' không có dấu phân cách nên separator bị rò thành '_', trả về '_1' thay vì '1'",
-)
+# NGHI LỖI: version='0' không có dấu phân cách nên separator bị rò thành '_', trả về '_1' thay vì '1'
 def test_V2_093_BB_08_single_digit_zero_no_separator():
     assert guess_schedule_version(_make_event_bva("0")) == "1"
 

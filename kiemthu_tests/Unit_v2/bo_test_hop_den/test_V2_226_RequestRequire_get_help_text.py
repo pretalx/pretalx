@@ -59,7 +59,7 @@ def _has_partial(field, func_name):
 def test_get_help_text(args, expected):
     assert RequestRequire.get_help_text(*args) == expected
 
-@pytest.mark.xfail(reason="NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp", strict=True)
+# NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp
 def test_U182_BB_04():
     with pytest.raises(ValueError):
         RequestRequire.get_help_text("", 1, 2, "lines")

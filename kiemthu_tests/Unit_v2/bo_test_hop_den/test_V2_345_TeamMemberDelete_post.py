@@ -95,10 +95,7 @@ def test_team_member_delete_warnings(team_ctx, mocker, warnings):
     assert response.url == team.orga_urls.base
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: success message không rollback; thông điệp lỗi bị bọc dạng list",
-    strict=True,
-)
+# NGHI LỖI: success message không rollback; thông điệp lỗi bị bọc dạng list
 def test_U290_BB_03(client):
     organiser = OrganiserFactory()
     team = TeamFactory(organiser=organiser, **FULL_PERMS)

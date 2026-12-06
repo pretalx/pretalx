@@ -14,23 +14,22 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_12cd41e28fc506c3_submission_py.html#t320",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-002/c2_html/z_12cd41e28fc506c3_submission_py.html#t320",
+    "c2_unit_index_html": "units_v2/V2-002/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 13,
     "passed": 12,
-    "xfailed": 1,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 1,
     "pass_rate_pct": 92.31,
-    "xfail_rate_pct": 7.69,
+    "fail_rate_pct": 7.69,
     "weak_ect_tcs": 7,
     "robust_bva_tcs": 6,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U003_BB_07",
-        "reason": "NGHI LỖI: anonymise=True không kiểm tra instance None (AttributeError)"
+        "detail": "AttributeError: 'NoneType' object has no attribute 'anonymised'"
       }
     ]
   },

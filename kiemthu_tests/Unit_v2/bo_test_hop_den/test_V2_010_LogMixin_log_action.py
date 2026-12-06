@@ -57,7 +57,7 @@ def test_U032_BB_02():
     assert log.data == {"note": "x", "changes": {"title": {"old": "A", "new": "B"}}}
 
 @pytest.mark.django_db
-@pytest.mark.xfail(reason="NGHI LỖI: thay đổi đối số đầu vào của caller", strict=True)
+# NGHI LỖI: thay đổi đối số đầu vào của caller
 def test_U032_BB_03():
     sub = SubmissionFactory()
     review = ReviewFactory(submission=sub)

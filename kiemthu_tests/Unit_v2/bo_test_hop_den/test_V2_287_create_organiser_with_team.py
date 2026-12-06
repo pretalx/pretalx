@@ -80,10 +80,7 @@ def test_V2_287_BB_02_creates_organiser_team_with_empty_users(monkeypatch):
     assert team.added == []
     team.members.add.assert_not_called()
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="NGHI LỖI: tham số mặc định users=None gây TypeError tại vòng lặp for user in users",
-)
+# NGHI LỖI: tham số mặc định users=None gây TypeError tại vòng lặp for user in users
 def test_V2_287_BB_03_default_users_none_should_create_empty_team(monkeypatch):
     _stub_deps(monkeypatch)
 

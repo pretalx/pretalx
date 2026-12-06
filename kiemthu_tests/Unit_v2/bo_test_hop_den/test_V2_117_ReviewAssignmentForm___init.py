@@ -86,10 +86,7 @@ def test_U166_BB_03(event):
     assert len(form.reviewers_by_track) == 0
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: event=None không được kiểm tra, ném AttributeError thay vì lỗi rõ ràng",
-    strict=True,
-)
+# NGHI LỖI: event=None không được kiểm tra, ném AttributeError thay vì lỗi rõ ràng
 def test_U166_BB_04():
     with pytest.raises((ValueError, TypeError)):
         ReviewAssignmentForm(

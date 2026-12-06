@@ -1,5 +1,4 @@
 # Chạy kiểm thử tái lập cho V2-184 (filter_by_accepted_role)
-$ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $py = Join-Path $root '.venv\Scripts\python.exe'
 Push-Location (Join-Path $root 'kiemthu_tests')

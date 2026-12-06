@@ -14,31 +14,30 @@
   },
   "visual_reports": {
     "tool": "coverage.py (official html_report with show_contexts=True)",
-    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_a57fafee680c8735_schedule_py.html#t385",
-    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
+    "c2_unit_html": "units_v2/V2-089/c2_html/z_a57fafee680c8735_schedule_py.html#t385",
+    "c2_unit_index_html": "units_v2/V2-089/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 9,
     "passed": 6,
-    "xfailed": 3,
-    "failed": 0,
-    "skipped": 0,
+    "failed": 3,
     "pass_rate_pct": 66.67,
-    "xfail_rate_pct": 33.33,
+    "fail_rate_pct": 33.33,
     "weak_ect_tcs": 9,
     "robust_bva_tcs": 0,
-    "suspected_bugs": [
+    "failed_cases": [
       {
         "test": "test_U144_BB_05",
-        "reason": "NGHI LỖI: không kiểm tra talk None -> AttributeError"
+        "detail": "AttributeError: 'NoneType' object has no attribute 'room'"
       },
       {
         "test": "test_talkupdate_bad_input[U144-BB-06]",
-        "reason": "NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400"
+        "detail": "ValueError: Invalid isoformat string: 'abc'"
       },
       {
         "test": "test_talkupdate_bad_input[U144-BB-09]",
-        "reason": "NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400"
+        "detail": "ValueError: invalid literal for int() with base 10: 'x'"
       }
     ]
   },

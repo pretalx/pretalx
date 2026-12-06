@@ -143,7 +143,7 @@ def test_U047_BB_08(mocker):
     assert menu.call_count == 0
     assert '<a href="/e/1"' in html
 
-@pytest.mark.xfail(reason="NGHI LỖI: table.context=None gây AttributeError", strict=True)
+# NGHI LỖI: table.context=None gây AttributeError
 def test_U047_BB_10():
     html = ActionsColumn(actions={"edit": {}}).render(_record(), _table(context=None))
     assert html.startswith('<div class="action-column">')

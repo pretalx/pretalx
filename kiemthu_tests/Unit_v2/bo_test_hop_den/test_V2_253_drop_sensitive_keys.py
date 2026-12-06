@@ -34,7 +34,7 @@ def test_drop_sensitive_keys(data, expected):
     if data == "plain":
         assert drop_sensitive_keys(None) is None
 
-@pytest.mark.xfail(reason="NGHI LỖI: không đệ quy vào list", strict=True)
+# NGHI LỖI: không đệ quy vào list
 def test_U232_BB_04():
     assert drop_sensitive_keys({"items": [{"password": "x"}]}) == {"items": [{}]}
 

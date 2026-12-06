@@ -150,11 +150,7 @@ def test_U003_BB_06(ev):
     form = SubmissionOrgaForm(ev, instance=inst, anonymise=True)
     assert form.initial["title"] == "Real"
 
-@pytest.mark.xfail(
-    reason="NGHI LỖI: anonymise=True không kiểm tra instance None (AttributeError)",
-    raises=AttributeError,
-    strict=True,
-)
+# NGHI LỖI: anonymise=True không kiểm tra instance None (AttributeError)
 def test_U003_BB_07(ev):
     SubmissionOrgaForm(ev, anonymise=True)
 

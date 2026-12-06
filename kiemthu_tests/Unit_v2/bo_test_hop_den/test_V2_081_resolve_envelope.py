@@ -82,13 +82,13 @@ def test_U078_BB_04():
     assert reply_to == ["Conf <help@conf.org>"]
     assert isinstance(backend, CustomSMTPBackend)
 
-@pytest.mark.xfail(reason="NGHI LỖI: event.email rỗng tạo Reply-To 'Conf <>'", strict=True)
+# NGHI LỖI: event.email rỗng tạo Reply-To 'Conf <>'
 def test_U078_BB_05(mailers):
     event = make_event()
     event.email = ""
     assert resolve_envelope(event, None)[1] == []
 
-@pytest.mark.xfail(reason="NGHI LỖI: reply_to rỗng được bọc thành ['Conf <>']", strict=True)
+# NGHI LỖI: reply_to rỗng được bọc thành ['Conf <>']
 def test_U078_BB_06():
     event = make_event(smtp_use_custom=True, mail_from="team@conf.org", reply_to="")
     assert resolve_envelope(event, None)[1] == []

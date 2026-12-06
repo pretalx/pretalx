@@ -35,4 +35,4 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 | `U047-BB-07` | Phân hoạch | as_button / in_menu: P2 | action {'as_button':False,'title':'Send'} | column.render(record, table) | không có nút, chỉ mục menu | Đúng như kết quả mong đợi | **Pass** |
 | `U047-BB-08` | Phân hoạch | as_button / in_menu: P3 | action {'in_menu':False} | column.render(record, table) | chỉ có nút, không có dropdown menu | Đúng như kết quả mong đợi | **Pass** |
 | `U047-BB-09` | Phân hoạch | record.pk: P2 | actions={'edit':{}} | record chưa lưu (pk=None) | '' | Đúng như kết quả mong đợi | **Pass** |
-| `U047-BB-10` | Phân hoạch | table.context: P3 | table.context=None | actions hợp lệ | kỳ vọng xử lý như không có request; thực tế AttributeError ('NoneType'.get) [NGHI LỖI] | XFAIL (NGHI LỖI: table.context=None gây AttributeError) | **XFAIL** |
+| `U047-BB-10` | Phân hoạch | table.context: P3 | table.context=None | actions hợp lệ | kỳ vọng xử lý như không có request; thực tế AttributeError ('NoneType'.get) [NGHI LỖI] | Fail (NGHI LỖI: table.context=None gây AttributeError) | **Fail** |

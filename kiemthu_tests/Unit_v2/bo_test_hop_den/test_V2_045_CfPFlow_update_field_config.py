@@ -68,10 +68,7 @@ def test_U129_BB_02():
     ]
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: config.copy() là shallow copy nên self.config không được cập nhật khi chưa có khóa 'steps'",
-    strict=True,
-)
+# NGHI LỖI: config.copy() là shallow copy nên self.config không được cập nhật khi chưa có khóa 'steps'
 def test_U129_BB_03():
     event = EventFactory()
     flow = CfPFlow(event)

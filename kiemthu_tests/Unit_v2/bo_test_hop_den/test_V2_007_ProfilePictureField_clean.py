@@ -98,18 +98,13 @@ def test_U041_BB_06():
 def test_U041_BB_07():
     assert ProfilePictureField().clean(None) is None
 
-@pytest.mark.xfail(
-    reason="NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)", strict=True
-)
+# NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)
 def test_U041_BB_08():
     with pytest.raises(ValidationError) as exc:
         ProfilePictureField().clean({"action": "foo"})
     assert exc.value.code == "invalid"
 
-@pytest.mark.xfail(
-    reason="NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None",
-    strict=True,
-)
+# NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None
 def test_U041_BB_09():
     try:
         result = ProfilePictureField().clean({"action": None})

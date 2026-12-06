@@ -81,10 +81,7 @@ def test_init_missing_env_vars(monkeypatch, missing_var, empty_val):
     assert missing_var in out.getvalue()
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: required_env_vars lặp 'DJANGO_SUPERUSER_EMAIL' hai lần, thiếu DJANGO_SUPERUSER_PASSWORD",
-    strict=True,
-)
+# NGHI LỖI: required_env_vars lặp 'DJANGO_SUPERUSER_EMAIL' hai lần, thiếu DJANGO_SUPERUSER_PASSWORD
 def test_U104_BB_07(monkeypatch, mocker):
     monkeypatch.setenv("DJANGO_SUPERUSER_EMAIL", "admin@example.org")
     monkeypatch.setenv("PRETALX_INIT_ORGANISER_NAME", "Org")

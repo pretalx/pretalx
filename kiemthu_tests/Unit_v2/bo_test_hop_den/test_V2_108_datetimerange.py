@@ -53,7 +53,7 @@ def test_U158_BB_03():
 def test_U158_BB_04():
     assert datetimerange(None, None) == ""
 
-@pytest.mark.xfail(reason="NGHI LỖI: datetimerange không xử lý start=None", strict=True)
+# NGHI LỖI: datetimerange không xử lý start=None
 def test_U158_BB_05():
     end = _d(1, 10)
     result = str(datetimerange(None, end))

@@ -98,12 +98,7 @@ def test_profile_step_set_data(method, post_data, expected_action):
         assert "avatar_action" not in stored
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    reason="NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; "
-    "self.request.method ném AttributeError khi step chưa gán request",
-    raises=AttributeError,
-    strict=True,
-)
+# NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; self.request.method ném AttributeError khi step chưa gán request
 def test_U202_BB_05():
     event = EventFactory()
     step = ProfileStep(event)  # chưa gán request (request=None)

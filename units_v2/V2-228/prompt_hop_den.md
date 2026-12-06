@@ -70,7 +70,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ## 2.6. Xử lý nghi ngờ mã nguồn có lỗi (`[NGHI LỖI]`)
 - **Không sửa mã nguồn `src/pretalx/`**.
-- Khi chạy thật cho `RO` khác `EO` suy từ đặc tả: giữ nguyên `EO` theo đặc tả, ghi rõ `RO` thực tế kèm `[NGHI LỖI: <lý do ngắn>]`, và trong `pytest` giữ nguyên `assert` theo `EO` kèm `@pytest.mark.xfail(strict=True, reason="NGHI LỖI: ...")`.
+- Khi chạy thật cho `RO` khác `EO` suy từ đặc tả: giữ nguyên `EO` theo đặc tả, ghi rõ `RO` thực tế kèm `[NGHI LỖI: <lý do ngắn>]`, đánh cột `Result = Fail`, và trong `pytest` giữ nguyên `assert` theo `EO` (không bọc `xfail`, chỉ ghi chú `# NGHI LỖI: ...`) để kết quả chạy thật phản ánh đúng số ca `Pass / Fail`.
 
 ---
 
@@ -149,6 +149,6 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `V2-228-BB-01` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến & vùng/biên>` | `<điều kiện nền / biến khác = nom>` | `<dữ liệu gọi hàm>` | `<kết quả mong muốn theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / XFAIL / Fail)* |
+| `V2-228-BB-01` | `Phân hoạch` / `Biên` / `Cận biên` | `<biến & vùng/biên>` | `<điều kiện nền / biến khác = nom>` | `<dữ liệu gọi hàm>` | `<kết quả mong muốn theo đặc tả>` | *(điền sau khi chạy)* | *(Pass / Fail)* |
 
 **Mục 4 — File test Pytest duy nhất**: đầy đủ docstring ngắn gọn đầu file (nêu biến kiểm thử) và mã Python hoàn chỉnh, dòng đầu ghi `# FILE: kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_228_EventStartpage_can_submit.py`.

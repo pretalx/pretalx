@@ -168,26 +168,14 @@ def test_schedule_data_day_count(date_to, indexes):
 @pytest.mark.parametrize(
     "start, expected_index",
     [
-        pytest.param(
-            B(11, 3, 0),
-            1,
-            marks=pytest.mark.xfail(
-                reason="NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau",
-                strict=True,
-            ),
-        ),
+        # NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:00 rơi vào ngày sau
+        (B(11, 3, 0), 1),
         (B(10, 10), 1),
         (B(11, 10), 2),
         (B(12, 10), 3),
         (B(11, 2, 59), 1),
-        pytest.param(
-            B(11, 3, 1),
-            1,
-            marks=pytest.mark.xfail(
-                reason="NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau",
-                strict=True,
-            ),
-        ),
+        # NGHI LỖI: mốc hour<3 lệch với DAY_START_HOUR=4, talk 03:01 rơi vào ngày sau
+        (B(11, 3, 1), 1),
         (B(9, 10), None),
         (B(13, 10), None),
     ],

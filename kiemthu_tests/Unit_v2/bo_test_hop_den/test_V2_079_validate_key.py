@@ -23,7 +23,7 @@ def test_validate_key_invalid(key, value, message):
         validate_key(key=key, style={key: value})
     assert exc.value.messages == [message]
 
-@pytest.mark.xfail(reason="NGHI LỖI: regex mã màu chỉ nhận [0-9a-f], không nhận chữ hoa", strict=True)
+# NGHI LỖI: regex mã màu chỉ nhận [0-9a-f], không nhận chữ hoa
 def test_U187_BB_05():
     assert validate_key(key="background", style={"background": "#FF0000"}) is None
 

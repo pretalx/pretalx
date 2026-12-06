@@ -53,10 +53,7 @@ def test_v2_248_bb_03_whitespace_first_then_valid(monkeypatch):
         "This value is required, please enter some value to proceed: ",
     ]
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="NGHI LỖI: dòng 32 thiếu .strip() khi nhập lại nên chuỗi chỉ gồm khoảng trắng vẫn thoát vòng lặp",
-)
+# NGHI LỖI: dòng 32 thiếu .strip() khi nhập lại nên chuỗi chỉ gồm khoảng trắng vẫn thoát vòng lặp
 def test_v2_248_bb_04_whitespace_only_on_retry_should_reprompt(monkeypatch):
     answers = iter(["", "   ", "valid"])
     monkeypatch.setattr(builtins, "input", lambda _msg: next(answers))

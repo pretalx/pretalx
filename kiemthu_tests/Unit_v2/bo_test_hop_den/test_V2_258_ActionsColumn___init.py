@@ -39,10 +39,7 @@ def test_V2_258_BB_03():
     assert col.orderable is False
     assert col.actions == {"archive": {"icon": "archive", "url": "urls.archive"}}
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="NGHI LỖI: tham số mặc định actions=None nhưng không kiểm tra None trước khi gọi actions.items(), gây AttributeError",
-)
+# NGHI LỖI: tham số mặc định actions=None nhưng không kiểm tra None trước khi gọi actions.items(), gây AttributeError
 def test_V2_258_BB_04():
     col = ActionsColumn()
     assert col.actions == {}
