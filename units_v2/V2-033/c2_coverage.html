@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-033 · send_draft — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/z_837b7a166b58acaf_send_py.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-033 · <code>send_draft</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/mail/domain/send.py:53-108</code> · CFG: N=15, E=20, V(G)=7</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">12/12 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">7/7 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">6/6 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">6 PH + 0 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>53</td><td class='code'><pre>def send_draft(mail, *, requestor=None, orga: bool = True) -&gt; None:</pre></td></tr><tr class=''><td class='ln'>54</td><td class='code'><pre>    &quot;&quot;&quot;Hand a saved DRAFT :class:`QueuedMail` to the worker for delivery.</pre></td></tr><tr class=''><td class='ln'>55</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>56</td><td class='code'><pre>    Requires ``mail.pk``; for unsaved mails see :func:`send_transient`.</pre></td></tr><tr class=''><td class='ln'>57</td><td class='code'><pre>    &quot;&quot;&quot;</pre></td></tr><tr class='br-full'><td class='ln'>58</td><td class='code'><pre>    if mail._state.adding:</pre><span class='br-badge'>✓ →L59 (Đúng) · ✓ →L61 (Sai)</span></td></tr><tr class=''><td class='ln'>59</td><td class='code'><pre>        raise RuntimeError(&quot;send_draft requires a persisted mail&quot;)</pre></td></tr><tr class=''><td class='ln'>60</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>61</td><td class='code'><pre>    if mail.state in (QueuedMailStates.SENT, QueuedMailStates.SENDING):</pre><span class='br-badge'>✓ →L62 (Đúng) · ✓ →L66 (Sai)</span></td></tr><tr class=''><td class='ln'>62</td><td class='code'><pre>        raise ValidationError(</pre></td></tr><tr class=''><td class='ln'>63</td><td class='code'><pre>            _(&quot;This email has been sent already. It cannot be sent again.&quot;)</pre></td></tr><tr class=''><td class='ln'>64</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>65</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>66</td><td class='code'><pre>    event = mail.event</pre></td></tr><tr class=''><td class='ln'>67</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>68</td><td class='code'><pre>    with transaction.atomic():</pre></td></tr><tr class='br-full'><td class='ln'>69</td><td class='code'><pre>        if event:</pre><span class='br-badge'>✓ →L70 (Đúng) · ✓ →L72 (Sai)</span></td></tr><tr class=''><td class='ln'>70</td><td class='code'><pre>            queuedmail_pre_send.send_robust(sender=event, mail=mail)</pre></td></tr><tr class=''><td class='ln'>71</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>72</td><td class='code'><pre>        if mail.sent is not None or mail.state in (</pre><span class='br-badge'>✓ →L77 (Đúng) · ✓ →L82 (Sai)</span></td></tr><tr class=''><td class='ln'>73</td><td class='code'><pre>            QueuedMailStates.SENT,</pre></td></tr><tr class=''><td class='ln'>74</td><td class='code'><pre>            QueuedMailStates.SENDING,</pre></td></tr><tr class=''><td class='ln'>75</td><td class='code'><pre>        ):</pre></td></tr><tr class=''><td class='ln'>76</td><td class='code'><pre>            # A pre_send signal handler does the sending; nothing left to do.</pre></td></tr><tr class='br-full'><td class='ln'>77</td><td class='code'><pre>            if mail.sent and mail.state != QueuedMailStates.SENT:</pre><span class='br-badge'>✓ →L78 (Đúng) · ✓ →L80 (Sai)</span></td></tr><tr class=''><td class='ln'>78</td><td class='code'><pre>                mail.state = QueuedMailStates.SENT</pre></td></tr><tr class=''><td class='ln'>79</td><td class='code'><pre>                mail.save(update_fields=[&quot;state&quot;, &quot;sent&quot;])</pre></td></tr><tr class=''><td class='ln'>80</td><td class='code'><pre>            return</pre></td></tr><tr class=''><td class='ln'>81</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>82</td><td class='code'><pre>        mail.state = QueuedMailStates.SENDING</pre></td></tr><tr class=''><td class='ln'>83</td><td class='code'><pre>        mail.error_data = None</pre></td></tr><tr class=''><td class='ln'>84</td><td class='code'><pre>        mail.error_timestamp = None</pre></td></tr><tr class=''><td class='ln'>85</td><td class='code'><pre>        mail.save(update_fields=[&quot;state&quot;, &quot;error_data&quot;, &quot;error_timestamp&quot;])</pre></td></tr><tr class=''><td class='ln'>86</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>87</td><td class='code'><pre>    # Dispatch outside the atomic block so the worker observes the</pre></td></tr><tr class=''><td class='ln'>88</td><td class='code'><pre>    # SENDING row instead of racing the commit. Do not move this back</pre></td></tr><tr class=''><td class='ln'>89</td><td class='code'><pre>    # inside the transaction.</pre></td></tr><tr class=''><td class='ln'>90</td><td class='code'><pre>    try:</pre></td></tr><tr class=''><td class='ln'>91</td><td class='code'><pre>        task_send_draft.apply_async(args=[mail.pk], ignore_result=True)</pre></td></tr><tr class=''><td class='ln'>92</td><td class='code'><pre>    except (OSError, OperationalError) as exc:</pre></td></tr><tr class=''><td class='ln'>93</td><td class='code'><pre>        mail.mark_failed(exc)</pre></td></tr><tr class=''><td class='ln'>94</td><td class='code'><pre>        return</pre></td></tr><tr class=''><td class='ln'>95</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>96</td><td class='code'><pre>    mail.log_action(</pre></td></tr><tr class=''><td class='ln'>97</td><td class='code'><pre>        &quot;pretalx.mail.sent&quot;,</pre></td></tr><tr class=''><td class='ln'>98</td><td class='code'><pre>        person=requestor,</pre></td></tr><tr class=''><td class='ln'>99</td><td class='code'><pre>        orga=orga,</pre></td></tr><tr class=''><td class='ln'>100</td><td class='code'><pre>        data={</pre></td></tr><tr class=''><td class='ln'>101</td><td class='code'><pre>            &quot;to_speakers&quot;: [</pre></td></tr><tr class=''><td class='ln'>102</td><td class='code'><pre>                (speaker.pk, speaker.effective_email)</pre></td></tr><tr class=''><td class='ln'>103</td><td class='code'><pre>                for speaker in mail.to_speakers.select_related(&quot;user&quot;)</pre></td></tr><tr class=''><td class='ln'>104</td><td class='code'><pre>            ]</pre></td></tr><tr class=''><td class='ln'>105</td><td class='code'><pre>        },</pre></td></tr><tr class=''><td class='ln'>106</td><td class='code'><pre>    )</pre></td></tr><tr class='br-full'><td class='ln'>107</td><td class='code'><pre>    if event:</pre><span class='br-badge'>✓ →L108 (Đúng) · ✓ →EXIT (Sai)</span></td></tr><tr class=''><td class='ln'>108</td><td class='code'><pre>        queuedmail_post_send.send_robust(sender=event, mail=mail)</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (12/12)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L58 → L59</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_requires_persisted_mail</code></td></tr><tr><td>2</td><td><code>L58 → L61</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code>, <code>test_send_draft_rejects_already_sent_or_sending[sending]</code>, <code>test_send_draft_rejects_already_sent_or_sending[sent]</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[2025-01-01T00:00:00Z-sent]</code> (+2)</td></tr><tr><td>3</td><td><code>L61 → L62</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_rejects_already_sent_or_sending[sending]</code>, <code>test_send_draft_rejects_already_sent_or_sending[sent]</code></td></tr><tr><td>4</td><td><code>L61 → L66</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[2025-01-01T00:00:00Z-sent]</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[None-sending]</code>, <code>test_send_draft_returns_early_when_pre_send_marks_sent_without_updating_state</code></td></tr><tr><td>5</td><td><code>L69 → L70</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[2025-01-01T00:00:00Z-sent]</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[None-sending]</code>, <code>test_send_draft_returns_early_when_pre_send_marks_sent_without_updating_state</code></td></tr><tr><td>6</td><td><code>L69 → L72</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code></td></tr><tr><td>7</td><td><code>L72 → L77</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[2025-01-01T00:00:00Z-sent]</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[None-sending]</code>, <code>test_send_draft_returns_early_when_pre_send_marks_sent_without_updating_state</code></td></tr><tr><td>8</td><td><code>L72 → L82</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code></td></tr><tr><td>9</td><td><code>L77 → L78</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_returns_early_when_pre_send_marks_sent_without_updating_state</code></td></tr><tr><td>10</td><td><code>L77 → L80</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[2025-01-01T00:00:00Z-sent]</code>, <code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[None-sending]</code></td></tr><tr><td>11</td><td><code>L107 → L108</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code></td></tr><tr><td>12</td><td><code>L107 → EXIT (thoát hàm)</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-033-WB-01</b></td><td><code>test_send_draft_dispatches_logs_and_fires_post_send_with_and_without_event</code></td><td><code>START → 1 → 3 → 5 → 6 → 7 → 6 → 8 → 12 → 13 → 14 → 13 → EXIT</code></td><td>L58→L61 (Sai); L61→L66 (Sai); L69→L70 (Đúng); L69→L72 (Sai); L72→L82 (Sai); L107→L108 (Đúng); L107→thoát hàm (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-033-WB-02</b></td><td><code>test_send_draft_returns_early_when_pre_send_already_set_sent_or_sending[2025-01-01T00:00:00Z-sent]</code></td><td><code>START → 1 → 3 → 5 → 6 → 7 → 8 → 9 → 11 → EXIT</code></td><td>L58→L61 (Sai); L61→L66 (Sai); L69→L70 (Đúng); L72→L77 (Đúng); L77→L80 (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-033-WB-03</b></td><td><code>test_send_draft_rejects_already_sent_or_sending[sending]</code></td><td><code>START → 1 → 3 → 4 → EXIT</code></td><td>L58→L61 (Sai); L61→L62 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-033-WB-04</b></td><td><code>test_send_draft_requires_persisted_mail</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L58→L59 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-033-WB-05</b></td><td><code>test_send_draft_returns_early_when_pre_send_marks_sent_without_updating_state</code></td><td><code>START → 1 → 3 → 5 → 6 → 7 → 8 → 9 → 10 → EXIT</code></td><td>L58→L61 (Sai); L61→L66 (Sai); L69→L70 (Đúng); L72→L77 (Đúng); L77→L78 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

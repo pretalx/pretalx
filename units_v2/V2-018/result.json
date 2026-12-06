@@ -1,139 +1,46 @@
 {
-  "uid": "U068",
+  "v2_uid": "V2-018",
+  "legacy_uid": "U068",
   "qualified_name": "Answer.answer_string",
   "source_file": "src/pretalx/submission/models/question.py",
   "line_start": 533,
   "line_end": 556,
-  "cc": 13,
-  "batch": "submission",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U068_Answer_answer_string.py",
-    "total": 13,
-    "passed": 12,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U068-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-08",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-09",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-10",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-11",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-12",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: answer_string trả None, không phải chuỗi)"
-      },
-      {
-        "ma_tc": "U068-BB-13",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U068_Answer_answer_string.py",
-    "total": 2,
-    "passed": 2,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U068-BB-14",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U068-BB-15",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U068_Answer_answer_string.py",
-    "nodes": 20,
-    "edges": 27,
-    "vg": 9,
-    "c2_branches_covered": 16,
-    "c2_branches_total": 16,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 6,
-    "chay_test_ps1": "reports/whitebox/units/U068_Answer.answer_string/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U068_Answer.answer_string/README.md"
-  },
-  "v2_uid": "V2-018",
-  "legacy_uid": "U068",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 9,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_018_Answer_answer_string.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_018_Answer_answer_string.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 16,
-    "total_arcs": 16,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-018/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 15,
+    "passed": 14,
+    "xfailed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 93.33,
+    "xfail_rate_pct": 6.67,
+    "weak_ect_tcs": 13,
+    "robust_bva_tcs": 2,
+    "suspected_bugs": [
+      {
+        "test": "test_U068_BB_12",
+        "reason": "NGHI LỖI: answer_string trả None, không phải chuỗi"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 9,
+    "pytest_passed": 9,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 16,
+    "total_branches": 16,
     "c2_pct": 100.0,
     "wb_selected_tcs": 6
-  },
-  "vg": 9,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 15,
-      "passed": 14,
-      "xfailed": 1,
-      "failed": 0,
-      "weak_ect_tcs": 13,
-      "robust_bva_tcs": 2
-    }
   }
 }

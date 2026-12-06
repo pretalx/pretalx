@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-034 · MailSettingsForm.clean — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-034 · <code>MailSettingsForm.clean</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/mail/interfaces/forms/config.py:92-146</code> · CFG: N=14, E=19, V(G)=7</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">12/12 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">6/6 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">11/11 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">8 PH + 3 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>92</td><td class='code'><pre>    def clean(self):</pre></td></tr><tr class=''><td class='ln'>93</td><td class='code'><pre>        data = self.cleaned_data</pre></td></tr><tr class=''><td class='ln'>94</td><td class='code'><pre>        password = data.get(&quot;smtp_password&quot;)</pre></td></tr><tr class='br-full'><td class='ln'>95</td><td class='code'><pre>        if password == ENCRYPTED_PASSWORD_PLACEHOLDER or (</pre><span class='br-badge'>✓ →L100 (Sai) · ✓ →L98 (Đúng)</span></td></tr><tr class=''><td class='ln'>96</td><td class='code'><pre>            not password and data.get(&quot;smtp_username&quot;)</pre></td></tr><tr class=''><td class='ln'>97</td><td class='code'><pre>        ):</pre></td></tr><tr class=''><td class='ln'>98</td><td class='code'><pre>            data[&quot;smtp_password&quot;] = self.stored_password</pre></td></tr><tr class=''><td class='ln'>99</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>100</td><td class='code'><pre>        if not data.get(&quot;smtp_use_custom&quot;):</pre><span class='br-badge'>✓ →L102 (Đúng) · ✓ →L104 (Sai)</span></td></tr><tr class=''><td class='ln'>101</td><td class='code'><pre>            # We don&#x27;t need to validate all the rest when we don&#x27;t use a custom email server</pre></td></tr><tr class=''><td class='ln'>102</td><td class='code'><pre>            return data</pre></td></tr><tr class=''><td class='ln'>103</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>104</td><td class='code'><pre>        if not data.get(&quot;smtp_host&quot;):</pre><span class='br-badge'>✓ →L105 (Đúng) · ✓ →L111 (Sai)</span></td></tr><tr class=''><td class='ln'>105</td><td class='code'><pre>            self.add_error(</pre></td></tr><tr class=''><td class='ln'>106</td><td class='code'><pre>                &quot;smtp_host&quot;,</pre></td></tr><tr class=''><td class='ln'>107</td><td class='code'><pre>                ValidationError(</pre></td></tr><tr class=''><td class='ln'>108</td><td class='code'><pre>                    self.fields[&quot;smtp_host&quot;].error_messages[&quot;required&quot;], code=&quot;required&quot;</pre></td></tr><tr class=''><td class='ln'>109</td><td class='code'><pre>                ),</pre></td></tr><tr class=''><td class='ln'>110</td><td class='code'><pre>            )</pre></td></tr><tr class='br-full'><td class='ln'>111</td><td class='code'><pre>        if not data.get(&quot;mail_from&quot;):</pre><span class='br-badge'>✓ →L112 (Đúng) · ✓ →L120 (Sai)</span></td></tr><tr class=''><td class='ln'>112</td><td class='code'><pre>            self.add_error(</pre></td></tr><tr class=''><td class='ln'>113</td><td class='code'><pre>                &quot;mail_from&quot;,</pre></td></tr><tr class=''><td class='ln'>114</td><td class='code'><pre>                ValidationError(</pre></td></tr><tr class=''><td class='ln'>115</td><td class='code'><pre>                    _(</pre></td></tr><tr class=''><td class='ln'>116</td><td class='code'><pre>                        &quot;You have to provide a sender address if you use a custom SMTP server.&quot;</pre></td></tr><tr class=''><td class='ln'>117</td><td class='code'><pre>                    )</pre></td></tr><tr class=''><td class='ln'>118</td><td class='code'><pre>                ),</pre></td></tr><tr class=''><td class='ln'>119</td><td class='code'><pre>            )</pre></td></tr><tr class='br-full'><td class='ln'>120</td><td class='code'><pre>        if data.get(&quot;smtp_use_tls&quot;) and data.get(&quot;smtp_use_ssl&quot;):</pre><span class='br-badge'>✓ →L121 (Đúng) · ✓ →L129 (Sai)</span></td></tr><tr class=''><td class='ln'>121</td><td class='code'><pre>            self.add_error(</pre></td></tr><tr class=''><td class='ln'>122</td><td class='code'><pre>                &quot;smtp_use_tls&quot;,</pre></td></tr><tr class=''><td class='ln'>123</td><td class='code'><pre>                ValidationError(</pre></td></tr><tr class=''><td class='ln'>124</td><td class='code'><pre>                    _(</pre></td></tr><tr class=''><td class='ln'>125</td><td class='code'><pre>                        &quot;You can activate either SSL or STARTTLS security, but not both at the same time.&quot;</pre></td></tr><tr class=''><td class='ln'>126</td><td class='code'><pre>                    )</pre></td></tr><tr class=''><td class='ln'>127</td><td class='code'><pre>                ),</pre></td></tr><tr class=''><td class='ln'>128</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>129</td><td class='code'><pre>        uses_encryption = data.get(&quot;smtp_use_tls&quot;) or data.get(&quot;smtp_use_ssl&quot;)</pre></td></tr><tr class=''><td class='ln'>130</td><td class='code'><pre>        localhost_names = [</pre></td></tr><tr class=''><td class='ln'>131</td><td class='code'><pre>            &quot;127.0.0.1&quot;,</pre></td></tr><tr class=''><td class='ln'>132</td><td class='code'><pre>            &quot;::1&quot;,</pre></td></tr><tr class=''><td class='ln'>133</td><td class='code'><pre>            &quot;[::1]&quot;,</pre></td></tr><tr class=''><td class='ln'>134</td><td class='code'><pre>            &quot;localhost&quot;,</pre></td></tr><tr class=''><td class='ln'>135</td><td class='code'><pre>            &quot;localhost.localdomain&quot;,</pre></td></tr><tr class=''><td class='ln'>136</td><td class='code'><pre>        ]</pre></td></tr><tr class='br-full'><td class='ln'>137</td><td class='code'><pre>        if not uses_encryption and data.get(&quot;smtp_host&quot;) not in localhost_names:</pre><span class='br-badge'>✓ →L138 (Đúng) · ✓ →EXIT (Sai)</span></td></tr><tr class=''><td class='ln'>138</td><td class='code'><pre>            self.add_error(</pre></td></tr><tr class=''><td class='ln'>139</td><td class='code'><pre>                &quot;smtp_host&quot;,</pre></td></tr><tr class=''><td class='ln'>140</td><td class='code'><pre>                ValidationError(</pre></td></tr><tr class=''><td class='ln'>141</td><td class='code'><pre>                    _(</pre></td></tr><tr class=''><td class='ln'>142</td><td class='code'><pre>                        &quot;You have to activate either SSL or STARTTLS security if you use a non-local mailserver due to data protection reasons. &quot;</pre></td></tr><tr class=''><td class='ln'>143</td><td class='code'><pre>                        &quot;Your administrator can add an instance-wide bypass. If you use this bypass, please also adjust your Privacy Policy.&quot;</pre></td></tr><tr class=''><td class='ln'>144</td><td class='code'><pre>                    )</pre></td></tr><tr class=''><td class='ln'>145</td><td class='code'><pre>                ),</pre></td></tr><tr class=''><td class='ln'>146</td><td class='code'><pre>            )</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (12/12)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L95 → L100</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-False-True]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-True-False]</code>, <code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code> (+1)</td></tr><tr><td>2</td><td><code>L95 → L98</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_restores_empty_password_when_username_present</code></td></tr><tr><td>3</td><td><code>L100 → L102</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_restores_empty_password_when_username_present</code></td></tr><tr><td>4</td><td><code>L100 → L104</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-False-True]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-True-False]</code>, <code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code> (+1)</td></tr><tr><td>5</td><td><code>L104 → L105</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code></td></tr><tr><td>6</td><td><code>L104 → L111</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-False-True]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-True-False]</code>, <code>test_mail_settings_form_clean_requires_encryption_for_non_localhost</code></td></tr><tr><td>7</td><td><code>L111 → L112</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code></td></tr><tr><td>8</td><td><code>L111 → L120</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-False-True]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-True-False]</code>, <code>test_mail_settings_form_clean_requires_encryption_for_non_localhost</code></td></tr><tr><td>9</td><td><code>L120 → L121</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code></td></tr><tr><td>10</td><td><code>L120 → L129</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-False-True]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-True-False]</code>, <code>test_mail_settings_form_clean_requires_encryption_for_non_localhost</code></td></tr><tr><td>11</td><td><code>L137 → L138</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_requires_encryption_for_non_localhost</code></td></tr><tr><td>12</td><td><code>L137 → EXIT (thoát hàm)</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-False-True]</code>, <code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[smtp.example.com-True-False]</code>, <code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-034-WB-01</b></td><td><code>test_mail_settings_form_clean_allows_localhost_or_encrypted_remote[localhost-False-False]</code></td><td><code>START → 1 → 3 → 5 → 7 → 9 → 11 → 12 → EXIT</code></td><td>L95→L100 (Sai); L100→L104 (Sai); L104→L111 (Sai); L111→L120 (Sai); L120→L129 (Sai); L137→thoát hàm (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-034-WB-02</b></td><td><code>test_mail_settings_form_clean_reports_missing_host_mail_from_and_both_tls_ssl</code></td><td><code>START → 1 → 3 → 5 → 6 → 7 → 8 → 9 → 10 → 12 → EXIT</code></td><td>L95→L100 (Sai); L100→L104 (Sai); L104→L105 (Đúng); L111→L112 (Đúng); L120→L121 (Đúng); L137→thoát hàm (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-034-WB-03</b></td><td><code>test_mail_settings_form_clean_restores_empty_password_when_username_present</code></td><td><code>START → 1 → 2 → 3 → 4 → EXIT</code></td><td>L95→L98 (Đúng); L100→L102 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-034-WB-04</b></td><td><code>test_mail_settings_form_clean_requires_encryption_for_non_localhost</code></td><td><code>START → 1 → 3 → 5 → 7 → 9 → 11 → 12 → 13 → EXIT</code></td><td>L95→L100 (Sai); L100→L104 (Sai); L104→L111 (Sai); L111→L120 (Sai); L120→L129 (Sai); L137→L138 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

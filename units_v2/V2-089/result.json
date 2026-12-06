@@ -1,108 +1,54 @@
 {
-  "uid": "U144",
+  "v2_uid": "V2-089",
+  "legacy_uid": "U144",
   "qualified_name": "TalkUpdate.patch",
   "source_file": "src/pretalx/orga/views/schedule.py",
   "line_start": 385,
   "line_end": 415,
-  "cc": 8,
-  "batch": "orga_a",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U144_TalkUpdate_patch.py",
-    "total": 9,
-    "passed": 6,
-    "xfail_nghi_loi": 3,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U144-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U144-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U144-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U144-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U144-BB-05",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không kiểm tra talk None -> AttributeError)"
-      },
-      {
-        "ma_tc": "U144-BB-06",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400)"
-      },
-      {
-        "ma_tc": "U144-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U144-BB-08",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U144-BB-09",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400)"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U144_TalkUpdate_patch.py",
-    "nodes": 11,
-    "edges": 14,
-    "vg": 5,
-    "c2_branches_covered": 8,
-    "c2_branches_total": 8,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 5,
-    "chay_test_ps1": "reports/whitebox/units/U144_TalkUpdate.patch/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U144_TalkUpdate.patch/README.md"
-  },
-  "v2_uid": "V2-089",
-  "legacy_uid": "U144",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 5,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_089_TalkUpdate_patch.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_089_TalkUpdate_patch.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 8,
-    "total_arcs": 8,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-089/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 9,
+    "passed": 6,
+    "xfailed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 66.67,
+    "xfail_rate_pct": 33.33,
+    "weak_ect_tcs": 9,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": [
+      {
+        "test": "test_U144_BB_05",
+        "reason": "NGHI LỖI: không kiểm tra talk None -> AttributeError"
+      },
+      {
+        "test": "test_talkupdate_bad_input[U144-BB-06]",
+        "reason": "NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400"
+      },
+      {
+        "test": "test_talkupdate_bad_input[U144-BB-09]",
+        "reason": "NGHI LỖI: không validate đầu vào -> ValueError/500 thay vì 400"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 5,
+    "pytest_passed": 5,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 8,
+    "total_branches": 8,
     "c2_pct": 100.0,
     "wb_selected_tcs": 5
-  },
-  "vg": 5,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 9,
-      "passed": 6,
-      "xfailed": 3,
-      "failed": 0,
-      "weak_ect_tcs": 9,
-      "robust_bva_tcs": 0
-    }
   }
 }

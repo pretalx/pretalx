@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-081 · resolve_envelope — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-081 · <code>resolve_envelope</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/mail/domain/smtp.py:102-127</code> · CFG: N=11, E=14, V(G)=5</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">8/8 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">4/4 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">7/9 (77.8%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 2 (22.2%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">6 PH + 3 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  <div class='warn-box'><b>Phát hiện nghi lỗi từ Bộ Hộp đen (2 XFAIL):</b><ul><li><code>test_U078_BB_05</code>: NGHI LỖI: event.email rỗng tạo Reply-To &#x27;Conf &lt;&gt;&#x27;</li><li><code>test_U078_BB_06</code>: NGHI LỖI: reply_to rỗng được bọc thành [&#x27;Conf &lt;&gt;&#x27;]</li></ul></div>
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>102</td><td class='code'><pre>def resolve_envelope(event, reply_to):</pre></td></tr><tr class=''><td class='ln'>103</td><td class='code'><pre>    &quot;&quot;&quot;Return ``(sender, reply_to, backend)`` for an outgoing message.</pre></td></tr><tr class=''><td class='ln'>104</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>105</td><td class='code'><pre>    ``event`` may be ``None`` for system mails. ``reply_to`` may be a list, a</pre></td></tr><tr class=''><td class='ln'>106</td><td class='code'><pre>    comma-separated string, or falsy; this normalises it to a list and fills in</pre></td></tr><tr class=''><td class='ln'>107</td><td class='code'><pre>    the event default when appropriate.</pre></td></tr><tr class=''><td class='ln'>108</td><td class='code'><pre>    &quot;&quot;&quot;</pre></td></tr><tr class=''><td class='ln'>109</td><td class='code'><pre>    reply_to = reply_to.split(&quot;,&quot;) if isinstance(reply_to, str) else (reply_to or [])</pre></td></tr><tr class=''><td class='ln'>110</td><td class='code'><pre>    reply_to = [addr for addr in reply_to if addr]</pre></td></tr><tr class=''><td class='ln'>111</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>112</td><td class='code'><pre>    if event is None:</pre><span class='br-badge'>✓ →L113 (Đúng) · ✓ →L115 (Sai)</span></td></tr><tr class=''><td class='ln'>113</td><td class='code'><pre>        return (_format_email(settings.MAIL_FROM, &quot;pretalx&quot;), reply_to, mailers.default)</pre></td></tr><tr class=''><td class='ln'>114</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>115</td><td class='code'><pre>    backend = mail_backend_for_event(event)</pre></td></tr><tr class=''><td class='ln'>116</td><td class='code'><pre>    sender = settings.MAIL_FROM</pre></td></tr><tr class='br-full'><td class='ln'>117</td><td class='code'><pre>    if event.mail_settings[&quot;smtp_use_custom&quot;]:</pre><span class='br-badge'>✓ →L118 (Đúng) · ✓ →L120 (Sai)</span></td></tr><tr class=''><td class='ln'>118</td><td class='code'><pre>        sender = event.mail_settings[&quot;mail_from&quot;] or sender</pre></td></tr><tr class=''><td class='ln'>119</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>120</td><td class='code'><pre>    reply_to = reply_to or event.mail_settings[&quot;reply_to&quot;]</pre></td></tr><tr class='br-full'><td class='ln'>121</td><td class='code'><pre>    if not reply_to and sender == settings.MAIL_FROM:</pre><span class='br-badge'>✓ →L122 (Đúng) · ✓ →L123 (Sai)</span></td></tr><tr class=''><td class='ln'>122</td><td class='code'><pre>        reply_to = event.email</pre></td></tr><tr class='br-full'><td class='ln'>123</td><td class='code'><pre>    if isinstance(reply_to, str):</pre><span class='br-badge'>✓ →L124 (Đúng) · ✓ →L126 (Sai)</span></td></tr><tr class=''><td class='ln'>124</td><td class='code'><pre>        reply_to = [_format_email(reply_to, str(event.name))]</pre></td></tr><tr class=''><td class='ln'>125</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>126</td><td class='code'><pre>    sender = formataddr((str(event.name), parseaddr(sender)[1]))</pre></td></tr><tr class=''><td class='ln'>127</td><td class='code'><pre>    return sender, reply_to, backend</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (8/8)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L112 → L113</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_without_event</code></td></tr><tr><td>2</td><td><code>L112 → L115</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to</code>, <code>test_resolve_envelope_with_event_custom_smtp_and_reply_to_list</code>, <code>test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str</code></td></tr><tr><td>3</td><td><code>L117 → L118</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to</code>, <code>test_resolve_envelope_with_event_custom_smtp_and_reply_to_list</code></td></tr><tr><td>4</td><td><code>L117 → L120</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str</code></td></tr><tr><td>5</td><td><code>L121 → L122</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str</code></td></tr><tr><td>6</td><td><code>L121 → L123</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to</code>, <code>test_resolve_envelope_with_event_custom_smtp_and_reply_to_list</code></td></tr><tr><td>7</td><td><code>L123 → L124</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to</code>, <code>test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str</code></td></tr><tr><td>8</td><td><code>L123 → L126</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_resolve_envelope_with_event_custom_smtp_and_reply_to_list</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-081-WB-01</b></td><td><code>test_resolve_envelope_with_custom_smtp_empty_mail_from_and_event_reply_to</code></td><td><code>START → 1 → 3 → 4 → 5 → 7 → 9 → 10 → EXIT</code></td><td>L112→L115 (Sai); L117→L118 (Đúng); L121→L123 (Sai); L123→L124 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-081-WB-02</b></td><td><code>test_resolve_envelope_with_event_falls_back_to_event_email_and_formats_str</code></td><td><code>START → 1 → 3 → 4 → 6 → 7 → 8 → 9 → 10 → EXIT</code></td><td>L112→L115 (Sai); L117→L120 (Sai); L121→L122 (Đúng); L123→L124 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-081-WB-03</b></td><td><code>test_resolve_envelope_with_event_custom_smtp_and_reply_to_list</code></td><td><code>START → 1 → 3 → 4 → 5 → 7 → 9 → 11 → EXIT</code></td><td>L112→L115 (Sai); L117→L118 (Đúng); L121→L123 (Sai); L123→L126 (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-081-WB-04</b></td><td><code>test_resolve_envelope_without_event</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L112→L113 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

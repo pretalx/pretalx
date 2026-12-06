@@ -1,149 +1,50 @@
 {
-  "uid": "U041",
+  "v2_uid": "V2-007",
+  "legacy_uid": "U041",
   "qualified_name": "ProfilePictureField.clean",
   "source_file": "src/pretalx/common/forms/fields.py",
   "line_start": 291,
   "line_end": 350,
-  "cc": 16,
-  "batch": "common_tables_forms",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U041_ProfilePictureField_clean.py",
-    "total": 14,
-    "passed": 12,
-    "xfail_nghi_loi": 2,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U041-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-08",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None))"
-      },
-      {
-        "ma_tc": "U041-BB-09",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None)"
-      },
-      {
-        "ma_tc": "U041-BB-10",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-11",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-12",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-13",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-14",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U041_ProfilePictureField_clean.py",
-    "total": 3,
-    "passed": 3,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U041-BB-15",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-16",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U041-BB-17",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U041_ProfilePictureField_clean.py",
-    "nodes": 26,
-    "edges": 36,
-    "vg": 12,
-    "c2_branches_covered": 22,
-    "c2_branches_total": 22,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 4,
-    "chay_test_ps1": "reports/whitebox/units/U041_ProfilePictureField.clean/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U041_ProfilePictureField.clean/README.md"
-  },
-  "v2_uid": "V2-007",
-  "legacy_uid": "U041",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 12,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_007_ProfilePictureField_clean.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_007_ProfilePictureField_clean.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 22,
-    "total_arcs": 22,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-007/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 17,
+    "passed": 15,
+    "xfailed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 88.24,
+    "xfail_rate_pct": 11.76,
+    "weak_ect_tcs": 14,
+    "robust_bva_tcs": 3,
+    "suspected_bugs": [
+      {
+        "test": "test_U041_BB_08",
+        "reason": "NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)"
+      },
+      {
+        "test": "test_U041_BB_09",
+        "reason": "NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 4,
+    "pytest_passed": 4,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 22,
+    "total_branches": 22,
     "c2_pct": 100.0,
     "wb_selected_tcs": 4
-  },
-  "vg": 12,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 17,
-      "passed": 15,
-      "xfailed": 2,
-      "failed": 0,
-      "weak_ect_tcs": 14,
-      "robust_bva_tcs": 3
-    }
   }
 }

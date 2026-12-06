@@ -1,99 +1,46 @@
 {
-  "uid": "U158",
+  "v2_uid": "V2-108",
+  "legacy_uid": "U158",
   "qualified_name": "datetimerange",
   "source_file": "src/pretalx/common/templatetags/datetimerange.py",
   "line_start": 49,
   "line_end": 74,
-  "cc": 7,
-  "batch": "common_misc",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U158_datetimerange.py",
-    "total": 5,
-    "passed": 4,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U158-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U158-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U158-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U158-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U158-BB-05",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: datetimerange không xử lý start=None)"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U158_datetimerange.py",
-    "total": 2,
-    "passed": 2,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U158-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U158-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U158_datetimerange.py",
-    "nodes": 10,
-    "edges": 12,
-    "vg": 4,
-    "c2_branches_covered": 6,
-    "c2_branches_total": 6,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 4,
-    "chay_test_ps1": "reports/whitebox/units/U158_datetimerange/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U158_datetimerange/README.md"
-  },
-  "v2_uid": "V2-108",
-  "legacy_uid": "U158",
-  "v2_test_files": {
+  "stratum": "V(G) 3-4",
+  "vg": 4,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_108_datetimerange.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_108_datetimerange.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 6,
-    "total_arcs": 6,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-108/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 8,
+    "passed": 7,
+    "xfailed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 87.5,
+    "xfail_rate_pct": 12.5,
+    "weak_ect_tcs": 5,
+    "robust_bva_tcs": 3,
+    "suspected_bugs": [
+      {
+        "test": "test_U158_BB_05",
+        "reason": "NGHI LỖI: datetimerange không xử lý start=None"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 6,
+    "pytest_passed": 6,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 6,
+    "total_branches": 6,
     "c2_pct": 100.0,
     "wb_selected_tcs": 4
-  },
-  "vg": 4,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 8,
-      "passed": 7,
-      "xfailed": 1,
-      "failed": 0,
-      "weak_ect_tcs": 5,
-      "robust_bva_tcs": 3
-    }
   }
 }

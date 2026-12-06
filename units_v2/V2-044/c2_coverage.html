@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-044 · CfPFlow.get_config — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/z_85614fac60534b0a_flow_py.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-044 · <code>CfPFlow.get_config</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/cfp/flow/flow.py:67-80</code> · CFG: N=12, E=16, V(G)=6</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">10/10 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">5/5 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">12/12 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">6 PH + 6 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>67</td><td class='code'><pre>    def get_config(self, data, json_compat=False):</pre></td></tr><tr class='br-full'><td class='ln'>68</td><td class='code'><pre>        if isinstance(data, str) and data:</pre><span class='br-badge'>✓ →L69 (Đúng) · ✓ →L70 (Sai)</span></td></tr><tr class=''><td class='ln'>69</td><td class='code'><pre>            data = json.loads(data)</pre></td></tr><tr class='br-full'><td class='ln'>70</td><td class='code'><pre>        if not isinstance(data, dict):</pre><span class='br-badge'>✓ →L71 (Đúng) · ✓ →L73 (Sai)</span></td></tr><tr class=''><td class='ln'>71</td><td class='code'><pre>            return {}</pre></td></tr><tr class=''><td class='ln'>72</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>73</td><td class='code'><pre>        config = {&quot;steps&quot;: {}}</pre></td></tr><tr class=''><td class='ln'>74</td><td class='code'><pre>        steps = data.get(&quot;steps&quot;, {})</pre></td></tr><tr class='br-full'><td class='ln'>75</td><td class='code'><pre>        if isinstance(steps, dict):</pre><span class='br-badge'>✓ →L76 (Đúng) · ✓ →L78 (Sai)</span></td></tr><tr class='br-full'><td class='ln'>76</td><td class='code'><pre>            for key, value in steps.items():</pre><span class='br-badge'>✓ →L77 (lặp) · ✓ →L78 (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>77</td><td class='code'><pre>                config[&quot;steps&quot;][key] = self._get_step_config_from_data(value)</pre></td></tr><tr class='br-full'><td class='ln'>78</td><td class='code'><pre>        if json_compat:</pre><span class='br-badge'>✓ →L79 (Đúng) · ✓ →L80 (Sai)</span></td></tr><tr class=''><td class='ln'>79</td><td class='code'><pre>            config = json_roundtrip(config)</pre></td></tr><tr class=''><td class='ln'>80</td><td class='code'><pre>        return config</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (10/10)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L68 → L69</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_json_str_steps_loop_2_and_json_compat_true</code>, <code>test_c2_json_str_to_non_dict_returns_empty</code></td></tr><tr><td>2</td><td><code>L68 → L70</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_dict_with_steps_loop_0_and_json_compat_false</code>, <code>test_c2_empty_str_skips_json_loads_returns_empty</code>, <code>test_c2_steps_not_dict_and_json_compat_false</code></td></tr><tr><td>3</td><td><code>L70 → L71</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_empty_str_skips_json_loads_returns_empty</code>, <code>test_c2_json_str_to_non_dict_returns_empty</code></td></tr><tr><td>4</td><td><code>L70 → L73</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_dict_with_steps_loop_0_and_json_compat_false</code>, <code>test_c2_json_str_steps_loop_2_and_json_compat_true</code>, <code>test_c2_steps_not_dict_and_json_compat_false</code></td></tr><tr><td>5</td><td><code>L75 → L76</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_dict_with_steps_loop_0_and_json_compat_false</code>, <code>test_c2_json_str_steps_loop_2_and_json_compat_true</code></td></tr><tr><td>6</td><td><code>L75 → L78</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_steps_not_dict_and_json_compat_false</code></td></tr><tr><td>7</td><td><code>L76 → L77</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_c2_json_str_steps_loop_2_and_json_compat_true</code></td></tr><tr><td>8</td><td><code>L76 → L78</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_c2_dict_with_steps_loop_0_and_json_compat_false</code>, <code>test_c2_json_str_steps_loop_2_and_json_compat_true</code></td></tr><tr><td>9</td><td><code>L78 → L79</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_json_str_steps_loop_2_and_json_compat_true</code></td></tr><tr><td>10</td><td><code>L78 → L80</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_dict_with_steps_loop_0_and_json_compat_false</code>, <code>test_c2_steps_not_dict_and_json_compat_false</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-044-WB-01</b></td><td><code>test_c2_json_str_steps_loop_2_and_json_compat_true</code></td><td><code>START → 1 → 2 → 3 → 5 → 6 → 7 → 8 → 7 → 9 → 10 → EXIT</code></td><td>L68→L69 (Đúng); L70→L73 (Sai); L75→L76 (Đúng); L76→L77 (lặp); L76→L78 (thoát vòng lặp); L78→L79 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-044-WB-02</b></td><td><code>test_c2_steps_not_dict_and_json_compat_false</code></td><td><code>START → 1 → 3 → 5 → 6 → 9 → 11 → EXIT</code></td><td>L68→L70 (Sai); L70→L73 (Sai); L75→L78 (Sai); L78→L80 (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-044-WB-03</b></td><td><code>test_c2_empty_str_skips_json_loads_returns_empty</code></td><td><code>START → 1 → 3 → 4 → EXIT</code></td><td>L68→L70 (Sai); L70→L71 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

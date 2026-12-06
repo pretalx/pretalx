@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-059 · render_diff — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/z_3f0125edbd365720_diff_py.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-059 · <code>render_diff</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/common/text/diff.py:88-155</code> · CFG: N=14, E=17, V(G)=6</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">10/10 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">3/3 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">10/10 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">7 PH + 3 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>88</td><td class='code'><pre>def render_diff(old_value, new_value, threshold=None, markdown=True):</pre></td></tr><tr class=''><td class='ln'>89</td><td class='code'><pre>    &quot;&quot;&quot;</pre></td></tr><tr class=''><td class='ln'>90</td><td class='code'><pre>    Render a diff between old and new values.</pre></td></tr><tr class=''><td class='ln'>91</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>92</td><td class='code'><pre>    Returns:</pre></td></tr><tr class=''><td class='ln'>93</td><td class='code'><pre>        dict with:</pre></td></tr><tr class=''><td class='ln'>94</td><td class='code'><pre>        - is_diff: bool indicating if diff was applied</pre></td></tr><tr class=''><td class='ln'>95</td><td class='code'><pre>        - old: original old value (if not diff)</pre></td></tr><tr class=''><td class='ln'>96</td><td class='code'><pre>        - new: original new value (if not diff)</pre></td></tr><tr class=''><td class='ln'>97</td><td class='code'><pre>        - old_html: rendered HTML for old value (if diff)</pre></td></tr><tr class=''><td class='ln'>98</td><td class='code'><pre>        - new_html: rendered HTML for new value (if diff)</pre></td></tr><tr class=''><td class='ln'>99</td><td class='code'><pre>    &quot;&quot;&quot;</pre></td></tr><tr class=''><td class='ln'>100</td><td class='code'><pre>    old_str = str(old_value) if old_value is not None else &quot;&quot;</pre></td></tr><tr class=''><td class='ln'>101</td><td class='code'><pre>    new_str = str(new_value) if new_value is not None else &quot;&quot;</pre></td></tr><tr class=''><td class='ln'>102</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>103</td><td class='code'><pre>    should_diff = (</pre></td></tr><tr class=''><td class='ln'>104</td><td class='code'><pre>        isinstance(old_value, (str, type(None)))</pre></td></tr><tr class=''><td class='ln'>105</td><td class='code'><pre>        and isinstance(new_value, (str, type(None)))</pre></td></tr><tr class=''><td class='ln'>106</td><td class='code'><pre>        and old_value</pre></td></tr><tr class=''><td class='ln'>107</td><td class='code'><pre>        and new_value</pre></td></tr><tr class=''><td class='ln'>108</td><td class='code'><pre>        and (not threshold or (len(old_str) &gt;= threshold or len(new_str) &gt;= threshold))</pre></td></tr><tr class=''><td class='ln'>109</td><td class='code'><pre>    )</pre></td></tr><tr class=''><td class='ln'>110</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>111</td><td class='code'><pre>    if not should_diff:</pre><span class='br-badge'>✓ →L112 (Đúng) · ✓ →L122 (Sai)</span></td></tr><tr class=''><td class='ln'>112</td><td class='code'><pre>        result = {&quot;is_diff&quot;: False}</pre></td></tr><tr class='br-full'><td class='ln'>113</td><td class='code'><pre>        if not markdown:</pre><span class='br-badge'>✓ →L114 (Đúng) · ✓ →L115 (Sai)</span></td></tr><tr class=''><td class='ln'>114</td><td class='code'><pre>            return result</pre></td></tr><tr class=''><td class='ln'>115</td><td class='code'><pre>        if detect_markdown(old_value):</pre></td></tr><tr class=''><td class='ln'>116</td><td class='code'><pre>            result[&quot;old_html&quot;] = mark_safe(render_markdown(old_value))  # noqa: S308  -- render_markdown sanitises</pre></td></tr><tr class=''><td class='ln'>117</td><td class='code'><pre>        if detect_markdown(new_value):</pre></td></tr><tr class=''><td class='ln'>118</td><td class='code'><pre>            result[&quot;new_html&quot;] = mark_safe(render_markdown(new_value))  # noqa: S308  -- render_markdown sanitises</pre></td></tr><tr class=''><td class='ln'>119</td><td class='code'><pre>        return result</pre></td></tr><tr class=''><td class='ln'>120</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>121</td><td class='code'><pre>    # Calculate word-level diff</pre></td></tr><tr class=''><td class='ln'>122</td><td class='code'><pre>    dmp = diff_match_patch()</pre></td></tr><tr class=''><td class='ln'>123</td><td class='code'><pre>    (old_chars, new_chars), token_array = _tokens_to_chars(old_str, new_str)</pre></td></tr><tr class=''><td class='ln'>124</td><td class='code'><pre>    diffs = dmp.diff_main(old_chars, new_chars, False)</pre></td></tr><tr class=''><td class='ln'>125</td><td class='code'><pre>    dmp.diff_cleanupSemantic(diffs)</pre></td></tr><tr class=''><td class='ln'>126</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>127</td><td class='code'><pre>    # Generate HTML for old and new versions</pre></td></tr><tr class=''><td class='ln'>128</td><td class='code'><pre>    old_html_parts = []</pre></td></tr><tr class=''><td class='ln'>129</td><td class='code'><pre>    new_html_parts = []</pre></td></tr><tr class=''><td class='ln'>130</td><td class='code'><pre>    old_line_start = new_line_start = True</pre></td></tr><tr class='br-full'><td class='ln'>131</td><td class='code'><pre>    for op, chars in diffs:</pre><span class='br-badge'>✓ →L132 (lặp) · ✓ →L145 (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>132</td><td class='code'><pre>        text = &quot;&quot;.join(token_array[ord(char)] for char in chars)</pre></td></tr><tr class=''><td class='ln'>133</td><td class='code'><pre>        match op:</pre></td></tr><tr class='br-full'><td class='ln'>134</td><td class='code'><pre>            case diff_match_patch.DIFF_DELETE:</pre><span class='br-badge'>✓ →L135 (khớp) · ✓ →L137 (không khớp)</span></td></tr><tr class=''><td class='ln'>135</td><td class='code'><pre>                old_html_parts.append(_render_change(&quot;del&quot;, text, old_line_start))</pre></td></tr><tr class=''><td class='ln'>136</td><td class='code'><pre>                old_line_start = text.endswith(&quot;\n&quot;)</pre></td></tr><tr class='br-full'><td class='ln'>137</td><td class='code'><pre>            case diff_match_patch.DIFF_INSERT:</pre><span class='br-badge'>✓ →L138 (khớp) · ✓ →L140 (không khớp)</span></td></tr><tr class=''><td class='ln'>138</td><td class='code'><pre>                new_html_parts.append(_render_change(&quot;ins&quot;, text, new_line_start))</pre></td></tr><tr class=''><td class='ln'>139</td><td class='code'><pre>                new_line_start = text.endswith(&quot;\n&quot;)</pre></td></tr><tr class=''><td class='ln'>140</td><td class='code'><pre>            case _:</pre></td></tr><tr class=''><td class='ln'>141</td><td class='code'><pre>                old_html_parts.append(escape(text))</pre></td></tr><tr class=''><td class='ln'>142</td><td class='code'><pre>                new_html_parts.append(escape(text))</pre></td></tr><tr class=''><td class='ln'>143</td><td class='code'><pre>                old_line_start = new_line_start = text.endswith(&quot;\n&quot;)</pre></td></tr><tr class=''><td class='ln'>144</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>145</td><td class='code'><pre>    old_html = &quot;&quot;.join(old_html_parts)</pre></td></tr><tr class=''><td class='ln'>146</td><td class='code'><pre>    new_html = &quot;&quot;.join(new_html_parts)</pre></td></tr><tr class=''><td class='ln'>147</td><td class='code'><pre>    if markdown and (detect_markdown(old_str) or detect_markdown(new_str)):</pre></td></tr><tr class=''><td class='ln'>148</td><td class='code'><pre>        old_html = render_markdown(old_html)</pre></td></tr><tr class=''><td class='ln'>149</td><td class='code'><pre>        new_html = render_markdown(new_html)</pre></td></tr><tr class=''><td class='ln'>150</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>151</td><td class='code'><pre>    return {</pre></td></tr><tr class=''><td class='ln'>152</td><td class='code'><pre>        &quot;is_diff&quot;: True,</pre></td></tr><tr class=''><td class='ln'>153</td><td class='code'><pre>        &quot;old_html&quot;: mark_safe(old_html),  # noqa: S308  -- built from escape() and render_markdown</pre></td></tr><tr class=''><td class='ln'>154</td><td class='code'><pre>        &quot;new_html&quot;: mark_safe(new_html),  # noqa: S308  -- built from escape() and render_markdown</pre></td></tr><tr class=''><td class='ln'>155</td><td class='code'><pre>    }</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (10/10)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L111 → L112</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_non_diff_without_markdown</code></td></tr><tr><td>2</td><td><code>L111 → L122</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr><tr><td>3</td><td><code>L113 → L114</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_render_diff_non_diff_without_markdown</code></td></tr><tr><td>4</td><td><code>L113 → L115</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code></td></tr><tr><td>5</td><td><code>L131 → L132</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr><tr><td>6</td><td><code>L131 → L145</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr><tr><td>7</td><td><code>L134 → L135</code></td><td>khớp</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr><tr><td>8</td><td><code>L134 → L137</code></td><td>không khớp</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr><tr><td>9</td><td><code>L137 → L138</code></td><td>khớp</td><td><span class="ok">Covered</span></td><td><code>test_change_row_localized_dict_diffs</code>, <code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr><tr><td>10</td><td><code>L137 → L140</code></td><td>không khớp</td><td><span class="ok">Covered</span></td><td><code>test_render_diff_markdown_diff_invokes_render_markdown</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-059-WB-01</b></td><td><code>test_change_row_localized_dict_diffs</code></td><td><code>START → 1 → 2 → 1 → 6 → 3 → 5 → 7 → 8 → 7 → 14 → 9 → 10 → 9 → 11 → 12 → EXIT</code></td><td>L111→L112 (Đúng); L111→L122 (Sai); L113→L115 (Sai); L131→L132 (lặp); L131→L145 (thoát vòng lặp); L134→L135 (khớp); L134→L137 (không khớp); L137→L138 (khớp)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-059-WB-02</b></td><td><code>test_render_diff_markdown_diff_invokes_render_markdown</code></td><td><code>START → 1 → 6 → 7 → 8 → 7 → 14 → 9 → 10 → 9 → 11 → 12 → 11 → 13 → EXIT</code></td><td>L111→L122 (Sai); L131→L132 (lặp); L131→L145 (thoát vòng lặp); L134→L135 (khớp); L134→L137 (không khớp); L137→L138 (khớp); L137→L140 (không khớp)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-059-WB-03</b></td><td><code>test_render_diff_non_diff_without_markdown</code></td><td><code>START → 1 → 2 → 3 → 4 → EXIT</code></td><td>L111→L112 (Đúng); L113→L114 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

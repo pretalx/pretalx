@@ -1,104 +1,41 @@
 {
-  "uid": "U061",
+  "v2_uid": "V2-014",
+  "legacy_uid": "U061",
   "qualified_name": "RequestRequire.__init__",
   "source_file": "src/pretalx/cfp/forms.py",
   "line_start": 103,
   "line_end": 158,
-  "cc": 13,
-  "batch": "cfp_agenda_person",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U061_RequestRequire___init.py",
-    "total": 6,
-    "passed": 6,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U061-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U061-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U061-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U061-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U061-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U061-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U061_RequestRequire___init.py",
-    "total": 2,
-    "passed": 2,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U061-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U061-BB-08",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U061_RequestRequire___init.py",
-    "nodes": 18,
-    "edges": 26,
-    "vg": 10,
-    "c2_branches_covered": 18,
-    "c2_branches_total": 18,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 2,
-    "chay_test_ps1": "reports/whitebox/units/U061_RequestRequire.__init__/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U061_RequestRequire.__init__/README.md"
-  },
-  "v2_uid": "V2-014",
-  "legacy_uid": "U061",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 10,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_014_RequestRequire___init.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_014_RequestRequire___init.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 18,
-    "total_arcs": 18,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-014/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 12,
+    "passed": 12,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 6,
+    "robust_bva_tcs": 6,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 2,
+    "pytest_passed": 2,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 18,
+    "total_branches": 18,
     "c2_pct": 100.0,
     "wb_selected_tcs": 2
-  },
-  "vg": 10,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 12,
-      "passed": 12,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 6,
-      "robust_bva_tcs": 6
-    }
   }
 }

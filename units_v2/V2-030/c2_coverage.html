@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-030 · ActionsColumn.render — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/z_15374d968f383266_columns_py.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-030 · <code>ActionsColumn.render</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/common/tables/columns.py:376-418</code> · CFG: N=15, E=18, V(G)=7</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">12/12 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">3/3 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">9/10 (90.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 1 (10.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">10 PH + 0 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  <div class='warn-box'><b>Phát hiện nghi lỗi từ Bộ Hộp đen (1 XFAIL):</b><ul><li><code>test_U047_BB_10</code>: NGHI LỖI: table.context=None gây AttributeError</li></ul></div>
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>376</td><td class='code'><pre>    def render(self, record, table, **kwargs):</pre></td></tr><tr class='br-full'><td class='ln'>377</td><td class='code'><pre>        if not self.actions or not getattr(record, &quot;pk&quot;, None):</pre><span class='br-badge'>✓ →L378 (Đúng) · ✓ →L380 (Sai)</span></td></tr><tr class=''><td class='ln'>378</td><td class='code'><pre>            return &quot;&quot;</pre></td></tr><tr class=''><td class='ln'>379</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>380</td><td class='code'><pre>        request = getattr(table, &quot;context&quot;, {}).get(&quot;request&quot;)</pre></td></tr><tr class=''><td class='ln'>381</td><td class='code'><pre>        user = getattr(table, &quot;user&quot;, None) or getattr(request, &quot;user&quot;, None)</pre></td></tr><tr class=''><td class='ln'>382</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>383</td><td class='code'><pre>        buttons = &quot;&quot;</pre></td></tr><tr class=''><td class='ln'>384</td><td class='code'><pre>        menu_items = &quot;&quot;</pre></td></tr><tr class=''><td class='ln'>385</td><td class='code'><pre>        danger_items = &quot;&quot;</pre></td></tr><tr class='br-full'><td class='ln'>386</td><td class='code'><pre>        for action in self._visible_actions(record, table, user):</pre><span class='br-badge'>✓ →L387 (lặp) · ✓ →L399 (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>387</td><td class='code'><pre>            url = self._get_url(action, record, request)</pre></td></tr><tr class=''><td class='ln'>388</td><td class='code'><pre>            label = action.get(&quot;label&quot;)</pre></td></tr><tr class='br-full'><td class='ln'>389</td><td class='code'><pre>            if action.get(&quot;destructive&quot;):</pre><span class='br-badge'>✓ →L390 (Đúng) · ✓ →L394 (Sai)</span></td></tr><tr class=''><td class='ln'>390</td><td class='code'><pre>                danger_items += self._render_menu_item(</pre></td></tr><tr class=''><td class='ln'>391</td><td class='code'><pre>                    action, record, url, label or action.get(&quot;title&quot;)</pre></td></tr><tr class=''><td class='ln'>392</td><td class='code'><pre>                )</pre></td></tr><tr class=''><td class='ln'>393</td><td class='code'><pre>                continue</pre></td></tr><tr class='br-full'><td class='ln'>394</td><td class='code'><pre>            if action.get(&quot;as_button&quot;, True):</pre><span class='br-badge'>✓ →L395 (Đúng) · ✓ →L396 (Sai)</span></td></tr><tr class=''><td class='ln'>395</td><td class='code'><pre>                buttons += self._render_button(action, record, url, label)</pre></td></tr><tr class='br-full'><td class='ln'>396</td><td class='code'><pre>            if action.get(&quot;in_menu&quot;, True) and (text := action.get(&quot;title&quot;) or label):</pre><span class='br-badge'>✓ →L386 (Sai) · ✓ →L397 (Đúng)</span></td></tr><tr class=''><td class='ln'>397</td><td class='code'><pre>                menu_items += self._render_menu_item(action, record, url, text)</pre></td></tr><tr class=''><td class='ln'>398</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>399</td><td class='code'><pre>        menu = &quot;&quot;</pre></td></tr><tr class='br-full'><td class='ln'>400</td><td class='code'><pre>        if menu_items or danger_items:</pre><span class='br-badge'>✓ →L401 (Đúng) · ✓ →L417 (Sai)</span></td></tr><tr class=''><td class='ln'>401</td><td class='code'><pre>            divider = &quot;&lt;hr&gt;&quot; if menu_items and danger_items else &quot;&quot;</pre></td></tr><tr class=''><td class='ln'>402</td><td class='code'><pre>            menu = self.render_component(</pre></td></tr><tr class=''><td class='ln'>403</td><td class='code'><pre>                &quot;common/ui/dropdown_menu.html&quot;,</pre></td></tr><tr class=''><td class='ln'>404</td><td class='code'><pre>                {</pre></td></tr><tr class=''><td class='ln'>405</td><td class='code'><pre>                    &quot;align&quot;: &quot;sw&quot;,</pre></td></tr><tr class=''><td class='ln'>406</td><td class='code'><pre>                    &quot;label&quot;: self.menu_label,</pre></td></tr><tr class=''><td class='ln'>407</td><td class='code'><pre>                    &quot;caret&quot;: &quot;&quot;,</pre></td></tr><tr class=''><td class='ln'>408</td><td class='code'><pre>                    &quot;trigger_class&quot;: &quot;table-action table-action-menu&quot;,</pre></td></tr><tr class=''><td class='ln'>409</td><td class='code'><pre>                    &quot;trigger&quot;: mark_safe(  # noqa: S308  -- static icon markup</pre></td></tr><tr class=''><td class='ln'>410</td><td class='code'><pre>                        &#x27;&lt;i class=&quot;fa fa-ellipsis-h&quot;&gt;&lt;/i&gt;&#x27;</pre></td></tr><tr class=''><td class='ln'>411</td><td class='code'><pre>                    ),</pre></td></tr><tr class=''><td class='ln'>412</td><td class='code'><pre>                    &quot;children&quot;: mark_safe(  # noqa: S308  -- rendered by the entry component</pre></td></tr><tr class=''><td class='ln'>413</td><td class='code'><pre>                        f&quot;{menu_items}{divider}{danger_items}&quot;</pre></td></tr><tr class=''><td class='ln'>414</td><td class='code'><pre>                    ),</pre></td></tr><tr class=''><td class='ln'>415</td><td class='code'><pre>                },</pre></td></tr><tr class=''><td class='ln'>416</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>417</td><td class='code'><pre>        html = f&#x27;&lt;div class=&quot;action-column&quot;&gt;{buttons}{menu}&lt;/div&gt;&#x27;</pre></td></tr><tr class=''><td class='ln'>418</td><td class='code'><pre>        return mark_safe(html)  # noqa: S308  -- built from escaped URLs and static markup</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (12/12)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L377 → L378</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_empty_and_no_pk</code></td></tr><tr><td>2</td><td><code>L377 → L380</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code>, <code>test_actions_column_render_without_menu_items</code></td></tr><tr><td>3</td><td><code>L386 → L387</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>4</td><td><code>L386 → L399</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code>, <code>test_actions_column_render_without_menu_items</code></td></tr><tr><td>5</td><td><code>L389 → L390</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>6</td><td><code>L389 → L394</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>7</td><td><code>L394 → L395</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>8</td><td><code>L394 → L396</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>9</td><td><code>L396 → L386</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>10</td><td><code>L396 → L397</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>11</td><td><code>L400 → L401</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td></tr><tr><td>12</td><td><code>L400 → L417</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_actions_column_render_without_menu_items</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-030-WB-01</b></td><td><code>test_actions_column_render_buttons_menu_and_divider</code></td><td><code>START → 1 → 3 → 4 → 5 → 4 → 12 → 6 → 7 → 6 → 8 → 9 → 8 → 10 → 4 → 10 → 11 → 13 → 14 → EXIT</code></td><td>L377→L380 (Sai); L386→L387 (lặp); L386→L399 (thoát vòng lặp); L389→L390 (Đúng); L389→L394 (Sai); L394→L395 (Đúng); L394→L396 (Sai); L396→L386 (Sai); L396→L397 (Đúng); L400→L401 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-030-WB-02</b></td><td><code>test_actions_column_render_empty_and_no_pk</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L377→L378 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-030-WB-03</b></td><td><code>test_actions_column_render_without_menu_items</code></td><td><code>START → 1 → 3 → 4 → 12 → 13 → 15 → EXIT</code></td><td>L377→L380 (Sai); L386→L399 (thoát vòng lặp); L400→L417 (Sai)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

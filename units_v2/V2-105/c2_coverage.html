@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-105 · get_language_scores — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/z_9efea04edfa160ff_update_translation_percentages_py.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-105 · <code>get_language_scores</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/common/management/commands/update_translation_percentages.py:14-37</code> · CFG: N=10, E=12, V(G)=4</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">6/6 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">2/2 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">14/14 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">6 PH + 8 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>14</td><td class='code'><pre>def get_language_scores():</pre></td></tr><tr class=''><td class='ln'>15</td><td class='code'><pre>    localedir = settings.LOCALE_PATHS[0]</pre></td></tr><tr class=''><td class='ln'>16</td><td class='code'><pre>    pot = polib.pofile(str(localedir / &quot;django.pot&quot;))</pre></td></tr><tr class=''><td class='ln'>17</td><td class='code'><pre>    pot_ids = {(entry.msgid, entry.msgctxt) for entry in pot}</pre></td></tr><tr class=''><td class='ln'>18</td><td class='code'><pre>    total = len(pot_ids)</pre></td></tr><tr class=''><td class='ln'>19</td><td class='code'><pre>    percentages = {}</pre></td></tr><tr class=''><td class='ln'>20</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>21</td><td class='code'><pre>    for lang_code in settings.LANGUAGES_INFORMATION:</pre><span class='br-badge'>✓ →L22 (lặp) · ✓ →L37 (thoát vòng lặp)</span></td></tr><tr class='br-full'><td class='ln'>22</td><td class='code'><pre>        if lang_code == &quot;en&quot;:</pre><span class='br-badge'>✓ →L23 (Đúng) · ✓ →L25 (Sai)</span></td></tr><tr class=''><td class='ln'>23</td><td class='code'><pre>            percentages[lang_code] = 100</pre></td></tr><tr class=''><td class='ln'>24</td><td class='code'><pre>            continue</pre></td></tr><tr class=''><td class='ln'>25</td><td class='code'><pre>        locale = to_locale(lang_code)</pre></td></tr><tr class=''><td class='ln'>26</td><td class='code'><pre>        mo_path = gettext_module.find(&quot;django&quot;, localedir=localedir, languages=[locale])</pre></td></tr><tr class='br-full'><td class='ln'>27</td><td class='code'><pre>        if not mo_path:</pre><span class='br-badge'>✓ →L28 (Đúng) · ✓ →L30 (Sai)</span></td></tr><tr class=''><td class='ln'>28</td><td class='code'><pre>            percentages[lang_code] = 0</pre></td></tr><tr class=''><td class='ln'>29</td><td class='code'><pre>            continue</pre></td></tr><tr class=''><td class='ln'>30</td><td class='code'><pre>        po = polib.pofile(str(Path(mo_path).with_suffix(&quot;.po&quot;)))</pre></td></tr><tr class=''><td class='ln'>31</td><td class='code'><pre>        translated = sum(</pre></td></tr><tr class=''><td class='ln'>32</td><td class='code'><pre>            1</pre></td></tr><tr class=''><td class='ln'>33</td><td class='code'><pre>            for entry in po.translated_entries()</pre></td></tr><tr class=''><td class='ln'>34</td><td class='code'><pre>            if (entry.msgid, entry.msgctxt) in pot_ids</pre></td></tr><tr class=''><td class='ln'>35</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>36</td><td class='code'><pre>        percentages[lang_code] = round(translated / total * 100)</pre></td></tr><tr class=''><td class='ln'>37</td><td class='code'><pre>    return percentages</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (6/6)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L21 → L22</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code></td></tr><tr><td>2</td><td><code>L21 → L37</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code>, <code>test_c2_zero_languages_loop_exit</code></td></tr><tr><td>3</td><td><code>L22 → L23</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code></td></tr><tr><td>4</td><td><code>L22 → L25</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code></td></tr><tr><td>5</td><td><code>L27 → L28</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code></td></tr><tr><td>6</td><td><code>L27 → L30</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-105-WB-01</b></td><td><code>test_c2_all_branches_en_missing_mo_and_valid_po</code></td><td><code>START → 1 → 2 → 1 → 8 → 2 → 3 → 2 → 4 → 5 → 6 → 5 → 7 → EXIT</code></td><td>L21→L22 (lặp); L21→L37 (thoát vòng lặp); L22→L23 (Đúng); L22→L25 (Sai); L27→L28 (Đúng); L27→L30 (Sai)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

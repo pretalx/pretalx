@@ -1,78 +1,46 @@
 {
-  "uid": "U129",
+  "v2_uid": "V2-045",
+  "legacy_uid": "U129",
   "qualified_name": "CfPFlow.update_field_config",
   "source_file": "src/pretalx/cfp/flow/flow.py",
   "line_start": 149,
   "line_end": 168,
-  "cc": 8,
-  "batch": "cfp_agenda_person",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U129_CfPFlow_update_field_config.py",
-    "total": 3,
-    "passed": 2,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U129-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U129-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U129-BB-03",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: config.copy() là shallow copy nên self.config không được cập nhật khi chưa có khóa 'steps')"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U129_CfPFlow_update_field_config.py",
-    "nodes": 13,
-    "edges": 17,
-    "vg": 6,
-    "c2_branches_covered": 10,
-    "c2_branches_total": 10,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 4,
-    "chay_test_ps1": "reports/whitebox/units/U129_CfPFlow.update_field_config/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U129_CfPFlow.update_field_config/README.md"
-  },
-  "v2_uid": "V2-045",
-  "legacy_uid": "U129",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 6,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_045_CfPFlow_update_field_config.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_045_CfPFlow_update_field_config.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 10,
-    "total_arcs": 10,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-045/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 3,
+    "passed": 2,
+    "xfailed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 66.67,
+    "xfail_rate_pct": 33.33,
+    "weak_ect_tcs": 3,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": [
+      {
+        "test": "test_U129_BB_03",
+        "reason": "NGHI LỖI: config.copy() là shallow copy nên self.config không được cập nhật khi chưa có khóa 'steps'"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 4,
+    "pytest_passed": 4,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 10,
+    "total_branches": 10,
     "c2_pct": 100.0,
     "wb_selected_tcs": 4
-  },
-  "vg": 6,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 3,
-      "passed": 2,
-      "xfailed": 1,
-      "failed": 0,
-      "weak_ect_tcs": 3,
-      "robust_bva_tcs": 0
-    }
   }
 }

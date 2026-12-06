@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-107 · copy_table_exports — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-107 · <code>copy_table_exports</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/common/receivers.py:111-148</code> · CFG: N=10, E=11, V(G)=4</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">6/6 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">3/3 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">7/7 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">4 PH + 3 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>110</td><td class='code'><pre>@receiver(event_copy_data)</pre></td></tr><tr class=''><td class='ln'>111</td><td class='code'><pre>def copy_table_exports(</pre></td></tr><tr class=''><td class='ln'>112</td><td class='code'><pre>    sender,</pre></td></tr><tr class=''><td class='ln'>113</td><td class='code'><pre>    other,</pre></td></tr><tr class=''><td class='ln'>114</td><td class='code'><pre>    question_map,</pre></td></tr><tr class=''><td class='ln'>115</td><td class='code'><pre>    track_map,</pre></td></tr><tr class=''><td class='ln'>116</td><td class='code'><pre>    submission_type_map,</pre></td></tr><tr class=''><td class='ln'>117</td><td class='code'><pre>    tag_map,</pre></td></tr><tr class=''><td class='ln'>118</td><td class='code'><pre>    score_category_map,</pre></td></tr><tr class=''><td class='ln'>119</td><td class='code'><pre>    **kwargs,</pre></td></tr><tr class=''><td class='ln'>120</td><td class='code'><pre>):</pre></td></tr><tr class=''><td class='ln'>121</td><td class='code'><pre>    from pretalx.common.models.exports import TableExport  # noqa: PLC0415 -- receiver</pre></td></tr><tr class=''><td class='ln'>122</td><td class='code'><pre>    from pretalx.event.models import Event  # noqa: PLC0415 -- receiver</pre></td></tr><tr class=''><td class='ln'>123</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>124</td><td class='code'><pre>    source = Event.objects.filter(slug__iexact=other).first()</pre></td></tr><tr class='br-full'><td class='ln'>125</td><td class='code'><pre>    if not source:</pre><span class='br-badge'>✓ →L126 (Đúng) · ✓ →L127 (Sai)</span></td></tr><tr class=''><td class='ln'>126</td><td class='code'><pre>        return</pre></td></tr><tr class=''><td class='ln'>127</td><td class='code'><pre>    exports = list(TableExport.objects.filter(event=source))</pre></td></tr><tr class='br-full'><td class='ln'>128</td><td class='code'><pre>    if not exports:</pre><span class='br-badge'>✓ →L129 (Đúng) · ✓ →L130 (Sai)</span></td></tr><tr class=''><td class='ln'>129</td><td class='code'><pre>        return</pre></td></tr><tr class=''><td class='ln'>130</td><td class='code'><pre>    option_map = _option_map(question_map)</pre></td></tr><tr class='br-full'><td class='ln'>131</td><td class='code'><pre>    for export in exports:</pre><span class='br-badge'>✓ →L132 (lặp) · ✓ →EXIT (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>132</td><td class='code'><pre>        export.pk = None</pre></td></tr><tr class=''><td class='ln'>133</td><td class='code'><pre>        export.event = sender</pre></td></tr><tr class=''><td class='ln'>134</td><td class='code'><pre>        export.columns = remap_columns(</pre></td></tr><tr class=''><td class='ln'>135</td><td class='code'><pre>            export.columns or [], question_map, score_category_map</pre></td></tr><tr class=''><td class='ln'>136</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>137</td><td class='code'><pre>        export.ordering = remap_columns(</pre></td></tr><tr class=''><td class='ln'>138</td><td class='code'><pre>            export.ordering or [], question_map, score_category_map</pre></td></tr><tr class=''><td class='ln'>139</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>140</td><td class='code'><pre>        export.filters = remap_filters(</pre></td></tr><tr class=''><td class='ln'>141</td><td class='code'><pre>            export.filters or {},</pre></td></tr><tr class=''><td class='ln'>142</td><td class='code'><pre>            track_map=track_map,</pre></td></tr><tr class=''><td class='ln'>143</td><td class='code'><pre>            submission_type_map=submission_type_map,</pre></td></tr><tr class=''><td class='ln'>144</td><td class='code'><pre>            tag_map=tag_map,</pre></td></tr><tr class=''><td class='ln'>145</td><td class='code'><pre>            question_map=question_map,</pre></td></tr><tr class=''><td class='ln'>146</td><td class='code'><pre>            option_map=option_map,</pre></td></tr><tr class=''><td class='ln'>147</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>148</td><td class='code'><pre>        export.save()</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (6/6)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L125 → L126</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_source_not_found</code></td></tr><tr><td>2</td><td><code>L125 → L127</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_copies_multiple_exports_full_loop</code>, <code>test_c2_source_found_but_no_exports</code></td></tr><tr><td>3</td><td><code>L128 → L129</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_source_found_but_no_exports</code></td></tr><tr><td>4</td><td><code>L128 → L130</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_copies_multiple_exports_full_loop</code></td></tr><tr><td>5</td><td><code>L131 → L132</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_c2_copies_multiple_exports_full_loop</code></td></tr><tr><td>6</td><td><code>L131 → EXIT (thoát hàm)</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_c2_copies_multiple_exports_full_loop</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-107-WB-01</b></td><td><code>test_c2_copies_multiple_exports_full_loop</code></td><td><code>START → 1 → 3 → 4 → 6 → 7 → 8 → 7 → EXIT</code></td><td>L125→L127 (Sai); L128→L130 (Sai); L131→L132 (lặp); L131→thoát hàm (thoát vòng lặp)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-107-WB-02</b></td><td><code>test_c2_source_found_but_no_exports</code></td><td><code>START → 1 → 3 → 4 → 5 → EXIT</code></td><td>L125→L127 (Sai); L128→L129 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-107-WB-03</b></td><td><code>test_c2_source_not_found</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L125→L126 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

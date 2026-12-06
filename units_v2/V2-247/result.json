@@ -1,114 +1,46 @@
 {
-  "uid": "U088",
+  "v2_uid": "V2-247",
+  "legacy_uid": "U088",
   "qualified_name": "Command.build_cfp_stage",
   "source_file": "src/pretalx/common/management/commands/create_test_event.py",
   "line_start": 168,
   "line_end": 229,
-  "cc": 11,
-  "batch": "common_misc",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U088_Command_build_cfp_stage.py",
-    "total": 4,
-    "passed": 3,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U088-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-03",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không xử lý cfp không có deadline)"
-      },
-      {
-        "ma_tc": "U088-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U088_Command_build_cfp_stage.py",
-    "total": 6,
-    "passed": 6,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U088-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-08",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-09",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U088-BB-10",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U088_Command_build_cfp_stage.py",
-    "nodes": 8,
-    "edges": 8,
-    "vg": 2,
-    "c2_branches_covered": 2,
-    "c2_branches_total": 2,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 1,
-    "chay_test_ps1": "reports/whitebox/units/U088_Command.build_cfp_stage/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U088_Command.build_cfp_stage/README.md"
-  },
-  "v2_uid": "V2-247",
-  "legacy_uid": "U088",
-  "v2_test_files": {
+  "stratum": "V(G) 2",
+  "vg": 2,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_247_Command_build_cfp_stage.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_247_Command_build_cfp_stage.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 2,
-    "total_arcs": 2,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-247/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 21,
+    "passed": 20,
+    "xfailed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 95.24,
+    "xfail_rate_pct": 4.76,
+    "weak_ect_tcs": 4,
+    "robust_bva_tcs": 17,
+    "suspected_bugs": [
+      {
+        "test": "test_U088_BB_03",
+        "reason": "NGHI LỖI: không xử lý cfp không có deadline"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 1,
+    "pytest_passed": 1,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 2,
+    "total_branches": 2,
     "c2_pct": 100.0,
     "wb_selected_tcs": 1
-  },
-  "vg": 2,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 21,
-      "passed": 20,
-      "xfailed": 1,
-      "failed": 0,
-      "weak_ect_tcs": 4,
-      "robust_bva_tcs": 17
-    }
   }
 }

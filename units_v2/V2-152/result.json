@@ -1,88 +1,41 @@
 {
-  "uid": "U206",
+  "v2_uid": "V2-152",
+  "legacy_uid": "U206",
   "qualified_name": "StaleTolerantGenericForeignKeyDescriptor.__get__",
   "source_file": "src/pretalx/common/models/fields.py",
   "line_start": 44,
   "line_end": 54,
-  "cc": 5,
-  "batch": "common_misc",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U206_StaleTolerantGenericForeignKeyDescriptor___get.py",
-    "total": 5,
-    "passed": 5,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U206-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U206-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U206-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U206-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U206-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U206_StaleTolerantGenericForeignKeyDescriptor___get.py",
-    "nodes": 7,
-    "edges": 8,
-    "vg": 3,
-    "c2_branches_covered": 4,
-    "c2_branches_total": 4,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 3,
-    "chay_test_ps1": "reports/whitebox/units/U206_StaleTolerantGenericForeignKeyDescriptor.__get__/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U206_StaleTolerantGenericForeignKeyDescriptor.__get__/README.md"
-  },
-  "v2_uid": "V2-152",
-  "legacy_uid": "U206",
-  "v2_test_files": {
+  "stratum": "V(G) 3-4",
+  "vg": 3,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_152_StaleTolerantGenericForeignKeyDescriptor___get.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 4,
-    "total_arcs": 4,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-152/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 5,
+    "passed": 5,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 5,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 3,
+    "pytest_passed": 3,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 4,
+    "total_branches": 4,
     "c2_pct": 100.0,
     "wb_selected_tcs": 3
-  },
-  "vg": 3,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 5,
-      "passed": 5,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 5,
-      "robust_bva_tcs": 0
-    }
   }
 }

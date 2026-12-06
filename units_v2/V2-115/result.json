@@ -1,93 +1,41 @@
 {
-  "uid": "U189",
+  "v2_uid": "V2-115",
+  "legacy_uid": "U189",
   "qualified_name": "assert_rendered",
   "source_file": "src/pretalx/mail/domain/render.py",
   "line_start": 24,
   "line_end": 42,
-  "cc": 6,
-  "batch": "mail_event",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U189_assert_rendered.py",
-    "total": 6,
-    "passed": 6,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U189-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U189-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U189-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U189-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U189-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U189-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U189_assert_rendered.py",
-    "nodes": 7,
-    "edges": 9,
-    "vg": 4,
-    "c2_branches_covered": 6,
-    "c2_branches_total": 6,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 2,
-    "chay_test_ps1": "reports/whitebox/units/U189_assert_rendered/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U189_assert_rendered/README.md"
-  },
-  "v2_uid": "V2-115",
-  "legacy_uid": "U189",
-  "v2_test_files": {
+  "stratum": "V(G) 3-4",
+  "vg": 4,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_115_assert_rendered.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_115_assert_rendered.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 6,
-    "total_arcs": 6,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-115/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 6,
+    "passed": 6,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 6,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 4,
+    "pytest_passed": 4,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 6,
+    "total_branches": 6,
     "c2_pct": 100.0,
     "wb_selected_tcs": 2
-  },
-  "vg": 4,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 6,
-      "passed": 6,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 6,
-      "robust_bva_tcs": 0
-    }
   }
 }

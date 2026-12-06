@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-031 · JSONSerializer.format_value — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-031 · <code>JSONSerializer.format_value</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/common/tables/export.py:169-182</code> · CFG: N=15, E=20, V(G)=7</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">12/12 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">7/7 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">17/17 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">13 PH + 4 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>169</td><td class='code'><pre>    def format_value(self, value):</pre></td></tr><tr class='br-full'><td class='ln'>170</td><td class='code'><pre>        if isinstance(value, LazyI18nString):</pre><span class='br-badge'>✓ →L171 (Đúng) · ✓ →L172 (Sai)</span></td></tr><tr class=''><td class='ln'>171</td><td class='code'><pre>            return str(value) if self.locale else value</pre></td></tr><tr class='br-full'><td class='ln'>172</td><td class='code'><pre>        if isinstance(value, (list, tuple, set)):</pre><span class='br-badge'>✓ →L173 (Đúng) · ✓ →L174 (Sai)</span></td></tr><tr class=''><td class='ln'>173</td><td class='code'><pre>            return [self.format_value(entry) for entry in value]</pre></td></tr><tr class='br-full'><td class='ln'>174</td><td class='code'><pre>        if isinstance(value, dt.datetime):</pre><span class='br-badge'>✓ →L175 (Đúng) · ✓ →L176 (Sai)</span></td></tr><tr class=''><td class='ln'>175</td><td class='code'><pre>            return _localize_datetime(value).isoformat()</pre></td></tr><tr class='br-full'><td class='ln'>176</td><td class='code'><pre>        if isinstance(value, (dt.date, dt.time)):</pre><span class='br-badge'>✓ →L177 (Đúng) · ✓ →L178 (Sai)</span></td></tr><tr class=''><td class='ln'>177</td><td class='code'><pre>            return value.isoformat()</pre></td></tr><tr class='br-full'><td class='ln'>178</td><td class='code'><pre>        if isinstance(value, Decimal):</pre><span class='br-badge'>✓ →L179 (Đúng) · ✓ →L180 (Sai)</span></td></tr><tr class=''><td class='ln'>179</td><td class='code'><pre>            return str(value)</pre></td></tr><tr class='br-full'><td class='ln'>180</td><td class='code'><pre>        if value is None or isinstance(value, (bool, int, float, str, dict)):</pre><span class='br-badge'>✓ →L181 (Đúng) · ✓ →L182 (Sai)</span></td></tr><tr class=''><td class='ln'>181</td><td class='code'><pre>            return value</pre></td></tr><tr class=''><td class='ln'>182</td><td class='code'><pre>        return str(value)</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (12/12)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L170 → L171</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_L170_true_locale_true_and_false</code></td></tr><tr><td>2</td><td><code>L170 → L172</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code>, <code>test_c2_L174_true_datetime</code>, <code>test_c2_L176_true_date_and_time</code>, <code>test_c2_L178_true_decimal</code> (+2)</td></tr><tr><td>3</td><td><code>L172 → L173</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code></td></tr><tr><td>4</td><td><code>L172 → L174</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code>, <code>test_c2_L174_true_datetime</code>, <code>test_c2_L176_true_date_and_time</code>, <code>test_c2_L178_true_decimal</code> (+2)</td></tr><tr><td>5</td><td><code>L174 → L175</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_L174_true_datetime</code></td></tr><tr><td>6</td><td><code>L174 → L176</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code>, <code>test_c2_L176_true_date_and_time</code>, <code>test_c2_L178_true_decimal</code>, <code>test_c2_L180_false_other_object</code> (+1)</td></tr><tr><td>7</td><td><code>L176 → L177</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_L176_true_date_and_time</code></td></tr><tr><td>8</td><td><code>L176 → L178</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code>, <code>test_c2_L178_true_decimal</code>, <code>test_c2_L180_false_other_object</code>, <code>test_c2_L180_true_primitive</code></td></tr><tr><td>9</td><td><code>L178 → L179</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_L178_true_decimal</code></td></tr><tr><td>10</td><td><code>L178 → L180</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code>, <code>test_c2_L180_false_other_object</code>, <code>test_c2_L180_true_primitive</code></td></tr><tr><td>11</td><td><code>L180 → L181</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_L172_true_collection</code>, <code>test_c2_L180_true_primitive</code></td></tr><tr><td>12</td><td><code>L180 → L182</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_L180_false_other_object</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-031-WB-01</b></td><td><code>test_c2_L172_true_collection</code></td><td><code>START → 1 → 3 → 4 → 3 → 5 → 7 → 9 → 11 → 12 → EXIT</code></td><td>L170→L172 (Sai); L172→L173 (Đúng); L172→L174 (Sai); L174→L176 (Sai); L176→L178 (Sai); L178→L180 (Sai); L180→L181 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-031-WB-02</b></td><td><code>test_c2_L170_true_locale_true_and_false</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L170→L171 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-031-WB-03</b></td><td><code>test_c2_L174_true_datetime</code></td><td><code>START → 1 → 3 → 5 → 6 → EXIT</code></td><td>L170→L172 (Sai); L172→L174 (Sai); L174→L175 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-031-WB-04</b></td><td><code>test_c2_L176_true_date_and_time</code></td><td><code>START → 1 → 3 → 5 → 7 → 8 → EXIT</code></td><td>L170→L172 (Sai); L172→L174 (Sai); L174→L176 (Sai); L176→L177 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-031-WB-05</b></td><td><code>test_c2_L178_true_decimal</code></td><td><code>START → 1 → 3 → 5 → 7 → 9 → 10 → EXIT</code></td><td>L170→L172 (Sai); L172→L174 (Sai); L174→L176 (Sai); L176→L178 (Sai); L178→L179 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-031-WB-06</b></td><td><code>test_c2_L180_false_other_object</code></td><td><code>START → 1 → 3 → 5 → 7 → 9 → 11 → 13 → EXIT</code></td><td>L170→L172 (Sai); L172→L174 (Sai); L174→L176 (Sai); L176→L178 (Sai); L178→L180 (Sai); L180→L182 (Sai)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

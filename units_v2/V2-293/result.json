@@ -1,73 +1,41 @@
 {
-  "uid": "U350",
+  "v2_uid": "V2-293",
+  "legacy_uid": "U350",
   "qualified_name": "BaseEventExtraLinkFormSet.save_new",
   "source_file": "src/pretalx/event/interfaces/forms/event.py",
   "line_start": 429,
   "line_end": 434,
-  "cc": 2,
-  "batch": "mail_event",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U350_BaseEventExtraLinkFormSet_save_new.py",
-    "total": 2,
-    "passed": 2,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U350-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U350-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U350_BaseEventExtraLinkFormSet_save_new.py",
-    "nodes": 5,
-    "edges": 5,
-    "vg": 2,
-    "c2_branches_covered": 2,
-    "c2_branches_total": 2,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 1,
-    "chay_test_ps1": "reports/whitebox/units/U350_BaseEventExtraLinkFormSet.save_new/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U350_BaseEventExtraLinkFormSet.save_new/README.md"
-  },
-  "v2_uid": "V2-293",
-  "legacy_uid": "U350",
-  "v2_test_files": {
+  "stratum": "V(G) 2",
+  "vg": 2,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_293_BaseEventExtraLinkFormSet_save_new.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_293_BaseEventExtraLinkFormSet_save_new.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 2,
-    "total_arcs": 2,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-293/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 2,
+    "passed": 2,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 2,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 1,
+    "pytest_passed": 1,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 2,
+    "total_branches": 2,
     "c2_pct": 100.0,
     "wb_selected_tcs": 1
-  },
-  "vg": 2,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 2,
-      "passed": 2,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 2,
-      "robust_bva_tcs": 0
-    }
   }
 }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-053 · Command.handle — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/z_9efea04edfa160ff_init_py.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-053 · <code>Command.handle</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/common/management/commands/init.py:56-128</code> · CFG: N=16, E=20, V(G)=6</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">10/10 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">3/3 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">8/9 (88.9%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 1 (11.1%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">9 PH + 0 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  <div class='warn-box'><b>Phát hiện nghi lỗi từ Bộ Hộp đen (1 XFAIL):</b><ul><li><code>test_U104_BB_07</code>: NGHI LỖI: required_env_vars lặp &#x27;DJANGO_SUPERUSER_EMAIL&#x27; hai lần, thiếu DJANGO_SUPERUSER_PASSWORD</li></ul></div>
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>55</td><td class='code'><pre>    @transaction.atomic</pre></td></tr><tr class=''><td class='ln'>56</td><td class='code'><pre>    def handle(self, *args, **options):</pre></td></tr><tr class=''><td class='ln'>57</td><td class='code'><pre>        self.stdout.write(</pre></td></tr><tr class=''><td class='ln'>58</td><td class='code'><pre>            self.style.SUCCESS(</pre></td></tr><tr class=''><td class='ln'>59</td><td class='code'><pre>                &quot;\nWelcome to pretalx! This is my initialization command, please use it only once.&quot;</pre></td></tr><tr class=''><td class='ln'>60</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>61</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>62</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>63</td><td class='code'><pre>        if options[&quot;interactive&quot;]:</pre><span class='br-badge'>✓ →L64 (Đúng) · ✓ →L68 (Sai)</span></td></tr><tr class=''><td class='ln'>64</td><td class='code'><pre>            self.stdout.write(</pre></td></tr><tr class=''><td class='ln'>65</td><td class='code'><pre>                &quot;You can abort this command at any time using C-c, and it will save no data.&quot;</pre></td></tr><tr class=''><td class='ln'>66</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>67</td><td class='code'><pre>        else:</pre></td></tr><tr class=''><td class='ln'>68</td><td class='code'><pre>            required_env_vars = (</pre></td></tr><tr class=''><td class='ln'>69</td><td class='code'><pre>                &quot;DJANGO_SUPERUSER_EMAIL&quot;,</pre></td></tr><tr class=''><td class='ln'>70</td><td class='code'><pre>                &quot;DJANGO_SUPERUSER_EMAIL&quot;,</pre></td></tr><tr class=''><td class='ln'>71</td><td class='code'><pre>                organiser_name_env,</pre></td></tr><tr class=''><td class='ln'>72</td><td class='code'><pre>                organiser_slug_env,</pre></td></tr><tr class=''><td class='ln'>73</td><td class='code'><pre>            )</pre></td></tr><tr class='br-full'><td class='ln'>74</td><td class='code'><pre>            for env_var in required_env_vars:</pre><span class='br-badge'>✓ →L75 (lặp) · ✓ →L85 (thoát vòng lặp)</span></td></tr><tr class='br-full'><td class='ln'>75</td><td class='code'><pre>                if not environ.get(env_var):</pre><span class='br-badge'>✓ →L74 (Sai) · ✓ →L76 (Đúng)</span></td></tr><tr class=''><td class='ln'>76</td><td class='code'><pre>                    self.stdout.write(</pre></td></tr><tr class=''><td class='ln'>77</td><td class='code'><pre>                        self.style.ERROR(</pre></td></tr><tr class=''><td class='ln'>78</td><td class='code'><pre>                            f&quot;You must provide the environment variable {env_var} &quot;</pre></td></tr><tr class=''><td class='ln'>79</td><td class='code'><pre>                            &quot;if you run this command in non-interactive mode.\n&quot;</pre></td></tr><tr class=''><td class='ln'>80</td><td class='code'><pre>                            &quot;Please refer to the documentation: https://docs.pretalx.org/administrator/commands/#init&quot;</pre></td></tr><tr class=''><td class='ln'>81</td><td class='code'><pre>                        )</pre></td></tr><tr class=''><td class='ln'>82</td><td class='code'><pre>                    )</pre></td></tr><tr class=''><td class='ln'>83</td><td class='code'><pre>                    sys.exit(-1)</pre></td></tr><tr class=''><td class='ln'>84</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>85</td><td class='code'><pre>        self.stdout.write(</pre></td></tr><tr class=''><td class='ln'>86</td><td class='code'><pre>            &quot;\nLet&#x27;s get you a user with the right to create new events and access every event on this pretalx instance.&quot;</pre></td></tr><tr class=''><td class='ln'>87</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>88</td><td class='code'><pre>        call_command(&quot;createsuperuser&quot;, interactive=options[&quot;interactive&quot;])</pre></td></tr><tr class=''><td class='ln'>89</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>90</td><td class='code'><pre>        user = User.objects.order_by(&quot;-id&quot;).filter(is_administrator=True).first()</pre></td></tr><tr class=''><td class='ln'>91</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>92</td><td class='code'><pre>        self.stdout.write(</pre></td></tr><tr class=''><td class='ln'>93</td><td class='code'><pre>            &quot;\nLet&#x27;s also create a first organiser: This will allow you to invite further people and create events.&quot;</pre></td></tr><tr class=''><td class='ln'>94</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>95</td><td class='code'><pre>        self.stdout.write(&quot;\n&quot;)</pre></td></tr><tr class=''><td class='ln'>96</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>97</td><td class='code'><pre>        organiser_name = self.get_nonempty(</pre></td></tr><tr class=''><td class='ln'>98</td><td class='code'><pre>            f&#x27;Name (e.g. &quot;{organiser_name_default}&quot;): &#x27;,</pre></td></tr><tr class=''><td class='ln'>99</td><td class='code'><pre>            organiser_name_env if not options[&quot;interactive&quot;] else None,</pre></td></tr><tr class=''><td class='ln'>100</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>101</td><td class='code'><pre>        while True:</pre></td></tr><tr class=''><td class='ln'>102</td><td class='code'><pre>            organiser_slug = self.get_nonempty(</pre></td></tr><tr class=''><td class='ln'>103</td><td class='code'><pre>                f&#x27;Slug (e.g. &quot;{organiser_slug_default}&quot;, used in urls): &#x27;,</pre></td></tr><tr class=''><td class='ln'>104</td><td class='code'><pre>                organiser_slug_env if not options[&quot;interactive&quot;] else None,</pre></td></tr><tr class=''><td class='ln'>105</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>106</td><td class='code'><pre>            try:</pre></td></tr><tr class=''><td class='ln'>107</td><td class='code'><pre>                organiser, team = create_organiser_with_team(</pre></td></tr><tr class=''><td class='ln'>108</td><td class='code'><pre>                    name=organiser_name, slug=organiser_slug, users=[user]</pre></td></tr><tr class=''><td class='ln'>109</td><td class='code'><pre>                )</pre></td></tr><tr class=''><td class='ln'>110</td><td class='code'><pre>            except ValidationError as error:</pre></td></tr><tr class='br-full'><td class='ln'>111</td><td class='code'><pre>                for message in error.messages:</pre><span class='br-badge'>✓ →L112 (lặp) · ✓ →L113 (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>112</td><td class='code'><pre>                    self.stdout.write(self.style.ERROR(f&quot;  {message}&quot;))</pre></td></tr><tr class='br-full'><td class='ln'>113</td><td class='code'><pre>                if not options[&quot;interactive&quot;]:</pre><span class='br-badge'>✓ →L114 (Đúng) · ✓ →L115 (Sai)</span></td></tr><tr class=''><td class='ln'>114</td><td class='code'><pre>                    sys.exit(-1)</pre></td></tr><tr class=''><td class='ln'>115</td><td class='code'><pre>                continue</pre></td></tr><tr class=''><td class='ln'>116</td><td class='code'><pre>            break</pre></td></tr><tr class=''><td class='ln'>117</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>118</td><td class='code'><pre>        event_url = urljoin(settings.SITE_URL, reverse(&quot;orga:event.create&quot;))</pre></td></tr><tr class=''><td class='ln'>119</td><td class='code'><pre>        team_url = urljoin(</pre></td></tr><tr class=''><td class='ln'>120</td><td class='code'><pre>            settings.SITE_URL,</pre></td></tr><tr class=''><td class='ln'>121</td><td class='code'><pre>            reverse(</pre></td></tr><tr class=''><td class='ln'>122</td><td class='code'><pre>                &quot;orga:organiser.teams.update&quot;,</pre></td></tr><tr class=''><td class='ln'>123</td><td class='code'><pre>                kwargs={&quot;organiser&quot;: organiser.slug, &quot;pk&quot;: team.pk},</pre></td></tr><tr class=''><td class='ln'>124</td><td class='code'><pre>            ),</pre></td></tr><tr class=''><td class='ln'>125</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>126</td><td class='code'><pre>        self.stdout.write(self.style.SUCCESS(&quot;\nNow that this is done, you can:&quot;))</pre></td></tr><tr class=''><td class='ln'>127</td><td class='code'><pre>        self.stdout.write(f&quot; - Create your first event at {event_url}&quot;)</pre></td></tr><tr class=''><td class='ln'>128</td><td class='code'><pre>        self.stdout.write(f&quot; - Invite somebody to the organiser team at {team_url}&quot;)</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (10/10)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L63 → L64</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_handle_interactive_retries_validation_error_and_succeeds</code></td></tr><tr><td>2</td><td><code>L63 → L68</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_handle_non_interactive_missing_env_var_exits</code>, <code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>3</td><td><code>L74 → L75</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_handle_non_interactive_missing_env_var_exits</code>, <code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>4</td><td><code>L74 → L85</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>5</td><td><code>L75 → L74</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>6</td><td><code>L75 → L76</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_handle_non_interactive_missing_env_var_exits</code></td></tr><tr><td>7</td><td><code>L111 → L112</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_handle_interactive_retries_validation_error_and_succeeds</code>, <code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>8</td><td><code>L111 → L113</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_handle_interactive_retries_validation_error_and_succeeds</code>, <code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>9</td><td><code>L113 → L114</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_handle_non_interactive_validation_error_exits</code></td></tr><tr><td>10</td><td><code>L113 → L115</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_handle_interactive_retries_validation_error_and_succeeds</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-053-WB-01</b></td><td><code>test_handle_non_interactive_validation_error_exits</code></td><td><code>START → 1 → 3 → 4 → 5 → 4 → 7 → 5 → 4 → 8 → 9 → 8 → 10 → 11 → EXIT</code></td><td>L63→L68 (Sai); L74→L75 (lặp); L74→L85 (thoát vòng lặp); L75→L74 (Sai); L111→L112 (lặp); L111→L113 (thoát vòng lặp); L113→L114 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-053-WB-02</b></td><td><code>test_handle_interactive_retries_validation_error_and_succeeds</code></td><td><code>START → 1 → 2 → 8 → 9 → 8 → 10 → 12 → EXIT</code></td><td>L63→L64 (Đúng); L111→L112 (lặp); L111→L113 (thoát vòng lặp); L113→L115 (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-053-WB-03</b></td><td><code>test_handle_non_interactive_missing_env_var_exits</code></td><td><code>START → 1 → 3 → 4 → 5 → 6 → EXIT</code></td><td>L63→L68 (Sai); L74→L75 (lặp); L75→L76 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

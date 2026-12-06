@@ -1,138 +1,41 @@
 {
-  "uid": "U045",
+  "v2_uid": "V2-005",
+  "legacy_uid": "U045",
   "qualified_name": "activitylog_object_parts",
   "source_file": "src/pretalx/common/log.py",
   "line_start": 504,
   "line_end": 560,
-  "cc": 15,
-  "batch": "common_misc",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U045_activitylog_object_parts.py",
-    "total": 15,
-    "passed": 15,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U045-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-08",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-09",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-10",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-11",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-12",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-13",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-14",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U045-BB-15",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U045_activitylog_object_parts.py",
-    "nodes": 30,
-    "edges": 42,
-    "vg": 14,
-    "c2_branches_covered": 26,
-    "c2_branches_total": 26,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 1,
-    "chay_test_ps1": "reports/whitebox/units/U045_activitylog_object_parts/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U045_activitylog_object_parts/README.md"
-  },
-  "v2_uid": "V2-005",
-  "legacy_uid": "U045",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 14,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_005_activitylog_object_parts.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_005_activitylog_object_parts.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 26,
-    "total_arcs": 26,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-005/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 15,
+    "passed": 15,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 15,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 1,
+    "pytest_passed": 1,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 26,
+    "total_branches": 26,
     "c2_pct": 100.0,
     "wb_selected_tcs": 1
-  },
-  "vg": 14,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 15,
-      "passed": 15,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 15,
-      "robust_bva_tcs": 0
-    }
   }
 }

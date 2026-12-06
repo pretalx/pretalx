@@ -1,83 +1,41 @@
 {
-  "uid": "U308",
+  "v2_uid": "V2-388",
+  "legacy_uid": "U308",
   "qualified_name": "ReviewScoreCategory.clean",
   "source_file": "src/pretalx/submission/models/review.py",
   "line_start": 60,
   "line_end": 65,
-  "cc": 3,
-  "batch": "submission",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U308_ReviewScoreCategory_clean.py",
-    "total": 4,
-    "passed": 4,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U308-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U308-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U308-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U308-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U308_ReviewScoreCategory_clean.py",
-    "nodes": 4,
-    "edges": 4,
-    "vg": 2,
-    "c2_branches_covered": 2,
-    "c2_branches_total": 2,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 2,
-    "chay_test_ps1": "reports/whitebox/units/U308_ReviewScoreCategory.clean/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U308_ReviewScoreCategory.clean/README.md"
-  },
-  "v2_uid": "V2-388",
-  "legacy_uid": "U308",
-  "v2_test_files": {
+  "stratum": "V(G) 2",
+  "vg": 2,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_388_ReviewScoreCategory_clean.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_388_ReviewScoreCategory_clean.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 2,
-    "total_arcs": 2,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-388/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 4,
+    "passed": 4,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 4,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 3,
+    "pytest_passed": 3,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 2,
+    "total_branches": 2,
     "c2_pct": 100.0,
     "wb_selected_tcs": 2
-  },
-  "vg": 2,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 4,
-      "passed": 4,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 4,
-      "robust_bva_tcs": 0
-    }
   }
 }

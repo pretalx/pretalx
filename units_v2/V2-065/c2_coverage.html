@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-065 · update_token_events — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-065 · <code>update_token_events</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/person/domain/auth_token.py:10-33</code> · CFG: N=12, E=16, V(G)=6</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">10/10 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">6/6 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">10/10 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">6 PH + 4 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>10</td><td class='code'><pre>def update_token_events(token):</pre></td></tr><tr class=''><td class='ln'>11</td><td class='code'><pre>    &quot;&quot;&quot;Drop events the token&#x27;s user can no longer reach; expire the token if</pre></td></tr><tr class=''><td class='ln'>12</td><td class='code'><pre>    nothing remains. Called when a user loses team access.</pre></td></tr><tr class=''><td class='ln'>13</td><td class='code'><pre>    &quot;&quot;&quot;</pre></td></tr><tr class='br-full'><td class='ln'>14</td><td class='code'><pre>    if token.user.is_administrator:</pre><span class='br-badge'>✓ →L17 (Đúng) · ✓ →L18 (Sai)</span></td></tr><tr class=''><td class='ln'>15</td><td class='code'><pre>        # Administrators can reach every event, so their tokens do not need</pre></td></tr><tr class=''><td class='ln'>16</td><td class='code'><pre>        # to be shrunk or expired.</pre></td></tr><tr class=''><td class='ln'>17</td><td class='code'><pre>        return</pre></td></tr><tr class='br-full'><td class='ln'>18</td><td class='code'><pre>    if token.all_events:</pre><span class='br-badge'>✓ →L22 (Đúng) · ✓ →L26 (Sai)</span></td></tr><tr class=''><td class='ln'>19</td><td class='code'><pre>        # We only need to update all_events tokens if the user has lost</pre></td></tr><tr class=''><td class='ln'>20</td><td class='code'><pre>        # all permissions to related events, so they do not re-activate</pre></td></tr><tr class=''><td class='ln'>21</td><td class='code'><pre>        # unexpectedly.</pre></td></tr><tr class='br-full'><td class='ln'>22</td><td class='code'><pre>        if not token.user.get_events_with_any_permission():</pre><span class='br-badge'>✓ →L23 (Đúng) · ✓ →L25 (Sai)</span></td></tr><tr class=''><td class='ln'>23</td><td class='code'><pre>            token.expires = now()</pre></td></tr><tr class=''><td class='ln'>24</td><td class='code'><pre>            token.save(update_fields=[&quot;expires&quot;])</pre></td></tr><tr class=''><td class='ln'>25</td><td class='code'><pre>        return</pre></td></tr><tr class=''><td class='ln'>26</td><td class='code'><pre>    permitted = set(token.user.get_events_with_any_permission())</pre></td></tr><tr class=''><td class='ln'>27</td><td class='code'><pre>    to_remove = set(token.limit_events.all()) - permitted</pre></td></tr><tr class='br-full'><td class='ln'>28</td><td class='code'><pre>    if not to_remove:</pre><span class='br-badge'>✓ →L29 (Đúng) · ✓ →L30 (Sai)</span></td></tr><tr class=''><td class='ln'>29</td><td class='code'><pre>        return</pre></td></tr><tr class=''><td class='ln'>30</td><td class='code'><pre>    token.limit_events.remove(*to_remove)</pre></td></tr><tr class='br-full'><td class='ln'>31</td><td class='code'><pre>    if not token.limit_events.exists():</pre><span class='br-badge'>✓ →L32 (Đúng) · ✓ →EXIT (Sai)</span></td></tr><tr class=''><td class='ln'>32</td><td class='code'><pre>        token.expires = now()</pre></td></tr><tr class=''><td class='ln'>33</td><td class='code'><pre>        token.save(update_fields=[&quot;expires&quot;])</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (10/10)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L14 → L17</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_admin_returns_early</code></td></tr><tr><td>2</td><td><code>L14 → L18</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_events_empty_permitted_expires</code>, <code>test_c2_all_events_non_empty_permitted_no_expire</code>, <code>test_c2_limited_events_no_removal_returns_early</code>, <code>test_c2_limited_events_removed_and_empty_expires</code> (+1)</td></tr><tr><td>3</td><td><code>L18 → L22</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_events_empty_permitted_expires</code>, <code>test_c2_all_events_non_empty_permitted_no_expire</code></td></tr><tr><td>4</td><td><code>L18 → L26</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_limited_events_no_removal_returns_early</code>, <code>test_c2_limited_events_removed_and_empty_expires</code>, <code>test_c2_limited_events_removed_and_still_exists</code></td></tr><tr><td>5</td><td><code>L22 → L23</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_events_empty_permitted_expires</code></td></tr><tr><td>6</td><td><code>L22 → L25</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_all_events_non_empty_permitted_no_expire</code></td></tr><tr><td>7</td><td><code>L28 → L29</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_limited_events_no_removal_returns_early</code></td></tr><tr><td>8</td><td><code>L28 → L30</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_limited_events_removed_and_empty_expires</code>, <code>test_c2_limited_events_removed_and_still_exists</code></td></tr><tr><td>9</td><td><code>L31 → L32</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_c2_limited_events_removed_and_empty_expires</code></td></tr><tr><td>10</td><td><code>L31 → EXIT (thoát hàm)</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_c2_limited_events_removed_and_still_exists</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-065-WB-01</b></td><td><code>test_c2_limited_events_removed_and_empty_expires</code></td><td><code>START → 1 → 3 → 7 → 8 → 10 → 11 → 12 → EXIT</code></td><td>L14→L18 (Sai); L18→L26 (Sai); L28→L30 (Sai); L31→L32 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-065-WB-02</b></td><td><code>test_c2_all_events_empty_permitted_expires</code></td><td><code>START → 1 → 3 → 4 → 5 → EXIT</code></td><td>L14→L18 (Sai); L18→L22 (Đúng); L22→L23 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-065-WB-03</b></td><td><code>test_c2_admin_returns_early</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L14→L17 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-065-WB-04</b></td><td><code>test_c2_all_events_non_empty_permitted_no_expire</code></td><td><code>START → 1 → 3 → 4 → 6 → EXIT</code></td><td>L14→L18 (Sai); L18→L22 (Đúng); L22→L25 (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-065-WB-05</b></td><td><code>test_c2_limited_events_no_removal_returns_early</code></td><td><code>START → 1 → 3 → 7 → 8 → 9 → EXIT</code></td><td>L14→L18 (Sai); L18→L26 (Sai); L28→L29 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-065-WB-06</b></td><td><code>test_c2_limited_events_removed_and_still_exists</code></td><td><code>START → 1 → 3 → 7 → 8 → 10 → 11 → EXIT</code></td><td>L14→L18 (Sai); L18→L26 (Sai); L28→L30 (Sai); L31→thoát hàm (Sai)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

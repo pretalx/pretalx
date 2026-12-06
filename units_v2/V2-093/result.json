@@ -5,34 +5,46 @@
   "source_file": "src/pretalx/schedule/domain/release.py",
   "line_start": 26,
   "line_end": 40,
+  "stratum": "V(G) 5+",
   "vg": 5,
-  "c2_branches_total": 8,
   "status": "completed",
-  "ready_artifacts": [
-    "source.py",
-    "context.json",
-    "cfg.txt",
-    "prompt_dac_ta.md",
-    "prompt_hop_trang.md"
-  ],
-  "c2_measured_v2": {
-    "covered_arcs": 8,
-    "total_arcs": 8,
-    "c2_pct": 100.0,
-    "wb_selected_tcs": 3
-  },
-  "v2_test_files": {
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_093_guess_schedule_version.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_093_guess_schedule_version.py"
   },
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 13,
-      "passed": 11,
-      "xfailed": 2,
-      "failed": 0,
-      "weak_ect_tcs": 8,
-      "robust_bva_tcs": 5
-    }
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-093/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 13,
+    "passed": 11,
+    "xfailed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 84.62,
+    "xfail_rate_pct": 15.38,
+    "weak_ect_tcs": 8,
+    "robust_bva_tcs": 5,
+    "suspected_bugs": [
+      {
+        "test": "test_V2_093_BB_05_pure_digits_without_separator",
+        "reason": "NGHI LỖI: vòng lặp for separator không reset separator khi không có dấu phân cách, trả về '_6' thay vì '6'"
+      },
+      {
+        "test": "test_V2_093_BB_08_single_digit_zero_no_separator",
+        "reason": "NGHI LỖI: version='0' không có dấu phân cách nên separator bị rò thành '_', trả về '_1' thay vì '1'"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 4,
+    "pytest_passed": 4,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 8,
+    "total_branches": 8,
+    "c2_pct": 100.0,
+    "wb_selected_tcs": 3
   }
 }

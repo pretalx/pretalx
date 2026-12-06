@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-035 · orga_events — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-035 · <code>orga_events</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/orga/context_processors.py:23-82</code> · CFG: N=16, E=21, V(G)=7</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">12/12 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">6/6 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">15/15 (100.0%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 0 (0.0%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">10 PH + 5 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>23</td><td class='code'><pre>def orga_events(request):</pre></td></tr><tr class=''><td class='ln'>24</td><td class='code'><pre>    &quot;&quot;&quot;Add data to all template contexts.&quot;&quot;&quot;</pre></td></tr><tr class=''><td class='ln'>25</td><td class='code'><pre>    context = {&quot;settings&quot;: settings}</pre></td></tr><tr class=''><td class='ln'>26</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>27</td><td class='code'><pre>    if not request.path.startswith(&quot;/orga/&quot;):</pre><span class='br-badge'>✓ →L28 (Đúng) · ✓ →L30 (Sai)</span></td></tr><tr class=''><td class='ln'>28</td><td class='code'><pre>        return {}</pre></td></tr><tr class=''><td class='ln'>29</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>30</td><td class='code'><pre>    if not getattr(request, &quot;user&quot;, None) or not request.user.is_authenticated:</pre><span class='br-badge'>✓ →L31 (Đúng) · ✓ →L33 (Sai)</span></td></tr><tr class=''><td class='ln'>31</td><td class='code'><pre>        return context</pre></td></tr><tr class=''><td class='ln'>32</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>33</td><td class='code'><pre>    if not getattr(request, &quot;event&quot;, None):</pre><span class='br-badge'>✓ →L34 (Đúng) · ✓ →L43 (Sai)</span></td></tr><tr class=''><td class='ln'>34</td><td class='code'><pre>        context[&quot;nav_global&quot;] = [</pre></td></tr><tr class=''><td class='ln'>35</td><td class='code'><pre>            entry</pre></td></tr><tr class=''><td class='ln'>36</td><td class='code'><pre>            for entry in collect_signal(</pre></td></tr><tr class=''><td class='ln'>37</td><td class='code'><pre>                nav_global, {&quot;sender&quot;: None, &quot;request&quot;: request}</pre></td></tr><tr class=''><td class='ln'>38</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>39</td><td class='code'><pre>            if entry</pre></td></tr><tr class=''><td class='ln'>40</td><td class='code'><pre>        ]</pre></td></tr><tr class=''><td class='ln'>41</td><td class='code'><pre>        return context</pre></td></tr><tr class=''><td class='ln'>42</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>43</td><td class='code'><pre>    _nav_event = []</pre></td></tr><tr class='br-full'><td class='ln'>44</td><td class='code'><pre>    for _, response in nav_event.send_robust(request.event, request=request):</pre><span class='br-badge'>✓ →L45 (lặp) · ✓ →L47 (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>45</td><td class='code'><pre>        _nav_event += response if (response and isinstance(response, list)) else []</pre></td></tr><tr class=''><td class='ln'>46</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>47</td><td class='code'><pre>    context[&quot;nav_event&quot;] = _nav_event</pre></td></tr><tr class=''><td class='ln'>48</td><td class='code'><pre>    context[&quot;nav_settings&quot;] = collect_signal(</pre></td></tr><tr class=''><td class='ln'>49</td><td class='code'><pre>        nav_event_settings, {&quot;sender&quot;: request.event, &quot;request&quot;: request}</pre></td></tr><tr class=''><td class='ln'>50</td><td class='code'><pre>    )</pre></td></tr><tr class=''><td class='ln'>51</td><td class='code'><pre>    context[&quot;nav_settings_expanded&quot;] = any(</pre></td></tr><tr class=''><td class='ln'>52</td><td class='code'><pre>        request.path == setting[&quot;url&quot;] for setting in context[&quot;nav_settings&quot;]</pre></td></tr><tr class=''><td class='ln'>53</td><td class='code'><pre>    )</pre></td></tr><tr class=''><td class='ln'>54</td><td class='code'><pre>    context[&quot;html_head&quot;] = join_html_responses(</pre></td></tr><tr class=''><td class='ln'>55</td><td class='code'><pre>        html_head.send_robust(request.event, request=request)</pre></td></tr><tr class=''><td class='ln'>56</td><td class='code'><pre>    )</pre></td></tr><tr class=''><td class='ln'>57</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>58</td><td class='code'><pre>    # A session on the custom domain is needed for privileged views (seeing</pre></td></tr><tr class=''><td class='ln'>59</td><td class='code'><pre>    # anything before the event is public, seeing the WIP schedule).</pre></td></tr><tr class='br-full'><td class='ln'>60</td><td class='code'><pre>    if request.event.custom_domain and (</pre><span class='br-badge'>✓ →L67 (Đúng) · ✓ →L80 (Sai)</span></td></tr><tr class=''><td class='ln'>61</td><td class='code'><pre>        (</pre></td></tr><tr class=''><td class='ln'>62</td><td class='code'><pre>            not request.event.is_public</pre></td></tr><tr class=''><td class='ln'>63</td><td class='code'><pre>            and request.user.has_perm(&quot;event.view_event&quot;, request.event)</pre></td></tr><tr class=''><td class='ln'>64</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>65</td><td class='code'><pre>        or request.user.has_perm(&quot;schedule.orga_view_schedule&quot;, request.event)</pre></td></tr><tr class=''><td class='ln'>66</td><td class='code'><pre>    ):</pre></td></tr><tr class=''><td class='ln'>67</td><td class='code'><pre>        child_session_key = f&quot;child_session_{request.event.pk}&quot;</pre></td></tr><tr class=''><td class='ln'>68</td><td class='code'><pre>        child_session = request.session.get(child_session_key)</pre></td></tr><tr class=''><td class='ln'>69</td><td class='code'><pre>        store = SessionStore()</pre></td></tr><tr class='br-full'><td class='ln'>70</td><td class='code'><pre>        if not child_session or not store.exists(child_session):</pre><span class='br-badge'>✓ →L71 (Đúng) · ✓ →L78 (Sai)</span></td></tr><tr class=''><td class='ln'>71</td><td class='code'><pre>            store[f&quot;pretalx_event_access_{request.event.pk}&quot;] = (</pre></td></tr><tr class=''><td class='ln'>72</td><td class='code'><pre>                request.session.session_key</pre></td></tr><tr class=''><td class='ln'>73</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>74</td><td class='code'><pre>            store.create()</pre></td></tr><tr class=''><td class='ln'>75</td><td class='code'><pre>            context[&quot;new_session&quot;] = store.session_key</pre></td></tr><tr class=''><td class='ln'>76</td><td class='code'><pre>            request.session[child_session_key] = store.session_key</pre></td></tr><tr class=''><td class='ln'>77</td><td class='code'><pre>        else:</pre></td></tr><tr class=''><td class='ln'>78</td><td class='code'><pre>            context[&quot;new_session&quot;] = child_session</pre></td></tr><tr class=''><td class='ln'>79</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>80</td><td class='code'><pre>    context[&quot;pagination_sizes&quot;] = [50, 100, 250]</pre></td></tr><tr class=''><td class='ln'>81</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>82</td><td class='code'><pre>    return context</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (12/12)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L27 → L28</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_returns_empty_outside_orga_path</code></td></tr><tr><td>2</td><td><code>L27 → L30</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_collects_nav_global_without_event</code>, <code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code>, <code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code>, <code>test_orga_events_returns_settings_only_when_unauthenticated</code> (+1)</td></tr><tr><td>3</td><td><code>L30 → L31</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_returns_settings_only_when_unauthenticated</code></td></tr><tr><td>4</td><td><code>L30 → L33</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_collects_nav_global_without_event</code>, <code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code>, <code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code>, <code>test_orga_events_reuses_existing_child_session_when_store_has_key</code></td></tr><tr><td>5</td><td><code>L33 → L34</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_collects_nav_global_without_event</code></td></tr><tr><td>6</td><td><code>L33 → L43</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code>, <code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code>, <code>test_orga_events_reuses_existing_child_session_when_store_has_key</code></td></tr><tr><td>7</td><td><code>L44 → L45</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code></td></tr><tr><td>8</td><td><code>L44 → L47</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code>, <code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code>, <code>test_orga_events_reuses_existing_child_session_when_store_has_key</code></td></tr><tr><td>9</td><td><code>L60 → L67</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code>, <code>test_orga_events_reuses_existing_child_session_when_store_has_key</code></td></tr><tr><td>10</td><td><code>L60 → L80</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code></td></tr><tr><td>11</td><td><code>L70 → L71</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code></td></tr><tr><td>12</td><td><code>L70 → L78</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_orga_events_reuses_existing_child_session_when_store_has_key</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-035-WB-01</b></td><td><code>test_orga_events_creates_child_session_for_private_custom_domain_with_perm</code></td><td><code>START → 1 → 3 → 5 → 7 → 8 → 10 → 11 → 12 → 13 → 14 → EXIT</code></td><td>L27→L30 (Sai); L30→L33 (Sai); L33→L43 (Sai); L44→L47 (thoát vòng lặp); L60→L67 (Đúng); L70→L71 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-035-WB-02</b></td><td><code>test_orga_events_populates_event_nav_and_skips_child_session_without_custom_domain</code></td><td><code>START → 1 → 3 → 5 → 7 → 8 → 9 → 8 → 10 → 11 → 16 → EXIT</code></td><td>L27→L30 (Sai); L30→L33 (Sai); L33→L43 (Sai); L44→L45 (lặp); L44→L47 (thoát vòng lặp); L60→L80 (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-035-WB-03</b></td><td><code>test_orga_events_collects_nav_global_without_event</code></td><td><code>START → 1 → 3 → 5 → 6 → EXIT</code></td><td>L27→L30 (Sai); L30→L33 (Sai); L33→L34 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-035-WB-04</b></td><td><code>test_orga_events_returns_empty_outside_orga_path</code></td><td><code>START → 1 → 2 → EXIT</code></td><td>L27→L28 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-035-WB-05</b></td><td><code>test_orga_events_returns_settings_only_when_unauthenticated</code></td><td><code>START → 1 → 3 → 4 → EXIT</code></td><td>L27→L30 (Sai); L30→L31 (Đúng)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-035-WB-06</b></td><td><code>test_orga_events_reuses_existing_child_session_when_store_has_key</code></td><td><code>START → 1 → 3 → 5 → 7 → 8 → 10 → 11 → 12 → 13 → 15 → EXIT</code></td><td>L27→L30 (Sai); L30→L33 (Sai); L33→L43 (Sai); L44→L47 (thoát vòng lặp); L60→L67 (Đúng); L70→L78 (Sai)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

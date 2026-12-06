@@ -1,99 +1,46 @@
 {
-  "uid": "U147",
+  "v2_uid": "V2-100",
+  "legacy_uid": "U147",
   "qualified_name": "get_option_count_help_text",
   "source_file": "src/pretalx/submission/validators/question.py",
   "line_start": 11,
   "line_end": 28,
-  "cc": 8,
-  "batch": "submission",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U147_get_option_count_help_text.py",
-    "total": 4,
-    "passed": 4,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U147-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U147-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U147-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U147-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": "kiemthu_tests/Unit/bo_test_bien/test_U147_get_option_count_help_text.py",
-    "total": 3,
-    "passed": 2,
-    "xfail_nghi_loi": 1,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U147-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U147-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U147-BB-07",
-        "pass_fail": "XFAIL",
-        "ket_qua_thuc_te": "XFAIL (NGHI LỖI: không kiểm tra min>max)"
-      }
-    ]
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U147_get_option_count_help_text.py",
-    "nodes": 12,
-    "edges": 15,
-    "vg": 5,
-    "c2_branches_covered": 8,
-    "c2_branches_total": 8,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 5,
-    "chay_test_ps1": "reports/whitebox/units/U147_get_option_count_help_text/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U147_get_option_count_help_text/README.md"
-  },
-  "v2_uid": "V2-100",
-  "legacy_uid": "U147",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 5,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_100_get_option_count_help_text.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_100_get_option_count_help_text.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 8,
-    "total_arcs": 8,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-100/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 10,
+    "passed": 9,
+    "xfailed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 90.0,
+    "xfail_rate_pct": 10.0,
+    "weak_ect_tcs": 4,
+    "robust_bva_tcs": 6,
+    "suspected_bugs": [
+      {
+        "test": "test_U147_BB_07",
+        "reason": "NGHI LỖI: không kiểm tra min>max"
+      }
+    ]
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 7,
+    "pytest_passed": 7,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 8,
+    "total_branches": 8,
     "c2_pct": 100.0,
     "wb_selected_tcs": 5
-  },
-  "vg": 5,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 10,
-      "passed": 9,
-      "xfailed": 1,
-      "failed": 0,
-      "weak_ect_tcs": 4,
-      "robust_bva_tcs": 6
-    }
   }
 }

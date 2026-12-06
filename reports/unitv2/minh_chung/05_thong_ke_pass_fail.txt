@@ -1,0 +1,20 @@
+THỐNG KÊ ĐO THỰC TẾ 2 BỘ KIỂM THỬ UNIT V2 (400 UNIT — pretalx)
+================================================================
+1. BỘ KIỂM THỬ HỘP ĐEN HỢP NHẤT (Unit_v2/bo_test_hop_den — 400 file):
+   - Tổng số test case chạy thực tế : 2487
+   - Pass                           : 2445 (98.31%)
+   - XFAIL (phát hiện [NGHI LỖI])   : 42 (1.69%) trên 32/400 unit
+   - Fail ngoài dự kiến             : 0 (0.00%)
+   - Tỉ lệ khớp hành vi / nghi lỗi  : 98.31% Pass | 1.69% Nghi lỗi nguồn | 0.00% Lỗi test
+
+2. BỘ KIỂM THỬ HỘP TRẮNG C2 (Unit_v2/bo_test_c2 — 400 file):
+   - Tổng số test case chạy thực tế : 1186
+   - Pass                           : 1186 (100.00%)
+   - Fail                           : 0 (0.00%)
+   - Độ phủ nhánh C2 độc lập        : 2068/2068 nhánh (100.00%)
+   - Số unit đạt 100% C2            : 400/400 (100.0%)
+
+3. VISUALIZE HTML:
+   - Báo cáo Coverage.py HTML tổng thể : reports/unitv2/c2_html/index.html
+   - Trang Visualize C2 từng unit      : units_v2/V2-xxx/c2_coverage.html (400 file)
+   - Dashboard tổng hợp 400 unit       : reports/unitv2/tong_hop_unitv2_400.html

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-194 · SubmissionCard.draw — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-194 · <code>SubmissionCard.draw</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/submission/interfaces/cards.py:107-162</code> · CFG: N=6, E=7, V(G)=3</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">4/4 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">2/2 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">13/14 (92.9%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 1 (7.1%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">5 PH + 9 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  <div class='warn-box'><b>Phát hiện nghi lỗi từ Bộ Hộp đen (1 XFAIL):</b><ul><li><code>test_U255_BB_05</code>: NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML</li></ul></div>
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>107</td><td class='code'><pre>    def draw(self):</pre></td></tr><tr class=''><td class='ln'>108</td><td class='code'><pre>        self.text_location = 0</pre></td></tr><tr class=''><td class='ln'>109</td><td class='code'><pre>        self.canv.rect(0, 0, self.width, self.height)</pre></td></tr><tr class=''><td class='ln'>110</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>111</td><td class='code'><pre>        self.canv.rotate(90)</pre></td></tr><tr class=''><td class='ln'>112</td><td class='code'><pre>        self.canv.setFont(self.heading_font_name, 16)</pre></td></tr><tr class=''><td class='ln'>113</td><td class='code'><pre>        self.canv.drawString(</pre></td></tr><tr class=''><td class='ln'>114</td><td class='code'><pre>            25 * mm, -12 * mm, _text(self.submission.submission_type.name)</pre></td></tr><tr class=''><td class='ln'>115</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>116</td><td class='code'><pre>        self.canv.rotate(-90)</pre></td></tr><tr class=''><td class='ln'>117</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>118</td><td class='code'><pre>        qr_code = qr.QrCodeWidget(self.submission.orga_urls.quick_schedule.full())</pre></td></tr><tr class=''><td class='ln'>119</td><td class='code'><pre>        bounds = qr_code.getBounds()</pre></td></tr><tr class=''><td class='ln'>120</td><td class='code'><pre>        width = bounds[2] - bounds[0]</pre></td></tr><tr class=''><td class='ln'>121</td><td class='code'><pre>        height = bounds[3] - bounds[1]</pre></td></tr><tr class=''><td class='ln'>122</td><td class='code'><pre>        drawing = Drawing(45, 45, transform=[45 / width, 0, 0, 45 / height, 0, 0])</pre></td></tr><tr class=''><td class='ln'>123</td><td class='code'><pre>        drawing.add(qr_code)</pre></td></tr><tr class=''><td class='ln'>124</td><td class='code'><pre>        renderPDF.draw(drawing, self.canv, 15, 10)</pre></td></tr><tr class=''><td class='ln'>125</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>126</td><td class='code'><pre>        self.render_paragraph(</pre></td></tr><tr class=''><td class='ln'>127</td><td class='code'><pre>            Paragraph(_text(self.submission.title, 200), style=self.styles[&quot;Title&quot;]),</pre></td></tr><tr class=''><td class='ln'>128</td><td class='code'><pre>            gap=10,</pre></td></tr><tr class=''><td class='ln'>129</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>130</td><td class='code'><pre>        self.render_paragraph(</pre></td></tr><tr class=''><td class='ln'>131</td><td class='code'><pre>            Paragraph(</pre></td></tr><tr class=''><td class='ln'>132</td><td class='code'><pre>                _text(</pre></td></tr><tr class=''><td class='ln'>133</td><td class='code'><pre>                    &quot;, &quot;.join(</pre></td></tr><tr class=''><td class='ln'>134</td><td class='code'><pre>                        s.get_display_name() for s in self.submission.sorted_speakers</pre></td></tr><tr class=''><td class='ln'>135</td><td class='code'><pre>                    )</pre></td></tr><tr class=''><td class='ln'>136</td><td class='code'><pre>                ),</pre></td></tr><tr class=''><td class='ln'>137</td><td class='code'><pre>                style=self.styles[&quot;Speaker&quot;],</pre></td></tr><tr class=''><td class='ln'>138</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>139</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>140</td><td class='code'><pre>        self.render_paragraph(</pre></td></tr><tr class=''><td class='ln'>141</td><td class='code'><pre>            Paragraph(</pre></td></tr><tr class=''><td class='ln'>142</td><td class='code'><pre>                _(&quot;{} minutes, #{}, {}, {}&quot;).format(</pre></td></tr><tr class=''><td class='ln'>143</td><td class='code'><pre>                    self.submission.get_duration(),</pre></td></tr><tr class=''><td class='ln'>144</td><td class='code'><pre>                    self.submission.code,</pre></td></tr><tr class=''><td class='ln'>145</td><td class='code'><pre>                    self.submission.content_locale,</pre></td></tr><tr class=''><td class='ln'>146</td><td class='code'><pre>                    self.submission.state,</pre></td></tr><tr class=''><td class='ln'>147</td><td class='code'><pre>                ),</pre></td></tr><tr class=''><td class='ln'>148</td><td class='code'><pre>                style=self.styles[&quot;Meta&quot;],</pre></td></tr><tr class=''><td class='ln'>149</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>150</td><td class='code'><pre>        )</pre></td></tr><tr class=''><td class='ln'>151</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>152</td><td class='code'><pre>        if self.submission.abstract:</pre><span class='br-badge'>✓ →L153 (Đúng) · ✓ →L159 (Sai)</span></td></tr><tr class=''><td class='ln'>153</td><td class='code'><pre>            self.render_paragraph(</pre></td></tr><tr class=''><td class='ln'>154</td><td class='code'><pre>                Paragraph(</pre></td></tr><tr class=''><td class='ln'>155</td><td class='code'><pre>                    _text(self.submission.abstract, 140), style=self.styles[&quot;Meta&quot;]</pre></td></tr><tr class=''><td class='ln'>156</td><td class='code'><pre>                )</pre></td></tr><tr class=''><td class='ln'>157</td><td class='code'><pre>            )</pre></td></tr><tr class=''><td class='ln'>158</td><td class='code'><pre></pre></td></tr><tr class='br-full'><td class='ln'>159</td><td class='code'><pre>        if self.submission.notes:</pre><span class='br-badge'>✓ →L160 (Đúng) · ✓ →EXIT (Sai)</span></td></tr><tr class=''><td class='ln'>160</td><td class='code'><pre>            self.render_paragraph(</pre></td></tr><tr class=''><td class='ln'>161</td><td class='code'><pre>                Paragraph(_text(self.submission.notes, 140), style=self.styles[&quot;Meta&quot;])</pre></td></tr><tr class=''><td class='ln'>162</td><td class='code'><pre>            )</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (4/4)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L152 → L153</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_submission_card_draw_renders_optional_sections[An abstract-Internal notes-speakers0-5]</code></td></tr><tr><td>2</td><td><code>L152 → L159</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_submission_card_draw_renders_optional_sections[--speakers1-3]</code></td></tr><tr><td>3</td><td><code>L159 → L160</code></td><td>Đúng</td><td><span class="ok">Covered</span></td><td><code>test_submission_card_draw_renders_optional_sections[An abstract-Internal notes-speakers0-5]</code></td></tr><tr><td>4</td><td><code>L159 → EXIT (thoát hàm)</code></td><td>Sai</td><td><span class="ok">Covered</span></td><td><code>test_submission_card_draw_renders_optional_sections[--speakers1-3]</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-194-WB-01</b></td><td><code>test_submission_card_draw_renders_optional_sections[--speakers1-3]</code></td><td><code>START → 1 → 3 → EXIT</code></td><td>L152→L159 (Sai); L159→thoát hàm (Sai)</td><td><span class='ok'>Pass</span></td></tr><tr><td><b>V2-194-WB-02</b></td><td><code>test_submission_card_draw_renders_optional_sections[An abstract-Internal notes-speakers0-5]</code></td><td><code>START → 1 → 2 → 3 → 4 → EXIT</code></td><td>L152→L153 (Đúng); L159→L160 (Đúng)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

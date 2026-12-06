@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>V2-392 · Submission.integer_uuid — Visualize Độ phủ C2 &amp; Kết quả Kiểm thử</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top-nav { font-size: 13px; margin-bottom: 12px; color: #475569; }
+.top-nav a { color: #2563eb; text-decoration: none; margin-right: 12px; }
+h1 { margin: 4px 0 6px; font-size: 22px; }
+.sub { color: #475569; font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+.card .v { font-size: 22px; font-weight: 700; }
+.card .l { font-size: 12px; color: #64748b; margin-top: 2px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fg { background: #16a34a; height: 100%; width: 100.0%; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+.ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; }
+.code-tbl { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.code-tbl td { border-bottom: none; padding: 1px 8px; }
+.code-tbl td.ln { width: 44px; text-align: right; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; }
+.code-tbl pre { margin: 0; white-space: pre-wrap; word-break: break-word; display: inline; }
+tr.br-full { background: #f0fdf4; }
+tr.br-part { background: #fefce8; }
+tr.br-miss { background: #fef2f2; }
+.br-badge { float: right; background: #dcfce7; color: #166534; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="../../reports/unitv2/tong_hop_unitv2_400.html">← Dashboard 400 Unit v2</a>
+    <a href="../../reports/unitv2/c2_html/index.html">Coverage.py HTML gốc</a>
+    <a href="./bo_test_hop_den.md">Hồ sơ Hộp đen</a>
+    <a href="./bo_test_c2.md">Hồ sơ Hộp trắng C2</a>
+    <a href="./result.json">result.json</a>
+  </div>
+  <h1>V2-392 · <code>Submission.integer_uuid</code></h1>
+  <div class="sub">Nguồn: <code>src/pretalx/submission/models/submission.py:508-529</code> · CFG: N=6, E=6, V(G)=2</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="v" style="color:#166534">2/2 (100.0%)</div>
+      <div class="l">Độ phủ nhánh C2 (đo độc lập theo file C2)</div>
+      <div class="bar-bg"><div class="bar-fg"></div></div>
+    </div>
+    <div class="card">
+      <div class="v">1/1 (100.0%)</div>
+      <div class="l">Bộ Hộp trắng C2 (Failed: 0)</div>
+    </div>
+    <div class="card">
+      <div class="v">8/12 (66.7%)</div>
+      <div class="l">Bộ Hộp đen Pass · XFAIL nghi lỗi: 4 (33.3%) · Failed: 0</div>
+    </div>
+    <div class="card">
+      <div class="v">4 PH + 8 Biên</div>
+      <div class="l">Cơ cấu test case Hộp đen hợp nhất</div>
+    </div>
+  </div>
+
+  <div class='warn-box'><b>Phát hiện nghi lỗi từ Bộ Hộp đen (4 XFAIL):</b><ul><li><code>test_U309_BB_03</code>: NGHI LỖI: không xử lý ký tự ngoài charset (KeyError)</li><li><code>test_integer_uuid_overflow_8[U309-BB-04]</code>: NGHI LỖI: vượt giới hạn int32 Engelsystem</li><li><code>test_U309_BB_07</code>: NGHI LỖI: không duy nhất với code rỗng/khác độ dài</li><li><code>test_U309_BB_10</code>: NGHI LỖI: vượt giới hạn int32 Engelsystem</li></ul></div>
+
+  <div class="panel">
+    <h2>1. Mã nguồn &amp; Đánh dấu nhánh C2 (màu xanh = phủ đủ nhánh quyết định)</h2>
+    <table class="code-tbl"><tr class=''><td class='ln'>507</td><td class='code'><pre>    @cached_property</pre></td></tr><tr class=''><td class='ln'>508</td><td class='code'><pre>    def integer_uuid(self):</pre></td></tr><tr class=''><td class='ln'>509</td><td class='code'><pre>        # For import into Engelsystem, we need to somehow convert our submission code into an unique integer. Luckily,</pre></td></tr><tr class=''><td class='ln'>510</td><td class='code'><pre>        # codes can contain 34 different characters (including compatibility with frab imported data) and normally have</pre></td></tr><tr class=''><td class='ln'>511</td><td class='code'><pre>        # 6 charactes. Since log2(34 **6) == 30.52, that just fits in to a positive 32-bit signed integer (that</pre></td></tr><tr class=''><td class='ln'>512</td><td class='code'><pre>        # Engelsystem expects), if we do it correctly.</pre></td></tr><tr class=''><td class='ln'>513</td><td class='code'><pre>        charset = [</pre></td></tr><tr class=''><td class='ln'>514</td><td class='code'><pre>            *self.code_charset,</pre></td></tr><tr class=''><td class='ln'>515</td><td class='code'><pre>            &quot;1&quot;,</pre></td></tr><tr class=''><td class='ln'>516</td><td class='code'><pre>            &quot;2&quot;,</pre></td></tr><tr class=''><td class='ln'>517</td><td class='code'><pre>            &quot;4&quot;,</pre></td></tr><tr class=''><td class='ln'>518</td><td class='code'><pre>            &quot;5&quot;,</pre></td></tr><tr class=''><td class='ln'>519</td><td class='code'><pre>            &quot;6&quot;,</pre></td></tr><tr class=''><td class='ln'>520</td><td class='code'><pre>            &quot;0&quot;,</pre></td></tr><tr class=''><td class='ln'>521</td><td class='code'><pre>        ]  # compatibility with imported frab data</pre></td></tr><tr class=''><td class='ln'>522</td><td class='code'><pre>        base = len(charset)</pre></td></tr><tr class=''><td class='ln'>523</td><td class='code'><pre>        table = {char: cp for cp, char in enumerate(charset)}</pre></td></tr><tr class=''><td class='ln'>524</td><td class='code'><pre></pre></td></tr><tr class=''><td class='ln'>525</td><td class='code'><pre>        intval = 0</pre></td></tr><tr class='br-full'><td class='ln'>526</td><td class='code'><pre>        for char in self.code:</pre><span class='br-badge'>✓ →L527 (lặp) · ✓ →L529 (thoát vòng lặp)</span></td></tr><tr class=''><td class='ln'>527</td><td class='code'><pre>            intval *= base</pre></td></tr><tr class=''><td class='ln'>528</td><td class='code'><pre>            intval += table[char]</pre></td></tr><tr class=''><td class='ln'>529</td><td class='code'><pre>        return intval</pre></td></tr></table>
+  </div>
+
+  <div class="panel">
+    <h2>2. Chi tiết từng nhánh C2 (2/2)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Nhánh (Arc)</th><th>Điều kiện</th><th>Trạng thái</th><th>Test C2 phủ nhánh</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>L526 → L527</code></td><td>lặp</td><td><span class="ok">Covered</span></td><td><code>test_submission_integer_uuid_encodes_code_and_empty</code></td></tr><tr><td>2</td><td><code>L526 → L529</code></td><td>thoát vòng lặp</td><td><span class="ok">Covered</span></td><td><code>test_submission_integer_uuid_encodes_code_and_empty</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>3. Đường kiểm thử CFG (Test Paths tối thiểu)</h2>
+    <table>
+      <thead><tr><th>Mã TC</th><th>Hàm pytest C2</th><th>Đường đi CFG</th><th>Các nhánh phủ</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><b>V2-392-WB-01</b></td><td><code>test_submission_integer_uuid_encodes_code_and_empty</code></td><td><code>START → 1 → 2 → 1 → 3 → EXIT</code></td><td>L526→L527 (lặp); L526→L529 (thoát vòng lặp)</td><td><span class='ok'>Pass</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

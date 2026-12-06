@@ -1,123 +1,41 @@
 {
-  "uid": "U031",
+  "v2_uid": "V2-019",
+  "legacy_uid": "U031",
   "qualified_name": "EventMiddleware.__call__",
   "source_file": "src/pretalx/common/middleware/event.py",
   "line_start": 59,
   "line_end": 112,
-  "cc": 17,
-  "batch": "common_views_mw",
-  "bo_test_phan_hoach": {
-    "test_file": "kiemthu_tests/Unit/bo_test_phan_hoach/test_U031_EventMiddleware___call.py",
-    "total": 12,
-    "passed": 12,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": [
-      {
-        "ma_tc": "U031-BB-01",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-02",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-03",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-04",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-05",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-06",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-07",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-08",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-09",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-10",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-11",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      },
-      {
-        "ma_tc": "U031-BB-12",
-        "pass_fail": "Pass",
-        "ket_qua_thuc_te": "Đúng như kết quả mong đợi"
-      }
-    ]
-  },
-  "bo_test_bien": {
-    "test_file": null,
-    "total": 0,
-    "passed": 0,
-    "xfail_nghi_loi": 0,
-    "failed": 0,
-    "cases": []
-  },
-  "bo_test_c2": {
-    "test_file": "kiemthu_tests/Unit/bo_test_c2/test_U031_EventMiddleware___call.py",
-    "nodes": 17,
-    "edges": 23,
-    "vg": 8,
-    "c2_branches_covered": 14,
-    "c2_branches_total": 14,
-    "c2_percent": "100.0%",
-    "na_conditions": "",
-    "wb_test_cases_selected": 6,
-    "chay_test_ps1": "reports/whitebox/units/U031_EventMiddleware.__call__/chay_test.ps1",
-    "wb_readme": "reports/whitebox/units/U031_EventMiddleware.__call__/README.md"
-  },
-  "v2_uid": "V2-019",
-  "legacy_uid": "U031",
-  "v2_test_files": {
+  "stratum": "V(G) 5+",
+  "vg": 8,
+  "status": "completed",
+  "test_files": {
     "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_019_EventMiddleware___call.py",
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_019_EventMiddleware___call.py"
   },
-  "c2_measured_v2": {
-    "covered_arcs": 14,
-    "total_arcs": 14,
+  "visual_reports": {
+    "c2_unit_html": "units_v2/V2-019/c2_coverage.html",
+    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 12,
+    "passed": 12,
+    "xfailed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "xfail_rate_pct": 0.0,
+    "weak_ect_tcs": 12,
+    "robust_bva_tcs": 0,
+    "suspected_bugs": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 6,
+    "pytest_passed": 6,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 14,
+    "total_branches": 14,
     "c2_pct": 100.0,
     "wb_selected_tcs": 6
-  },
-  "vg": 8,
-  "status": "completed",
-  "v2_blackbox_summary": {
-    "hop_den": {
-      "total": 12,
-      "passed": 12,
-      "xfailed": 0,
-      "failed": 0,
-      "weak_ect_tcs": 12,
-      "robust_bva_tcs": 0
-    }
   }
 }
