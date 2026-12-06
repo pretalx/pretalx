@@ -1,5 +1,5 @@
-### U216 `ReviewSubmission.post`
-`orga/views/review.py:693-706` · phương thức · CC 5
+### V2-182 `ReviewSubmission.post`
+`orga/views/review.py:693-706` · phương thức · V(G) 3
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-252 `FetchModeMixin.get_queryset`
-`common/models/managers.py:13-17` · phương thức · CC 2
+`common/models/managers.py:13-17` · phương thức · V(G) 2
 
 **Input**
 

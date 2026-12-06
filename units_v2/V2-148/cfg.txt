@@ -1,9 +1,9 @@
-Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 9, V(G) = 3)
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 11, V(G) = 4)
 
 START → 1
-1   L107: from PIL import Image # noqa: PLC0415 -- slow import
-2   L109–114: try: … if (img.mode == "P" and "transparency" in im…   đúng → 4   sai → 5
-3   L111–112: except Image.UnidentifiedImageError: … return None   → EXIT
+1   L107–110: from PIL import Image # noqa: PLC0415 -- slo… … img = _open_image(image)   ngoại lệ → 2   nhánh → 3
+2   L111–112: except Image.UnidentifiedImageError: … return None   → EXIT
+3   L114: if (img.mode == "P" and "transparency" in img.info) or img.mode.lower() in (   đúng → 4   sai → 5
 4   L118: img = img.convert("RGBA")   → 7
 5   L119: elif img.mode not in ("RGB", "RGBA"):   đúng → 6   sai → 7
 6   L120: img = img.convert("RGB")   → 7

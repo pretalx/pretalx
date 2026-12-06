@@ -1,5 +1,5 @@
 ### V2-300 `Recipient.get_display_name`
-`mail/domain/recipient.py:45-49` · phương thức · CC 2
+`mail/domain/recipient.py:45-49` · phương thức · V(G) 2
 
 **Input**
 

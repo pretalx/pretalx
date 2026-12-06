@@ -1,5 +1,5 @@
-### U037 `SpeakerMergeForm.__init__`
-`person/interfaces/forms/profile.py:250-316` · phương thức · CC 17
+### V2-039 `SpeakerMergeForm.__init__`
+`person/interfaces/forms/profile.py:250-316` · phương thức · V(G) 7
 
 **Input**
 

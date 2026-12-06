@@ -1,5 +1,5 @@
 ### V2-029 `i18n_string`
-`cfp/flow/utils.py:43-67` · hàm · CC 7
+`cfp/flow/utils.py:43-67` · hàm · V(G) 7
 
 **Input**
 

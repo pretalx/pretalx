@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-256-WB-01,V2-256,ColourColumn.value,test_V2_256_ColourColumn_value.py,test_colour_column_value_with_and_without_color_attr,L146→L147 (Đúng); L146→L148 (Sai),START → 1 → 2 → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-256-WB-01,V2-256,ColourColumn.value,test_V2_256_ColourColumn_value.py,test_colour_column_value_with_and_without_color_attr,START → 1 → 2 → EXIT ; START → 1 → 3 → EXIT,col = columns.ColourColumn(),assert col.value(_Colored()) == 'Red'; assert col.value('plain') == 'plain',L146→L147 (Đúng); L146→L148 (Sai),Pass

@@ -9,9 +9,9 @@ Giai đoạn đánh giá đang hoạt động (event.active_review_phase),P1: kh
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U213-BB-01,Phân hoạch,đội reviewer của user trong event: P1; event.active_review_phase: P3,user không thuộc team reviewer; phase active can_see_speaker_names=False,"can_view_speaker_names(user, submission)",False,Đúng như kết quả mong đợi,Pass
-U213-BB-02,Phân hoạch,đội reviewer của user trong event: P2; event.active_review_phase: P2,user ở 1 team reviewer force_hide_speaker_names=True; phase active can_see_speaker_names=True,"can_view_speaker_names(user, submission)","False (mọi team đều force_hide, bỏ qua phase)",Đúng như kết quả mong đợi,Pass
-U213-BB-03,Phân hoạch,đội reviewer của user trong event: P3; event.active_review_phase: P1,user ở 1 team reviewer force_hide=False; không có review phase active,"can_view_speaker_names(user, submission)",False,Đúng như kết quả mong đợi,Pass
-U213-BB-04,Biên,số team: 0,user không thuộc team reviewer; phase cho phép (can_see_speaker_names=True),"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
-U213-BB-05,Cận biên,số team: 1 không force_hide,user ở 1 team force_hide=False; phase cho phép,"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
-U213-BB-06,Cận biên,"số team: 2, 1 không force_hide","team A force_hide=True, team B False; phase cho phép","can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+V2-311-BB-01,Phân hoạch,đội reviewer của user trong event: P1; event.active_review_phase: P3,user không thuộc team reviewer; phase active can_see_speaker_names=False,"can_view_speaker_names(user, submission)",False,Đúng như kết quả mong đợi,Pass
+V2-311-BB-02,Phân hoạch,đội reviewer của user trong event: P2; event.active_review_phase: P2,user ở 1 team reviewer force_hide_speaker_names=True; phase active can_see_speaker_names=True,"can_view_speaker_names(user, submission)","False (mọi team đều force_hide, bỏ qua phase)",Đúng như kết quả mong đợi,Pass
+V2-311-BB-03,Phân hoạch,đội reviewer của user trong event: P3; event.active_review_phase: P1,user ở 1 team reviewer force_hide=False; không có review phase active,"can_view_speaker_names(user, submission)",False,Đúng như kết quả mong đợi,Pass
+V2-311-BB-04,Biên,số team: 0,user không thuộc team reviewer; phase cho phép (can_see_speaker_names=True),"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+V2-311-BB-05,Cận biên,số team: 1 không force_hide,user ở 1 team force_hide=False; phase cho phép,"can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass
+V2-311-BB-06,Cận biên,"số team: 2, 1 không force_hide","team A force_hide=True, team B False; phase cho phép","can_view_speaker_names(user, submission)",True,Đúng như kết quả mong đợi,Pass

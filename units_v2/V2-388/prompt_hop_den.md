@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_388_ReviewScoreCategory_clean.py`
 
 ```markdown
-### U308 `ReviewScoreCategory.clean`
-`submission/models/review.py:60-65` · phương thức · CC 3
+### V2-388 `ReviewScoreCategory.clean`
+`submission/models/review.py:60-65` · phương thức · V(G) 2
 
 **Input**
 

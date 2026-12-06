@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-091 `User.get_speaker`
-`person/models/user.py:207-236` · phương thức · CC 5
+`person/models/user.py:207-236` · phương thức · V(G) 5
 
 **Input**
 

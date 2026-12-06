@@ -71,7 +71,7 @@ def _value(answer, event=None):
     table = SimpleNamespace(get_answer_for_question=lambda r, q: answer, event=event)
     return QuestionColumn(question=SimpleNamespace(id=1)).value(object(), table)
 
-def test_U047_BB_01():
+def test_V2_030_BB_01():
     html = ActionsColumn(actions={"edit": {}}).render(_record(), _table())
     assert html.startswith('<div class="action-column">')
     assert '<a href="/e/1"' in html
@@ -82,18 +82,18 @@ def test_U047_BB_01():
 @pytest.mark.parametrize(
     "actions, record",
     [({}, _record()), ({"edit": {}}, _record(pk=None))],
-    ids=["U047-BB-02", "U047-BB-09"],
+    ids=["V2-030-BB-02", "V2-030-BB-09"],
 )
 def test_actions_render_empty(actions, record):
     assert ActionsColumn(actions=actions).render(record, _table()) == ""
 
-def test_U047_BB_03():
+def test_V2_030_BB_03():
     html = ActionsColumn(actions={"edit": {}}).render(
         _record(), _table(has_update_permission=False)
     )
     assert html == '<div class="action-column"></div>'
 
-def test_U047_BB_04(mocker):
+def test_V2_030_BB_04(mocker):
     user = mocker.Mock()
     user.has_perm.return_value = True
     table = SimpleNamespace(user=user)
@@ -112,13 +112,13 @@ def test_U047_BB_04(mocker):
     assert "Edit" in html
     user.has_perm.assert_called_with("update", record)
 
-def test_U047_BB_05():
+def test_V2_030_BB_05():
     html = ActionsColumn(actions={"edit": {"condition": lambda r: False}}).render(
         _record(), _table()
     )
     assert "/e/1" not in html
 
-def test_U047_BB_06():
+def test_V2_030_BB_06():
     request = SimpleNamespace(get_full_path=lambda: "/orga/x?page=2", user=None)
     col = ActionsColumn(actions={"edit": {}, "delete": {}})
     html = col.render(_record(), _table(context={"request": request}))
@@ -129,14 +129,14 @@ def test_U047_BB_06():
     assert "Delete" in html
     assert "btn-danger" not in html
 
-def test_U047_BB_07(mocker):
+def test_V2_030_BB_07(mocker):
     col = ActionsColumn(actions={"send": {"as_button": False, "title": "Send"}})
     button = mocker.spy(col, "_render_button")
     html = col.render(_record(), _table())
     assert button.call_count == 0
     assert "Send" in html
 
-def test_U047_BB_08(mocker):
+def test_V2_030_BB_08(mocker):
     col = ActionsColumn(actions={"edit": {"in_menu": False}})
     menu = mocker.spy(col, "render_component")
     html = col.render(_record(), _table())
@@ -144,6 +144,6 @@ def test_U047_BB_08(mocker):
     assert '<a href="/e/1"' in html
 
 # NGHI LỖI: table.context=None gây AttributeError
-def test_U047_BB_10():
+def test_V2_030_BB_10():
     html = ActionsColumn(actions={"edit": {}}).render(_record(), _table(context=None))
     assert html.startswith('<div class="action-column">')

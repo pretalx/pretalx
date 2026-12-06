@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-360-WB-01,V2-360,create_user,test_V2_360_create_user.py,test_V2_360_c2_password_is_none,L40→L41 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-360-WB-02,V2-360,create_user,test_V2_360_create_user.py,test_V2_360_c2_password_provided,L40→L43 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-360-WB-01,V2-360,create_user,test_V2_360_create_user.py,test_V2_360_c2_password_is_none,START → 1 → 2 → 4 → EXIT,"res = create_user(email='u1@example.com', name=' Bob ', password=None)","assert res.kwargs['name'] == 'Bob'; assert res.events == ['unusable', 'clean', 'save']",L40→L41 (Đúng),Pass
+V2-360-WB-02,V2-360,create_user,test_V2_360_create_user.py,test_V2_360_c2_password_provided,START → 1 → 3 → 4 → EXIT,"res = create_user(email='u2@example.com', password='pw!')","assert res.kwargs['name'] == ''; assert res.events == [('pw', 'pw!'), 'clean', 'save']",L40→L43 (Sai),Pass

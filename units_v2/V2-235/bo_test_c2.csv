@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-235-WB-01,V2-235,check_postgres_version_deploy,test_V2_235_check_postgres_version_deploy.py,test_V2_235_C2_branch_L220_false_app_configs_falsy,L220→L222 (Sai),START → 1 → 3 → EXIT,Pass
-V2-235-WB-02,V2-235,check_postgres_version_deploy,test_V2_235_check_postgres_version_deploy.py,test_V2_235_C2_branch_L220_true_app_configs_truthy,L220→L221 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-235-WB-01,V2-235,check_postgres_version_deploy,test_V2_235_check_postgres_version_deploy.py,test_V2_235_C2_branch_L220_true_app_configs_truthy,START → 1 → 2 → EXIT,called = [],assert checks.check_postgres_version_deploy([object()]) == []; assert called == [],L220→L221 (Đúng),Pass
+V2-235-WB-02,V2-235,check_postgres_version_deploy,test_V2_235_check_postgres_version_deploy.py,test_V2_235_C2_branch_L220_false_app_configs_falsy,START → 1 → 3 → EXIT,expected = ['W007'],"assert checks.check_postgres_version_deploy(None, databases=['default']) is expected",L220→L222 (Sai),Pass

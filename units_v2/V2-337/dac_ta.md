@@ -1,5 +1,5 @@
 ### V2-337 `TableExportView.export_table_class`
-`orga/views/exports.py:74-77` · thuộc tính (`@cached_property`) · CC 2
+`orga/views/exports.py:74-77` · thuộc tính (`@cached_property`) · V(G) 2
 
 **Input**
 

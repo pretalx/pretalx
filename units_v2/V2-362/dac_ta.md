@@ -1,5 +1,5 @@
 ### V2-362 `finalize_registration`
-`person/domain/verification.py:324-327` · hàm · CC 2
+`person/domain/verification.py:324-327` · hàm · V(G) 2
 
 **Input**
 

@@ -1,7 +1,7 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 7, V(G) = 3)
 
 START → 1
-1   L544–545: try: … return get_object_or_404(   → EXIT
+1   L544–545: try: … return get_object_or_404(   ngoại lệ → 2   nhánh → EXIT
 2   L548–549: except Http404 as not_found: … if self.request.path.rstrip("/").endswith("/…   đúng → 3   sai → 4
 3   L550: return None   → EXIT
 4   L551: return not_found   → EXIT

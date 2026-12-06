@@ -1,5 +1,5 @@
-### U266 `check_admin_email`
-`common/checks.py:102-115` · hàm (Django system check) · CC 3
+### V2-143 `check_admin_email`
+`common/checks.py:102-115` · hàm (Django system check) · V(G) 3
 
 **Input**
 

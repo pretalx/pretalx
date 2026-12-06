@@ -1,4 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-132-WB-01,V2-132,PretalxSerializer.get_with_fallback,test_V2_132_PretalxSerializer_get_with_fallback.py,test_V2_132_C2_branch_L123_false_L125_false,L123→L125 (Sai); L125→thoát hàm (Sai),START → 1 → 3 → EXIT,Pass
-V2-132-WB-02,V2-132,PretalxSerializer.get_with_fallback,test_V2_132_PretalxSerializer_get_with_fallback.py,test_V2_132_C2_branch_L123_false_L125_true,L123→L125 (Sai); L125→L126 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
-V2-132-WB-03,V2-132,PretalxSerializer.get_with_fallback,test_V2_132_PretalxSerializer_get_with_fallback.py,test_V2_132_C2_branch_L123_true,L123→L124 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-132-WB-01,V2-132,PretalxSerializer.get_with_fallback,test_V2_132_PretalxSerializer_get_with_fallback.py,test_V2_132_C2_branch_L123_true,START → 1 → 2 → EXIT,s = SimpleNamespace(instance=SimpleNamespace(name='old')),"assert PretalxSerializer.get_with_fallback(s, {'name': 'new'}, 'name') == 'new'",L123→L124 (Đúng),Pass
+V2-132-WB-02,V2-132,PretalxSerializer.get_with_fallback,test_V2_132_PretalxSerializer_get_with_fallback.py,test_V2_132_C2_branch_L123_false_L125_true,START → 1 → 3 → 4 → EXIT,s = SimpleNamespace(instance=SimpleNamespace(name='old')),"assert PretalxSerializer.get_with_fallback(s, {}, 'name') == 'old'",L123→L125 (Sai); L125→L126 (Đúng),Pass
+V2-132-WB-03,V2-132,PretalxSerializer.get_with_fallback,test_V2_132_PretalxSerializer_get_with_fallback.py,test_V2_132_C2_branch_L123_false_L125_false,START → 1 → 3 → EXIT,s = SimpleNamespace(instance=None),"assert PretalxSerializer.get_with_fallback(s, {}, 'name') is None",L123→L125 (Sai); L125→thoát hàm (Sai),Pass

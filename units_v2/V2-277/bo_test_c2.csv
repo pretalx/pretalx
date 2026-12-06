@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-277-WB-01,V2-277,CRUDView.get_generic_title,test_V2_277_CRUDView_get_generic_title.py,test_c2_branch_L501_L502_with_instance,L501→L502 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-277-WB-02,V2-277,CRUDView.get_generic_title,test_V2_277_CRUDView_get_generic_title.py,test_c2_branch_L501_L503_without_instance,L501→L503 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-277-WB-01,V2-277,CRUDView.get_generic_title,test_V2_277_CRUDView_get_generic_title.py,test_c2_branch_L501_L502_with_instance,START → 1 → 2 → EXIT,view = SimpleNamespace(model=SimpleNamespace(_meta=SimpleNamespace(object_name='Speaker')…,"assert CRUDView.get_generic_title(view, instance='Alice') == 'Alice'",L501→L502 (Đúng),Pass
+V2-277-WB-02,V2-277,CRUDView.get_generic_title,test_V2_277_CRUDView_get_generic_title.py,test_c2_branch_L501_L503_without_instance,START → 1 → 3 → EXIT,view = SimpleNamespace(model=SimpleNamespace(_meta=SimpleNamespace(object_name='Speaker')…,"assert CRUDView.get_generic_title(view, instance=None) == 'Speaker'",L501→L503 (Sai),Pass

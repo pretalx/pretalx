@@ -1,5 +1,5 @@
-### U400 `can_view_reviewer_names`
-`submission/rules.py:121-129` · predicate · CC 2
+### V2-200 `can_view_reviewer_names`
+`submission/rules.py:121-129` · predicate · V(G) 3
 
 **Input**
 

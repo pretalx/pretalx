@@ -1,16 +1,17 @@
-Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 13, E = 17, V(G) = 6)
 
 START → 1
 1   L157: if not user or user.is_anonymous:   đúng → 2   sai → 3
 2   L158: return False   → EXIT
-3   L159–164: obj = getattr(obj, "submission", obj) … if (   đúng → 5   sai → 6
+3   L159–161: obj = getattr(obj, "submission", obj) … event = getattr(obj, "event", None)   ngoại lệ → 4   nhánh → 5
 4   L162–163: except (AttributeError, ObjectDoesNotExist): … return False   → EXIT
-5   L169: return False   → EXIT
-6   L170: if event.active_review_phase.proposal_visibility == "all":   sai → 10   đúng → 7
-7   L171–172: reviewer_tracks = user.get_reviewer_tracks(e… … if reviewer_tracks is None:   đúng → 8   sai → 9
-8   L173: return True   → EXIT
-9   L174: return getattr(obj, "track_id", None) in reviewer_tracks   → EXIT
-10  L175: return user in obj.assigned_reviewers.all()   → EXIT
+5   L164: if (   đúng → 6   sai → 7
+6   L169: return False   → EXIT
+7   L170: if event.active_review_phase.proposal_visibility == "all":   sai → 11   đúng → 8
+8   L171–172: reviewer_tracks = user.get_reviewer_tracks(e… … if reviewer_tracks is None:   sai → 10   đúng → 9
+9   L173: return True   → EXIT
+10  L174: return getattr(obj, "track_id", None) in reviewer_tracks   → EXIT
+11  L175: return user in obj.assigned_reviewers.all()   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L157→L158 (Đúng)

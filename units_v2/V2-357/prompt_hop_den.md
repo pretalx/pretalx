@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-357 `SubmissionStats.raw_submission_timeline_data`
-`orga/views/submission.py:1088-1112` · thuộc tính (@cached_property) · CC 2
+`orga/views/submission.py:1088-1112` · thuộc tính (@cached_property) · V(G) 2
 
 **Input**
 

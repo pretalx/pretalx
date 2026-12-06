@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-051 `validate_image`
-`common/image.py:42-73` · hàm · CC 6
+`common/image.py:42-73` · hàm · V(G) 6
 
 **Input**
 

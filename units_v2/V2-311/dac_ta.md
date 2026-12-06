@@ -1,5 +1,5 @@
-### U213 `can_view_speaker_names`
-`orga/rules.py:7-18` · hàm (predicate) · CC 5
+### V2-311 `can_view_speaker_names`
+`orga/rules.py:7-18` · hàm (predicate) · V(G) 2
 
 **Input**
 

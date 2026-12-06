@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-266 `PretalxTable.configure_export`
-`common/tables/table.py:263-271` · phương thức · CC 2
+`common/tables/table.py:263-271` · phương thức · V(G) 2
 
 **Input**
 

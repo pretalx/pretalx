@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_142_SubmissionConfirmView_dispatch.py`
 
 ```markdown
-### U264 `SubmissionConfirmView.dispatch`
-`cfp/views/user.py:336-343` · phương thức · CC 3
+### V2-142 `SubmissionConfirmView.dispatch`
+`cfp/views/user.py:336-343` · phương thức · V(G) 3
 
 **Input**
 

@@ -1,3 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-314-WB-01,V2-314,OutboxMailTable.value_template_role,test_V2_314_OutboxMailTable_value_template_role.py,test_V2_314_C2_branch_L198_false_role_empty,L198→L200 (Sai),START → 1 → 3 → EXIT,Pass
-V2-314-WB-02,V2-314,OutboxMailTable.value_template_role,test_V2_314_OutboxMailTable_value_template_role.py,test_V2_314_C2_branch_L198_true_role_present,L198→L199 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-314-WB-01,V2-314,OutboxMailTable.value_template_role,test_V2_314_OutboxMailTable_value_template_role.py,test_V2_314_C2_branch_L198_true_role_present,START → 1 → 2 → EXIT,record = SimpleNamespace(template=SimpleNamespace(role='accept')),"assert OutboxMailTable.value_template_role(SimpleNamespace(), record) == 'accept'",L198→L199 (Đúng),Pass
+V2-314-WB-02,V2-314,OutboxMailTable.value_template_role,test_V2_314_OutboxMailTable_value_template_role.py,test_V2_314_C2_branch_L198_false_template_none,START → 1 → 3 → EXIT,record = SimpleNamespace(template=None),"assert OutboxMailTable.value_template_role(SimpleNamespace(), record) is None",L198→L200 (Sai),Pass
+V2-314-WB-03,V2-314,OutboxMailTable.value_template_role,test_V2_314_OutboxMailTable_value_template_role.py,test_V2_314_C2_branch_L198_false_role_empty,START → 1 → 3 → EXIT,record = SimpleNamespace(template=SimpleNamespace(role='')),"assert OutboxMailTable.value_template_role(SimpleNamespace(), record) is None",L198→L200 (Sai),Pass

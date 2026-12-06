@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-294-WB-01,V2-294,validate_event_slug_permitted,test_V2_294_validate_event_slug_permitted.py,test_V2_294_C2_branch_L79_false_permitted,L79→thoát hàm (Sai),START → 1 → EXIT,Pass
-V2-294-WB-02,V2-294,validate_event_slug_permitted,test_V2_294_validate_event_slug_permitted.py,test_V2_294_C2_branch_L79_true_forbidden,L79→L80 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-294-WB-01,V2-294,validate_event_slug_permitted,test_V2_294_validate_event_slug_permitted.py,test_V2_294_C2_branch_L79_true_forbidden,START → 1 → 2 → EXIT,validate_event_slug_permitted('404'),Ném ngoại lệ (pytest.raises(ValidationError)); assert exc_info.value.code == 'invalid',L79→L80 (Đúng),Pass
+V2-294-WB-02,V2-294,validate_event_slug_permitted,test_V2_294_validate_event_slug_permitted.py,test_V2_294_C2_branch_L79_false_permitted,START → 1 → EXIT,Gọi `test_V2_294_C2_branch_L79_false_permitted`,assert validate_event_slug_permitted('conf2026') is None,L79→thoát hàm (Sai),Pass

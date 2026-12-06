@@ -1,5 +1,5 @@
-### U108 `questions_for_user`
-`submission/domain/queries/question.py:53-90` · hàm · CC 10
+### V2-041 `questions_for_user`
+`submission/domain/queries/question.py:53-90` · hàm · V(G) 7
 
 **Input**
 

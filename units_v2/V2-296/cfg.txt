@@ -1,7 +1,7 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 4, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
 
 START → 1
-1   L34: from pretalx.common.models.file import CachedFile # noqa: PLC0415 -- receiver
+1   L34: from pretalx.common.models.file import CachedFile # noqa: PLC0415 -- receiver   → 2
 2   L36: for cf in CachedFile.objects.filter(expires__lt=now()):   lặp → 3   thoát vòng lặp → EXIT
 3   L37: cf.delete()   → 2
 

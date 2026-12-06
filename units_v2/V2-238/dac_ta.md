@@ -1,5 +1,5 @@
-### U269 `CssField.has_changed`
-`common/forms/fields.py:238-242` · phương thức · CC 3
+### V2-238 `CssField.has_changed`
+`common/forms/fields.py:238-242` · phương thức · V(G) 2
 
 **Input**
 

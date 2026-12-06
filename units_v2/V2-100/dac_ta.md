@@ -1,5 +1,5 @@
-### U147 `get_option_count_help_text`
-`submission/validators/question.py:11-28` · hàm · CC 8
+### V2-100 `get_option_count_help_text`
+`submission/validators/question.py:11-28` · hàm · V(G) 5
 
 **Input**
 

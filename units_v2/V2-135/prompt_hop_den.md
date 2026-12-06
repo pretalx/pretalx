@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-135 `get_api_version_from_request`
-`api/versions.py:54-67` · hàm · CC 3
+`api/versions.py:54-67` · hàm · V(G) 3
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-123 `UserForm.clean`
-`person/interfaces/forms/auth.py:399-419` · phương thức · CC 4
+`person/interfaces/forms/auth.py:399-419` · phương thức · V(G) 4
 
 **Input**
 

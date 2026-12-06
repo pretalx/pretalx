@@ -24,10 +24,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U207-BB-01` | Phân hoạch | filters: P1 | - | None | QueryDict rỗng, mutable (_mutable=True) | Đúng như kết quả mong đợi | **Pass** |
-| `U207-BB-02` | Phân hoạch | filters: P2 | - | {} | QueryDict rỗng | Đúng như kết quả mong đợi | **Pass** |
-| `U207-BB-03` | Phân hoạch | filters: P3 | - | {'q':'x','n':5} | q='x', n='5' | Đúng như kết quả mong đợi | **Pass** |
-| `U207-BB-04` | Phân hoạch | filters: P4 | - | {'state':['a','b']} | getlist('state')=['a','b'] | Đúng như kết quả mong đợi | **Pass** |
-| `U207-BB-05` | Biên | list: 0 | - | {'state':[]} | 'state' trong QueryDict với getlist=[] | Đúng như kết quả mong đợi | **Pass** |
-| `U207-BB-06` | Cận biên | list: 1 | - | {'state':['a']} | getlist('state')=['a'] | Đúng như kết quả mong đợi | **Pass** |
-| `U207-BB-07` | Cận biên | list: 2 (tuple) | - | {'state':(1,2)} | getlist('state')=['1','2'] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-01` | Phân hoạch | filters: P1 | - | None | QueryDict rỗng, mutable (_mutable=True) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-02` | Phân hoạch | filters: P2 | - | {} | QueryDict rỗng | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-03` | Phân hoạch | filters: P3 | - | {'q':'x','n':5} | q='x', n='5' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-04` | Phân hoạch | filters: P4 | - | {'state':['a','b']} | getlist('state')=['a','b'] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-05` | Biên | list: 0 | - | {'state':[]} | 'state' trong QueryDict với getlist=[] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-06` | Cận biên | list: 1 | - | {'state':['a']} | getlist('state')=['a'] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-160-BB-07` | Cận biên | list: 2 (tuple) | - | {'state':(1,2)} | getlist('state')=['1','2'] | Đúng như kết quả mong đợi | **Pass** |

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-259 `JSONSerializer.render`
-`common/tables/export.py:184-202` · phương thức · CC 2
+`common/tables/export.py:184-202` · phương thức · V(G) 2
 
 **Input**
 

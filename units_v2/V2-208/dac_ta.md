@@ -1,5 +1,5 @@
 ### V2-208 `is_public_and_versioned`
-`agenda/views/widget.py:55-62` · hàm · CC 2
+`agenda/views/widget.py:55-62` · hàm · V(G) 2
 
 **Input**
 

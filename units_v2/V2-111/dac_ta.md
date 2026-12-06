@@ -1,5 +1,5 @@
-### U120 `Event.clean`
-`event/models/event.py:465-481` · phương thức · CC 9
+### V2-111 `Event.clean`
+`event/models/event.py:465-481` · phương thức · V(G) 4
 
 **Input**
 

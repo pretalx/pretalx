@@ -1,18 +1,19 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 17, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 20, V(G) = 7)
 
 START → 1
-1   L144: accept_header = request.headers.get("Accept") or ""
-2   L151: if not accept_header or accept_header.strip() == "*/*":   đúng → 3   sai → 4
-3   L152: return self.get_text(request, **kwargs)   → EXIT
-4   L155: if request.accepts("text/html"):   đúng → 5   sai → 6
-5   L156: return super().get(request, **kwargs)   → EXIT
-6   L158: if request.accepts("text/plain"):   đúng → 7   sai → 8
-7   L159: return self.get_text(request, **kwargs)   → EXIT
-8   L161: export_headers = {   → 9
-9   L165: for url_name, headers in export_headers.items():   lặp → 10   thoát vòng lặp → 12
-10  L166: if any(request.accepts(header) for header in headers):   đúng → 11   sai → 9
-11  L167–170: target_url = getattr(self.request.event.urls… … return response   → EXIT
-12  L172: return super().get(request, **kwargs)   → EXIT
+1   L144–146: accept_header = request.headers.get("Accept"… … if getattr(self, "is_html_export", False): #…   đúng → 2   sai → 3
+2   L148: return super().get(request, **kwargs)   → EXIT
+3   L151: if not accept_header or accept_header.strip() == "*/*":   đúng → 4   sai → 5
+4   L152: return self.get_text(request, **kwargs)   → EXIT
+5   L155: if request.accepts("text/html"):   đúng → 6   sai → 7
+6   L156: return super().get(request, **kwargs)   → EXIT
+7   L158: if request.accepts("text/plain"):   đúng → 8   sai → 9
+8   L159: return self.get_text(request, **kwargs)   → EXIT
+9   L161: export_headers = {   → 10
+10  L165: for url_name, headers in export_headers.items():   lặp → 11   thoát vòng lặp → 13
+11  L166: if any(request.accepts(header) for header in headers):   sai → 10   đúng → 12
+12  L167–170: target_url = getattr(self.request.event.urls… … return response   → EXIT
+13  L172: return super().get(request, **kwargs)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L151→L152 (Đúng)

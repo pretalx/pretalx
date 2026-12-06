@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-149 `log_settings_changes`
-`common/log.py:178-190` · hàm (`@contextmanager`) · CC 3
+`common/log.py:178-190` · hàm (`@contextmanager`) · V(G) 3
 
 **Input**
 

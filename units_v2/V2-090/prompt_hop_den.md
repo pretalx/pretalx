@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-090 `shred_speaker_profile`
-`person/domain/profile.py:124-146` · hàm · CC 5
+`person/domain/profile.py:124-146` · hàm · V(G) 5
 
 **Input**
 

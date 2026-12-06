@@ -1,5 +1,5 @@
 ### V2-328 `SubmissionTypeView.delete_handler`
-`orga/views/cfp.py:651-665` · phương thức · CC 2
+`orga/views/cfp.py:651-665` · phương thức · V(G) 2
 
 **Input**
 

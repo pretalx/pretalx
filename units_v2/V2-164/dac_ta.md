@@ -1,5 +1,5 @@
 ### V2-164 `CRUDView.dispatch`
-`common/views/generic.py:353-358` · phương thức · CC 3
+`common/views/generic.py:353-358` · phương thức · V(G) 3
 
 **Input**
 

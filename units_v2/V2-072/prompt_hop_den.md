@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_072_parse_attributes.py`
 
 ```markdown
-### U131 `parse_attributes`
-`common/components.py:91-113` · hàm · CC 8
+### V2-072 `parse_attributes`
+`common/components.py:91-113` · hàm · V(G) 5
 
 **Input**
 

@@ -14,7 +14,7 @@ from pretalx.common.components import parse_attributes
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.mark.parametrize('bits, props, slots, expected_keys', [(['link', "href='a=b'"], {'href'}, ('body',), {'href': "'a=b'"})], ids=['U131-BB-01'])
+@pytest.mark.parametrize('bits, props, slots, expected_keys', [(['link', "href='a=b'"], {'href'}, ('body',), {'href': "'a=b'"})], ids=['V2-072-BB-01'])
 def test_parse_attributes_valid(mocker, bits, props, slots, expected_keys):
     parser = mocker.MagicMock()
     parser.compile_filter.side_effect = lambda v: f"compiled:{v}"
@@ -47,7 +47,7 @@ def test_parse_attributes_valid(mocker, bits, props, slots, expected_keys):
             "{% button %} got the attribute 'label' twice.",
         ),
     ],
-    ids=["U131-BB-02", "U131-BB-03", "U131-BB-04", "U131-BB-05", "U131-BB-06"],
+    ids=["V2-072-BB-02", "V2-072-BB-03", "V2-072-BB-04", "V2-072-BB-05", "V2-072-BB-06"],
 )
 def test_parse_attributes_errors(mocker, bits, props, slots, expected_msg):
     parser = mocker.MagicMock()
@@ -58,7 +58,7 @@ def test_parse_attributes_errors(mocker, bits, props, slots, expected_msg):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('bits, props, slots, expected_keys', [(['button'], {'label', 'color'}, (), {}), (['button', "label='Save'"], {'label', 'color'}, (), {'label': "'Save'"}), (['button', "label='Save'", "color='danger'"], {'label', 'color'}, (), {'label': "'Save'", 'color': "'danger'"})], ids=['U131-BB-07', 'U131-BB-08', 'U131-BB-09'])
+@pytest.mark.parametrize('bits, props, slots, expected_keys', [(['button'], {'label', 'color'}, (), {}), (['button', "label='Save'"], {'label', 'color'}, (), {'label': "'Save'"}), (['button', "label='Save'", "color='danger'"], {'label', 'color'}, (), {'label': "'Save'", 'color': "'danger'"})], ids=['V2-072-BB-07', 'V2-072-BB-08', 'V2-072-BB-09'])
 def test_parse_attributes_valid_bva(mocker, bits, props, slots, expected_keys):
     parser = mocker.MagicMock()
     parser.compile_filter.side_effect = lambda v: f"compiled:{v}"

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_034_MailSettingsForm_clean.py`
 
 ```markdown
-### U079 `MailSettingsForm.clean`
-`mail/interfaces/forms/config.py:92-146` · phương thức · CC 12
+### V2-034 `MailSettingsForm.clean`
+`mail/interfaces/forms/config.py:92-146` · phương thức · V(G) 7
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-179 `MailDelete.post`
-`orga/views/mails.py:250-276` · phương thức · CC 3
+`orga/views/mails.py:250-276` · phương thức · V(G) 3
 
 **Input**
 

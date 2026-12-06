@@ -1,5 +1,5 @@
 ### V2-319 `ReviewTable.submissions_reviewed`
-`orga/tables/submission.py:753-758` · thuộc tính (`@cached_property`) · CC 2
+`orga/tables/submission.py:753-758` · thuộc tính (`@cached_property`) · V(G) 2
 
 **Input**
 

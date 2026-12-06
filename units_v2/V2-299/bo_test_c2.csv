@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-299-WB-01,V2-299,TrustedPlainMailTextPlaceholder.render_sample,test_V2_299_TrustedPlainMailTextPlaceholder_render_sample.py,test_V2_299_C2_branch_L169_false_not_callable,L169→L171 (Sai),START → 1 → 3 → EXIT,Pass
-V2-299-WB-02,V2-299,TrustedPlainMailTextPlaceholder.render_sample,test_V2_299_TrustedPlainMailTextPlaceholder_render_sample.py,test_V2_299_C2_branch_L169_true_callable,L169→L170 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-299-WB-01,V2-299,TrustedPlainMailTextPlaceholder.render_sample,test_V2_299_TrustedPlainMailTextPlaceholder_render_sample.py,test_V2_299_C2_branch_L169_true_callable,START → 1 → 2 → EXIT,obj = SimpleNamespace(_sample=lambda ev: f'slug={ev.slug}'),"assert TrustedPlainMailTextPlaceholder.render_sample(obj, SimpleNamespace(slug='demo')) == 'slug=demo'",L169→L170 (Đúng),Pass
+V2-299-WB-02,V2-299,TrustedPlainMailTextPlaceholder.render_sample,test_V2_299_TrustedPlainMailTextPlaceholder_render_sample.py,test_V2_299_C2_branch_L169_false_not_callable,START → 1 → 3 → EXIT,obj = SimpleNamespace(_sample='Plain text'),"assert TrustedPlainMailTextPlaceholder.render_sample(obj, None) == 'Plain text'",L169→L171 (Sai),Pass

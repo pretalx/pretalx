@@ -28,12 +28,12 @@
     "robust_bva_tcs": 12,
     "failed_cases": [
       {
-        "test": "test_schedule_data_day_assignment[U014-BB-09]",
-        "detail": "AssertionError: assert 2 == 1\n +  where 2 = _day_index_of(dict_values([{'index': 1, 'start': datetime.datetime(2026, 6, 10, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))...26, 6, 13, 3, 59, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')), 'first_start': None, 'last_end': None, 'rooms': []}]), "
+        "test": "test_schedule_data_day_assignment[V2-008-BB-12]",
+        "detail": "AssertionError: assert 2 == 1\n[+4 more lines; full report in element text]"
       },
       {
-        "test": "test_schedule_data_day_assignment[U014-BB-14]",
-        "detail": "AssertionError: assert 2 == 1\n +  where 2 = _day_index_of(dict_values([{'index': 1, 'start': datetime.datetime(2026, 6, 10, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))...26, 6, 13, 3, 59, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')), 'first_start': None, 'last_end': None, 'rooms': []}]), "
+        "test": "test_schedule_data_day_assignment[V2-008-BB-13]",
+        "detail": "AssertionError: assert 2 == 1\n[+4 more lines; full report in element text]"
       }
     ]
   },

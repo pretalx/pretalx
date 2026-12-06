@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-075 `GenerateCode.save`
-`common/models/mixins.py:358-377` · phương thức · CC 5
+`common/models/mixins.py:358-377` · phương thức · V(G) 5
 
 **Input**
 

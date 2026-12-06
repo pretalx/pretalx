@@ -1,5 +1,5 @@
 ### V2-173 `AddSpeakerForm.add_speaker_to`
-`orga/forms/submission.py:270-281` · phương thức · CC 3
+`orga/forms/submission.py:270-281` · phương thức · V(G) 3
 
 **Input**
 

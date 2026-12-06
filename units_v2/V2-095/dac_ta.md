@@ -1,5 +1,5 @@
 ### V2-095 `submissions_for_reviewer`
-`submission/domain/queries/submission.py:331-343` · hàm · CC 5
+`submission/domain/queries/submission.py:331-343` · hàm · V(G) 5
 
 **Input**
 

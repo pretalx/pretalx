@@ -1,5 +1,5 @@
 ### V2-048 `find_slots`
-`common/components.py:79-88` · hàm · CC 6
+`common/components.py:79-88` · hàm · V(G) 6
 
 **Input**
 

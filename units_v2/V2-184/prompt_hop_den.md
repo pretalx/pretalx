@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-184 `filter_by_accepted_role`
-`person/domain/queries/profile.py:155-164` · hàm · CC 3
+`person/domain/queries/profile.py:155-164` · hàm · V(G) 3
 
 **Input**
 

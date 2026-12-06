@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-286-WB-01,V2-286,activate_event,test_V2_286_activate_event.py,test_c2_branch_exceptions_falsy,L460→L462 (Sai),START → 1 → 3 → EXIT,Pass
-V2-286-WB-02,V2-286,activate_event,test_V2_286_activate_event.py,test_c2_branch_exceptions_truthy,L460→L461 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-286-WB-01,V2-286,activate_event,test_V2_286_activate_event.py,test_c2_branch_exceptions_truthy,START → 1 → 2 → EXIT,"event = SimpleNamespace(is_public=False, save=MagicMock(), log_action=MagicMock()); user = SimpleNamespace()","assert activate_event(event, user=user) == (['blocked'], []); assert event.is_public is False; event.save.assert_not_called() (+1 assert)",L460→L461 (Đúng),Pass
+V2-286-WB-02,V2-286,activate_event,test_V2_286_activate_event.py,test_c2_branch_exceptions_falsy,START → 1 → 3 → EXIT,"event = SimpleNamespace(is_public=False, save=MagicMock(), log_action=MagicMock()); user = SimpleNamespace()","assert activate_event(event, user=user) == ([], ['ok']); assert event.is_public is True; event.save.assert_called_once_with() (+1 assert)",L460→L462 (Sai),Pass

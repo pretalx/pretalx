@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-336-WB-01,V2-336,EventWizard.post,test_V2_336_EventWizard_post.py,test_v2_336_c2_branch_false_tz_absent,L653→L656 (Sai),START → 1 → 3 → EXIT,Pass
-V2-336-WB-02,V2-336,EventWizard.post,test_V2_336_EventWizard_post.py,test_v2_336_c2_branch_true_tz_present,L653→L654 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-336-WB-01,V2-336,EventWizard.post,test_V2_336_EventWizard_post.py,test_v2_336_c2_branch_false_tz_absent,START → 1 → 3 → EXIT,view = EventWizard(); view.storage = SimpleNamespace(get_step_data=lambda step: None); view.get_form_prefix = lambda step: 'loc' (+2 thiết lập),assert view.post('arg') == 'POST_OK'; activate_mock.assert_not_called(); super_mock.assert_called_once_with('arg'),L653→L656 (Sai),Pass
+V2-336-WB-02,V2-336,EventWizard.post,test_V2_336_EventWizard_post.py,test_v2_336_c2_branch_true_tz_present,START → 1 → 2 → 3 → EXIT,view = EventWizard(); view.storage = SimpleNamespace(get_step_data=lambda step: {'loc-timezone': 'UTC'}); view.get_form_prefix = lambda step: 'loc' (+2 thiết lập),"assert view.post('arg', k=1) == 'POST_OK'; activate_mock.assert_called_once_with('UTC'); super_mock.assert_called_once_with('arg', k=1)",L653→L654 (Đúng),Pass

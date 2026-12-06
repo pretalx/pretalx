@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 26, E = 36, V(G) = 12)
+Số điểm rẽ nhánh: 11 (Tổng nhánh C2: 22; N = 27, E = 39, V(G) = 14)
 
 START → 1
 1   L292: if not isinstance(value, dict):   đúng → 2   sai → 3
@@ -11,20 +11,21 @@ START → 1
 8   L306: if self.required:   sai → 10   đúng → 9
 9   L307: raise ValidationError(   → EXIT
 10  L310: return False   → EXIT
-11  L312: if action.startswith("select_"):   đúng → 12   sai → 17
+11  L312: if action.startswith("select_"):   đúng → 12   sai → 18
 12  L313: if self.upload_only:   đúng → 13   sai → 14
 13  L314: raise ValidationError(_("Invalid picture selection."), code="invalid")   → EXIT
-14  L315–323: pk_str = action[len("select_") :] … return ProfilePicture.objects.get(pk=pk, use…   → EXIT
+14  L315–317: pk_str = action[len("select_") :] … pk = int(pk_str)   ngoại lệ → 15   nhánh → 16
 15  L318–319: except (ValueError, TypeError): … raise ValidationError(   → EXIT
-16  L324–325: except ProfilePicture.DoesNotExist: … raise ValidationError(   → EXIT
-17  L329: if action == "upload":   đúng → 18   sai → EXIT
-18  L330: if not file:   đúng → 19   sai → 20
-19  L331: raise ValidationError(_("No file was uploaded."), code="required")   → EXIT
-20  L332–337: extension = Path(file.name).suffix.lower() … if not valid_type:   đúng → 21   sai → 22
-21  L338: raise ValidationError(   → EXIT
-22  L342: if file.size > self.MAX_SIZE:   đúng → 23   sai → 24
-23  L343: raise ValidationError(   → EXIT
-24  L349–350: validate_image(file) … return file   → EXIT
+16  L322–323: try: … return ProfilePicture.objects.get(pk=pk, use…   ngoại lệ → 17   nhánh → EXIT
+17  L324–325: except ProfilePicture.DoesNotExist: … raise ValidationError(   → EXIT
+18  L329: if action == "upload":   đúng → 19   sai → EXIT
+19  L330: if not file:   đúng → 20   sai → 21
+20  L331: raise ValidationError(_("No file was uploaded."), code="required")   → EXIT
+21  L332–337: extension = Path(file.name).suffix.lower() … if not valid_type:   đúng → 22   sai → 23
+22  L338: raise ValidationError(   → EXIT
+23  L342: if file.size > self.MAX_SIZE:   đúng → 24   sai → 25
+24  L343: raise ValidationError(   → EXIT
+25  L349–350: validate_image(file) … return file   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L292→L293 (Đúng)

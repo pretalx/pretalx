@@ -1,4 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-144-WB-01,V2-144,PretalxExceptionReporter.user,test_V2_144_PretalxExceptionReporter_user.py,test_c2_anonymous_user,L60→L62 (Sai); L62→L63 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
-V2-144-WB-02,V2-144,PretalxExceptionReporter.user,test_V2_144_PretalxExceptionReporter_user.py,test_c2_authenticated_user,L60→L62 (Sai); L62→L64 (Sai),START → 1 → 3 → 5 → EXIT,Pass
-V2-144-WB-03,V2-144,PretalxExceptionReporter.user,test_V2_144_PretalxExceptionReporter_user.py,test_c2_no_user_returns_empty,L60→L61 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-144-WB-01,V2-144,PretalxExceptionReporter.user,test_V2_144_PretalxExceptionReporter_user.py,test_c2_no_user_returns_empty,START → 1 → 2 → EXIT,Gọi `test_c2_no_user_returns_empty`,assert _make_reporter(None).user == ''; assert _make_reporter(SimpleNamespace(user=None)).user == '',L60→L61 (Đúng),Pass
+V2-144-WB-02,V2-144,PretalxExceptionReporter.user,test_V2_144_PretalxExceptionReporter_user.py,test_c2_anonymous_user,START → 1 → 3 → 4 → EXIT,req = SimpleNamespace(user=SimpleNamespace(is_anonymous=True)),assert _make_reporter(req).user == 'an anonymous user',L60→L62 (Sai); L62→L63 (Đúng),Pass
+V2-144-WB-03,V2-144,PretalxExceptionReporter.user,test_V2_144_PretalxExceptionReporter_user.py,test_c2_authenticated_user,START → 1 → 3 → 5 → EXIT,"req = SimpleNamespace(user=SimpleNamespace(is_anonymous=False, name='Bob', email='bob@exa…",assert _make_reporter(req).user == 'Bob <bob@example.com>',L60→L62 (Sai); L62→L64 (Sai),Pass

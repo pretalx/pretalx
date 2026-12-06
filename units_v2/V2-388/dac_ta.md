@@ -1,5 +1,5 @@
-### U308 `ReviewScoreCategory.clean`
-`submission/models/review.py:60-65` · phương thức · CC 3
+### V2-388 `ReviewScoreCategory.clean`
+`submission/models/review.py:60-65` · phương thức · V(G) 2
 
 **Input**
 

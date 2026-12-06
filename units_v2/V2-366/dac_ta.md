@@ -1,5 +1,5 @@
 ### V2-366 `SpeakerInformationForm.__init__`
-`person/interfaces/forms/information.py:13-20` · hàm khởi tạo (`__init__`) · CC 2
+`person/interfaces/forms/information.py:13-20` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

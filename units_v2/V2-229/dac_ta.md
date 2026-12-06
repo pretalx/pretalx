@@ -1,5 +1,5 @@
 ### V2-229 `SubmissionsListView.drafts`
-`cfp/views/user.py:249-259` · thuộc tính (`@context`, `@cached_property`) · CC 2
+`cfp/views/user.py:249-259` · thuộc tính (`@context`, `@cached_property`) · V(G) 2
 
 **Input**
 

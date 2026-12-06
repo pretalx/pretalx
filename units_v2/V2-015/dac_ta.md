@@ -1,5 +1,5 @@
 ### V2-015 `AnswerCreateSerializer.validate`
-`api/serializers/question.py:355-388` · phương thức · CC 9
+`api/serializers/question.py:355-388` · phương thức · V(G) 9
 
 **Input**
 

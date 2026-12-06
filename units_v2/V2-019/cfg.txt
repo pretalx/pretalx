@@ -1,21 +1,22 @@
-Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 17, E = 23, V(G) = 8)
+Số điểm rẽ nhánh: 7 (Tổng nhánh C2: 14; N = 18, E = 25, V(G) = 9)
 
 START → 1
-1   L60–77: host = self.get_host(request) … if response := self._handle_domain(request, …   đúng → 3   sai → 4
+1   L60–66: host = self.get_host(request) … url = resolve(request.path_info)   ngoại lệ → 2   nhánh → 3
 2   L67–70: except Resolver404: … raise   → EXIT
-3   L78: return response   → EXIT
-4   L80–82: self._select_locale(request) … if (   đúng → 5   sai → 7
-5   L88–91: plugin = url.namespaces[1] … if visible and plugin not in request.event.p…   đúng → 6   sai → 7
-6   L92: raise Http404   → EXIT
-7   L94–100: is_exempt = ( … if request.is_orga_url:   sai → 10   đúng → 8
-8   L101–102: response = self._handle_orga_url(request, ur… … if response:   sai → 10   đúng → 9
-9   L103: return self._update_csp(request, response)   → EXIT
-10  L104: if request.event:   đúng → 11   sai → 12
-11  L105–106: with scope(event=request.event): … response = self.get_response(request)   → 13
-12  L108: response = self.get_response(request)   → 13
-13  L110: if is_exempt and "Access-Control-Allow-Origin" not in response:   đúng → 14   sai → 15
-14  L111: response["Access-Control-Allow-Origin"] = "*"   → 15
-15  L112: return self._update_csp(request, response)   → EXIT
+3   L72–77: request.is_orga_url = "orga" in url.namespac… … if response := self._handle_domain(request, …   đúng → 4   sai → 5
+4   L78: return response   → EXIT
+5   L80–82: self._select_locale(request) … if (   đúng → 6   sai → 8
+6   L88–91: plugin = url.namespaces[1] … if visible and plugin not in request.event.p…   đúng → 7   sai → 8
+7   L92: raise Http404   → EXIT
+8   L94–100: is_exempt = ( … if request.is_orga_url:   sai → 11   đúng → 9
+9   L101–102: response = self._handle_orga_url(request, ur… … if response:   đúng → 10   sai → 11
+10  L103: return self._update_csp(request, response)   → EXIT
+11  L104: if request.event:   đúng → 12   sai → 13
+12  L105–106: with scope(event=request.event): … response = self.get_response(request)   → 14
+13  L108: response = self.get_response(request)   → 14
+14  L110: if is_exempt and "Access-Control-Allow-Origin" not in response:   đúng → 15   sai → 16
+15  L111: response["Access-Control-Allow-Origin"] = "*"   → 16
+16  L112: return self._update_csp(request, response)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L77→L78 (Đúng)

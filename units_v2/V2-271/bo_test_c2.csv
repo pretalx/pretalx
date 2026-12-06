@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-271-WB-01,V2-271,handle_csrf_failure,test_V2_271_handle_csrf_failure.py,test_c2_branch_L101_L102_api_error_response_returned,L101→L102 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-271-WB-02,V2-271,handle_csrf_failure,test_V2_271_handle_csrf_failure.py,test_c2_branch_L101_L103_render_in_event_context_returned,L101→L103 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-271-WB-01,V2-271,handle_csrf_failure,test_V2_271_handle_csrf_failure.py,test_c2_branch_L101_L103_render_in_event_context_returned,START → 1 → 3 → EXIT,request = SimpleNamespace(path_info='/event/'); html_resp = SimpleNamespace(status_code=403); csrf_calls = [] (+1 thiết lập),"assert result is html_resp; assert csrf_calls == [(request, 'Cookie missing')]",L101→L103 (Sai),Pass
+V2-271-WB-02,V2-271,handle_csrf_failure,test_V2_271_handle_csrf_failure.py,test_c2_branch_L101_L102_api_error_response_returned,START → 1 → 2 → EXIT,request = SimpleNamespace(path_info='/api/test/'); api_resp = SimpleNamespace(status_code=403); calls = [] (+1 thiết lập),"assert result is api_resp; assert calls == [(request, 'CSRF Failed: Invalid', 403)]",L101→L102 (Đúng),Pass

@@ -1,5 +1,5 @@
-### U314 `FeedbackWriteSerializer.__init__`
-`api/serializers/feedback.py:26-30` · phương thức (khởi tạo) · CC 2
+### V2-210 `FeedbackWriteSerializer.__init__`
+`api/serializers/feedback.py:26-30` · phương thức (khởi tạo) · V(G) 2
 
 **Input**
 

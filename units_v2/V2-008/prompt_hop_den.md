@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_008_ScheduleData_data.py`
 
 ```markdown
-### U014 `ScheduleData.data`
-`schedule/interfaces/exporters.py:64-147` · thuộc tính (cached) · CC 23
+### V2-008 `ScheduleData.data`
+`schedule/interfaces/exporters.py:64-147` · thuộc tính (cached) · V(G) 12
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-275 `CRUDView.get_reverse_kwargs`
-`common/views/generic.py:489-492` · phương thức · CC 2
+`common/views/generic.py:489-492` · phương thức · V(G) 2
 
 **Input**
 

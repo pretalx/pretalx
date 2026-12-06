@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_345_TeamMemberDelete_post.py`
 
 ```markdown
-### U290 `TeamMemberDelete.post`
-`orga/views/organiser.py:289-304` · phương thức · CC 3
+### V2-345 `TeamMemberDelete.post`
+`orga/views/organiser.py:289-304` · phương thức · V(G) 2
 
 **Input**
 

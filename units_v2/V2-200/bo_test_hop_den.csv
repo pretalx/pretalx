@@ -9,6 +9,6 @@ Phase.can_see_reviewer_names,P1: True; P2: False,—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U400-BB-01,Phân hoạch,active_review_phase: P1,không phase active,"(user, submission)",False,Đúng như kết quả mong đợi,Pass
-U400-BB-02,Phân hoạch,active_review_phase: P2; can_see_reviewer_names: P1,phase can_see_reviewer_names=True,"(user, submission)",True,Đúng như kết quả mong đợi,Pass
-U400-BB-03,Phân hoạch,active_review_phase: P2; can_see_reviewer_names: P2,can_see_reviewer_names=False,"(user, submission)",False,Đúng như kết quả mong đợi,Pass
+V2-200-BB-01,Phân hoạch,active_review_phase: P1,không phase active,"(user, submission)",False,Đúng như kết quả mong đợi,Pass
+V2-200-BB-02,Phân hoạch,active_review_phase: P2; can_see_reviewer_names: P1,phase can_see_reviewer_names=True,"(user, submission)",True,Đúng như kết quả mong đợi,Pass
+V2-200-BB-03,Phân hoạch,active_review_phase: P2; can_see_reviewer_names: P2,can_see_reviewer_names=False,"(user, submission)",False,Đúng như kết quả mong đợi,Pass

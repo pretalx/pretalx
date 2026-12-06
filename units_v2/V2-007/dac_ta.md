@@ -1,5 +1,5 @@
-### U041 `ProfilePictureField.clean`
-`common/forms/fields.py:291-350` · phương thức · CC 16
+### V2-007 `ProfilePictureField.clean`
+`common/forms/fields.py:291-350` · phương thức · V(G) 12
 
 **Input**
 

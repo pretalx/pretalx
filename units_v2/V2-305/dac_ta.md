@@ -1,5 +1,5 @@
 ### V2-305 `WriteSessionMailForm.__init__`
-`mail/interfaces/forms/compose.py:116-139` · hàm khởi tạo (`__init__`) · CC 2
+`mail/interfaces/forms/compose.py:116-139` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

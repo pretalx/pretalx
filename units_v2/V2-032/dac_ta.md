@@ -1,5 +1,5 @@
-### U093 `PretalxTable.configure`
-`common/tables/table.py:530-578` · phương thức · CC 11
+### V2-032 `PretalxTable.configure`
+`common/tables/table.py:530-578` · phương thức · V(G) 7
 
 **Input**
 

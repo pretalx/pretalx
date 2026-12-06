@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_050_ProfilePictureWidget_picture_options.py`
 
 ```markdown
-### U071 `ProfilePictureWidget.picture_options`
-`common/forms/widgets.py:699-745` · thuộc tính (cached) · CC 12
+### V2-050 `ProfilePictureWidget.picture_options`
+`common/forms/widgets.py:699-745` · thuộc tính (cached) · V(G) 6
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U002 `copy_event_data`
-`event/domain/event.py:153-336` · hàm · CC 33
+### V2-001 `copy_event_data`
+`event/domain/event.py:153-336` · hàm · V(G) 21
 
 **Input**
 

@@ -71,29 +71,29 @@ def _value(answer, event=None):
     table = SimpleNamespace(get_answer_for_question=lambda r, q: answer, event=event)
     return QuestionColumn(question=SimpleNamespace(id=1)).value(object(), table)
 
-def test_U027_BB_01():
+def test_V2_011_BB_01():
     assert _value(None) is None
 
-def test_U027_BB_02():
+def test_V2_011_BB_02():
     options = [SimpleNamespace(answer="A"), SimpleNamespace(answer="B")]
     answer = _answer("multiple_choice", options=SimpleNamespace(all=lambda: options))
     assert _value(answer) == ["A", "B"]
 
-def test_U027_BB_03():
+def test_V2_011_BB_03():
     assert _value(_answer("boolean", boolean_answer=True)) is True
 
-def test_U027_BB_04(mocker):
+def test_V2_011_BB_04(mocker):
     mocker.patch("pretalx.common.tables.columns.get_base_url", return_value="https://x.org")
     answer = _answer("file", answer_file=SimpleNamespace(url="/media/a.pdf"))
     assert _value(answer, event=object()) == "https://x.org/media/a.pdf"
 
-def test_U027_BB_05():
+def test_V2_011_BB_05():
     assert _value(_answer("file", answer_file=None)) is None
 
-def test_U027_BB_06():
+def test_V2_011_BB_06():
     assert _value(_answer("date", answer="2024-05-01")) == dt.date(2024, 5, 1)
 
-def test_U027_BB_07():
+def test_V2_011_BB_07():
     tz = ZoneInfo("Europe/Berlin")
     result = _value(_answer("datetime", answer="2024-05-01T10:00:00"), SimpleNamespace(tz=tz))
     assert result == dt.datetime(2024, 5, 1, 10, 0, tzinfo=tz)
@@ -110,12 +110,12 @@ def test_U027_BB_07():
         ("number", "NaN", "NaN", "NaN"),
     ],
     ids=[
-        "U027-BB-08",
-        "U027-BB-09",
-        "U027-BB-10",
-        "U027-BB-11",
-        "U027-BB-12",
-        "U027-BB-13",
+        "V2-011-BB-08",
+        "V2-011-BB-09",
+        "V2-011-BB-10",
+        "V2-011-BB-11",
+        "V2-011-BB-12",
+        "V2-011-BB-13",
     ],
 )
 def test_question_value_scalar(variant, answer, answer_string, expected):
@@ -124,5 +124,5 @@ def test_question_value_scalar(variant, answer, answer_string, expected):
     assert type(result) is type(expected)
 
 # NGHI LỖI: Decimal(None) gây TypeError (chỉ bắt InvalidOperation)
-def test_U027_BB_14():
+def test_V2_011_BB_14():
     assert _value(_answer("number", answer=None)) is None

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-287 `create_organiser_with_team`
-`event/domain/organiser.py:13-26` · hàm · CC 2
+`event/domain/organiser.py:13-26` · hàm · V(G) 2
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_392_Submission_integer_uuid.py`
 
 ```markdown
-### U309 `Submission.integer_uuid`
-`submission/models/submission.py:507-529` · thuộc tính (cached) · CC 3
+### V2-392 `Submission.integer_uuid`
+`submission/models/submission.py:507-529` · thuộc tính (cached) · V(G) 2
 
 **Input**
 

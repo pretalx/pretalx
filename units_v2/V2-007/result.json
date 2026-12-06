@@ -28,11 +28,11 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U041_BB_08",
+        "test": "test_V2_007_BB_08",
         "detail": "Failed: DID NOT RAISE ValidationError"
       },
       {
-        "test": "test_U041_BB_09",
+        "test": "test_V2_007_BB_09",
         "detail": "AttributeError: 'NoneType' object has no attribute 'startswith'"
       }
     ]

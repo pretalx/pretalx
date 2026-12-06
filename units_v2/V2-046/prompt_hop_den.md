@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-046 `InfoStep.get_resource_formset`
-`cfp/flow/steps.py:106-132` · phương thức · CC 6
+`cfp/flow/steps.py:106-132` · phương thức · V(G) 6
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-130 `UserTokenAuthentication.authenticate_credentials`
-`api/auth.py:26-46` · phương thức · CC 3
+`api/auth.py:26-46` · phương thức · V(G) 3
 
 **Input**
 

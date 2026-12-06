@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-314 `OutboxMailTable.value_template_role`
-`orga/tables/mail.py:197-200` · phương thức · CC 2
+`orga/tables/mail.py:197-200` · phương thức · V(G) 2
 
 **Input**
 

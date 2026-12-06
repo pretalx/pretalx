@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-355 `Anonymise.get_context_data`
-`orga/views/submission.py:899-911` · phương thức · CC 2
+`orga/views/submission.py:899-911` · phương thức · V(G) 2
 
 **Input**
 

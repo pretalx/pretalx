@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-169 `EventForm.clean_custom_domain`
-`event/interfaces/forms/event.py:277-291` · phương thức · CC 3
+`event/interfaces/forms/event.py:277-291` · phương thức · V(G) 3
 
 **Input**
 

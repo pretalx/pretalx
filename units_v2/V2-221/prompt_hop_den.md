@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-221 `ScheduleViewSet.get_exporter`
-`api/views/schedule.py:225-230` · phương thức · CC 2
+`api/views/schedule.py:225-230` · phương thức · V(G) 2
 
 **Input**
 

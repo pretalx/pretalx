@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-274 `CRUDView.get_form_kwargs`
-`common/views/generic.py:429-435` · phương thức · CC 2
+`common/views/generic.py:429-435` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-349-WB-01,V2-349,SpeakerPasswordReset.get_object,test_V2_349_SpeakerPasswordReset_get_object.py,test_c2_branch_L245_to_L246_no_user_raises_http404,L245→L246 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-349-WB-02,V2-349,SpeakerPasswordReset.get_object,test_V2_349_SpeakerPasswordReset_get_object.py,test_c2_branch_L245_to_L247_has_user_returns_speaker,L245→L247 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-349-WB-01,V2-349,SpeakerPasswordReset.get_object,test_V2_349_SpeakerPasswordReset_get_object.py,test_c2_branch_L245_to_L246_no_user_raises_http404,START → 1 → 2 → EXIT,view = SpeakerPasswordReset(); view.get_object(),Ném ngoại lệ (pytest.raises(Http404)),L245→L246 (Đúng),Pass
+V2-349-WB-02,V2-349,SpeakerPasswordReset.get_object,test_V2_349_SpeakerPasswordReset_get_object.py,test_c2_branch_L245_to_L247_has_user_returns_speaker,START → 1 → 3 → EXIT,speaker = SimpleNamespace(user=SimpleNamespace(pk=5)); view = SpeakerPasswordReset(),assert view.get_object() is speaker,L245→L247 (Sai),Pass

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-320 `TableExportTable.count_filters`
-`orga/tables/table_export.py:76-84` · phương thức · CC 2
+`orga/tables/table_export.py:76-84` · phương thức · V(G) 2
 
 **Input**
 

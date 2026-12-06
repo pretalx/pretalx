@@ -1,5 +1,5 @@
-### U071 `ProfilePictureWidget.picture_options`
-`common/forms/widgets.py:699-745` · thuộc tính (cached) · CC 12
+### V2-050 `ProfilePictureWidget.picture_options`
+`common/forms/widgets.py:699-745` · thuộc tính (cached) · V(G) 6
 
 **Input**
 

@@ -101,27 +101,27 @@ def _config(**kwargs):
         ({"list_delimiter": "xyz"}, ["a", "b"], "a\nb"),
         ({}, dt.datetime(2024, 1, 1, 12, 0), "2024-01-01T12:00:00"),
     ],
-    ids=["U135-BB-01", "U135-BB-03", "U135-BB-04", "U135-BB-05", "U135-BB-07"],
+    ids=["V2-058-BB-01", "V2-058-BB-03", "V2-058-BB-04", "V2-058-BB-05", "V2-058-BB-07"],
 )
 def test_csv_format_value(options, value, expected):
     assert _csv(**options).format_value(value) == expected
 
-def test_U135_BB_02():
+def test_V2_058_BB_02():
     serializer = _csv()
     assert serializer.format_value(True) == "Yes"
     assert serializer.format_value(False) == "No"
 
-def test_U135_BB_06():
+def test_V2_058_BB_06():
     with timezone.override("Europe/Berlin"):
         result = _csv().format_value(dt.datetime(2024, 1, 1, 12, 0, tzinfo=UTC))
     assert result == "2024-01-01T13:00:00+01:00"
 
-def test_U135_BB_08():
+def test_V2_058_BB_08():
     serializer = _csv()
     assert serializer.format_value(dt.date(2024, 1, 2)) == "2024-01-02"
     assert serializer.format_value(dt.time(9, 5)) == "09:05:00"
 
-def test_U135_BB_09():
+def test_V2_058_BB_09():
     serializer = _csv()
     assert serializer.format_value(0) == "0"
     assert serializer.format_value(Decimal("1.50")) == "1.50"

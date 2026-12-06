@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-323 `AdminUserVerificationView.post`
-`orga/views/admin.py:234-245` · phương thức · CC 2
+`orga/views/admin.py:234-245` · phương thức · V(G) 2
 
 **Input**
 

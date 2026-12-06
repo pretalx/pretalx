@@ -11,11 +11,11 @@ Field có trong self.fields,P1: có; P2: không (field None),—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U070-BB-01,Phân hoạch,value = cleaned_data[name]: P1; file cũ trong settings: P1; default_storage.delete: P1; field có trong self.fields: P1,event.settings.logo='old.png' tồn tại; Meta.hierarkey_fields=['logo'],"cleaned_data={'logo':SimpleUploadedFile('n.png',...)}",default_storage.delete('old.png') được gọi; file mới được lưu với tên từ get_new_filename; settings.logo trỏ tới file mới,Đúng như kết quả mong đợi,Pass
-U070-BB-02,Phân hoạch,value = cleaned_data[name]: P1; file cũ trong settings: P2,settings.logo chưa có,như trên,không gọi delete; settings.logo được set,Đúng như kết quả mong đợi,Pass
-U070-BB-03,Phân hoạch,value = cleaned_data[name]: P2,settings.logo='a.png',cleaned_data={'logo':File(a.png)},"không đổi settings, không xoá",Đúng như kết quả mong đợi,Pass
-U070-BB-04,Phân hoạch,value = cleaned_data[name]: P3; file cũ trong settings: P1,"field FileField, settings.logo='a.png'",cleaned_data={'logo':False},default_storage.delete('a.png'); del settings['logo'],Đúng như kết quả mong đợi,Pass
-U070-BB-05,Phân hoạch,value = cleaned_data[name]: P4; field có trong self.fields: P2,hierarkey_fields có 'y' không nằm trong form.fields,cleaned_data={'y':None},self.fields.get('y') là None nên không vào nhánh FileField; value None -> del settings['y'] (về mặc định),Đúng như kết quả mong đợi,Pass
-U070-BB-06,Phân hoạch,value = cleaned_data[name]: P5,settings.x='abc',cleaned_data={'x':'xyz'},"settings.set('x','xyz')",Đúng như kết quả mong đợi,Pass
-U070-BB-07,Phân hoạch,value = cleaned_data[name]: P6,settings.x='abc',cleaned_data={'x':'abc'},không gọi settings.set,Đúng như kết quả mong đợi,Pass
-U070-BB-08,Phân hoạch,default_storage.delete: P2,event.settings.logo='old.png' tồn tại; default_storage.delete raise OSError,UploadedFile mới,logger.exception('Deleting file %s failed.') ; vẫn lưu file mới,Đúng như kết quả mong đợi,Pass
+V2-017-BB-01,Phân hoạch,value = cleaned_data[name]: P1; file cũ trong settings: P1; default_storage.delete: P1; field có trong self.fields: P1,event.settings.logo='old.png' tồn tại; Meta.hierarkey_fields=['logo'],"cleaned_data={'logo':SimpleUploadedFile('n.png',...)}",default_storage.delete('old.png') được gọi; file mới được lưu với tên từ get_new_filename; settings.logo trỏ tới file mới,Đúng như kết quả mong đợi,Pass
+V2-017-BB-02,Phân hoạch,value = cleaned_data[name]: P1; file cũ trong settings: P2,settings.logo chưa có,như trên,không gọi delete; settings.logo được set,Đúng như kết quả mong đợi,Pass
+V2-017-BB-03,Phân hoạch,value = cleaned_data[name]: P2,settings.logo='a.png',cleaned_data={'logo':File(a.png)},"không đổi settings, không xoá",Đúng như kết quả mong đợi,Pass
+V2-017-BB-04,Phân hoạch,value = cleaned_data[name]: P3; file cũ trong settings: P1,"field FileField, settings.logo='a.png'",cleaned_data={'logo':False},default_storage.delete('a.png'); del settings['logo'],Đúng như kết quả mong đợi,Pass
+V2-017-BB-05,Phân hoạch,value = cleaned_data[name]: P4; field có trong self.fields: P2,hierarkey_fields có 'y' không nằm trong form.fields,cleaned_data={'y':None},self.fields.get('y') là None nên không vào nhánh FileField; value None -> del settings['y'] (về mặc định),Đúng như kết quả mong đợi,Pass
+V2-017-BB-06,Phân hoạch,value = cleaned_data[name]: P5,settings.x='abc',cleaned_data={'x':'xyz'},"settings.set('x','xyz')",Đúng như kết quả mong đợi,Pass
+V2-017-BB-07,Phân hoạch,value = cleaned_data[name]: P6,settings.x='abc',cleaned_data={'x':'abc'},không gọi settings.set,Đúng như kết quả mong đợi,Pass
+V2-017-BB-08,Phân hoạch,default_storage.delete: P2,event.settings.logo='old.png' tồn tại; default_storage.delete raise OSError,UploadedFile mới,logger.exception('Deleting file %s failed.') ; vẫn lưu file mới,Đúng như kết quả mong đợi,Pass

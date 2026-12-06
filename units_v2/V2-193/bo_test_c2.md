@@ -3,17 +3,18 @@
 - Source File: `src/pretalx/submission/domain/queries/submission.py` (dòng 81–88)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_193_search_speakers.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 8`, `E = 9`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-193-WB-01 | `START → 1 → 3 → 4 → 5 → 4 → 6 → EXIT` | L83→L85 (Sai); L86→L87 (lặp); L86→L88 (thoát vòng lặp) |
-| P2 | V2-193-WB-02 | `START → 1 → 2 → 4 → 5 → 4 → 6 → EXIT` | L83→L84 (Đúng); L86→L87 (lặp); L86→L88 (thoát vòng lặp) |
+| P1 | V2-193-WB-01 | `START → 1 → 2 → 3 → 4 → 5 → 4 → 6 → EXIT` | L83→L84 (Đúng); L86→L87 (lặp); L86→L88 (thoát vòng lặp) |
+| P2 | V2-193-WB-02 | `START → 1 → 3 → 4 → 5 → 4 → 6 → EXIT` | L83→L85 (Sai); L86→L87 (lặp); L86→L88 (thoát vòng lặp) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-193-WB-01 | P1 | `test_search_speakers_include_email_false_branch` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_193_search_speakers.py` | L83→L85 (Sai); L86→L87 (lặp); L86→L88 (thoát vòng lặp) | Pass |
-| V2-193-WB-02 | P2 | `test_search_speakers_include_email_true_branch` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_193_search_speakers.py` | L83→L84 (Đúng); L86→L87 (lặp); L86→L88 (thoát vòng lặp) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-193-WB-01 | P1 | `test_search_speakers_include_email_true_branch` | qs = _StubQuerySet(); res = search_speakers(qs, 'ada', prefix='speakers__', include_email=True) | assert res is qs.result; assert qs.aliases == {'search_speaker_name': 'N:speakers__', 'search_speaker_email': 'E:speakers__'}; assert qs.filter_arg == Q(search_speaker_name__icontains='ada') \| Q(search_speaker_email__ic… | L83→L84 (Đúng); L86→L87 (lặp); L86→L88 (thoát vòng lặp) | Pass |
+| V2-193-WB-02 | P2 | `test_search_speakers_include_email_false_branch` | qs = _StubQuerySet(); initial = Q(title__icontains='ada'); res = search_speakers(qs, 'ada', include_email=False, or_q=initial) | assert res is qs.result; assert qs.aliases == {'search_speaker_name': 'N:'}; assert qs.filter_arg == Q(title__icontains='ada') \| Q(search_speaker_name__icontains='ada') | L83→L85 (Sai); L86→L87 (lặp); L86→L88 (thoát vòng lặp) | Pass |

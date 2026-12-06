@@ -1,5 +1,5 @@
-### U112 `AnswerSerializer.validate`
-`api/serializers/question.py:274-297` · phương thức (validator) · CC 9
+### V2-101 `AnswerSerializer.validate`
+`api/serializers/question.py:274-297` · phương thức (validator) · V(G) 4
 
 **Input**
 

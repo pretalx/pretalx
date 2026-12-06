@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-370-WB-01,V2-370,User.clean,test_V2_370_User_clean.py,test_V2_370_C2_branch_L173_false_email_falsy,L173→L175 (Sai),START → 1 → 3 → EXIT,Pass
-V2-370-WB-02,V2-370,User.clean,test_V2_370_User_clean.py,test_V2_370_C2_branch_L173_true_email_truthy,L173→L174 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-370-WB-01,V2-370,User.clean,test_V2_370_User_clean.py,test_V2_370_C2_branch_L173_false_email_falsy,START → 1 → 3 → EXIT,"super_clean = MagicMock(); validate_mock = MagicMock(); u = _make_user('', adding=True) (+1 thiết lập)","super_clean.assert_called_once_with(); assert u.email == ''; validate_mock.assert_called_once_with('', exclude_user=None)",L173→L175 (Sai),Pass
+V2-370-WB-02,V2-370,User.clean,test_V2_370_User_clean.py,test_V2_370_C2_branch_L173_true_email_truthy,START → 1 → 2 → 3 → EXIT,"super_clean = MagicMock(); validate_mock = MagicMock(); u = _make_user(' USER@EXAMPLE.COM ', adding=False) (+1 thiết lập)","super_clean.assert_called_once_with(); assert u.email == 'user@example.com'; validate_mock.assert_called_once_with('user@example.com', exclude_user=u)",L173→L174 (Đúng),Pass

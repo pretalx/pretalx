@@ -1,5 +1,5 @@
 ### V2-352 `SubmissionSpeakers.post`
-`orga/views/submission.py:475-478` · phương thức · CC 2
+`orga/views/submission.py:475-478` · phương thức · V(G) 2
 
 **Input**
 

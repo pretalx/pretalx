@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-093 `guess_schedule_version`
-`schedule/domain/release.py:26-40` · hàm · CC 5
+`schedule/domain/release.py:26-40` · hàm · V(G) 5
 
 **Input**
 

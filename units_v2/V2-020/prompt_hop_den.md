@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_020_FormLoggingMixin_form_valid.py`
 
 ```markdown
-### U062 `FormLoggingMixin.form_valid`
-`common/views/generic.py:134-168` · phương thức · CC 13
+### V2-020 `FormLoggingMixin.form_valid`
+`common/views/generic.py:134-168` · phương thức · V(G) 8
 
 **Input**
 

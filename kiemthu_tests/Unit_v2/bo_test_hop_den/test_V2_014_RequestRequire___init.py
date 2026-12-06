@@ -8,19 +8,23 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 """
 
 from functools import partial
-import pytest
+from types import SimpleNamespace
+
 from django import forms
+
 from pretalx.cfp.forms import CfPFormMixin, RequestRequire
-from pretalx.common.templatetags.rich_text import rich_text
-from tests.factories import EventFactory
+
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
+
 
 class _CfpForm(CfPFormMixin, forms.Form):
     title = forms.CharField(label="Orig", help_text="OrigHelp")
 
+
 class _NoTitleForm(CfPFormMixin, forms.Form):
     abstract = forms.CharField()
+
 
 def _make_rr_form(event, with_tags=True, tags_help="", extra_keys=()):
     class _RRForm(RequestRequire, forms.Form):
@@ -39,26 +43,29 @@ def _make_rr_form(event, with_tags=True, tags_help="", extra_keys=()):
 
     return _RRForm()
 
-def _cfp(event, abstract=None, tags=None, count_in="chars", **extra):
-    fields = event.cfp.fields
+
+def _cfp(abstract=None, tags=(None, None), count_in="chars", **extra):
+    fields = {}
     if abstract is not None:
         fields["abstract"] = abstract
-    if tags is not None:
-        fields["tags"] = {"visibility": "optional", "min": tags[0], "max": tags[1]}
     fields.update(extra)
-    event.cfp.settings["count_length_in"] = count_in
-    event.cfp.save()
-    return event
+    return SimpleNamespace(
+        cfp=SimpleNamespace(
+            settings={"count_length_in": count_in},
+            fields=fields,
+            tag_limits=tags,
+        )
+    )
+
 
 def _has_partial(field, func_name):
     return any(
         isinstance(v, partial) and v.func.__name__ == func_name for v in field.validators
     )
 
-@pytest.mark.django_db
-def test_U061_BB_01():
+
+def test_V2_014_BB_01():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": 10, "max_length": 100},
         tags=(1, 3),
     )
@@ -75,10 +82,9 @@ def test_U061_BB_01():
     assert tags.help_text.endswith("Please select between 1 and 3 tags.")
     assert tags.help_text == tags.help_text.strip()
 
-@pytest.mark.django_db
-def test_U061_BB_02():
+
+def test_V2_014_BB_02():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "optional", "min_length": 5, "max_length": None},
         tags=(None, None),
         count_in="words",
@@ -94,10 +100,9 @@ def test_U061_BB_02():
     assert tags.help_text == "Pick tags"
     assert not _has_partial(tags, "validate_tag_count")
 
-@pytest.mark.django_db
-def test_U061_BB_03():
+
+def test_V2_014_BB_03():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": None, "max_length": 50},
         tags=(None, None),
     )
@@ -110,10 +115,9 @@ def test_U061_BB_03():
     assert not _has_partial(tags, "validate_tag_count")
     assert tags.help_text == ""
 
-@pytest.mark.django_db
-def test_U061_BB_04():
+
+def test_V2_014_BB_04():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "optional", "min_length": None, "max_length": None},
     )
     form = _make_rr_form(event, with_tags=False)
@@ -123,25 +127,25 @@ def test_U061_BB_04():
     assert f.help_text == ""
     assert "tags" not in form.fields
 
-@pytest.mark.django_db
-def test_U061_BB_05():
-    event = _cfp(EventFactory(), abstract={"visibility": "do_not_ask"})
+
+def test_V2_014_BB_05():
+    event = _cfp(abstract={"visibility": "do_not_ask"})
     form = _make_rr_form(event)
     assert "abstract" not in form.fields
 
-@pytest.mark.django_db
-def test_U061_BB_06():
-    event = _cfp(EventFactory(), notes={"visibility": "required"})
+
+def test_V2_014_BB_06():
+    event = _cfp(notes={"visibility": "required"})
     form = _make_rr_form(event, extra_keys=("notes",))
     assert "notes" not in form.fields
     assert "abstract" in form.fields
 
+
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
-def test_U061_BB_07():
+
+def test_V2_014_BB_07():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": 0, "max_length": 0},
     )
     form = _make_rr_form(event)
@@ -149,10 +153,9 @@ def test_U061_BB_07():
     assert not any(k.startswith("data-") for k in f.widget.attrs)
     assert not _has_partial(f, "validate_field_length")
 
-@pytest.mark.django_db
-def test_U061_BB_08():
+
+def test_V2_014_BB_08():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": 1, "max_length": None},
     )
     form = _make_rr_form(event)
@@ -161,10 +164,9 @@ def test_U061_BB_08():
     assert f.widget.attrs["data-count-in"] == "chars"
     assert "Please write at least 1 characters." in f.help_text
 
-@pytest.mark.django_db
-def test_U061_BB_09():
+
+def test_V2_014_BB_09():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": None, "max_length": 1},
     )
     form = _make_rr_form(event)
@@ -174,10 +176,9 @@ def test_U061_BB_09():
     assert f.widget.attrs["data-count-in"] == "chars"
     assert "Please write at most 1 characters." in f.help_text
 
-@pytest.mark.django_db
-def test_U061_BB_10():
+
+def test_V2_014_BB_10():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": 10, "max_length": 100},
         tags=(0, 0),
     )
@@ -186,10 +187,9 @@ def test_U061_BB_10():
     assert not _has_partial(tags, "validate_tag_count")
     assert tags.help_text == "Pick tags"
 
-@pytest.mark.django_db
-def test_U061_BB_11():
+
+def test_V2_014_BB_11():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": 10, "max_length": 100},
         tags=(1, None),
     )
@@ -198,10 +198,9 @@ def test_U061_BB_11():
     assert _has_partial(tags, "validate_tag_count")
     assert "Please select at least 1 tags." in tags.help_text
 
-@pytest.mark.django_db
-def test_U061_BB_12():
+
+def test_V2_014_BB_12():
     event = _cfp(
-        EventFactory(),
         abstract={"visibility": "required", "min_length": 10, "max_length": 100},
         tags=(None, 1),
     )

@@ -1,5 +1,5 @@
 ### V2-138 `BaseCfPStep.get_prev_applicable`
-`cfp/flow/base.py:65-70` · phương thức · CC 3
+`cfp/flow/base.py:65-70` · phương thức · V(G) 3
 
 **Input**
 

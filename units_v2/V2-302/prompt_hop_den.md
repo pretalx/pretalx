@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_302_deliver_payload.py`
 
 ```markdown
-### U354 `deliver_payload`
-`mail/domain/smtp.py:202-238` · hàm · CC 2
+### V2-302 `deliver_payload`
+`mail/domain/smtp.py:202-238` · hàm · V(G) 2
 
 **Input**
 

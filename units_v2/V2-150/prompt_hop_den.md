@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-150 `default_activitylog_display`
-`common/log.py:474-484` · hàm (`@receiver(activitylog_display)`) · CC 3
+`common/log.py:474-484` · hàm (`@receiver(activitylog_display)`) · V(G) 3
 
 **Input**
 

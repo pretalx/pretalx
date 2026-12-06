@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-077 `PretalxTable.__init__`
-`common/tables/table.py:133-161` · hàm khởi tạo (`__init__`) · CC 5
+`common/tables/table.py:133-161` · hàm khởi tạo (`__init__`) · V(G) 5
 
 **Input**
 

@@ -51,16 +51,16 @@ def _make_form(json_fields=None, hierarkey_fields=None):
         attrs["hierarkey_fields"] = hierarkey_fields
     return type("DynForm", (), {"Meta": type("Meta", (), attrs)})
 
-@pytest.mark.parametrize('forms, expected', [([_make_form({'a': 'p'}, ('b',))], ['p.a', 'settings.b']), ([_make_form()], [])], ids=['U231-BB-01', 'U231-BB-02'])
+@pytest.mark.parametrize('forms, expected', [([_make_form({'a': 'p'}, ('b',))], ['p.a', 'settings.b']), ([_make_form()], [])], ids=['V2-246-BB-01', 'V2-246-BB-02'])
 def test_settings_keys(forms, expected):
     assert settings_keys(*forms) == expected
 
-def test_U231_BB_03():
+def test_V2_246_BB_03():
     with pytest.raises(AttributeError):
         settings_keys(object)
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('forms, expected', [([], []), ([_make_form({'heading_font': 'display_settings'})], ['display_settings.heading_font']), ([_make_form({'a': 'p'}, ('b',)), _make_form(hierarkey_fields=('c',))], ['p.a', 'settings.b', 'settings.c'])], ids=['U231-BB-04', 'U231-BB-05', 'U231-BB-06'])
+@pytest.mark.parametrize('forms, expected', [([], []), ([_make_form({'heading_font': 'display_settings'})], ['display_settings.heading_font']), ([_make_form({'a': 'p'}, ('b',)), _make_form(hierarkey_fields=('c',))], ['p.a', 'settings.b', 'settings.c'])], ids=['V2-246-BB-04', 'V2-246-BB-05', 'V2-246-BB-06'])
 def test_settings_keys_bva(forms, expected):
     assert settings_keys(*forms) == expected

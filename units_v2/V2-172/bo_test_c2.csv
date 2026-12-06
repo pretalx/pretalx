@@ -1,4 +1,5 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-172-WB-01,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_broker_exceptions,L124→L127 (Sai); L130→L133 (Sai),START → 1 → 3 → 4 → 6 → EXIT,Pass
-V2-172-WB-02,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_empty_recipients,L124→L127 (Sai); L130→L131 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
-V2-172-WB-03,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_persisted_mail,L124→L125 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-172-WB-01,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_persisted_mail,START → 1 → 2 → EXIT,send_domain.send_transient(_make_mail(adding=False)),Ném ngoại lệ (pytest.raises(RuntimeError)),L124→L125 (Đúng),Pass
+V2-172-WB-02,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_empty_recipients,START → 1 → 3 → 4 → EXIT,"_stub_all(monkeypatch, lambda **kw: None, recipients=()); send_domain.send_transient(_make_mail(adding=True, to=''))",Ném ngoại lệ (pytest.raises(ValueError)),L124→L127 (Sai); L130→L131 (Đúng),Pass
+V2-172-WB-03,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_success_paths,START → 1 → 3 → 5 → 7 → EXIT,"calls = []; _stub_all(monkeypatch, lambda **kw: calls.append(kw)); m1 = _make_mail(event=SimpleNamespace(pk=5)) (+3 thiết lập)",assert calls[0]['kwargs']['event_id'] == 5; assert m1.state == QueuedMailStates.SENT; assert calls[1]['kwargs']['event_id'] is None (+1 assert),L124→L127 (Sai); L130→L133 (Sai),Pass
+V2-172-WB-04,V2-172,send_transient,test_V2_172_send_transient.py,test_c2_branch_broker_exceptions,START → 1 → 3 → 5 → 6 → EXIT,"logged = []; _stub_all(monkeypatch, raise_os); m1 = _make_mail() (+4 thiết lập)",assert m1.sent is None; assert m2.sent is None; assert len(logged) == 2,L124→L127 (Sai); L130→L133 (Sai),Pass

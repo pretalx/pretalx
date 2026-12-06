@@ -1,5 +1,5 @@
-### U144 `TalkUpdate.patch`
-`orga/views/schedule.py:385-415` · phương thức · CC 8
+### V2-089 `TalkUpdate.patch`
+`orga/views/schedule.py:385-415` · phương thức · V(G) 5
 
 **Input**
 

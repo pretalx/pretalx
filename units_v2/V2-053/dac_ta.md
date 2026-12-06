@@ -1,5 +1,5 @@
-### U104 `Command.handle` (lệnh `init`)
-`common/management/commands/init.py:55-128` · phương thức · CC 10
+### V2-053 `Command.handle` (lệnh `init`)
+`common/management/commands/init.py:55-128` · phương thức · V(G) 6
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-207 `FeedbackView.form_valid`
-`agenda/views/talk.py:296-302` · phương thức · CC 2
+`agenda/views/talk.py:296-302` · phương thức · V(G) 2
 
 **Input**
 

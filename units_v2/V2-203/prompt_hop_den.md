@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-203 `ScheduleMixin.dispatch`
-`agenda/views/schedule.py:79-91` · phương thức · CC 2
+`agenda/views/schedule.py:79-91` · phương thức · V(G) 2
 
 **Input**
 

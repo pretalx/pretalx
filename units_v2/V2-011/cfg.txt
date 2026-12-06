@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 25, E = 34, V(G) = 11)
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 26, E = 37, V(G) = 13)
 
 START → 1
 1   L528–529: answer = table.get_answer_for_question(recor… … if not answer:   đúng → 2   sai → 3
@@ -11,19 +11,20 @@ START → 1
 8   L537: if not answer.answer_file:   sai → 10   đúng → 9
 9   L538: return None   → EXIT
 10  L539: return get_base_url(table.event) + answer.answer_file.url   → EXIT
-11  L540: if variant in ("date", "datetime"):   đúng → 12   sai → 18
-12  L541–545: try: … if variant == "date":   đúng → 14   sai → 15
+11  L540: if variant in ("date", "datetime"):   đúng → 12   sai → 19
+12  L541–542: try: … value = dt.datetime.fromisoformat(str(answer…   ngoại lệ → 13   nhánh → 14
 13  L543–544: except ValueError: … return answer.answer_string or None   → EXIT
-14  L546: return value.date()   → EXIT
-15  L547: if dj_timezone.is_naive(value):   đúng → 16   sai → 17
-16  L548: value = value.replace(tzinfo=table.event.tz)   → 17
-17  L549: return value   → EXIT
-18  L550: if variant == "number":   đúng → 19   sai → 23
-19  L551–552: try: … number = Decimal(answer.answer)   → 21
-20  L553–554: except InvalidOperation: … number = None   → 21
-21  L555: if number is not None and number.is_finite() and math.isfinite(number):   đúng → 22   sai → 23
-22  L556: return number   → EXIT
-23  L557: return answer.answer_string or None   → EXIT
+14  L545: if variant == "date":   đúng → 15   sai → 16
+15  L546: return value.date()   → EXIT
+16  L547: if dj_timezone.is_naive(value):   đúng → 17   sai → 18
+17  L548: value = value.replace(tzinfo=table.event.tz)   → 18
+18  L549: return value   → EXIT
+19  L550: if variant == "number":   đúng → 20   sai → 24
+20  L551–552: try: … number = Decimal(answer.answer)   ngoại lệ → 21   nhánh → 22
+21  L553–554: except InvalidOperation: … number = None   → 22
+22  L555: if number is not None and number.is_finite() and math.isfinite(number):   đúng → 23   sai → 24
+23  L556: return number   → EXIT
+24  L557: return answer.answer_string or None   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L529→L530 (Đúng)

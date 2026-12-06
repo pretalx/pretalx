@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-359 `submitters_for_event`
-`person/domain/queries/profile.py:81-99` · hàm · CC 2
+`person/domain/queries/profile.py:81-99` · hàm · V(G) 2
 
 **Input**
 

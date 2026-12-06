@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-276-WB-01,V2-276,CRUDView.reverse,test_V2_276_CRUDView_reverse.py,test_c2_branch_L496_L497_with_namespace,L496→L497 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-276-WB-02,V2-276,CRUDView.reverse,test_V2_276_CRUDView_reverse.py,test_c2_branch_L496_L498_without_namespace,L496→L498 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-276-WB-01,V2-276,CRUDView.reverse,test_V2_276_CRUDView_reverse.py,test_c2_branch_L496_L497_with_namespace,START → 1 → 2 → 3 → EXIT,"calls = []; obj = SimpleNamespace(pk=3); view = SimpleNamespace(url_name='item', namespace='orga', get_reverse_kwargs=MagicMock(re…","assert CRUDView.reverse(view, 'edit', instance=obj) == '/ns/url'; assert calls == [('orga:item.edit', {'pk': 3})]; view.get_reverse_kwargs.assert_called_once_with('edit', obj)",L496→L497 (Đúng),Pass
+V2-276-WB-02,V2-276,CRUDView.reverse,test_V2_276_CRUDView_reverse.py,test_c2_branch_L496_L498_without_namespace,START → 1 → 3 → EXIT,"calls = []; view = SimpleNamespace(url_name='item', namespace=None, get_reverse_kwargs=MagicMock(retu…","assert CRUDView.reverse(view, 'list') == '/plain/url'; assert calls == [('item.list', {})]; view.get_reverse_kwargs.assert_called_once_with('list', None)",L496→L498 (Sai),Pass

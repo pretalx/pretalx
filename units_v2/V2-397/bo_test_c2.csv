@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-397-WB-01,V2-397,is_speaker,test_V2_397_is_speaker.py,test_V2_397_C2_L69_false_checks_speakers_loop,L69→L71 (Sai),START → 1 → 3 → EXIT,Pass
-V2-397-WB-02,V2-397,is_speaker,test_V2_397_is_speaker.py,test_V2_397_C2_L69_true_guard_returns_false,L69→L70 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-397-WB-01,V2-397,is_speaker,test_V2_397_is_speaker.py,test_V2_397_C2_L69_true_guard_returns_false,START → 1 → 2 → EXIT,"user = SimpleNamespace(pk=1, is_anonymous=False); anon = SimpleNamespace(pk=None, is_anonymous=True)","assert is_speaker(user, None) is False; assert is_speaker(user, SimpleNamespace(submission=None)) is False; assert is_speaker(user, _make_submission(adding=True, speaker_user_ids=[1])) is False (+1 assert)",L69→L70 (Đúng),Pass
+V2-397-WB-02,V2-397,is_speaker,test_V2_397_is_speaker.py,test_V2_397_C2_L69_false_checks_speakers_loop,START → 1 → 3 → EXIT,"user = SimpleNamespace(pk=5, is_anonymous=False)","assert is_speaker(user, _make_submission(speaker_user_ids=[])) is False; assert is_speaker(user, _make_submission(speaker_user_ids=[5])) is True; assert is_speaker(user, _make_submission(speaker_user_ids=[3, 5])) is Tru…",L69→L71 (Sai),Pass

@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-261-WB-01,V2-261,BooleanFilter.selected_values,test_V2_261_BooleanFilter_selected_values.py,test_V2_261_c2_value_is_none,L396→L397 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-261-WB-02,V2-261,BooleanFilter.selected_values,test_V2_261_BooleanFilter_selected_values.py,test_V2_261_c2_value_not_none_true_and_false,L396→L398 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-261-WB-01,V2-261,BooleanFilter.selected_values,test_V2_261_BooleanFilter_selected_values.py,test_V2_261_c2_value_is_none,START → 1 → 2 → EXIT,Gọi `test_V2_261_c2_value_is_none`,"assert BooleanFilter.selected_values(SimpleNamespace(), None) == [EMPTY_VALUE]",L396→L397 (Đúng),Pass
+V2-261-WB-02,V2-261,BooleanFilter.selected_values,test_V2_261_BooleanFilter_selected_values.py,test_V2_261_c2_value_not_none_true_and_false,START → 1 → 3 → EXIT,fake = SimpleNamespace(),"assert BooleanFilter.selected_values(fake, True) == ['true']; assert BooleanFilter.selected_values(fake, False) == ['false']",L396→L398 (Sai),Pass

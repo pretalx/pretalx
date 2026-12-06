@@ -1,5 +1,5 @@
 ### V2-186 `SpeakerInviteForm.clean`
-`person/interfaces/forms/profile.py:233-244` · phương thức · CC 3
+`person/interfaces/forms/profile.py:233-244` · phương thức · V(G) 3
 
 **Input**
 

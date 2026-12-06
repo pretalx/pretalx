@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_226_RequestRequire_get_help_text.py`
 
 ```markdown
-### U182 `RequestRequire.get_help_text`
-`cfp/forms.py:160-181` · phương thức tĩnh · CC 6
+### V2-226 `RequestRequire.get_help_text`
+`cfp/forms.py:160-181` · phương thức tĩnh · V(G) 2
 
 **Input**
 

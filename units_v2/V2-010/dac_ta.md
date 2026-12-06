@@ -1,5 +1,5 @@
-### U032 `LogMixin.log_action`
-`common/models/mixins.py:71-120` · phương thức · CC 17
+### V2-010 `LogMixin.log_action`
+`common/models/mixins.py:71-120` · phương thức · V(G) 11
 
 **Input**
 

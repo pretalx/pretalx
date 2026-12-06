@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_108_datetimerange.py`
 
 ```markdown
-### U158 `datetimerange`
-`common/templatetags/datetimerange.py:48-74` · hàm (filter template) · CC 7
+### V2-108 `datetimerange`
+`common/templatetags/datetimerange.py:48-74` · hàm (filter template) · V(G) 4
 
 **Input**
 

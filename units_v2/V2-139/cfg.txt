@@ -1,9 +1,9 @@
-Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 10, V(G) = 3)
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 11, V(G) = 4)
 
 START → 1
 1   L242–244: saved_files = self.cfp_session["files"].get(… … dropped = []   → 2
 2   L245: for field, field_dict in saved_files.items():   lặp → 3   thoát vòng lặp → 5
-3   L246–249: file_data = field_dict.copy() … files[field] = UploadedFile(   → 2
+3   L246–249: file_data = field_dict.copy() … files[field] = UploadedFile(   nhánh → 2   ngoại lệ → 4
 4   L252–256: except FileNotFoundError: … dropped.append(field)   → 2
 5   L257: if dropped:   đúng → 6   sai → 7
 6   L258–259: remaining = {k: v for k, v in saved_files.it… … self.cfp_session["files"][self.identifier] =…   → 7

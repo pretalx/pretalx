@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-375 `Room.clean`
-`schedule/models/room.py:122-125` · phương thức · CC 2
+`schedule/models/room.py:122-125` · phương thức · V(G) 2
 
 **Input**
 

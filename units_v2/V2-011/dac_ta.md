@@ -1,5 +1,5 @@
-### U027 `QuestionColumn.value`
-`common/tables/columns.py:527-557` · phương thức · CC 18
+### V2-011 `QuestionColumn.value`
+`common/tables/columns.py:527-557` · phương thức · V(G) 11
 
 **Input**
 

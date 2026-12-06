@@ -28,8 +28,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U371-BB-01` | Phân hoạch | self.action: P1; state của submission dùng access code: P1 | access code AC dùng bởi S1, S3 (submitted) | GET chi tiết AC (action update, vì detail_is_update=True) | context['submissions'] chứa S1 và S3 | Đúng như kết quả mong đợi | **Pass** |
-| `U371-BB-02` | Phân hoạch | state của submission dùng access code: P2 | AC chỉ dùng bởi S2 (draft); action update | GET trang sửa AC | context['submissions'] có mặt nhưng không chứa S2 (rỗng) | Đúng như kết quả mong đợi | **Pass** |
-| `U371-BB-03` | Phân hoạch | self.action: P2 | action list | GET danh sách access code | 'submissions' không có trong context | Đúng như kết quả mong đợi | **Pass** |
-| `U371-BB-04` | Biên | số submission: 0 | AC chưa được dùng | GET chi tiết AC (action update) | context['submissions'] rỗng | Đúng như kết quả mong đợi | **Pass** |
-| `U371-BB-05` | Cận biên | số submission: 1 | AC dùng bởi đúng S1 (submitted) | GET chi tiết AC (action update) | context['submissions'] chỉ chứa S1 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-330-BB-01` | Phân hoạch | self.action: P1; state của submission dùng access code: P1 | access code AC dùng bởi S1, S3 (submitted) | GET chi tiết AC (action update, vì detail_is_update=True) | context['submissions'] chứa S1 và S3 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-330-BB-02` | Phân hoạch | state của submission dùng access code: P2 | AC chỉ dùng bởi S2 (draft); action update | GET trang sửa AC | context['submissions'] có mặt nhưng không chứa S2 (rỗng) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-330-BB-03` | Phân hoạch | self.action: P2 | action list | GET danh sách access code | 'submissions' không có trong context | Đúng như kết quả mong đợi | **Pass** |
+| `V2-330-BB-04` | Biên | số submission: 0 | AC chưa được dùng | GET chi tiết AC (action update) | context['submissions'] rỗng | Đúng như kết quả mong đợi | **Pass** |
+| `V2-330-BB-05` | Cận biên | số submission: 1 | AC dùng bởi đúng S1 (submitted) | GET chi tiết AC (action update) | context['submissions'] chỉ chứa S1 | Đúng như kết quả mong đợi | **Pass** |

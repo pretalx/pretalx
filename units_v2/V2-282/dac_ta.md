@@ -1,5 +1,5 @@
 ### V2-282 `has_event_access_perm`
-`common/views/mixins.py:153-157` · hàm · CC 2
+`common/views/mixins.py:153-157` · hàm · V(G) 2
 
 **Input**
 

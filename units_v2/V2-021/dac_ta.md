@@ -1,5 +1,5 @@
-### U140 `post_create_event`
-`event/domain/event.py:53-84` · hàm · CC 8
+### V2-021 `post_create_event`
+`event/domain/event.py:53-84` · hàm · V(G) 8
 
 **Input**
 

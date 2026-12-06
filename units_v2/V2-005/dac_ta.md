@@ -1,5 +1,5 @@
-### U045 `activitylog_object_parts`
-`common/log.py:504-560` · hàm · CC 15
+### V2-005 `activitylog_object_parts`
+`common/log.py:504-560` · hàm · V(G) 14
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U116 `settings_snapshot`
-`common/log.py:152-174` · hàm · CC 9
+### V2-074 `settings_snapshot`
+`common/log.py:152-174` · hàm · V(G) 5
 
 **Input**
 

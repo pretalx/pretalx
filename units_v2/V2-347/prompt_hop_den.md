@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-347 `ReviewSubmissionDelete.action_object_name`
-`orga/views/review.py:756-759` · phương thức · CC 2
+`orga/views/review.py:756-759` · phương thức · V(G) 2
 
 **Input**
 

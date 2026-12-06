@@ -28,7 +28,7 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U165_BB_06",
+        "test": "test_V2_114_BB_06",
         "detail": "AssertionError: assert 'onf.example.org' == 'conf.example.org'\n  \n  - conf.example.org\n  ? -\n  + onf.example.org"
       }
     ]

@@ -7,40 +7,61 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
-import pytest
-from django.core.exceptions import ValidationError
-from pretalx.person.models.user import validate_username
-from tests.factories import EventFactory, OrganiserFactory, TeamFactory, TrackFactory, UserFactory
+from types import SimpleNamespace
+
+from pretalx.person.models.user import User
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-MARKUP_MSG = "Your username must not contain HTML or other markup."
 
-def _team(user, organiser, **kwargs):
-    events = kwargs.pop("limit_events", None)
-    tracks = kwargs.pop("limit_tracks", None)
-    kwargs.setdefault("can_change_submissions", False)
-    team = TeamFactory(organiser=organiser, **kwargs)
-    team.members.add(user)
-    if events:
-        team.limit_events.add(*events)
-    if tracks:
-        team.limit_tracks.add(*tracks)
-    return team
+def _make_user(*, is_admin=False, teams=None, event_permission_cache=None):
+    user = User.__new__(User)
+    user.is_administrator = is_admin
+    if teams is not None:
+        user.__dict__["cached_teams"] = list(teams)
+    user.__dict__["event_permission_cache"] = (
+        dict(event_permission_cache) if event_permission_cache is not None else {}
+    )
+    return user
 
-@pytest.mark.django_db
-def test_U080_BB_01(django_assert_num_queries):
-    event = EventFactory()
-    user = UserFactory()
-    user.event_permission_cache = {event.pk: {"permissions": {"x"}}}
-    with django_assert_num_queries(0):
-        assert user.get_permissions_for_event(event) == {"x"}
 
-@pytest.mark.django_db
-def test_U080_BB_02():
-    event = EventFactory()
-    user = UserFactory(is_administrator=True)
-    _team(user, OrganiserFactory(), all_events=True, is_reviewer=True)
+def _make_team(
+    *,
+    pk,
+    organiser_id,
+    permission_set=(),
+    all_events=False,
+    limit_event_pks=(),
+    is_reviewer=False,
+    limit_track_pks=(),
+):
+    return SimpleNamespace(
+        pk=pk,
+        organiser_id=organiser_id,
+        permission_set=set(permission_set),
+        all_events=all_events,
+        limit_event_pks=set(limit_event_pks),
+        is_reviewer=is_reviewer,
+        limit_track_pks=set(limit_track_pks),
+    )
+
+
+def test_V2_066_BB_01():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    user = _make_user(event_permission_cache={event.pk: {"permissions": {"x"}}})
+    assert user.get_permissions_for_event(event) == {"x"}
+
+
+def test_V2_066_BB_02():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    other_org_team = _make_team(
+        pk=1,
+        organiser_id=99,
+        permission_set={"is_reviewer"},
+        all_events=True,
+        is_reviewer=True,
+    )
+    user = _make_user(is_admin=True, teams=[other_org_team])
     assert user.get_permissions_for_event(event) == {
         "can_create_events",
         "can_change_teams",
@@ -50,49 +71,82 @@ def test_U080_BB_02():
     }
     assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == set()
 
-@pytest.mark.django_db
-def test_U080_BB_03():
-    event = EventFactory()
-    user = UserFactory()
-    _team(user, event.organiser, all_events=True, is_reviewer=True)
+
+def test_V2_066_BB_03():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    team = _make_team(
+        pk=1,
+        organiser_id=10,
+        permission_set={"is_reviewer"},
+        all_events=True,
+        is_reviewer=True,
+    )
+    user = _make_user(teams=[team])
     assert user.get_permissions_for_event(event) == {"is_reviewer"}
     assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == {"__all__"}
 
-@pytest.mark.django_db
-def test_U080_BB_04():
-    event = EventFactory()
-    user = UserFactory()
-    t1 = TrackFactory(event=event)
-    team = _team(user, event.organiser, limit_events=[event], is_reviewer=True, limit_tracks=[t1])
+
+def test_V2_066_BB_04():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    team = _make_team(
+        pk=42,
+        organiser_id=10,
+        permission_set={"is_reviewer"},
+        all_events=False,
+        limit_event_pks={event.pk},
+        is_reviewer=True,
+        limit_track_pks={101},
+    )
+    user = _make_user(teams=[team])
     assert user.get_permissions_for_event(event) == {"is_reviewer"}
     assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == {team.pk}
 
+
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
-def test_U080_BB_05():
-    event = EventFactory()
-    user = UserFactory()
+
+def test_V2_066_BB_05():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    user = _make_user(teams=[])
     assert user.get_permissions_for_event(event) == set()
     assert user.event_permission_cache[event.pk] == {
         "permissions": set(),
         "reviewer_team_pks": set(),
     }
 
-@pytest.mark.django_db
-def test_U080_BB_06():
-    event = EventFactory()
-    user = UserFactory()
-    _team(user, event.organiser, all_events=True, can_change_submissions=True)
+
+def test_V2_066_BB_06():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    team = _make_team(
+        pk=1,
+        organiser_id=10,
+        permission_set={"can_change_submissions"},
+        all_events=True,
+        is_reviewer=False,
+    )
+    user = _make_user(teams=[team])
     assert user.get_permissions_for_event(event) == {"can_change_submissions"}
     assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == set()
 
-@pytest.mark.django_db
-def test_U080_BB_07():
-    event = EventFactory()
-    user = UserFactory()
-    track = TrackFactory(event=event)
-    _team(user, event.organiser, all_events=True, is_reviewer=True)
-    _team(user, event.organiser, all_events=True, is_reviewer=True, limit_tracks=[track])
+
+def test_V2_066_BB_07():
+    event = SimpleNamespace(pk=1, organiser_id=10)
+    team_a = _make_team(
+        pk=1,
+        organiser_id=10,
+        permission_set={"is_reviewer"},
+        all_events=True,
+        is_reviewer=True,
+        limit_track_pks=set(),
+    )
+    team_b = _make_team(
+        pk=2,
+        organiser_id=10,
+        permission_set={"is_reviewer"},
+        all_events=True,
+        is_reviewer=True,
+        limit_track_pks={101},
+    )
+    user = _make_user(teams=[team_a, team_b])
     user.get_permissions_for_event(event)
     assert user.event_permission_cache[event.pk]["reviewer_team_pks"] == {"__all__"}

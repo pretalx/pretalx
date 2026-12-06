@@ -1,5 +1,5 @@
 ### V2-082 `MailTemplateForm.grouped_placeholders`
-`mail/interfaces/forms/template.py:35-49` · thuộc tính (`@cached_property`) · CC 5
+`mail/interfaces/forms/template.py:35-49` · thuộc tính (`@cached_property`) · V(G) 5
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-308 `ReviewerForProposalForm.__init__`
-`orga/forms/review.py:82-96` · hàm khởi tạo (`__init__`) · CC 2
+`orga/forms/review.py:82-96` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

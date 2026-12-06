@@ -22,8 +22,8 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U206-BB-01` | Phân hoạch | instance: P1 | - | ActivityLog.content_object (truy cập qua class) | Trả về chính descriptor (hành vi của GenericForeignKeyDescriptor) | Đúng như kết quả mong đợi | **Pass** |
-| `U206-BB-02` | Phân hoạch | content type của instance: P1; instance._state.fetch_mode: P1 | log trỏ Submission tồn tại; fetch_mode mặc định | log.content_object | Trả về đối tượng Submission | Đúng như kết quả mong đợi | **Pass** |
-| `U206-BB-03` | Phân hoạch | content type của instance: P2; instance._state.fetch_mode: P1 | log.content_type_id=None | log.content_object | Trả về None qua super() (không ném lỗi) | Đúng như kết quả mong đợi | **Pass** |
-| `U206-BB-04` | Phân hoạch | content type của instance: P1; instance._state.fetch_mode: P2 | log._state.fetch_mode=FETCH_RAISE, trỏ Submission tồn tại | log.content_object | Trả về Submission (không ném FieldFetchBlocked); sau đó fetch_mode khôi phục FETCH_RAISE | Đúng như kết quả mong đợi | **Pass** |
-| `U206-BB-05` | Phân hoạch | content type của instance: P3 | ActivityLog có content_type trỏ ContentType của plugin đã gỡ | log.content_object | Trả về None; cache của field đặt None; không ném exception | Đúng như kết quả mong đợi | **Pass** |
+| `V2-152-BB-01` | Phân hoạch | instance: P1 | - | ActivityLog.content_object (truy cập qua class) | Trả về chính descriptor (hành vi của GenericForeignKeyDescriptor) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-152-BB-02` | Phân hoạch | content type của instance: P1; instance._state.fetch_mode: P1 | log trỏ Submission tồn tại; fetch_mode mặc định | log.content_object | Trả về đối tượng Submission | Đúng như kết quả mong đợi | **Pass** |
+| `V2-152-BB-03` | Phân hoạch | content type của instance: P2; instance._state.fetch_mode: P1 | log.content_type_id=None | log.content_object | Trả về None qua super() (không ném lỗi) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-152-BB-04` | Phân hoạch | content type của instance: P1; instance._state.fetch_mode: P2 | log._state.fetch_mode=FETCH_RAISE, trỏ Submission tồn tại | log.content_object | Trả về Submission (không ném FieldFetchBlocked); sau đó fetch_mode khôi phục FETCH_RAISE | Đúng như kết quả mong đợi | **Pass** |
+| `V2-152-BB-05` | Phân hoạch | content type của instance: P3 | ActivityLog có content_type trỏ ContentType của plugin đã gỡ | log.content_object | Trả về None; cache của field đặt None; không ném exception | Đúng như kết quả mong đợi | **Pass** |

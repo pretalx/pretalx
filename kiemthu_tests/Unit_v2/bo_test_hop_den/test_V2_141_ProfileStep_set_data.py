@@ -8,69 +8,31 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 """
 
 from types import SimpleNamespace
-
 import pytest
+from django.test import RequestFactory
+from pretalx.cfp.flow.steps import ProfileStep
 
-from django.contrib.messages import get_messages
 
-from django.contrib.messages.storage.fallback import FallbackStorage
+class _Session(dict):
+    modified = False
 
-from pretalx.cfp.flow import steps as steps_module
 
-from pretalx.cfp.flow.steps import InfoStep, ProfileStep
+_rf = RequestFactory()
 
-from pretalx.person.enums import EmailVerificationState
 
-from pretalx.submission.models import Resource, Submission, SubmissionStates
-
-from tests.factories import (
-    EventFactory,
-    ResourceFactory,
-    SubmitterAccessCodeFactory,
-    SubmissionFactory,
-    SpeakerFactory,
-    SubmissionTypeFactory,
-    SubmitterAccessCodeFactory,
-    TrackFactory,
-    UserFactory,
-)
-
-from tests.utils import make_request
-
-def _init_session(request, data=None):
-    request.session["cfp"] = {"tmp1": {"data": data or {}, "initial": {}, "files": {}}}
-    request.resolver_match = SimpleNamespace(kwargs={"event": request.event.slug, "tmpid": "tmp1"})
-    request._messages = FallbackStorage(request)
+def _make_request(event, *, method="get", post_data=None):
+    if method == "post":
+        request = _rf.post(f"/{event.slug}/submit/tmp1/profile/", data=post_data or {})
+    else:
+        request = _rf.get(f"/{event.slug}/submit/tmp1/profile/")
+    request.event = event
+    request.session = _Session(
+        {"cfp": {"tmp1": {"data": {"profile": {}}, "initial": {}, "files": {}}}}
+    )
+    request.resolver_match = SimpleNamespace(kwargs={"event": event.slug, "tmpid": "tmp1"})
     return request
 
-RES_MGMT = {
-    "resource-TOTAL_FORMS": "1",
-    "resource-INITIAL_FORMS": "0",
-    "resource-MIN_NUM_FORMS": "0",
-    "resource-MAX_NUM_FORMS": "1000",
-}
 
-def _info_setup(state, resources=True, info=None, res_data=None, code=None):
-    event = EventFactory()
-    if resources:
-        event.cfp.fields["resources"]["visibility"] = "optional"
-        event.cfp.save()
-    st = SubmissionTypeFactory(event=event)
-    user = UserFactory(email_verification_state=state)
-    request = make_request(event, user=user, path=f"/{event.slug}/submit/tmp1/info/")
-    data = {"info": {"title": "My Talk", "abstract": "Abs", "content_locale": "en",
-                     "submission_type": st.pk, **(info or {})}}
-    if res_data is not None:
-        data["info__resources"] = {**RES_MGMT, **res_data}
-    _init_session(request, data)
-    if code:
-        request.session["cfp"]["tmp1"]["code"] = code
-    return event, st, user, request
-
-def _msgs(request):
-    return [str(m) for m in get_messages(request)]
-
-@pytest.mark.django_db
 @pytest.mark.parametrize(
     "method, post_data, expected_action",
     [
@@ -79,14 +41,11 @@ def _msgs(request):
         ("post", {}, None),
         ("get", None, None),
     ],
-    ids=["U202-BB-01", "U202-BB-02", "U202-BB-03", "U202-BB-04"],
+    ids=["V2-141-BB-01", "V2-141-BB-02", "V2-141-BB-03", "V2-141-BB-04"],
 )
 def test_profile_step_set_data(method, post_data, expected_action):
-    event = EventFactory()
-    request = make_request(event, method=method, path=f"/{event.slug}/submit/tmp1/profile/")
-    if post_data is not None:
-        request.POST = post_data
-    _init_session(request, {"profile": {}})
+    event = SimpleNamespace(slug="conf")
+    request = _make_request(event, method=method, post_data=post_data)
     step = ProfileStep(event)
     step.request = request
     step.set_data({"name": "A"})
@@ -97,10 +56,10 @@ def test_profile_step_set_data(method, post_data, expected_action):
     else:
         assert "avatar_action" not in stored
 
-@pytest.mark.django_db
+
 # NGHI LỖI: BaseCfPStep.__init__ gán request=None nên hasattr(self, 'request') luôn True; self.request.method ném AttributeError khi step chưa gán request
-def test_U202_BB_05():
-    event = EventFactory()
+def test_V2_141_BB_05():
+    event = SimpleNamespace(slug="conf")
     step = ProfileStep(event)  # chưa gán request (request=None)
     step.cfp_session = {"data": {"profile": {}}, "initial": {}, "files": {}}
     step.set_data({"name": "A"})

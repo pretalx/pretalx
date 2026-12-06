@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-345-WB-01,V2-345,TeamMemberDelete.post,test_V2_345_TeamMemberDelete_post.py,test_team_member_delete_post_success_with_warnings,L302→L303 (lặp); L302→L304 (thoát vòng lặp),START → 1 → 2 → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-345-WB-01,V2-345,TeamMemberDelete.post,test_V2_345_TeamMemberDelete_post.py,test_team_member_delete_post_success_with_warnings,START → 1 → 2 → 4 → 5 → 4 → 6 → EXIT,"view, recorded = _make_team_member_delete(monkeypatch, warnings=[('perm', 'Warning 1'), (…; response = view.post(view.request)",assert response.status_code == 302; assert response.url == '/orga/teams/1/'; assert len(recorded['removed']) == 1 (+3 assert),L302→L303 (lặp); L302→L304 (thoát vòng lặp),Pass

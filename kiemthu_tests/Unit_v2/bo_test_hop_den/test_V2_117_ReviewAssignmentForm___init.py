@@ -7,55 +7,66 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
+from types import SimpleNamespace
 import pytest
-from django import forms
-from django.core.files.uploadedfile import SimpleUploadedFile
-from pretalx.orga.forms.review import ReviewAssignImportForm, ReviewAssignmentForm
-from pretalx.person.models import User
-from tests.factories import SubmissionFactory, TrackFactory, UserFactory
-from tests.factories import EventFactory, TeamFactory, UserFactory
-from tests.utils import make_orga_user
+from pretalx.orga.forms.review import ReviewAssignmentForm
+
+
+class _StubObj(SimpleNamespace):
+    __hash__ = object.__hash__
+    __eq__ = object.__eq__
+
+
+class _DummyQuerySet:
+    def __init__(self, items=None):
+        self._items = list(items or [])
+
+    def filter(self, **kwargs):
+        return self
+
+    def order_by(self, field):
+        return _DummyQuerySet(sorted(self._items, key=lambda item: getattr(item, field)))
+
+    def prefetch_related(self, *fields):
+        return self
+
+    def select_related(self, *fields):
+        return self
+
+    def exists(self):
+        return bool(self._items)
+
+    def all(self):
+        return list(self._items)
+
+    def __iter__(self):
+        return iter(self._items)
+
+
+def _make_event(*, reviewers=(), submissions=(), teams=()):
+    return _StubObj(
+        reviewers=_DummyQuerySet(reviewers),
+        submissions=_DummyQuerySet(submissions),
+        teams=_DummyQuerySet(teams),
+    )
+
+
+def _make_team(*, members=(), limit_tracks=()):
+    return _StubObj(
+        members=_DummyQuerySet(members),
+        limit_tracks=_DummyQuerySet(limit_tracks),
+    )
+
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.fixture
-def event():
-    return EventFactory(name="Demo")
-
-@pytest.fixture
-def orga_user(event):
-    return make_orga_user(event)
-
-@pytest.fixture
-def make_reviewer(event):
-    """Tạo user thuộc một team reviewer của event."""
-
-    def _make(tracks=(), user=None, **team_kwargs):
-        team_kwargs.setdefault("can_change_submissions", False)
-        team = TeamFactory(
-            organiser=event.organiser, all_events=True, is_reviewer=True, **team_kwargs
-        )
-        user = user or UserFactory()
-        team.members.add(user)
-        if tracks:
-            team.limit_tracks.set(tracks)
-        return user
-
-    return _make
-
-def _clean(content):
-    form = ReviewAssignImportForm(event=None)
-    form.cleaned_data = {"import_file": SimpleUploadedFile("a.json", content)}
-    return form.clean_import_file()
-
-@pytest.mark.django_db
-def test_U166_BB_01(event, make_reviewer):
-    t1, t2 = TrackFactory(event=event), TrackFactory(event=event)
-    u2 = make_reviewer(tracks=[t1, t2], user=UserFactory(name="Bob"))
-    u1 = UserFactory(name="Alice")
-    event.teams.get(is_reviewer=True).members.add(u1)
-    for title in ("Zeta", "Alpha", "Beta"):
-        SubmissionFactory(event=event, title=title)
+def test_V2_117_BB_01():
+    t1, t2 = _StubObj(name="T1"), _StubObj(name="T2")
+    u2 = _StubObj(name="Bob")
+    u1 = _StubObj(name="Alice")
+    subs = [_StubObj(title=title) for title in ("Zeta", "Alpha", "Beta")]
+    team = _make_team(members=[u1, u2], limit_tracks=[t1, t2])
+    event = _make_event(reviewers=[u2, u1], submissions=subs, teams=[team])
     form = ReviewAssignmentForm(event=event, review_mapping={"u1": ["S1"]})
     assert form.review_mapping == {"u1": ["S1"]}
     assert list(form.reviewers) == [u1, u2]
@@ -64,76 +75,100 @@ def test_U166_BB_01(event, make_reviewer):
     assert form.reviewers_by_track[t2] == {u1, u2}
     assert None not in form.reviewers_by_track
 
-@pytest.mark.django_db
-def test_U166_BB_02(event, make_reviewer):
-    u3 = make_reviewer()
-    SubmissionFactory(event=event, title="Beta")
-    SubmissionFactory(event=event, title="Other")
+
+def test_V2_117_BB_02():
+    u3 = _StubObj(name="U3")
+    sub_beta = _StubObj(title="Beta")
+    sub_other = _StubObj(title="Other")
+    team = _make_team(members=[u3], limit_tracks=[])
+    event = _make_event(reviewers=[u3], submissions=[sub_beta, sub_other], teams=[team])
     form = ReviewAssignmentForm(
         event=event,
         review_mapping=None,
-        reviewers=User.objects.filter(pk=u3.pk),
-        submissions=event.submissions.filter(title="Beta"),
+        reviewers=_DummyQuerySet([u3]),
+        submissions=_DummyQuerySet([sub_beta]),
     )
     assert form.review_mapping == {}
     assert list(form.reviewers) == [u3]
     assert [s.title for s in form.submissions] == ["Beta"]
     assert form.reviewers_by_track[None] == {u3}
 
-@pytest.mark.django_db
-def test_U166_BB_03(event):
+
+def test_V2_117_BB_03():
+    event = _make_event()
     form = ReviewAssignmentForm(event=event)
     assert len(form.reviewers_by_track) == 0
 
-@pytest.mark.django_db
+
 # NGHI LỖI: event=None không được kiểm tra, ném AttributeError thay vì lỗi rõ ràng
-def test_U166_BB_04():
+def test_V2_117_BB_04():
     with pytest.raises((ValueError, TypeError)):
         ReviewAssignmentForm(
-            event=None, reviewers=User.objects.all(), submissions=User.objects.none()
+            event=None, reviewers=_DummyQuerySet(), submissions=_DummyQuerySet()
         )
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
-def test_U166_BB_05(event, make_reviewer):
-    make_reviewer()
-    make_reviewer()
-    form = ReviewAssignmentForm(event=event, reviewers=User.objects.none())
+def test_V2_117_BB_05():
+    u1, u2 = _StubObj(name="U1"), _StubObj(name="U2")
+    event = _make_event(
+        reviewers=[u1, u2],
+        teams=[_make_team(members=[u1]), _make_team(members=[u2])],
+    )
+    form = ReviewAssignmentForm(event=event, reviewers=_DummyQuerySet())
     assert list(form.reviewers) == []
 
-@pytest.mark.django_db
-def test_U166_BB_06(event, make_reviewer):
-    u1 = make_reviewer()
-    make_reviewer()
-    form = ReviewAssignmentForm(event=event, reviewers=User.objects.filter(pk=u1.pk))
+
+def test_V2_117_BB_06():
+    u1, u2 = _StubObj(name="U1"), _StubObj(name="U2")
+    event = _make_event(
+        reviewers=[u1, u2],
+        teams=[_make_team(members=[u1]), _make_team(members=[u2])],
+    )
+    form = ReviewAssignmentForm(event=event, reviewers=_DummyQuerySet([u1]))
     assert list(form.reviewers) == [u1]
 
-@pytest.mark.django_db
-def test_U166_BB_07(event, make_reviewer):
-    t1 = TrackFactory(event=event)
-    u1 = make_reviewer(tracks=[t1])
-    u2 = make_reviewer(tracks=[t1])
+
+def test_V2_117_BB_07():
+    t1 = _StubObj(name="T1")
+    u1, u2 = _StubObj(name="U1"), _StubObj(name="U2")
+    event = _make_event(
+        reviewers=[u1, u2],
+        teams=[
+            _make_team(members=[u1], limit_tracks=[t1]),
+            _make_team(members=[u2], limit_tracks=[t1]),
+        ],
+    )
     form = ReviewAssignmentForm(event=event)
     assert form.reviewers_by_track[t1] == {u1, u2}
 
-@pytest.mark.django_db
-def test_U166_BB_08(event, make_reviewer):
-    u1 = make_reviewer(user=UserFactory(name="Alice"))
-    u2 = make_reviewer(user=UserFactory(name="Bob"))
-    make_reviewer(user=UserFactory(name="Charlie"))
-    qs = User.objects.filter(pk__in=[u1.pk, u2.pk]).order_by("name")
+
+def test_V2_117_BB_08():
+    u1 = _StubObj(name="Alice")
+    u2 = _StubObj(name="Bob")
+    u3 = _StubObj(name="Charlie")
+    event = _make_event(
+        reviewers=[u1, u2, u3],
+        teams=[_make_team(members=[u1]), _make_team(members=[u2]), _make_team(members=[u3])],
+    )
+    qs = _DummyQuerySet([u2, u1]).order_by("name")
     form = ReviewAssignmentForm(event=event, reviewers=qs)
     assert list(form.reviewers) == [u1, u2]
 
-@pytest.mark.django_db
-def test_U166_BB_09(event):
+
+def test_V2_117_BB_09():
+    event = _make_event()
     form = ReviewAssignmentForm(event=event)
     assert len(form.reviewers_by_track) == 0
 
-@pytest.mark.django_db
-def test_U166_BB_10(event, make_reviewer):
-    t1 = TrackFactory(event=event)
-    u1 = make_reviewer(tracks=[t1])
+
+def test_V2_117_BB_10():
+    t1 = _StubObj(name="T1")
+    u1 = _StubObj(name="U1")
+    event = _make_event(
+        reviewers=[u1],
+        teams=[_make_team(members=[u1], limit_tracks=[t1])],
+    )
     form = ReviewAssignmentForm(event=event)
     assert form.reviewers_by_track[t1] == {u1}

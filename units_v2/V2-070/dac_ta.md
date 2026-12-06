@@ -1,5 +1,5 @@
 ### V2-070 `PretalxSerializer.get_extra_flex_field`
-`api/serializers/mixins.py:139-155` · phương thức · CC 5
+`api/serializers/mixins.py:139-155` · phương thức · V(G) 5
 
 **Input**
 

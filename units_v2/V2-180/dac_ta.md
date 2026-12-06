@@ -1,5 +1,5 @@
 ### V2-180 `TeamView.get_generic_title`
-`orga/views/organiser.py:90-98` · phương thức · CC 3
+`orga/views/organiser.py:90-98` · phương thức · V(G) 3
 
 **Input**
 

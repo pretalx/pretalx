@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-029 `i18n_string`
-`cfp/flow/utils.py:43-67` · hàm · CC 7
+`cfp/flow/utils.py:43-67` · hàm · V(G) 7
 
 **Input**
 

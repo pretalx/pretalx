@@ -1,5 +1,5 @@
-### U050 `TalkSlotViewSet.get_queryset`
-`api/views/schedule.py:312-379` · phương thức · CC 14
+### V2-013 `TalkSlotViewSet.get_queryset`
+`api/views/schedule.py:312-379` · phương thức · V(G) 10
 
 **Input**
 

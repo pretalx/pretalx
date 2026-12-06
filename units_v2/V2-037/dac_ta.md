@@ -1,5 +1,5 @@
-### U171 `BulkReview.post`
-`orga/views/review.py:341-375` · phương thức · CC 7
+### V2-037 `BulkReview.post`
+`orga/views/review.py:341-375` · phương thức · V(G) 7
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_036_EventDashboardView_get_context_data.py`
 
 ```markdown
-### U065 `EventDashboardView.get_context_data`
-`orga/views/dashboard.py:314-466` · phương thức · CC 13
+### V2-036 `EventDashboardView.get_context_data`
+`orga/views/dashboard.py:314-466` · phương thức · V(G) 7
 
 **Input**
 

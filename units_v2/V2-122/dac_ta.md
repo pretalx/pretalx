@@ -1,5 +1,5 @@
 ### V2-122 `adopt_profile_picture`
-`person/domain/profile.py:149-158` · hàm · CC 4
+`person/domain/profile.py:149-158` · hàm · V(G) 4
 
 **Input**
 

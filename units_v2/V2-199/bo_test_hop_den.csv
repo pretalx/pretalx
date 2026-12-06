@@ -9,6 +9,6 @@ Phase.can_tag_submissions,P1: 'create_tags'; P2: 'use_tags' / 'never',—
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U398-BB-01,Phân hoạch,active_review_phase: P1,event không phase active,"reviewer_can_create_tags(user, submission)",False,Đúng như kết quả mong đợi,Pass
-U398-BB-02,Phân hoạch,active_review_phase: P2; can_tag_submissions: P1,phase can_tag_submissions='create_tags',"(user, submission)",True,Đúng như kết quả mong đợi,Pass
-U398-BB-03,Phân hoạch,active_review_phase: P2; can_tag_submissions: P2,can_tag_submissions='use_tags',"(user, submission)",False,Đúng như kết quả mong đợi,Pass
+V2-199-BB-01,Phân hoạch,active_review_phase: P1,event không phase active,"reviewer_can_create_tags(user, submission)",False,Đúng như kết quả mong đợi,Pass
+V2-199-BB-02,Phân hoạch,active_review_phase: P2; can_tag_submissions: P1,phase can_tag_submissions='create_tags',"(user, submission)",True,Đúng như kết quả mong đợi,Pass
+V2-199-BB-03,Phân hoạch,active_review_phase: P2; can_tag_submissions: P2,can_tag_submissions='use_tags',"(user, submission)",False,Đúng như kết quả mong đợi,Pass

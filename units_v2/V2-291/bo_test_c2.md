@@ -3,17 +3,18 @@
 - Source File: `src/pretalx/event/interfaces/forms/event.py` (dòng 414–418)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_291_BaseEventExtraLinkFormSet___init.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 5`, `E = 5`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-291-WB-01 | `START → 1 → 3 → EXIT` | L416→L418 (Sai) |
-| P2 | V2-291-WB-02 | `START → 1 → 2 → EXIT` | L416→L417 (Đúng) |
+| P1 | V2-291-WB-01 | `START → 1 → 2 → 3 → EXIT` | L416→L417 (Đúng) |
+| P2 | V2-291-WB-02 | `START → 1 → 3 → EXIT` | L416→L418 (Sai) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-291-WB-01 | P1 | `test_V2_291_C2_branch_L416_false_event_falsy` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_291_BaseEventExtraLinkFormSet___init.py` | L416→L418 (Sai) | Pass |
-| V2-291-WB-02 | P2 | `test_V2_291_C2_branch_L416_true_event_truthy` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_291_BaseEventExtraLinkFormSet___init.py` | L416→L417 (Đúng) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-291-WB-01 | P1 | `test_V2_291_C2_branch_L416_true_event_truthy` | captured = {}; event = SimpleNamespace(locales=['en']); obj = BaseEventExtraLinkFormSet.__new__(BaseEventExtraLinkFormSet) (+1 thiết lập) | assert obj.event is event; assert captured['args'] == ('arg1',); assert captured['kwargs'] == {'locales': ['en']} | L416→L417 (Đúng) | Pass |
+| V2-291-WB-02 | P2 | `test_V2_291_C2_branch_L416_false_event_falsy` | captured = {}; obj = BaseEventExtraLinkFormSet.__new__(BaseEventExtraLinkFormSet); BaseEventExtraLinkFormSet.__init__(obj, 'arg1') | assert obj.event is None; assert captured['args'] == ('arg1',); assert captured['kwargs'] == {} | L416→L418 (Sai) | Pass |

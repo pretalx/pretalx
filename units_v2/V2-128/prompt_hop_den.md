@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-128 `draw_schedule_list`
-`agenda/views/ascii.py:14-38` · hàm · CC 3
+`agenda/views/ascii.py:14-38` · hàm · V(G) 3
 
 **Input**
 

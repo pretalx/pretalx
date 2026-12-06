@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-313-WB-01,V2-313,OutboxMailTable.value_to_recipients,test_V2_313_OutboxMailTable_value_to_recipients.py,test_V2_313_C2_branch_L173_false_empty_to,L173→L175 (Sai),START → 1 → 3 → EXIT,Pass
-V2-313-WB-02,V2-313,OutboxMailTable.value_to_recipients,test_V2_313_OutboxMailTable_value_to_recipients.py,test_V2_313_C2_branch_L173_true_has_to,L173→L174 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-313-WB-01,V2-313,OutboxMailTable.value_to_recipients,test_V2_313_OutboxMailTable_value_to_recipients.py,test_V2_313_C2_branch_L173_true_has_to,START → 1 → 2 → 3 → EXIT,"record = _make_record(['Alice'], 'extra@example.com')","assert OutboxMailTable.value_to_recipients(SimpleNamespace(), record) == ['Alice', 'extra@example.com']",L173→L174 (Đúng),Pass
+V2-313-WB-02,V2-313,OutboxMailTable.value_to_recipients,test_V2_313_OutboxMailTable_value_to_recipients.py,test_V2_313_C2_branch_L173_false_empty_to,START → 1 → 3 → EXIT,"record = _make_record(['Alice', 'Bob'], '')","assert OutboxMailTable.value_to_recipients(SimpleNamespace(), record) == ['Alice', 'Bob']",L173→L175 (Sai),Pass

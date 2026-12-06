@@ -1,5 +1,5 @@
-### U287 `TestMailView.post`
-`orga/views/admin.py:69-106` · phương thức · CC 3
+### V2-321 `TestMailView.post`
+`orga/views/admin.py:69-106` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-097 `AccessCodeSendForm.__init__`
-`submission/interfaces/forms/access_code.py:58-116` · hàm khởi tạo (`__init__`) · CC 5
+`submission/interfaces/forms/access_code.py:58-116` · hàm khởi tạo (`__init__`) · V(G) 5
 
 **Input**
 

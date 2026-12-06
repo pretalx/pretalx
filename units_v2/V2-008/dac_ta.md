@@ -1,5 +1,5 @@
-### U014 `ScheduleData.data`
-`schedule/interfaces/exporters.py:64-147` · thuộc tính (cached) · CC 23
+### V2-008 `ScheduleData.data`
+`schedule/interfaces/exporters.py:64-147` · thuộc tính (cached) · V(G) 12
 
 **Input**
 

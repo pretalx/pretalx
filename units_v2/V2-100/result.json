@@ -28,7 +28,7 @@
     "robust_bva_tcs": 6,
     "failed_cases": [
       {
-        "test": "test_U147_BB_07",
+        "test": "test_V2_100_BB_07",
         "detail": "AssertionError: assert 'Please select between 3 and 2 options.' != 'Please select between 3 and 2 options.'\n +  where 'Please select between 3 and 2 options.' = get_option_count_help_text('', 3, 2)"
       }
     ]

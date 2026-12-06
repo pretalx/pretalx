@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-206 `SpeakerList.get_queryset`
-`agenda/views/speaker.py:39-54` · phương thức · CC 2
+`agenda/views/speaker.py:39-54` · phương thức · V(G) 2
 
 **Input**
 

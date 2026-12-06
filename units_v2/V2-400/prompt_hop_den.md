@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-400 `validate_non_independent_category_remains`
-`submission/validators/review.py:18-26` · hàm · CC 2
+`submission/validators/review.py:18-26` · hàm · V(G) 2
 
 **Input**
 

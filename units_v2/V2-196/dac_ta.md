@@ -1,5 +1,5 @@
 ### V2-196 `SubmissionInfoForm.save`
-`submission/interfaces/forms/submission.py:198-206` · phương thức · CC 3
+`submission/interfaces/forms/submission.py:198-206` · phương thức · V(G) 3
 
 **Input**
 

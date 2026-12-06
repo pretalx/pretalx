@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-275-WB-01,V2-275,CRUDView.get_reverse_kwargs,test_V2_275_CRUDView_get_reverse_kwargs.py,test_c2_branch_L490_L491_with_instance,L490→L491 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-275-WB-02,V2-275,CRUDView.get_reverse_kwargs,test_V2_275_CRUDView_get_reverse_kwargs.py,test_c2_branch_L490_L492_without_instance,L490→L492 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-275-WB-01,V2-275,CRUDView.get_reverse_kwargs,test_V2_275_CRUDView_get_reverse_kwargs.py,test_c2_branch_L490_L491_with_instance,START → 1 → 2 → EXIT,view = SimpleNamespace(lookup_field='pk'); instance = SimpleNamespace(pk=99),"assert CRUDView.get_reverse_kwargs(view, 'update', instance=instance) == {'pk': 99}",L490→L491 (Đúng),Pass
+V2-275-WB-02,V2-275,CRUDView.get_reverse_kwargs,test_V2_275_CRUDView_get_reverse_kwargs.py,test_c2_branch_L490_L492_without_instance,START → 1 → 3 → EXIT,view = SimpleNamespace(lookup_field='pk'),"assert CRUDView.get_reverse_kwargs(view, 'list', instance=None) == {}",L490→L492 (Sai),Pass

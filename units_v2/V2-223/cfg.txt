@@ -1,9 +1,10 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 7, V(G) = 3)
 
 START → 1
 1   L602: if not can_delete_track(instance):   đúng → 2   sai → 3
 2   L603: raise serializers.ValidationError(   → EXIT
-3   L606–607: try: … super().perform_destroy(instance)   → EXIT
+3   L606–607: try: … super().perform_destroy(instance)   ngoại lệ → 4   nhánh → EXIT
+4   L608–609: except ProtectedError as e: # pragma: no cov… … raise serializers.ValidationError(   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L602→L603 (Đúng)

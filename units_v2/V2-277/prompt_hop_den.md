@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-277 `CRUDView.get_generic_title`
-`common/views/generic.py:500-503` · phương thức · CC 2
+`common/views/generic.py:500-503` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-137 `SubmissionViewSet.get_unversioned_serializer_class`
-`api/views/submission.py:222-227` · phương thức · CC 3
+`api/views/submission.py:222-227` · phương thức · V(G) 3
 
 **Input**
 

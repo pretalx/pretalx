@@ -1,5 +1,5 @@
-### U232 `drop_sensitive_keys`
-`common/models/mixins.py:29-36` · hàm · CC 4
+### V2-253 `drop_sensitive_keys`
+`common/models/mixins.py:29-36` · hàm · V(G) 2
 
 **Input**
 

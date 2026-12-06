@@ -1,5 +1,5 @@
 ### V2-316 `SpeakerTable.get_visible_submissions`
-`orga/tables/speaker.py:323-335` · phương thức · CC 2
+`orga/tables/speaker.py:323-335` · phương thức · V(G) 2
 
 **Input**
 

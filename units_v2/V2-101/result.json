@@ -28,7 +28,7 @@
     "robust_bva_tcs": 5,
     "failed_cases": [
       {
-        "test": "test_U112_BB_07",
+        "test": "test_V2_101_BB_07",
         "detail": "KeyError: 'foo/bar'"
       }
     ]

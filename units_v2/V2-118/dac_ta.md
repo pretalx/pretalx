@@ -1,5 +1,5 @@
 ### V2-118 `LanguageWidgetMixin.optgroups`
-`orga/forms/widgets.py:68-91` · phương thức · CC 4
+`orga/forms/widgets.py:68-91` · phương thức · V(G) 4
 
 **Input**
 

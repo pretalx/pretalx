@@ -1,5 +1,5 @@
 ### V2-283 `OrderActionMixin.order_handler`
-`common/views/mixins.py:483-487` · phương thức · CC 2
+`common/views/mixins.py:483-487` · phương thức · V(G) 2
 
 **Input**
 

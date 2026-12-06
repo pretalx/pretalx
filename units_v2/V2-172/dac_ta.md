@@ -1,5 +1,5 @@
 ### V2-172 `send_transient`
-`mail/domain/send.py:111-153` · hàm · CC 3
+`mail/domain/send.py:111-153` · hàm · V(G) 3
 
 **Input**
 

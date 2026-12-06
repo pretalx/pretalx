@@ -1,5 +1,5 @@
 ### V2-228 `EventStartpage.can_submit`
-`cfp/views/event.py:59-62` · phương thức (`@context`) · CC 2
+`cfp/views/event.py:59-62` · phương thức (`@context`) · V(G) 2
 
 **Input**
 

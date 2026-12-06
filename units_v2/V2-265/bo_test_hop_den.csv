@@ -10,7 +10,7 @@ Số dòng dữ liệu (self.rows),P1: 0 dòng (chỉ xuất dòng tiêu đề);
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U138-BB-01,Phân hoạch,exclude_columns: P1; record.code: P1; số dòng: P2,"3 submission có code 'A1','A2','A3'; export_columns [title, state]",list(table.as_values()),"4 phần tử: header ['ID','Title','State'] + 3 dòng theo thứ tự rows, cột đầu là code",Đúng như kết quả mong đợi,Pass
-U138-BB-02,Phân hoạch,exclude_columns: P2; record.code: P2,"1 record không có code, pk=9, title='T'; export_columns [title, state]",list(table.as_values(exclude_columns=['state'])),"[['ID','Title'], [9, 'T']]",Đúng như kết quả mong đợi,Pass
-U138-BB-03,Biên,"số dòng = 0 (biên dưới, không thể < 0)","bảng rỗng, export_columns [title, state]",list(table.as_values()),"[['ID', 'Title', 'State']] (chỉ header)",Đúng như kết quả mong đợi,Pass
-U138-BB-04,Cận biên,số dòng = 1 (cận biên dưới),"1 submission code='ABC', title='T'",list(table.as_values()),"[[header], ['ABC', 'T', <state>]]",Đúng như kết quả mong đợi,Pass
+V2-265-BB-01,Phân hoạch,exclude_columns: P1; record.code: P1; số dòng: P2,"3 submission có code 'A1','A2','A3'; export_columns [title, state]",list(table.as_values()),"4 phần tử: header ['ID','Title','State'] + 3 dòng theo thứ tự rows, cột đầu là code",Đúng như kết quả mong đợi,Pass
+V2-265-BB-02,Phân hoạch,exclude_columns: P2; record.code: P2,"1 record không có code, pk=9, title='T'; export_columns [title, state]",list(table.as_values(exclude_columns=['state'])),"[['ID','Title'], [9, 'T']]",Đúng như kết quả mong đợi,Pass
+V2-265-BB-03,Biên,"số dòng = 0 (biên dưới, không thể < 0)","bảng rỗng, export_columns [title, state]",list(table.as_values()),"[['ID', 'Title', 'State']] (chỉ header)",Đúng như kết quả mong đợi,Pass
+V2-265-BB-04,Cận biên,số dòng = 1 (cận biên dưới),"1 submission code='ABC', title='T'",list(table.as_values()),"[[header], ['ABC', 'T', <state>]]",Đúng như kết quả mong đợi,Pass

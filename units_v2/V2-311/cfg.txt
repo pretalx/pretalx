@@ -1,10 +1,9 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 5, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
 
 START → 1
-1   L10: from pretalx.event.domain.queries.team import user_reviewer_teams_in_event # noqa: PLC0…
-2   L12–14: event = obj.event … if reviewer_teams and all(team.force_hide_sp…   đúng → 3   sai → 4
-3   L15: return False   → EXIT
-4   L16: return bool(   → EXIT
+1   L10–14: from pretalx.event.domain.queries.team impor… … if reviewer_teams and all(team.force_hide_sp…   đúng → 2   sai → 3
+2   L15: return False   → EXIT
+3   L16: return bool(   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L14→L15 (Đúng)

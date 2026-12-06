@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-136 `ScheduleViewSet.get_queryset`
-`api/views/schedule.py:98-106` · phương thức · CC 3
+`api/views/schedule.py:98-106` · phương thức · V(G) 3
 
 **Input**
 

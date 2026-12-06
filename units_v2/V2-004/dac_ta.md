@@ -1,5 +1,5 @@
-### U019 `merge_speaker_profiles`
-`person/domain/profile.py:171-244` · hàm · CC 20
+### V2-004 `merge_speaker_profiles`
+`person/domain/profile.py:171-244` · hàm · V(G) 15
 
 **Input**
 

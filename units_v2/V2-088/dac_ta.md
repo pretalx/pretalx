@@ -1,5 +1,5 @@
 ### V2-088 `ReviewSubmission.get_success_url`
-`orga/views/review.py:708-733` · phương thức · CC 5
+`orga/views/review.py:708-733` · phương thức · V(G) 5
 
 **Input**
 

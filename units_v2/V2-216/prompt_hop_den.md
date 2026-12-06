@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-216 `PretalxViewSetMixin.get_serializer_context`
-`api/views/mixins.py:51-57` · phương thức · CC 2
+`api/views/mixins.py:51-57` · phương thức · V(G) 2
 
 **Input**
 

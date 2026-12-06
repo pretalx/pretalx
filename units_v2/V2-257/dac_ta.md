@@ -1,5 +1,5 @@
 ### V2-257 `TemplateColumn.value`
-`common/tables/columns.py:218-222` · phương thức · CC 2
+`common/tables/columns.py:218-222` · phương thức · V(G) 2
 
 **Input**
 

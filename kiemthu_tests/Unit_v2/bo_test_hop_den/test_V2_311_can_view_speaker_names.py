@@ -7,65 +7,45 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
+from types import SimpleNamespace
 import pytest
+from pretalx.event.domain.queries import team as team_queries
 from pretalx.orga.rules import can_view_speaker_names
-from tests.factories import SubmissionFactory, UserFactory
-from tests.factories import EventFactory, TeamFactory, UserFactory
-from tests.utils import make_orga_user
+
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.fixture
-def event():
-    return EventFactory(name="Demo")
 
-@pytest.fixture
-def orga_user(event):
-    return make_orga_user(event)
+def _build_context(monkeypatch, hides, active, can_see):
+    teams = [SimpleNamespace(force_hide_speaker_names=hide) for hide in (hides or [])]
+    phase = SimpleNamespace(can_see_speaker_names=can_see) if active else None
+    event = SimpleNamespace(active_review_phase=phase)
+    user = SimpleNamespace(pk=1)
+    sub = SimpleNamespace(event=event)
+    monkeypatch.setattr(
+        team_queries, "user_reviewer_teams_in_event", lambda u, ev: teams
+    )
+    return user, sub
 
-@pytest.fixture
-def make_reviewer(event):
-    """Tạo user thuộc một team reviewer của event."""
 
-    def _make(tracks=(), user=None, **team_kwargs):
-        team_kwargs.setdefault("can_change_submissions", False)
-        team = TeamFactory(
-            organiser=event.organiser, all_events=True, is_reviewer=True, **team_kwargs
-        )
-        user = user or UserFactory()
-        team.members.add(user)
-        if tracks:
-            team.limit_tracks.set(tracks)
-        return user
-
-    return _make
-
-def set_phase(event, active=True, can_see=True):
-    if not active:
-        event.review_phases.update(is_active=False)
-        return
-    phase = event.active_review_phase
-    phase.can_see_speaker_names = can_see
-    phase.save()
-
-@pytest.mark.django_db
-@pytest.mark.parametrize('hides, active, can_see, expected', [(None, True, False, False), ([True], True, True, False), ([False], False, True, False)], ids=['U213-BB-01', 'U213-BB-02', 'U213-BB-03'])
-def test_can_view_speaker_names(event, make_reviewer, hides, active, can_see, expected):
-    user = UserFactory()
-    for hide in hides or []:
-        make_reviewer(user=user, force_hide_speaker_names=hide)
-    set_phase(event, active, can_see)
-    sub = SubmissionFactory(event=event)
+@pytest.mark.parametrize(
+    "hides, active, can_see, expected",
+    [(None, True, False, False), ([True], True, True, False), ([False], False, True, False)],
+    ids=["V2-311-BB-01", "V2-311-BB-02", "V2-311-BB-03"],
+)
+def test_can_view_speaker_names(monkeypatch, hides, active, can_see, expected):
+    user, sub = _build_context(monkeypatch, hides, active, can_see)
     assert can_view_speaker_names(user, sub) is expected
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
-@pytest.mark.parametrize('hides, active, can_see, expected', [(None, True, True, True), ([False], True, True, True), ([True, False], True, True, True)], ids=['U213-BB-04', 'U213-BB-05', 'U213-BB-06'])
-def test_can_view_speaker_names_bva(event, make_reviewer, hides, active, can_see, expected):
-    user = UserFactory()
-    for hide in hides or []:
-        make_reviewer(user=user, force_hide_speaker_names=hide)
-    set_phase(event, active, can_see)
-    sub = SubmissionFactory(event=event)
+
+@pytest.mark.parametrize(
+    "hides, active, can_see, expected",
+    [(None, True, True, True), ([False], True, True, True), ([True, False], True, True, True)],
+    ids=["V2-311-BB-04", "V2-311-BB-05", "V2-311-BB-06"],
+)
+def test_can_view_speaker_names_bva(monkeypatch, hides, active, can_see, expected):
+    user, sub = _build_context(monkeypatch, hides, active, can_see)
     assert can_view_speaker_names(user, sub) is expected

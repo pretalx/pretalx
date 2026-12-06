@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_079_validate_key.py`
 
 ```markdown
-### U187 `validate_key`
-`common/text/css.py:112-130` · hàm · CC 6
+### V2-079 `validate_key`
+`common/text/css.py:112-130` · hàm · V(G) 5
 
 **Input**
 

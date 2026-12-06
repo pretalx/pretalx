@@ -1,5 +1,5 @@
 ### V2-364 `SpeakerLoginInfoForm.save`
-`person/interfaces/forms/auth.py:203-209` · phương thức (@transaction.atomic) · CC 2
+`person/interfaces/forms/auth.py:203-209` · phương thức (@transaction.atomic) · V(G) 2
 
 **Input**
 

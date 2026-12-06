@@ -1,5 +1,5 @@
-### U024 `check_access_permissions`
-`event/validators/organiser.py:9-74` · hàm · CC 19
+### V2-022 `check_access_permissions`
+`event/validators/organiser.py:9-74` · hàm · V(G) 8
 
 **Input**
 

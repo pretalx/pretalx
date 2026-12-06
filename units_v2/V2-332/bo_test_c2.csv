@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-332-WB-01,V2-332,EventDashboardView.reviews_missing,test_V2_332_EventDashboardView_reviews_missing.py,test_v2_332_c2_branch_false_is_reviewer,L199→L201 (Sai),START → 1 → 3 → EXIT,Pass
-V2-332-WB-02,V2-332,EventDashboardView.reviews_missing,test_V2_332_EventDashboardView_reviews_missing.py,test_v2_332_c2_branch_true_not_reviewer,L199→L200 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-332-WB-01,V2-332,EventDashboardView.reviews_missing,test_V2_332_EventDashboardView_reviews_missing.py,test_v2_332_c2_branch_true_not_reviewer,START → 1 → 2 → EXIT,"view = EventDashboardView(); view.request = SimpleNamespace(user='U', event='E'); unreviewed_mock = MagicMock()",assert view.reviews_missing == 0; unreviewed_mock.assert_not_called(),L199→L200 (Đúng),Pass
+V2-332-WB-02,V2-332,EventDashboardView.reviews_missing,test_V2_332_EventDashboardView_reviews_missing.py,test_v2_332_c2_branch_false_is_reviewer,START → 1 → 3 → EXIT,"view = EventDashboardView(); view.request = SimpleNamespace(user='U', event='E'); unreviewed_mock = MagicMock(return_value=SimpleNamespace(count=lambda: 3))","assert view.reviews_missing == 3; unreviewed_mock.assert_called_once_with('E', 'U')",L199→L201 (Sai),Pass

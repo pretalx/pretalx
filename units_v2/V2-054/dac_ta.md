@@ -1,5 +1,5 @@
-### U072 `SessionMiddleware.process_response`
-`common/middleware/domains.py:29-69` · phương thức · CC 12
+### V2-054 `SessionMiddleware.process_response`
+`common/middleware/domains.py:29-69` · phương thức · V(G) 6
 
 **Input**
 

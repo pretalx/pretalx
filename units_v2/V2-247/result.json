@@ -28,7 +28,7 @@
     "robust_bva_tcs": 17,
     "failed_cases": [
       {
-        "test": "test_U088_BB_03",
+        "test": "test_V2_247_BB_03",
         "detail": "TypeError: '<' not supported between instances of 'NoneType' and 'datetime.datetime'"
       }
     ]

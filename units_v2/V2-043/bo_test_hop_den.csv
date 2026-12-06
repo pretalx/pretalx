@@ -10,7 +10,7 @@ Cfp.request_<field> / cfp.require_<field>,"P1: request=False (bỏ field); P2: r
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U179-BB-01,Phân hoạch,event: P1; field: P1; cfp: P1,"cfp.request_avatar=False, request_availabilities=False",SpeakerOrgaSerializer(context có event),'avatar' và 'availabilities' bị pop khỏi fields,Đúng như kết quả mong đợi,Pass
-U179-BB-02,Phân hoạch,event: P1; field: P1; cfp: P2,"request_avatar=True, require_avatar=False",SpeakerOrgaSerializer(context có event),"'avatar' còn trong fields, required=False",Đúng như kết quả mong đợi,Pass
-U179-BB-03,Phân hoạch,event: P1; field: P2; cfp: P3,"request_availabilities=True, require_availabilities=True; cfp.request_avatar=False","SpeakerOrgaSerializer(context có event, omit=['avatar'])",Không lỗi KeyError ('avatar' bị bỏ qua vì không có trong fields); fields['availabilities'].required=True,Đúng như kết quả mong đợi,Pass
-U179-BB-04,Phân hoạch,event: P2,Không event,SpeakerOrgaSerializer(),Không lỗi; 'avatar' và 'availabilities' vẫn trong fields với required mặc định,Đúng như kết quả mong đợi,Pass
+V2-043-BB-01,Phân hoạch,event: P1; field: P1; cfp: P1,"cfp.request_avatar=False, request_availabilities=False",SpeakerOrgaSerializer(context có event),'avatar' và 'availabilities' bị pop khỏi fields,Đúng như kết quả mong đợi,Pass
+V2-043-BB-02,Phân hoạch,event: P1; field: P1; cfp: P2,"request_avatar=True, require_avatar=False",SpeakerOrgaSerializer(context có event),"'avatar' còn trong fields, required=False",Đúng như kết quả mong đợi,Pass
+V2-043-BB-03,Phân hoạch,event: P1; field: P2; cfp: P3,"request_availabilities=True, require_availabilities=True; cfp.request_avatar=False","SpeakerOrgaSerializer(context có event, omit=['avatar'])",Không lỗi KeyError ('avatar' bị bỏ qua vì không có trong fields); fields['availabilities'].required=True,Đúng như kết quả mong đợi,Pass
+V2-043-BB-04,Phân hoạch,event: P2,Không event,SpeakerOrgaSerializer(),Không lỗi; 'avatar' và 'availabilities' vẫn trong fields với required mặc định,Đúng như kết quả mong đợi,Pass

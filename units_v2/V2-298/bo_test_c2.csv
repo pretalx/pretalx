@@ -1,2 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-298-WB-01,V2-298,validate_team_has_permission,test_V2_298_validate_team_has_permission.py,test_V2_298_C2_branch_L18_true_no_permission,L18→L19 (Đúng); L18→thoát hàm (Sai),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-298-WB-01,V2-298,validate_team_has_permission,test_V2_298_validate_team_has_permission.py,test_V2_298_C2_branch_L18_true_no_permission,START → 1 → 2 → EXIT ; START → 1 → EXIT,validate_team_has_permission({}),Ném ngoại lệ (pytest.raises(ValidationError)),L18→L19 (Đúng); L18→thoát hàm (Sai),Pass
+V2-298-WB-02,V2-298,validate_team_has_permission,test_V2_298_validate_team_has_permission.py,test_V2_298_C2_branch_L18_false_has_permission,START → 1 → EXIT,Gọi `test_V2_298_C2_branch_L18_false_has_permission`,assert validate_team_has_permission({'can_change_submissions': True}) is None,L18→thoát hàm (Sai),Pass

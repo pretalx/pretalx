@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-250 `get_language_from_user`
-`common/middleware/locale.py:41-43` · hàm · CC 2
+`common/middleware/locale.py:41-43` · hàm · V(G) 2
 
 **Input**
 

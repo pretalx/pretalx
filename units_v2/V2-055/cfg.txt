@@ -1,18 +1,19 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 18, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 20, V(G) = 7)
 
 START → 1
 1   L222–223: update_fields = kwargs.get("update_fields") … if self._state.adding or (   đúng → 2   sai → 3
 2   L226: return super().save(*args, **kwargs)   → EXIT
-3   L228–233: try: … old_files = {}   → 5
+3   L228–229: try: … pre_save_instance = self.__class__.objects.g…   ngoại lệ → 4   nhánh → 5
 4   L230–231: except ObjectDoesNotExist: … return super().save(*args, **kwargs)   → EXIT
-5   L234: for field in self._file_fields:   lặp → 6   thoát vòng lặp → 9
-6   L235: if old_value := getattr(pre_save_instance, field):   sai → 5   đúng → 7
-7   L236–237: new_value = getattr(self, field) … if new_value and old_value.path != new_value…   sai → 5   đúng → 8
-8   L238: old_files[field] = old_value.path   → 5
-9   L240: result = super().save(*args, **kwargs)   → 10
-10  L241: for field, path in old_files.items():   lặp → 11   thoát vòng lặp → 12
-11  L242: self._schedule_file_cleanup(field=field, path=path)   → 10
-12  L243: return result   → EXIT
+5   L233: old_files = {}   → 6
+6   L234: for field in self._file_fields:   thoát vòng lặp → 10   lặp → 7
+7   L235: if old_value := getattr(pre_save_instance, field):   sai → 6   đúng → 8
+8   L236–237: new_value = getattr(self, field) … if new_value and old_value.path != new_value…   sai → 6   đúng → 9
+9   L238: old_files[field] = old_value.path   → 6
+10  L240: result = super().save(*args, **kwargs)   → 11
+11  L241: for field, path in old_files.items():   lặp → 12   thoát vòng lặp → 13
+12  L242: self._schedule_file_cleanup(field=field, path=path)   → 11
+13  L243: return result   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L223→L226 (Đúng)

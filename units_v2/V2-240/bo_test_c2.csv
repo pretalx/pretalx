@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-240-WB-01,V2-240,ProfilePictureField.has_changed,test_V2_240_ProfilePictureField_has_changed.py,test_V2_240_C2_branch_L353_false_dict_keep_and_change,L353→L355 (Sai),START → 1 → 3 → EXIT,Pass
-V2-240-WB-02,V2-240,ProfilePictureField.has_changed,test_V2_240_ProfilePictureField_has_changed.py,test_V2_240_C2_branch_L353_true_not_dict,L353→L354 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-240-WB-01,V2-240,ProfilePictureField.has_changed,test_V2_240_ProfilePictureField_has_changed.py,test_V2_240_C2_branch_L353_false_dict_keep_and_change,START → 1 → 3 → EXIT,Gọi `test_V2_240_C2_branch_L353_false_dict_keep_and_change`,"assert ProfilePictureField.has_changed(SimpleNamespace(), None, {'action': 'keep'}) is False; assert ProfilePictureField.has_changed(SimpleNamespace(), None, {'action': 'upload'}) is True",L353→L355 (Sai),Pass
+V2-240-WB-02,V2-240,ProfilePictureField.has_changed,test_V2_240_ProfilePictureField_has_changed.py,test_V2_240_C2_branch_L353_true_not_dict,START → 1 → 2 → EXIT,Gọi `test_V2_240_C2_branch_L353_true_not_dict`,"assert ProfilePictureField.has_changed(SimpleNamespace(), None, ['not-a-dict']) is False",L353→L354 (Đúng),Pass

@@ -1,5 +1,5 @@
 ### V2-263 `ObjectTypeFilter.get_choices`
-`common/tables/log.py:22-36` · phương thức · CC 2
+`common/tables/log.py:22-36` · phương thức · V(G) 2
 
 **Input**
 

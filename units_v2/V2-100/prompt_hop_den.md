@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_100_get_option_count_help_text.py`
 
 ```markdown
-### U147 `get_option_count_help_text`
-`submission/validators/question.py:11-28` · hàm · CC 8
+### V2-100 `get_option_count_help_text`
+`submission/validators/question.py:11-28` · hàm · V(G) 5
 
 **Input**
 

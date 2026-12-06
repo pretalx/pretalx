@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-301 `Recipient.get_locale_for_event`
-`mail/domain/recipient.py:57-60` · phương thức · CC 2
+`mail/domain/recipient.py:57-60` · phương thức · V(G) 2
 
 **Input**
 

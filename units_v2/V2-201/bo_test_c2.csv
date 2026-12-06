@@ -1,2 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-201-WB-01,V2-201,event_speaker_urls,test_V2_201_event_speaker_urls.py,test_c2_loop_one_iteration,L94→L95 (lặp); L94→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-201-WB-01,V2-201,event_speaker_urls,test_V2_201_event_speaker_urls.py,test_c2_loop_zero_iterations,START → 1 → EXIT,event = SimpleNamespace(speakers=[]),assert list(event_speaker_urls(event)) == [],L94→thoát hàm (thoát vòng lặp),Pass
+V2-201-WB-02,V2-201,event_speaker_urls,test_V2_201_event_speaker_urls.py,test_c2_loop_one_iteration,START → 1 → 2 → 1 → EXIT,event = SimpleNamespace(speakers=[_make_speaker('1')]),"assert list(event_speaker_urls(event)) == ['/event/speaker/1/', '/event/speaker/1/talks.ics']",L94→L95 (lặp); L94→thoát hàm (thoát vòng lặp),Pass
+V2-201-WB-03,V2-201,event_speaker_urls,test_V2_201_event_speaker_urls.py,test_c2_loop_two_iterations,START → 1 → 2 → 1 → EXIT,"event = SimpleNamespace(speakers=[_make_speaker('1'), _make_speaker('2')])","assert list(event_speaker_urls(event)) == ['/event/speaker/1/', '/event/speaker/1/talks.ics', '/event/speaker…",L94→L95 (lặp); L94→thoát hàm (thoát vòng lặp),Pass

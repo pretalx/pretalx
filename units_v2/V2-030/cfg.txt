@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 18, V(G) = 7)
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
 
 START → 1
 1   L377: if not self.actions or not getattr(record, "pk", None):   đúng → 2   sai → 3
@@ -12,8 +12,8 @@ START → 1
 9   L396: if action.get("in_menu", True) and (text := action.get("title") or label):   đúng → 10   sai → 4
 10  L397: menu_items += self._render_menu_item(action, record, url, text)   → 4
 11  L399–400: menu = "" … if menu_items or danger_items:   đúng → 12   sai → 13
-12  L401: divider = "<hr>" if menu_items and danger_items else ""
-13  L417: html = f'<div class="action-column">{buttons}{menu}</div>'
+12  L401–402: divider = "<hr>" if menu_items and danger_it… … menu = self.render_component(   → 13
+13  L417–418: html = f'<div class="action-column">{buttons… … return mark_safe(html) # noqa: S308 -- built…   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L377→L378 (Đúng)

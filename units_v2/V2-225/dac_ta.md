@@ -1,5 +1,5 @@
 ### V2-225 `DedraftMixin.get_form_kwargs`
-`cfp/flow/base.py:354-358` · phương thức · CC 2
+`cfp/flow/base.py:354-358` · phương thức · V(G) 2
 
 **Input**
 

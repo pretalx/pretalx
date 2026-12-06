@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-027 `compute_signup_warnings`
-`schedule/domain/warnings.py:353-449` · hàm · CC 8
+`schedule/domain/warnings.py:353-449` · hàm · V(G) 8
 
 **Input**
 

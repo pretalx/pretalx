@@ -28,7 +28,7 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U187_BB_05",
+        "test": "test_V2_079_BB_05",
         "detail": "django.core.exceptions.ValidationError: ['“#FF0000” is not allowed as attribute of “background”']"
       }
     ]

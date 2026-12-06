@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-253-WB-01,V2-253,drop_sensitive_keys,test_V2_253_drop_sensitive_keys.py,test_drop_sensitive_keys_recursively_strips_sensitive_dict_keys,L30→L31 (Đúng); L30→L36 (Sai),START → 1 → 2 → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-253-WB-01,V2-253,drop_sensitive_keys,test_V2_253_drop_sensitive_keys.py,test_drop_sensitive_keys_recursively_strips_sensitive_dict_keys,START → 1 → 2 → EXIT ; START → 1 → 3 → EXIT,"payload = {'name': 'Alice', 'password': 'secret', 'nested': {'client_secret': 'xyz', 'api…","assert drop_sensitive_keys(payload) == {'name': 'Alice', 'nested': {'role': 'speaker'}, 'tags': ['a', 'b']}",L30→L31 (Đúng); L30→L36 (Sai),Pass

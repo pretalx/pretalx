@@ -10,39 +10,125 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 from types import SimpleNamespace
 
 import pytest
-
-from django.core.exceptions import DisallowedHost
-
 from django.http import Http404, HttpResponse
-
 from django.test import RequestFactory, override_settings
-
-from django.urls import Resolver404, ResolverMatch, resolve
-
-from django.utils import timezone, translation
-
+from django.urls import Resolver404, ResolverMatch
 from django_scopes import get_scope
 
+from pretalx.common.middleware import event as event_mod
 from pretalx.common.middleware.event import EventMiddleware
 
-from tests.factories import EventFactory, UserFactory
-
-from tests.utils import make_orga_user, make_request
 
 _rf = RequestFactory()
 
-def _setup_host(request, host):
-    from django.http.request import split_domain_port
 
-    request.host, request.port = split_domain_port(host)
-    request.uses_custom_domain = False
-    return request
+class _FakeEventDoesNotExist(Exception):
+    pass
 
-@pytest.mark.django_db
+
+class _FakeQuery:
+    model = SimpleNamespace(
+        DoesNotExist=_FakeEventDoesNotExist,
+        _meta=SimpleNamespace(object_name="Event"),
+    )
+
+    def __init__(self, items=None):
+        self._items = list(items or [])
+
+    def prefetch_related(self, *args):
+        return self
+
+    def select_related(self, *args):
+        return self
+
+    def annotate(self, **kwargs):
+        return self
+
+    def filter(self, **kwargs):
+        return self
+
+    def order_by(self, *args):
+        return self
+
+    def values(self, *args):
+        return self
+
+    def __getitem__(self, item):
+        return self
+
+    def clone(self):
+        return self
+
+    def get(self, **kwargs):
+        slug = (kwargs.get("slug__iexact") or "").lower()
+        for ev in self._items:
+            if ev.slug.lower() == slug:
+                return ev
+        raise _FakeEventDoesNotExist(slug)
+
+
+def _patch_event_store(monkeypatch, *events):
+    query = _FakeQuery(events)
+    monkeypatch.setattr(
+        event_mod,
+        "Event",
+        SimpleNamespace(DoesNotExist=_FakeEventDoesNotExist, objects=query),
+    )
+    monkeypatch.setattr(event_mod, "Schedule", SimpleNamespace(objects=_FakeQuery()))
+    monkeypatch.setattr(
+        event_mod, "SpeakerProfile", SimpleNamespace(objects=_FakeQuery())
+    )
+    monkeypatch.setattr(
+        event_mod, "Submission", SimpleNamespace(all_objects=_FakeQuery())
+    )
+    monkeypatch.setattr(event_mod, "Subquery", lambda qs, **kw: qs)
+    monkeypatch.setattr(event_mod, "Exists", lambda qs, **kw: qs)
+
+
+def _make_event(
+    slug="democon",
+    *,
+    is_public=True,
+    custom_domain=None,
+    locale="en",
+    plugins=(),
+):
+    base_url = (
+        f"{custom_domain.rstrip('/')}/{slug}/"
+        if custom_domain
+        else f"https://pretalx.example.com/{slug}/"
+    )
+    return SimpleNamespace(
+        slug=slug,
+        organiser=SimpleNamespace(slug="org"),
+        is_public=is_public,
+        custom_domain=custom_domain,
+        locale=locale,
+        locales=[locale] if locale == "en" else [locale, "en"],
+        timezone="UTC",
+        plugin_list=list(plugins),
+        urls=SimpleNamespace(base=SimpleNamespace(full=lambda: base_url)),
+        orga_urls=SimpleNamespace(
+            login=SimpleNamespace(
+                full=lambda: f"https://pretalx.example.com/orga/event/{slug}/login/"
+            )
+        ),
+    )
+
+
+def _make_request(path="/", *, headers=None, user=None):
+    req = _rf.get(path, headers=headers or {})
+    req.user = user or SimpleNamespace(
+        is_authenticated=False, is_anonymous=True, locale=None, timezone="UTC"
+    )
+    return req
+
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_01():
-    event = EventFactory(slug="democon", is_public=True, custom_domain=None)
-    req = make_request(None, path="/democon/schedule/", headers={"Host": "pretalx.example.com"})
+def test_V2_019_BB_01(monkeypatch):
+    event = _make_event(slug="democon", is_public=True, custom_domain=None)
+    _patch_event_store(monkeypatch, event)
+    req = _make_request("/democon/schedule/", headers={"Host": "pretalx.example.com"})
     captured = {}
 
     def get_resp(r):
@@ -57,26 +143,28 @@ def test_U031_BB_01():
     assert req.is_orga_url is False
     assert "Access-Control-Allow-Origin" not in resp
 
-@pytest.mark.django_db
+
 @override_settings(
     SITE_NETLOC="pretalx.example.com", USE_X_FORWARDED_HOST=True, DEBUG=False
 )
-def test_U031_BB_02():
-    EventFactory(slug="democon", is_public=True, custom_domain=None)
-    req = make_request(
-        None,
-        path="/democon/schedule/export/schedule.json",
+def test_V2_019_BB_02(monkeypatch):
+    event = _make_event(slug="democon", is_public=True, custom_domain=None)
+    _patch_event_store(monkeypatch, event)
+    req = _make_request(
+        "/democon/schedule/export/schedule.json",
         headers={"Host": "internal", "X-Forwarded-Host": "pretalx.example.com"},
     )
-    resp = EventMiddleware(lambda r: HttpResponse("{}", content_type="application/json"))(
-        req
-    )
+    resp = EventMiddleware(
+        lambda r: HttpResponse("{}", content_type="application/json")
+    )(req)
     assert req.host == "pretalx.example.com"
     assert resp["Access-Control-Allow-Origin"] == "*"
 
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_03():
-    req = make_request(None, path="/api/events/", headers={"Host": "pretalx.example.com:8080"})
+def test_V2_019_BB_03(monkeypatch):
+    _patch_event_store(monkeypatch)
+    req = _make_request("/api/events/", headers={"Host": "pretalx.example.com:8080"})
     captured = {}
 
     def get_resp(r):
@@ -91,32 +179,41 @@ def test_U031_BB_03():
     assert captured["scope"].get("event") is None
     assert resp["Access-Control-Allow-Origin"] == "https://a.org"
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_04():
-    event = EventFactory(slug="democon", custom_domain="https://talks.democon.org")
-    user = make_orga_user(event)
-    req = _rf.get("/orga/event/democon/", headers={"Host": "pretalx.example.com"})
-    req.user = user
+def test_V2_019_BB_04(monkeypatch):
+    event = _make_event(slug="democon", custom_domain="https://talks.democon.org")
+    _patch_event_store(monkeypatch, event)
+    user = SimpleNamespace(
+        is_authenticated=True, is_anonymous=False, locale=None, timezone="UTC"
+    )
+    req = _make_request(
+        "/orga/event/democon/", headers={"Host": "pretalx.example.com"}, user=user
+    )
     resp = EventMiddleware(lambda r: HttpResponse("ok"))(req)
     assert req.is_orga_url is True
     assert resp._csp_update["form-action"] == ["https://talks.democon.org/democon/"]
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_05():
-    EventFactory(slug="democon", custom_domain=None)
-    req = make_request(None, path="/orga/event/democon/", headers={"Host": "pretalx.example.com"})
+def test_V2_019_BB_05(monkeypatch):
+    event = _make_event(slug="democon", custom_domain=None)
+    _patch_event_store(monkeypatch, event)
+    req = _make_request("/orga/event/democon/", headers={"Host": "pretalx.example.com"})
     get_resp = lambda r: pytest.fail("get_response should not be called")
     resp = EventMiddleware(get_resp)(req)
     assert resp.status_code == 302
-    assert "next=/orga/event/democon/" in resp["Location"] or "next=%2Forga%2Fevent%2Fdemocon%2F" in resp["Location"]
+    assert (
+        "next=/orga/event/democon/" in resp["Location"]
+        or "next=%2Forga%2Fevent%2Fdemocon%2F" in resp["Location"]
+    )
     assert not hasattr(resp, "_csp_update")
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_06(mocker):
-    EventFactory(slug="democon", plugins="tests")
+def test_V2_019_BB_06(monkeypatch, mocker):
+    event = _make_event(slug="democon", plugins=["tests"])
+    _patch_event_store(monkeypatch, event)
     match = ResolverMatch(
         func=lambda r: None,
         args=(),
@@ -129,15 +226,16 @@ def test_U031_BB_06(mocker):
         "pretalx.common.middleware.event.apps.get_app_config",
         return_value=SimpleNamespace(PretalxPluginMeta=SimpleNamespace(visible=True)),
     )
-    req = make_request(None, path="/democon/p/tests/", headers={"Host": "pretalx.example.com"})
+    req = _make_request("/democon/p/tests/", headers={"Host": "pretalx.example.com"})
     resp = EventMiddleware(lambda r: HttpResponse("plugin-ok"))(req)
     assert resp.status_code == 200
     assert resp.content == b"plugin-ok"
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_07(mocker):
-    EventFactory(slug="democon", plugins="")
+def test_V2_019_BB_07(monkeypatch, mocker):
+    event = _make_event(slug="democon", plugins=[])
+    _patch_event_store(monkeypatch, event)
     match = ResolverMatch(
         func=lambda r: None,
         args=(),
@@ -150,49 +248,58 @@ def test_U031_BB_07(mocker):
         "pretalx.common.middleware.event.apps.get_app_config",
         return_value=SimpleNamespace(PretalxPluginMeta=SimpleNamespace(visible=False)),
     )
-    req = make_request(None, path="/democon/p/hidden/", headers={"Host": "pretalx.example.com"})
+    req = _make_request("/democon/p/hidden/", headers={"Host": "pretalx.example.com"})
     resp = EventMiddleware(lambda r: HttpResponse("hidden-ok"))(req)
     assert resp.status_code == 200
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_08(mocker):
-    EventFactory(slug="democon", custom_domain="https://talks.democon.org", locale="de")
-    req = make_request(None, path="/democon/schedule/", headers={"Host": "pretalx.example.com"})
+def test_V2_019_BB_08(monkeypatch, mocker):
+    event = _make_event(
+        slug="democon", custom_domain="https://talks.democon.org", locale="de"
+    )
+    _patch_event_store(monkeypatch, event)
+    req = _make_request("/democon/schedule/", headers={"Host": "pretalx.example.com"})
     spy_locale = mocker.spy(EventMiddleware, "_select_locale")
     resp = EventMiddleware(lambda r: pytest.fail("should not call get_response"))(req)
     assert resp.status_code == 302
     assert resp["Location"] == "https://talks.democon.org/democon/schedule/"
     spy_locale.assert_not_called()
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_09():
-    event = EventFactory(slug="democon")
-    req = make_request(None, path="/democon/khong-ton-tai/xyz/", headers={"Host": "pretalx.example.com"})
+def test_V2_019_BB_09(monkeypatch):
+    event = _make_event(slug="democon")
+    _patch_event_store(monkeypatch, event)
+    req = _make_request(
+        "/democon/khong-ton-tai/xyz/", headers={"Host": "pretalx.example.com"}
+    )
     with pytest.raises(Resolver404):
         EventMiddleware(lambda r: HttpResponse())(req)
     assert req.event == event
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_10():
-    req = make_request(None, path="/nope/", headers={"Host": "pretalx.example.com"})
+def test_V2_019_BB_10(monkeypatch):
+    _patch_event_store(monkeypatch)
+    req = _make_request("/nope/", headers={"Host": "pretalx.example.com"})
     with pytest.raises(Http404):
         EventMiddleware(lambda r: HttpResponse())(req)
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_11():
-    EventFactory(slug="democon", custom_domain="https://talks.democon.org")
-    req = make_request(None, path="/democon/", headers={"Host": "other.org"})
+def test_V2_019_BB_11(monkeypatch):
+    event = _make_event(slug="democon", custom_domain="https://talks.democon.org")
+    _patch_event_store(monkeypatch, event)
+    req = _make_request("/democon/", headers={"Host": "other.org"})
     with pytest.raises(Http404):
         EventMiddleware(lambda r: pytest.fail("should not call get_response"))(req)
 
-@pytest.mark.django_db
+
 @override_settings(SITE_NETLOC="pretalx.example.com", DEBUG=False)
-def test_U031_BB_12(mocker):
-    EventFactory(slug="democon", plugins="")
+def test_V2_019_BB_12(monkeypatch, mocker):
+    event = _make_event(slug="democon", plugins=[])
+    _patch_event_store(monkeypatch, event)
     match = ResolverMatch(
         func=lambda r: None,
         args=(),
@@ -205,6 +312,6 @@ def test_U031_BB_12(mocker):
         "pretalx.common.middleware.event.apps.get_app_config",
         return_value=SimpleNamespace(PretalxPluginMeta=SimpleNamespace(visible=True)),
     )
-    req = make_request(None, path="/democon/p/tests/", headers={"Host": "pretalx.example.com"})
+    req = _make_request("/democon/p/tests/", headers={"Host": "pretalx.example.com"})
     with pytest.raises(Http404):
         EventMiddleware(lambda r: HttpResponse())(req)

@@ -1,5 +1,5 @@
 ### V2-272 `CRUDView.permission_denied`
-`common/views/generic.py:340-347` · phương thức · CC 2
+`common/views/generic.py:340-347` · phương thức · V(G) 2
 
 **Input**
 

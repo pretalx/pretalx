@@ -28,11 +28,11 @@
     "robust_bva_tcs": 13,
     "failed_cases": [
       {
-        "test": "test_U065_BB_05",
+        "test": "test_V2_036_BB_05",
         "detail": "AssertionError: assert {'large': 9, 'small': 'days until event start', 'priority': 10} is {'large': 'p', 'priority': 0}"
       },
       {
-        "test": "test_U065_BB_13",
+        "test": "test_V2_036_BB_13",
         "detail": "AssertionError: assert 'sessions' == 'session'\n  \n  - session\n  + sessions\n  ?        +"
       }
     ]

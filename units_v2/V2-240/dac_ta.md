@@ -1,5 +1,5 @@
 ### V2-240 `ProfilePictureField.has_changed`
-`common/forms/fields.py:352-355` · phương thức · CC 2
+`common/forms/fields.py:352-355` · phương thức · V(G) 2
 
 **Input**
 

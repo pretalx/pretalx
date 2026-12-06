@@ -1,5 +1,5 @@
 ### V2-052 `Command.build_event`
-`common/management/commands/create_test_event.py:54-132` · phương thức · CC 6
+`common/management/commands/create_test_event.py:54-132` · phương thức · V(G) 6
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-262 `TableFilterSet.is_set`
-`common/tables/filters.py:540-545` · phương thức · CC 2
+`common/tables/filters.py:540-545` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U158 `datetimerange`
-`common/templatetags/datetimerange.py:48-74` · hàm (filter template) · CC 7
+### V2-108 `datetimerange`
+`common/templatetags/datetimerange.py:48-74` · hàm (filter template) · V(G) 4
 
 **Input**
 

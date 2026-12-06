@@ -1,5 +1,5 @@
 ### V2-063 `CfPForm.clean_count_length_in`
-`orga/forms/cfp.py:103-128` · phương thức · CC 6
+`orga/forms/cfp.py:103-128` · phương thức · V(G) 6
 
 **Input**
 

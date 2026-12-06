@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-237-WB-01,V2-237,CssField.clean,test_V2_237_CssField_clean.py,test_css_field_clean_runs_tail_validation_only_when_empty,L217→L218 (Đúng); L217→L220 (Sai),START → 1 → 2 → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-237-WB-01,V2-237,CssField.clean,test_V2_237_CssField_clean.py,test_css_field_clean_runs_tail_validation_only_when_empty,START → 1 → 2 → 3 → EXIT ; START → 1 → 3 → EXIT,field = CssField(required=False); validate_calls = []; run_calls = [] (+4 thiết lập),assert result_empty is None; assert validate_calls == [None]; assert run_calls == [None] (+3 assert),L217→L218 (Đúng); L217→L220 (Sai),Pass

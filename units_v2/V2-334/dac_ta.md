@@ -1,5 +1,5 @@
 ### V2-334 `InvitationView.post`
-`orga/views/event.py:554-560` · phương thức · CC 2
+`orga/views/event.py:554-560` · phương thức · V(G) 2
 
 **Input**
 

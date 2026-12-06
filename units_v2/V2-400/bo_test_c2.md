@@ -3,8 +3,9 @@
 - Source File: `src/pretalx/submission/validators/review.py` (dòng 18–26)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_400_validate_non_independent_category_remains.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 4`, `E = 4`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
@@ -13,7 +14,7 @@
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-400-WB-01 | P1 | `test_c2_branch_L19_to_L24_true_raises_validation_error` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_400_validate_non_independent_category_remains.py` | L19→L24 (Đúng) | Pass |
-| V2-400-WB-02 | P2 | `test_c2_branch_L19_to_exit_false_returns_none` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_400_validate_non_independent_category_remains.py` | L19→thoát hàm (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-400-WB-01 | P1 | `test_c2_branch_L19_to_L24_true_raises_validation_error` | category, score_categories, excluded_qs, filtered_qs = _make_mock_category(pk=5, exists_r…; validate_non_independent_category_remains(category) | Ném ngoại lệ (pytest.raises(ValidationError)); score_categories.exclude.assert_called_once_with(pk=5); excluded_qs.filter.assert_called_once_with(is_independent=False) (+2 assert) | L19→L24 (Đúng) | Pass |
+| V2-400-WB-02 | P2 | `test_c2_branch_L19_to_exit_false_returns_none` | category, score_categories, excluded_qs, filtered_qs = _make_mock_category(pk=5, exists_r… | assert validate_non_independent_category_remains(category) is None; score_categories.exclude.assert_called_once_with(pk=5); excluded_qs.filter.assert_called_once_with(is_independent=False) (+1 assert) | L19→thoát hàm (Sai) | Pass |

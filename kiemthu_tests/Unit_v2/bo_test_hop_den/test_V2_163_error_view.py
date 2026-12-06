@@ -20,11 +20,11 @@ from pretalx.common.views.errors import (
 
 _rf = RequestFactory()
 
-@pytest.mark.parametrize('code, expected_fn', [(4031, handle_csrf_failure), (500, handle_500)], ids=['U276-BB-01', 'U276-BB-02'])
+@pytest.mark.parametrize('code, expected_fn', [(4031, handle_csrf_failure), (500, handle_500)], ids=['V2-163-BB-01', 'V2-163-BB-02'])
 def test_error_view_direct_handlers(code, expected_fn):
     assert error_view(code) is expected_fn
 
-@pytest.mark.parametrize('code, target, exc_type, call_args, call_kwargs', [(404, 'handle_404', Http404, (), {})], ids=['U276-BB-03'])
+@pytest.mark.parametrize('code, target, exc_type, call_args, call_kwargs', [(404, 'handle_404', Http404, (), {})], ids=['V2-163-BB-03'])
 def test_error_view_wrapped_handlers(
     mocker, code, target, exc_type, call_args, call_kwargs
 ):
@@ -35,7 +35,7 @@ def test_error_view_wrapped_handlers(
     assert isinstance(spy.call_args.kwargs["exception"], exc_type)
     assert resp.status_code == code
 
-@pytest.mark.parametrize('codes', [(418,)], ids=['U276-BB-04'])
+@pytest.mark.parametrize('codes', [(418,)], ids=['V2-163-BB-04'])
 def test_error_view_unsupported_codes(codes):
     for code in codes:
         with pytest.raises(KeyError):
@@ -43,11 +43,11 @@ def test_error_view_unsupported_codes(codes):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('code, expected_fn', [(4031, handle_csrf_failure), (500, handle_500)], ids=['U276-BB-05', 'U276-BB-06'])
+@pytest.mark.parametrize('code, expected_fn', [(4031, handle_csrf_failure), (500, handle_500)], ids=['V2-163-BB-05', 'V2-163-BB-06'])
 def test_error_view_direct_handlers_bva(code, expected_fn):
     assert error_view(code) is expected_fn
 
-@pytest.mark.parametrize('code, target, exc_type, call_args, call_kwargs', [(400, 'handle_400', SuspiciousOperation, (), {}), (403, 'handle_403', PermissionDenied, (), {}), (404, 'handle_404', Http404, ('x',), {'a': 1})], ids=['U276-BB-07', 'U276-BB-08', 'U276-BB-09'])
+@pytest.mark.parametrize('code, target, exc_type, call_args, call_kwargs', [(400, 'handle_400', SuspiciousOperation, (), {}), (403, 'handle_403', PermissionDenied, (), {}), (404, 'handle_404', Http404, ('x',), {'a': 1})], ids=['V2-163-BB-07', 'V2-163-BB-08', 'V2-163-BB-09'])
 def test_error_view_wrapped_handlers_bva(
     mocker, code, target, exc_type, call_args, call_kwargs
 ):
@@ -58,7 +58,7 @@ def test_error_view_wrapped_handlers_bva(
     assert isinstance(spy.call_args.kwargs["exception"], exc_type)
     assert resp.status_code == code
 
-@pytest.mark.parametrize('codes', [(4030, 4032), (499, 501), (399, 401, 402, 405)], ids=['U276-BB-10', 'U276-BB-11', 'U276-BB-12'])
+@pytest.mark.parametrize('codes', [(4030, 4032), (499, 501), (399, 401, 402, 405)], ids=['V2-163-BB-10', 'V2-163-BB-11', 'V2-163-BB-12'])
 def test_error_view_unsupported_codes_bva(codes):
     for code in codes:
         with pytest.raises(KeyError):

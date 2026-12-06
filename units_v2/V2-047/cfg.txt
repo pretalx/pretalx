@@ -1,16 +1,20 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 12, E = 16, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 16, E = 22, V(G) = 8)
 
 START → 1
-1   L146–168: store = SessionStore(request.POST.get("sessi… … if f"child_session_{request.event.pk}" not i…   đúng → 2   sai → 3
-2   L169: raise PermissionDenied(phrases.base.back_try_again)   → EXIT
-3   L171–173: request.session[key] = parent … if target := request.POST.get("target"):   sai → 10   đúng → 4
-4   L174–175: match target: … case "cfp":   khớp → 5   không khớp → 6
-5   L176: url = request.event.cfp.urls.public   → 10
-6   L177: case "schedule":   khớp → 7   không khớp → 8
-7   L178: url = request.event.urls.schedule   → 10
-8   L179: case "wip_schedule":   không khớp → 10   khớp → 9
-9   L180: url = request.event.wip_schedule.urls.public   → 10
-10  L181: return redirect(url)   → EXIT
+1   L146–149: store = SessionStore(request.POST.get("sessi… … data = store.load()   ngoại lệ → 2   nhánh → 3
+2   L150–154: except ( … raise PermissionDenied(phrases.base.back_try…   → EXIT
+3   L156–161: key = f"pretalx_event_access_{request.event.… … parentdata = sparent.load()   ngoại lệ → 4   nhánh → 5
+4   L162–166: except ( … raise PermissionDenied(phrases.base.back_try…   → EXIT
+5   L168: if f"child_session_{request.event.pk}" not in parentdata:   đúng → 6   sai → 7
+6   L169: raise PermissionDenied(phrases.base.back_try_again)   → EXIT
+7   L171–173: request.session[key] = parent … if target := request.POST.get("target"):   sai → 14   đúng → 8
+8   L174–175: match target: … case "cfp":   không khớp → 10   khớp → 9
+9   L176: url = request.event.cfp.urls.public   → 14
+10  L177: case "schedule":   khớp → 11   không khớp → 12
+11  L178: url = request.event.urls.schedule   → 14
+12  L179: case "wip_schedule":   khớp → 13   không khớp → 14
+13  L180: url = request.event.wip_schedule.urls.public   → 14
+14  L181: return redirect(url)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L168→L169 (Đúng)

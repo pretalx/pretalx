@@ -1,5 +1,5 @@
 ### V2-087 `ComposeMailBaseView.get_form_kwargs`
-`orga/views/mails.py:461-481` · phương thức · CC 5
+`orga/views/mails.py:461-481` · phương thức · V(G) 5
 
 **Input**
 

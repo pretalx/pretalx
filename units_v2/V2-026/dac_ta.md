@@ -1,5 +1,5 @@
-### U099 `BulkTagging.post`
-`orga/views/review.py:408-450` · phương thức · CC 11
+### V2-026 `BulkTagging.post`
+`orga/views/review.py:408-450` · phương thức · V(G) 8
 
 **Input**
 

@@ -28,8 +28,8 @@
     "robust_bva_tcs": 0,
     "failed_cases": [
       {
-        "test": "test_U129_BB_03",
-        "detail": "AssertionError: assert {'steps': {}} == {}\n  \n  Left contains 1 more item:\n  {'steps': {}}\n  Use -v to get more diff"
+        "test": "test_V2_045_BB_03",
+        "detail": "KeyError: 'steps'"
       }
     ]
   },

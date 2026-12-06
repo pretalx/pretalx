@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-085 `OutboxSend.single_send`
-`orga/views/mails.py:164-189` · phương thức · CC 5
+`orga/views/mails.py:164-189` · phương thức · V(G) 5
 
 **Input**
 

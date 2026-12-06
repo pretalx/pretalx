@@ -1,5 +1,5 @@
 ### V2-233 `SubmissionInviteAcceptView.post`
-`cfp/views/user.py:735-742` · phương thức (`@transaction.atomic`) · CC 2
+`cfp/views/user.py:735-742` · phương thức (`@transaction.atomic`) · V(G) 2
 
 **Input**
 

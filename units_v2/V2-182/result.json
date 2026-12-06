@@ -28,8 +28,8 @@
     "robust_bva_tcs": 2,
     "failed_cases": [
       {
-        "test": "test_U216_BB_06",
-        "detail": "assert [1, 1] == [1]\n  \n  Left contains one more item: 1\n  Use -v to get more diff"
+        "test": "test_V2_182_BB_06",
+        "detail": "assert [10, 10] == [10]\n  \n  Left contains one more item: 10\n  Use -v to get more diff"
       }
     ]
   },

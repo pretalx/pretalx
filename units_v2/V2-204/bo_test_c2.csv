@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-204-WB-01,V2-204,ExporterView.get,test_V2_204_ExporterView_get.py,test_c2_has_response_branch_false,L102→L104 (Sai),START → 1 → 3 → EXIT,Pass
-V2-204-WB-02,V2-204,ExporterView.get,test_V2_204_ExporterView_get.py,test_c2_no_response_branch_true,L102→L103 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-204-WB-01,V2-204,ExporterView.get,test_V2_204_ExporterView_get.py,test_c2_no_response_branch_true,START → 1 → 2 → EXIT,"view = SimpleNamespace(exporter=None, schedule=None); request = SimpleNamespace(event=SimpleNamespace(wip_schedule=SimpleNamespace())); ExporterView.get(view, request, name='missing')",Ném ngoại lệ (pytest.raises(Http404)),L102→L103 (Đúng),Pass
+V2-204-WB-02,V2-204,ExporterView.get,test_V2_204_ExporterView_get.py,test_c2_has_response_branch_false,START → 1 → 3 → EXIT,resp = HttpResponse('data'); stub = MagicMock(return_value=resp); sched = SimpleNamespace(version='1.0') (+2 thiết lập),"assert ExporterView.get(view, request) is resp; stub.assert_called_once_with(request, 'schedule.json', sched)",L102→L104 (Sai),Pass

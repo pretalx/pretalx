@@ -1,15 +1,15 @@
-Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 14, V(G) = 5)
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 16, V(G) = 6)
 
 START → 1
-1   L19: from pretalx.agenda.html_export import export_event_html, get_export_zip_path # noqa: P…
-2   L23–27: with scopes_disabled(): … if not event:   đúng → 3   sai → 4
-3   L28–29: LOGGER.error("Could not find Event ID %s for… … return None   → EXIT
-4   L31–32: with scope(event=event): … if not event.current_schedule:   đúng → 5   sai → 6
-5   L33–36: LOGGER.error( … return None   → EXIT
-6   L38–39: cached_file = CachedFile.objects.filter(id=c… … if cached_file_id and not cached_file:   đúng → 7   sai → 8
-7   L40–41: LOGGER.error("CachedFile %s could not be fou… … return None   → EXIT
-8   L43–45: export_event_html(event, as_zip=True) … if cached_file:   đúng → 9   sai → EXIT
-9   L46–54: zip_path = get_export_zip_path(event) … return cached_file_id   → EXIT
+1   L19–27: from pretalx.agenda.html_export import expor… … if not event:   đúng → 2   sai → 3
+2   L28–29: LOGGER.error("Could not find Event ID %s for… … return None   → EXIT
+3   L31–32: with scope(event=event): … if not event.current_schedule:   đúng → 4   sai → 5
+4   L33–36: LOGGER.error( … return None   → EXIT
+5   L38–39: cached_file = CachedFile.objects.filter(id=c… … if cached_file_id and not cached_file:   đúng → 6   sai → 7
+6   L40–41: LOGGER.error("CachedFile %s could not be fou… … return None   → EXIT
+7   L43–45: export_event_html(event, as_zip=True) … if cached_file:   đúng → 8   sai → EXIT
+8   L46–48: zip_path = get_export_zip_path(event) … with zip_path.open("rb") as f:   ngoại lệ → 10   nhánh → 9
+9   L49–54: cached_file.file.save(cached_file.filename, … … return cached_file_id   → EXIT
 10  L51–53: except FileNotFoundError: … return None   → EXIT
 
 Danh sách nhánh C2 cần phủ:

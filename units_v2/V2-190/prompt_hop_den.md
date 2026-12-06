@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-190 `validate_email_unique`
-`person/validators.py:8-27` · hàm · CC 3
+`person/validators.py:8-27` · hàm · V(G) 3
 
 **Input**
 

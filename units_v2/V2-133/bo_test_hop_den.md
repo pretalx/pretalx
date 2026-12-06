@@ -31,10 +31,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U113-BB-01` | Phân hoạch | context: P1; url: P1; is_public: P1; link: P1; expand: P1 | r1 public link='https://b.org', r2 public link='https://a.org' | context={} | Trả về [r2.pk, r1.pk] (sắp theo link) | Đúng như kết quả mong đợi | **Pass** |
-| `U113-BB-02` | Phân hoạch | context: P2; url: P2; is_public: P1; link: P2; expand: P2 | r5 public là file upload (link=None, url build từ base); ?expand=resources | context={'public_resources': True} | Trả về list dict serialize của r5 (link None sắp như '', không lỗi) | Đúng như kết quả mong đợi | **Pass** |
-| `U113-BB-03` | Phân hoạch | context: P3; url: P1; is_public: P2; link: P1; expand: P1 | r3 private link='https://c.org' | context={'public_resources': False} | Trả về [r3.pk] | Đúng như kết quả mong đợi | **Pass** |
-| `U113-BB-04` | Phân hoạch | url: P3 | r4 public, link='' và không file | context={} | r4 bị loại → [] | Đúng như kết quả mong đợi | **Pass** |
-| `U113-BB-05` | Biên | số tài nguyên (obj.resources) = 0 | Submission không resource | context={} | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
-| `U113-BB-06` | Cận biên | số tài nguyên (obj.resources) = 1 | Submission có r1 public link='https://b.org' | context={} | Trả về [r1.pk] | Đúng như kết quả mong đợi | **Pass** |
-| `U113-BB-07` | Cận biên | số tài nguyên (obj.resources) = 2 | Submission có r1 (link='https://b.org') và r2 (link='https://a.org') | context={} | Trả về [r2.pk, r1.pk] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-01` | Phân hoạch | context: P1; url: P1; is_public: P1; link: P1; expand: P1 | r1 public link='https://b.org', r2 public link='https://a.org' | context={} | Trả về [r2.pk, r1.pk] (sắp theo link) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-02` | Phân hoạch | context: P2; url: P2; is_public: P1; link: P2; expand: P2 | r5 public là file upload (link=None, url build từ base); ?expand=resources | context={'public_resources': True} | Trả về list dict serialize của r5 (link None sắp như '', không lỗi) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-03` | Phân hoạch | context: P3; url: P1; is_public: P2; link: P1; expand: P1 | r3 private link='https://c.org' | context={'public_resources': False} | Trả về [r3.pk] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-04` | Phân hoạch | url: P3 | r4 public, link='' và không file | context={} | r4 bị loại → [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-05` | Biên | số tài nguyên (obj.resources) = 0 | Submission không resource | context={} | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-06` | Cận biên | số tài nguyên (obj.resources) = 1 | Submission có r1 public link='https://b.org' | context={} | Trả về [r1.pk] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-133-BB-07` | Cận biên | số tài nguyên (obj.resources) = 2 | Submission có r1 (link='https://b.org') và r2 (link='https://a.org') | context={} | Trả về [r2.pk, r1.pk] | Đúng như kết quả mong đợi | **Pass** |

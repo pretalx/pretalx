@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_346_OrganiserDetail_get_context_data.py`
 
 ```markdown
-### U291 `OrganiserDetail.get_context_data`
-`orga/views/organiser.py:336-343` · phương thức · CC 3
+### V2-346 `OrganiserDetail.get_context_data`
+`orga/views/organiser.py:336-343` · phương thức · V(G) 2
 
 **Input**
 

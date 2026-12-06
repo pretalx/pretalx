@@ -1,5 +1,5 @@
 ### V2-218 `AnswerOptionViewSet.perform_destroy`
-`api/views/question.py:201-208` · phương thức · CC 2
+`api/views/question.py:201-208` · phương thức · V(G) 2
 
 **Input**
 

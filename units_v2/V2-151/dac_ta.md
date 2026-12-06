@@ -1,5 +1,5 @@
 ### V2-151 `default_activitylog_object_link`
-`common/log.py:636-642` · hàm (`@receiver(activitylog_object_link)`) · CC 3
+`common/log.py:636-642` · hàm (`@receiver(activitylog_object_link)`) · V(G) 3
 
 **Input**
 

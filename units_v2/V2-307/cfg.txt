@@ -1,11 +1,10 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 6, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 7, V(G) = 3)
 
 START → 1
-1   L106: from pretalx.mail.domain.placeholders import placeholders_for_template # noqa: PLC0415 …
-2   L108–109: super().clean() … if not self.text or not self.event_id:   đúng → 3   sai → 4
-3   L110: return   → EXIT
-4   L111–112: try: … validate_text_no_empty_links(   → EXIT
-5   L115–116: except ValidationError as exc: … raise ValidationError({"text": exc.messages}…   → EXIT
+1   L106–109: from pretalx.mail.domain.placeholders import… … if not self.text or not self.event_id:   đúng → 2   sai → 3
+2   L110: return   → EXIT
+3   L111–112: try: … validate_text_no_empty_links(   ngoại lệ → 4   nhánh → EXIT
+4   L115–116: except ValidationError as exc: … raise ValidationError({"text": exc.messages}…   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L109→L110 (Đúng)

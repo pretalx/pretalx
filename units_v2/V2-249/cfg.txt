@@ -1,9 +1,10 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 7, V(G) = 3)
 
 START → 1
 1   L22: for address in options["email"]:   lặp → 2   thoát vòng lặp → EXIT
-2   L23–32: try: … self.stdout.write(self.style.SUCCESS(f"Test …   → 1
-3   L33–34: except (OSError, smtplib.SMTPException) as e: … self.stderr.write(   → 1
+2   L23–24: try: … task_send_transient.apply(   nhánh → 3   ngoại lệ → 4
+3   L32: self.stdout.write(self.style.SUCCESS(f"Test email sent to {address}"))   → 1
+4   L33–34: except (OSError, smtplib.SMTPException) as e: … self.stderr.write(   → 1
 
 Danh sách nhánh C2 cần phủ:
   1. L22→L23 (lặp)

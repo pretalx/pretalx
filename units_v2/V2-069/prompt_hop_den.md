@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-069 `V1SubmitterAccessCodeSerializer.update`
-`api/serializers/access_code.py:132-144` · phương thức · CC 5
+`api/serializers/access_code.py:132-144` · phương thức · V(G) 5
 
 **Input**
 

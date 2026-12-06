@@ -20,5 +20,5 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U358-BB-01` | Phân hoạch | can_delete_profile: P1 | - | RemoveSpeakerForm(can_delete_profile=True) | 'delete_profile' có trong form.fields, required=False | Đúng như kết quả mong đợi | **Pass** |
-| `U358-BB-02` | Phân hoạch | can_delete_profile: P2 | - | RemoveSpeakerForm(can_delete_profile=None, data={'delete_profile':'on'}) | Field 'delete_profile' bị bỏ; form.is_valid() True và cleaned_data không có 'delete_profile' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-309-BB-01` | Phân hoạch | can_delete_profile: P1 | - | RemoveSpeakerForm(can_delete_profile=True) | 'delete_profile' có trong form.fields, required=False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-309-BB-02` | Phân hoạch | can_delete_profile: P2 | - | RemoveSpeakerForm(can_delete_profile=None, data={'delete_profile':'on'}) | Field 'delete_profile' bị bỏ; form.is_valid() True và cleaned_data không có 'delete_profile' | Đúng như kết quả mong đợi | **Pass** |

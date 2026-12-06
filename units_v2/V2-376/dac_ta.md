@@ -1,5 +1,5 @@
-### U387 `Schedule.previous_schedule`
-`schedule/models/schedule.py:113-118` · thuộc tính (cached) · CC 2
+### V2-376 `Schedule.previous_schedule`
+`schedule/models/schedule.py:113-118` · thuộc tính (cached) · V(G) 2
 
 **Input**
 

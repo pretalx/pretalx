@@ -1,5 +1,5 @@
-### U129 `CfPFlow.update_field_config`
-`cfp/flow/flow.py:149-168` · phương thức · CC 8
+### V2-045 `CfPFlow.update_field_config`
+`cfp/flow/flow.py:149-168` · phương thức · V(G) 6
 
 **Input**
 

@@ -8,39 +8,44 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 """
 
 import pytest
-from django.core.exceptions import ValidationError
-from pretalx.submission.validators.question import (
-    get_option_count_help_text,
-    validate_option_count,
-)
-from tests.factories import EventFactory
+
+from pretalx.submission.validators.question import get_option_count_help_text
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.fixture
-def event(db):
-    return EventFactory()
 
-@pytest.mark.parametrize('text, min_number, max_number, expected', [('Pick', None, None, 'Pick'), ('Pick', 2, 4, 'Pick Please select between 2 and 4 options.'), (None, 1, None, 'Please select at least 1 options.'), ('', 0, 4, 'Please select at most 4 options.')], ids=['U147-BB-01', 'U147-BB-02', 'U147-BB-03', 'U147-BB-04'])
+@pytest.mark.parametrize(
+    "text, min_number, max_number, expected",
+    [
+        ("Pick", None, None, "Pick"),
+        ("Pick", 2, 4, "Pick Please select between 2 and 4 options."),
+        (None, 1, None, "Please select at least 1 options."),
+        ("", 0, 4, "Please select at most 4 options."),
+    ],
+    ids=["V2-100-BB-01", "V2-100-BB-02", "V2-100-BB-03", "V2-100-BB-04"],
+)
 def test_get_option_count_help_text(text, min_number, max_number, expected):
     assert get_option_count_help_text(text, min_number, max_number) == expected
 
+
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
+
 @pytest.mark.parametrize(
-    'text, min_number, max_number, expected',
+    "text, min_number, max_number, expected",
     [
-        ('', 2, 2, 'Please select exactly 2 options.'),
-        ('Pick', 2, 3, 'Pick Please select between 2 and 3 options.'),
-        ('Pick', 1, 4, 'Pick Please select between 1 and 4 options.'),
-        ('Pick', None, 0, 'Pick'),
-        ('', None, 1, 'Please select at most 1 options.'),
+        ("", 2, 2, "Please select exactly 2 options."),
+        ("Pick", 2, 3, "Pick Please select between 2 and 3 options."),
+        ("Pick", 1, 4, "Pick Please select between 1 and 4 options."),
+        ("Pick", None, 0, "Pick"),
+        ("", None, 1, "Please select at most 1 options."),
     ],
-    ids=['U147-BB-05', 'U147-BB-06', 'U147-BB-08', 'U147-BB-09', 'U147-BB-10'],
+    ids=["V2-100-BB-05", "V2-100-BB-06", "V2-100-BB-08", "V2-100-BB-09", "V2-100-BB-10"],
 )
 def test_get_option_count_help_text_bva(text, min_number, max_number, expected):
     assert get_option_count_help_text(text, min_number, max_number) == expected
 
+
 # NGHI LỖI: không kiểm tra min>max
-def test_U147_BB_07():
+def test_V2_100_BB_07():
     assert get_option_count_help_text("", 3, 2) != "Please select between 3 and 2 options."

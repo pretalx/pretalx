@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_358_create_speaker_profile.py`
 
 ```markdown
-### U191 `create_speaker_profile`
-`person/domain/profile.py:21-41` · hàm · CC 6
+### V2-358 `create_speaker_profile`
+`person/domain/profile.py:21-41` · hàm · V(G) 2
 
 **Input**
 

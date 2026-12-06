@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-251-WB-01,V2-251,ActivityLog.detail_url,test_V2_251_ActivityLog_detail_url.py,test_v2_251_c2_branch_false_no_event,L107→L112 (Sai),START → 1 → 3 → EXIT,Pass
-V2-251-WB-02,V2-251,ActivityLog.detail_url,test_V2_251_ActivityLog_detail_url.py,test_v2_251_c2_branch_true_has_event,L107→L108 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-251-WB-01,V2-251,ActivityLog.detail_url,test_V2_251_ActivityLog_detail_url.py,test_v2_251_c2_branch_true_has_event,START → 1 → 2 → EXIT,"calls = []; self_stub = SimpleNamespace(event=SimpleNamespace(slug='conf26'), pk=10); result = log_mod.ActivityLog.detail_url.func(self_stub)","assert result == '/fake/orga:event.history.detail/conf26/10'; assert calls == [('orga:event.history.detail', {'event': 'conf26', 'pk': 10})]",L107→L108 (Đúng),Pass
+V2-251-WB-02,V2-251,ActivityLog.detail_url,test_V2_251_ActivityLog_detail_url.py,test_v2_251_c2_branch_false_no_event,START → 1 → 3 → EXIT,"calls = []; self_stub = SimpleNamespace(event=None, pk=11); result = log_mod.ActivityLog.detail_url.func(self_stub)","assert result == '/fake/orga:admin.log.detail/11'; assert calls == [('orga:admin.log.detail', {'pk': 11})]",L107→L112 (Sai),Pass

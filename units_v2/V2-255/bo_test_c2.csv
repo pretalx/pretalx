@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-255-WB-01,V2-255,ColourColumn.render,test_V2_255_ColourColumn_render.py,test_colour_column_render_fallback_record_color_branch,L139→L142 (Sai),START → 1 → 3 → EXIT,Pass
-V2-255-WB-02,V2-255,ColourColumn.render,test_V2_255_ColourColumn_render.py,test_colour_column_render_value_has_color_branch,L139→L140 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-255-WB-01,V2-255,ColourColumn.render,test_V2_255_ColourColumn_render.py,test_colour_column_render_value_has_color_branch,START → 1 → 2 → 4 → EXIT,dot_mock = MagicMock(return_value='DOT1'); col = ColourColumn.__new__(ColourColumn),"assert col.render(_Colored(), SimpleNamespace(color='#999999')) == 'DOT1'; dot_mock.assert_called_once_with(color='#123456', label='Label')",L139→L140 (Đúng),Pass
+V2-255-WB-02,V2-255,ColourColumn.render,test_V2_255_ColourColumn_render.py,test_colour_column_render_fallback_record_color_branch,START → 1 → 3 → 4 → EXIT,dot_mock = MagicMock(return_value='DOT2'); col = ColourColumn.__new__(ColourColumn),"assert col.render('Plain', SimpleNamespace(color='#abcdef')) == 'DOT2'; dot_mock.assert_called_once_with(color='#abcdef', label='Plain')",L139→L142 (Sai),Pass

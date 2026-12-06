@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-251 `ActivityLog.detail_url`
-`common/models/log.py:106-112` · thuộc tính (`@cached_property`) · CC 2
+`common/models/log.py:106-112` · thuộc tính (`@cached_property`) · V(G) 2
 
 **Input**
 

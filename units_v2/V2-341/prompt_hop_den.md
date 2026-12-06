@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-341 `ComposeTeamsMail.form_valid`
-`orga/views/mails.py:600-607` · phương thức · CC 2
+`orga/views/mails.py:600-607` · phương thức · V(G) 2
 
 **Input**
 

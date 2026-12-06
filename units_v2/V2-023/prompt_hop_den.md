@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-023 `AddSpeakerForm.clean`
-`orga/forms/submission.py:187-215` · phương thức · CC 8
+`orga/forms/submission.py:187-215` · phương thức · V(G) 8
 
 **Input**
 

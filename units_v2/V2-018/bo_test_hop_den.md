@@ -31,18 +31,18 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U068-BB-01` | Phân hoạch | variant: P1; answer: P1 | Q string | answer='hello' | 'hello' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-02` | Phân hoạch | variant: P1; answer: P2 | Q number | answer=None | '' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-03` | Phân hoạch | variant: P2; boolean_answer: P1 | Q boolean | boolean_answer=True | 'Yes' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-04` | Phân hoạch | variant: P2; boolean_answer: P2 | Q boolean | boolean_answer=False | 'No' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-05` | Phân hoạch | variant: P2; boolean_answer: P3 | Q boolean | boolean_answer=None | '' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-06` | Phân hoạch | variant: P3; answer: P1 | Q date, locale en | answer='2026-03-05' | date_format(2026-03-05,'SHORT_DATE_FORMAT') vd '03/05/2026' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-07` | Phân hoạch | variant: P4; answer: P1; datetime tz: P1 | Q datetime, event tz Europe/Berlin | answer='2026-03-05T10:00:00+00:00' | Chuỗi SHORT_DATETIME_FORMAT của 2026-03-05 11:00 (Berlin) | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-08` | Phân hoạch | variant: P4; answer: P1; datetime tz: P2 | event tz Europe/Berlin | answer='2026-03-05T10:00:00' | Hiểu là 10:00 Berlin -> SHORT_DATETIME_FORMAT 2026-03-05 10:00 | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-09` | Phân hoạch | variant: P5; answer_file: P1 | Q file | answer_file='q/x.pdf' | URL file (vd '/media/q/x.pdf') | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-10` | Phân hoạch | variant: P5; answer_file: P2 | Q file | không có answer_file | '' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-11` | Phân hoạch | variant: P6; options: P2 | Q choices | options A('Red') | 'Red' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-12` | Phân hoạch | variant: P3; answer: P2 | Q date | answer=None | fromisoformat('None') lỗi -> trả về None thay vì '' [NGHI LỖI: answer_string trả None, không phải chuỗi] | Fail (NGHI LỖI: answer_string trả None, không phải chuỗi) | **Fail** |
-| `U068-BB-13` | Phân hoạch | answer: P3 | Q date | answer='not-a-date' | Trả về nguyên 'not-a-date' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-14` | Biên | options: 0 (P1) | Q choices | không option | '' | Đúng như kết quả mong đợi | **Pass** |
-| `U068-BB-15` | Cận biên | options: 2 (P2) | Q multiple_choice | options A('Red'), B('Blue') | 'Red, Blue' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-01` | Phân hoạch | variant: P1; answer: P1 | Q string | answer='hello' | 'hello' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-02` | Phân hoạch | variant: P1; answer: P2 | Q number | answer=None | '' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-03` | Phân hoạch | variant: P2; boolean_answer: P1 | Q boolean | boolean_answer=True | 'Yes' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-04` | Phân hoạch | variant: P2; boolean_answer: P2 | Q boolean | boolean_answer=False | 'No' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-05` | Phân hoạch | variant: P2; boolean_answer: P3 | Q boolean | boolean_answer=None | '' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-06` | Phân hoạch | variant: P3; answer: P1 | Q date, locale en | answer='2026-03-05' | date_format(2026-03-05,'SHORT_DATE_FORMAT') vd '03/05/2026' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-07` | Phân hoạch | variant: P4; answer: P1; datetime tz: P1 | Q datetime, event tz Europe/Berlin | answer='2026-03-05T10:00:00+00:00' | Chuỗi SHORT_DATETIME_FORMAT của 2026-03-05 11:00 (Berlin) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-08` | Phân hoạch | variant: P4; answer: P1; datetime tz: P2 | event tz Europe/Berlin | answer='2026-03-05T10:00:00' | Hiểu là 10:00 Berlin -> SHORT_DATETIME_FORMAT 2026-03-05 10:00 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-09` | Phân hoạch | variant: P5; answer_file: P1 | Q file | answer_file='q/x.pdf' | URL file (vd '/media/q/x.pdf') | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-10` | Phân hoạch | variant: P5; answer_file: P2 | Q file | không có answer_file | '' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-11` | Phân hoạch | variant: P6; options: P2 | Q choices | options A('Red') | 'Red' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-12` | Phân hoạch | variant: P3; answer: P2 | Q date | answer=None | fromisoformat('None') lỗi -> trả về None thay vì '' [NGHI LỖI: answer_string trả None, không phải chuỗi] | Fail (NGHI LỖI: answer_string trả None, không phải chuỗi) | **Fail** |
+| `V2-018-BB-13` | Phân hoạch | answer: P3 | Q date | answer='not-a-date' | Trả về nguyên 'not-a-date' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-14` | Biên | options: 0 (P1) | Q choices | không option | '' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-018-BB-15` | Cận biên | options: 2 (P2) | Q multiple_choice | options A('Red'), B('Blue') | 'Red, Blue' | Đúng như kết quả mong đợi | **Pass** |

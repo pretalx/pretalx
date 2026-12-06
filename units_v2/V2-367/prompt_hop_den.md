@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-367 `SpeakerAvailabilityForm.__init__`
-`person/interfaces/forms/profile.py:187-198` · hàm khởi tạo (`__init__`) · CC 2
+`person/interfaces/forms/profile.py:187-198` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

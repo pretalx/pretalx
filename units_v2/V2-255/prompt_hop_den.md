@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-255 `ColourColumn.render`
-`common/tables/columns.py:138-143` · phương thức · CC 2
+`common/tables/columns.py:138-143` · phương thức · V(G) 2
 
 **Input**
 

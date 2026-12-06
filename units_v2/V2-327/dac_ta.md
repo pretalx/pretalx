@@ -1,5 +1,5 @@
 ### V2-327 `CfPQuestionRemind.form_valid`
-`orga/views/cfp.py:594-618` · phương thức · CC 2
+`orga/views/cfp.py:594-618` · phương thức · V(G) 2
 
 **Input**
 

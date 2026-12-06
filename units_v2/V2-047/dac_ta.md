@@ -1,5 +1,5 @@
 ### V2-047 `EventAuth.post`
-`cfp/views/auth.py:145-181` · phương thức (`@staticmethod`) · CC 6
+`cfp/views/auth.py:145-181` · phương thức (`@staticmethod`) · V(G) 6
 
 **Input**
 

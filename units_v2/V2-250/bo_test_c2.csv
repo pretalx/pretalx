@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-250-WB-01,V2-250,get_language_from_user,test_V2_250_get_language_from_user.py,test_v2_250_c2_branch_false_unauthenticated,L42→thoát hàm (Sai),START → 1 → EXIT,Pass
-V2-250-WB-02,V2-250,get_language_from_user,test_V2_250_get_language_from_user.py,test_v2_250_c2_branch_true_authenticated,L42→L43 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-250-WB-01,V2-250,get_language_from_user,test_V2_250_get_language_from_user.py,test_v2_250_c2_branch_true_authenticated,START → 1 → 2 → EXIT,"calls = []; request = SimpleNamespace(user=SimpleNamespace(is_authenticated=True, locale='de'))","assert locale_mod.get_language_from_user(request, ['en', 'de']) == 'de'; assert calls == [('de', ['en', 'de'])]",L42→L43 (Đúng),Pass
+V2-250-WB-02,V2-250,get_language_from_user,test_V2_250_get_language_from_user.py,test_v2_250_c2_branch_false_unauthenticated,START → 1 → EXIT,"calls = []; request = SimpleNamespace(user=SimpleNamespace(is_authenticated=False, locale='en'))","assert locale_mod.get_language_from_user(request, ['en', 'de']) is None; assert calls == []",L42→thoát hàm (Sai),Pass

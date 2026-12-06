@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-147 `GroupedSelectMultiple.optgroups`
-`common/forms/widgets.py:360-391` · phương thức · CC 3
+`common/forms/widgets.py:360-391` · phương thức · V(G) 3
 
 **Input**
 

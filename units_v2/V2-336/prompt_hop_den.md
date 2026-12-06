@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-336 `EventWizard.post`
-`orga/views/event.py:650-656` · phương thức · CC 2
+`orga/views/event.py:650-656` · phương thức · V(G) 2
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-271 `handle_csrf_failure`
-`common/views/errors.py:100-103` · hàm · CC 2
+`common/views/errors.py:100-103` · hàm · V(G) 2
 
 **Input**
 

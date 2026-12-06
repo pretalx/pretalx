@@ -28,8 +28,8 @@
     "robust_bva_tcs": 2,
     "failed_cases": [
       {
-        "test": "test_U068_BB_12",
-        "detail": "AssertionError: assert None == ''\n +  where None = <Answer: Answer(question=Question 12, answer=None)>.answer_string\n +    where <Answer: Answer(question=Question 12, answer=None)> = <function make_answer.<locals>._make at 0x0000019AC963D4E0>('date', answer=None)"
+        "test": "test_V2_018_BB_12",
+        "detail": "AssertionError: assert None == ''\n +  where None = <test_V2_018_Answer_answer_string._StubAnswer object at 0x0000018B1A092DD0>.answer_string\n +    where <test_V2_018_Answer_answer_string._StubAnswer object at 0x0000018B1A092DD0> = <function make_answer.<locals>._make at 0x0000018B1A063420>('date', a"
       }
     ]
   },

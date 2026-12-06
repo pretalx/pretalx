@@ -1,5 +1,5 @@
 ### V2-060 `FormSignalMixin.extra_forms`
-`common/views/generic.py:76-92` · thuộc tính (`@cached_property`) · CC 6
+`common/views/generic.py:76-92` · thuộc tính (`@cached_property`) · V(G) 6
 
 **Input**
 

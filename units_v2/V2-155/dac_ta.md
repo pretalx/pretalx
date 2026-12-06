@@ -1,5 +1,5 @@
 ### V2-155 `read_config_files`
-`common/settings/config.py:100-121` · hàm · CC 3
+`common/settings/config.py:100-121` · hàm · V(G) 3
 
 **Input**
 

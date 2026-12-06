@@ -1,5 +1,5 @@
 ### V2-306 `WriteSessionMailForm.speaker_only_recipients`
-`mail/interfaces/forms/compose.py:142-147` · thuộc tính (`@property`) · CC 2
+`mail/interfaces/forms/compose.py:142-147` · thuộc tính (`@property`) · V(G) 2
 
 **Input**
 

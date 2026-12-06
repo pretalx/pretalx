@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_005_activitylog_object_parts.py`
 
 ```markdown
-### U045 `activitylog_object_parts`
-`common/log.py:504-560` · hàm · CC 15
+### V2-005 `activitylog_object_parts`
+`common/log.py:504-560` · hàm · V(G) 14
 
 **Input**
 

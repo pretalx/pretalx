@@ -1,5 +1,5 @@
 ### V2-161 `PretalxTable.configuration_form`
-`common/tables/table.py:374-383` · thuộc tính (`@cached_property`) · CC 3
+`common/tables/table.py:374-383` · thuộc tính (`@cached_property`) · V(G) 3
 
 **Input**
 

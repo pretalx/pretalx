@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-267 `resolve_choices`
-`common/templatetags/history.py:27-30` · hàm · CC 2
+`common/templatetags/history.py:27-30` · hàm · V(G) 2
 
 **Input**
 

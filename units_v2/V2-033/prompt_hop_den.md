@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_033_send_draft.py`
 
 ```markdown
-### U096 `send_draft`
-`mail/domain/send.py:53-108` · hàm · CC 11
+### V2-033 `send_draft`
+`mail/domain/send.py:53-108` · hàm · V(G) 7
 
 **Input**
 

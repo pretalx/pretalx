@@ -11,41 +11,29 @@ from types import SimpleNamespace
 
 import pytest
 
-from pretalx.orga.tables.cfp import SubmitterAccessCodeTable, TrackTable
+from pretalx.orga.tables.cfp import TrackTable
 
-from tests.factories import SubmissionTypeFactory, SubmitterAccessCodeFactory
 
-from tests.factories import EventFactory, TeamFactory, UserFactory
+class _DummyEvent:
+    def __init__(self):
+        self.feature_flags = {}
+        self.cfp = SimpleNamespace(urls=SimpleNamespace(tracks="/orga/cfp/tracks/"))
 
-from tests.utils import make_orga_user
+    def get_feature_flag(self, flag):
+        return bool(self.feature_flags.get(flag, False))
+
 
 @pytest.fixture
 def event():
-    return EventFactory(name="Demo")
+    return _DummyEvent()
+
 
 @pytest.fixture
-def orga_user(event):
-    return make_orga_user(event)
+def orga_user():
+    return SimpleNamespace(pk=1, has_perm=lambda perm, obj=None: True)
 
-@pytest.fixture
-def make_reviewer(event):
-    """Tạo user thuộc một team reviewer của event."""
 
-    def _make(tracks=(), user=None, **team_kwargs):
-        team_kwargs.setdefault("can_change_submissions", False)
-        team = TeamFactory(
-            organiser=event.organiser, all_events=True, is_reviewer=True, **team_kwargs
-        )
-        user = user or UserFactory()
-        team.members.add(user)
-        if tracks:
-            team.limit_tracks.set(tracks)
-        return user
-
-    return _make
-
-@pytest.mark.django_db
-def test_U363_BB_01(event, orga_user):
+def test_V2_312_BB_01(event, orga_user):
     event.feature_flags["attendee_signup"] = False
     TrackTable([], event=event, user=orga_user)
     event.feature_flags["attendee_signup"] = True
@@ -54,8 +42,8 @@ def test_U363_BB_01(event, orga_user):
     assert "attendee_signup_required" not in table.exclude
     assert "attendee_signup_required" not in (TrackTable._meta.exclude or ())
 
-@pytest.mark.django_db
-def test_U363_BB_02(event, orga_user):
+
+def test_V2_312_BB_02(event, orga_user):
     event.feature_flags["attendee_signup"] = False
     table = TrackTable([], event=event, user=orga_user)
     assert "attendee_signup_required" in table.exclude

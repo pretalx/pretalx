@@ -8,10 +8,10 @@ Accept header,P1: thiếu/rỗng; P2: '*/*' (có space); P3: chứa text/html ho
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U102-BB-01,Phân hoạch,Accept header: P1,event có schedule công khai,GET không header Accept,Trả về get_text(): response text/plain (lịch ASCII),Đúng như kết quả mong đợi,Pass
-U102-BB-02,Phân hoạch,Accept header: P2,như trên,Accept=' */* ',Trả về get_text() (strip khớp '*/*'),Đúng như kết quả mong đợi,Pass
-U102-BB-03,Phân hoạch,Accept header: P3,như trên,"Accept='text/html,application/xhtml+xml'",Gọi super().get(): HTML 200 render template schedule,Đúng như kết quả mong đợi,Pass
-U102-BB-04,Phân hoạch,Accept header: P4,như trên,Accept='text/plain',Trả về get_text(),Đúng như kết quả mong đợi,Pass
-U102-BB-05,Phân hoạch,Accept header: P5,như trên,Accept='application/xml',"HttpResponseRedirect status 303, Location = event.urls.frab_xml.full()",Đúng như kết quả mong đợi,Pass
-U102-BB-06,Phân hoạch,Accept header: P6,như trên,Accept='application/json',Redirect 303 tới event.urls.frab_json.full(),Đúng như kết quả mong đợi,Pass
-U102-BB-07,Phân hoạch,Accept header: P7,như trên,Accept='image/png',Rơi về super().get(): HTML 200,Đúng như kết quả mong đợi,Pass
+V2-042-BB-01,Phân hoạch,Accept header: P1,event có schedule công khai,GET không header Accept,Trả về get_text(): response text/plain (lịch ASCII),Đúng như kết quả mong đợi,Pass
+V2-042-BB-02,Phân hoạch,Accept header: P2,như trên,Accept=' */* ',Trả về get_text() (strip khớp '*/*'),Đúng như kết quả mong đợi,Pass
+V2-042-BB-03,Phân hoạch,Accept header: P3,như trên,"Accept='text/html,application/xhtml+xml'",Gọi super().get(): HTML 200 render template schedule,Đúng như kết quả mong đợi,Pass
+V2-042-BB-04,Phân hoạch,Accept header: P4,như trên,Accept='text/plain',Trả về get_text(),Đúng như kết quả mong đợi,Pass
+V2-042-BB-05,Phân hoạch,Accept header: P5,như trên,Accept='application/xml',"HttpResponseRedirect status 303, Location = event.urls.frab_xml.full()",Đúng như kết quả mong đợi,Pass
+V2-042-BB-06,Phân hoạch,Accept header: P6,như trên,Accept='application/json',Redirect 303 tới event.urls.frab_json.full(),Đúng như kết quả mong đợi,Pass
+V2-042-BB-07,Phân hoạch,Accept header: P7,như trên,Accept='image/png',Rơi về super().get(): HTML 200,Đúng như kết quả mong đợi,Pass

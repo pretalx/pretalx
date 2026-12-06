@@ -1,5 +1,5 @@
-### U215 `ReviewSubmission.form_valid`
-`orga/views/review.py:679-691` · phương thức · CC 5
+### V2-120 `ReviewSubmission.form_valid`
+`orga/views/review.py:679-691` · phương thức · V(G) 4
 
 **Input**
 

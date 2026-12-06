@@ -20,6 +20,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U332-BB-01` | Phân hoạch | value: P1 | Track(name='Web', color='#f00') | value=track | 'Web' (str(track)) | Đúng như kết quả mong đợi | **Pass** |
-| `U332-BB-02` | Phân hoạch | value: P2 | - | value='#00ff00' | '#00ff00' | Đúng như kết quả mong đợi | **Pass** |
-| `U332-BB-03` | Phân hoạch | value: P3 | - | value=None | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-256-BB-01` | Phân hoạch | value: P1 | Track(name='Web', color='#f00') | value=track | 'Web' (str(track)) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-256-BB-02` | Phân hoạch | value: P2 | - | value='#00ff00' | '#00ff00' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-256-BB-03` | Phân hoạch | value: P3 | - | value=None | None | Đúng như kết quả mong đợi | **Pass** |

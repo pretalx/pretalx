@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-178 `EventDashboardView.get_plugin_tiles`
-`orga/views/dashboard.py:299-306` · phương thức · CC 3
+`orga/views/dashboard.py:299-306` · phương thức · V(G) 3
 
 **Input**
 

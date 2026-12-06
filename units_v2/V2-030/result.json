@@ -28,7 +28,7 @@
     "robust_bva_tcs": 0,
     "failed_cases": [
       {
-        "test": "test_U047_BB_10",
+        "test": "test_V2_030_BB_10",
         "detail": "AttributeError: 'NoneType' object has no attribute 'get'"
       }
     ]

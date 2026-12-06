@@ -1,5 +1,5 @@
 ### V2-140 `InfoStep.is_valid`
-`cfp/flow/steps.py:163-185` · phương thức · CC 3
+`cfp/flow/steps.py:163-185` · phương thức · V(G) 3
 
 **Input**
 

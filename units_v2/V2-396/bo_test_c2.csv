@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-396-WB-01,V2-396,Submission.signup_places_left,test_V2_396_Submission_signup_places_left.py,test_V2_396_C2_L726_false_capacity_is_int,L726→L728 (Sai),START → 1 → 3 → EXIT,Pass
-V2-396-WB-02,V2-396,Submission.signup_places_left,test_V2_396_Submission_signup_places_left.py,test_V2_396_C2_L726_true_capacity_is_none,L726→L727 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-396-WB-01,V2-396,Submission.signup_places_left,test_V2_396_Submission_signup_places_left.py,test_V2_396_C2_L726_false_capacity_is_int,START → 1 → 3 → EXIT,"sub_available = SimpleNamespace(effective_signup_capacity=5, confirmed_signup_count=2); sub_full = SimpleNamespace(effective_signup_capacity=5, confirmed_signup_count=8)",assert Submission.signup_places_left.func(sub_available) == 3; assert Submission.signup_places_left.func(sub_full) == 0,L726→L728 (Sai),Pass
+V2-396-WB-02,V2-396,Submission.signup_places_left,test_V2_396_Submission_signup_places_left.py,test_V2_396_C2_L726_true_capacity_is_none,START → 1 → 2 → EXIT,"sub = SimpleNamespace(effective_signup_capacity=None, confirmed_signup_count=0)",assert Submission.signup_places_left.func(sub) is None,L726→L727 (Đúng),Pass

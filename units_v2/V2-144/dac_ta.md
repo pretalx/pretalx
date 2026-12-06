@@ -1,5 +1,5 @@
 ### V2-144 `PretalxExceptionReporter.user`
-`common/exceptions.py:58-64` · thuộc tính (`@cached_property`) · CC 3
+`common/exceptions.py:58-64` · thuộc tính (`@cached_property`) · V(G) 3
 
 **Input**
 

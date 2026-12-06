@@ -1,5 +1,5 @@
 ### V2-076 `should_block_access`
-`common/ssrf.py:30-46` · hàm · CC 5
+`common/ssrf.py:30-46` · hàm · V(G) 5
 
 **Input**
 

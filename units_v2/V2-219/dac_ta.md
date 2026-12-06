@@ -1,5 +1,5 @@
 ### V2-219 `ReviewViewSet.get_unversioned_serializer_class`
-`api/views/review.py:96-99` · phương thức · CC 2
+`api/views/review.py:96-99` · phương thức · V(G) 2
 
 **Input**
 

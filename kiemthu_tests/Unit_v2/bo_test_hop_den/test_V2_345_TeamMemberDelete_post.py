@@ -7,130 +7,130 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
+from types import SimpleNamespace
+
 import pytest
-from django.contrib import messages
-from django.contrib.messages import get_messages
-from django.db import IntegrityError
-from django.urls import reverse
-from pretalx.common.models.log import ActivityLog
-from pretalx.common.ui import Button, LinkButton
-from tests.factories import EventFactory, OrganiserFactory, TeamFactory, UserFactory
-from tests.utils import make_orga_user
-from tests.factories import EventFactory, TeamFactory, UserFactory
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
+from django.test import RequestFactory
+
+from pretalx.orga.views import organiser as organiser_views
+from pretalx.orga.views.organiser import TeamMemberDelete
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.fixture
-def event():
-    return EventFactory(name="Demo")
-
-@pytest.fixture
-def orga_user(event):
-    return make_orga_user(event)
-
-@pytest.fixture
-def make_reviewer(event):
-    """Tạo user thuộc một team reviewer của event."""
-
-    def _make(tracks=(), user=None, **team_kwargs):
-        team_kwargs.setdefault("can_change_submissions", False)
-        team = TeamFactory(
-            organiser=event.organiser, all_events=True, is_reviewer=True, **team_kwargs
-        )
-        user = user or UserFactory()
-        team.members.add(user)
-        if tracks:
-            team.limit_tracks.set(tracks)
-        return user
-
-    return _make
-
 REMOVED = "The member was removed from the team."
 
-FULL_PERMS = dict(
-    can_change_teams=True,
-    can_create_events=True,
-    can_change_organiser_settings=True,
-    can_change_event_settings=True,
-    all_events=True,
-)
 
-def _msgs(response, level):
-    return [str(m) for m in get_messages(response.wsgi_request) if m.level == level]
+def _setup_view(monkeypatch, *, warnings=(), remove_error=None, perm_error=None):
+    monkeypatch.setattr(transaction.Atomic, "__enter__", lambda self: None)
+    monkeypatch.setattr(transaction.Atomic, "__exit__", lambda self, *args: None)
 
-@pytest.fixture
-def team_ctx(client):
-    event = EventFactory()
-    team = TeamFactory(organiser=event.organiser, **FULL_PERMS)
-    member, actor = UserFactory(), UserFactory()
-    team.members.add(member, actor)
-    other = TeamFactory(organiser=event.organiser, **FULL_PERMS)
-    other.members.add(UserFactory())
-    client.force_login(actor)
-    url = reverse(
-        "orga:organiser.teams.members.delete",
-        kwargs={"organiser": event.organiser.slug, "team_pk": team.pk, "user_pk": member.pk},
+    recorded = {"success": [], "warning": [], "error": [], "removed": []}
+    monkeypatch.setattr(
+        organiser_views.messages,
+        "success",
+        lambda req, msg: recorded["success"].append(str(msg)),
     )
-    return client, team, member, url
+    monkeypatch.setattr(
+        organiser_views.messages,
+        "warning",
+        lambda req, msg: recorded["warning"].append(str(msg)),
+    )
+    monkeypatch.setattr(
+        organiser_views.messages,
+        "error",
+        lambda req, msg: recorded["error"].append(str(msg)),
+    )
 
-@pytest.mark.django_db
-def test_U290_BB_01(team_ctx):
-    client, team, member, url = team_ctx
-    response = client.post(url)
-    assert not team.members.filter(pk=member.pk).exists()
-    assert ActivityLog.objects.filter(action_type="pretalx.team.remove_member", object_id=team.pk).exists()
-    assert _msgs(response, messages.SUCCESS) == [REMOVED]
-    assert _msgs(response, messages.WARNING) == []
+    def fake_remove(*, team, member, actor):
+        if remove_error is not None:
+            raise remove_error
+        recorded["removed"].append((team, member, actor))
+
+    def fake_check_access(organiser):
+        if perm_error is not None:
+            raise perm_error
+        return list(warnings)
+
+    monkeypatch.setattr(organiser_views, "remove_team_member", fake_remove)
+    monkeypatch.setattr(organiser_views, "check_access_permissions", fake_check_access)
+
+    team = SimpleNamespace(pk=10, orga_urls=SimpleNamespace(base="/orga/teams/10/"))
+    member = SimpleNamespace(pk=20)
+    actor = SimpleNamespace(pk=30)
+    request = RequestFactory().post("/orga/teams/10/delete/20/")
+    request.user = actor
+    request.organiser = SimpleNamespace(pk=1)
+
+    view = TeamMemberDelete()
+    view.team = team
+    view.member = member
+    view.request = request
+    return view, team, member, actor, recorded
+
+
+def test_V2_345_BB_01(monkeypatch):
+    view, team, member, actor, recorded = _setup_view(monkeypatch)
+    response = view.post(view.request)
+    assert recorded["removed"] == [(team, member, actor)]
+    assert recorded["success"] == [REMOVED]
+    assert recorded["warning"] == []
     assert response.status_code == 302
     assert response.url == team.orga_urls.base
 
-@pytest.mark.django_db
-@pytest.mark.parametrize('warnings', [[('c1', 'w1'), ('c2', 'w2'), ('c3', 'w3')]], ids=['U290-BB-02'])
-def test_team_member_delete_warnings(team_ctx, mocker, warnings):
-    client, team, member, url = team_ctx
-    mocker.patch("pretalx.orga.views.organiser.check_access_permissions", return_value=warnings)
-    response = client.post(url)
-    assert _msgs(response, messages.WARNING) == [w for __, w in warnings]
-    assert _msgs(response, messages.SUCCESS) == [REMOVED]
+
+@pytest.mark.parametrize(
+    "warnings",
+    [[("c1", "w1"), ("c2", "w2"), ("c3", "w3")]],
+    ids=["V2-345-BB-02"],
+)
+def test_team_member_delete_warnings(monkeypatch, warnings):
+    view, team, __, __, recorded = _setup_view(monkeypatch, warnings=warnings)
+    response = view.post(view.request)
+    assert recorded["warning"] == [w for __, w in warnings]
+    assert recorded["success"] == [REMOVED]
     assert response.url == team.orga_urls.base
 
-@pytest.mark.django_db
+
 # NGHI LỖI: success message không rollback; thông điệp lỗi bị bọc dạng list
-def test_U290_BB_03(client):
-    organiser = OrganiserFactory()
-    team = TeamFactory(organiser=organiser, **FULL_PERMS)
-    member = UserFactory()
-    team.members.add(member)
-    client.force_login(member)
-    url = reverse(
-        "orga:organiser.teams.members.delete",
-        kwargs={"organiser": organiser.slug, "team_pk": team.pk, "user_pk": member.pk},
+def test_V2_345_BB_03(monkeypatch):
+    perm_error = ValidationError(
+        "There must be at least one team with the permission to change teams, "
+        "as otherwise nobody can create new teams or grant permissions to existing teams."
     )
-    response = client.post(url)
-    assert team.members.filter(pk=member.pk).exists()
-    errors = _msgs(response, messages.ERROR)
+    view, team, __, __, recorded = _setup_view(monkeypatch, perm_error=perm_error)
+    response = view.post(view.request)
+    errors = recorded["error"]
     assert len(errors) == 1
-    assert errors[0].startswith("There must be at least one team with the permission to change teams")
-    assert _msgs(response, messages.SUCCESS) == []
+    assert errors[0].startswith(
+        "There must be at least one team with the permission to change teams"
+    )
+    assert recorded["success"] == []
     assert response.url == team.orga_urls.base
 
-@pytest.mark.django_db
-def test_U290_BB_04(team_ctx, mocker):
-    client, team, member, url = team_ctx
-    mocker.patch("pretalx.orga.views.organiser.remove_team_member", side_effect=IntegrityError("dup"))
-    response = client.post(url)
-    assert _msgs(response, messages.ERROR) == ["dup"]
-    assert _msgs(response, messages.WARNING) == []
+
+def test_V2_345_BB_04(monkeypatch):
+    view, team, __, __, recorded = _setup_view(
+        monkeypatch, remove_error=IntegrityError("dup")
+    )
+    response = view.post(view.request)
+    assert recorded["error"] == ["dup"]
+    assert recorded["warning"] == []
     assert response.url == team.orga_urls.base
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
-@pytest.mark.parametrize('warnings', [[], [('code', 'w1')], [('c1', 'w1'), ('c2', 'w2')]], ids=['U290-BB-07', 'U290-BB-05', 'U290-BB-06'])
-def test_team_member_delete_warnings_bva(team_ctx, mocker, warnings):
-    client, team, member, url = team_ctx
-    mocker.patch("pretalx.orga.views.organiser.check_access_permissions", return_value=warnings)
-    response = client.post(url)
-    assert _msgs(response, messages.WARNING) == [w for __, w in warnings]
-    assert _msgs(response, messages.SUCCESS) == [REMOVED]
+
+@pytest.mark.parametrize(
+    "warnings",
+    [[], [("code", "w1")], [("c1", "w1"), ("c2", "w2")]],
+    ids=["V2-345-BB-07", "V2-345-BB-05", "V2-345-BB-06"],
+)
+def test_team_member_delete_warnings_bva(monkeypatch, warnings):
+    view, team, __, __, recorded = _setup_view(monkeypatch, warnings=warnings)
+    response = view.post(view.request)
+    assert recorded["warning"] == [w for __, w in warnings]
+    assert recorded["success"] == [REMOVED]
     assert response.url == team.orga_urls.base

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-195 `ReviewCountFilter.filter`
-`submission/interfaces/filters.py:343-349` · phương thức · CC 3
+`submission/interfaces/filters.py:343-349` · phương thức · V(G) 3
 
 **Input**
 

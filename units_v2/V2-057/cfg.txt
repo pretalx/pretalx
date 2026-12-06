@@ -1,17 +1,18 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 13, E = 16, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 19, V(G) = 7)
 
 START → 1
-1   L99: from pretalx.event.models import Event # noqa: PLC0415 -- leaf
-2   L101: if sender and not isinstance(sender, Event):   đúng → 3   sai → 4
-3   L102: raise ValueError("Sender needs to be an event.")   → EXIT
-4   L104–105: responses = [] … if (   đúng → 5   sai → 6
-5   L109: return []   → EXIT
-6   L111: if not app_cache:   đúng → 7   sai → 8
-7   L112: _populate_app_cache()   → 8
-8   L114: for receiver in self.get_live_receivers(sender):   thoát vòng lặp → 11   lặp → 9
-9   L115: if self._is_active(sender, receiver):   đúng → 10   sai → 8
-10  L116–121: try: … responses.append((receiver, response))   → 8
-11  L122: return sorted(   → EXIT
+1   L99–101: from pretalx.event.models import Event # noq… … if sender and not isinstance(sender, Event):   đúng → 2   sai → 3
+2   L102: raise ValueError("Sender needs to be an event.")   → EXIT
+3   L104–105: responses = [] … if (   đúng → 4   sai → 5
+4   L109: return []   → EXIT
+5   L111: if not app_cache:   đúng → 6   sai → 7
+6   L112: _populate_app_cache()   → 7
+7   L114: for receiver in self.get_live_receivers(sender):   thoát vòng lặp → 12   lặp → 8
+8   L115: if self._is_active(sender, receiver):   sai → 7   đúng → 9
+9   L116–117: try: … response = receiver(signal=self, sender=send…   ngoại lệ → 10   nhánh → 11
+10  L118–119: except Exception as err: # noqa: BLE001 -- s… … responses.append((receiver, err))   → 7
+11  L121: responses.append((receiver, response))   → 7
+12  L122: return sorted(   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L101→L102 (Đúng)

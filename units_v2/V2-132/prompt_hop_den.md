@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-132 `PretalxSerializer.get_with_fallback`
-`api/serializers/mixins.py:117-126` · phương thức · CC 3
+`api/serializers/mixins.py:117-126` · phương thức · V(G) 3
 
 **Input**
 

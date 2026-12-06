@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-278-WB-01,V2-278,OrgaTableMixin.get_context_data,test_V2_278_OrgaTableMixin_get_context_data.py,test_c2_branch_L746_L751_table_has_page,L746→L751 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-278-WB-02,V2-278,OrgaTableMixin.get_context_data,test_V2_278_OrgaTableMixin_get_context_data.py,test_c2_branch_L746_L754_table_missing_or_unpaginated,L746→L754 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-278-WB-01,V2-278,OrgaTableMixin.get_context_data,test_V2_278_OrgaTableMixin_get_context_data.py,test_c2_branch_L746_L751_table_has_page,START → 1 → 2 → 3 → EXIT,"page = SimpleNamespace(has_other_pages=lambda: False); paginator = SimpleNamespace(num_pages=1); table = SimpleNamespace(page=page, paginator=paginator) (+1 thiết lập)",assert ctx['flag'] == 'ok'; assert ctx['page_obj'] is page; assert ctx['paginator'] is paginator (+1 assert),L746→L751 (Đúng),Pass
+V2-278-WB-02,V2-278,OrgaTableMixin.get_context_data,test_V2_278_OrgaTableMixin_get_context_data.py,test_c2_branch_L746_L754_table_missing_or_unpaginated,START → 1 → 3 → EXIT,ctx = _make_mixin().get_context_data(),assert ctx['table'] is None; assert 'page_obj' not in ctx; assert 'paginator' not in ctx (+1 assert),L746→L754 (Sai),Pass

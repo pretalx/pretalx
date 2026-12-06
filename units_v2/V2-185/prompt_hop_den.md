@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-185 `SpeakerProfileForm.save`
-`person/interfaces/forms/profile.py:158-173` · phương thức (`@transaction.atomic`) · CC 3
+`person/interfaces/forms/profile.py:158-173` · phương thức (`@transaction.atomic`) · V(G) 3
 
 **Input**
 

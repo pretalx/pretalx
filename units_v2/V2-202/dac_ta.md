@@ -1,5 +1,5 @@
 ### V2-202 `ScheduleFeed.get_object`
-`agenda/views/feed.py:18-21` · phương thức · CC 2
+`agenda/views/feed.py:18-21` · phương thức · V(G) 2
 
 **Input**
 

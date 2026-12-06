@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-064 `SubmissionTable.__init__`
-`orga/tables/submission.py:349-366` · hàm khởi tạo (`__init__`) · CC 6
+`orga/tables/submission.py:349-366` · hàm khởi tạo (`__init__`) · V(G) 6
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-158 `QuestionColumn.render`
-`common/tables/columns.py:514-525` · phương thức · CC 3
+`common/tables/columns.py:514-525` · phương thức · V(G) 3
 
 **Input**
 

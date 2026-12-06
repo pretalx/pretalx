@@ -28,7 +28,7 @@
     "robust_bva_tcs": 5,
     "failed_cases": [
       {
-        "test": "test_U182_BB_04",
+        "test": "test_V2_226_BB_04",
         "detail": "KeyError: 'minmaxlines'"
       }
     ]

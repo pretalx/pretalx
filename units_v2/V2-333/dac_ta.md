@@ -1,5 +1,5 @@
 ### V2-333 `EventReviewSettings.get`
-`orga/views/event.py:337-346` · phương thức · CC 2
+`orga/views/event.py:337-346` · phương thức · V(G) 2
 
 **Input**
 

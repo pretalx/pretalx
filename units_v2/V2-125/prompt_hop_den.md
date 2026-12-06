@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-125 `copy_slot`
-`schedule/domain/slot.py:66-75` · hàm · CC 4
+`schedule/domain/slot.py:66-75` · hàm · V(G) 4
 
 **Input**
 

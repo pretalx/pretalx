@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-358-WB-01,V2-358,create_speaker_profile,test_V2_358_create_speaker_profile.py,test_create_speaker_profile_requires_email_or_name,L25→L26 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-358-WB-02,V2-358,create_speaker_profile,test_V2_358_create_speaker_profile.py,test_create_speaker_profile_saves_and_logs,L25→L27 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-358-WB-01,V2-358,create_speaker_profile,test_V2_358_create_speaker_profile.py,test_create_speaker_profile_requires_email_or_name,START → 1 → 2 → EXIT,profile_domain.create_speaker_profile(SimpleNamespace(pk=1)),"Ném ngoại lệ (pytest.raises(ValueError, match='requires an email or a name'))",L25→L26 (Đúng),Pass
+V2-358-WB-02,V2-358,create_speaker_profile,test_V2_358_create_speaker_profile.py,test_create_speaker_profile_saves_and_logs,START → 1 → 3 → EXIT,created = []; event = SimpleNamespace(pk=10); log_user = SimpleNamespace(pk=99) (+1 thiết lập),"assert result is created[0]; assert result.saved is True; assert result.kwargs == {'event': event, 'name': 'Ada Lovelace', 'email': 'ada@example.com', 'locale': 'en', … (+1 assert)",L25→L27 (Sai),Pass

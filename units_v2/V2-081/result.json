@@ -28,11 +28,11 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U078_BB_05",
+        "test": "test_V2_081_BB_05",
         "detail": "AssertionError: assert ['Conf <>'] == []\n  \n  Left contains one more item: 'Conf <>'\n  Use -v to get more diff"
       },
       {
-        "test": "test_U078_BB_06",
+        "test": "test_V2_081_BB_06",
         "detail": "AssertionError: assert ['Conf <>'] == []\n  \n  Left contains one more item: 'Conf <>'\n  Use -v to get more diff"
       }
     ]

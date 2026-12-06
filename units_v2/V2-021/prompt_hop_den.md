@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_021_post_create_event.py`
 
 ```markdown
-### U140 `post_create_event`
-`event/domain/event.py:53-84` · hàm · CC 8
+### V2-021 `post_create_event`
+`event/domain/event.py:53-84` · hàm · V(G) 8
 
 **Input**
 

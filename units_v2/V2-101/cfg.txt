@@ -1,8 +1,8 @@
-Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 12, V(G) = 5)
 
 START → 1
 1   L275–277: data = super().validate(data) … if "options" in data and question.variant ==…   đúng → 2   sai → 4
-2   L278–279: try: … validate_option_count(   → 4
+2   L278–279: try: … validate_option_count(   ngoại lệ → 3   nhánh → 4
 3   L282–283: except DjangoValidationError as exc: … raise exceptions.ValidationError({"options":…   → EXIT
 4   L284: if data.get("answer_file") and question.variant == QuestionVariant.FILE:   đúng → 5   sai → 7
 5   L285–290: extensions = [ … if Path(data["answer_file"].name).suffix.low…   đúng → 6   sai → 7

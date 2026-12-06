@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_089_TalkUpdate_patch.py`
 
 ```markdown
-### U144 `TalkUpdate.patch`
-`orga/views/schedule.py:385-415` · phương thức · CC 8
+### V2-089 `TalkUpdate.patch`
+`orga/views/schedule.py:385-415` · phương thức · V(G) 5
 
 **Input**
 

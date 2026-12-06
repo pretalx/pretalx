@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-248 `prompt_nonempty`
-`common/management/commands/init.py:29-33` · hàm · CC 2
+`common/management/commands/init.py:29-33` · hàm · V(G) 2
 
 **Input**
 

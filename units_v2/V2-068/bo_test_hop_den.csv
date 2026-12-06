@@ -14,12 +14,12 @@ Ký tự lấp đầy (fill_char),P1: '-' (gạch ngang); P2: ' ' (khoảng tr�
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U101-BB-01,Phân hoạch,run1: P1; start2: P1 (ưu tiên nhánh '├'),-,"start2='t', run1='t', các tham số khác None, fill_char='-'",Trả về ['├'],Đúng như kết quả mong đợi,Pass
-U101-BB-02,Phân hoạch,run2: P1; end1: P1 (ưu tiên nhánh '┤'),-,"end1='t', run2='t', các tham số khác None, fill_char='-'",Trả về ['┤'],Đúng như kết quả mong đợi,Pass
-U101-BB-03,Phân hoạch,start1: P1; start2: P1; run1 và run2: P2,-,"start1='t', start2='t', các tham số khác None, fill_char='-'",Trả về ['┬'],Đúng như kết quả mong đợi,Pass
-U101-BB-04,Phân hoạch,run1: P1; start1/start2/end1/end2: P2,-,"run1='t', các tham số khác None, fill_char='-'",Trả về ['│'],Đúng như kết quả mong đợi,Pass
-U101-BB-05,Phân hoạch,start1..run2: P2; fill_char: P2,-,"tất cả None, fill_char=' '",Trả về [' '],Đúng như kết quả mong đợi,Pass
-U101-BB-06,Phân hoạch,start1: P1; các tham số khác: P2,-,"start1='t', các tham số khác None, fill_char='-'",Trả về ['┐'],Đúng như kết quả mong đợi,Pass
-U101-BB-07,Phân hoạch,start1/start2/end1/end2: P1; run1/run2: P2,-,"start1='t', start2='t', end1='t', end2='t', run1=run2=None, fill_char='-'",Trả về ['┼'],Đúng như kết quả mong đợi,Pass
-U101-BB-08,Phân hoạch,end1: P1; end2: P1; các tham số khác: P2,-,"end1='t', end2='t', các tham số khác None, fill_char='-'",Trả về ['┴'],Đúng như kết quả mong đợi,Pass
-U101-BB-09,Phân hoạch,start1/start2/end2: P1; end1/run1/run2: P2,-,"start1='t', start2='t', end2='t', end1=run1=run2=None, fill_char='-'",Trả về ['┼'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-01,Phân hoạch,run1: P1; start2: P1 (ưu tiên nhánh '├'),-,"start2='t', run1='t', các tham số khác None, fill_char='-'",Trả về ['├'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-02,Phân hoạch,run2: P1; end1: P1 (ưu tiên nhánh '┤'),-,"end1='t', run2='t', các tham số khác None, fill_char='-'",Trả về ['┤'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-03,Phân hoạch,start1: P1; start2: P1; run1 và run2: P2,-,"start1='t', start2='t', các tham số khác None, fill_char='-'",Trả về ['┬'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-04,Phân hoạch,run1: P1; start1/start2/end1/end2: P2,-,"run1='t', các tham số khác None, fill_char='-'",Trả về ['│'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-05,Phân hoạch,start1..run2: P2; fill_char: P2,-,"tất cả None, fill_char=' '",Trả về [' '],Đúng như kết quả mong đợi,Pass
+V2-068-BB-06,Phân hoạch,start1: P1; các tham số khác: P2,-,"start1='t', các tham số khác None, fill_char='-'",Trả về ['┐'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-07,Phân hoạch,start1/start2/end1/end2: P1; run1/run2: P2,-,"start1='t', start2='t', end1='t', end2='t', run1=run2=None, fill_char='-'",Trả về ['┼'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-08,Phân hoạch,end1: P1; end2: P1; các tham số khác: P2,-,"end1='t', end2='t', các tham số khác None, fill_char='-'",Trả về ['┴'],Đúng như kết quả mong đợi,Pass
+V2-068-BB-09,Phân hoạch,start1/start2/end2: P1; end1/run1/run2: P2,-,"start1='t', start2='t', end2='t', end1=run1=run2=None, fill_char='-'",Trả về ['┼'],Đúng như kết quả mong đợi,Pass

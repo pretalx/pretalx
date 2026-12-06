@@ -28,15 +28,15 @@
     "robust_bva_tcs": 0,
     "failed_cases": [
       {
-        "test": "test_U144_BB_05",
+        "test": "test_V2_089_BB_05",
         "detail": "AttributeError: 'NoneType' object has no attribute 'room'"
       },
       {
-        "test": "test_talkupdate_bad_input[U144-BB-06]",
+        "test": "test_talkupdate_bad_input[V2-089-BB-06]",
         "detail": "ValueError: Invalid isoformat string: 'abc'"
       },
       {
-        "test": "test_talkupdate_bad_input[U144-BB-09]",
+        "test": "test_talkupdate_bad_input[V2-089-BB-09]",
         "detail": "ValueError: invalid literal for int() with base 10: 'x'"
       }
     ]

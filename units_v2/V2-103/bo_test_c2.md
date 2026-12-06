@@ -3,19 +3,20 @@
 - Source File: `src/pretalx/cfp/flow/steps.py` (dòng 201–216)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_103_InfoStep_get_context_data.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 9`, `E = 11`, `V(G) = 4`, `C2 = 6/6 (100.0%)`)
+- Số ca kiểm thử thực tế: **3 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-103-WB-01 | `START → 1 → 2 → 3 → 4 → 3 → 5 → 6 → 8 → EXIT` | L204→L205 (Đúng); L206→L207 (lặp); L206→L212 (thoát vòng lặp); L214→L216 (Sai) |
+| P1 | V2-103-WB-01 | `START → 1 → 5 → 7 → EXIT` | L204→L212 (Sai); L214→L216 (Sai) |
 | P2 | V2-103-WB-02 | `START → 1 → 2 → 3 → 5 → 6 → 7 → EXIT` | L204→L205 (Đúng); L206→L212 (thoát vòng lặp); L214→L215 (Đúng) |
-| P3 | V2-103-WB-03 | `START → 1 → 5 → 6 → 8 → EXIT` | L204→L212 (Sai); L214→L216 (Sai) |
+| P3 | V2-103-WB-03 | `START → 1 → 2 → 3 → 4 → 3 → 5 → 7 → EXIT` | L204→L205 (Đúng); L206→L207 (lặp); L206→L212 (thoát vòng lặp); L214→L216 (Sai) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-103-WB-01 | P1 | `test_c2_formset_multiple_forms_with_and_without_stored_files` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_103_InfoStep_get_context_data.py` | L204→L205 (Đúng); L206→L207 (lặp); L206→L212 (thoát vòng lặp); L214→L216 (Sai) | Pass |
-| V2-103-WB-02 | P2 | `test_c2_formset_empty_forms_and_resources_enabled` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_103_InfoStep_get_context_data.py` | L204→L205 (Đúng); L206→L212 (thoát vòng lặp); L214→L215 (Đúng) | Pass |
-| V2-103-WB-03 | P3 | `test_c2_formset_none_and_resources_disabled` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_103_InfoStep_get_context_data.py` | L204→L212 (Sai); L214→L216 (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-103-WB-01 | P1 | `test_c2_formset_none_and_resources_disabled` | step = object.__new__(_StubInfoStep); step.resource_formset = None; step._resources_enabled = False (+1 thiết lập) | assert res == {'k': 'v', 'resource_formset': None, 'resources_enabled': False} | L204→L212 (Sai); L214→L216 (Sai) | Pass |
+| V2-103-WB-02 | P2 | `test_c2_formset_empty_forms_and_resources_enabled` | step = object.__new__(_StubInfoStep); step.resource_formset = SimpleNamespace(forms=[]); step._resources_enabled = True (+2 thiết lập) | assert res['resources_enabled'] is True; assert res['force_multipart'] is True | L204→L205 (Đúng); L206→L212 (thoát vòng lặp); L214→L215 (Đúng) | Pass |
+| V2-103-WB-03 | P3 | `test_c2_formset_multiple_forms_with_and_without_stored_files` | f1, f2 = (_make_form('p1'), _make_form('p2')); step = object.__new__(_StubInfoStep); step.resource_formset = SimpleNamespace(forms=[f1, f2]) (+3 thiết lập) | assert f1.fields['resource'].widget.stored_filename == 'doc.pdf'; assert f2.fields['resource'].widget.stored_filename is None; assert 'force_multipart' not in res | L204→L205 (Đúng); L206→L207 (lặp); L206→L212 (thoát vòng lặp); L214→L216 (Sai) | Pass |

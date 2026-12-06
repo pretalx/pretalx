@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-067 `task_export_schedule_html`
-`agenda/tasks.py:18-54` · hàm (Celery task) · CC 5
+`agenda/tasks.py:18-54` · hàm (Celery task) · V(G) 5
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-065 `update_token_events`
-`person/domain/auth_token.py:10-33` · hàm · CC 6
+`person/domain/auth_token.py:10-33` · hàm · V(G) 6
 
 **Input**
 

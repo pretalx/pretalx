@@ -1,5 +1,5 @@
 ### V2-024 `CfPEditorField.post`
-`orga/views/cfp.py:1301-1345` · phương thức · CC 8
+`orga/views/cfp.py:1301-1345` · phương thức · V(G) 8
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U332 `ColourColumn.value`
-`common/tables/columns.py:145-148` · phương thức · CC 2
+### V2-256 `ColourColumn.value`
+`common/tables/columns.py:145-148` · phương thức · V(G) 2
 
 **Input**
 

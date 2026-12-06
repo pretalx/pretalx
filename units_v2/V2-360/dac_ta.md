@@ -1,5 +1,5 @@
 ### V2-360 `create_user`
-`person/domain/user.py:30-46` · hàm · CC 2
+`person/domain/user.py:30-46` · hàm · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-159 `TableSerializer.locale`
-`common/tables/export.py:73-79` · thuộc tính (`@cached_property`) · CC 3
+`common/tables/export.py:73-79` · thuộc tính (`@cached_property`) · V(G) 3
 
 **Input**
 

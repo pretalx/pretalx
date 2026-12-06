@@ -1,5 +1,5 @@
-### U135 `CSVSerializer.format_value`
-`common/tables/export.py:136-148` · phương thức · CC 8
+### V2-058 `CSVSerializer.format_value`
+`common/tables/export.py:136-148` · phương thức · V(G) 6
 
 **Input**
 

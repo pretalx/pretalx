@@ -1,5 +1,5 @@
 ### V2-222 `SubmissionTypeViewSet.perform_destroy`
-`api/views/submission.py:569-579` · phương thức · CC 2
+`api/views/submission.py:569-579` · phương thức · V(G) 2
 
 **Input**
 

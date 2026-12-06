@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-356-WB-01,V2-356,SubmissionSignup.post,test_V2_356_SubmissionSignup_post.py,test_V2_356_c2_form_invalid,L971→L975 (Sai),START → 1 → 3 → EXIT,Pass
-V2-356-WB-02,V2-356,SubmissionSignup.post,test_V2_356_SubmissionSignup_post.py,test_V2_356_c2_form_valid,L971→L972 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-356-WB-01,V2-356,SubmissionSignup.post,test_V2_356_SubmissionSignup_post.py,test_V2_356_c2_form_valid,START → 1 → 2 → EXIT,msg_mock = MagicMock(); redirect_mock = MagicMock(return_value='redirected'); form = MagicMock() (+4 thiết lập),"assert result == 'redirected'; form.save.assert_called_once_with(); msg_mock.assert_called_once_with(req, phrases.base.saved) (+2 assert)",L971→L972 (Đúng),Pass
+V2-356-WB-02,V2-356,SubmissionSignup.post,test_V2_356_SubmissionSignup_post.py,test_V2_356_c2_form_invalid,START → 1 → 3 → EXIT,msg_mock = MagicMock(); form = MagicMock(); form.is_valid.return_value = False (+3 thiết lập),assert result == 'get_response'; form.save.assert_not_called(); msg_mock.assert_not_called() (+1 assert),L971→L975 (Sai),Pass

@@ -1,5 +1,5 @@
-### U398 `reviewer_can_create_tags`
-`submission/rules.py:13-21` · predicate · CC 2
+### V2-199 `reviewer_can_create_tags`
+`submission/rules.py:13-21` · predicate · V(G) 3
 
 **Input**
 

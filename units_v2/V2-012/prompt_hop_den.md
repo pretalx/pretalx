@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_012_talk_card.py`
 
 ```markdown
-### U039 `talk_card`
-`agenda/views/ascii.py:41-108` · hàm (generator) · CC 16
+### V2-012 `talk_card`
+`agenda/views/ascii.py:41-108` · hàm (generator) · V(G) 10
 
 **Input**
 

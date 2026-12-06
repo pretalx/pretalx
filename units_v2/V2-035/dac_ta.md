@@ -1,5 +1,5 @@
-### U035 `orga_events`
-`orga/context_processors.py:23-82` · hàm (context processor) · CC 17
+### V2-035 `orga_events`
+`orga/context_processors.py:23-82` · hàm (context processor) · V(G) 7
 
 **Input**
 

@@ -9,6 +9,6 @@ Session['verification_next'],P1: có URL; P2: thiếu hoặc rỗng -> dùng tar
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U288-BB-01,Phân hoạch,request.user == user: P1; session['verification_next']: P1,request.user=u; session['verification_next']='/orga/event/demo/',get_success_url(u),Trả về '/orga/event/demo/'; khóa verification_next bị xóa khỏi session,Đúng như kết quả mong đợi,Pass
-U288-BB-02,Phân hoạch,session['verification_next']: P2,request.user=u; session['verification_next']='',get_success_url(u),Trả về reverse('orga:event.list'); khóa bị pop,Đúng như kết quả mong đợi,Pass
-U288-BB-03,Phân hoạch,request.user == user: P2,request.user=AnonymousUser; session có verification_next,get_success_url(u),Trả về reverse('orga:login') + '?next=' + quote(reverse('orga:event.list')); session không bị pop,Đúng như kết quả mong đợi,Pass
+V2-324-BB-01,Phân hoạch,request.user == user: P1; session['verification_next']: P1,request.user=u; session['verification_next']='/orga/event/demo/',get_success_url(u),Trả về '/orga/event/demo/'; khóa verification_next bị xóa khỏi session,Đúng như kết quả mong đợi,Pass
+V2-324-BB-02,Phân hoạch,session['verification_next']: P2,request.user=u; session['verification_next']='',get_success_url(u),Trả về reverse('orga:event.list'); khóa bị pop,Đúng như kết quả mong đợi,Pass
+V2-324-BB-03,Phân hoạch,request.user == user: P2,request.user=AnonymousUser; session có verification_next,get_success_url(u),Trả về reverse('orga:login') + '?next=' + quote(reverse('orga:event.list')); session không bị pop,Đúng như kết quả mong đợi,Pass

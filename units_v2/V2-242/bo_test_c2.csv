@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-242-WB-01,V2-242,ReadOnlyFlag.clean,test_V2_242_ReadOnlyFlag_clean.py,test_V2_242_C2_branch_L36_false_not_read_only,L36→L38 (Sai),START → 1 → 3 → EXIT,Pass
-V2-242-WB-02,V2-242,ReadOnlyFlag.clean,test_V2_242_ReadOnlyFlag_clean.py,test_V2_242_C2_branch_L36_true_read_only,L36→L37 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-242-WB-01,V2-242,ReadOnlyFlag.clean,test_V2_242_ReadOnlyFlag_clean.py,test_V2_242_C2_branch_L36_true_read_only,START → 1 → 2 → EXIT,form = _DummyForm(read_only=True); form.clean(),Ném ngoại lệ (pytest.raises(forms.ValidationError)); assert 'You are trying to change read-only data.' in str(exc_info.value),L36→L37 (Đúng),Pass
+V2-242-WB-02,V2-242,ReadOnlyFlag.clean,test_V2_242_ReadOnlyFlag_clean.py,test_V2_242_C2_branch_L36_false_not_read_only,START → 1 → 3 → EXIT,form = _DummyForm(read_only=False),assert form.clean() == {'cleaned': True},L36→L38 (Sai),Pass

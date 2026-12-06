@@ -27,7 +27,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U266-BB-01` | Phân hoạch | app_configs: P2 | settings.ADMINS=[] | app_configs=[<AppConfig common>] | Trả về [] (không kiểm tra ADMINS) | Đúng như kết quả mong đợi | **Pass** |
-| `U266-BB-02` | Biên | app_configs: P1; settings.ADMINS (số phần tử): P1 / min (0) | settings.ADMINS=[] | app_configs=None | Trả về list 1 CheckMessage level=INFO, id='pretalx.I002' | Đúng như kết quả mong đợi | **Pass** |
-| `U266-BB-03` | Cận biên | app_configs: P1; settings.ADMINS (số phần tử): P2 / min+1 (1) | settings.ADMINS=[('Admin','admin@example.org')] | app_configs=None | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
-| `U266-BB-04` | Cận biên | settings.ADMINS (số phần tử): P2 / min+2 (2) | settings.ADMINS có 2 phần tử | app_configs=[] | Trả về [] (app_configs=[] falsy vẫn kiểm tra) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-143-BB-01` | Phân hoạch | app_configs: P2 | settings.ADMINS=[] | app_configs=[<AppConfig common>] | Trả về [] (không kiểm tra ADMINS) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-143-BB-02` | Biên | app_configs: P1; settings.ADMINS (số phần tử): P1 / min (0) | settings.ADMINS=[] | app_configs=None | Trả về list 1 CheckMessage level=INFO, id='pretalx.I002' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-143-BB-03` | Cận biên | app_configs: P1; settings.ADMINS (số phần tử): P2 / min+1 (1) | settings.ADMINS=[('Admin','admin@example.org')] | app_configs=None | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-143-BB-04` | Cận biên | settings.ADMINS (số phần tử): P2 / min+2 (2) | settings.ADMINS có 2 phần tử | app_configs=[] | Trả về [] (app_configs=[] falsy vẫn kiểm tra) | Đúng như kết quả mong đợi | **Pass** |

@@ -28,7 +28,7 @@
     "robust_bva_tcs": 0,
     "failed_cases": [
       {
-        "test": "test_U104_BB_07",
+        "test": "test_V2_053_BB_07",
         "detail": "Failed: DID NOT RAISE SystemExit"
       }
     ]

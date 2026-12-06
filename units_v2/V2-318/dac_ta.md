@@ -1,5 +1,5 @@
-### U246 `SubmissionValuesMixin.get_filter_options`
-`orga/tables/submission.py:177-183` · phương thức lớp · CC 4
+### V2-318 `SubmissionValuesMixin.get_filter_options`
+`orga/tables/submission.py:177-183` · phương thức lớp · V(G) 2
 
 **Input**
 

@@ -13,9 +13,9 @@ Số receiver đang hoạt động,P1: 0 receiver; P2: 1 receiver; P3: ≥ 2 rec
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U134-BB-01,Phân hoạch,sender: P2; self.receivers: P1; app_cache: P2; _is_active: P2,app_cache rỗng; chỉ 1 receiver plugin 'pretalx_pages.signals.r2',signal.send(sender=None),_populate_app_cache được gọi 1 lần trước khi duyệt receiver; r2 không được gọi; trả về [],Đúng như kết quả mong đợi,Pass
-U134-BB-02,Phân hoạch,sender: P3,signal có receiver,signal.send(sender='abc'),ValueError 'Sender needs to be an event.',Đúng như kết quả mong đợi,Pass
-U134-BB-03,Phân hoạch,self.receivers: P2,signal mới không có receiver,signal.send(sender=event),Trả về [],Đúng như kết quả mong đợi,Pass
-U134-BB-04,Biên,Số receiver đang hoạt động = 0,"1 receiver plugin X, event.plugin_list=[]",signal.send(sender=event),Trả về []; receiver không được gọi,Đúng như kết quả mong đợi,Pass
-U134-BB-05,Cận biên,sender: P1; self.receivers: P1; app_cache: P1; _is_active: P1; Số receiver đang hoạt động = 1,app_cache đã có; receiver core 'pretalx.common.r1' trả 'a',"signal.send(sender=event, foo=1)","Trả về [(r1,'a')]; r1 được gọi với signal=signal, sender=event, foo=1",Đúng như kết quả mong đợi,Pass
-U134-BB-06,Cận biên,Số receiver đang hoạt động = 2,receiver 'pretalx.common.z.recv' và 'pretalx.common.a.recv' (đều thuộc CORE_MODULES),signal.send(sender=event),"Kết quả 2 phần tử sắp theo (module, tên): 'pretalx.common.a' trước 'pretalx.common.z'",Đúng như kết quả mong đợi,Pass
+V2-056-BB-01,Phân hoạch,sender: P2; self.receivers: P1; app_cache: P2; _is_active: P2,app_cache rỗng; chỉ 1 receiver plugin 'pretalx_pages.signals.r2',signal.send(sender=None),_populate_app_cache được gọi 1 lần trước khi duyệt receiver; r2 không được gọi; trả về [],Đúng như kết quả mong đợi,Pass
+V2-056-BB-02,Phân hoạch,sender: P3,signal có receiver,signal.send(sender='abc'),ValueError 'Sender needs to be an event.',Đúng như kết quả mong đợi,Pass
+V2-056-BB-03,Phân hoạch,self.receivers: P2,signal mới không có receiver,signal.send(sender=event),Trả về [],Đúng như kết quả mong đợi,Pass
+V2-056-BB-04,Biên,Số receiver đang hoạt động = 0,"1 receiver plugin X, event.plugin_list=[]",signal.send(sender=event),Trả về []; receiver không được gọi,Đúng như kết quả mong đợi,Pass
+V2-056-BB-05,Cận biên,sender: P1; self.receivers: P1; app_cache: P1; _is_active: P1; Số receiver đang hoạt động = 1,app_cache đã có; receiver core 'pretalx.common.r1' trả 'a',"signal.send(sender=event, foo=1)","Trả về [(r1,'a')]; r1 được gọi với signal=signal, sender=event, foo=1",Đúng như kết quả mong đợi,Pass
+V2-056-BB-06,Cận biên,Số receiver đang hoạt động = 2,receiver 'pretalx.common.z.recv' và 'pretalx.common.a.recv' (đều thuộc CORE_MODULES),signal.send(sender=event),"Kết quả 2 phần tử sắp theo (module, tên): 'pretalx.common.a' trước 'pretalx.common.z'",Đúng như kết quả mong đợi,Pass

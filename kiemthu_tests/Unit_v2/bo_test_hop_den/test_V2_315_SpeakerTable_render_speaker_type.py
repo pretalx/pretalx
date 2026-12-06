@@ -11,46 +11,25 @@ from types import SimpleNamespace
 
 import pytest
 
-from pretalx.orga.tables.speaker import SpeakerInformationTable, SpeakerTable
+from pretalx.orga.tables.speaker import SpeakerTable
 
-from tests.factories import EventFactory, SpeakerFactory, TrackFactory
-
-from tests.factories import EventFactory, TeamFactory, UserFactory
-
-from tests.utils import make_orga_user
 
 @pytest.fixture
 def event():
-    return EventFactory(name="Demo")
+    return SimpleNamespace(name="Demo")
+
 
 @pytest.fixture
-def orga_user(event):
-    return make_orga_user(event)
+def orga_user():
+    return SimpleNamespace(pk=1, has_perm=lambda perm, obj=None: True)
 
-@pytest.fixture
-def make_reviewer(event):
-    """Tạo user thuộc một team reviewer của event."""
 
-    def _make(tracks=(), user=None, **team_kwargs):
-        team_kwargs.setdefault("can_change_submissions", False)
-        team = TeamFactory(
-            organiser=event.organiser, all_events=True, is_reviewer=True, **team_kwargs
-        )
-        user = user or UserFactory()
-        team.members.add(user)
-        if tracks:
-            team.limit_tracks.set(tracks)
-        return user
-
-    return _make
-
-@pytest.mark.django_db
 @pytest.mark.parametrize(
     "managed, expected",
     [(True, "Managed"), (False, "Self-managed")],
-    ids=["U366-BB-01", "U366-BB-02"],
+    ids=["V2-315-BB-01", "V2-315-BB-02"],
 )
 def test_render_speaker_type(event, orga_user, managed, expected):
-    profile = SpeakerFactory(event=event, **({"user": None} if managed else {}))
-    table = SpeakerTable([], event=event, user=orga_user)
+    profile = SimpleNamespace(is_managed=managed)
+    table = SpeakerTable([], event=event, user=orga_user, questions=[])
     assert str(table.render_speaker_type(profile)) == expected

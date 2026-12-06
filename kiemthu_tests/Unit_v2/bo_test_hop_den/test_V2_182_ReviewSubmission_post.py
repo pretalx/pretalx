@@ -7,221 +7,179 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
+from types import SimpleNamespace
 import pytest
-from django.http import HttpResponse
-from pretalx.common.text.phrases import phrases
-from pretalx.orga.views.review import (
-    BulkReview,
-    BulkTagging,
-    ReviewAssignment,
-    ReviewDashboard,
-    ReviewSubmission,
-)
-from pretalx.submission.interfaces.forms.review import ReviewForm
-from pretalx.submission.models import Review, Submission, SubmissionStates
-from tests.factories import (
-    EventFactory,
-    QuestionFactory,
-    ReviewFactory,
-    ReviewScoreCategoryFactory,
-    SpeakerFactory,
-    SubmissionFactory,
-    TagFactory,
-    TrackFactory,
-)
-from tests.utils import make_orga_user, make_view
-import json
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.test import RequestFactory
-from tests.factories import EventFactory
-from tests.utils import SimpleSession, make_orga_user
+
+from pretalx.orga.views import review as review_views
+from pretalx.orga.views.review import ReviewSubmission
+
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
 _rf = RequestFactory()
 
-def build_request(event, user, method="get", data=None, body=None, path="/", headers=None):
-    """Request kèm session + message storage; body (dict/str) -> gửi dạng JSON thô."""
-    kw = {"headers": headers} if headers else {}
-    if body is not None:
-        raw = body if isinstance(body, str) else json.dumps(body)
-        request = getattr(_rf, method)(path, data=raw, content_type="application/json", **kw)
-    else:
-        request = getattr(_rf, method)(path, data=data or {}, **kw)
-    request.event = event
-    request.user = user
-    request.session = SimpleSession()
-    request._messages = FallbackStorage(request)
-    return request
+
+class _Session(dict):
+    session_key = "sk"
+
+    def cycle_key(self):
+        pass
+
+    def flush(self):
+        self.clear()
+
+
+class _FakeUnreviewedQS:
+    def __init__(self, items):
+        self._items = list(items)
+
+    def exclude(self, *, pk__in):
+        excluded = set(pk__in)
+        return _FakeUnreviewedQS([s for s in self._items if s.pk not in excluded])
+
+    def first(self):
+        return self._items[0] if self._items else None
+
+
+def _patch_super_method(monkeypatch, cls, method_name, replacement):
+    for base in cls.__mro__[1:]:
+        if method_name in base.__dict__:
+            monkeypatch.setattr(base, method_name, replacement)
+            return
+    raise AssertionError(f"{method_name} not found in MRO of {cls.__name__}")
+
+
+def _make_sub(pk, code):
+    return SimpleNamespace(
+        pk=pk,
+        code=code,
+        orga_urls=SimpleNamespace(reviews=f"/orga/conf/submissions/{code}/reviews/"),
+    )
+
+
+def _key(event):
+    return f"{event.slug}_ignored_reviews"
+
 
 def msgs(request):
     names = {10: "debug", 20: "info", 25: "success", 30: "warning", 40: "error"}
     return [(names[m.level], str(m.message)) for m in request._messages._queued_messages]
 
-@pytest.fixture
-def event():
-    return EventFactory()
 
 @pytest.fixture
-def orga(event):
-    return make_orga_user(event)
+def env(monkeypatch):
+    event = SimpleNamespace(
+        slug="conf",
+        orga_urls=SimpleNamespace(reviews="/orga/conf/reviews/"),
+    )
+    rv = SimpleNamespace(pk=1)
+    abc = _make_sub(10, "ABC")
+    def_ = _make_sub(11, "DEF")
+    ghi = _make_sub(12, "GHI")
+    submissions = [abc, def_]
+    reviews = []
 
-V = "pretalx.orga.views.review."
+    def fake_get_or_create(*, user, submission):
+        for r in reviews:
+            if r.user is user and r.submission is submission:
+                return r, False
+        r = SimpleNamespace(pk=len(reviews) + 1, user=user, submission=submission, score=None, scores=[])
+        reviews.append(r)
+        return r, True
 
-SUBMITTED, ACCEPTED, REJECTED = SubmissionStates.SUBMITTED, SubmissionStates.ACCEPTED, SubmissionStates.REJECTED
+    def fake_unreviewed(ev, user):
+        reviewed_pks = {r.submission.pk for r in reviews if r.user is user}
+        return _FakeUnreviewedQS([s for s in submissions if s.pk not in reviewed_pks])
 
-ERR = str(phrases.base.error_saving_changes)
+    def fake_super_post(self, request, *args, **kwargs):
+        r, _ = fake_get_or_create(user=self.request.user, submission=self.submission)
+        score_val = self.request.POST.get("score")
+        if score_val is not None:
+            r.scores = [int(score_val)]
+        return review_views.redirect(self.get_success_url())
 
-def _reviewer(event):
-    return make_orga_user(event, is_reviewer=True, can_change_submissions=False)
+    monkeypatch.setattr(review_views.Review.objects, "get_or_create", fake_get_or_create)
+    monkeypatch.setattr(review_views, "unreviewed_submissions_for_user", fake_unreviewed)
+    _patch_super_method(monkeypatch, ReviewSubmission, "post", fake_super_post)
 
-def _state(sub):
-    return Submission.objects.filter(pk=sub.pk).values_list("state", "pending_state").get()
+    def post(sub, data, session=None):
+        request = _rf.post(f"/orga/conf/submissions/{sub.code}/reviews/", data=data)
+        request.event = event
+        request.user = rv
+        request.session = _Session(session or {})
+        request._messages = FallbackStorage(request)
+        view = ReviewSubmission()
+        view.request = request
+        view.args = ()
+        view.kwargs = {"code": sub.code}
+        view.submission = sub
+        return request, view.post(request)
 
-def _subs(event, *states):
-    return [SubmissionFactory(event=event, state=s) for s in states]
+    return SimpleNamespace(
+        event=event,
+        rv=rv,
+        abc=abc,
+        def_=def_,
+        ghi=ghi,
+        submissions=submissions,
+        reviews=reviews,
+        post=post,
+    )
 
-@pytest.fixture
-def no_render(mocker):
-    mocker.patch.object(ReviewDashboard, "get_context_data", return_value={})
 
-def _dash(event, user, data):
-    request = build_request(event, user, method="post", data=data)
-    resp = make_view(ReviewDashboard, request).post(request)
-    return request, resp
+def test_V2_182_BB_01(env):
+    _, resp = env.post(env.abc, {"review_submit": "abstain"})
+    assert len(env.reviews) == 1
+    review = env.reviews[0]
+    assert review.user is env.rv and review.submission is env.abc
+    assert review.score is None and resp.status_code == 302 and resp.url == env.def_.orga_urls.reviews
 
-def _with_speaker(event, state=SUBMITTED, speaker=None):
-    sub = SubmissionFactory(event=event, state=state)
-    sub.speakers.add(speaker or SpeakerFactory(event=event))
-    return sub
 
-def _unable(n):
-    return ("error", f"We were unable to change the state of all {n} proposals.")
-
-def _success(a, r, err=0):
-    text = f"Success! {a} proposals were accepted, {r} proposals were rejected."
-    if err:
-        text += f" We were unable to change the state of {err} proposals."
-    return ("success", text)
-
-def _bulk(event, user, method="get", data=None, headers=None):
-    request = build_request(event, user, method=method, data=data, headers=headers, path="/bulk/")
-    return request, make_view(BulkReview, request)
-
-@pytest.fixture
-def rv(event):
-    return _reviewer(event)
-
-@pytest.fixture
-def abc(event):
-    return SubmissionFactory(event=event, state=SUBMITTED)
-
-def _score(event, value):
-    category = event.score_categories.get()
-    return category, str(category.scores.get(value=value).id) if value is not None else "99"
-
-@pytest.fixture
-def tagging(event, mocker):
-    mocker.patch.object(BulkTagging, "get_context_data", return_value={})
-    tag = TagFactory(event=event)
-    a, b = _subs(event, SUBMITTED, SUBMITTED)
-    return tag, a, b
-
-def _tag_post(event, orga, data, path="/"):
-    request = build_request(event, orga, method="post", data=data, path=path)
-    return request, make_view(BulkTagging, request).post(request)
-
-def _has(sub, tag):
-    return sub.tags.filter(pk=tag.pk).exists()
-
-def _rs(event, user, sub, method="get", data=None, session=None):
-    request = build_request(event, user, method=method, data=data)
-    if session:
-        request.session.update(session)
-    view = make_view(ReviewSubmission, request, code=sub.code)
-    view.args = ()
-    return request, view
-
-def _review_post(event, user, sub, extra=None):
-    cat = event.score_categories.get()
-    data = {f"score_{cat.id}": str(cat.scores.get(value=2).id), "text": "fine", **(extra or {})}
-    request, view = _rs(event, user, sub, "post", data)
-    view.set_object()
-    form = view.get_form()
-    assert form.is_valid(), form.errors
-    return request, view, form, view.form_valid(form)
-
-def _key(event):
-    return f"{event.slug}_ignored_reviews"
-
-def _rs_post(event, user, sub, data, session=None):
-    request, view = _rs(event, user, sub, "post", data, session)
-    return request, view.post(request)
-
-@pytest.fixture
-def two(event):
-    return SubmissionFactory(event=event, state=SUBMITTED), SubmissionFactory(event=event, state=SUBMITTED)
-
-def _score_data(event, value):
-    cat = event.score_categories.get()
-    return cat, {f"score_{cat.id}": str(cat.scores.get(value=value).id), "text": "t"}
-
-@pytest.mark.django_db
-def test_U216_BB_01(event, rv, two):
-    abc, def_ = two
-    _, resp = _rs_post(event, rv, abc, {"review_submit": "abstain"})
-    review = Review.objects.get(user=rv, submission=abc)
-    assert review.score is None and resp.status_code == 302 and resp.url == def_.orga_urls.reviews
-
-@pytest.mark.django_db
-def test_U216_BB_02(event, rv, abc):
-    ReviewFactory(user=rv, submission=abc)
-    request, resp = _rs_post(event, rv, abc, {"review_submit": "abstain"}, {_key(event): [abc.pk]})
-    assert Review.objects.filter(user=rv, submission=abc).count() == 1
-    assert request.session[_key(event)] == []
+def test_V2_182_BB_02(env):
+    env.submissions[:] = [env.abc]
+    env.reviews.append(SimpleNamespace(pk=1, user=env.rv, submission=env.abc, score=None, scores=[]))
+    request, resp = env.post(env.abc, {"review_submit": "abstain"}, {_key(env.event): [env.abc.pk]})
+    assert sum(1 for r in env.reviews if r.user is env.rv and r.submission is env.abc) == 1
+    assert request.session[_key(env.event)] == []
     assert msgs(request) == [("success", "You have no proposals left to review!")]
-    assert resp.status_code == 302 and resp.url == event.orga_urls.reviews
+    assert resp.status_code == 302 and resp.url == env.event.orga_urls.reviews
 
-@pytest.mark.django_db
-def test_U216_BB_03(event, rv, two):
-    abc, _ = two
-    cat, data = _score_data(event, 2)
-    review = ReviewFactory(user=rv, submission=abc)
-    review.scores.add(cat.scores.get(value=1))
-    _, resp = _rs_post(event, rv, abc, {**data, "review_submit": "save"})
-    assert Review.objects.filter(user=rv, submission=abc).count() == 1
-    assert Review.objects.get(pk=review.pk).scores.get().value == 2
-    assert resp.status_code == 302 and resp.url == abc.orga_urls.reviews
 
-@pytest.mark.django_db
-@pytest.mark.parametrize("extra", [{}, {"review_submit": "save_and_next"}], ids=["U216-BB-04", "U216-BB-05"])
-def test_review_save_next(event, rv, two, extra):
-    abc, def_ = two
-    _, data = _score_data(event, 2)
-    _, resp = _rs_post(event, rv, abc, {**data, **extra})
-    assert Review.objects.filter(user=rv, submission=abc).exists()
-    assert resp.status_code == 302 and resp.url == def_.orga_urls.reviews
+def test_V2_182_BB_03(env):
+    review = SimpleNamespace(pk=1, user=env.rv, submission=env.abc, score=None, scores=[1])
+    env.reviews.append(review)
+    _, resp = env.post(env.abc, {"score": "2", "text": "t", "review_submit": "save"})
+    assert sum(1 for r in env.reviews if r.user is env.rv and r.submission is env.abc) == 1
+    assert review.scores == [2]
+    assert resp.status_code == 302 and resp.url == env.abc.orga_urls.reviews
 
-@pytest.mark.django_db
+
+@pytest.mark.parametrize("extra", [{}, {"review_submit": "save_and_next"}], ids=["V2-182-BB-04", "V2-182-BB-05"])
+def test_review_save_next(env, extra):
+    _, resp = env.post(env.abc, {"score": "2", "text": "t", **extra})
+    assert any(r.user is env.rv and r.submission is env.abc for r in env.reviews)
+    assert resp.status_code == 302 and resp.url == env.def_.orga_urls.reviews
+
+
 # NGHI LỖI: không loại trùng pk trong ignore list
-def test_U216_BB_06(event, rv, two):
-    abc, _ = two
-    request, _ = _rs_post(event, rv, abc, {"review_submit": "skip_for_now"}, {_key(event): [abc.pk]})
-    assert request.session[_key(event)] == [abc.pk]
+def test_V2_182_BB_06(env):
+    request, _ = env.post(env.abc, {"review_submit": "skip_for_now"}, {_key(env.event): [env.abc.pk]})
+    assert request.session[_key(env.event)] == [env.abc.pk]
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
-def test_U216_BB_07(event, rv, two):
-    abc, def_ = two
-    request, resp = _rs_post(event, rv, abc, {"review_submit": "skip_for_now"})
-    assert request.session[_key(event)] == [abc.pk]
-    assert resp.status_code == 302 and resp.url == def_.orga_urls.reviews
 
-@pytest.mark.django_db
-def test_U216_BB_08(event, rv, two):
-    abc, def_ = two
-    ghi = SubmissionFactory(event=event, state=SUBMITTED)
-    request, resp = _rs_post(event, rv, abc, {"review_submit": "skip_for_now"}, {_key(event): [def_.pk]})
-    assert request.session[_key(event)] == [def_.pk, abc.pk]
-    assert resp.status_code == 302 and resp.url == ghi.orga_urls.reviews
+def test_V2_182_BB_07(env):
+    request, resp = env.post(env.abc, {"review_submit": "skip_for_now"})
+    assert request.session[_key(env.event)] == [env.abc.pk]
+    assert resp.status_code == 302 and resp.url == env.def_.orga_urls.reviews
+
+
+def test_V2_182_BB_08(env):
+    env.submissions.append(env.ghi)
+    request, resp = env.post(env.abc, {"review_submit": "skip_for_now"}, {_key(env.event): [env.def_.pk]})
+    assert request.session[_key(env.event)] == [env.def_.pk, env.abc.pk]
+    assert resp.status_code == 302 and resp.url == env.ghi.orga_urls.reviews

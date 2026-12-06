@@ -1,5 +1,5 @@
 ### V2-071 `SubmissionOrgaSerializer.create`
-`api/serializers/submission.py:396-415` · phương thức · CC 5
+`api/serializers/submission.py:396-415` · phương thức · V(G) 5
 
 **Input**
 

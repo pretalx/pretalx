@@ -1,5 +1,5 @@
 ### V2-339 `HtmlExportTriggerView.post`
-`orga/views/exports.py:339-344` · phương thức · CC 2
+`orga/views/exports.py:339-344` · phương thức · V(G) 2
 
 **Input**
 

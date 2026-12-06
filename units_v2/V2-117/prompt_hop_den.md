@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_117_ReviewAssignmentForm___init.py`
 
 ```markdown
-### U166 `ReviewAssignmentForm.__init__`
-`orga/forms/review.py:36-70` · phương thức (khởi tạo) · CC 7
+### V2-117 `ReviewAssignmentForm.__init__`
+`orga/forms/review.py:36-70` · phương thức (khởi tạo) · V(G) 4
 
 **Input**
 

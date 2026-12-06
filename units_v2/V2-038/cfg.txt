@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 14, E = 19, V(G) = 7)
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 21, V(G) = 8)
 
 START → 1
 1   L255–256: pending = form.cleaned_data.get("pending") … if self._target == self.object.state:   đúng → 2   sai → 6
@@ -6,13 +6,14 @@ START → 1
 3   L258–264: messages.info( … return redirect(self.get_success_url())   → EXIT
 4   L265: if not self.object.pending_state:   đúng → 5   sai → 6
 5   L266: return redirect(self.get_success_url())   → EXIT
-6   L268–275: current = self.object.state … if pending:   đúng → 8   sai → 9
+6   L268–270: current = self.object.state … self.do(pending=pending)   ngoại lệ → 7   nhánh → 8
 7   L271–273: except SubmissionError as e: … return redirect(self.get_success_url())   → EXIT
-8   L276: return redirect(self.get_success_url())   → EXIT
-9   L278–292: check_mail_template = { … if template := check_mail_template.get((curr…   đúng → 10   sai → 12
-10  L293–298: pending_emails = self.request.event.queued_m… … if pending_emails.exists():   đúng → 11   sai → 12
-11  L299: messages.warning(   → 12
-12  L305: return redirect(self.get_success_url())   → EXIT
+8   L275: if pending:   sai → 10   đúng → 9
+9   L276: return redirect(self.get_success_url())   → EXIT
+10  L278–292: check_mail_template = { … if template := check_mail_template.get((curr…   đúng → 11   sai → 13
+11  L293–298: pending_emails = self.request.event.queued_m… … if pending_emails.exists():   đúng → 12   sai → 13
+12  L299: messages.warning(   → 13
+13  L305: return redirect(self.get_success_url())   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L256→L257 (Đúng)

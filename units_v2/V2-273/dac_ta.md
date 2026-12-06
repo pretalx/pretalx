@@ -1,5 +1,5 @@
 ### V2-273 `CRUDView.form_handler`
-`common/views/generic.py:391-398` · phương thức (`@transaction.atomic`) · CC 2
+`common/views/generic.py:391-398` · phương thức (`@transaction.atomic`) · V(G) 2
 
 **Input**
 

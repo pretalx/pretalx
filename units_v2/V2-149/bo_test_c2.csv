@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-149-WB-01,V2-149,log_settings_changes,test_V2_149_log_settings_changes.py,test_c2_css_changed_and_force_triggers_second_log,L183→L184 (Đúng); L189→L190 (Đúng),START → 1 → 2 → 4 → 5 → EXIT,Pass
-V2-149-WB-02,V2-149,log_settings_changes,test_V2_149_log_settings_changes.py,test_c2_css_unchanged_and_no_second_log,L183→L186 (Sai); L189→thoát hàm (Sai),START → 1 → 3 → 4 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-149-WB-01,V2-149,log_settings_changes,test_V2_149_log_settings_changes.py,test_c2_css_changed_and_force_triggers_second_log,START → 1 → 2 → 3 → 4 → EXIT,"obj, calls = _make_obj(old_css='v1', new_css='v2', log_ret=None); snaps = [{'custom_css': 'v1'}, {'custom_css': 'v2'}]",assert len(calls) == 2; assert calls[0][1]['old_data']['custom_css'] == 'text(v1)'; assert calls[0][1]['new_data']['custom_css'] == 'text(v2)' (+1 assert),L183→L184 (Đúng); L189→L190 (Đúng),Pass
+V2-149-WB-02,V2-149,log_settings_changes,test_V2_149_log_settings_changes.py,test_c2_css_unchanged_and_no_second_log,START → 1 → 3 → EXIT,"obj, calls = _make_obj(log_ret=None); snaps = [{'custom_css': 'same'}, {'custom_css': 'same'}]",assert len(calls) == 1,L183→L186 (Sai); L189→thoát hàm (Sai),Pass

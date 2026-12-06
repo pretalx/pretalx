@@ -1,5 +1,5 @@
-### U191 `create_speaker_profile`
-`person/domain/profile.py:21-41` · hàm · CC 6
+### V2-358 `create_speaker_profile`
+`person/domain/profile.py:21-41` · hàm · V(G) 2
 
 **Input**
 

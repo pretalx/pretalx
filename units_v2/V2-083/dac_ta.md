@@ -1,5 +1,5 @@
 ### V2-083 `AddSpeakerForm.clean_speaker`
-`orga/forms/submission.py:167-185` · phương thức · CC 5
+`orga/forms/submission.py:167-185` · phương thức · V(G) 5
 
 **Input**
 

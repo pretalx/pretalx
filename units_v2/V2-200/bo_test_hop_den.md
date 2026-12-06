@@ -21,6 +21,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U400-BB-01` | Phân hoạch | active_review_phase: P1 | không phase active | (user, submission) | False | Đúng như kết quả mong đợi | **Pass** |
-| `U400-BB-02` | Phân hoạch | active_review_phase: P2; can_see_reviewer_names: P1 | phase can_see_reviewer_names=True | (user, submission) | True | Đúng như kết quả mong đợi | **Pass** |
-| `U400-BB-03` | Phân hoạch | active_review_phase: P2; can_see_reviewer_names: P2 | can_see_reviewer_names=False | (user, submission) | False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-200-BB-01` | Phân hoạch | active_review_phase: P1 | không phase active | (user, submission) | False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-200-BB-02` | Phân hoạch | active_review_phase: P2; can_see_reviewer_names: P1 | phase can_see_reviewer_names=True | (user, submission) | True | Đúng như kết quả mong đợi | **Pass** |
+| `V2-200-BB-03` | Phân hoạch | active_review_phase: P2; can_see_reviewer_names: P2 | can_see_reviewer_names=False | (user, submission) | False | Đúng như kết quả mong đợi | **Pass** |

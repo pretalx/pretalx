@@ -1,5 +1,5 @@
 ### V2-303 `queued_mail_filters`
-`mail/interfaces/filters.py:58-79` · hàm · CC 2
+`mail/interfaces/filters.py:58-79` · hàm · V(G) 2
 
 **Input**
 

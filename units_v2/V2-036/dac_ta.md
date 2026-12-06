@@ -1,5 +1,5 @@
-### U065 `EventDashboardView.get_context_data`
-`orga/views/dashboard.py:314-466` · phương thức · CC 13
+### V2-036 `EventDashboardView.get_context_data`
+`orga/views/dashboard.py:314-466` · phương thức · V(G) 7
 
 **Input**
 

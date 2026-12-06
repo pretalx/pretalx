@@ -1,2 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-258-WB-01,V2-258,ActionsColumn.__init__,test_V2_258_ActionsColumn___init.py,test_V2_258_c2_loop_multiple_iterations,L276→L277 (lặp); L276→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-258-WB-01,V2-258,ActionsColumn.__init__,test_V2_258_ActionsColumn___init.py,test_V2_258_c2_loop_zero_iterations,START → 1 → 2 → EXIT,captured = {}; col = ActionsColumn(actions={}),assert captured['kwargs']['exclude_from_export'] is True; assert col.orderable is False; assert col.actions == {},L276→thoát hàm (thoát vòng lặp),Pass
+V2-258-WB-02,V2-258,ActionsColumn.__init__,test_V2_258_ActionsColumn___init.py,test_V2_258_c2_loop_multiple_iterations,START → 1 → 2 → 3 → 2 → EXIT,"captured = {}; col = ActionsColumn(actions={'copy': {'color': 'danger'}, 'custom': {'icon': 'bolt', 'url…",assert captured['kwargs']['exclude_from_export'] is False; assert col.orderable is False; assert col.actions['copy']['color'] == 'danger' (+2 assert),L276→L277 (lặp); L276→thoát hàm (thoát vòng lặp),Pass

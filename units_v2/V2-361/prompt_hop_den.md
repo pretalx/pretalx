@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-361 `correct_unverified_email`
-`person/domain/verification.py:270-287` · hàm (@transaction.atomic) · CC 2
+`person/domain/verification.py:270-287` · hàm (@transaction.atomic) · V(G) 2
 
 **Input**
 

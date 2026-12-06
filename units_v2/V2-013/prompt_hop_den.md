@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_013_TalkSlotViewSet_get_queryset.py`
 
 ```markdown
-### U050 `TalkSlotViewSet.get_queryset`
-`api/views/schedule.py:312-379` · phương thức · CC 14
+### V2-013 `TalkSlotViewSet.get_queryset`
+`api/views/schedule.py:312-379` · phương thức · V(G) 10
 
 **Input**
 

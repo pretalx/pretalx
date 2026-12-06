@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-261 `BooleanFilter.selected_values`
-`common/tables/filters.py:395-398` · phương thức · CC 2
+`common/tables/filters.py:395-398` · phương thức · V(G) 2
 
 **Input**
 

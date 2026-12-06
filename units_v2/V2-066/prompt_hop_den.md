@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_066_User_get_permissions_for_event.py`
 
 ```markdown
-### U080 `User.get_permissions_for_event`
-`person/models/user.py:334-371` · phương thức · CC 12
+### V2-066 `User.get_permissions_for_event`
+`person/models/user.py:334-371` · phương thức · V(G) 6
 
 **Input**
 

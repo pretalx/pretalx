@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-278 `OrgaTableMixin.get_context_data`
-`common/views/generic.py:744-754` · phương thức · CC 2
+`common/views/generic.py:744-754` · phương thức · V(G) 2
 
 **Input**
 

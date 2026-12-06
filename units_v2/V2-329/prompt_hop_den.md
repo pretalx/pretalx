@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-329 `TrackView.delete_handler`
-`orga/views/cfp.py:731-743` · phương thức · CC 2
+`orga/views/cfp.py:731-743` · phương thức · V(G) 2
 
 **Input**
 

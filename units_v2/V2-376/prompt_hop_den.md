@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_376_Schedule_previous_schedule.py`
 
 ```markdown
-### U387 `Schedule.previous_schedule`
-`schedule/models/schedule.py:113-118` · thuộc tính (cached) · CC 2
+### V2-376 `Schedule.previous_schedule`
+`schedule/models/schedule.py:113-118` · thuộc tính (cached) · V(G) 2
 
 **Input**
 

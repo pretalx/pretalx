@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_311_can_view_speaker_names.py`
 
 ```markdown
-### U213 `can_view_speaker_names`
-`orga/rules.py:7-18` · hàm (predicate) · CC 5
+### V2-311 `can_view_speaker_names`
+`orga/rules.py:7-18` · hàm (predicate) · V(G) 2
 
 **Input**
 

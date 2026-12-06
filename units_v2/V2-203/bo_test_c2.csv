@@ -1,3 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-203-WB-01,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_absent_calls_super,L80→L91 (Sai),START → 1 → 3 → EXIT,Pass
-V2-203-WB-02,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_present_no_reverse_match,L80→L81 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-203-WB-01,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_present_reverse_ok,START → 1 → 2 → 4 → EXIT,"request = SimpleNamespace(GET={'version': '2.0'}, resolver_match=SimpleNamespace(url_name…; response = _DummyScheduleView().dispatch(request, event='e')","assert isinstance(response, HttpResponsePermanentRedirect); assert response['Location'] == '/e/schedule/v/2.0/'",L80→L81 (Đúng),Pass
+V2-203-WB-02,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_present_no_reverse_match,START → 1 → 2 → 3 → EXIT,"request = SimpleNamespace(GET={'version': '2.0'}, resolver_match=SimpleNamespace(url_name…; _DummyScheduleView().dispatch(request, event='e')",Ném ngoại lệ (pytest.raises(Http404)),L80→L81 (Đúng),Pass
+V2-203-WB-03,V2-203,ScheduleMixin.dispatch,test_V2_203_ScheduleMixin_dispatch.py,test_c2_version_absent_calls_super,START → 1 → 5 → EXIT,request = SimpleNamespace(GET={}),assert _DummyScheduleView().dispatch(request) == 'SUPER_CALLED',L80→L91 (Sai),Pass

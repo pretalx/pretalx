@@ -20,6 +20,6 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U380-BB-01` | Phân hoạch | use_confirm_dialog: D1 | user orga quyền state_change_submission; submission ABC title 'My Talk' | GET delete với header HX-Request: true, HX-Target: dialog-action-confirm-content | 'My Talk' (submission.title) | Đúng như kết quả mong đợi | **Pass** |
-| `U380-BB-02` | Phân hoạch | use_confirm_dialog: D2 | user orga quyền state_change_submission; submission ABC title 'My Talk' | GET delete thông thường | '' (chuỗi rỗng) | Đúng như kết quả mong đợi | **Pass** |
-| `U380-BB-03` | Phân hoạch | use_confirm_dialog: D3 | user orga quyền state_change_submission; submission ABC title 'My Talk' | GET với HX-Request: true, HX-Target: main | '' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-351-BB-01` | Phân hoạch | use_confirm_dialog: D1 | user orga quyền state_change_submission; submission ABC title 'My Talk' | GET delete với header HX-Request: true, HX-Target: dialog-action-confirm-content | 'My Talk' (submission.title) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-351-BB-02` | Phân hoạch | use_confirm_dialog: D2 | user orga quyền state_change_submission; submission ABC title 'My Talk' | GET delete thông thường | '' (chuỗi rỗng) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-351-BB-03` | Phân hoạch | use_confirm_dialog: D3 | user orga quyền state_change_submission; submission ABC title 'My Talk' | GET với HX-Request: true, HX-Target: main | '' | Đúng như kết quả mong đợi | **Pass** |

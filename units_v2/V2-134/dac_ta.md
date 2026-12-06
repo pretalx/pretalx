@@ -1,5 +1,5 @@
 ### V2-134 `TeamSerializer.__init__`
-`api/serializers/team.py:78-99` · hàm khởi tạo (`__init__`) · CC 3
+`api/serializers/team.py:78-99` · hàm khởi tạo (`__init__`) · V(G) 3
 
 **Input**
 

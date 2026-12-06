@@ -1,5 +1,5 @@
 ### V2-195 `ReviewCountFilter.filter`
-`submission/interfaces/filters.py:343-349` · phương thức · CC 3
+`submission/interfaces/filters.py:343-349` · phương thức · V(G) 3
 
 **Input**
 

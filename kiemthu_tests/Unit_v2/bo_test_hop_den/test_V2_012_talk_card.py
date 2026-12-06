@@ -32,7 +32,7 @@ def _talk(pk=1, title="Talk", speakers="Alice", locale="en", duration=30, start=
         room=SimpleNamespace(name=room),
     )
 
-def test_U039_BB_01():
+def test_V2_012_BB_01():
     lines = list(talk_card(_talk(title="Talk", speakers="Alice", locale="en", duration=25), 20))
     assert len(lines) == 5
     assert lines[0] == f"  \033[1m{'Talk':<16}\033[0m  "
@@ -40,7 +40,7 @@ def test_U039_BB_01():
     assert lines[2] == f"  \033[33m{'Alice':<12}\033[0m  \033[38;5;246men\033[0m  "
     assert lines[3:] == [" " * 20, " " * 20]
 
-def test_U039_BB_02():
+def test_V2_012_BB_02():
     lines = list(
         talk_card(
             _talk(
@@ -58,21 +58,21 @@ def test_U039_BB_02():
     assert "ABCDEFGHIJKLMNO…" in lines[4]
     assert "en" in lines[5]
 
-def test_U039_BB_03():
+def test_V2_012_BB_03():
     lines = list(talk_card(_talk(title="Talk", speakers="Alice", locale="en", duration=60), 20))
     assert len(lines) == 12
     assert "Alice" in lines[3]
     assert lines[4] == " " * 20
     assert "en" in lines[5]
 
-def test_U039_BB_04():
+def test_V2_012_BB_04():
     lines = list(talk_card(_talk(title=None, description="Lunch", duration=30), 20))
     assert len(lines) == 6
     assert lines[0] == " " * 20
     assert lines[1] == f"  \033[1m{'Lunch':<16}\033[0m  "
     assert lines[2:] == [" " * 20] * 4
 
-def test_U039_BB_05():
+def test_V2_012_BB_05():
     lines = list(talk_card(_talk(title="Talk", speakers="Alice", locale="en", duration=5), 20))
     assert len(lines) == 2
     assert "Talk" in lines[0]
@@ -80,29 +80,29 @@ def test_U039_BB_05():
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-def test_U039_BB_06():
+def test_V2_012_BB_07():
     lines = list(talk_card(_talk(title="Talk", speakers="Alice", locale="en", duration=30), 20))
     assert len(lines) == 6
     assert "Alice" in lines[3]
     assert "en" in lines[4]
 
-def test_U039_BB_07():
+def test_V2_012_BB_10():
     lines = list(talk_card(_talk(title="A" * 16, duration=30), 20))
     assert "A" * 16 in lines[1]
     assert "…" not in lines[1]
 
-def test_U039_BB_08():
+def test_V2_012_BB_13():
     lines = list(talk_card(_talk(speakers="ABCDEFGHIJKL", duration=25), 20))
     assert "ABCDEFGHIJKL" in lines[2]
     assert "…" not in lines[2]
 
-def test_U039_BB_09():
+def test_V2_012_BB_06():
     lines = list(talk_card(_talk(title="Talk", speakers="Alice", locale="en", duration=25), 20))
     assert len(lines) == 5
     assert "Talk" in lines[0]
     assert "Alice" in lines[2] and "en" in lines[2]
 
-def test_U039_BB_10():
+def test_V2_012_BB_08():
     lines = list(
         talk_card(
             _talk(title="Alpha beta gamma delta epsilon zeta eta theta", speakers="Alice", duration=35),
@@ -113,22 +113,22 @@ def test_U039_BB_10():
     assert "…" in lines[2]
     assert len(lines[2].replace("\033[1m", "").replace("\033[0m", "").strip()) <= 16
 
-def test_U039_BB_11():
+def test_V2_012_BB_11():
     lines = list(talk_card(_talk(title="A" * 8 + " " + "B" * 8, duration=30), 20))
     assert "AAAAAAAA BBBBBB…" in lines[1]
 
-def test_U039_BB_12():
+def test_V2_012_BB_14():
     lines = list(talk_card(_talk(speakers="ABCDEFGHIJKLM", duration=25), 20))
     assert "ABCDEFGHIJK…" in lines[2]
 
 
-def test_V2_012_BB_13():
+def test_V2_012_BB_09():
     lines = list(talk_card(_talk(title="A" * 15, duration=30), 20))
     assert "A" * 15 in lines[1]
     assert "…" not in lines[1]
 
 
-def test_V2_012_BB_14():
+def test_V2_012_BB_12():
     lines = list(talk_card(_talk(speakers="ABCDEFGHIJK", duration=25), 20))
     assert "ABCDEFGHIJK" in lines[2]
     assert "…" not in lines[2]

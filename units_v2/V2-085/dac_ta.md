@@ -1,5 +1,5 @@
 ### V2-085 `OutboxSend.single_send`
-`orga/views/mails.py:164-189` · phương thức · CC 5
+`orga/views/mails.py:164-189` · phương thức · V(G) 5
 
 **Input**
 

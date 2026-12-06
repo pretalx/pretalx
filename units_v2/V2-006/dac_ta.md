@@ -1,5 +1,5 @@
-### U013 `WriteSessionMailForm.clean`
-`mail/interfaces/forms/compose.py:169-248` · phương thức · CC 24
+### V2-006 `WriteSessionMailForm.clean`
+`mail/interfaces/forms/compose.py:169-248` · phương thức · V(G) 13
 
 **Input**
 

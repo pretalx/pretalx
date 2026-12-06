@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-267-WB-01,V2-267,resolve_choices,test_V2_267_resolve_choices.py,test_V2_267_c2_scalar_branch,L28→L30 (Sai),START → 1 → 3 → EXIT,Pass
-V2-267-WB-02,V2-267,resolve_choices,test_V2_267_resolve_choices.py,test_V2_267_c2_sequence_branch,L28→L29 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-267-WB-01,V2-267,resolve_choices,test_V2_267_resolve_choices.py,test_V2_267_c2_sequence_branch,START → 1 → 2 → EXIT,"choices = {'a': 'Alpha', 'b': 'Beta'}","assert resolve_choices(choices, []) == ''; assert resolve_choices(choices, ['a']) == 'Alpha'; assert resolve_choices(choices, ('a', 'missing', 'b')) == 'Alpha, missing, Beta'",L28→L29 (Đúng),Pass
+V2-267-WB-02,V2-267,resolve_choices,test_V2_267_resolve_choices.py,test_V2_267_c2_scalar_branch,START → 1 → 3 → EXIT,choices = {'a': 'Alpha'},"assert resolve_choices(choices, 'a') == 'Alpha'; assert resolve_choices(choices, 'z') == 'z'",L28→L30 (Sai),Pass

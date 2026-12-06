@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_253_drop_sensitive_keys.py`
 
 ```markdown
-### U232 `drop_sensitive_keys`
-`common/models/mixins.py:29-36` · hàm · CC 4
+### V2-253 `drop_sensitive_keys`
+`common/models/mixins.py:29-36` · hàm · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U276 `error_view`
-`common/views/errors.py:106-123` · hàm · CC 3
+### V2-163 `error_view`
+`common/views/errors.py:106-123` · hàm · V(G) 3
 
 **Input**
 

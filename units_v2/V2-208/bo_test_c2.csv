@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-208-WB-01,V2-208,is_public_and_versioned,test_V2_208_is_public_and_versioned.py,test_is_public_and_versioned_non_wip_branch,L57→L62 (Sai),START → 1 → 3 → EXIT,Pass
-V2-208-WB-02,V2-208,is_public_and_versioned,test_V2_208_is_public_and_versioned.py,test_is_public_and_versioned_wip_branch,L57→L59 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-208-WB-01,V2-208,is_public_and_versioned,test_V2_208_is_public_and_versioned.py,test_is_public_and_versioned_wip_branch,START → 1 → 2 → EXIT,"vis = MagicMock(return_value=True); req = SimpleNamespace(GET={'v': 'wip'}, event=object())","assert is_public_and_versioned(req, req.event) is False; vis.assert_not_called()",L57→L59 (Đúng),Pass
+V2-208-WB-02,V2-208,is_public_and_versioned,test_V2_208_is_public_and_versioned.py,test_is_public_and_versioned_non_wip_branch,START → 1 → 3 → EXIT,"vis = MagicMock(side_effect=[True, False]); event1, event2 = (object(), object())","assert is_public_and_versioned(SimpleNamespace(GET={}, event=event1), event1, '1.0') is True; assert is_public_and_versioned(SimpleNamespace(GET={}, event=event2), event2) is False; assert vis.call_count == 2",L57→L62 (Sai),Pass

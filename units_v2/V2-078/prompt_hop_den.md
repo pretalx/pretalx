@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-078 `markdown_engine`
-`common/templatetags/rich_text.py:278-339` · hàm · CC 5
+`common/templatetags/rich_text.py:278-339` · hàm · V(G) 5
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-148 `load_img`
-`common/image.py:106-121` · hàm · CC 3
+`common/image.py:106-121` · hàm · V(G) 3
 
 **Input**
 

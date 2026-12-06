@@ -1,5 +1,5 @@
-### U174 `merged_speaker_availabilities`
-`schedule/domain/availability.py:24-53` · hàm · CC 7
+### V2-092 `merged_speaker_availabilities`
+`schedule/domain/availability.py:24-53` · hàm · V(G) 5
 
 **Input**
 

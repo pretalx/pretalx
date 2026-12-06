@@ -69,12 +69,12 @@ def _bound_form(event, data):
     form.cleaned_data = data
     return form
 
-def test_U358_BB_01():
+def test_V2_309_BB_01():
     form = RemoveSpeakerForm(can_delete_profile=True)
     assert "delete_profile" in form.fields
     assert form.fields["delete_profile"].required is False
 
-def test_U358_BB_02():
+def test_V2_309_BB_02():
     form = RemoveSpeakerForm(can_delete_profile=None, data={"delete_profile": "on"})
     assert "delete_profile" not in form.fields
     assert form.is_valid() is True

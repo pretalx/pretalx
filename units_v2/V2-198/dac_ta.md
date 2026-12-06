@@ -1,5 +1,5 @@
 ### V2-198 `Review.display_score`
-`submission/models/review.py:171-177` · thuộc tính (@cached_property) · CC 3
+`submission/models/review.py:171-177` · thuộc tính (@cached_property) · V(G) 3
 
 **Input**
 

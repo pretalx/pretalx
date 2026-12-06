@@ -1,13 +1,15 @@
-Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 14, V(G) = 5)
 
 START → 1
 1   L125–126: cached = getattr(request, "event_access_user… … if cached is not UNRESOLVED_EVENT_ACCESS:   đúng → 2   sai → 3
 2   L127: return cached   → EXIT
-3   L129–131: user = None … if (   đúng → 4   sai → 5
-4   L141–144: try: … assert_session_not_expired(session_data) # a…   → 5
-5   L147: if not (user and user.is_authenticated):   đúng → 6   sai → 7
-6   L148: user = None   → 7
-7   L149–150: request.event_access_user = user … return user   → EXIT
+3   L129–131: user = None … if (   đúng → 4   sai → 7
+4   L141–142: try: … session_data = ReadOnlySessionData(SessionSt…   nhánh → 5   ngoại lệ → 6
+5   L143–144: user = get_user(SimpleNamespace(session=sess… … assert_session_not_expired(session_data) # a…   → 7
+6   L145–146: except Exception: # noqa: BLE001 -- any fail… … user = None   → 7
+7   L147: if not (user and user.is_authenticated):   đúng → 8   sai → 9
+8   L148: user = None   → 9
+9   L149–150: request.event_access_user = user … return user   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L126→L127 (Đúng)

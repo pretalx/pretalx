@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-191 `TalkSlot.id_suffix`
-`schedule/models/slot.py:220-230` · thuộc tính (`@cached_property`) · CC 3
+`schedule/models/slot.py:220-230` · thuộc tính (`@cached_property`) · V(G) 3
 
 **Input**
 

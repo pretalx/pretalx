@@ -1,5 +1,5 @@
-### U131 `parse_attributes`
-`common/components.py:91-113` · hàm · CC 8
+### V2-072 `parse_attributes`
+`common/components.py:91-113` · hàm · V(G) 5
 
 **Input**
 

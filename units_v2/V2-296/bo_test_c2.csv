@@ -1,2 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-296-WB-01,V2-296,clean_cached_files,test_V2_296_clean_cached_files.py,test_V2_296_C2_loop_one_and_two_times,L36→L37 (lặp); L36→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-296-WB-01,V2-296,clean_cached_files,test_V2_296_clean_cached_files.py,test_V2_296_C2_loop_one_and_two_times,START → 1 → 2 → 3 → 2 → EXIT,"cf1 = SimpleNamespace(delete=MagicMock()); _setup_stubs(monkeypatch, [cf1]); cf2, cf3 = (SimpleNamespace(delete=MagicMock()), SimpleNamespace(delete=MagicMock())) (+1 thiết lập)",assert clean_cached_files(sender=None) is None; cf1.delete.assert_called_once_with(); cf2.delete.assert_called_once_with() (+1 assert),L36→L37 (lặp); L36→thoát hàm (thoát vòng lặp),Pass
+V2-296-WB-02,V2-296,clean_cached_files,test_V2_296_clean_cached_files.py,test_V2_296_C2_loop_zero_times,START → 1 → 2 → EXIT,"_setup_stubs(monkeypatch, [])",assert clean_cached_files(sender=None) is None,L36→thoát hàm (thoát vòng lặp),Pass

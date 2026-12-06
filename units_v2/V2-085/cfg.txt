@@ -1,17 +1,18 @@
-Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 13, E = 16, V(G) = 5)
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 14, E = 18, V(G) = 6)
 
 START → 1
-1   L165–175: try: … if mail.state != QueuedMailStates.DRAFT:   đúng → 3   sai → 4
+1   L165–166: try: … mail = self.request.event.queued_mails.get(p…   ngoại lệ → 2   nhánh → 3
 2   L167–174: except QueuedMail.DoesNotExist: … return redirect(self.request.event.orga_urls…   → EXIT
-3   L176: messages.error(request, _("This email had been sent already."))   → 11
-4   L178–179: errors = get_send_mail_exceptions(request) … if errors:   đúng → 5   sai → 8
-5   L180: for error in errors:   lặp → 6   thoát vòng lặp → 7
-6   L181: messages.error(request, error)   → 5
-7   L182: return redirect(self.request.event.orga_urls.outbox)   → EXIT
-8   L183–184: send_draft(mail, requestor=self.request.user) … if request.headers.get("HX-Request"):   sai → 10   đúng → 9
-9   L185–187: response = HttpResponse(status=200) … return response   → EXIT
-10  L188: messages.success(request, _("The email has been sent."))   → 11
-11  L189: return redirect(self.request.event.orga_urls.outbox)   → EXIT
+3   L175: if mail.state != QueuedMailStates.DRAFT:   đúng → 4   sai → 5
+4   L176: messages.error(request, _("This email had been sent already."))   → 12
+5   L178–179: errors = get_send_mail_exceptions(request) … if errors:   đúng → 6   sai → 9
+6   L180: for error in errors:   lặp → 7   thoát vòng lặp → 8
+7   L181: messages.error(request, error)   → 6
+8   L182: return redirect(self.request.event.orga_urls.outbox)   → EXIT
+9   L183–184: send_draft(mail, requestor=self.request.user) … if request.headers.get("HX-Request"):   đúng → 10   sai → 11
+10  L185–187: response = HttpResponse(status=200) … return response   → EXIT
+11  L188: messages.success(request, _("The email has been sent."))   → 12
+12  L189: return redirect(self.request.event.orga_urls.outbox)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L175→L176 (Đúng)

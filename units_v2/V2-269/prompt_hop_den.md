@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-269 `EmailAlternativeString.__init__`
-`common/text/formatting.py:52-60` · hàm khởi tạo (`__init__`) · CC 2
+`common/text/formatting.py:52-60` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

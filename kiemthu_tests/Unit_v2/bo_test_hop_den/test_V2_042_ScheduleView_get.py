@@ -7,19 +7,15 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
+from types import SimpleNamespace
+
 import pytest
-
 from django.http import HttpResponse
+from django.test import RequestFactory
 
-from pretalx.agenda.views.schedule import ScheduleMixin, ScheduleView
+from pretalx.agenda.views.schedule import ScheduleView
 
-from pretalx.schedule.domain.release import freeze_schedule
 
-from tests.factories import EventFactory
-
-from tests.utils import make_request, make_view
-
-@pytest.mark.django_db
 @pytest.mark.parametrize(
     "accept_header, expected",
     [
@@ -32,21 +28,28 @@ from tests.utils import make_request, make_view
         ("image/png", "html"),
     ],
     ids=[
-        "U102-BB-01",
-        "U102-BB-02",
-        "U102-BB-03",
-        "U102-BB-04",
-        "U102-BB-05",
-        "U102-BB-06",
-        "U102-BB-07",
+        "V2-042-BB-01",
+        "V2-042-BB-02",
+        "V2-042-BB-03",
+        "V2-042-BB-04",
+        "V2-042-BB-05",
+        "V2-042-BB-06",
+        "V2-042-BB-07",
     ],
 )
 def test_schedule_view_get_content_negotiation(mocker, accept_header, expected):
-    event = EventFactory(is_public=True)
-    freeze_schedule(event.wip_schedule, name="v1")
-    headers = {"Accept": accept_header} if accept_header is not None else None
-    request = make_request(event, headers=headers)
-    view = make_view(ScheduleView, request)
+    urls = SimpleNamespace(
+        frab_xml=SimpleNamespace(full=lambda: "https://example.com/schedule.xml"),
+        frab_json=SimpleNamespace(full=lambda: "https://example.com/schedule.json"),
+    )
+    event = SimpleNamespace(urls=urls)
+    headers = {"HTTP_ACCEPT": accept_header} if accept_header is not None else {}
+    request = RequestFactory().get("/schedule/", **headers)
+    request.event = event
+
+    view = ScheduleView()
+    view.request = request
+
     mocker.patch.object(
         ScheduleView,
         "get_text",
@@ -56,7 +59,9 @@ def test_schedule_view_get_content_negotiation(mocker, accept_header, expected):
         "django.views.generic.TemplateView.get",
         return_value=HttpResponse("html", content_type="text/html"),
     )
+
     response = view.get(request)
+
     if expected == "text":
         assert response["Content-Type"].startswith("text/plain")
         assert response.content == b"ascii"

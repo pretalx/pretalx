@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-205 `ScheduleNoJsView.get_schedule_data`
-`agenda/views/schedule.py:279-292` · phương thức · CC 2
+`agenda/views/schedule.py:279-292` · phương thức · V(G) 2
 
 **Input**
 

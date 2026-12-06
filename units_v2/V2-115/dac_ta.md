@@ -1,5 +1,5 @@
-### U189 `assert_rendered`
-`mail/domain/render.py:24-42` · hàm · CC 6
+### V2-115 `assert_rendered`
+`mail/domain/render.py:24-42` · hàm · V(G) 4
 
 **Input**
 

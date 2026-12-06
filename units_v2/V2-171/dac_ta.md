@@ -1,5 +1,5 @@
 ### V2-171 `delivery_text`
-`mail/domain/render.py:198-207` · hàm · CC 3
+`mail/domain/render.py:198-207` · hàm · V(G) 3
 
 **Input**
 

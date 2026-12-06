@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-204 `ExporterView.get`
-`agenda/views/schedule.py:98-104` · phương thức · CC 2
+`agenda/views/schedule.py:98-104` · phương thức · V(G) 2
 
 **Input**
 

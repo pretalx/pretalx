@@ -1,5 +1,5 @@
-### U354 `deliver_payload`
-`mail/domain/smtp.py:202-238` · hàm · CC 2
+### V2-302 `deliver_payload`
+`mail/domain/smtp.py:202-238` · hàm · V(G) 2
 
 **Input**
 

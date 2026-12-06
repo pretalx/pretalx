@@ -1,5 +1,5 @@
 ### V2-374 `apply_signup_capacity_defaults`
-`schedule/domain/release.py:118-142` · hàm · CC 2
+`schedule/domain/release.py:118-142` · hàm · V(G) 2
 
 **Input**
 

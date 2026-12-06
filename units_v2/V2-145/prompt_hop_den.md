@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-145 `JsonSubfieldMixin.save`
-`common/forms/mixins.py:82-94` · phương thức · CC 3
+`common/forms/mixins.py:82-94` · phương thức · V(G) 3
 
 **Input**
 

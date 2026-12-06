@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-057 `EventPluginSignal.send_robust`
-`common/signals.py:91-125` · phương thức · CC 6
+`common/signals.py:91-125` · phương thức · V(G) 6
 
 **Input**
 

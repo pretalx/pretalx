@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_318_SubmissionValuesMixin_get_filter_options.py`
 
 ```markdown
-### U246 `SubmissionValuesMixin.get_filter_options`
-`orga/tables/submission.py:177-183` · phương thức lớp · CC 4
+### V2-318 `SubmissionValuesMixin.get_filter_options`
+`orga/tables/submission.py:177-183` · phương thức lớp · V(G) 2
 
 **Input**
 

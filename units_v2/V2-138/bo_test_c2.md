@@ -3,19 +3,20 @@
 - Source File: `src/pretalx/cfp/flow/base.py` (dòng 65–70)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_138_BaseCfPStep_get_prev_applicable.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = 7`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
+- Số ca kiểm thử thực tế: **3 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-138-WB-01 | `START → 1 → 2 → 4 → EXIT` | L67→L68 (Đúng); L68→L70 (Sai) |
-| P2 | V2-138-WB-02 | `START → 1 → EXIT` | L67→thoát hàm (Sai) |
-| P3 | V2-138-WB-03 | `START → 1 → 2 → 3 → EXIT` | L67→L68 (Đúng); L68→L69 (Đúng) |
+| P1 | V2-138-WB-01 | `START → 1 → EXIT` | L67→thoát hàm (Sai) |
+| P2 | V2-138-WB-02 | `START → 1 → 2 → 3 → EXIT` | L67→L68 (Đúng); L68→L69 (Đúng) |
+| P3 | V2-138-WB-03 | `START → 1 → 2 → 4 → EXIT` | L67→L68 (Đúng); L68→L70 (Sai) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-138-WB-01 | P1 | `test_V2_138_C2_branch_L67_true_L68_false` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_138_BaseCfPStep_get_prev_applicable.py` | L67→L68 (Đúng); L68→L70 (Sai) | Pass |
-| V2-138-WB-02 | P2 | `test_V2_138_C2_branch_L67_false_no_previous` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_138_BaseCfPStep_get_prev_applicable.py` | L67→thoát hàm (Sai) | Pass |
-| V2-138-WB-03 | P3 | `test_V2_138_C2_branch_L67_true_L68_true` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_138_BaseCfPStep_get_prev_applicable.py` | L67→L68 (Đúng); L68→L69 (Đúng) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-138-WB-01 | P1 | `test_V2_138_C2_branch_L67_false_no_previous` | step = SimpleNamespace() | assert BaseCfPStep.get_prev_applicable(step, SimpleNamespace()) is None | L67→thoát hàm (Sai) | Pass |
+| V2-138-WB-02 | P2 | `test_V2_138_C2_branch_L67_true_L68_true` | req = SimpleNamespace(); target = SimpleNamespace(name='earlier'); prev = SimpleNamespace(is_applicable=MagicMock(return_value=False), get_prev_applicable=M… (+1 thiết lập) | assert BaseCfPStep.get_prev_applicable(step, req) is target; prev.is_applicable.assert_called_once_with(req); prev.get_prev_applicable.assert_called_once_with(req) | L67→L68 (Đúng); L68→L69 (Đúng) | Pass |
+| V2-138-WB-03 | P3 | `test_V2_138_C2_branch_L67_true_L68_false` | req = SimpleNamespace(); prev = SimpleNamespace(is_applicable=MagicMock(return_value=True), get_prev_applicable=Ma…; step = SimpleNamespace(_previous=prev) | assert BaseCfPStep.get_prev_applicable(step, req) is prev; prev.is_applicable.assert_called_once_with(req); prev.get_prev_applicable.assert_not_called() | L67→L68 (Đúng); L68→L70 (Sai) | Pass |

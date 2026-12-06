@@ -1,5 +1,5 @@
 ### V2-096 `send_state_mail`
-`submission/domain/submission.py:383-404` · hàm · CC 5
+`submission/domain/submission.py:383-404` · hàm · V(G) 5
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-170 `send_outbox_mails`
-`mail/domain/queue.py:175-194` · hàm · CC 3
+`mail/domain/queue.py:175-194` · hàm · V(G) 3
 
 **Input**
 

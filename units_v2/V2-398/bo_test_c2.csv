@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-398-WB-01,V2-398,can_view_reviews,test_V2_398_can_view_reviews.py,test_V2_398_C2_L134_false_after_review_checks,L134→L136 (Sai),START → 1 → 3 → EXIT,Pass
-V2-398-WB-02,V2-398,can_view_reviews,test_V2_398_can_view_reviews.py,test_V2_398_C2_L134_true_can_view_all_reviews,L134→L135 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-398-WB-01,V2-398,can_view_reviews,test_V2_398_can_view_reviews.py,test_V2_398_C2_L134_true_can_view_all_reviews,START → 1 → 2 → EXIT,Gọi `test_V2_398_C2_L134_true_can_view_all_reviews`,"assert can_view_reviews(SimpleNamespace(pk=1), SimpleNamespace()) is True",L134→L135 (Đúng),Pass
+V2-398-WB-02,V2-398,can_view_reviews,test_V2_398_can_view_reviews.py,test_V2_398_C2_L134_false_after_review_checks,START → 1 → 3 → EXIT,user = SimpleNamespace(pk=1); phase_ok = SimpleNamespace(can_see_other_reviews='after_review'); phase_no = SimpleNamespace(can_see_other_reviews='never'),"assert can_view_reviews(user, _make_submission(None, has_review=True)) is False; assert can_view_reviews(user, _make_submission(phase_no, has_review=True)) is False; assert can_view_reviews(user, _make_submission(phase_…",L134→L136 (Sai),Pass

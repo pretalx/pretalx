@@ -1,5 +1,5 @@
 ### V2-129 `TalkView.get_context_data`
-`agenda/views/talk.py:110-125` · phương thức · CC 3
+`agenda/views/talk.py:110-125` · phương thức · V(G) 3
 
 **Input**
 

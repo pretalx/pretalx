@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-280 `OrgaCRUDView.form_valid`
-`common/views/generic.py:823-826` · phương thức · CC 2
+`common/views/generic.py:823-826` · phương thức · V(G) 2
 
 **Input**
 

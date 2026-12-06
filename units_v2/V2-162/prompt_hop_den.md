@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-162 `conditional_cache_page`
-`common/views/cache.py:27-68` · hàm decorator · CC 3
+`common/views/cache.py:27-68` · hàm decorator · V(G) 3
 
 **Input**
 

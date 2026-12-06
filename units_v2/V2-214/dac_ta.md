@@ -1,5 +1,5 @@
 ### V2-214 `RoomOrgaSerializer.update`
-`api/serializers/room.py:51-58` · phương thức · CC 2
+`api/serializers/room.py:51-58` · phương thức · V(G) 2
 
 **Input**
 

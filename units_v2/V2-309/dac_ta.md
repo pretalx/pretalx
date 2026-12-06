@@ -1,5 +1,5 @@
-### U358 `RemoveSpeakerForm.__init__`
-`orga/forms/submission.py:45-48` · phương thức (khởi tạo) · CC 2
+### V2-309 `RemoveSpeakerForm.__init__`
+`orga/forms/submission.py:45-48` · phương thức (khởi tạo) · V(G) 2
 
 **Input**
 

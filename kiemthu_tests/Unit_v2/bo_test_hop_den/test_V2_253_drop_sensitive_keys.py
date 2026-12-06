@@ -28,19 +28,19 @@ from tests.factories import (
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.mark.parametrize('data, expected', [({'title': 4, 'mail': {'host': 'h'}}, {'title': 4, 'mail': {'host': 'h'}}), ({'smtp_password_hint': 1, 'client_secret': 2, 'api_key': 3, 'password': 'x'}, {}), ('plain', 'plain')], ids=['U232-BB-01', 'U232-BB-02', 'U232-BB-03'])
+@pytest.mark.parametrize('data, expected', [({'title': 4, 'mail': {'host': 'h'}}, {'title': 4, 'mail': {'host': 'h'}}), ({'smtp_password_hint': 1, 'client_secret': 2, 'api_key': 3, 'password': 'x'}, {}), ('plain', 'plain')], ids=['V2-253-BB-01', 'V2-253-BB-02', 'V2-253-BB-03'])
 def test_drop_sensitive_keys(data, expected):
     assert drop_sensitive_keys(data) == expected
     if data == "plain":
         assert drop_sensitive_keys(None) is None
 
 # NGHI LỖI: không đệ quy vào list
-def test_U232_BB_04():
+def test_V2_253_BB_04():
     assert drop_sensitive_keys({"items": [{"password": "x"}]}) == {"items": [{}]}
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('data, expected', [({'name': 'A', 'password': 'x'}, {'name': 'A'}), ({'mail': {'password': 'x', 'host': 'h'}}, {'mail': {'host': 'h'}}), ({'a': {'b': {'secret': 1, 'c': 2}}}, {'a': {'b': {'c': 2}}})], ids=['U232-BB-05', 'U232-BB-06', 'U232-BB-07'])
+@pytest.mark.parametrize('data, expected', [({'name': 'A', 'password': 'x'}, {'name': 'A'}), ({'mail': {'password': 'x', 'host': 'h'}}, {'mail': {'host': 'h'}}), ({'a': {'b': {'secret': 1, 'c': 2}}}, {'a': {'b': {'c': 2}}})], ids=['V2-253-BB-05', 'V2-253-BB-06', 'V2-253-BB-07'])
 def test_drop_sensitive_keys_bva(data, expected):
     assert drop_sensitive_keys(data) == expected
     if data == "plain":

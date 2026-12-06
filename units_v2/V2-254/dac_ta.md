@@ -1,5 +1,5 @@
-### U185 `LogMixin.delete`
-`common/models/mixins.py:181-192` · phương thức · CC 6
+### V2-254 `LogMixin.delete`
+`common/models/mixins.py:181-192` · phương thức · V(G) 2
 
 **Input**
 

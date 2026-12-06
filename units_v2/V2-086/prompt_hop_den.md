@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-086 `MailDetail.get_context_data`
-`orga/views/mails.py:350-378` · phương thức · CC 5
+`orga/views/mails.py:350-378` · phương thức · V(G) 5
 
 **Input**
 

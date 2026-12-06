@@ -1,5 +1,5 @@
-### U003 `SubmissionOrgaForm.__init__`
-`submission/interfaces/forms/submission.py:320-417` · phương thức · CC 30
+### V2-002 `SubmissionOrgaForm.__init__`
+`submission/interfaces/forms/submission.py:320-417` · phương thức · V(G) 18
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U102 `ScheduleView.get`
-`agenda/views/schedule.py:143-172` · phương thức · CC 10
+### V2-042 `ScheduleView.get`
+`agenda/views/schedule.py:143-172` · phương thức · V(G) 6
 
 **Input**
 

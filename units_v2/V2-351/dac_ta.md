@@ -1,5 +1,5 @@
-### U380 `SubmissionDelete.action_object_name`
-`orga/views/submission.py:330-334` · thuộc tính · CC 2
+### V2-351 `SubmissionDelete.action_object_name`
+`orga/views/submission.py:330-334` · thuộc tính · V(G) 2
 
 **Input**
 

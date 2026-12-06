@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_237_CssField_clean.py`
 
 ```markdown
-### U325 `CssField.clean`
-`common/forms/fields.py:214-220` · phương thức · CC 2
+### V2-237 `CssField.clean`
+`common/forms/fields.py:214-220` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,8 +1,8 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 7, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 8, V(G) = 3)
 
 START → 1
 1   L26: if (   đúng → 2   sai → 5
-2   L31–32: try: … url_name = resolve(request.path_info).url_na…   → 4
+2   L31–32: try: … url_name = resolve(request.path_info).url_na…   ngoại lệ → 3   nhánh → 4
 3   L33–34: except Http404: … url_name = ""   → 4
 4   L35: return {"url_name": url_name}   → EXIT
 5   L36: return {}   → EXIT

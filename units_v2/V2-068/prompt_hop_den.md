@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_068_get_line_parts.py`
 
 ```markdown
-### U101 `get_line_parts`
-`agenda/views/ascii.py:111-124` · hàm · CC 10
+### V2-068 `get_line_parts`
+`agenda/views/ascii.py:111-124` · hàm · V(G) 5
 
 **Input**
 

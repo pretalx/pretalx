@@ -1,12 +1,13 @@
-Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 11, V(G) = 4)
 
 START → 1
 1   L124: if not mail._state.adding:   đúng → 2   sai → 3
 2   L125: raise RuntimeError("send_transient must not be called on a persisted mail")   → EXIT
 3   L127–130: assert_rendered(mail.subject, mail.text, mai… … if not recipients:   đúng → 4   sai → 5
 4   L131: raise ValueError("send_transient called with empty mail.to")   → EXIT
-5   L133–153: event = None if force_global_backend else ma… … mail.state = QueuedMailStates.SENT   → EXIT
+5   L133–135: event = None if force_global_backend else ma… … mail_tasks.task_send_transient.apply_async(   ngoại lệ → 6   nhánh → 7
 6   L149–151: except (OSError, OperationalError): … return   → EXIT
+7   L152–153: mail.sent = now() … mail.state = QueuedMailStates.SENT   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L124→L125 (Đúng)

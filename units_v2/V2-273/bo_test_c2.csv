@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-273-WB-01,V2-273,CRUDView.form_handler,test_V2_273_CRUDView_form_handler.py,test_c2_branch_L396_L397_form_valid,L396→L397 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-273-WB-02,V2-273,CRUDView.form_handler,test_V2_273_CRUDView_form_handler.py,test_c2_branch_L396_L398_form_invalid,L396→L398 (Sai),START → 1 → 3 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-273-WB-01,V2-273,CRUDView.form_handler,test_V2_273_CRUDView_form_handler.py,test_c2_branch_L396_L397_form_valid,START → 1 → 2 → EXIT,_stub_atomic(monkeypatch); form = SimpleNamespace(is_valid=lambda: True); sentinel = object() (+2 thiết lập),"assert CRUDView.form_handler(view, request) is sentinel; view.form_valid.assert_called_once_with(form); view.form_invalid.assert_not_called()",L396→L397 (Đúng),Pass
+V2-273-WB-02,V2-273,CRUDView.form_handler,test_V2_273_CRUDView_form_handler.py,test_c2_branch_L396_L398_form_invalid,START → 1 → 3 → EXIT,_stub_atomic(monkeypatch); form = SimpleNamespace(is_valid=lambda: False); sentinel = object() (+2 thiết lập),"assert CRUDView.form_handler(view, request) is sentinel; view.form_invalid.assert_called_once_with(form); view.form_valid.assert_not_called()",L396→L398 (Sai),Pass

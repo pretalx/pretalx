@@ -1,5 +1,5 @@
 ### V2-131 `V1SubmitterAccessCodeSerializer.to_representation`
-`api/serializers/access_code.py:97-120` · phương thức · CC 3
+`api/serializers/access_code.py:97-120` · phương thức · V(G) 3
 
 **Input**
 

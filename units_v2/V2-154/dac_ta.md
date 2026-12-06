@@ -1,5 +1,5 @@
 ### V2-154 `remap_filters`
-`common/receivers.py:86-92` · hàm · CC 3
+`common/receivers.py:86-92` · hàm · V(G) 3
 
 **Input**
 

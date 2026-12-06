@@ -1,5 +1,5 @@
 ### V2-103 `InfoStep.get_context_data`
-`cfp/flow/steps.py:201-216` · phương thức · CC 4
+`cfp/flow/steps.py:201-216` · phương thức · V(G) 4
 
 **Input**
 

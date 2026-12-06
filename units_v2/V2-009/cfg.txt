@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 25, E = 32, V(G) = 11)
+Số điểm rẽ nhánh: 9 (Tổng nhánh C2: 18; N = 26, E = 36, V(G) = 13)
 
 START → 1
 1   L60: if self.is_non_interactive(options):   đúng → 2   sai → 3
@@ -14,16 +14,17 @@ START → 1
 11  L88–89: self.stdout.write(self.style.ERROR("Event no… … sys.exit(-1)   → 12
 12  L90–92: self.scoped_event = event … if (   đúng → 13   sai → 14
 13  L99–100: with scope(event=event): … return super().handle(*args, **options)   → EXIT
-14  L104–116: runline = f"event = Event.objects.get(slug='… … if interface not in ("bpython", "python"):   đúng → 15   sai → 17
-15  L117: with suppress(ImportError):
-16  L120: use_ipython_style = True   → 17
-17  L122: if use_ipython_style:   đúng → 18   sai → 19
-18  L123–124: self.stdout.write(self.style.SUCCESS("In [0]… … self.stdout.write(self.style.ERROR("Out[0]: …   → 20
-19  L126–127: self.stdout.write(self.style.SUCCESS(">>> ev… … self.stdout.write(self.style.SUCCESS(repr(ev…   → 20
-20  L128–131: self.stdout.write() … return super().handle(*args, **options)   → EXIT
-21  L133: if (   nhánh → 22   nhánh → 23
-22  L136: del os.environ["PYTHONSTARTUP"]   → 23
-23  L138–141: if startup_file_name: … startup_file.unlink()
+14  L104–116: runline = f"event = Event.objects.get(slug='… … if interface not in ("bpython", "python"):   đúng → 15   sai → 16
+15  L117–120: with suppress(ImportError): … use_ipython_style = True   → 16
+16  L122: if use_ipython_style:   đúng → 17   sai → 18
+17  L123–124: self.stdout.write(self.style.SUCCESS("In [0]… … self.stdout.write(self.style.ERROR("Out[0]: …   → 19
+18  L126–127: self.stdout.write(self.style.SUCCESS(">>> ev… … self.stdout.write(self.style.SUCCESS(repr(ev…   → 19
+19  L128–131: self.stdout.write() … return super().handle(*args, **options)   → EXIT
+20  L133: if (   đúng → 21   sai → 22
+21  L136: del os.environ["PYTHONSTARTUP"]   → 22
+22  L138: if startup_file_name:   đúng → 23   sai → EXIT
+23  L139–140: startup_file = Path(startup_file_name) … if startup_file.exists():   đúng → 24   sai → EXIT
+24  L141: startup_file.unlink()
 
 Danh sách nhánh C2 cần phủ:
   1. L60→L61 (Đúng)

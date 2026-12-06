@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_199_reviewer_can_create_tags.py`
 
 ```markdown
-### U398 `reviewer_can_create_tags`
-`submission/rules.py:13-21` · predicate · CC 2
+### V2-199 `reviewer_can_create_tags`
+`submission/rules.py:13-21` · predicate · V(G) 3
 
 **Input**
 

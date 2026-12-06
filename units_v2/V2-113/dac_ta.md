@@ -1,5 +1,5 @@
 ### V2-113 `Organiser.clean`
-`event/models/organiser.py:72-83` · phương thức · CC 4
+`event/models/organiser.py:72-83` · phương thức · V(G) 4
 
 **Input**
 

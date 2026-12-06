@@ -1,5 +1,5 @@
 ### V2-369 `SpeakerProfile.get_instance_data`
-`person/models/profile.py:242-257` · phương thức · CC 2
+`person/models/profile.py:242-257` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U039 `talk_card`
-`agenda/views/ascii.py:41-108` · hàm (generator) · CC 16
+### V2-012 `talk_card`
+`agenda/views/ascii.py:41-108` · hàm (generator) · V(G) 10
 
 **Input**
 

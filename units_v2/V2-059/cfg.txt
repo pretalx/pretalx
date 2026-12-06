@@ -1,18 +1,24 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 14, E = 17, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 20, E = 27, V(G) = 9)
 
 START → 1
-1   L100–111: old_str = str(old_value) if old_value is not… … if not should_diff:   đúng → 2   sai → 5
+1   L100–111: old_str = str(old_value) if old_value is not… … if not should_diff:   đúng → 2   sai → 9
 2   L112–113: result = {"is_diff": False} … if not markdown:   đúng → 3   sai → 4
 3   L114: return result   → EXIT
-4   L115–119: if detect_markdown(old_value): … return result   → EXIT
-5   L122–130: dmp = diff_match_patch() … old_line_start = new_line_start = True   → 6
-6   L131: for op, chars in diffs:   thoát vòng lặp → 12   lặp → 7
-7   L132–134: text = "".join(token_array[ord(char)] for ch… … case diff_match_patch.DIFF_DELETE:   khớp → 8   không khớp → 9
-8   L135–136: old_html_parts.append(_render_change("del", … … old_line_start = text.endswith("\n")   → 6
-9   L137: case diff_match_patch.DIFF_INSERT:   khớp → 10   không khớp → 11
-10  L138–139: new_html_parts.append(_render_change("ins", … … new_line_start = text.endswith("\n")   → 6
-11  L140–143: case _: … old_line_start = new_line_start = text.endsw…   → 6
-12  L145–149: old_html = "".join(old_html_parts) … new_html = render_markdown(new_html)
+4   L115: if detect_markdown(old_value):   đúng → 5   sai → 6
+5   L116: result["old_html"] = mark_safe(render_markdown(old_value)) # noqa: S308 -- render_markd…   → 6
+6   L117: if detect_markdown(new_value):   đúng → 7   sai → 8
+7   L118: result["new_html"] = mark_safe(render_markdown(new_value)) # noqa: S308 -- render_markd…   → 8
+8   L119: return result   → EXIT
+9   L122–130: dmp = diff_match_patch() … old_line_start = new_line_start = True   → 10
+10  L131: for op, chars in diffs:   lặp → 11   thoát vòng lặp → 16
+11  L132–134: text = "".join(token_array[ord(char)] for ch… … case diff_match_patch.DIFF_DELETE:   khớp → 12   không khớp → 13
+12  L135–136: old_html_parts.append(_render_change("del", … … old_line_start = text.endswith("\n")   → 10
+13  L137: case diff_match_patch.DIFF_INSERT:   khớp → 14   không khớp → 15
+14  L138–139: new_html_parts.append(_render_change("ins", … … new_line_start = text.endswith("\n")   → 10
+15  L140–143: case _: … old_line_start = new_line_start = text.endsw…   → 10
+16  L145–147: old_html = "".join(old_html_parts) … if markdown and (detect_markdown(old_str) or…   đúng → 17   sai → 18
+17  L148–149: old_html = render_markdown(old_html) … new_html = render_markdown(new_html)   → 18
+18  L151: return {   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L111→L112 (Đúng)

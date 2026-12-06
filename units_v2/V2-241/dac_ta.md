@@ -1,5 +1,5 @@
 ### V2-241 `AvailabilitiesField.__init__`
-`common/forms/fields.py:505-515` · hàm khởi tạo (`__init__`) · CC 2
+`common/forms/fields.py:505-515` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

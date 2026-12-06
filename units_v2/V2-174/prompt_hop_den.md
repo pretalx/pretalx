@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-174 `SpeakerTable.__init__`
-`orga/tables/speaker.py:265-272` · hàm khởi tạo (`__init__`) · CC 3
+`orga/tables/speaker.py:265-272` · hàm khởi tạo (`__init__`) · V(G) 3
 
 **Input**
 

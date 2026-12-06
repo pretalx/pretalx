@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-243 `I18nMarkdownTextarea.format_output`
-`common/forms/widgets.py:277-281` · phương thức · CC 2
+`common/forms/widgets.py:277-281` · phương thức · V(G) 2
 
 **Input**
 

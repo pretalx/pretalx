@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-235 `check_postgres_version_deploy`
-`common/checks.py:219-222` · hàm (`@register(deploy=True)`) · CC 2
+`common/checks.py:219-222` · hàm (`@register(deploy=True)`) · V(G) 2
 
 **Input**
 

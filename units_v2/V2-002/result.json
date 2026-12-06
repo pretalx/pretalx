@@ -28,7 +28,7 @@
     "robust_bva_tcs": 6,
     "failed_cases": [
       {
-        "test": "test_U003_BB_07",
+        "test": "test_V2_002_BB_07",
         "detail": "AttributeError: 'NoneType' object has no attribute 'anonymised'"
       }
     ]

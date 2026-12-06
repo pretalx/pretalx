@@ -28,7 +28,7 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U232_BB_04",
+        "test": "test_V2_253_BB_04",
         "detail": "AssertionError: assert {'items': [{'password': 'x'}]} == {'items': [{}]}\n  \n  Differing items:\n  {'items': [{'password': 'x'}]} != {'items': [{}]}\n  Use -v to get more diff"
       }
     ]

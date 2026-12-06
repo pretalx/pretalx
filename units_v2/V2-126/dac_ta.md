@@ -1,5 +1,5 @@
 ### V2-126 `QuestionOrgaForm.__init__`
-`submission/interfaces/forms/question.py:440-461` · hàm khởi tạo (`__init__`) · CC 4
+`submission/interfaces/forms/question.py:440-461` · hàm khởi tạo (`__init__`) · V(G) 4
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_293_BaseEventExtraLinkFormSet_save_new.py`
 
 ```markdown
-### U350 `BaseEventExtraLinkFormSet.save_new`
-`event/interfaces/forms/event.py:429-434` · phương thức · CC 2
+### V2-293 `BaseEventExtraLinkFormSet.save_new`
+`event/interfaces/forms/event.py:429-434` · phương thức · V(G) 2
 
 **Input**
 

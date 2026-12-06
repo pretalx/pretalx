@@ -3,17 +3,18 @@
 - Source File: `src/pretalx/common/forms/widgets.py` (dòng 700–745)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_050_ProfilePictureWidget_picture_options.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 14`, `E = 18`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-050-WB-01 | `START → 1 → 2 → 4 → 5 → 6 → 7 → 6 → 13 → 8 → 9 → 8 → 10 → 11 → 10 → 12 → EXIT` | L702→L703 (Đúng); L713→L714 (Đúng); L723→L724 (lặp); L723→L745 (thoát vòng lặp); L728→L729 (Đúng); L728→L731 (Sai); L731→L732 (Đúng); L731→L734 (Sai) |
-| P2 | V2-050-WB-02 | `START → 1 → 2 → 1 → 3 → 4 → 13 → EXIT` | L702→L703 (Đúng); L702→L712 (Sai); L713→L745 (Sai) |
+| P1 | V2-050-WB-01 | `START → 1 → 2 → 3 → 12 → EXIT ; START → 1 → 3 → 12 → EXIT` | L702→L703 (Đúng); L702→L712 (Sai); L713→L745 (Sai) |
+| P2 | V2-050-WB-02 | `START → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 11 → 5 → 12 → EXIT ; START → 1 → 2 → 3 → 4 → 5 → 6 → 8 → 9 → 11 → 5 → 12 → EXIT ; START → 1 → 2 → 3 → 4 → 5 → 6 → 8 → 10 → 11 → 5 → 12 → EXIT` | L702→L703 (Đúng); L713→L714 (Đúng); L723→L724 (lặp); L723→L745 (thoát vòng lặp); L728→L729 (Đúng); L728→L731 (Sai); L731→L732 (Đúng); L731→L734 (Sai) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-050-WB-01 | P1 | `test_profile_picture_widget_picture_options_lists_other_pictures` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_050_ProfilePictureWidget_picture_options.py` | L702→L703 (Đúng); L713→L714 (Đúng); L723→L724 (lặp); L723→L745 (thoát vòng lặp); L728→L729 (Đúng); L728→L731 (Sai); L731→L732 (Đúng); L731→L734 (Sai) | Pass |
-| V2-050-WB-02 | P2 | `test_profile_picture_widget_picture_options_without_user_or_upload_only` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_050_ProfilePictureWidget_picture_options.py` | L702→L703 (Đúng); L702→L712 (Sai); L713→L745 (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-050-WB-01 | P1 | `test_profile_picture_widget_picture_options_without_user_or_upload_only` | no_avatar = _make_picture(1, '/a.webp', has_avatar=False); widget = widgets_mod.ProfilePictureWidget(user=None, current_picture=no_avatar, upload_on…; current = _make_picture(2, '/b.webp', thumb_url=None, has_avatar=Tru… | assert widget.picture_options == {'current_picture': None, 'other_pictures': []}; assert widget_upload_only.picture_options == {'current_picture': {'pk': 2, 'url': '/b.webp', 'thumbnail_url':… | L702→L703 (Đúng); L702→L712 (Sai); L713→L745 (Sai) | Pass |
+| V2-050-WB-02 | P2 | `test_profile_picture_widget_picture_options_lists_other_pictures` | pic_current = _make_picture(1, '/1.webp', thumb_url='/1-thumb.webp', event_count=1, speak…; pic_one_no_speaker = _make_picture(2, '/2.webp', thumb_url=None, event_count=1, speakers=…; pic_multi = _make_picture(3, '/3.we… | assert options['current_picture'] == {'pk': 1, 'url': '/1.webp', 'thumbnail_url': '/1-thumb.webp'}; assert options['other_pictures'] == [{'pk': 1, 'url': '/1.webp', 'thumbnail_url': '/1-thumb.webp', 'label': '… | L702→L703 (Đúng); L713→L714 (Đúng); L723→L724 (lặp); L723→L745 (thoát vòng lặp); L728→L729 (Đúng); L728→L731 (Sai); L731→L732 (Đúng); L731→L734 (Sai) | Pass |

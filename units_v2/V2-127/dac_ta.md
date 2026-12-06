@@ -1,5 +1,5 @@
 ### V2-127 `are_featured_submissions_visible`
-`agenda/rules.py:12-18` · hàm · CC 3
+`agenda/rules.py:12-18` · hàm · V(G) 3
 
 **Input**
 

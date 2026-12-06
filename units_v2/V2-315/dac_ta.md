@@ -1,5 +1,5 @@
-### U366 `SpeakerTable.render_speaker_type`
-`orga/tables/speaker.py:318-321` · phương thức · CC 2
+### V2-315 `SpeakerTable.render_speaker_type`
+`orga/tables/speaker.py:318-321` · phương thức · V(G) 2
 
 **Input**
 

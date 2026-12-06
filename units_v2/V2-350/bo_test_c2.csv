@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-350-WB-01,V2-350,SubmissionViewMixin.submission_comment_count,test_V2_350_SubmissionViewMixin_submission_comment_count.py,test_c2_branch_L170_to_L175_true,L170→L175 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-350-WB-02,V2-350,SubmissionViewMixin.submission_comment_count,test_V2_350_SubmissionViewMixin_submission_comment_count.py,test_c2_branch_L170_to_exit_false,L170→thoát hàm (Sai),START → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-350-WB-01,V2-350,SubmissionViewMixin.submission_comment_count,test_V2_350_SubmissionViewMixin_submission_comment_count.py,test_c2_branch_L170_to_L175_true,START → 1 → 2 → EXIT,"count_mock = MagicMock(return_value=7); view = SubmissionViewMixin(); view.submission = SimpleNamespace(pk=1, comments=SimpleNamespace(count=count_mock)) (+1 thiết lập)",assert view.submission_comment_count == 7; count_mock.assert_called_once_with(),L170→L175 (Đúng),Pass
+V2-350-WB-02,V2-350,SubmissionViewMixin.submission_comment_count,test_V2_350_SubmissionViewMixin_submission_comment_count.py,test_c2_branch_L170_to_exit_false,START → 1 → EXIT,Gọi `test_c2_branch_L170_to_exit_false`,assert view.submission_comment_count is None,L170→thoát hàm (Sai),Pass

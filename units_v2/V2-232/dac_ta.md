@@ -1,5 +1,5 @@
 ### V2-232 `SubmissionsEditView.get`
-`cfp/views/user.py:539-549` · phương thức · CC 2
+`cfp/views/user.py:539-549` · phương thức · V(G) 2
 
 **Input**
 

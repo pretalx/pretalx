@@ -84,22 +84,59 @@ def arc_label(parser, node, target):
     return None
 
 
+def _next_line_after_stmt(parser, unit_node, target_stmt, hi):
+    """Find the first executable line immediately after target_stmt in its enclosing suite, or EXIT."""
+    for parent in ast.walk(unit_node):
+        for attr in ("body", "orelse", "finalbody"):
+            suite = getattr(parent, attr, None)
+            if isinstance(suite, list):
+                for idx, st in enumerate(suite):
+                    if st is target_stmt and idx + 1 < len(suite):
+                        nxt = first_body_line(parser, suite[idx + 1 :])
+                        if nxt is not None and nxt <= hi:
+                            return nxt
+        if isinstance(parent, ast.Try):
+            for h in parent.handlers:
+                for idx, st in enumerate(h.body):
+                    if st is target_stmt and idx + 1 < len(h.body):
+                        nxt = first_body_line(parser, h.body[idx + 1 :])
+                        if nxt is not None and nxt <= hi:
+                            return nxt
+    return EXIT
+
+
 def build(unit):
     parser = coverage_parser(unit.path)
     lo, hi = unit.def_line, unit.end
+    cov_arcs = set()
     arcs = set()
-    excluded = parser.excluded  # e.g. ``# pragma: no cover`` lines
+    excluded = parser.excluded  # e.g. ``# pragma: no cover`` / ``# noqa`` lines
     for a, b in parser.arcs():
-        if a in excluded or abs(b) in excluded:
-            continue
         if a <= lo or a > hi:
             continue  # arcs of the enclosing scope (def line, decorators)
         if b > 0 and not lo < b <= hi:
             continue
-        arcs.add((a, EXIT if b < 0 else b))
+        tgt = EXIT if b < 0 else b
+        arcs.add((a, tgt))
+        if a not in excluded and abs(b) not in excluded:
+            cov_arcs.add((a, tgt))
     entry = first_body_line(parser, unit.node.body)
     if entry is not None:
         arcs.add((START, entry))
+        cov_arcs.add((START, entry))
+
+    stmts = statement_nodes(unit)
+    # Connect try body to except handlers if coverage.py omitted the static exception arc
+    except_edges = set()
+    for node in ast.walk(unit.node):
+        if isinstance(node, ast.Try):
+            tb = first_body_line(parser, node.body)
+            for h in node.handlers:
+                hl = parser.first_line(h.lineno)
+                if tb and hl and lo < tb <= hi and lo < hl <= hi:
+                    if (tb, hl) not in arcs:
+                        arcs.add((tb, hl))
+                        except_edges.add((tb, hl))
 
     succ, pred = defaultdict(set), defaultdict(set)
     for a, b in arcs:
@@ -107,14 +144,29 @@ def build(unit):
         pred[b].add(a)
     lines = sorted({x for arc in arcs for x in arc if isinstance(x, int)})
 
-    stmts = statement_nodes(unit)
+    # Ensure every statement-level if/for/while decision node has >= 2 outgoing CFG edges
+    # (e.g. `if` inside `finally:` whose False arc exits, or `while True:` whose exit is via break)
+    for line in list(lines):
+        node = stmts.get(line)
+        if isinstance(node, (ast.If, ast.While, ast.For, ast.AsyncFor)) and len(succ[line]) < 2:
+            after = _next_line_after_stmt(parser, unit.node, node, hi)
+            if after not in succ[line]:
+                arcs.add((line, after))
+                succ[line].add(after)
+                pred[after].add(line)
+
+    # Compute C2 branch_arcs strictly on cov_arcs (non-excluded) so coverage.py measurement matches 100%
+    cov_succ = defaultdict(set)
+    for a, b in cov_arcs:
+        cov_succ[a].add(b)
+    cov_lines = sorted({x for arc in cov_arcs for x in arc if isinstance(x, int)})
     branch_arcs = []
     skip = no_branch_lines(parser)
-    for line in lines:
-        if len(succ[line]) < 2 or line in skip:
+    for line in cov_lines:
+        if len(cov_succ[line]) < 2 or line in skip:
             continue
         node = stmts.get(line)
-        for target in sorted(succ[line], key=lambda t: (t == EXIT, str(t))):
+        for target in sorted(cov_succ[line], key=lambda t: (t == EXIT, str(t))):
             label = arc_label(parser, node, target) if node else None
             branch_arcs.append(
                 {
@@ -126,6 +178,20 @@ def build(unit):
                     "kind": type(node).__name__ if node else "?",
                 }
             )
+
+    # Labels for all CFG edges (including decision nodes whose body had # noqa lines)
+    labels = {(arc["from"], arc["to"]): arc["label"] for arc in branch_arcs}
+    for a, b in arcs:
+        if (a, b) in labels:
+            continue
+        if (a, b) in except_edges:
+            labels[(a, b)] = "ngoại lệ"
+            continue
+        if isinstance(a, int) and len(succ[a]) >= 2:
+            node = stmts.get(a)
+            lbl = arc_label(parser, node, b) if node else None
+            if lbl:
+                labels[(a, b)] = lbl
 
     # merge straight-line chains into basic blocks
     block_of, blocks = {}, []
@@ -156,7 +222,6 @@ def build(unit):
         if ba != bb or b == blocks_first(blocks, ba):
             edges.add((ba, bb, a, b))
     edge_list = []
-    labels = {(arc["from"], arc["to"]): arc["label"] for arc in branch_arcs}
     for ba, bb, a, b in sorted(edges, key=str):
         edge_list.append({"from": ba, "to": bb, "label": labels.get((a, b), "")})
     used = {e["from"] for e in edge_list} | {e["to"] for e in edge_list}

@@ -1,5 +1,5 @@
 ### V2-370 `User.clean`
-`person/models/user.py:171-177` · phương thức · CC 2
+`person/models/user.py:171-177` · phương thức · V(G) 2
 
 **Input**
 

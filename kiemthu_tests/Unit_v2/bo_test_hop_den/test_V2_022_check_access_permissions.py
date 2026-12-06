@@ -7,68 +7,126 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
+from types import SimpleNamespace
+
 import pytest
 from django.core.exceptions import ValidationError
+
 from pretalx.event.validators.organiser import check_access_permissions
-from tests.factories import EventFactory, TeamFactory, UserFactory
-from tests.factories import EventFactory, OrganiserFactory, UserFactory
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.fixture
-def organiser(db):
-    return OrganiserFactory()
-
-@pytest.fixture
-def event(organiser):
-    return EventFactory(organiser=organiser, name="Conf")
-
-@pytest.fixture
-def user(db):
-    return UserFactory()
-
-FULL = dict(all_events=True, can_change_teams=True, can_create_events=True,
-            can_change_organiser_settings=True, can_change_event_settings=True)
+FULL = dict(
+    all_events=True,
+    can_change_teams=True,
+    can_create_events=True,
+    can_change_organiser_settings=True,
+    can_change_event_settings=True,
+)
 
 MSG_TEAMS = "There must be at least one team with the permission to change teams"
 
+
+class _Rel:
+    def __init__(self, items=()):
+        self._items = list(items)
+
+    def all(self):
+        return list(self._items)
+
+    def add(self, item):
+        self._items.append(item)
+
+
+class _TeamQuery:
+    def __init__(self, teams):
+        self._teams = list(teams)
+
+    def all(self):
+        return _TeamQuery(self._teams)
+
+    def annotate(self, **kwargs):
+        return self
+
+    def filter(self, **kwargs):
+        teams = self._teams
+        if "member_count__gt" in kwargs:
+            gt = kwargs["member_count__gt"]
+            teams = [t for t in teams if t.member_count > gt]
+        return _TeamQuery(teams)
+
+    def prefetch_related(self, *args):
+        return self
+
+    def exclude(self, pk=None):
+        return _TeamQuery([t for t in self._teams if t.pk != pk])
+
+    def __iter__(self):
+        return iter(self._teams)
+
+
+@pytest.fixture
+def organiser():
+    org = SimpleNamespace(pk=1, _teams=[], _events=[])
+    org.teams = _TeamQuery(org._teams)
+    org.events = _Rel(org._events)
+    return org
+
+
+def _event(organiser, name="Conf"):
+    ev = SimpleNamespace(pk=len(organiser._events) + 1, name=name, organiser=organiser)
+    organiser._events.append(ev)
+    organiser.events = _Rel(organiser._events)
+    return ev
+
+
 def _team(organiser, members=1, limit_events=(), **flags):
-    team = TeamFactory(organiser=organiser, **{**FULL, **flags})
-    for _ in range(members):
-        team.members.add(UserFactory())
-    team.limit_events.set(limit_events)
+    team = SimpleNamespace(
+        pk=len(organiser._teams) + 1,
+        member_count=members,
+        limit_events=_Rel(limit_events),
+        **{**FULL, **flags},
+    )
+    organiser._teams.append(team)
+    organiser.teams = _TeamQuery(organiser._teams)
     return team
 
-pytestmark = pytest.mark.django_db
 
-def test_U024_BB_01(organiser):
+def test_V2_022_BB_01(organiser):
     _team(organiser)
-    EventFactory(organiser=organiser)
+    _event(organiser)
     assert check_access_permissions(organiser, exclude_team=None) == []
 
-def test_U024_BB_02(organiser):
+
+def test_V2_022_BB_02(organiser):
     _team(organiser, can_create_events=False, can_change_organiser_settings=False)
     t2 = _team(organiser)
     result = check_access_permissions(organiser, exclude_team=t2)
     assert [(code, str(msg)) for code, msg in result] == [
         ("no_can_create_events", "Nobody on your teams has the permission to create new events."),
-        ("no_can_change_organiser_settings",
-         "Nobody on your teams has the permission to change organiser-level settings."),
+        (
+            "no_can_change_organiser_settings",
+            "Nobody on your teams has the permission to change organiser-level settings.",
+        ),
     ]
 
-def test_U024_BB_03(organiser):
+
+def test_V2_022_BB_03(organiser):
     _team(organiser, can_change_event_settings=False)
     _team(organiser, members=0)
-    EventFactory(organiser=organiser, name="Conf")
+    _event(organiser, name="Conf")
     result = check_access_permissions(organiser, exclude_team=None)
     assert [(code, str(msg)) for code, msg in result] == [
-        ("no_can_change_event_settings",
-         "Nobody on your teams has the permissions to change settings for the event Conf"),
+        (
+            "no_can_change_event_settings",
+            "Nobody on your teams has the permissions to change settings for the event Conf",
+        ),
     ]
 
-def test_U024_BB_05(organiser):
+
+def test_V2_022_BB_05(organiser):
     _team(organiser, all_events=False)
-    EventFactory(organiser=organiser, name="Conf")
+    _event(organiser, name="Conf")
     with pytest.raises(ValidationError) as exc:
         check_access_permissions(organiser)
     assert exc.value.messages == [
@@ -76,29 +134,38 @@ def test_U024_BB_05(organiser):
         "Currently, nobody has access to Conf."
     ]
 
-@pytest.mark.parametrize('members, flags', [(1, {'can_change_teams': False})], ids=['U024-BB-04'])
+
+@pytest.mark.parametrize("members, flags", [(1, {"can_change_teams": False})], ids=["V2-022-BB-04"])
 def test_no_team_can_change_teams(organiser, members, flags):
     _team(organiser, members=members, **flags)
-    EventFactory(organiser=organiser)
+    _event(organiser)
     with pytest.raises(ValidationError, match=MSG_TEAMS):
         check_access_permissions(organiser)
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-def test_U024_BB_06(organiser):
+
+def test_V2_022_BB_06(organiser):
     _team(organiser)
     assert check_access_permissions(organiser) == []
 
-@pytest.mark.parametrize('members, flags', [(1, {'can_change_teams': False}), (0, {})], ids=['U024-BB-07', 'U024-BB-08'])
+
+@pytest.mark.parametrize(
+    "members, flags",
+    [(1, {"can_change_teams": False}), (0, {})],
+    ids=["V2-022-BB-07", "V2-022-BB-08"],
+)
 def test_no_team_can_change_teams_bva(organiser, members, flags):
     _team(organiser, members=members, **flags)
-    EventFactory(organiser=organiser)
+    _event(organiser)
     with pytest.raises(ValidationError, match=MSG_TEAMS):
         check_access_permissions(organiser)
 
-def test_U024_BB_09(organiser):
-    e1 = EventFactory(organiser=organiser, name="E1")
-    EventFactory(organiser=organiser, name="E2")
+
+def test_V2_022_BB_09(organiser):
+    e1 = _event(organiser, name="E1")
+    _event(organiser, name="E2")
     _team(organiser, all_events=False, limit_events=[e1])
     with pytest.raises(ValidationError) as exc:
         check_access_permissions(organiser)

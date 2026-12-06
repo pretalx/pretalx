@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-239-WB-01,V2-239,CssField.bound_data,test_V2_239_CssField_bound_data.py,test_V2_239_C2_branch_L245_false_enabled,L245→L247 (Sai),START → 1 → 3 → EXIT,Pass
-V2-239-WB-02,V2-239,CssField.bound_data,test_V2_239_CssField_bound_data.py,test_V2_239_C2_branch_L245_true_disabled,L245→L246 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-239-WB-01,V2-239,CssField.bound_data,test_V2_239_CssField_bound_data.py,test_V2_239_C2_branch_L245_true_disabled,START → 1 → 2 → EXIT,"called = []; field = SimpleNamespace(disabled=True, _unpack=lambda d: called.append(d) or (None, ''))","assert CssField.bound_data(field, ['u', 't'], 'initial_val') == 'initial_val'; assert called == []",L245→L246 (Đúng),Pass
+V2-239-WB-02,V2-239,CssField.bound_data,test_V2_239_CssField_bound_data.py,test_V2_239_C2_branch_L245_false_enabled,START → 1 → 3 → EXIT,"received = []; field = SimpleNamespace(disabled=False, _unpack=fake_unpack); res = CssField.bound_data(field, 'raw_data', 'initial_val')","assert received == ['raw_data']; assert res == ['initial_val', 'h1 { color: blue; }']",L245→L247 (Sai),Pass

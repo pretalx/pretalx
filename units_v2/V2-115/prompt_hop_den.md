@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_115_assert_rendered.py`
 
 ```markdown
-### U189 `assert_rendered`
-`mail/domain/render.py:24-42` · hàm · CC 6
+### V2-115 `assert_rendered`
+`mail/domain/render.py:24-42` · hàm · V(G) 4
 
 **Input**
 

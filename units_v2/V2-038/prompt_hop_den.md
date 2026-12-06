@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-038 `SubmissionStateChange.form_valid`
-`orga/views/submission.py:254-305` · phương thức · CC 7
+`orga/views/submission.py:254-305` · phương thức · V(G) 7
 
 **Input**
 

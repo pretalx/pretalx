@@ -32,17 +32,17 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U255-BB-01` | Phân hoạch | title: P1; abstract: P1; notes: P1; sorted_speakers: P2 | submission title='Talk', 1 speaker 'A', abstract='', notes=''; canvas mock | card.draw() | Gọi render_paragraph đúng 3 lần (title, speakers, meta); drawString loại phiên; vẽ QR với url quick_schedule | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-02` | Phân hoạch | title: P2; abstract: P2; notes: P2; sorted_speakers: P1 | title='a'*250, abstract='abc', notes='n', không speaker; canvas mock | card.draw() | render_paragraph gọi 5 lần; title = 'a'*199 + '…'; đoạn speakers rỗng ''; abstract 'abc', notes 'n' không cắt | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-03` | Phân hoạch | title: P1; abstract: P3; notes: P3; sorted_speakers: P2; ký tự: P1 | title='A-B', abstract='b'*150, notes='n'*150, 1 speaker | card.draw() | render_paragraph gọi 5 lần; title='A-&hairsp;B'; abstract='b'*139+'…'; notes='n'*139+'…' | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-04` | Phân hoạch | title: P1; ký tự: P2 | title='A & C<' | card.draw() | Text title = 'A &amp; C&lt;' (đã escape) | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-05` | Phân hoạch | title: P1; ký tự: P2 (sát biên) | title='a'*197 + '&b' (199 ký tự gốc, 203 sau escape) | card.draw() | Mong đợi không cắt (gốc < 200); thực tế cắt sau escape thành '...&am…' làm hỏng entity [NGHI LỖI: _text cắt chuỗi sau khi escape, đếm sai độ dài và có thể cắt giữa entity HTML] | Fail (NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML) | **Fail** |
-| `U255-BB-06` | Biên | title: len=200 (P1) | title='a'*200 | card.draw() | Paragraph title text = 'a'*200 không cắt | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-07` | Biên | abstract: len=140 (P2) | abstract='b'*140 | card.draw() | Paragraph abstract text = 'b'*140 không cắt | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-08` | Cận biên | title: len=201 (P2) | title='a'*201 | card.draw() | Paragraph title = 'a'*199 + '…' | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-09` | Cận biên | title: len=199 (P1) | title='a'*199 | card.draw() | Paragraph title text = 'a'*199 không cắt | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-10` | Cận biên | abstract: len=141 (P3) | abstract='b'*141 | card.draw() | Paragraph abstract = 'b'*139 + '…' | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-11` | Cận biên | notes: len=141 (P3) | notes='n'*141 | card.draw() | Paragraph notes = 'n'*139 + '…' | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-12` | Cận biên | abstract: len=139 (P2) | abstract='b'*139 | card.draw() | Paragraph abstract text = 'b'*139 không cắt | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-13` | Biên | notes: len=140 (P2) | notes='n'*140 | card.draw() | Paragraph notes text = 'n'*140 không cắt | Đúng như kết quả mong đợi | **Pass** |
-| `U255-BB-14` | Cận biên | notes: len=139 (P2) | notes='n'*139 | card.draw() | Paragraph notes text = 'n'*139 không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-01` | Phân hoạch | title: P1; abstract: P1; notes: P1; sorted_speakers: P2 | submission title='Talk', 1 speaker 'A', abstract='', notes=''; canvas mock | card.draw() | Gọi render_paragraph đúng 3 lần (title, speakers, meta); drawString loại phiên; vẽ QR với url quick_schedule | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-02` | Phân hoạch | title: P2; abstract: P2; notes: P2; sorted_speakers: P1 | title='a'*250, abstract='abc', notes='n', không speaker; canvas mock | card.draw() | render_paragraph gọi 5 lần; title = 'a'*199 + '…'; đoạn speakers rỗng ''; abstract 'abc', notes 'n' không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-03` | Phân hoạch | title: P1; abstract: P3; notes: P3; sorted_speakers: P2; ký tự: P1 | title='A-B', abstract='b'*150, notes='n'*150, 1 speaker | card.draw() | render_paragraph gọi 5 lần; title='A-&hairsp;B'; abstract='b'*139+'…'; notes='n'*139+'…' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-04` | Phân hoạch | title: P1; ký tự: P2 | title='A & C<' | card.draw() | Text title = 'A &amp; C&lt;' (đã escape) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-05` | Phân hoạch | title: P1; ký tự: P2 (sát biên) | title='a'*197 + '&b' (199 ký tự gốc, 203 sau escape) | card.draw() | Mong đợi không cắt (gốc < 200); thực tế cắt sau escape thành '...&am…' làm hỏng entity [NGHI LỖI: _text cắt chuỗi sau khi escape, đếm sai độ dài và có thể cắt giữa entity HTML] | Fail (NGHI LỖI: _text cắt chuỗi sau khi escape, có thể cắt giữa entity HTML) | **Fail** |
+| `V2-194-BB-06` | Biên | title: len=200 (P1) | title='a'*200 | card.draw() | Paragraph title text = 'a'*200 không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-07` | Biên | abstract: len=140 (P2) | abstract='b'*140 | card.draw() | Paragraph abstract text = 'b'*140 không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-08` | Cận biên | title: len=201 (P2) | title='a'*201 | card.draw() | Paragraph title = 'a'*199 + '…' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-09` | Cận biên | title: len=199 (P1) | title='a'*199 | card.draw() | Paragraph title text = 'a'*199 không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-10` | Cận biên | abstract: len=141 (P3) | abstract='b'*141 | card.draw() | Paragraph abstract = 'b'*139 + '…' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-11` | Cận biên | notes: len=141 (P3) | notes='n'*141 | card.draw() | Paragraph notes = 'n'*139 + '…' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-12` | Cận biên | abstract: len=139 (P2) | abstract='b'*139 | card.draw() | Paragraph abstract text = 'b'*139 không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-13` | Biên | notes: len=140 (P2) | notes='n'*140 | card.draw() | Paragraph notes text = 'n'*140 không cắt | Đúng như kết quả mong đợi | **Pass** |
+| `V2-194-BB-14` | Cận biên | notes: len=139 (P2) | notes='n'*139 | card.draw() | Paragraph notes text = 'n'*139 không cắt | Đúng như kết quả mong đợi | **Pass** |

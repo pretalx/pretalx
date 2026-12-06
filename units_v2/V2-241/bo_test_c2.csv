@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-241-WB-01,V2-241,AvailabilitiesField.__init__,test_V2_241_AvailabilitiesField___init.py,test_V2_241_C2_branch_L512_false_skips_serialize,L512→L515 (Sai),START → 1 → 3 → EXIT,Pass
-V2-241-WB-02,V2-241,AvailabilitiesField.__init__,test_V2_241_AvailabilitiesField___init.py,test_V2_241_C2_branch_L512_true_serializes_initial,L512→L513 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-241-WB-01,V2-241,AvailabilitiesField.__init__,test_V2_241_AvailabilitiesField___init.py,test_V2_241_C2_branch_L512_true_serializes_initial,START → 1 → 2 → 3 → EXIT,super_kwargs = {}; ev = SimpleNamespace(id=1); inst = SimpleNamespace(id=2) (+1 thiết lập),assert field.event is ev; assert field.instance is inst; assert field.resolution == 30 (+2 assert),L512→L513 (Đúng),Pass
+V2-241-WB-02,V2-241,AvailabilitiesField.__init__,test_V2_241_AvailabilitiesField___init.py,test_V2_241_C2_branch_L512_false_skips_serialize,START → 1 → 3 → EXIT,"super_kwargs = {}; AvailabilitiesField(event=None, instance=None, help_text='custom')",assert 'initial' not in super_kwargs; assert super_kwargs['help_text'] == 'custom',L512→L515 (Sai),Pass

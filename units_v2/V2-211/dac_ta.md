@@ -1,5 +1,5 @@
 ### V2-211 `DocumentedI18nField.to_representation`
-`api/serializers/mixins.py:32-36` · phương thức · CC 2
+`api/serializers/mixins.py:32-36` · phương thức · V(G) 2
 
 **Input**
 

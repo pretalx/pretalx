@@ -1,5 +1,5 @@
-### U255 `SubmissionCard.draw`
-`submission/interfaces/cards.py:107-162` · phương thức · CC 4
+### V2-194 `SubmissionCard.draw`
+`submission/interfaces/cards.py:107-162` · phương thức · V(G) 3
 
 **Input**
 

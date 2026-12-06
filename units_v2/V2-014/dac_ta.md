@@ -1,5 +1,5 @@
-### U061 `RequestRequire.__init__`
-`cfp/forms.py:103-158` · phương thức (khởi tạo) · CC 13
+### V2-014 `RequestRequire.__init__`
+`cfp/forms.py:103-158` · phương thức (khởi tạo) · V(G) 10
 
 **Input**
 

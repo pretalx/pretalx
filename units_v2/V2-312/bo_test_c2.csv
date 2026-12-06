@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-312-WB-01,V2-312,TrackTable.__init__,test_V2_312_TrackTable___init.py,test_track_table_init_attendee_signup_exclude[False-expected_excluded1],L184→L185 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-312-WB-02,V2-312,TrackTable.__init__,test_V2_312_TrackTable___init.py,test_track_table_init_attendee_signup_exclude[True-expected_excluded0],L184→thoát hàm (Sai),START → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-312-WB-01,V2-312,TrackTable.__init__,test_V2_312_TrackTable___init.py,test_track_table_init_attendee_signup_exclude[True-expected_excluded0],START → 1 → EXIT,"Tham số (attendee_signup, expected_excluded) = (True, []); event = SimpleNamespace(get_feature_flag=lambda flag: attendee_signup); table = TrackTable(event=event)",assert table.exclude == expected_excluded,L184→thoát hàm (Sai),Pass
+V2-312-WB-02,V2-312,TrackTable.__init__,test_V2_312_TrackTable___init.py,test_track_table_init_attendee_signup_exclude[False-expected_excluded1],START → 1 → 2 → EXIT,"Tham số (attendee_signup, expected_excluded) = (False, ['attendee_signup_required']); event = SimpleNamespace(get_feature_flag=lambda flag: attendee_signup); table = TrackTable(event=event)",assert table.exclude == expected_excluded,L184→L185 (Đúng),Pass

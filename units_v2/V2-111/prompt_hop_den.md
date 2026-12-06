@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_111_Event_clean.py`
 
 ```markdown
-### U120 `Event.clean`
-`event/models/event.py:465-481` · phương thức · CC 9
+### V2-111 `Event.clean`
+`event/models/event.py:465-481` · phương thức · V(G) 4
 
 **Input**
 

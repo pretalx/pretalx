@@ -10,30 +10,15 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 from types import SimpleNamespace
 
 import django_tables2 as tables
-
 import pytest
-
 from django.contrib.auth.models import AnonymousUser
+from django.test import RequestFactory
 
-from django.db.models.functions import Lower
-
-from django_tables2.utils import OrderByTuple
-
-from pretalx.common.tables.columns import Column, QuestionColumn, SortableColumn
-
-from pretalx.common.tables.table import PretalxTable, QuestionColumnMixin
-
+from pretalx.common.tables.table import PretalxTable
 from pretalx.submission.models import Submission
 
-from tests.factories import (
-    AnswerFactory,
-    EventFactory,
-    QuestionFactory,
-    SubmissionFactory,
-    UserFactory,
-)
+_rf = RequestFactory()
 
-from tests.utils import make_orga_user, make_request
 
 class _Table(PretalxTable):
     default_columns = ("title",)
@@ -46,103 +31,131 @@ class _Table(PretalxTable):
         model = Submission
         fields = ()
 
-class _Plain(PretalxTable):
-    default_columns = ("title",)
-    title = tables.Column()
-    state = tables.Column()
 
-class _QTable(QuestionColumnMixin, _Table):
-    pass
+class _DummyQuerySet:
+    def __init__(self, items=()):
+        self.items = list(items)
+        self.ordered_by = []
+        self.query = SimpleNamespace(order_by=())
+
+    def __len__(self):
+        return len(self.items)
+
+    def __iter__(self):
+        return iter(self.items)
+
+    def __getitem__(self, item):
+        return self.items[item]
+
+    def order_by(self, *fields):
+        self.ordered_by.append(fields)
+        self.query = SimpleNamespace(order_by=fields)
+        return self
+
+
+class _DummyPreferences:
+    def __init__(self, initial=None):
+        self.data = dict(initial or {})
+        self.saved = []
+
+    def get(self, key, default=None):
+        return self.data.get(key, default)
+
+    def set(self, key, value, commit=False):
+        self.data[key] = value
+        self.saved.append((key, value, commit))
+
+    def save(self):
+        pass
+
+
+def _make_user():
+    prefs = _DummyPreferences()
+    return SimpleNamespace(
+        is_authenticated=True,
+        get_event_preferences=lambda ev: prefs,
+    )
+
+
+def _make_request(event, user=None, path="/", headers=None):
+    request = _rf.get(path, **({"headers": headers} if headers else {}))
+    request.event = event
+    request.user = user if user is not None else AnonymousUser()
+    return request
+
 
 def _t(data=(), extra=None, cls=_Table, **kwargs):
     kwargs.setdefault("has_update_permission", False)
     kwargs.setdefault("has_delete_permission", False)
-    return cls(data=list(data) if isinstance(data, tuple) else data,
-               extra_columns=extra or [], **kwargs)
+    return cls(
+        data=list(data) if isinstance(data, tuple) else data,
+        extra_columns=extra or [],
+        **kwargs,
+    )
+
 
 def _names(table):
     return [column.name for column in table.columns]
 
-@pytest.fixture
-def qsetup(db):
-    event = EventFactory()
-    q1, q2 = QuestionFactory(event=event), QuestionFactory(event=event)
-    return event, q1, q2
-
-def _qtable(event, questions, subs):
-    qs = Submission.objects.filter(pk__in=[s.pk for s in subs]).order_by("pk")
-    return _t(qs, cls=_QTable, event=event, questions=questions)
 
 @pytest.fixture
-def event(db):
-    return EventFactory()
+def event():
+    return SimpleNamespace(pk=1, slug="demo", name="Demo")
 
-def _rec(pk, title, state="submitted", code=None):
-    return SimpleNamespace(pk=pk, title=title, state=state, code=code)
-
-def _str_rows(rows):
-    return [[str(v) if not isinstance(v, int) else v for v in row] for row in rows]
-
-_SENTINEL = OrderByTuple(("state",))
-
-def _applied(old, extra=None):
-    table = _t(extra=extra)
-    table._ordering_applied = True
-    table._order_by = OrderByTuple(old)
-    return table
-
-def _letters(names):
-    return [(n, tables.Column()) for n in names]
-
-@pytest.fixture
-def subs_qs(db):
-    return Submission.objects.all()
 
 def _configure(event, user=None, path="/", headers=None, prefs=None):
     if prefs:
         preferences = user.get_event_preferences(event)
         for key, value in prefs.items():
             preferences.set(f"tables._Table.{key}", value)
-        preferences.save()
-    SubmissionFactory(event=event, title="a")
-    SubmissionFactory(event=event, title="b")
-    table = _t(Submission.objects.filter(event=event), event=event, user=user)
-    request = make_request(event, user=user, path=path, headers=headers)
+    qs = _DummyQuerySet(
+        [
+            SimpleNamespace(pk=1, title="a", state="submitted"),
+            SimpleNamespace(pk=2, title="b", state="submitted"),
+        ]
+    )
+    table = _t([], event=event, user=user)
+    table.data.data = qs
+    request = _make_request(event, user=user, path=path, headers=headers)
     return table, table.configure(request)
 
-def test_U093_BB_01(event):
+
+def test_V2_032_BB_01(event):
     table, result = _configure(event)
     assert result is None
     assert _names(table) == ["pk", "title", "actions"]
     assert table._ordering_applied is False
 
-def test_U093_BB_02(event):
-    user = UserFactory()
+
+def test_V2_032_BB_02(event):
+    user = _make_user()
     table, _ = _configure(event, user, path="/?sort=-title")
-    user.event_preferences_cache.clear()
     assert user.get_event_preferences(event).get("tables._Table.ordering") == ["-title"]
     assert table.data.data.query.order_by == ("-title", "pk")
     assert tuple(table._order_by) == ("-title",)
     assert table._ordering_applied is True
 
-def test_U093_BB_03(event):
-    user = UserFactory()
+
+def test_V2_032_BB_03(event):
+    user = _make_user()
     table, _ = _configure(event, user, path="/?sort=unknown")
-    user.event_preferences_cache.clear()
     assert user.get_event_preferences(event).get("tables._Table.ordering") is None
     assert table._ordering_applied is False
 
-def test_U093_BB_04(event, mocker):
-    user = UserFactory()
+
+def test_V2_032_BB_04(event):
+    user = _make_user()
     prefs = {"ordering": ["state", "deleted_q"], "columns": ["state"], "page_size": 50}
     table, result = _configure(event, user, prefs=prefs)
     assert result == 50
     assert _names(table) == ["pk", "state", "actions"]
     assert tuple(table._order_by) == ("state",)
     assert table._ordering_applied is True
-    user.event_preferences_cache.clear()
     assert user.get_event_preferences(event).get("tables._Table.ordering") == [
-        "state", "deleted_q"]
+        "state",
+        "deleted_q",
+    ]
+
 
 @pytest.mark.parametrize(
     "path, visible",
@@ -150,12 +163,15 @@ def test_U093_BB_04(event, mocker):
         ("/?print=title&print=xxx", ["pk", "title", "actions"]),
         ("/?print=", ["pk", "state", "actions"]),
     ],
-    ids=["U093-BB-05", "U093-BB-06"],
+    ids=["V2-032-BB-05", "V2-032-BB-06"],
 )
 def test_configure_print(event, path, visible):
-    user = UserFactory()
+    user = _make_user()
     table, _ = _configure(
-        event, user, path=path, headers={"HX-Pretalx-Print": "1"},
+        event,
+        user,
+        path=path,
+        headers={"HX-Pretalx-Print": "1"},
         prefs={"columns": ["state"]},
     )
     assert _names(table) == visible

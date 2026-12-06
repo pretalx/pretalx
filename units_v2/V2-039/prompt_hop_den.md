@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_039_SpeakerMergeForm___init.py`
 
 ```markdown
-### U037 `SpeakerMergeForm.__init__`
-`person/interfaces/forms/profile.py:250-316` · phương thức · CC 17
+### V2-039 `SpeakerMergeForm.__init__`
+`person/interfaces/forms/profile.py:250-316` · phương thức · V(G) 7
 
 **Input**
 

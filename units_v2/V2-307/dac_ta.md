@@ -1,5 +1,5 @@
 ### V2-307 `MailTemplate.clean`
-`mail/models/templates.py:102-116` · phương thức · CC 2
+`mail/models/templates.py:102-116` · phương thức · V(G) 2
 
 **Input**
 

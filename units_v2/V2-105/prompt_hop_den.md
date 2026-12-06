@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-105 `get_language_scores`
-`common/management/commands/update_translation_percentages.py:14-37` · hàm · CC 4
+`common/management/commands/update_translation_percentages.py:14-37` · hàm · V(G) 4
 
 **Input**
 

@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-160-WB-01,V2-160,filters_to_querydict,test_V2_160_filters_to_querydict.py,test_filters_to_querydict,L368→L369 (lặp); L368→L373 (thoát vòng lặp); L369→L370 (Đúng); L369→L372 (Sai),START → 1 → 2 → 1 → 5 → 2 → 3 → 2 → 4 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-160-WB-01,V2-160,filters_to_querydict,test_V2_160_filters_to_querydict.py,test_filters_to_querydict,START → 1 → 2 → 3 → 4 → 2 → 6 → EXIT ; START → 1 → 2 → 3 → 5 → 2 → 6 → EXIT,"empty = export.filters_to_querydict(None); qd = export.filters_to_querydict({'state': ['accepted', 'confirmed'], 'q': 123})","assert dict(empty) == {}; assert qd.getlist('state') == ['accepted', 'confirmed']; assert qd['q'] == '123'",L368→L369 (lặp); L368→L373 (thoát vòng lặp); L369→L370 (Đúng); L369→L372 (Sai),Pass

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-076 `should_block_access`
-`common/ssrf.py:30-46` · hàm · CC 5
+`common/ssrf.py:30-46` · hàm · V(G) 5
 
 **Input**
 

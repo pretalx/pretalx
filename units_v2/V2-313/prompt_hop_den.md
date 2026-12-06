@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-313 `OutboxMailTable.value_to_recipients`
-`orga/tables/mail.py:169-175` · phương thức · CC 2
+`orga/tables/mail.py:169-175` · phương thức · V(G) 2
 
 **Input**
 

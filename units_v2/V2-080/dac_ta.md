@@ -1,5 +1,5 @@
-### U106 `EventForm.__init__`
-`event/interfaces/forms/event.py:191-248` · phương thức (khởi tạo) · CC 10
+### V2-080 `EventForm.__init__`
+`event/interfaces/forms/event.py:191-248` · phương thức (khởi tạo) · V(G) 5
 
 **Input**
 

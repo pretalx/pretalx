@@ -1,5 +1,5 @@
 ### V2-061 `PermissionRequired.permission_action`
-`common/views/mixins.py:175-189` · thuộc tính (@property / @cached_property) · CC 6
+`common/views/mixins.py:175-189` · thuộc tính (@property / @cached_property) · V(G) 6
 
 **Input**
 

@@ -12,12 +12,12 @@ Văn bản hướng dẫn gốc (text),P1: rỗng ('' hoặc None) → chỉ tr�
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U182-BB-01,Phân hoạch,min_length: P1; max_length: P1; text: P2; count_in: P1,-,"get_help_text('Hi', None, None, 'chars')",Trả về 'Hi' nguyên văn,Đúng như kết quả mong đợi,Pass
-U182-BB-02,Phân hoạch,min_length: P2; max_length: P2; text: P2; count_in: P1,-,"get_help_text('Intro', 10, 20, 'chars')",'Intro Please write between 10 and 20 characters.',Đúng như kết quả mong đợi,Pass
-U182-BB-03,Phân hoạch,min_length: P1; max_length: P2; text: P1; count_in: P2,-,"get_help_text('', None, 50, 'words')",'Please write at most 50 words.',Đúng như kết quả mong đợi,Pass
-U182-BB-04,Phân hoạch,min_length: P2; max_length: P2; count_in: P3,-,"get_help_text('', 1, 2, 'lines')",Mong đợi ValueError có thông báo rõ [NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp],Fail (NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp),Fail
-U182-BB-05,Biên,"min_length = 0, max_length = 0",-,"get_help_text('', 0, 0)",Trả về '',Đúng như kết quả mong đợi,Pass
-U182-BB-06,Cận biên,min_length = 1 (biên min=1),-,"get_help_text('', 1, None, 'chars')",'Please write at least 1 characters.',Đúng như kết quả mong đợi,Pass
-U182-BB-07,Cận biên,max_length = 1 (biên max=1),-,"get_help_text('', None, 1, 'chars')",'Please write at most 1 characters.',Đúng như kết quả mong đợi,Pass
-U182-BB-08,Cận biên,min_length = 2 (cận biên trên của 1),-,"get_help_text('', 2, None, 'chars')",'Please write at least 2 characters.',Đúng như kết quả mong đợi,Pass
-U182-BB-09,Cận biên,max_length = 2 (cận biên trên của 1),-,"get_help_text('', None, 2, 'chars')",'Please write at most 2 characters.',Đúng như kết quả mong đợi,Pass
+V2-226-BB-01,Phân hoạch,min_length: P1; max_length: P1; text: P2; count_in: P1,-,"get_help_text('Hi', None, None, 'chars')",Trả về 'Hi' nguyên văn,Đúng như kết quả mong đợi,Pass
+V2-226-BB-02,Phân hoạch,min_length: P2; max_length: P2; text: P2; count_in: P1,-,"get_help_text('Intro', 10, 20, 'chars')",'Intro Please write between 10 and 20 characters.',Đúng như kết quả mong đợi,Pass
+V2-226-BB-03,Phân hoạch,min_length: P1; max_length: P2; text: P1; count_in: P2,-,"get_help_text('', None, 50, 'words')",'Please write at most 50 words.',Đúng như kết quả mong đợi,Pass
+V2-226-BB-04,Phân hoạch,min_length: P2; max_length: P2; count_in: P3,-,"get_help_text('', 1, 2, 'lines')",Mong đợi ValueError có thông báo rõ [NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp],Fail (NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp),Fail
+V2-226-BB-05,Biên,"min_length = 0, max_length = 0",-,"get_help_text('', 0, 0)",Trả về '',Đúng như kết quả mong đợi,Pass
+V2-226-BB-06,Cận biên,min_length = 1 (biên min=1),-,"get_help_text('', 1, None, 'chars')",'Please write at least 1 characters.',Đúng như kết quả mong đợi,Pass
+V2-226-BB-07,Cận biên,max_length = 1 (biên max=1),-,"get_help_text('', None, 1, 'chars')",'Please write at most 1 characters.',Đúng như kết quả mong đợi,Pass
+V2-226-BB-08,Cận biên,min_length = 2 (cận biên trên của 1),-,"get_help_text('', 2, None, 'chars')",'Please write at least 2 characters.',Đúng như kết quả mong đợi,Pass
+V2-226-BB-09,Cận biên,max_length = 2 (cận biên trên của 1),-,"get_help_text('', None, 2, 'chars')",'Please write at most 2 characters.',Đúng như kết quả mong đợi,Pass

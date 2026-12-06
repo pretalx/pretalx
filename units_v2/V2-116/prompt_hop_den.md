@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-116 `collect_signal`
-`orga/context_processors.py:13-20` · hàm · CC 4
+`orga/context_processors.py:13-20` · hàm · V(G) 4
 
 **Input**
 

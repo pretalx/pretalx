@@ -1,5 +1,5 @@
-### U187 `validate_key`
-`common/text/css.py:112-130` · hàm · CC 6
+### V2-079 `validate_key`
+`common/text/css.py:112-130` · hàm · V(G) 5
 
 **Input**
 

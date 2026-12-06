@@ -1,5 +1,5 @@
-### U134 `EventPluginSignal.send`
-`common/signals.py:60-89` · phương thức · CC 8
+### V2-056 `EventPluginSignal.send`
+`common/signals.py:60-89` · phương thức · V(G) 6
 
 **Input**
 

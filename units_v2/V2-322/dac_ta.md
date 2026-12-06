@@ -1,5 +1,5 @@
 ### V2-322 `AdminUserView.get_context_data`
-`orga/views/admin.py:196-215` · phương thức · CC 2
+`orga/views/admin.py:196-215` · phương thức · V(G) 2
 
 **Input**
 

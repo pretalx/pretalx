@@ -17,7 +17,7 @@ from pretalx.common.checks import check_admin_email, check_pillow_webp, check_sy
 
 _VALID_OPTS = {"host": "smtp.example.org", "port": 587, "use_tls": True, "use_ssl": False}
 
-@pytest.mark.parametrize('app_configs, admins, expected_count, expected_id', [([SimpleNamespace()], [], 0, None)], ids=['U266-BB-01'])
+@pytest.mark.parametrize('app_configs, admins, expected_count, expected_id', [([SimpleNamespace()], [], 0, None)], ids=['V2-143-BB-01'])
 def test_check_admin_email(app_configs, admins, expected_count, expected_id):
     with override_settings(ADMINS=admins):
         result = check_admin_email(app_configs)
@@ -28,7 +28,7 @@ def test_check_admin_email(app_configs, admins, expected_count, expected_id):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('app_configs, admins, expected_count, expected_id', [(None, [], 1, 'pretalx.I002'), (None, [('Admin', 'admin@example.org')], 0, None), ([], [('A', 'a@example.org'), ('B', 'b@example.org')], 0, None)], ids=['U266-BB-02', 'U266-BB-03', 'U266-BB-04'])
+@pytest.mark.parametrize('app_configs, admins, expected_count, expected_id', [(None, [], 1, 'pretalx.I002'), (None, [('Admin', 'admin@example.org')], 0, None), ([], [('A', 'a@example.org'), ('B', 'b@example.org')], 0, None)], ids=['V2-143-BB-02', 'V2-143-BB-03', 'V2-143-BB-04'])
 def test_check_admin_email_bva(app_configs, admins, expected_count, expected_id):
     with override_settings(ADMINS=admins):
         result = check_admin_email(app_configs)

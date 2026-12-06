@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_120_ReviewSubmission_form_valid.py`
 
 ```markdown
-### U215 `ReviewSubmission.form_valid`
-`orga/views/review.py:679-691` · phương thức · CC 5
+### V2-120 `ReviewSubmission.form_valid`
+`orga/views/review.py:679-691` · phương thức · V(G) 4
 
 **Input**
 

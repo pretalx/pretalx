@@ -20,5 +20,5 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U314-BB-01` | Phân hoạch | event: P1 | Event E có 2 talk đã xếp lịch và 2 speaker; talk T2 thuộc event khác | FeedbackWriteSerializer(context={'request': req với event=E}); data={'submission': T2.code, ...} | fields['submission'].queryset == E.talks; fields['speaker'].queryset == E.speakers; is_valid()=False với lỗi ở 'submission' (T2 không thuộc queryset) | Đúng như kết quả mong đợi | **Pass** |
-| `U314-BB-02` | Phân hoạch | event: P2 | Không có request/event trong context | FeedbackWriteSerializer() | Không ném lỗi; queryset của submission/speaker giữ nguyên mặc định | Đúng như kết quả mong đợi | **Pass** |
+| `V2-210-BB-01` | Phân hoạch | event: P1 | Event E có 2 talk đã xếp lịch và 2 speaker; talk T2 thuộc event khác | FeedbackWriteSerializer(context={'request': req với event=E}); data={'submission': T2.code, ...} | fields['submission'].queryset == E.talks; fields['speaker'].queryset == E.speakers; is_valid()=False với lỗi ở 'submission' (T2 không thuộc queryset) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-210-BB-02` | Phân hoạch | event: P2 | Không có request/event trong context | FeedbackWriteSerializer() | Không ném lỗi; queryset của submission/speaker giữ nguyên mặc định | Đúng như kết quả mong đợi | **Pass** |

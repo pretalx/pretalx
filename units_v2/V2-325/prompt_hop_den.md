@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-325 `ResetView.get_success_url`
-`orga/views/auth.py:100-105` · phương thức · CC 2
+`orga/views/auth.py:100-105` · phương thức · V(G) 2
 
 **Input**
 

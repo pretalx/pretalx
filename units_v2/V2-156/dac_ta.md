@@ -1,5 +1,5 @@
 ### V2-156 `FunctionOrderMixin.apply_function_ordering`
-`common/tables/columns.py:87-103` · phương thức · CC 3
+`common/tables/columns.py:87-103` · phương thức · V(G) 3
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-348 `ReviewAssignment.form_invalid`
-`orga/views/review.py:924-936` · phương thức · CC 2
+`orga/views/review.py:924-936` · phương thức · V(G) 2
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_324_VerifyView_get_success_url.py`
 
 ```markdown
-### U288 `VerifyView.get_success_url`
-`orga/views/auth.py:83-87` · phương thức · CC 3
+### V2-324 `VerifyView.get_success_url`
+`orga/views/auth.py:83-87` · phương thức · V(G) 2
 
 **Input**
 

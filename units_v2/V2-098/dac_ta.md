@@ -1,5 +1,5 @@
 ### V2-098 `Submission.signup_status`
-`submission/models/submission.py:731-741` · thuộc tính (`@cached_property`) · CC 5
+`submission/models/submission.py:731-741` · thuộc tính (`@cached_property`) · V(G) 5
 
 **Input**
 

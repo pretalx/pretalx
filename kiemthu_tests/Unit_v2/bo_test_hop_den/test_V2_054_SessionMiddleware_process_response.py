@@ -44,7 +44,7 @@ def _make_session(
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_SAVE_EVERY_REQUEST=False,
 )
-def test_U072_BB_01():
+def test_V2_054_BB_01():
     request = _rf.get("/", secure=True)
     request.host = "pretalx.example.com"
     request.session = _make_session()
@@ -61,7 +61,7 @@ def test_U072_BB_01():
     assert cookie["samesite"] == "Lax"
 
 @override_settings(SESSION_COOKIE_NAME="pretalx_session", SESSION_SAVE_EVERY_REQUEST=False)
-def test_U072_BB_02():
+def test_V2_054_BB_02():
     request = _rf.get("/")
     request.host = "pretalx.example.com"
     request.session = _make_session(empty=True, accessed=False, modified=False)
@@ -78,7 +78,7 @@ def test_U072_BB_02():
     SESSION_COOKIE_DOMAIN=".example.com",
     SESSION_SAVE_EVERY_REQUEST=True,
 )
-def test_U072_BB_03():
+def test_V2_054_BB_03():
     request = _rf.get("/")
     request.host = "localhost"
     session = _make_session(
@@ -100,7 +100,7 @@ def test_U072_BB_03():
     assert cookie["domain"] == ""
 
 @override_settings(SESSION_COOKIE_NAME="pretalx_session")
-def test_U072_BB_04():
+def test_V2_054_BB_04():
     request = _rf.get("/")
     request.COOKIES["pretalx_session"] = "abc"
     request.session = _make_session(empty=True, accessed=True, modified=True)
@@ -118,7 +118,7 @@ def test_U072_BB_04():
     SESSION_COOKIE_NAME="pretalx_session",
     SESSION_COOKIE_DOMAIN=".example.com",
 )
-def test_U072_BB_05():
+def test_V2_054_BB_05():
     request = _rf.get("/", secure=True)
     request.host = "talks.custom.org"
     request.session = _make_session()
@@ -131,7 +131,7 @@ def test_U072_BB_05():
     assert cookie["domain"] == ""
 
 @override_settings(SESSION_COOKIE_NAME="pretalx_session")
-def test_U072_BB_06():
+def test_V2_054_BB_06():
     request = _rf.get("/")
     request.host = "pretalx.example.com"
     request.session = _make_session()
@@ -142,7 +142,7 @@ def test_U072_BB_06():
     request.session.save.assert_not_called()
     assert "pretalx_session" not in response.cookies
 
-def test_U072_BB_07():
+def test_V2_054_BB_07():
     request = _rf.get("/")
     orig = HttpResponse(status=200)
     response = SessionMiddleware(lambda r: orig).process_response(request, orig)
@@ -152,7 +152,7 @@ def test_U072_BB_07():
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('status_code, should_save', [(500, False), (499, True), (501, True)], ids=['U072-BB-08', 'U072-BB-09', 'U072-BB-10'])
+@pytest.mark.parametrize('status_code, should_save', [(500, False), (499, True), (501, True)], ids=['V2-054-BB-08', 'V2-054-BB-09', 'V2-054-BB-10'])
 @override_settings(SESSION_COOKIE_NAME="pretalx_session", SITE_NETLOC="pretalx.example.com")
 def test_process_response_status_boundaries(status_code, should_save):
     request = _rf.get("/")

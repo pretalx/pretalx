@@ -1,5 +1,5 @@
-### U113 `SubmissionSerializer.get_resources`
-`api/serializers/submission.py:279-289` · phương thức · CC 9
+### V2-133 `SubmissionSerializer.get_resources`
+`api/serializers/submission.py:279-289` · phương thức · V(G) 3
 
 **Input**
 

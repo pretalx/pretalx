@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 16, E = 20, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 19, E = 25, V(G) = 8)
 
 START → 1
 1   L57–63: self.stdout.write( … if options["interactive"]:   đúng → 2   sai → 3
@@ -8,13 +8,16 @@ START → 1
 5   L75: if not environ.get(env_var):   sai → 4   đúng → 6
 6   L76–83: self.stdout.write( … sys.exit(-1)   → 4
 7   L85–97: self.stdout.write( … organiser_name = self.get_nonempty(   → 8
-8   L101–128: while True: … self.stdout.write(f" - Invite somebody to th…   → EXIT
-9   L110: except ValidationError as error:   → 10
-10  L111: for message in error.messages:   lặp → 11   thoát vòng lặp → 12
-11  L112: self.stdout.write(self.style.ERROR(f" {message}"))   → 10
-12  L113: if not options["interactive"]:   đúng → 13   sai → 14
-13  L114: sys.exit(-1)   → 14
-14  L115: continue   → 8
+8   L101: while True:   sai → 17   đúng → 9
+9   L102–107: organiser_slug = self.get_nonempty( … organiser, team = create_organiser_with_team(   ngoại lệ → 10   nhánh → 16
+10  L110: except ValidationError as error:   → 11
+11  L111: for message in error.messages:   lặp → 12   thoát vòng lặp → 13
+12  L112: self.stdout.write(self.style.ERROR(f" {message}"))   → 11
+13  L113: if not options["interactive"]:   đúng → 14   sai → 15
+14  L114: sys.exit(-1)   → 15
+15  L115: continue   → 8
+16  L116: break   → 17
+17  L118–128: event_url = urljoin(settings.SITE_URL, rever… … self.stdout.write(f" - Invite somebody to th…   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L63→L64 (Đúng)

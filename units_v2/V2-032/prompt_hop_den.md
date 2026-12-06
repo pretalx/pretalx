@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_032_PretalxTable_configure.py`
 
 ```markdown
-### U093 `PretalxTable.configure`
-`common/tables/table.py:530-578` · phương thức · CC 11
+### V2-032 `PretalxTable.configure`
+`common/tables/table.py:530-578` · phương thức · V(G) 7
 
 **Input**
 

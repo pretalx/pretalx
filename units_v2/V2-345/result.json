@@ -28,8 +28,8 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U290_BB_03",
-        "detail": "assert False\n +  where False = <built-in method startswith of str object at 0x0000024413BB0780>('There must be at least one team with the permission to change teams')\n +    where <built-in method startswith of str object at 0x0000024413BB0780> = \"['There must be at least one team with the permission"
+        "test": "test_V2_345_BB_03",
+        "detail": "assert False\n +  where False = <built-in method startswith of str object at 0x000001E8B64EE3F0>('There must be at least one team with the permission to change teams')\n +    where <built-in method startswith of str object at 0x000001E8B64EE3F0> = \"['There must be at least one team with the permission"
       }
     ]
   },

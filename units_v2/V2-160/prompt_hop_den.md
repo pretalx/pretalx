@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_160_filters_to_querydict.py`
 
 ```markdown
-### U207 `filters_to_querydict`
-`common/tables/export.py:366-373` · hàm · CC 5
+### V2-160 `filters_to_querydict`
+`common/tables/export.py:366-373` · hàm · V(G) 3
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U302 `get_full_notifications`
-`schedule/domain/notifications.py:37-48` · hàm · CC 3
+### V2-373 `get_full_notifications`
+`schedule/domain/notifications.py:37-48` · hàm · V(G) 2
 
 **Input**
 

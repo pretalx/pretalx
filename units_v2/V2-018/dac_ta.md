@@ -1,5 +1,5 @@
-### U068 `Answer.answer_string`
-`submission/models/question.py:532-556` · thuộc tính · CC 13
+### V2-018 `Answer.answer_string`
+`submission/models/question.py:532-556` · thuộc tính · V(G) 9
 
 **Input**
 

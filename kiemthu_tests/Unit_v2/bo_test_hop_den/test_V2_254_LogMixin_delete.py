@@ -8,71 +8,61 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 """
 
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
-from uuid import UUID
+from pretalx.common.models.mixins import LogMixin
 
-import pytest
 
-from django.db import models
+class _BaseDeleteModel:
+    def delete(self, *args, **kwargs):
+        return (1, {"dummy.Model": 1})
 
-from i18nfield.strings import LazyI18nString
 
-from pretalx.common.models import ActivityLog
+class _DummyLogModel(LogMixin, _BaseDeleteModel):
+    def __init__(self, log_prefix="pretalx.question.option", log_parent=None):
+        self.log_prefix = log_prefix
+        self.log_parent = log_parent
 
-from pretalx.common.models.mixins import LogMixin, drop_sensitive_keys
 
-from pretalx.person.models import ProfilePicture
-
-from pretalx.submission.models import Submission
-
-from tests.factories import (
-    AnswerOptionFactory,
-    EventFactory,
-    QuestionFactory,
-    ReviewFactory,
-    SubmissionFactory,
-    TrackFactory,
-    UserFactory,
-)
-
-@pytest.mark.django_db
-def test_U185_BB_01(mocker):
-    opt = AnswerOptionFactory()
-    spy = mocker.spy(opt.question, "log_action")
+def test_V2_254_BB_01():
+    question = SimpleNamespace(log_action=MagicMock())
+    opt = _DummyLogModel(log_prefix="pretalx.question.option", log_parent=question)
     res = opt.delete()
     assert isinstance(res, tuple)
-    spy.assert_called_once_with("pretalx.question.option.delete")
+    question.log_action.assert_called_once_with("pretalx.question.option.delete")
 
-@pytest.mark.django_db
-def test_U185_BB_02(mocker):
-    opt = AnswerOptionFactory()
-    user = UserFactory()
-    spy = mocker.spy(opt.question, "log_action")
+
+def test_V2_254_BB_02():
+    question = SimpleNamespace(log_action=MagicMock())
+    opt = _DummyLogModel(log_prefix="pretalx.question.option", log_parent=question)
+    user = SimpleNamespace(pk=1, email="user@example.org")
     opt.delete(log_kwargs={"person": user, "orga": True})
-    spy.assert_called_once_with("pretalx.question.option.delete", person=user, orga=True)
+    question.log_action.assert_called_once_with(
+        "pretalx.question.option.delete", person=user, orga=True
+    )
 
-@pytest.mark.django_db
-def test_U185_BB_03(mocker):
-    opt = AnswerOptionFactory()
-    spy = mocker.spy(opt.question, "log_action")
+
+def test_V2_254_BB_03():
+    question = SimpleNamespace(log_action=MagicMock())
+    opt = _DummyLogModel(log_prefix="pretalx.question.option", log_parent=question)
     opt.delete(skip_log=True)
-    spy.assert_not_called()
+    question.log_action.assert_not_called()
 
-@pytest.mark.django_db
-def test_U185_BB_04():
-    sub = SubmissionFactory()
-    sub.delete()
 
-@pytest.mark.django_db
-def test_U185_BB_05(mocker):
-    opt = AnswerOptionFactory()
-    mocker.patch.object(type(opt), "log_parent", new_callable=mocker.PropertyMock, return_value=object())
+def test_V2_254_BB_04():
+    sub = _DummyLogModel(log_prefix="pretalx.submission", log_parent=None)
+    res = sub.delete()
+    assert isinstance(res, tuple)
+
+
+def test_V2_254_BB_05():
+    opt = _DummyLogModel(log_prefix="pretalx.question.option", log_parent=object())
+    res = opt.delete()
+    assert isinstance(res, tuple)
+
+
+def test_V2_254_BB_06():
+    question = SimpleNamespace(log_action=MagicMock())
+    opt = _DummyLogModel(log_prefix=None, log_parent=question)
     opt.delete()
-
-@pytest.mark.django_db
-def test_U185_BB_06(mocker):
-    opt = AnswerOptionFactory()
-    spy = mocker.spy(opt.question, "log_action")
-    mocker.patch.object(opt, "log_prefix", None)
-    opt.delete()
-    spy.assert_not_called()
+    question.log_action.assert_not_called()

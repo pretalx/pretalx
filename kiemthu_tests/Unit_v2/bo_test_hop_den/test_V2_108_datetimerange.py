@@ -33,35 +33,35 @@ def _diff_day(start, end):
         f' – {render_time(end, "SHORT_DATETIME_FORMAT")}</span>'
     )
 
-def test_U158_BB_01():
+def test_V2_108_BB_01():
     with timezone.override("Europe/Berlin"):
         start, end = _d(1, 8), _d(1, 10)
         result = str(datetimerange(start, end))
         assert result == _same_day(start, end)
         assert "10:00" in result or "10 a.m." in result
 
-def test_U158_BB_02():
+def test_V2_108_BB_02():
     with timezone.override("Europe/Berlin"):
         start, end = _d(1, 20), _d(1, 22, 30)
         assert str(datetimerange(start, end)) == _diff_day(start, end)
 
-def test_U158_BB_03():
+def test_V2_108_BB_03():
     with timezone.override("UTC"):
         start = _d(1, 10)
         assert datetimerange(start, None) == render_time(start, "SHORT_DATETIME_FORMAT")
 
-def test_U158_BB_04():
+def test_V2_108_BB_04():
     assert datetimerange(None, None) == ""
 
 # NGHI LỖI: datetimerange không xử lý start=None
-def test_U158_BB_05():
+def test_V2_108_BB_05():
     end = _d(1, 10)
     result = str(datetimerange(None, end))
     assert result == "" or "time" in result
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('end, same_day', [(_d(1, 23, 59, 59), True), (_d(2, 0), False), (_d(2, 0, 0, 1), False)], ids=['U158-BB-06', 'U158-BB-07', 'U158-BB-08'])
+@pytest.mark.parametrize('end, same_day', [(_d(1, 23, 59, 59), True), (_d(2, 0), False), (_d(2, 0, 0, 1), False)], ids=['V2-108-BB-06', 'V2-108-BB-07', 'V2-108-BB-08'])
 def test_datetimerange_day_boundary(end, same_day):
     with timezone.override("UTC"):
         start = _d(1, 10)

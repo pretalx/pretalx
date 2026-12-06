@@ -1,5 +1,5 @@
-### U101 `get_line_parts`
-`agenda/views/ascii.py:111-124` · hàm · CC 10
+### V2-068 `get_line_parts`
+`agenda/views/ascii.py:111-124` · hàm · V(G) 5
 
 **Input**
 

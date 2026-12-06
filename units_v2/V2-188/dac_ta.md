@@ -1,5 +1,5 @@
 ### V2-188 `UserApiToken.get_endpoint_permissions_display`
-`person/models/auth_token.py:170-181` · phương thức · CC 3
+`person/models/auth_token.py:170-181` · phương thức · V(G) 3
 
 **Input**
 

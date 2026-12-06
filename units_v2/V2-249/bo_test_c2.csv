@@ -1,2 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-249-WB-01,V2-249,Command.handle,test_V2_249_Command_handle.py,test_v2_249_c2_loop_success_and_exceptions,L22→L23 (lặp); L22→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-249-WB-01,V2-249,Command.handle,test_V2_249_Command_handle.py,test_v2_249_c2_loop_zero_times,START → 1 → EXIT,"cmd, out, err = _make_cmd(); called = []; sendtestemail.Command.handle(cmd, email=[])",assert called == []; assert out == []; assert err == [],L22→thoát hàm (thoát vòng lặp),Pass
+V2-249-WB-02,V2-249,Command.handle,test_V2_249_Command_handle.py,test_v2_249_c2_loop_success_and_exceptions,START → 1 → 2 → 3 → 1 → EXIT ; START → 1 → 2 → 4 → 1 → EXIT,"cmd, out, err = _make_cmd(); sendtestemail.Command.handle(cmd, email=['ok@example.com', 'os@example.com', 'smtp@exampl…","assert out == ['OK:Test email sent to ok@example.com']; assert err == ['ERR:Failed to send test email to os@example.com: net err', 'ERR:Failed to send test email to …",L22→L23 (lặp); L22→thoát hàm (thoát vòng lặp),Pass

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-055 `FileCleanupMixin.save`
-`common/models/mixins.py:221-243` · phương thức · CC 6
+`common/models/mixins.py:221-243` · phương thức · V(G) 6
 
 **Input**
 

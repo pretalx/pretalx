@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-246-WB-01,V2-246,settings_keys,test_V2_246_settings_keys.py,test_settings_keys_extracts_json_and_hierarkey_fields,L98→L106 (thoát vòng lặp); L98→L99 (lặp),START → 1 → 3 → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-246-WB-01,V2-246,settings_keys,test_V2_246_settings_keys.py,test_settings_keys_extracts_json_and_hierarkey_fields,START → 1 → 2 → 3 → 2 → 4 → EXIT,Gọi `test_settings_keys_extracts_json_and_hierarkey_fields`,"assert log_mod.settings_keys() == []; assert log_mod.settings_keys(FormWithFields, EmptyForm) == ['display_settings.theme', 'display_settings.color…",L98→L106 (thoát vòng lặp); L98→L99 (lặp),Pass

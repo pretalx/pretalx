@@ -3,17 +3,18 @@
 - Source File: `src/pretalx/common/views/generic.py` (dòng 429–435)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_274_CRUDView_get_form_kwargs.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 5`, `E = 5`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-274-WB-01 | `START → 1 → 2 → EXIT` | L432→L433 (Đúng) |
-| P2 | V2-274-WB-02 | `START → 1 → 3 → EXIT` | L432→L435 (Sai) |
+| P1 | V2-274-WB-01 | `START → 1 → 3 → EXIT` | L432→L435 (Sai) |
+| P2 | V2-274-WB-02 | `START → 1 → 2 → 3 → EXIT` | L432→L433 (Đúng) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-274-WB-01 | P1 | `test_c2_branch_L432_L433_adds_locales_and_event` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_274_CRUDView_get_form_kwargs.py` | L432→L433 (Đúng) | Pass |
-| V2-274-WB-02 | P2 | `test_c2_branch_L432_L435_returns_empty_dict` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_274_CRUDView_get_form_kwargs.py` | L432→L435 (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-274-WB-01 | P1 | `test_c2_branch_L432_L435_returns_empty_dict` | view = SimpleNamespace(request=SimpleNamespace(event=None), form_class=_OtherForm) | assert CRUDView.get_form_kwargs(view) == {} | L432→L435 (Sai) | Pass |
+| V2-274-WB-02 | P2 | `test_c2_branch_L432_L433_adds_locales_and_event` | event = SimpleNamespace(locales=['en']); view = SimpleNamespace(request=SimpleNamespace(event=event), form_class=_I18nSubForm) | assert CRUDView.get_form_kwargs(view) == {'locales': ['en'], 'event': event} | L432→L433 (Đúng) | Pass |

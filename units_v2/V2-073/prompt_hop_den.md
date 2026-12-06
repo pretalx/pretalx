@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-073 `get_image_for_model`
-`common/image.py:244-264` · hàm · CC 5
+`common/image.py:244-264` · hàm · V(G) 5
 
 **Input**
 

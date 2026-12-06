@@ -28,7 +28,7 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U158_BB_05",
+        "test": "test_V2_108_BB_05",
         "detail": "AttributeError: 'NoneType' object has no attribute 'astimezone'"
       }
     ]

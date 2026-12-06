@@ -1,5 +1,5 @@
 ### V2-094 `ScheduleData.__init__`
-`schedule/interfaces/exporters.py:34-50` · hàm khởi tạo (`__init__`) · CC 5
+`schedule/interfaces/exporters.py:34-50` · hàm khởi tạo (`__init__`) · V(G) 5
 
 **Input**
 

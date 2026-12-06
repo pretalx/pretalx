@@ -1,5 +1,5 @@
 ### V2-084 `CfPEditorMixin.get_step_context`
-`orga/views/cfp.py:894-930` · phương thức · CC 5
+`orga/views/cfp.py:894-930` · phương thức · V(G) 5
 
 **Input**
 

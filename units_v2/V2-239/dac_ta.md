@@ -1,5 +1,5 @@
 ### V2-239 `CssField.bound_data`
-`common/forms/fields.py:244-248` · phương thức · CC 2
+`common/forms/fields.py:244-248` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-234 `NamespacedCache.get_many`
-`common/cache.py:45-50` · phương thức · CC 2
+`common/cache.py:45-50` · phương thức · V(G) 2
 
 **Input**
 

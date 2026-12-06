@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-365-WB-01,V2-365,UserForm.save,test_V2_365_UserForm_save.py,test_V2_365_C2_branch_L423_false_creates_and_stores_user_id,L423→L426 (Sai),START → 1 → 3 → EXIT,Pass
-V2-365-WB-02,V2-365,UserForm.save,test_V2_365_UserForm_save.py,test_V2_365_C2_branch_L423_true_returns_existing_user_id,L423→L424 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-365-WB-01,V2-365,UserForm.save,test_V2_365_UserForm_save.py,test_V2_365_C2_branch_L423_true_returns_existing_user_id,START → 1 → 2 → EXIT,mock_create = MagicMock(); form = SimpleNamespace(cleaned_data={'user_id': 10}),assert UserForm.save(form) == 10; mock_create.assert_not_called(),L423→L424 (Đúng),Pass
+V2-365-WB-02,V2-365,UserForm.save,test_V2_365_UserForm_save.py,test_V2_365_C2_branch_L423_false_creates_and_stores_user_id,START → 1 → 3 → EXIT,"mock_create = MagicMock(return_value=SimpleNamespace(pk=55)); form = SimpleNamespace(cleaned_data={'register_email': 'new@example.com', 'register_name'…","assert UserForm.save(form) == 55; assert form.cleaned_data['user_id'] == 55; mock_create.assert_called_once_with(email='new@example.com', name='New User', password='password123')",L423→L426 (Sai),Pass

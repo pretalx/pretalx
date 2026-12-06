@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-272 `CRUDView.permission_denied`
-`common/views/generic.py:340-347` · phương thức · CC 2
+`common/views/generic.py:340-347` · phương thức · V(G) 2
 
 **Input**
 

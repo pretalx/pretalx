@@ -1,2 +1,2 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-265-WB-01,V2-265,PretalxTable.as_values,test_V2_265_PretalxTable_as_values.py,test_pretalx_table_export_columns_and_as_values,L253→L254 (lặp); L253→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-265-WB-01,V2-265,PretalxTable.as_values,test_V2_265_PretalxTable_as_values.py,test_pretalx_table_export_columns_and_as_values,START → 1 → 2 → 3 → 2 → EXIT,"records = [SimpleNamespace(pk=1, code='ABC', title='First', state='accepted', secret='x',…; table = _SampleTable(data=records); export_names = [c.name for c in table.export_columns] (+2 thiết lập)","assert export_names == ['title', 'state', 'static_col']; assert len(rows) == 3; assert rows[0][0] == 'ID' (+4 assert)",L253→L254 (lặp); L253→thoát hàm (thoát vòng lặp),Pass

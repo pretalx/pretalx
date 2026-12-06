@@ -1,14 +1,13 @@
-Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 11, V(G) = 4)
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
 
 START → 1
-1   L121: from pretalx.common.models.exports import TableExport # noqa: PLC0415 -- receiver
-2   L124–125: source = Event.objects.filter(slug__iexact=o… … if not source:   đúng → 3   sai → 4
-3   L126: return   → EXIT
-4   L127–128: exports = list(TableExport.objects.filter(ev… … if not exports:   đúng → 5   sai → 6
-5   L129: return   → EXIT
-6   L130: option_map = _option_map(question_map)   → 7
-7   L131: for export in exports:   lặp → 8   thoát vòng lặp → EXIT
-8   L132–148: export.pk = None … export.save()   → 7
+1   L121–125: from pretalx.common.models.exports import Ta… … if not source:   đúng → 2   sai → 3
+2   L126: return   → EXIT
+3   L127–128: exports = list(TableExport.objects.filter(ev… … if not exports:   đúng → 4   sai → 5
+4   L129: return   → EXIT
+5   L130: option_map = _option_map(question_map)   → 6
+6   L131: for export in exports:   lặp → 7   thoát vòng lặp → EXIT
+7   L132–148: export.pk = None … export.save()   → 6
 
 Danh sách nhánh C2 cần phủ:
   1. L125→L126 (Đúng)

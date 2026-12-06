@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-340 `ComposeMailBaseView.handle_task_success`
-`orga/views/mails.py:446-459` · phương thức · CC 2
+`orga/views/mails.py:446-459` · phương thức · V(G) 2
 
 **Input**
 

@@ -20,5 +20,5 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U366-BB-01` | Phân hoạch | record.is_managed: P1 | profile is_managed=True | render_speaker_type(record) | 'Managed' | Đúng như kết quả mong đợi | **Pass** |
-| `U366-BB-02` | Phân hoạch | record.is_managed: P2 | is_managed=False | render_speaker_type(record) | 'Self-managed' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-315-BB-01` | Phân hoạch | record.is_managed: P1 | profile is_managed=True | render_speaker_type(record) | 'Managed' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-315-BB-02` | Phân hoạch | record.is_managed: P2 | is_managed=False | render_speaker_type(record) | 'Self-managed' | Đúng như kết quả mong đợi | **Pass** |

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_022_check_access_permissions.py`
 
 ```markdown
-### U024 `check_access_permissions`
-`event/validators/organiser.py:9-74` · hàm · CC 19
+### V2-022 `check_access_permissions`
+`event/validators/organiser.py:9-74` · hàm · V(G) 8
 
 **Input**
 

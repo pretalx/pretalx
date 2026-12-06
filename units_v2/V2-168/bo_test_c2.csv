@@ -1,4 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-168-WB-01,V2-168,create_team_invite,test_V2_168_create_team_invite.py,test_c2_branch_not_member_invite_exists,L59→L61 (Sai); L61→L62 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
-V2-168-WB-02,V2-168,create_team_invite,test_V2_168_create_team_invite.py,test_c2_branch_member_exists,L59→L60 (Đúng),START → 1 → 2 → EXIT,Pass
-V2-168-WB-03,V2-168,create_team_invite,test_V2_168_create_team_invite.py,test_c2_branch_not_member_not_invited,L59→L61 (Sai); L61→L63 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-168-WB-01,V2-168,create_team_invite,test_V2_168_create_team_invite.py,test_c2_branch_member_exists,START → 1 → 2 → EXIT,"team = _make_team(member_exists=True, invite_exists=False); team_domain.create_team_invite(team=team, email='a@example.com')",Ném ngoại lệ (pytest.raises(ValidationError)),L59→L60 (Đúng),Pass
+V2-168-WB-02,V2-168,create_team_invite,test_V2_168_create_team_invite.py,test_c2_branch_not_member_invite_exists,START → 1 → 3 → 4 → EXIT,"team = _make_team(member_exists=False, invite_exists=True); team_domain.create_team_invite(team=team, email='b@example.com')",Ném ngoại lệ (pytest.raises(ValidationError)),L59→L61 (Sai); L61→L62 (Đúng),Pass
+V2-168-WB-03,V2-168,create_team_invite,test_V2_168_create_team_invite.py,test_c2_branch_not_member_not_invited,START → 1 → 3 → 5 → EXIT,"fake_invite = SimpleNamespace(pk=42); sent = []; team = _make_team(member_exists=False, invite_exists=False) (+1 thiết lập)",assert res is fake_invite; assert sent == [fake_invite],L59→L61 (Sai); L61→L63 (Sai),Pass

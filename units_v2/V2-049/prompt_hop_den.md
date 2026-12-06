@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-049 `AvailabilitiesField.clean`
-`common/forms/fields.py:643-667` · phương thức · CC 6
+`common/forms/fields.py:643-667` · phương thức · V(G) 6
 
 **Input**
 

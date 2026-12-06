@@ -16,14 +16,13 @@
   "g": "Unit_v2/bo_test_c2/test_V2_037_BulkReview_post.py::test_bulk_review_post_missing_submission_non_htmx|run",
   "h": "Unit_v2/bo_test_c2/test_V2_037_BulkReview_post.py::test_bulk_review_post_valid_non_htmx|run",
   "i": "Unit_v2/bo_test_c2/test_V2_047_EventAuth_post.py::test_c2_no_target_redirects_base|run",
-  "j": "Unit_v2/bo_test_c2/test_V2_085_OutboxSend_single_send.py::test_V2_085_C2_branch_errors_loop|run",
-  "k": "Unit_v2/bo_test_c2/test_V2_179_MailDelete_post.py::test_V2_179_C2_01_empty_mails_true_branch|run",
-  "l": "Unit_v2/bo_test_c2/test_V2_284_AsyncFileDownloadMixin_start_async_download.py::test_c2_branch_eager_false|run",
+  "j": "Unit_v2/bo_test_c2/test_V2_085_OutboxSend_single_send.py::test_V2_085_C2_branch_does_not_exist|run",
+  "k": "Unit_v2/bo_test_c2/test_V2_085_OutboxSend_single_send.py::test_V2_085_C2_branch_errors_loop|run",
+  "l": "Unit_v2/bo_test_c2/test_V2_179_MailDelete_post.py::test_V2_179_C2_01_empty_mails_true_branch|run",
   "m": "Unit_v2/bo_test_c2/test_V2_321_TestMailView_post.py::test_test_mail_view_post_without_admins_shows_error|run",
-  "n": "Unit_v2/bo_test_c2/test_V2_324_VerifyView_get_success_url.py::test_verify_view_get_success_url_falls_back_to_event_list_for_same_user|run",
-  "o": "Unit_v2/bo_test_c2/test_V2_339_HtmlExportTriggerView_post.py::test_v2_339_c2_branch_false_no_cached_file|run",
-  "p": "Unit_v2/bo_test_c2/test_V2_339_HtmlExportTriggerView_post.py::test_v2_339_c2_branch_true_cached_file_exists|run",
-  "q": "Unit_v2/bo_test_c2/test_V2_345_TeamMemberDelete_post.py::test_team_member_delete_post_success_with_warnings|run"
+  "n": "Unit_v2/bo_test_c2/test_V2_334_InvitationView_post.py::test_v2_334_c2_branch_true_not_anonymous|run",
+  "o": "Unit_v2/bo_test_c2/test_V2_339_HtmlExportTriggerView_post.py::test_v2_339_c2_branch_true_cached_file_exists|run",
+  "p": "Unit_v2/bo_test_c2/test_V2_345_TeamMemberDelete_post.py::test_team_member_delete_post_success_with_warnings|run"
 }
     </script>
     <script src="coverage_html_cb_c74880ea.js" defer></script>
@@ -88,7 +87,7 @@
             <a id="nextFileLink" class="nav" href="index.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-06 12:05 +0700
+            created at 2026-12-06 20:50 +0700
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -125,7 +124,7 @@
     <p class="pln"><span class="n"><a id="t20" href="#t20">20</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t21" href="#t21">21</a></span><span class="t"><span class="key">class</span> <span class="nam">MailTemplateManager</span><span class="op">(</span><span class="nam">models</span><span class="op">.</span><span class="nam">Manager</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"><label for="ctxs21" class="ctx">(empty)</label></span></p>
     <p class="run"><span class="n"><a id="t22" href="#t22">22</a></span><span class="t">    <span class="key">def</span> <span class="nam">get_queryset</span><span class="op">(</span><span class="nam">self</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"><label for="ctxs22" class="ctx">(empty)</label></span></p>
-    <p class="run"><span class="n"><a id="t23" href="#t23">23</a></span><span class="t">        <span class="key">return</span> <span class="nam">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="nam">get_queryset</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="nam">select_related</span><span class="op">(</span><span class="str">&quot;event&quot;</span><span class="op">,</span> <span class="str">&quot;event__cfp&quot;</span><span class="op">)</span>&nbsp;</span><input type="checkbox" id="ctxs23"><span class="r"><label for="ctxs23" class="ctx">13 ctx</label></span><span class="ctxs">1efghijklmnopq</span></p>
+    <p class="run"><span class="n"><a id="t23" href="#t23">23</a></span><span class="t">        <span class="key">return</span> <span class="nam">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="nam">get_queryset</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="nam">select_related</span><span class="op">(</span><span class="str">&quot;event&quot;</span><span class="op">,</span> <span class="str">&quot;event__cfp&quot;</span><span class="op">)</span>&nbsp;</span><input type="checkbox" id="ctxs23"><span class="r"><label for="ctxs23" class="ctx">12 ctx</label></span><span class="ctxs">1efghijklmnop</span></p>
     <p class="pln"><span class="n"><a id="t24" href="#t24">24</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t25" href="#t25">25</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t26" href="#t26">26</a></span><span class="t"><span class="key">class</span> <span class="nam">MailTemplate</span><span class="op">(</span><span class="nam">PretalxModel</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"><label for="ctxs26" class="ctx">(empty)</label></span></p>
@@ -228,7 +227,7 @@
             <a class="nav" href="index.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-06 12:05 +0700
+            created at 2026-12-06 20:50 +0700
         </p>
     </div>
 </footer>

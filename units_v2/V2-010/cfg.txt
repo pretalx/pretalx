@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 23, E = 32, V(G) = 11)
+Số điểm rẽ nhánh: 10 (Tổng nhánh C2: 20; N = 23, E = 33, V(G) = 12)
 
 START → 1
 1   L81: if self._state.adding or not isinstance(self.pk, int):   đúng → 2   sai → 3
@@ -7,8 +7,8 @@ START → 1
 4   L85: if self.log_prefix:   đúng → 5   sai → 6
 5   L86: action = f"{self.log_prefix}{action}"   → 7
 6   L88: return   → EXIT
-7   L90: if old_data is not None or new_data is not None:   → 14
-8   L93–96: changes = compute_log_changes( … if not changes and not data:   sai → 10   đúng → 9
+7   L90: if old_data is not None or new_data is not None:   sai → 14   đúng → 8
+8   L91–96: from pretalx.common.log import compute_log_c… … if not changes and not data:   sai → 10   đúng → 9
 9   L97: return   → EXIT
 10  L98: if changes:   đúng → 11   sai → 14
 11  L99: if data is None:   đúng → 12   sai → 13

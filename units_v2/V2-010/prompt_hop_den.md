@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_010_LogMixin_log_action.py`
 
 ```markdown
-### U032 `LogMixin.log_action`
-`common/models/mixins.py:71-120` · phương thức · CC 17
+### V2-010 `LogMixin.log_action`
+`common/models/mixins.py:71-120` · phương thức · V(G) 11
 
 **Input**
 

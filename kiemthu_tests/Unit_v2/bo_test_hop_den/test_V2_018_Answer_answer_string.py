@@ -9,30 +9,47 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 
 import datetime as dt
 import zoneinfo
+from types import SimpleNamespace
+
 import pytest
 from django.conf import settings
 from django.utils import translation
 from django.utils.formats import date_format
+
 from pretalx.submission.models.question import Answer
-from tests.factories import AnswerFactory, AnswerOptionFactory, EventFactory, QuestionFactory
-from tests.factories import EventFactory
+
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-@pytest.fixture
-def event(db):
-    return EventFactory()
-
 BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 
-@pytest.fixture
-def make_answer(db):
-    event = EventFactory(timezone="Europe/Berlin")
 
+class _StubAnswer:
+    event = property(Answer.event.func)
+    boolean_answer = property(Answer.boolean_answer.func)
+    answer_string = Answer.answer_string
+
+    def __init__(self, variant, *, answer=None, answer_file=None, options=()):
+        self.question = SimpleNamespace(
+            variant=variant, event=SimpleNamespace(tz=BERLIN)
+        )
+        self.answer = answer
+        self.answer_file = (
+            SimpleNamespace(url=f"{settings.MEDIA_URL}{answer_file}")
+            if answer_file
+            else None
+        )
+        option_objs = [SimpleNamespace(answer=label) for label in options]
+        self.options = SimpleNamespace(all=lambda: option_objs)
+
+
+@pytest.fixture
+def make_answer():
     def _make(variant, **kwargs):
-        return Answer(question=QuestionFactory(event=event, variant=variant), **kwargs)
+        return _StubAnswer(variant, **kwargs)
 
     return _make
+
 
 @pytest.mark.parametrize(
     "variant, kwargs, expected",
@@ -45,21 +62,31 @@ def make_answer(db):
         ("file", {}, ""),
         ("date", {"answer": "not-a-date"}, "not-a-date"),
     ],
-    ids=["U068-BB-01", "U068-BB-02", "U068-BB-03", "U068-BB-04", "U068-BB-05", "U068-BB-10", "U068-BB-13"],
+    ids=[
+        "V2-018-BB-01",
+        "V2-018-BB-02",
+        "V2-018-BB-03",
+        "V2-018-BB-04",
+        "V2-018-BB-05",
+        "V2-018-BB-10",
+        "V2-018-BB-13",
+    ],
 )
 def test_answer_string_simple(make_answer, variant, kwargs, expected):
     with translation.override("en"):
         assert str(make_answer(variant, **kwargs).answer_string) == expected
 
-def test_U068_BB_06(make_answer):
+
+def test_V2_018_BB_06(make_answer):
     with translation.override("en"):
         result = make_answer("date", answer="2026-03-05").answer_string
         assert result == date_format(dt.date(2026, 3, 5), "SHORT_DATE_FORMAT")
 
+
 @pytest.mark.parametrize(
     "answer",
     ["2026-03-05T10:00:00+00:00", "2026-03-05T10:00:00"],
-    ids=["U068-BB-07", "U068-BB-08"],
+    ids=["V2-018-BB-07", "V2-018-BB-08"],
 )
 def test_answer_string_datetime(make_answer, answer):
     hour = 11 if "+" in answer else 10
@@ -68,28 +95,33 @@ def test_answer_string_datetime(make_answer, answer):
         result = make_answer("datetime", answer=answer).answer_string
         assert result == date_format(expected_dt, "SHORT_DATETIME_FORMAT")
 
-def test_U068_BB_09(make_answer):
+
+def test_V2_018_BB_09(make_answer):
     answer = make_answer("file", answer_file="q/x.pdf")
     assert answer.answer_string == f"{settings.MEDIA_URL}q/x.pdf"
 
-@pytest.mark.parametrize('variant, labels, expected', [('choices', ['Red'], 'Red')], ids=['U068-BB-11'])
-def test_answer_string_options(db, variant, labels, expected):
-    question = QuestionFactory(variant=variant)
-    answer = AnswerFactory(question=question, answer="")
-    for label in labels:
-        answer.options.add(AnswerOptionFactory(question=question, answer=label))
+
+@pytest.mark.parametrize(
+    "variant, labels, expected", [("choices", ["Red"], "Red")], ids=["V2-018-BB-11"]
+)
+def test_answer_string_options(make_answer, variant, labels, expected):
+    answer = make_answer(variant, answer="", options=labels)
     assert answer.answer_string == expected
 
+
 # NGHI LỖI: answer_string trả None, không phải chuỗi
-def test_U068_BB_12(make_answer):
+def test_V2_018_BB_12(make_answer):
     assert make_answer("date", answer=None).answer_string == ""
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('variant, labels, expected', [('choices', [], ''), ('multiple_choice', ['Red', 'Blue'], 'Red, Blue')], ids=['U068-BB-14', 'U068-BB-15'])
-def test_answer_string_options_bva(db, variant, labels, expected):
-    question = QuestionFactory(variant=variant)
-    answer = AnswerFactory(question=question, answer="")
-    for label in labels:
-        answer.options.add(AnswerOptionFactory(question=question, answer=label))
+
+@pytest.mark.parametrize(
+    "variant, labels, expected",
+    [("choices", [], ""), ("multiple_choice", ["Red", "Blue"], "Red, Blue")],
+    ids=["V2-018-BB-14", "V2-018-BB-15"],
+)
+def test_answer_string_options_bva(make_answer, variant, labels, expected):
+    answer = make_answer(variant, answer="", options=labels)
     assert answer.answer_string == expected

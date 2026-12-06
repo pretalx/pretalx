@@ -1,5 +1,5 @@
 ### V2-183 `RoomView.get_generic_title`
-`orga/views/schedule.py:474-482` · phương thức · CC 3
+`orga/views/schedule.py:474-482` · phương thức · V(G) 3
 
 **Input**
 

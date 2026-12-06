@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-215 `SubmitterAccessCodeViewSet.perform_destroy`
-`api/views/access_code.py:51-56` · phương thức · CC 2
+`api/views/access_code.py:51-56` · phương thức · V(G) 2
 
 **Input**
 

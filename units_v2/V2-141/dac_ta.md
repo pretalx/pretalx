@@ -1,5 +1,5 @@
-### U202 `ProfileStep.set_data`
-`cfp/flow/steps.py:427-438` · phương thức · CC 5
+### V2-141 `ProfileStep.set_data`
+`cfp/flow/steps.py:427-438` · phương thức · V(G) 3
 
 **Input**
 

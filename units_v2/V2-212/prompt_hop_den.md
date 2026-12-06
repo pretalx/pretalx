@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-212 `ReviewWriteSerializer.validate_submission`
-`api/serializers/review.py:118-123` · phương thức · CC 2
+`api/serializers/review.py:118-123` · phương thức · V(G) 2
 
 **Input**
 

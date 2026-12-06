@@ -1,5 +1,5 @@
 ### V2-270 `I18nStrJSONEncoder.default`
-`common/text/serialize.py:33-36` · phương thức · CC 2
+`common/text/serialize.py:33-36` · phương thức · V(G) 2
 
 **Input**
 

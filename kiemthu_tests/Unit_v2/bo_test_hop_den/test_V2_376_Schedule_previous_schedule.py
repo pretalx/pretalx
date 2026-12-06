@@ -10,8 +10,11 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 """
 
 import datetime as dt
+from types import SimpleNamespace
+
 import pytest
-from tests.factories import EventFactory, ScheduleFactory
+
+from pretalx.schedule.models.schedule import Schedule
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
@@ -21,42 +24,95 @@ T2 = dt.datetime(2026, 6, 2, 12, 0, tzinfo=dt.UTC)
 
 SEC = dt.timedelta(seconds=1)
 
-@pytest.mark.django_db
-def test_V2_376_BB_01():
-    event = EventFactory()
-    ScheduleFactory(event=event, version="v1", published=T1)
-    v2 = ScheduleFactory(event=event, version="v2", published=T2)
-    assert event.wip_schedule.previous_schedule == v2
 
-@pytest.mark.django_db
-def test_V2_376_BB_02():
-    event = EventFactory()
-    v1 = ScheduleFactory(event=event, version="v1", published=T1)
-    event.wip_schedule  # noqa: B018 -- ensure WIP exists
+class _StubScheduleQuerySet:
+    def __init__(self, schedules):
+        self._schedules = list(schedules)
+
+    def exclude(self, *, pk):
+        return _StubScheduleQuerySet([s for s in self._schedules if s.pk != pk])
+
+    def filter(self, *, published__lt):
+        return _StubScheduleQuerySet(
+            [
+                s
+                for s in self._schedules
+                if s.published is not None and s.published < published__lt
+            ]
+        )
+
+    def order_by(self, field):
+        if field == "-published":
+            ordered = sorted(
+                self._schedules,
+                key=lambda s: (
+                    s.published is not None,
+                    s.published or dt.datetime.min.replace(tzinfo=dt.UTC),
+                ),
+                reverse=True,
+            )
+            return _StubScheduleQuerySet(ordered)
+        raise ValueError(f"Unsupported order_by field: {field}")
+
+    def first(self):
+        return self._schedules[0] if self._schedules else None
+
+
+def _make_schedules(monkeypatch, specs):
+    schedules = []
+    event = SimpleNamespace()
+    for pk, version, published in specs:
+        sched = object.__new__(Schedule)
+        sched.pk = pk
+        sched.version = version
+        sched.published = published
+        sched._fake_event = event
+        schedules.append(sched)
+    event.schedules = _StubScheduleQuerySet(schedules)
+    monkeypatch.setattr(Schedule, "event", property(lambda self: self._fake_event))
+    return schedules
+
+
+def test_V2_376_BB_01(monkeypatch):
+    _v1, v2, wip = _make_schedules(
+        monkeypatch,
+        [(1, "v1", T1), (2, "v2", T2), (3, None, None)],
+    )
+    assert wip.previous_schedule == v2
+
+
+def test_V2_376_BB_02(monkeypatch):
+    v1, _wip = _make_schedules(
+        monkeypatch,
+        [(1, "v1", T1), (2, None, None)],
+    )
     assert v1.previous_schedule is None
+
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
+
 @pytest.mark.parametrize(
     "v1_published, expected_v1",
     [(T2, False), (T2 - SEC, True), (T2 + SEC, False)],
     ids=["V2-376-BB-03", "V2-376-BB-04", "V2-376-BB-05"],
 )
-def test_previous_schedule_other_published_boundary(v1_published, expected_v1):
-    event = EventFactory()
-    v1 = ScheduleFactory(event=event, version="v1", published=v1_published)
-    v2 = ScheduleFactory(event=event, version="v2", published=T2)
+def test_previous_schedule_other_published_boundary(monkeypatch, v1_published, expected_v1):
+    v1, v2 = _make_schedules(
+        monkeypatch,
+        [(1, "v1", v1_published), (2, "v2", T2)],
+    )
     assert v2.previous_schedule == (v1 if expected_v1 else None)
 
-@pytest.mark.django_db
+
 @pytest.mark.parametrize(
     "v2_published, expected_v1",
     [(T1 - SEC, False), (T1, False), (T1 + SEC, True)],
     ids=["V2-376-BB-06", "V2-376-BB-07", "V2-376-BB-08"],
 )
-def test_previous_schedule_self_published_boundary(v2_published, expected_v1):
-    event = EventFactory()
-    v1 = ScheduleFactory(event=event, version="v1", published=T1)
-    v2 = ScheduleFactory(event=event, version="v2", published=v2_published)
+def test_previous_schedule_self_published_boundary(monkeypatch, v2_published, expected_v1):
+    v1, v2 = _make_schedules(
+        monkeypatch,
+        [(1, "v1", T1), (2, "v2", v2_published)],
+    )
     assert v2.previous_schedule == (v1 if expected_v1 else None)

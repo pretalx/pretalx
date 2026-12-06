@@ -1,5 +1,5 @@
-### U079 `MailSettingsForm.clean`
-`mail/interfaces/forms/config.py:92-146` · phương thức · CC 12
+### V2-034 `MailSettingsForm.clean`
+`mail/interfaces/forms/config.py:92-146` · phương thức · V(G) 7
 
 **Input**
 

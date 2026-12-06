@@ -1,5 +1,5 @@
-### U088 `Command.build_cfp_stage`
-`common/management/commands/create_test_event.py:168-229` · phương thức · CC 11
+### V2-247 `Command.build_cfp_stage`
+`common/management/commands/create_test_event.py:168-229` · phương thức · V(G) 2
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_016_ProfileView_post.py`
 
 ```markdown
-### U069 `ProfileView.post`
-`cfp/views/user.py:140-199` · phương thức (view) · CC 12
+### V2-016 `ProfileView.post`
+`cfp/views/user.py:140-199` · phương thức (view) · V(G) 9
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_210_FeedbackWriteSerializer___init.py`
 
 ```markdown
-### U314 `FeedbackWriteSerializer.__init__`
-`api/serializers/feedback.py:26-30` · phương thức (khởi tạo) · CC 2
+### V2-210 `FeedbackWriteSerializer.__init__`
+`api/serializers/feedback.py:26-30` · phương thức (khởi tạo) · V(G) 2
 
 **Input**
 

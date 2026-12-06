@@ -1,5 +1,5 @@
 ### V2-249 `Command.handle`
-`common/management/commands/sendtestemail.py:21-36` · phương thức · CC 2
+`common/management/commands/sendtestemail.py:21-36` · phương thức · V(G) 2
 
 **Input**
 

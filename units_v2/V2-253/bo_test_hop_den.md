@@ -28,10 +28,10 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U232-BB-01` | Phân hoạch | kiểu dữ liệu: P1; tên khóa: P1; độ sâu lồng: P1 | - | data={'title':4,'mail':{'host':'h'}} | Trả về {'title':4,'mail':{'host':'h'}} (bản sao, không loại khóa nào) | Đúng như kết quả mong đợi | **Pass** |
-| `U232-BB-02` | Phân hoạch | kiểu dữ liệu: P1; tên khóa: P2 | - | data={'smtp_password_hint':1,'client_secret':2,'api_key':3,'password':'x'} | Trả về {} (mọi khóa chứa chuỗi con nhạy cảm bị loại) | Đúng như kết quả mong đợi | **Pass** |
-| `U232-BB-03` | Phân hoạch | kiểu dữ liệu: P2 | - | data='plain'; data=None | Trả về 'plain'; None | Đúng như kết quả mong đợi | **Pass** |
-| `U232-BB-04` | Phân hoạch | độ sâu lồng: P2 | - | data={'items':[{'password':'x'}]} | Mong đợi khóa nhạy cảm trong list cũng bị loại; thực tế trả nguyên {'items':[{'password':'x'}]} [NGHI LỖI: không đệ quy vào list] | Fail (NGHI LỖI: không đệ quy vào list) | **Fail** |
-| `U232-BB-05` | Biên | độ sâu lồng = 0 (từ điển phẳng, min, không thể < 0); tên khóa: P2 | - | data={'name':'A','password':'x'} | Trả về {'name':'A'} | Đúng như kết quả mong đợi | **Pass** |
-| `U232-BB-06` | Cận biên | độ sâu lồng = 1 (lồng 1 lớp) | - | data={'mail':{'password':'x','host':'h'}} | Trả về {'mail':{'host':'h'}} | Đúng như kết quả mong đợi | **Pass** |
-| `U232-BB-07` | Cận biên | độ sâu lồng = 2 (lồng 2 lớp) | - | data={'a':{'b':{'secret':1,'c':2}}} | Trả về {'a':{'b':{'c':2}}} | Đúng như kết quả mong đợi | **Pass** |
+| `V2-253-BB-01` | Phân hoạch | kiểu dữ liệu: P1; tên khóa: P1; độ sâu lồng: P1 | - | data={'title':4,'mail':{'host':'h'}} | Trả về {'title':4,'mail':{'host':'h'}} (bản sao, không loại khóa nào) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-253-BB-02` | Phân hoạch | kiểu dữ liệu: P1; tên khóa: P2 | - | data={'smtp_password_hint':1,'client_secret':2,'api_key':3,'password':'x'} | Trả về {} (mọi khóa chứa chuỗi con nhạy cảm bị loại) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-253-BB-03` | Phân hoạch | kiểu dữ liệu: P2 | - | data='plain'; data=None | Trả về 'plain'; None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-253-BB-04` | Phân hoạch | độ sâu lồng: P2 | - | data={'items':[{'password':'x'}]} | Mong đợi khóa nhạy cảm trong list cũng bị loại; thực tế trả nguyên {'items':[{'password':'x'}]} [NGHI LỖI: không đệ quy vào list] | Fail (NGHI LỖI: không đệ quy vào list) | **Fail** |
+| `V2-253-BB-05` | Biên | độ sâu lồng = 0 (từ điển phẳng, min, không thể < 0); tên khóa: P2 | - | data={'name':'A','password':'x'} | Trả về {'name':'A'} | Đúng như kết quả mong đợi | **Pass** |
+| `V2-253-BB-06` | Cận biên | độ sâu lồng = 1 (lồng 1 lớp) | - | data={'mail':{'password':'x','host':'h'}} | Trả về {'mail':{'host':'h'}} | Đúng như kết quả mong đợi | **Pass** |
+| `V2-253-BB-07` | Cận biên | độ sâu lồng = 2 (lồng 2 lớp) | - | data={'a':{'b':{'secret':1,'c':2}}} | Trả về {'a':{'b':{'c':2}}} | Đúng như kết quả mong đợi | **Pass** |

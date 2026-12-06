@@ -1,9 +1,9 @@
-Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 10, V(G) = 3)
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 9, E = 11, V(G) = 4)
 
 START → 1
 1   L179–184: mails = list( … total = len(mails)   → 2
 2   L186: for i, mail in enumerate(mails):   lặp → 3   thoát vòng lặp → 7
-3   L187–188: try: … send_draft(mail, requestor=requestor)   → 5
+3   L187–188: try: … send_draft(mail, requestor=requestor)   ngoại lệ → 4   nhánh → 5
 4   L189–190: except Exception: … logger.exception("Failed to send mail %d", m…   → 5
 5   L191: if progress:   sai → 2   đúng → 6
 6   L192: progress(i + 1, total)   → 2

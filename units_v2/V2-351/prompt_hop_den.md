@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_351_SubmissionDelete_action_object_name.py`
 
 ```markdown
-### U380 `SubmissionDelete.action_object_name`
-`orga/views/submission.py:330-334` · thuộc tính · CC 2
+### V2-351 `SubmissionDelete.action_object_name`
+`orga/views/submission.py:330-334` · thuộc tính · V(G) 2
 
 **Input**
 

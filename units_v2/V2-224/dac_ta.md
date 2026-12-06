@@ -1,5 +1,5 @@
 ### V2-224 `BaseCfPStep.get_prev_url`
-`cfp/flow/base.py:72-75` · phương thức · CC 2
+`cfp/flow/base.py:72-75` · phương thức · V(G) 2
 
 **Input**
 

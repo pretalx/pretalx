@@ -1,5 +1,5 @@
 ### V2-372 `update_unreleased_schedule_changes`
-`schedule/domain/changes.py:346-351` · hàm · CC 2
+`schedule/domain/changes.py:346-351` · hàm · V(G) 2
 
 **Input**
 

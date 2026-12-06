@@ -1,5 +1,5 @@
 ### V2-342 `TeamView.invite_form`
-`orga/views/organiser.py:102-108` · thuộc tính (`@context`, `@cached_property`) · CC 2
+`orga/views/organiser.py:102-108` · thuộc tính (`@context`, `@cached_property`) · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-353 `SubmissionContent.object`
-`orga/views/submission.py:543-551` · thuộc tính (`@cached_property`) · CC 2
+`orga/views/submission.py:543-551` · thuộc tính (`@cached_property`) · V(G) 2
 
 **Input**
 

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_001_copy_event_data.py`
 
 ```markdown
-### U002 `copy_event_data`
-`event/domain/event.py:153-336` · hàm · CC 33
+### V2-001 `copy_event_data`
+`event/domain/event.py:153-336` · hàm · V(G) 21
 
 **Input**
 

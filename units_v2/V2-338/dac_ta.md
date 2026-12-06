@@ -1,5 +1,5 @@
-### U374 `TableExportView.table_picker_form`
-`orga/views/exports.py:89-94` · thuộc tính (cached) · CC 2
+### V2-338 `TableExportView.table_picker_form`
+`orga/views/exports.py:89-94` · thuộc tính (cached) · V(G) 2
 
 **Input**
 

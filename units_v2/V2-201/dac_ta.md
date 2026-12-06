@@ -1,5 +1,5 @@
 ### V2-201 `event_speaker_urls`
-`agenda/html_export.py:93-96` · hàm · CC 2
+`agenda/html_export.py:93-96` · hàm · V(G) 2
 
 **Input**
 

@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-279 `OrgaCRUDView.get_generic_permission_object`
-`common/views/generic.py:817-820` · phương thức · CC 2
+`common/views/generic.py:817-820` · phương thức · V(G) 2
 
 **Input**
 

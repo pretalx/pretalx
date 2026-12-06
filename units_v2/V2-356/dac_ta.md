@@ -1,5 +1,5 @@
 ### V2-356 `SubmissionSignup.post`
-`orga/views/submission.py:969-975` · phương thức · CC 2
+`orga/views/submission.py:969-975` · phương thức · V(G) 2
 
 **Input**
 

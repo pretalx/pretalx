@@ -1,9 +1,10 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 7, V(G) = 3)
 
 START → 1
 1   L732: if not can_delete_track(self.object):   đúng → 2   sai → 3
 2   L733–736: messages.error( … return self.delete_view(request, *args, **kw…   → EXIT
-3   L737–738: try: … return super().delete_handler(request, *args…   → EXIT
+3   L737–738: try: … return super().delete_handler(request, *args…   ngoại lệ → 4   nhánh → EXIT
+4   L739–743: except ProtectedError: # pragma: no cover --… … return self.delete_view(request, *args, **kw…   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L732→L733 (Đúng)

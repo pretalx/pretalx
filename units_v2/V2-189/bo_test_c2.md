@@ -3,8 +3,9 @@
 - Source File: `src/pretalx/person/models/preferences.py` (dòng 111–123)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_189_UserEventPreferences_clear.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = 7`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
@@ -13,7 +14,7 @@
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-189-WB-01 | P1 | `test_V2_189_C2_01_dict_parent_and_commit_true` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_189_UserEventPreferences_clear.py` | L119→L120 (Đúng); L122→L123 (Đúng) | Pass |
-| V2-189-WB-02 | P2 | `test_V2_189_C2_02_non_dict_parent_and_commit_false` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_189_UserEventPreferences_clear.py` | L119→L122 (Sai); L122→thoát hàm (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-189-WB-01 | P1 | `test_V2_189_C2_01_dict_parent_and_commit_true` | parent = {'a': 1}; prefs = SimpleNamespace(_retrieve_parent=MagicMock(return_value=(parent, 'a')), save=Magi… | assert UserEventPreferences.clear(prefs, 'a', commit=True) is None; assert parent == {}; prefs.save.assert_called_once_with() | L119→L120 (Đúng); L122→L123 (Đúng) | Pass |
+| V2-189-WB-02 | P2 | `test_V2_189_C2_02_non_dict_parent_and_commit_false` | prefs = SimpleNamespace(_retrieve_parent=MagicMock(return_value=(None, 'a')), save=MagicM… | assert UserEventPreferences.clear(prefs, 'a', commit=False) is None; prefs.save.assert_not_called() | L119→L122 (Sai); L122→thoát hàm (Sai) | Pass |

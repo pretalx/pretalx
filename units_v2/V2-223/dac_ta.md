@@ -1,5 +1,5 @@
 ### V2-223 `TrackViewSet.perform_destroy`
-`api/views/submission.py:601-611` · phương thức · CC 2
+`api/views/submission.py:601-611` · phương thức · V(G) 2
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-102 `FormFlowStep.get_form`
-`cfp/flow/base.py:157-178` · phương thức · CC 4
+`cfp/flow/base.py:157-178` · phương thức · V(G) 4
 
 **Input**
 

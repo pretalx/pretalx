@@ -27,7 +27,7 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U374-BB-01` | Phân hoạch | self.export_table_class: P1 | view.export_table_class=SubmissionTable | view.table_picker_form | None | Đúng như kết quả mong đợi | **Pass** |
-| `U374-BB-02` | Phân hoạch | self.export_table_class: P2 | export_table_class=None; export_table_choices=[('SubmissionTable','Sessions'),('SpeakerTable','Speakers')] | view.table_picker_form | Instance TablePickerForm với choices == export_table_choices (2 mục) | Đúng như kết quả mong đợi | **Pass** |
-| `U374-BB-03` | Biên | choices: 0 | export_table_class=None; export_table_choices=[] | view.table_picker_form | TablePickerForm với choices rỗng (không None) | Đúng như kết quả mong đợi | **Pass** |
-| `U374-BB-04` | Cận biên | choices: 1 | export_table_class=None; export_table_choices=[('SubmissionTable','Sessions')] | view.table_picker_form | TablePickerForm với 1 choice | Đúng như kết quả mong đợi | **Pass** |
+| `V2-338-BB-01` | Phân hoạch | self.export_table_class: P1 | view.export_table_class=SubmissionTable | view.table_picker_form | None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-338-BB-02` | Phân hoạch | self.export_table_class: P2 | export_table_class=None; export_table_choices=[('SubmissionTable','Sessions'),('SpeakerTable','Speakers')] | view.table_picker_form | Instance TablePickerForm với choices == export_table_choices (2 mục) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-338-BB-03` | Biên | choices: 0 | export_table_class=None; export_table_choices=[] | view.table_picker_form | TablePickerForm với choices rỗng (không None) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-338-BB-04` | Cận biên | choices: 1 | export_table_class=None; export_table_choices=[('SubmissionTable','Sessions')] | view.table_picker_form | TablePickerForm với 1 choice | Đúng như kết quả mong đợi | **Pass** |

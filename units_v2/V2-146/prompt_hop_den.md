@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-146 `CssWidget.get_context`
-`common/forms/widgets.py:197-206` · phương thức · CC 3
+`common/forms/widgets.py:197-206` · phương thức · V(G) 3
 
 **Input**
 

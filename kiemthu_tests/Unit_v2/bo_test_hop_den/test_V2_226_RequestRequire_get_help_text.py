@@ -55,12 +55,12 @@ def _has_partial(field, func_name):
         isinstance(v, partial) and v.func.__name__ == func_name for v in field.validators
     )
 
-@pytest.mark.parametrize('args, expected', [(('Hi', None, None, 'chars'), 'Hi'), (('Intro', 10, 20, 'chars'), 'Intro Please write between 10 and 20 characters.'), (('', None, 50, 'words'), 'Please write at most 50 words.')], ids=['U182-BB-01', 'U182-BB-02', 'U182-BB-03'])
+@pytest.mark.parametrize('args, expected', [(('Hi', None, None, 'chars'), 'Hi'), (('Intro', 10, 20, 'chars'), 'Intro Please write between 10 and 20 characters.'), (('', None, 50, 'words'), 'Please write at most 50 words.')], ids=['V2-226-BB-01', 'V2-226-BB-02', 'V2-226-BB-03'])
 def test_get_help_text(args, expected):
     assert RequestRequire.get_help_text(*args) == expected
 
 # NGHI LỖI: ném KeyError 'minmaxlines' do tra dict trực tiếp
-def test_U182_BB_04():
+def test_V2_226_BB_04():
     with pytest.raises(ValueError):
         RequestRequire.get_help_text("", 1, 2, "lines")
 
@@ -75,7 +75,7 @@ def test_U182_BB_04():
         (("", 2, None, "chars"), "Please write at least 2 characters."),
         (("", None, 2, "chars"), "Please write at most 2 characters."),
     ],
-    ids=["U182-BB-05", "U182-BB-06", "U182-BB-07", "U182-BB-08", "U182-BB-09"],
+    ids=["V2-226-BB-05", "V2-226-BB-06", "V2-226-BB-07", "V2-226-BB-08", "V2-226-BB-09"],
 )
 def test_get_help_text_bva(args, expected):
     assert RequestRequire.get_help_text(*args) == expected

@@ -21,12 +21,12 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U135-BB-01` | Phân hoạch | value: P1 | CSVSerializer(event) | None | '' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-02` | Phân hoạch | value: P2 | ngôn ngữ en | True / False | 'Yes' / 'No' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-03` | Phân hoạch | value: P3; options['list_delimiter']: P1 | options list_delimiter='newline' | ['a', None, True] | 'a\n\nYes' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-04` | Phân hoạch | value: P3; options['list_delimiter']: P2 | list_delimiter='comma' | ('a','b') | 'a, b' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-05` | Phân hoạch | value: P3; options['list_delimiter']: P3 | list_delimiter='xyz' | ['a','b'] | 'a\nb' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-06` | Phân hoạch | value: P4 | timezone.override('Europe/Berlin') | datetime(2024,1,1,12,0,tzinfo=UTC) | '2024-01-01T13:00:00+01:00' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-07` | Phân hoạch | value: P5 | - | datetime(2024,1,1,12,0) | '2024-01-01T12:00:00' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-08` | Phân hoạch | value: P6 | - | date(2024,1,2) / time(9,5) | '2024-01-02' / '09:05:00' | Đúng như kết quả mong đợi | **Pass** |
-| `U135-BB-09` | Phân hoạch | value: P7 | - | 0 / Decimal('1.50') | '0' / '1.50' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-01` | Phân hoạch | value: P1 | CSVSerializer(event) | None | '' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-02` | Phân hoạch | value: P2 | ngôn ngữ en | True / False | 'Yes' / 'No' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-03` | Phân hoạch | value: P3; options['list_delimiter']: P1 | options list_delimiter='newline' | ['a', None, True] | 'a\n\nYes' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-04` | Phân hoạch | value: P3; options['list_delimiter']: P2 | list_delimiter='comma' | ('a','b') | 'a, b' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-05` | Phân hoạch | value: P3; options['list_delimiter']: P3 | list_delimiter='xyz' | ['a','b'] | 'a\nb' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-06` | Phân hoạch | value: P4 | timezone.override('Europe/Berlin') | datetime(2024,1,1,12,0,tzinfo=UTC) | '2024-01-01T13:00:00+01:00' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-07` | Phân hoạch | value: P5 | - | datetime(2024,1,1,12,0) | '2024-01-01T12:00:00' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-08` | Phân hoạch | value: P6 | - | date(2024,1,2) / time(9,5) | '2024-01-02' / '09:05:00' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-058-BB-09` | Phân hoạch | value: P7 | - | 0 / Decimal('1.50') | '0' / '1.50' | Đúng như kết quả mong đợi | **Pass** |

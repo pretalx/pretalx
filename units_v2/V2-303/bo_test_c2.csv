@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-303-WB-01,V2-303,queued_mail_filters,test_V2_303_queued_mail_filters.py,test_V2_303_C2_branch_L60_false_sent_true,L60→L69 (Sai),START → 1 → 3 → EXIT,Pass
-V2-303-WB-02,V2-303,queued_mail_filters,test_V2_303_queued_mail_filters.py,test_V2_303_C2_branch_L60_true_not_sent,L60→L61 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-303-WB-01,V2-303,queued_mail_filters,test_V2_303_queued_mail_filters.py,test_V2_303_C2_branch_L60_true_not_sent,START → 1 → 2 → 3 → EXIT,_stub_filters(monkeypatch); result = queued_mail_filters({'sent': False}),"assert [item[0] for item in result] == ['search', 'status', 'track']; assert result[0][1]['search'] is filters_module.search_mails; assert result[1][1]['name'] == 'status' (+6 assert)",L60→L61 (Đúng),Pass
+V2-303-WB-02,V2-303,queued_mail_filters,test_V2_303_queued_mail_filters.py,test_V2_303_C2_branch_L60_false_sent_true,START → 1 → 3 → EXIT,_stub_filters(monkeypatch); result = queued_mail_filters({'sent': True}),"assert [item[0] for item in result] == ['search', 'track']",L60→L69 (Sai),Pass

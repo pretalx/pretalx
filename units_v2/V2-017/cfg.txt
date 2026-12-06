@@ -1,25 +1,24 @@
-Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 21, E = 27, V(G) = 9)
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 20, E = 29, V(G) = 11)
 
 START → 1
 1   L115: super().save(*args, **kwargs)   → 2
 2   L116: for name in self.Meta.hierarkey_fields:   lặp → 3   thoát vòng lặp → EXIT
-3   L117–119: field = self.fields.get(name) … if isinstance(value, UploadedFile):   đúng → 4   sai → 9
+3   L117–119: field = self.fields.get(name) … if isinstance(value, UploadedFile):   đúng → 4   sai → 8
 4   L121–122: fname = self._s.get(name, as_type=File) … if fname:   đúng → 5   sai → 7
-5   L123–124: try: … default_storage.delete(fname.name)   → 7
+5   L123–124: try: … default_storage.delete(fname.name)   ngoại lệ → 6   nhánh → 7
 6   L125–126: except OSError: … logger.exception("Deleting file %s failed.",…   → 7
-7   L129: newname = default_storage.save(self.get_new_filename(value.name), value)
-8   L131: self._s.set(name, value)   → 2
-9   L132: elif isinstance(value, File):   đúng → 10   sai → 11
-10  L134: continue   → 2
-11  L135: elif not value and isinstance(field, forms.FileField):   đúng → 12   sai → 16
-12  L137–138: fname = self._s.get(name, as_type=File) … if fname:   đúng → 13   sai → 15
-13  L139–140: try: … default_storage.delete(fname.name)   → 15
-14  L141–142: except OSError: … logger.exception("Deleting file %s failed.",…   → 15
-15  L143: del self._s[name]   → 2
-16  L144: elif value is None:   đúng → 17   sai → 18
-17  L145: del self._s[name]   → 2
-18  L146: elif self._s.get(name, as_type=type(value)) != value:   đúng → 19   sai → 2
-19  L147: self._s.set(name, value)   → 2
+7   L129–131: newname = default_storage.save(self.get_new_… … self._s.set(name, value)   → 2
+8   L132: elif isinstance(value, File):   sai → 10   đúng → 9
+9   L134: continue   → 2
+10  L135: elif not value and isinstance(field, forms.FileField):   đúng → 11   sai → 15
+11  L137–138: fname = self._s.get(name, as_type=File) … if fname:   đúng → 12   sai → 14
+12  L139–140: try: … default_storage.delete(fname.name)   ngoại lệ → 13   nhánh → 14
+13  L141–142: except OSError: … logger.exception("Deleting file %s failed.",…   → 14
+14  L143: del self._s[name]   → 2
+15  L144: elif value is None:   đúng → 16   sai → 17
+16  L145: del self._s[name]   → 2
+17  L146: elif self._s.get(name, as_type=type(value)) != value:   đúng → 18   sai → 2
+18  L147: self._s.set(name, value)   → 2
 
 Danh sách nhánh C2 cần phủ:
   1. L116→L117 (lặp)

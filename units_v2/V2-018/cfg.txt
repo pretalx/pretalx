@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 20, E = 27, V(G) = 9)
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 21, E = 29, V(G) = 10)
 
 START → 1
 1   L534: if self.question.variant in ("number", "string", "text", "url"):   đúng → 2   sai → 3
@@ -9,16 +9,17 @@ START → 1
 6   L539: if self.boolean_answer is False:   đúng → 7   sai → 8
 7   L540: return _("No")   → EXIT
 8   L541: return ""   → EXIT
-9   L542: if self.question.variant in ("date", "datetime"):   đúng → 10   sai → 16
-10  L543–545: try: … if self.question.variant == "date":   đúng → 11   sai → 12
-11  L546: return date_format(value.date(), "SHORT_DATE_FORMAT")   → EXIT
-12  L547: if is_naive(value):   đúng → 13   sai → 14
-13  L548: value = value.replace(tzinfo=self.event.tz)   → 14
-14  L549: return date_format(   → EXIT
-15  L552–553: except (ValueError, OverflowError): … return self.answer   → EXIT
-16  L554: if self.question.variant == "file":   đúng → 17   sai → 18
-17  L555: return self.answer_file.url if self.answer_file else ""   → EXIT
-18  L556: return ", ".join(str(option.answer) for option in self.options.all())   → EXIT
+9   L542: if self.question.variant in ("date", "datetime"):   đúng → 10   sai → 17
+10  L543–544: try: … value = dt.datetime.fromisoformat(str(self.a…   nhánh → 11   ngoại lệ → 16
+11  L545: if self.question.variant == "date":   đúng → 12   sai → 13
+12  L546: return date_format(value.date(), "SHORT_DATE_FORMAT")   → EXIT
+13  L547: if is_naive(value):   đúng → 14   sai → 15
+14  L548: value = value.replace(tzinfo=self.event.tz)   → 15
+15  L549: return date_format(   → EXIT
+16  L552–553: except (ValueError, OverflowError): … return self.answer   → EXIT
+17  L554: if self.question.variant == "file":   đúng → 18   sai → 19
+18  L555: return self.answer_file.url if self.answer_file else ""   → EXIT
+19  L556: return ", ".join(str(option.answer) for option in self.options.all())   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L534→L535 (Đúng)

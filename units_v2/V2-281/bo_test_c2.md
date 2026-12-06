@@ -3,17 +3,20 @@
 - Source File: `src/pretalx/common/views/helpers.py` (dòng 35–42)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_281_get_htmx_current_url.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 5`, `E = 5`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- Số ca kiểm thử thực tế: **3 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
 | P1 | V2-281-WB-01 | `START → 1 → 2 → EXIT` | L37→L40 (Đúng) |
 | P2 | V2-281-WB-02 | `START → 1 → 3 → EXIT` | L37→L41 (Sai) |
+| P3 | V2-281-WB-03 | `START → 1 → 2 → EXIT` | L37→L40 (Đúng) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-281-WB-01 | P1 | `test_c2_branch_invalid_disallowed_host_or_scheme` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_281_get_htmx_current_url.py` | L37→L40 (Đúng) | Pass |
-| V2-281-WB-02 | P2 | `test_c2_branch_valid_url_without_and_with_query` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_281_get_htmx_current_url.py` | L37→L41 (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-281-WB-01 | P1 | `test_c2_branch_invalid_disallowed_host_or_scheme` | Gọi `test_c2_branch_invalid_disallowed_host_or_scheme` | assert get_htmx_current_url(_make_request({'HX-Current-URL': 'https://other.com/a'}, secure=True)) is None; assert get_htmx_current_url(_make_request({'HX-Current-URL': 'http://example.com/a'}, secure=True)) is None | L37→L40 (Đúng) | Pass |
+| V2-281-WB-02 | P2 | `test_c2_branch_valid_url_without_and_with_query` | req_no_q = _make_request({'HX-Current-URL': 'http://example.com/path/only'}); req_with_q = _make_request({'HX-Current-URL': 'http://example.com/path?a=1&b=2'}) | assert get_htmx_current_url(req_no_q) == '/path/only'; assert get_htmx_current_url(req_with_q) == '/path?a=1&b=2' | L37→L41 (Sai) | Pass |
+| V2-281-WB-03 | P3 | `test_c2_branch_invalid_missing_or_empty_url` | Gọi `test_c2_branch_invalid_missing_or_empty_url` | assert get_htmx_current_url(_make_request({})) is None; assert get_htmx_current_url(_make_request({'HX-Current-URL': ''})) is None | L37→L40 (Đúng) | Pass |

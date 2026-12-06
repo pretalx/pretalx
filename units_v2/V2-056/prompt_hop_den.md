@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_056_EventPluginSignal_send.py`
 
 ```markdown
-### U134 `EventPluginSignal.send`
-`common/signals.py:60-89` · phương thức · CC 8
+### V2-056 `EventPluginSignal.send`
+`common/signals.py:60-89` · phương thức · V(G) 6
 
 **Input**
 

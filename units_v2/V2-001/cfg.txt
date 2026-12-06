@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 20 (Tổng nhánh C2: 40; N = 54, E = 73, V(G) = 21)
+Số điểm rẽ nhánh: 20 (Tổng nhánh C2: 40; N = 59, E = 81, V(G) = 24)
 
 START → 1
 1   L160–178: delta = event.date_from - source.date_from … if skip_attributes:   đúng → 2   sai → 3
@@ -45,14 +45,19 @@ START → 1
 42  L292: review_phase.end += delta   → 43
 43  L293: review_phase.save()   → 38
 44  L295–297: event.score_categories.all().delete() … score_category_map = {}   → 45
-45  L298–305: for score_category in source.score_categorie… … score_category.limit_tracks.set([track_map[p…   → 46
-46  L306: for score in scores:   lặp → 47   thoát vòng lặp → 48
-47  L307–309: score.pk = None … score.save()   → 46
-48  L310: score_category_map[old_pk] = score_category   → 45
-49  L318: event.settings.flush()   → 50
-50  L320: for user_prefs in source.user_preferences.all():   lặp → 51   thoát vòng lặp → 52
-51  L321–323: user_prefs.pk = None … user_prefs.save()   → 50
-52  L325–336: event.cfp.copy_data_from(source.cfp, skip_at… … initialise_event(event)   → EXIT
+45  L298: for score_category in source.score_categories.all():   lặp → 46   thoát vòng lặp → 50
+46  L299–305: old_pk = score_category.pk … score_category.limit_tracks.set([track_map[p…   → 47
+47  L306: for score in scores:   lặp → 48   thoát vòng lặp → 49
+48  L307–309: score.pk = None … score.save()   → 47
+49  L310: score_category_map[old_pk] = score_category   → 45
+50  L312: for sett in source.settings._objects.all(): # noqa: SLF001 -- hierarkey internal   lặp → 51   thoát vòng lặp → 54
+51  L313: if sett.value.startswith("file://"):   đúng → 52   sai → 53
+52  L314: continue   → 50
+53  L315–317: sett.object = event … sett.save()   → 50
+54  L318: event.settings.flush()   → 55
+55  L320: for user_prefs in source.user_preferences.all():   lặp → 56   thoát vòng lặp → 57
+56  L321–323: user_prefs.pk = None … user_prefs.save()   → 55
+57  L325–336: event.cfp.copy_data_from(source.cfp, skip_at… … initialise_event(event)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L178→L179 (Đúng)

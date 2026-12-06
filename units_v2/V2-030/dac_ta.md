@@ -1,5 +1,5 @@
-### U047 `ActionsColumn.render`
-`common/tables/columns.py:376-418` · phương thức · CC 15
+### V2-030 `ActionsColumn.render`
+`common/tables/columns.py:376-418` · phương thức · V(G) 7
 
 **Input**
 

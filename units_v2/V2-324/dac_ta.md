@@ -1,5 +1,5 @@
-### U288 `VerifyView.get_success_url`
-`orga/views/auth.py:83-87` · phương thức · CC 3
+### V2-324 `VerifyView.get_success_url`
+`orga/views/auth.py:83-87` · phương thức · V(G) 2
 
 **Input**
 

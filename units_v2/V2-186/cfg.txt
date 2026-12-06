@@ -1,10 +1,10 @@
-Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 9, V(G) = 3)
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 8, E = 10, V(G) = 4)
 
 START → 1
 1   L234–235: data = super().clean() … placeholders = placeholders_for_template(sel…   → 2
 2   L236: for field in ("subject", "text"):   lặp → 3   thoát vòng lặp → 6
 3   L237: if value := data.get(field):   sai → 2   đúng → 4
-4   L238–239: try: … validate_invitation_text(   → 2
+4   L238–239: try: … validate_invitation_text(   nhánh → 2   ngoại lệ → 5
 5   L242–243: except forms.ValidationError as exc: … self.add_error(field, exc)   → 2
 6   L244: return data   → EXIT
 

@@ -28,7 +28,7 @@
     "robust_bva_tcs": 3,
     "failed_cases": [
       {
-        "test": "test_U032_BB_03",
+        "test": "test_V2_010_BB_03",
         "detail": "AssertionError: assert {'api_key': '...password': ''} == {'api_key': '...password': ''}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'api_key': '********'} != {'api_key': 'abc'}\n  Use -v to get more diff"
       }
     ]

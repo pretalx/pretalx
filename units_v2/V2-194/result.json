@@ -28,7 +28,7 @@
     "robust_bva_tcs": 9,
     "failed_cases": [
       {
-        "test": "test_U255_BB_05",
+        "test": "test_V2_194_BB_05",
         "detail": "AssertionError: assert 'aaaaaaaaaaaa...aaaaaaaaaa&a…' == 'aaaaaaaaaaaa...aaaaaaa&amp;b'\n  \n  Skipping 189 identical leading characters in diff, use -v to show\n  - aaaaaaaa&amp;b\n  ?           ^^^^\n  + aaaaaaaa&a…\n  ?           ^"
       }
     ]

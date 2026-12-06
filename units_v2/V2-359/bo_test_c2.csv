@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-359-WB-01,V2-359,submitters_for_event,test_V2_359_submitters_for_event.py,test_V2_359_c2_include_bare_false,L89→L94 (Sai),START → 1 → 3 → EXIT,Pass
-V2-359-WB-02,V2-359,submitters_for_event,test_V2_359_submitters_for_event.py,test_V2_359_c2_include_bare_true,L89→L90 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-359-WB-01,V2-359,submitters_for_event,test_V2_359_submitters_for_event.py,test_V2_359_c2_include_bare_false,START → 1 → 3 → EXIT,subs = ['s1']; event = SimpleNamespace(submissions=SimpleNamespace(all=lambda: subs)); captured = {} (+1 thiết lập),assert res == 'final_qs'; assert captured['q'] == Q(submissions__in=subs); assert captured['kwargs'] == {'event': event},L89→L94 (Sai),Pass
+V2-359-WB-02,V2-359,submitters_for_event,test_V2_359_submitters_for_event.py,test_V2_359_c2_include_bare_true,START → 1 → 2 → 3 → EXIT,subs = ['s1']; event = SimpleNamespace(submissions=SimpleNamespace(all=lambda: subs)); captured = {} (+1 thiết lập),"assert res == 'final_qs'; assert captured['q'] == Q(submissions__in=subs) | Q(submissions__isnull=True, origin__in=(SpeakerProfileOrigi…; assert captured['kwargs'] == {'event': event}",L89→L90 (Đúng),Pass

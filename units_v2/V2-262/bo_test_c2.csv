@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-262-WB-01,V2-262,TableFilterSet.is_set,test_V2_262_TableFilterSet_is_set.py,test_V2_262_c2_existing_filter_all_boolean_outcomes,L542→L544 (Sai),START → 1 → 3 → EXIT,Pass
-V2-262-WB-02,V2-262,TableFilterSet.is_set,test_V2_262_TableFilterSet_is_set.py,test_V2_262_c2_missing_filter,L542→L543 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-262-WB-01,V2-262,TableFilterSet.is_set,test_V2_262_TableFilterSet_is_set.py,test_V2_262_c2_existing_filter_all_boolean_outcomes,START → 1 → 3 → EXIT,"f_set = SimpleNamespace(has_value=lambda v: v is not None, is_default=lambda v: v == 'def…; fs = SimpleNamespace(filters={'a': f_set, 'b': f_set, 'c': f_set}, values={'a': 'custom',…","assert TableFilterSet.is_set(fs, 'a') is True; assert TableFilterSet.is_set(fs, 'b') is False; assert TableFilterSet.is_set(fs, 'c') is False",L542→L544 (Sai),Pass
+V2-262-WB-02,V2-262,TableFilterSet.is_set,test_V2_262_TableFilterSet_is_set.py,test_V2_262_c2_missing_filter,START → 1 → 2 → EXIT,"fs = SimpleNamespace(filters={}, values={})","assert TableFilterSet.is_set(fs, 'missing') is False",L542→L543 (Đúng),Pass

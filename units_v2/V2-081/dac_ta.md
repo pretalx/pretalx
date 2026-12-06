@@ -1,5 +1,5 @@
-### U078 `resolve_envelope`
-`mail/domain/smtp.py:102-127` · hàm · CC 12
+### V2-081 `resolve_envelope`
+`mail/domain/smtp.py:102-127` · hàm · V(G) 5
 
 **Input**
 

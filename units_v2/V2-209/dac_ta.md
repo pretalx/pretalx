@@ -1,5 +1,5 @@
 ### V2-209 `api_exception_handler`
-`api/exceptions.py:13-17` · hàm · CC 2
+`api/exceptions.py:13-17` · hàm · V(G) 2
 
 **Input**
 

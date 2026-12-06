@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-109 `get_event_access_user`
-`common/views/mixins.py:121-150` · hàm · CC 4
+`common/views/mixins.py:121-150` · hàm · V(G) 4
 
 **Input**
 

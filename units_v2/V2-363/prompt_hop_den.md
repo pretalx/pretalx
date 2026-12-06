@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-363 `SpeakerLoginInfoForm.__init__`
-`person/interfaces/forms/auth.py:151-173` · hàm khởi tạo (`__init__`) · CC 2
+`person/interfaces/forms/auth.py:151-173` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

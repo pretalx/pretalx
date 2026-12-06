@@ -1,5 +1,5 @@
 ### V2-189 `UserEventPreferences.clear`
-`person/models/preferences.py:111-123` · phương thức · CC 3
+`person/models/preferences.py:111-123` · phương thức · V(G) 3
 
 **Input**
 

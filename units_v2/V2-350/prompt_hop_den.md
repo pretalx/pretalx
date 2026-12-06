@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-350 `SubmissionViewMixin.submission_comment_count`
-`orga/views/submission.py:169-175` · thuộc tính (`@context`, `@cached_property`) · CC 2
+`orga/views/submission.py:169-175` · thuộc tính (`@context`, `@cached_property`) · V(G) 2
 
 **Input**
 

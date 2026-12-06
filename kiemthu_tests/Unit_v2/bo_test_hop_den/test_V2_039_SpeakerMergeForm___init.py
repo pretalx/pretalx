@@ -7,57 +7,77 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
-import pytest
+from types import SimpleNamespace
 
-from pretalx.person.interfaces.forms.profile import (
-    SpeakerAvailabilityForm,
-    SpeakerMergeForm,
-    SpeakerProfileForm,
-)
+from pretalx.person.interfaces.forms import profile as profile_forms
+from pretalx.person.interfaces.forms.profile import SpeakerMergeForm
 
-from pretalx.person.interfaces.forms.widgets import BiographyWidget
 
-from tests.factories import (
-    AnswerFactory,
-    AvailabilityFactory,
-    EventFactory,
-    ProfilePictureFactory,
-    QuestionFactory,
-    SpeakerFactory,
-    UserFactory,
-)
+def _event(named_locales=(("en", "English"), ("de", "Deutsch"))):
+    return SimpleNamespace(named_locales=list(named_locales))
 
-def _event(locales=("en", "de"), availabilities=False):
-    event = EventFactory(locales=list(locales), locale="en")
-    if availabilities:
-        event.cfp.fields["availabilities"] = {"visibility": "optional"}
-        event.cfp.save()
-    return event
 
-def _avail_form(event, speaker, valid=True):
-    start = f"{event.date_from}T10:00:00"
-    end = f"{event.date_from}T12:00:00"
-    data = {"availabilities": '{"availabilities": [{"start": "%s", "end": "%s"}]}' % (start, end)}
-    form = SpeakerAvailabilityForm(data=data, event=event, speaker=speaker)
-    if valid:
-        assert form.is_valid(), form.errors
-    return form
+def _answers(mapping=None):
+    mapping = mapping or {}
+    items = [SimpleNamespace(question_id=qid, answer_string=ans) for qid, ans in mapping.items()]
+    return SimpleNamespace(
+        filter=lambda **kwargs: SimpleNamespace(select_related=lambda *args: items)
+    )
+
+
+def _speaker(
+    event,
+    *,
+    name="S",
+    biography="",
+    email="s@x.org",
+    locale="en",
+    profile_picture=None,
+    availabilities=(),
+    answers=None,
+):
+    return SimpleNamespace(
+        event=event,
+        name=name,
+        biography=biography,
+        email=email,
+        locale=locale,
+        profile_picture_id=profile_picture.pk if profile_picture else None,
+        profile_picture=profile_picture,
+        availabilities=SimpleNamespace(all=lambda: list(availabilities)),
+        answers=_answers(answers),
+    )
+
 
 def _items(form):
     return {item["field"].name: item for item in form.items}
 
-@pytest.mark.django_db
-def test_U037_BB_01():
+
+def test_V2_039_BB_01(monkeypatch):
     event = _event()
-    merged = SpeakerFactory(event=event, user=None, name="M", locale="de",
-                            biography="bio", email="m@x.org")
-    survivor = SpeakerFactory(event=event, name="S")
-    survivor.profile_picture = ProfilePictureFactory(user=survivor.user)
-    survivor.save()
-    AvailabilityFactory(person=merged, event=event)
-    q1 = QuestionFactory(event=event, target="speaker", active=True)
-    AnswerFactory(question=q1, speaker=merged, submission=None, answer="X")
+    q1 = SimpleNamespace(pk=1, question="Dietary?")
+    monkeypatch.setattr(profile_forms, "active_questions", lambda ev, target=None: [q1])
+    monkeypatch.setattr(
+        profile_forms, "cfp_field_label", lambda ev, field, default=None: default
+    )
+
+    merged = _speaker(
+        event,
+        name="M",
+        locale="de",
+        biography="bio",
+        email="m@x.org",
+        availabilities=[SimpleNamespace(pk=11)],
+        answers={q1.pk: "X"},
+    )
+    survivor = _speaker(
+        event,
+        name="S",
+        profile_picture=SimpleNamespace(pk=99),
+    )
+
     items = _items(SpeakerMergeForm(merged=merged, survivor=survivor))
+
     assert items["name"]["merged"] == "M"
     assert items["locale"]["merged"] == "Deutsch"
     assert items["biography"]["kind"] == "markdown"
@@ -69,14 +89,20 @@ def test_U037_BB_01():
     q_item = items[f"question_{q1.pk}"]
     assert (q_item["label"], q_item["merged"], q_item["survivor"]) == (q1.question, "X", "")
 
-@pytest.mark.django_db
-def test_U037_BB_02():
+
+def test_V2_039_BB_02(monkeypatch):
     event = _event()
-    merged = SpeakerFactory(event=event, user=None, name="M", locale="fr",
-                            biography="bio", email="m@x.org")
-    survivor = SpeakerFactory(event=event, name=None)
-    q2 = QuestionFactory(event=event, target="speaker", active=True)
+    q2 = SimpleNamespace(pk=2, question="Unused?")
+    monkeypatch.setattr(profile_forms, "active_questions", lambda ev, target=None: [q2])
+    monkeypatch.setattr(
+        profile_forms, "cfp_field_label", lambda ev, field, default=None: default
+    )
+
+    merged = _speaker(event, name="M", locale="fr", biography="bio", email="m@x.org")
+    survivor = _speaker(event, name=None, biography="", email="", locale="en")
+
     items = _items(SpeakerMergeForm(merged=merged, survivor=survivor))
+
     assert list(items) == ["name", "biography", "email", "locale"]
     assert items["name"]["survivor"] == ""
     assert items["locale"]["merged"] == "fr"

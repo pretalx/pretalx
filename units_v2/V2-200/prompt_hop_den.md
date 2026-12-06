@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_200_can_view_reviewer_names.py`
 
 ```markdown
-### U400 `can_view_reviewer_names`
-`submission/rules.py:121-129` · predicate · CC 2
+### V2-200 `can_view_reviewer_names`
+`submission/rules.py:121-129` · predicate · V(G) 3
 
 **Input**
 

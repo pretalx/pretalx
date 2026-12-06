@@ -1,5 +1,5 @@
-### U096 `send_draft`
-`mail/domain/send.py:53-108` · hàm · CC 11
+### V2-033 `send_draft`
+`mail/domain/send.py:53-108` · hàm · V(G) 7
 
 **Input**
 

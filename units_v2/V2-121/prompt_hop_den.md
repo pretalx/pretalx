@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-121 `ReviewAssignment.get_form`
-`orga/views/review.py:892-915` · phương thức · CC 4
+`orga/views/review.py:892-915` · phương thức · V(G) 4
 
 **Input**
 

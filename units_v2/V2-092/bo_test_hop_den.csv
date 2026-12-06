@@ -10,9 +10,9 @@ Người gắn với lịch rảnh (availability.person),P1: có diễn giả; P
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U174-BB-01,Phân hoạch,submission: P1; số diễn giả có lịch rảnh: P2; person: P2,"Talk T1 có speaker A, B; A có avail 10-12, B không có; room có availability (person=None) 08-20",merged_speaker_availabilities(schedule),result[T1.id] == [Availability 10:00-12:00]; room avail bị bỏ qua,Đúng như kết quả mong đợi,Pass
-U174-BB-02,Phân hoạch,submission: P1; số diễn giả có lịch rảnh: P3; person: P1,Talk T1 có speaker A: 10-11; B: 12-13 (rời nhau),merged_speaker_availabilities(schedule),result[T1.id] == [],Đúng như kết quả mong đợi,Pass
-U174-BB-03,Phân hoạch,submission: P2,Schedule có slot break không submission và talk T1,merged_speaker_availabilities(schedule),Slot break không có trong result,Đúng như kết quả mong đợi,Pass
-U174-BB-04,Cận biên,số diễn giả có lịch rảnh: 0 (cận biên 1-1; không thể < 0),Talk T1 có speaker không availability,merged_speaker_availabilities(schedule),result[T1.id] == [],Đúng như kết quả mong đợi,Pass
-U174-BB-05,Biên,số diễn giả có lịch rảnh: 1 (biên == 1),Speaker A có avail 10:00-12:00 và 11:00-13:00,merged_speaker_availabilities(schedule),result[T1.id] == [Availability 10:00-13:00] (union),Đúng như kết quả mong đợi,Pass
-U174-BB-06,Cận biên,số diễn giả có lịch rảnh: 2 (cận biên 1+1; giao nhau),A: 10-14; B: 12-16,"merged_speaker_availabilities(schedule) (talk có A,B)",result[T1.id] == [Availability 12:00-14:00],Đúng như kết quả mong đợi,Pass
+V2-092-BB-01,Phân hoạch,submission: P1; số diễn giả có lịch rảnh: P2; person: P2,"Talk T1 có speaker A, B; A có avail 10-12, B không có; room có availability (person=None) 08-20",merged_speaker_availabilities(schedule),result[T1.id] == [Availability 10:00-12:00]; room avail bị bỏ qua,Đúng như kết quả mong đợi,Pass
+V2-092-BB-02,Phân hoạch,submission: P1; số diễn giả có lịch rảnh: P3; person: P1,Talk T1 có speaker A: 10-11; B: 12-13 (rời nhau),merged_speaker_availabilities(schedule),result[T1.id] == [],Đúng như kết quả mong đợi,Pass
+V2-092-BB-03,Phân hoạch,submission: P2,Schedule có slot break không submission và talk T1,merged_speaker_availabilities(schedule),Slot break không có trong result,Đúng như kết quả mong đợi,Pass
+V2-092-BB-04,Cận biên,số diễn giả có lịch rảnh: 0 (cận biên 1-1; không thể < 0),Talk T1 có speaker không availability,merged_speaker_availabilities(schedule),result[T1.id] == [],Đúng như kết quả mong đợi,Pass
+V2-092-BB-05,Biên,số diễn giả có lịch rảnh: 1 (biên == 1),Speaker A có avail 10:00-12:00 và 11:00-13:00,merged_speaker_availabilities(schedule),result[T1.id] == [Availability 10:00-13:00] (union),Đúng như kết quả mong đợi,Pass
+V2-092-BB-06,Cận biên,số diễn giả có lịch rảnh: 2 (cận biên 1+1; giao nhau),A: 10-14; B: 12-16,"merged_speaker_availabilities(schedule) (talk có A,B)",result[T1.id] == [Availability 12:00-14:00],Đúng như kết quả mong đợi,Pass

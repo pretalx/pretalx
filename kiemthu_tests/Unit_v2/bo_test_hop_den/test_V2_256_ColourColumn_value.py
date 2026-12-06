@@ -74,7 +74,7 @@ def _value(answer, event=None):
 @pytest.mark.parametrize(
     "value, expected",
     [(_Track(), "Web"), ("#00ff00", "#00ff00"), (None, None)],
-    ids=["U332-BB-01", "U332-BB-02", "U332-BB-03"],
+    ids=["V2-256-BB-01", "V2-256-BB-02", "V2-256-BB-03"],
 )
 def test_colour_column_value(value, expected):
     assert ColourColumn().value(value) == expected

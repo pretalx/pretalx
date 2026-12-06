@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_030_ActionsColumn_render.py`
 
 ```markdown
-### U047 `ActionsColumn.render`
-`common/tables/columns.py:376-418` · phương thức · CC 15
+### V2-030 `ActionsColumn.render`
+`common/tables/columns.py:376-418` · phương thức · V(G) 7
 
 **Input**
 

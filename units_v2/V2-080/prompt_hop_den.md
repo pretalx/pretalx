@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_080_EventForm___init.py`
 
 ```markdown
-### U106 `EventForm.__init__`
-`event/interfaces/forms/event.py:191-248` · phương thức (khởi tạo) · CC 10
+### V2-080 `EventForm.__init__`
+`event/interfaces/forms/event.py:191-248` · phương thức (khởi tạo) · V(G) 5
 
 **Input**
 

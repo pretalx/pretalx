@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_045_CfPFlow_update_field_config.py`
 
 ```markdown
-### U129 `CfPFlow.update_field_config`
-`cfp/flow/flow.py:149-168` · phương thức · CC 8
+### V2-045 `CfPFlow.update_field_config`
+`cfp/flow/flow.py:149-168` · phương thức · V(G) 6
 
 **Input**
 

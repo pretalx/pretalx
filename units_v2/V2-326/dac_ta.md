@@ -1,5 +1,5 @@
 ### V2-326 `RecoverView.form_valid`
-`orga/views/auth.py:138-144` · phương thức · CC 2
+`orga/views/auth.py:138-144` · phương thức · V(G) 2
 
 **Input**
 

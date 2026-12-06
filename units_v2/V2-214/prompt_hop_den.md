@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-214 `RoomOrgaSerializer.update`
-`api/serializers/room.py:51-58` · phương thức · CC 2
+`api/serializers/room.py:51-58` · phương thức · V(G) 2
 
 **Input**
 

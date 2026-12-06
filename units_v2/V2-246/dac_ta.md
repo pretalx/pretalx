@@ -1,5 +1,5 @@
-### U231 `settings_keys`
-`common/log.py:96-106` · hàm · CC 4
+### V2-246 `settings_keys`
+`common/log.py:96-106` · hàm · V(G) 2
 
 **Input**
 

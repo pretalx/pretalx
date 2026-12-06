@@ -1,5 +1,5 @@
-### U046 `Command.handle` (lệnh `shell`)
-`common/management/commands/shell.py:59-141` · phương thức · CC 15
+### V2-009 `Command.handle` (lệnh `shell`)
+`common/management/commands/shell.py:59-141` · phương thức · V(G) 11
 
 **Input**
 

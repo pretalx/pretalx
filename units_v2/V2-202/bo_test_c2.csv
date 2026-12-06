@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-202-WB-01,V2-202,ScheduleFeed.get_object,test_V2_202_ScheduleFeed_get_object.py,test_c2_has_perm_branch_false,L19→L21 (Sai),START → 1 → 3 → EXIT,Pass
-V2-202-WB-02,V2-202,ScheduleFeed.get_object,test_V2_202_ScheduleFeed_get_object.py,test_c2_no_perm_branch_true,L19→L20 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-202-WB-01,V2-202,ScheduleFeed.get_object,test_V2_202_ScheduleFeed_get_object.py,test_c2_no_perm_branch_true,START → 1 → 2 → EXIT,"event = SimpleNamespace(slug='conf'); request = SimpleNamespace(event=event, user=SimpleNamespace(has_perm=MagicMock(return_val…; ScheduleFeed.get_object(SimpleNamespace(), request)",Ném ngoại lệ (pytest.raises(Http404)),L19→L20 (Đúng),Pass
+V2-202-WB-02,V2-202,ScheduleFeed.get_object,test_V2_202_ScheduleFeed_get_object.py,test_c2_has_perm_branch_false,START → 1 → 3 → EXIT,"event = SimpleNamespace(slug='conf'); request = SimpleNamespace(event=event, user=SimpleNamespace(has_perm=MagicMock(return_val…","assert ScheduleFeed.get_object(SimpleNamespace(), request) is event",L19→L21 (Sai),Pass

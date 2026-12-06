@@ -1,5 +1,5 @@
 ### V2-175 `QuestionView.post`
-`orga/views/cfp.py:464-473` · phương thức · CC 3
+`orga/views/cfp.py:464-473` · phương thức · V(G) 3
 
 **Input**
 

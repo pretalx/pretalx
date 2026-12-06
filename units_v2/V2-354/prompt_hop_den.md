@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-354 `SubmissionContent.new_speaker_form`
-`orga/views/submission.py:608-614` · thuộc tính (@context, @cached_property) · CC 2
+`orga/views/submission.py:608-614` · thuộc tính (@context, @cached_property) · V(G) 2
 
 **Input**
 

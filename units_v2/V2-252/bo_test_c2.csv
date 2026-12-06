@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-252-WB-01,V2-252,FetchModeMixin.get_queryset,test_V2_252_FetchModeMixin_get_queryset.py,test_fetch_mode_mixin_get_queryset_false_branch,L15→L17 (Sai),START → 1 → 3 → EXIT,Pass
-V2-252-WB-02,V2-252,FetchModeMixin.get_queryset,test_V2_252_FetchModeMixin_get_queryset.py,test_fetch_mode_mixin_get_queryset_true_branch,L15→L16 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-252-WB-01,V2-252,FetchModeMixin.get_queryset,test_V2_252_FetchModeMixin_get_queryset.py,test_fetch_mode_mixin_get_queryset_true_branch,START → 1 → 2 → 3 → EXIT,raised_qs = object(); qs = MagicMock(); qs.fetch_mode.return_value = raised_qs,assert _make_manager(qs).get_queryset() is raised_qs; qs.fetch_mode.assert_called_once_with(models.FETCH_RAISE),L15→L16 (Đúng),Pass
+V2-252-WB-02,V2-252,FetchModeMixin.get_queryset,test_V2_252_FetchModeMixin_get_queryset.py,test_fetch_mode_mixin_get_queryset_false_branch,START → 1 → 3 → EXIT,qs = MagicMock(),assert _make_manager(qs).get_queryset() is qs; qs.fetch_mode.assert_not_called(),L15→L17 (Sai),Pass

@@ -1,5 +1,5 @@
-### U179 `SpeakerOrgaSerializer.__init__`
-`api/serializers/speaker.py:115-124` · phương thức (khởi tạo) · CC 6
+### V2-043 `SpeakerOrgaSerializer.__init__`
+`api/serializers/speaker.py:115-124` · phương thức (khởi tạo) · V(G) 6
 
 **Input**
 

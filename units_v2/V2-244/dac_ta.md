@@ -1,5 +1,5 @@
 ### V2-244 `HtmlDateInput.format_value`
-`common/forms/widgets.py:525-528` · phương thức · CC 2
+`common/forms/widgets.py:525-528` · phương thức · V(G) 2
 
 **Input**
 

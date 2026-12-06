@@ -1,5 +1,5 @@
 ### V2-044 `CfPFlow.get_config`
-`cfp/flow/flow.py:67-80` · phương thức · CC 6
+`cfp/flow/flow.py:67-80` · phương thức · V(G) 6
 
 **Input**
 

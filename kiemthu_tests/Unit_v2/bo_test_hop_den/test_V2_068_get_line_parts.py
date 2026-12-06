@@ -32,12 +32,12 @@ def _talk(pk=1, title="Talk", speakers="Alice", locale="en", duration=30, start=
         room=SimpleNamespace(name=room),
     )
 
-@pytest.mark.parametrize('kwargs, expected', [(dict(start1=None, start2='t', end1=None, end2=None, run1='t', run2=None, fill_char='-'), ['├']), (dict(start1=None, start2=None, end1='t', end2=None, run1=None, run2='t', fill_char='-'), ['┤']), (dict(start1='t', start2='t', end1=None, end2=None, run1=None, run2=None, fill_char='-'), ['┬']), (dict(start1=None, start2=None, end1=None, end2=None, run1='t', run2=None, fill_char='-'), ['│']), (dict(start1=None, start2=None, end1=None, end2=None, run1=None, run2=None, fill_char=' '), [' '])], ids=['U101-BB-01', 'U101-BB-02', 'U101-BB-03', 'U101-BB-04', 'U101-BB-05'])
+@pytest.mark.parametrize('kwargs, expected', [(dict(start1=None, start2='t', end1=None, end2=None, run1='t', run2=None, fill_char='-'), ['├']), (dict(start1=None, start2=None, end1='t', end2=None, run1=None, run2='t', fill_char='-'), ['┤']), (dict(start1='t', start2='t', end1=None, end2=None, run1=None, run2=None, fill_char='-'), ['┬']), (dict(start1=None, start2=None, end1=None, end2=None, run1='t', run2=None, fill_char='-'), ['│']), (dict(start1=None, start2=None, end1=None, end2=None, run1=None, run2=None, fill_char=' '), [' '])], ids=['V2-068-BB-01', 'V2-068-BB-02', 'V2-068-BB-03', 'V2-068-BB-04', 'V2-068-BB-05'])
 def test_get_line_parts(kwargs, expected):
     assert get_line_parts(**kwargs) == expected
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('kwargs, expected', [(dict(start1='t', start2=None, end1=None, end2=None, run1=None, run2=None, fill_char='-'), ['┐']), (dict(start1='t', start2='t', end1='t', end2='t', run1=None, run2=None, fill_char='-'), ['┼']), (dict(start1=None, start2=None, end1='t', end2='t', run1=None, run2=None, fill_char='-'), ['┴']), (dict(start1='t', start2='t', end1=None, end2='t', run1=None, run2=None, fill_char='-'), ['┼'])], ids=['U101-BB-06', 'U101-BB-07', 'U101-BB-08', 'U101-BB-09'])
+@pytest.mark.parametrize('kwargs, expected', [(dict(start1='t', start2=None, end1=None, end2=None, run1=None, run2=None, fill_char='-'), ['┐']), (dict(start1='t', start2='t', end1='t', end2='t', run1=None, run2=None, fill_char='-'), ['┼']), (dict(start1=None, start2=None, end1='t', end2='t', run1=None, run2=None, fill_char='-'), ['┴']), (dict(start1='t', start2='t', end1=None, end2='t', run1=None, run2=None, fill_char='-'), ['┼'])], ids=['V2-068-BB-06', 'V2-068-BB-07', 'V2-068-BB-08', 'V2-068-BB-09'])
 def test_get_line_parts_bva(kwargs, expected):
     assert get_line_parts(**kwargs) == expected

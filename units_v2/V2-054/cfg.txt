@@ -1,19 +1,20 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 19, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 16, E = 22, V(G) = 8)
 
 START → 1
-1   L30–39: try: … if settings.SESSION_COOKIE_NAME in request.C…   đúng → 3   sai → 4
-2   L34–35: except AttributeError: … pass   → 13
-3   L40–41: response.delete_cookie(settings.SESSION_COOK… … return response   → EXIT
-4   L42: if accessed:   đúng → 5   sai → 6
-5   L43: patch_vary_headers(response, ("Cookie",))   → 6
-6   L44: if modified or settings.SESSION_SAVE_EVERY_REQUEST:   sai → 13   đúng → 7
-7   L45–47: max_age = None … if not request.session.get_expire_at_browser…   đúng → 8   sai → 9
-8   L48–50: max_age = request.session.get_expiry_age() … expires = http_date(expires_time)   → 9
-9   L53: if response.status_code != 500:   đúng → 10   sai → 13
-10  L54–55: try: … request.session.save()   → 12
-11  L56–57: except UpdateError: … request.session.create()   → 12
-12  L58: response.set_cookie(   → 13
-13  L69: return response   → EXIT
+1   L30–31: try: … accessed = request.session.accessed   nhánh → 2   ngoại lệ → 3
+2   L32–39: modified = request.session.modified … if settings.SESSION_COOKIE_NAME in request.C…   đúng → 4   sai → 5
+3   L34–35: except AttributeError: … pass   → 14
+4   L40–41: response.delete_cookie(settings.SESSION_COOK… … return response   → EXIT
+5   L42: if accessed:   đúng → 6   sai → 7
+6   L43: patch_vary_headers(response, ("Cookie",))   → 7
+7   L44: if modified or settings.SESSION_SAVE_EVERY_REQUEST:   sai → 14   đúng → 8
+8   L45–47: max_age = None … if not request.session.get_expire_at_browser…   sai → 10   đúng → 9
+9   L48–50: max_age = request.session.get_expiry_age() … expires = http_date(expires_time)   → 10
+10  L53: if response.status_code != 500:   đúng → 11   sai → 14
+11  L54–55: try: … request.session.save()   ngoại lệ → 12   nhánh → 13
+12  L56–57: except UpdateError: … request.session.create()   → 13
+13  L58: response.set_cookie(   → 14
+14  L69: return response   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L39→L40 (Đúng)

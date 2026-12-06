@@ -9,45 +9,61 @@ kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên t�
 """
 
 import datetime as dt
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 import pytest
 from django.utils import timezone
 from freezegun import freeze_time
+
 from pretalx.common.management.commands.create_test_event import Command
 from pretalx.submission.models import SubmissionType
-from tests.factories import EventFactory, SubmissionFactory, SubmissionTypeFactory
 
 # === PHẦN 1: PHÂN HOẠCH LỚP TƯƠNG ĐƯƠNG YẾU (WEAK ECT) ===
 
-def _setup_cfp_cmd(mocker, deadline, random_ints, with_workshop=True):
-    event = EventFactory()
-    event.cfp.deadline = deadline
-    event.cfp.save()
-    if not event.submission_types.filter(name__iexact="talk").exists():
-        SubmissionTypeFactory(event=event, name="Talk")
+
+def _setup_cfp_cmd(monkeypatch, deadline, random_ints, with_workshop=True):
+    types = {"talk": SimpleNamespace(name="Talk")}
     if with_workshop:
-        SubmissionTypeFactory(event=event, name="Workshop")
+        types["workshop"] = SimpleNamespace(name="Workshop")
+
+    def _get_type(*, name__iexact):
+        key = name__iexact.lower()
+        if key not in types:
+            raise SubmissionType.DoesNotExist()
+        return types[key]
+
+    event = SimpleNamespace(
+        cfp=SimpleNamespace(deadline=deadline),
+        submission_types=SimpleNamespace(get=_get_type),
+    )
     cmd = Command()
     cmd.event = event
-    cmd.fake = mocker.MagicMock()
+    cmd.fake = MagicMock()
     cmd.fake.random_int.side_effect = random_ints
-    cmd.fake.date_time_between_dates.side_effect = lambda datetime_start, datetime_end: datetime_start
-    mock_speaker = mocker.patch.object(cmd, "build_speaker", side_effect=lambda: mocker.MagicMock())
+    cmd.fake.date_time_between_dates.side_effect = (
+        lambda datetime_start, datetime_end: datetime_start
+    )
+
+    mock_speaker = MagicMock(side_effect=lambda: MagicMock())
+    monkeypatch.setattr(cmd, "build_speaker", mock_speaker)
+
     sub_times = []
-    shared_sub = mocker.MagicMock()
+    shared_sub = MagicMock()
 
     def _fake_sub(speaker, sub_type, sub_time):
         sub_times.append((str(sub_type.name), sub_time))
         return shared_sub
 
-    mock_sub = mocker.patch.object(cmd, "build_submission", side_effect=_fake_sub)
+    mock_sub = MagicMock(side_effect=_fake_sub)
+    monkeypatch.setattr(cmd, "build_submission", mock_sub)
     cmd.shared_sub = shared_sub
     return cmd, mock_speaker, mock_sub, sub_times
 
-@pytest.mark.django_db
+
 @freeze_time("2025-05-01 12:00:00")
-def test_U088_BB_01(mocker):
+def test_V2_247_BB_01(monkeypatch):
     deadline = timezone.now() - dt.timedelta(days=10)
-    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(mocker, deadline, [52, 16, 40, 10])
+    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(monkeypatch, deadline, [52, 16, 40, 10])
     cmd.build_cfp_stage()
     assert mock_sp.call_count == 40
     assert mock_sub.call_count == 68
@@ -60,33 +76,34 @@ def test_U088_BB_01(mocker):
     assert sum(1 for t in times if deadline - dt.timedelta(days=1) <= t <= deadline) == 56
     assert cmd.shared_sub.speakers.add.call_count == 10
 
-@pytest.mark.django_db
+
 @freeze_time("2025-05-01 12:00:00")
-def test_U088_BB_02(mocker):
+def test_V2_247_BB_02(monkeypatch):
     now_dt = timezone.now()
-    cmd, _, _, sub_times = _setup_cfp_cmd(mocker, now_dt + dt.timedelta(days=5), [52, 16, 40, 10])
+    cmd, _, _, sub_times = _setup_cfp_cmd(monkeypatch, now_dt + dt.timedelta(days=5), [52, 16, 40, 10])
     cmd.build_cfp_stage()
     assert all(now_dt - dt.timedelta(days=20) <= t <= now_dt for _, t in sub_times)
 
-@pytest.mark.django_db
+
 # NGHI LỖI: không xử lý cfp không có deadline
-def test_U088_BB_03(mocker):
-    cmd, _, _, _ = _setup_cfp_cmd(mocker, None, [40, 13, 29, 5])
+def test_V2_247_BB_03(monkeypatch):
+    cmd, _, _, _ = _setup_cfp_cmd(monkeypatch, None, [40, 13, 29, 5])
     cmd.build_cfp_stage()
 
-@pytest.mark.django_db
-def test_U088_BB_04(mocker):
-    cmd, _, _, _ = _setup_cfp_cmd(mocker, timezone.now(), [40, 13, 29, 5], with_workshop=False)
+
+def test_V2_247_BB_04(monkeypatch):
+    cmd, _, _, _ = _setup_cfp_cmd(monkeypatch, timezone.now(), [40, 13, 29, 5], with_workshop=False)
     with pytest.raises(SubmissionType.DoesNotExist):
         cmd.build_cfp_stage()
 
+
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.django_db
+
 @freeze_time("2025-05-01 12:00:00")
-def test_U088_BB_05(mocker):
+def test_V2_247_BB_05(monkeypatch):
     deadline = timezone.now() - dt.timedelta(days=10)
-    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(mocker, deadline, [40, 13, 29, 5])
+    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(monkeypatch, deadline, [40, 13, 29, 5])
     cmd.build_cfp_stage()
     assert mock_sp.call_count == 29
     assert mock_sub.call_count == 53
@@ -97,11 +114,11 @@ def test_U088_BB_05(mocker):
     assert sum(1 for t in times if deadline - dt.timedelta(days=1) <= t <= deadline) == 44
     assert cmd.shared_sub.speakers.add.call_count == 5
 
-@pytest.mark.django_db
+
 @freeze_time("2025-05-01 12:00:00")
-def test_U088_BB_06(mocker):
+def test_V2_247_BB_06(monkeypatch):
     deadline = timezone.now() - dt.timedelta(days=10)
-    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(mocker, deadline, [65, 20, 77, 15])
+    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(monkeypatch, deadline, [65, 20, 77, 15])
     cmd.build_cfp_stage()
     assert mock_sp.call_count == 77
     assert mock_sub.call_count == 85
@@ -112,26 +129,26 @@ def test_U088_BB_06(mocker):
     assert sum(1 for t in times if deadline - dt.timedelta(days=1) <= t <= deadline) == 69
     assert cmd.shared_sub.speakers.add.call_count == 15
 
-@pytest.mark.django_db
+
 @freeze_time("2025-05-01 12:00:00")
-def test_U088_BB_07(mocker):
-    cmd, mock_sp, mock_sub, _ = _setup_cfp_cmd(mocker, timezone.now(), [40, 13, 48, 5])
+def test_V2_247_BB_07(monkeypatch):
+    cmd, mock_sp, mock_sub, _ = _setup_cfp_cmd(monkeypatch, timezone.now(), [40, 13, 48, 5])
     cmd.build_cfp_stage()
     assert mock_sp.call_count == 48
     assert mock_sub.call_count == 53
 
-@pytest.mark.django_db
-@pytest.mark.parametrize('delta_seconds, expected_max_offset', [(0, 0), (-1, -1), (1, 0)], ids=['U088-BB-08', 'U088-BB-09', 'U088-BB-10'])
+
+@pytest.mark.parametrize("delta_seconds, expected_max_offset", [(0, 0), (-1, -1), (1, 0)], ids=["V2-247-BB-08", "V2-247-BB-09", "V2-247-BB-10"])
 @freeze_time("2025-05-01 12:00:00")
-def test_build_cfp_stage_deadline_boundaries(mocker, delta_seconds, expected_max_offset):
+def test_build_cfp_stage_deadline_boundaries(monkeypatch, delta_seconds, expected_max_offset):
     now_dt = timezone.now()
     deadline = now_dt + dt.timedelta(seconds=delta_seconds)
     expected_max = now_dt + dt.timedelta(seconds=expected_max_offset)
-    cmd, _, _, sub_times = _setup_cfp_cmd(mocker, deadline, [40, 13, 29, 5])
+    cmd, _, _, sub_times = _setup_cfp_cmd(monkeypatch, deadline, [40, 13, 29, 5])
     cmd.build_cfp_stage()
     assert all(expected_max - dt.timedelta(days=20) <= t <= expected_max for _, t in sub_times)
 
-@pytest.mark.django_db
+
 @pytest.mark.parametrize(
     "talk, workshop, speaker, extra",
     [
@@ -148,23 +165,23 @@ def test_build_cfp_stage_deadline_boundaries(mocker, delta_seconds, expected_max
         (52, 16, 40, 14),
     ],
     ids=[
-        "U088-BB-11",
-        "U088-BB-12",
-        "U088-BB-13",
-        "U088-BB-14",
-        "U088-BB-15",
-        "U088-BB-16",
-        "U088-BB-17",
-        "U088-BB-18",
-        "U088-BB-19",
-        "U088-BB-20",
-        "U088-BB-21",
+        "V2-247-BB-11",
+        "V2-247-BB-12",
+        "V2-247-BB-13",
+        "V2-247-BB-14",
+        "V2-247-BB-15",
+        "V2-247-BB-16",
+        "V2-247-BB-17",
+        "V2-247-BB-18",
+        "V2-247-BB-19",
+        "V2-247-BB-20",
+        "V2-247-BB-21",
     ],
 )
 @freeze_time("2025-05-01 12:00:00")
-def test_build_cfp_stage_near_boundaries(mocker, talk, workshop, speaker, extra):
+def test_build_cfp_stage_near_boundaries(monkeypatch, talk, workshop, speaker, extra):
     deadline = timezone.now() - dt.timedelta(days=10)
-    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(mocker, deadline, [talk, workshop, speaker, extra])
+    cmd, mock_sp, mock_sub, sub_times = _setup_cfp_cmd(monkeypatch, deadline, [talk, workshop, speaker, extra])
     cmd.build_cfp_stage()
     assert mock_sp.call_count == speaker
     assert mock_sub.call_count == talk + workshop

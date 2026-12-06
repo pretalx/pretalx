@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-040 `User.get_events_with_any_permission`
-`person/models/user.py:289-311` · phương thức · CC 7
+`person/models/user.py:289-311` · phương thức · V(G) 7
 
 **Input**
 

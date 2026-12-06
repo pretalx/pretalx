@@ -1,5 +1,5 @@
 ### V2-099 `has_reviewer_access`
-`submission/rules.py:156-175` · hàm (`@rules.predicate`) · CC 5
+`submission/rules.py:156-175` · hàm (`@rules.predicate`) · V(G) 5
 
 **Input**
 

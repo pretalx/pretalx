@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-157 `TemplateColumn.__init__`
-`common/tables/columns.py:166-172` · hàm khởi tạo (`__init__`) · CC 3
+`common/tables/columns.py:166-172` · hàm khởi tạo (`__init__`) · V(G) 3
 
 **Input**
 

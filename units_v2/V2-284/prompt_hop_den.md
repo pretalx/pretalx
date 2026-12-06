@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-284 `AsyncFileDownloadMixin.start_async_download`
-`common/views/mixins.py:568-582` · phương thức · CC 2
+`common/views/mixins.py:568-582` · phương thức · V(G) 2
 
 **Input**
 

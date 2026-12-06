@@ -1,5 +1,5 @@
 ### V2-317 `SubmissionValuesMixin.column_prefetches`
-`orga/tables/submission.py:116-129` · phương thức · CC 2
+`orga/tables/submission.py:116-129` · phương thức · V(G) 2
 
 **Input**
 

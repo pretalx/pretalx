@@ -67,39 +67,39 @@ A2 = {"start": "2024-01-02T10:00", "end": "2024-01-02T12:00"}
 
 A3 = {"start": "2024-01-03T10:00", "end": "2024-01-03T12:00"}
 
-def test_U325_BB_01():
+def test_V2_237_BB_01():
     field = _css()
     assert field.clean([None, ""]) is None
     assert field._needs_validation_tail is True
     field.validate(None)
 
-def test_U325_BB_02():
+def test_V2_237_BB_02():
     with pytest.raises(ValidationError, match="This field is required."):
         _css(required=True).clean([None, ""])
 
-def test_U325_BB_03():
+def test_V2_237_BB_03():
     upload = SimpleUploadedFile("a.css", b"body{color:red}")
     assert _css().clean([upload, ""]) is upload
 
-def test_U325_BB_04():
+def test_V2_237_BB_04():
     result = _css().clean([None, "body{color:blue}"])
     assert isinstance(result, ContentFile)
     assert result.name == "custom.css"
     result.seek(0)
     assert result.read() == b"body{color:blue}"
 
-def test_U325_BB_05():
+def test_V2_237_BB_05():
     assert _css(current="body{color:red}").clean([None, "body{color:red}\r\n"]) is None
 
-def test_U325_BB_06():
+def test_V2_237_BB_06():
     assert _css().clean([False, ""]) is False
 
-def test_U325_BB_07():
+def test_V2_237_BB_07():
     # SAI_BANG_A: 'body{' hợp lệ với cssutils, dùng 'body{color:}' để gây lỗi parser
     with pytest.raises(ValidationError) as exc:
         _css().clean([None, "body{color:}"])
     assert _messages(exc)[0].startswith("Property: No property value found")
 
-def test_U325_BB_08():
+def test_V2_237_BB_08():
     with pytest.raises(ValidationError, match="Enter a list of values."):
         _css().clean("abc")

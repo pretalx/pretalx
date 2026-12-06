@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-242 `ReadOnlyFlag.clean`
-`common/forms/mixins.py:35-38` · phương thức · CC 2
+`common/forms/mixins.py:35-38` · phương thức · V(G) 2
 
 **Input**
 

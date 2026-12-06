@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-139 `FormFlowStep.get_files`
-`cfp/flow/base.py:241-260` · phương thức · CC 3
+`cfp/flow/base.py:241-260` · phương thức · V(G) 3
 
 **Input**
 

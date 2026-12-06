@@ -1,5 +1,5 @@
 ### V2-217 `ActivityLogMixin.log`
-`api/views/mixins.py:130-142` · phương thức · CC 2
+`api/views/mixins.py:130-142` · phương thức · V(G) 2
 
 **Input**
 

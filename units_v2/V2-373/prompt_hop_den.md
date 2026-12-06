@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_373_get_full_notifications.py`
 
 ```markdown
-### U302 `get_full_notifications`
-`schedule/domain/notifications.py:37-48` · hàm · CC 3
+### V2-373 `get_full_notifications`
+`schedule/domain/notifications.py:37-48` · hàm · V(G) 2
 
 **Input**
 

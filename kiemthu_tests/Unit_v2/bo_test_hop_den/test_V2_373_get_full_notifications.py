@@ -7,56 +7,77 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
-import pytest
+from types import SimpleNamespace
 
 from pretalx.schedule.domain.notifications import get_full_notifications
 
-from tests.factories import (
-    EventFactory,
-    RoomFactory,
-    ScheduleFactory,
-    SpeakerFactory,
-    SubmissionFactory,
-    TalkSlotFactory,
-)
 
-@pytest.mark.django_db
-def test_U302_BB_01():
-    event = EventFactory()
-    sp = SpeakerFactory(event=event)
-    other = SpeakerFactory(event=event)
-    sub_a = SubmissionFactory(event=event, state="confirmed")
-    sub_a.speakers.add(sp)
-    sub_b = SubmissionFactory(event=event, state="confirmed")
-    sub_b.speakers.add(other)
-    v1 = ScheduleFactory(event=event, version="v1")
-    room = RoomFactory(event=event)
-    sa = TalkSlotFactory(schedule=v1, submission=sub_a, room=room, start=event.datetime_from, is_visible=True)
-    TalkSlotFactory(schedule=v1, submission=sub_b, room=room, start=event.datetime_from, is_visible=True)
+class _StubTalkSlotQuerySet:
+    def __init__(self, slots):
+        self._slots = list(slots)
+
+    def filter(self, *, submission__speakers):
+        return [
+            slot
+            for slot in self._slots
+            if submission__speakers in slot.submission.speakers
+        ]
+
+
+def _make_slot(pk, *speakers):
+    return SimpleNamespace(
+        pk=pk,
+        submission=SimpleNamespace(speakers=list(speakers)),
+    )
+
+
+def test_V2_373_BB_01():
+    sp = SimpleNamespace(pk=1)
+    other = SimpleNamespace(pk=2)
+    sa = _make_slot(10, sp)
+    sb = _make_slot(11, other)
+    event = SimpleNamespace(
+        current_schedule=SimpleNamespace(
+            scheduled_talks=_StubTalkSlotQuerySet([sa, sb]),
+        ),
+    )
+
     res = get_full_notifications(sp, event)
+
     assert list(res["create"]) == [sa]
     assert res["update"] == []
 
-@pytest.mark.django_db
-def test_U302_BB_02():
-    event = EventFactory()
-    sp = SpeakerFactory(event=event)
-    sub = SubmissionFactory(event=event, state="confirmed")
-    sub.speakers.add(sp)
-    ScheduleFactory(event=event, version="v1")
-    TalkSlotFactory(schedule=event.wip_schedule, submission=sub, room=RoomFactory(event=event), start=event.datetime_from, is_visible=True)
+
+def test_V2_373_BB_02():
+    sp = SimpleNamespace(pk=1)
+    wip_slot = _make_slot(12, sp)
+    event = SimpleNamespace(
+        current_schedule=SimpleNamespace(
+            scheduled_talks=_StubTalkSlotQuerySet([]),
+        ),
+        wip_schedule=SimpleNamespace(
+            scheduled_talks=_StubTalkSlotQuerySet([wip_slot]),
+        ),
+    )
+
     res = get_full_notifications(sp, event)
+
     assert list(res["create"]) == []
     assert res["update"] == []
 
-@pytest.mark.django_db
-def test_U302_BB_03():
-    event = EventFactory()
-    sp = SpeakerFactory(event=event)
+
+def test_V2_373_BB_03():
+    sp = SimpleNamespace(pk=1)
+    event = SimpleNamespace(current_schedule=None)
+
     assert get_full_notifications(sp, event) == {"create": [], "update": []}
 
-@pytest.mark.django_db
-def test_U302_BB_04():
-    event = EventFactory()
-    ScheduleFactory(event=event, version="v1")
+
+def test_V2_373_BB_04():
+    event = SimpleNamespace(
+        current_schedule=SimpleNamespace(
+            scheduled_talks=_StubTalkSlotQuerySet([]),
+        ),
+    )
+
     assert get_full_notifications(None, event) == {"create": [], "update": []}

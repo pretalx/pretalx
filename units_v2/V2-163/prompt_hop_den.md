@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_163_error_view.py`
 
 ```markdown
-### U276 `error_view`
-`common/views/errors.py:106-123` · hàm · CC 3
+### V2-163 `error_view`
+`common/views/errors.py:106-123` · hàm · V(G) 3
 
 **Input**
 

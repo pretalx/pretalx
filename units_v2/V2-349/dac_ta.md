@@ -1,5 +1,5 @@
 ### V2-349 `SpeakerPasswordReset.get_object`
-`orga/views/speaker.py:243-247` · phương thức · CC 2
+`orga/views/speaker.py:243-247` · phương thức · V(G) 2
 
 **Input**
 

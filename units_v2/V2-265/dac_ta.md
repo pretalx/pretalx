@@ -1,5 +1,5 @@
-### U138 `PretalxTable.as_values`
-`common/tables/table.py:249-258` · phương thức (generator) · CC 8
+### V2-265 `PretalxTable.as_values`
+`common/tables/table.py:249-258` · phương thức (generator) · V(G) 2
 
 **Input**
 

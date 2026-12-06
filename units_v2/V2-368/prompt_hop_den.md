@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-368 `SpeakerProfile.get_display_name`
-`person/models/profile.py:167-171` · phương thức · CC 2
+`person/models/profile.py:167-171` · phương thức · V(G) 2
 
 **Input**
 

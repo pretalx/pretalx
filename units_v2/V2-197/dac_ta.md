@@ -1,5 +1,5 @@
 ### V2-197 `CfP.copy_data_from`
-`submission/models/cfp.py:145-161` · phương thức · CC 3
+`submission/models/cfp.py:145-161` · phương thức · V(G) 3
 
 **Input**
 

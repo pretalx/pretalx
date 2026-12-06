@@ -1,5 +1,5 @@
-### U182 `RequestRequire.get_help_text`
-`cfp/forms.py:160-181` · phương thức tĩnh · CC 6
+### V2-226 `RequestRequire.get_help_text`
+`cfp/forms.py:160-181` · phương thức tĩnh · V(G) 2
 
 **Input**
 

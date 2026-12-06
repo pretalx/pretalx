@@ -1,5 +1,5 @@
-### U325 `CssField.clean`
-`common/forms/fields.py:214-220` · phương thức · CC 2
+### V2-237 `CssField.clean`
+`common/forms/fields.py:214-220` · phương thức · V(G) 2
 
 **Input**
 

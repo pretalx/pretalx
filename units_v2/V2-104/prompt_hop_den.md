@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-104 `check_celery`
-`common/checks.py:30-64` · hàm · CC 4
+`common/checks.py:30-64` · hàm · V(G) 4
 
 **Input**
 

@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 16, E = 19, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 19, V(G) = 6)
 
 START → 1
 1   L55–56: administrators = User.objects.filter(is_admi… … if not administrators:   đúng → 2   sai → 3
@@ -10,11 +10,10 @@ START → 1
 7   L71: case "over":   khớp → 8   không khớp → 9
 8   L72: event_start = now() - dt.timedelta(days=10)   → 10
 9   L73–74: case _: # end_stage == 'schedule' … event_start = now() - dt.timedelta(days=1)   → 10
-10  L75–80: self.bs = self.fake.bs() … with scopes_disabled():
-12  L104: event.save()   → 13
-13  L106: for _ in range(self.fake.random_int(min=2, max=5)):   lặp → 14   thoát vòng lặp → 15
-14  L107: Track.objects.create(   → 13
-15  L112–132: state = "open" if end_stage == "cfp" else "c… … return event   → EXIT
+10  L75–104: self.bs = self.fake.bs() … event.save()   → 11
+11  L106: for _ in range(self.fake.random_int(min=2, max=5)):   lặp → 12   thoát vòng lặp → 13
+12  L107: Track.objects.create(   → 11
+13  L112–132: state = "open" if end_stage == "cfp" else "c… … return event   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L56→L57 (Đúng)

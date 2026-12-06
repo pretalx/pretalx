@@ -1,5 +1,5 @@
 ### V2-193 `search_speakers`
-`submission/domain/queries/submission.py:81-88` · hàm · CC 3
+`submission/domain/queries/submission.py:81-88` · hàm · V(G) 3
 
 **Input**
 

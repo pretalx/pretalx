@@ -1,5 +1,5 @@
-### U080 `User.get_permissions_for_event`
-`person/models/user.py:334-371` · phương thức · CC 12
+### V2-066 `User.get_permissions_for_event`
+`person/models/user.py:334-371` · phương thức · V(G) 6
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-375 `Room.clean`
-`schedule/models/room.py:122-125` · phương thức · CC 2
+`schedule/models/room.py:122-125` · phương thức · V(G) 2
 
 **Input**
 

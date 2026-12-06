@@ -2,20 +2,25 @@
 
 - Source File: `src/pretalx/event/validators/event.py` (dòng 114–146)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_114_custom_domain_points_to_site.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 11`, `E = 13`, `V(G) = 4`, `C2 = 6/6 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 12`, `E = 16`, `V(G) = 6`, `C2 = 6/6 (100.0%)`)
+- Số ca kiểm thử thực tế: **5 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | V2-114-WB-01 | `START → 1 → 3 → 4 → 6 → 8 → EXIT` | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) |
-| P2 | V2-114-WB-02 | `START → 1 → 2 → 1 → 3 → 4 → 5 → EXIT` | L121→L122 (Đúng); L121→L123 (Sai); L124→L125 (Đúng) |
-| P3 | V2-114-WB-03 | `START → 1 → 3 → 4 → 6 → 7 → EXIT` | L121→L123 (Sai); L124→L126 (Sai); L126→L127 (Đúng) |
+| P1 | V2-114-WB-01 | `START → 1 → 2 → EXIT ; START → 1 → 3 → 4 → EXIT` | L121→L122 (Đúng); L121→L123 (Sai); L124→L125 (Đúng) |
+| P2 | V2-114-WB-02 | `START → 1 → 3 → 5 → 6 → 7 → EXIT` | L121→L123 (Sai); L124→L126 (Sai); L126→L127 (Đúng) |
+| P3 | V2-114-WB-03 | `START → 1 → 3 → 5 → 8 → 10 → EXIT` | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) |
+| P4 | V2-114-WB-04 | `START → 1 → 3 → 5 → 8 → 10 → EXIT` | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) |
+| P5 | V2-114-WB-05 | `START → 1 → 3 → 5 → 8 → 10 → EXIT` | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-114-WB-01 | P1 | `test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution0-site_resolution0-True]` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_114_custom_domain_points_to_site.py` | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) | Pass |
-| V2-114-WB-02 | P2 | `test_custom_domain_points_to_site_short_circuits` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_114_custom_domain_points_to_site.py` | L121→L122 (Đúng); L121→L123 (Sai); L124→L125 (Đúng) | Pass |
-| V2-114-WB-03 | P3 | `test_custom_domain_points_to_site_handles_unresolvable_custom_host` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_114_custom_domain_points_to_site.py` | L121→L123 (Sai); L124→L126 (Sai); L126→L127 (Đúng) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-114-WB-01 | P1 | `test_custom_domain_points_to_site_short_circuits` | settings.SITE_HOST = '' | assert event_validators.custom_domain_points_to_site('') is True; assert event_validators.custom_domain_points_to_site(None) is True; assert event_validators.custom_domain_points_to_site('https://custom.example.com') is… | L121→L122 (Đúng); L121→L123 (Sai); L124→L125 (Đúng) | Pass |
+| V2-114-WB-02 | P2 | `test_custom_domain_points_to_site_handles_unresolvable_custom_host` | settings.SITE_HOST = 'pretalx.example.com' | assert event_validators.custom_domain_points_to_site('https://custom.example.com:8443') is True | L121→L123 (Sai); L124→L126 (Sai); L126→L127 (Đúng) | Pass |
+| V2-114-WB-03 | P3 | `test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution0-site_resolution0-True]` | Tham số (custom_resolution, site_resolution, expected) = (('site.example.com', {'1.1.1.1'}), ('site.example.com', {'2.2.2.2'}), True); settings.SITE_HOST = 'pretalx.example.com' | assert event_validators.custom_domain_points_to_site('https://custom.example.com', custom_resolution=custom_r… | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) | Pass |
+| V2-114-WB-04 | P4 | `test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution1-site_resolution1-True]` | Tham số (custom_resolution, site_resolution, expected) = (('a.example.com', {'1.1.1.1', '2.2.2.2'}), ('b.example.com', {'2.2.2.2'}), True); settings.SITE_HOST = 'pretalx.example.com' | assert event_validators.custom_domain_points_to_site('https://custom.example.com', custom_resolution=custom_r… | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) | Pass |
+| V2-114-WB-05 | P5 | `test_custom_domain_points_to_site_compares_canonical_and_ips[custom_resolution2-site_resolution2-False]` | Tham số (custom_resolution, site_resolution, expected) = (('a.example.com', {'1.1.1.1'}), ('b.example.com', {'2.2.2.2'}), False); settings.SITE_HOST = 'pretalx.example.com' | assert event_validators.custom_domain_points_to_site('https://custom.example.com', custom_resolution=custom_r… | L121→L123 (Sai); L124→L126 (Sai); L126→L134 (Sai) | Pass |

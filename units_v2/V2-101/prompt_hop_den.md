@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_101_AnswerSerializer_validate.py`
 
 ```markdown
-### U112 `AnswerSerializer.validate`
-`api/serializers/question.py:274-297` · phương thức (validator) · CC 9
+### V2-101 `AnswerSerializer.validate`
+`api/serializers/question.py:274-297` · phương thức (validator) · V(G) 4
 
 **Input**
 

@@ -1,5 +1,5 @@
 ### V2-371 `User.delete_files`
-`person/models/user.py:262-265` · phương thức · CC 2
+`person/models/user.py:262-265` · phương thức · V(G) 2
 
 **Input**
 

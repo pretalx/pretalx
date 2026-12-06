@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 21, V(G) = 7)
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 22, V(G) = 8)
 
 START → 1
 1   L57: if not request.auth.has_any_write_permission():   đúng → 2   sai → 3
@@ -12,7 +12,7 @@ START → 1
 9   L68: if not any(file_obj.name.lower().endswith(ext) for ext in allowed_extensions):   đúng → 10   sai → 11
 10  L69: raise ValidationError(   → EXIT
 11  L73: if content_type in IMAGE_UPLOAD_TYPES:   đúng → 12   sai → 14
-12  L74–75: try: … validate_image(file_obj)   → 14
+12  L74–75: try: … validate_image(file_obj)   ngoại lệ → 13   nhánh → 14
 13  L76–77: except DjangoValidationError as e: … raise ValidationError(e.message) from None   → EXIT
 14  L79–88: cf = CachedFile.objects.create( … return Response({"id": f"file:{cf.pk}"}, sta…   → EXIT
 

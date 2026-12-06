@@ -1,5 +1,5 @@
-### U165 `custom_domain_points_to_site`
-`event/validators/event.py:114-146` · hàm · CC 7
+### V2-114 `custom_domain_points_to_site`
+`event/validators/event.py:114-146` · hàm · V(G) 4
 
 **Input**
 

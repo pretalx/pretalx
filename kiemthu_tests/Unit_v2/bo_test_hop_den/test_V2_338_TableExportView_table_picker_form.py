@@ -85,10 +85,10 @@ def _html_get(event, mocker, params=None):
     response = make_view(HtmlExportDownloadView, request).get(request, event.slug)
     return response, handle
 
-def test_U374_BB_01():
+def test_V2_338_BB_01():
     assert _picker(_table("SubmissionTable"), [("SubmissionTable", "Sessions")]) is None
 
-@pytest.mark.parametrize('choices', [[('SubmissionTable', 'Sessions'), ('SpeakerTable', 'Speakers')]], ids=['U374-BB-02'])
+@pytest.mark.parametrize('choices', [[('SubmissionTable', 'Sessions'), ('SpeakerTable', 'Speakers')]], ids=['V2-338-BB-02'])
 def test_table_picker_form(choices):
     form = _picker(None, choices)
     assert isinstance(form, TablePickerForm)
@@ -96,7 +96,7 @@ def test_table_picker_form(choices):
 
 # === PHẦN 2: BIÊN MẠNH & CẬN BIÊN (ROBUST BVA - OFAT) ===
 
-@pytest.mark.parametrize('choices', [[], [('SubmissionTable', 'Sessions')]], ids=['U374-BB-03', 'U374-BB-04'])
+@pytest.mark.parametrize('choices', [[], [('SubmissionTable', 'Sessions')]], ids=['V2-338-BB-03', 'V2-338-BB-04'])
 def test_table_picker_form_bva(choices):
     form = _picker(None, choices)
     assert isinstance(form, TablePickerForm)

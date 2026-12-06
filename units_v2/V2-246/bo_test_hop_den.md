@@ -29,9 +29,9 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U231-BB-01` | Phân hoạch | số biểu mẫu: P2; json_fields: P2; hierarkey_fields: P2; Meta: P1 | FormA.Meta.json_fields={'a':'p'}, FormA.Meta.hierarkey_fields=('b',) | settings_keys(FormA) | Trả về ['p.a','settings.b'] (json trước hierarkey) | Đúng như kết quả mong đợi | **Pass** |
-| `U231-BB-02` | Phân hoạch | số biểu mẫu: P2; json_fields: P1; hierarkey_fields: P1; Meta: P1 | FormA.Meta không khai báo json_fields/hierarkey_fields | settings_keys(FormA) | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
-| `U231-BB-03` | Phân hoạch | Meta: P2 | class không có Meta | settings_keys(object) | Ném AttributeError | Đúng như kết quả mong đợi | **Pass** |
-| `U231-BB-04` | Biên | số biểu mẫu: P1 (0 biểu mẫu, min, không thể < 0) | - | settings_keys() | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
-| `U231-BB-05` | Biên | số biểu mẫu: P2 (1 biểu mẫu, biên >= 1) | FormA.Meta.json_fields={'heading_font':'display_settings'} | settings_keys(FormA) | Trả về ['display_settings.heading_font'] | Đúng như kết quả mong đợi | **Pass** |
-| `U231-BB-06` | Cận biên | số biểu mẫu: P2 (2 biểu mẫu, cận biên trên) | FormA json {'a':'p'} + hierarkey ('b',); FormB hierarkey ('c',) | settings_keys(FormA, FormB) | Trả về ['p.a','settings.b','settings.c'] (json trước hierarkey, theo thứ tự form) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-246-BB-01` | Phân hoạch | số biểu mẫu: P2; json_fields: P2; hierarkey_fields: P2; Meta: P1 | FormA.Meta.json_fields={'a':'p'}, FormA.Meta.hierarkey_fields=('b',) | settings_keys(FormA) | Trả về ['p.a','settings.b'] (json trước hierarkey) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-246-BB-02` | Phân hoạch | số biểu mẫu: P2; json_fields: P1; hierarkey_fields: P1; Meta: P1 | FormA.Meta không khai báo json_fields/hierarkey_fields | settings_keys(FormA) | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-246-BB-03` | Phân hoạch | Meta: P2 | class không có Meta | settings_keys(object) | Ném AttributeError | Đúng như kết quả mong đợi | **Pass** |
+| `V2-246-BB-04` | Biên | số biểu mẫu: P1 (0 biểu mẫu, min, không thể < 0) | - | settings_keys() | Trả về [] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-246-BB-05` | Biên | số biểu mẫu: P2 (1 biểu mẫu, biên >= 1) | FormA.Meta.json_fields={'heading_font':'display_settings'} | settings_keys(FormA) | Trả về ['display_settings.heading_font'] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-246-BB-06` | Cận biên | số biểu mẫu: P2 (2 biểu mẫu, cận biên trên) | FormA json {'a':'p'} + hierarkey ('b',); FormB hierarkey ('c',) | settings_keys(FormA, FormB) | Trả về ['p.a','settings.b','settings.c'] (json trước hierarkey, theo thứ tự form) | Đúng như kết quả mong đợi | **Pass** |

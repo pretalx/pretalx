@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-124 `SpeakerProfile.compute_guid`
-`person/models/profile.py:191-205` · phương thức · CC 4
+`person/models/profile.py:191-205` · phương thức · V(G) 4
 
 **Input**
 

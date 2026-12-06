@@ -7,54 +7,51 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
-import pytest
+from types import SimpleNamespace
 
-from pretalx.api.serializers.speaker import SpeakerOrgaSerializer, SpeakerSerializer
+from pretalx.api.serializers.speaker import SpeakerOrgaSerializer
 
-from pretalx.submission.models import QuestionTarget
 
-from tests.factories import (
-    AnswerFactory,
-    EventFactory,
-    QuestionFactory,
-    SpeakerFactory,
-    SubmissionFactory,
-)
+def _make_request(*, request_avatar=False, require_avatar=False, request_availabilities=False, require_availabilities=False):
+    cfp = SimpleNamespace(
+        request_avatar=request_avatar,
+        require_avatar=require_avatar,
+        request_availabilities=request_availabilities,
+        require_availabilities=require_availabilities,
+    )
+    event = SimpleNamespace(cfp=cfp)
+    return SimpleNamespace(
+        event=event,
+        query_params=SimpleNamespace(getlist=lambda *args: []),
+    )
 
-from tests.utils import make_api_request
 
-def _vis(event, **fields):
-    for name, visibility in fields.items():
-        event.cfp.fields[name] = {"visibility": visibility}
-    event.cfp.save()
-
-@pytest.mark.django_db
-def test_U179_BB_01():
-    event = EventFactory()
-    _vis(event, avatar="do_not_ask", availabilities="do_not_ask")
-    ser = SpeakerOrgaSerializer(context={"request": make_api_request(event=event)})
+def test_V2_043_BB_01():
+    req = _make_request(request_avatar=False, request_availabilities=False)
+    ser = SpeakerOrgaSerializer(context={"request": req})
     assert "avatar" not in ser.fields
     assert "availabilities" not in ser.fields
 
-@pytest.mark.django_db
-def test_U179_BB_02():
-    event = EventFactory()
-    _vis(event, avatar="optional")
-    ser = SpeakerOrgaSerializer(context={"request": make_api_request(event=event)})
+
+def test_V2_043_BB_02():
+    req = _make_request(request_avatar=True, require_avatar=False)
+    ser = SpeakerOrgaSerializer(context={"request": req})
     assert "avatar_url" in ser.fields
     assert ser.fields["avatar_url"].required is False
 
-@pytest.mark.django_db
-def test_U179_BB_03():
-    event = EventFactory()
-    _vis(event, avatar="do_not_ask", availabilities="required")
-    ser = SpeakerOrgaSerializer(
-        context={"request": make_api_request(event=event)}, omit=["avatar"]
+
+def test_V2_043_BB_03():
+    req = _make_request(
+        request_avatar=False,
+        request_availabilities=True,
+        require_availabilities=True,
     )
+    ser = SpeakerOrgaSerializer(context={"request": req}, omit=["avatar"])
     assert "availabilities" in ser.fields
     assert ser.fields["availabilities"].required is True
 
-def test_U179_BB_04():
+
+def test_V2_043_BB_04():
     ser = SpeakerOrgaSerializer()
     assert "availabilities" in ser.fields
     assert ser.fields["availabilities"].required is False

@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_133_SubmissionSerializer_get_resources.py`
 
 ```markdown
-### U113 `SubmissionSerializer.get_resources`
-`api/serializers/submission.py:279-289` · phương thức · CC 9
+### V2-133 `SubmissionSerializer.get_resources`
+`api/serializers/submission.py:279-289` · phương thức · V(G) 3
 
 **Input**
 

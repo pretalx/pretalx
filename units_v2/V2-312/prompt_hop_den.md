@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_312_TrackTable___init.py`
 
 ```markdown
-### U363 `TrackTable.__init__`
-`orga/tables/cfp.py:181-185` · phương thức (khởi tạo) · CC 2
+### V2-312 `TrackTable.__init__`
+`orga/tables/cfp.py:181-185` · phương thức (khởi tạo) · V(G) 2
 
 **Input**
 

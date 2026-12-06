@@ -1,5 +1,5 @@
 ### V2-031 `JSONSerializer.format_value`
-`common/tables/export.py:169-182` · phương thức · CC 7
+`common/tables/export.py:169-182` · phương thức · V(G) 7
 
 **Input**
 

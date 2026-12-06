@@ -1,10 +1,9 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 5, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
 
 START → 1
-1   L38: from pretalx.common.templatetags.rich_text import rich_text # noqa: PLC0415 -- receiver
-2   L40–43: text = request.event.display_settings.get("t… … if text:   đúng → 3   sai → 4
-3   L44: return rich_text(text)   → EXIT
-4   L45: return ""   → EXIT
+1   L38–43: from pretalx.common.templatetags.rich_text i… … if text:   đúng → 2   sai → 3
+2   L44: return rich_text(text)   → EXIT
+3   L45: return ""   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L43→L44 (Đúng)

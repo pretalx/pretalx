@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_058_CSVSerializer_format_value.py`
 
 ```markdown
-### U135 `CSVSerializer.format_value`
-`common/tables/export.py:136-148` · phương thức · CC 8
+### V2-058 `CSVSerializer.format_value`
+`common/tables/export.py:136-148` · phương thức · V(G) 6
 
 **Input**
 

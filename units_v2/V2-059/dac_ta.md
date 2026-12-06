@@ -1,5 +1,5 @@
-### U017 `render_diff`
-`common/text/diff.py:88-155` · hàm · CC 20
+### V2-059 `render_diff`
+`common/text/diff.py:88-155` · hàm · V(G) 6
 
 **Input**
 

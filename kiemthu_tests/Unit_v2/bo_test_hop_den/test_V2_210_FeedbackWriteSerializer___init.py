@@ -7,21 +7,50 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
-import pytest
+from types import SimpleNamespace
+from django.core.exceptions import ObjectDoesNotExist
 
 from pretalx.api.serializers.feedback import FeedbackWriteSerializer
+from pretalx.person.models import SpeakerProfile
+from pretalx.submission.models import Submission
 
-from tests.factories import EventFactory
 
-from tests.utils import make_api_request, make_published_schedule
+class _FakeQuerySet:
+    def __init__(self, items, does_not_exist=ObjectDoesNotExist):
+        self._items = list(items)
+        self._does_not_exist = does_not_exist
 
-@pytest.mark.django_db
-def test_U314_BB_01():
-    event = EventFactory()
-    other = EventFactory()
-    t1, _ = make_published_schedule(event, 2)
-    t2 = make_published_schedule(other, 1)[0]
-    req = make_api_request(event=event)
+    def __iter__(self):
+        return iter(self._items)
+
+    def __contains__(self, item):
+        return item in self._items
+
+    def values_list(self, field, flat=False):
+        values = [getattr(obj, field) for obj in self._items]
+        return values if flat else [(val,) for val in values]
+
+    def get(self, **kwargs):
+        for obj in self._items:
+            if all(getattr(obj, key) == val for key, val in kwargs.items()):
+                return obj
+        raise self._does_not_exist()
+
+
+def test_V2_210_BB_01():
+    t1 = SimpleNamespace(pk=1, code="TALK1")
+    t1b = SimpleNamespace(pk=2, code="TALK2")
+    t2 = SimpleNamespace(pk=99, code="OTHER1")
+    sp1 = SimpleNamespace(pk=10, code="SP1")
+    sp2 = SimpleNamespace(pk=11, code="SP2")
+    event = SimpleNamespace(
+        talks=_FakeQuerySet([t1, t1b], Submission.DoesNotExist),
+        speakers=_FakeQuerySet([sp1, sp2], SpeakerProfile.DoesNotExist),
+    )
+    req = SimpleNamespace(
+        event=event,
+        query_params=SimpleNamespace(getlist=lambda *args: []),
+    )
     ser = FeedbackWriteSerializer(
         data={"submission": t2.code, "review": "Nice"},
         context={"request": req},
@@ -36,7 +65,8 @@ def test_U314_BB_01():
     assert ser.is_valid() is False
     assert "submission" in ser.errors
 
-def test_U314_BB_02():
+
+def test_V2_210_BB_02():
     ser = FeedbackWriteSerializer()
     assert ser.fields["submission"].queryset.count() == 0
     assert ser.fields["speaker"].queryset.count() == 0

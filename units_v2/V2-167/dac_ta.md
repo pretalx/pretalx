@@ -1,5 +1,5 @@
 ### V2-167 `apply_timezone_edit`
-`event/domain/event.py:408-421` · hàm · CC 3
+`event/domain/event.py:408-421` · hàm · V(G) 3
 
 **Input**
 

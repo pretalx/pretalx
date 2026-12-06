@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-322-WB-01,V2-322,AdminUserView.get_context_data,test_V2_322_AdminUserView_get_context_data.py,test_v2_322_c2_branch_false_non_detail,L198→L215 (Sai),START → 1 → 3 → EXIT,Pass
-V2-322-WB-02,V2-322,AdminUserView.get_context_data,test_V2_322_AdminUserView_get_context_data.py,test_v2_322_c2_branch_true_detail,L198→L199 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-322-WB-01,V2-322,AdminUserView.get_context_data,test_V2_322_AdminUserView_get_context_data.py,test_v2_322_c2_branch_false_non_detail,START → 1 → 3 → EXIT,parent_cls = AdminUserView.__mro__[1]; pending_mock = MagicMock(); view = AdminUserView.__new__(AdminUserView) (+2 thiết lập),assert result == {'parent': 1}; pending_mock.assert_not_called(),L198→L215 (Sai),Pass
+V2-322-WB-02,V2-322,AdminUserView.get_context_data,test_V2_322_AdminUserView_get_context_data.py,test_v2_322_c2_branch_true_detail,START → 1 → 2 → 3 → EXIT,parent_cls = AdminUserView.__mro__[1]; filtered_qs = MagicMock(); filtered_qs.select_related.return_value = ['s1'] (+11 thiết lập),assert result['parent'] == 1; assert result['pending_email_expired'] is False; assert result['teams'] == ['t1'] (+4 assert),L198→L199 (Đúng),Pass

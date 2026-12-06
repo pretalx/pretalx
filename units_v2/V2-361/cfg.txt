@@ -1,10 +1,11 @@
-Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 6, E = 6, V(G) = 2)
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 7, E = 8, V(G) = 3)
 
 START → 1
 1   L271: if user.email_verification_state != EmailVerificationState.UNVERIFIED:   đúng → 2   sai → 3
 2   L272: raise VerificationError(   → EXIT
-3   L275–284: address = address.lower().strip() … user.log_action(   → EXIT
+3   L275–277: address = address.lower().strip() … validate_email_unique(address, exclude_user=…   ngoại lệ → 4   nhánh → 5
 4   L278–279: except ValidationError as error: … raise PendingEmailTakenError from error   → EXIT
+5   L280–284: old_email = user.email … user.log_action(   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L271→L272 (Đúng)

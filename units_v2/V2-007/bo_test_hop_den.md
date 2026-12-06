@@ -33,20 +33,20 @@ Chia vùng cho **toàn bộ biến đầu vào** (bao gồm cả biến đã xé
 
 | Test Case ID | Kỹ thuật | Biến / Vùng / Biên kiểm thử | Precondition | Input | EO | RO (Actual Output) | Result |
 |---|---|---|---|---|---|---|---|
-| `U041-BB-01` | Phân hoạch | value: P1; action: P1; required: P2; current_picture: P2; upload_only: P1 | required=False, current_picture=None, upload_only=False | {'action':'keep'} | trả None | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-02` | Phân hoạch | value: P1; action: P1; required: P1; current_picture: P1 | required=True, current_picture=<pic> | {'action':'keep'} | trả None | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-03` | Phân hoạch | action: P2; required: P2 | required=False | {'action':'remove'} | trả False | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-04` | Phân hoạch | action: P3; pk trong select_<pk>: P1; upload_only: P1 | upload_only=False; user u1 có ProfilePicture pk=7 | {'action':'select_7'} | trả ProfilePicture pk=7 | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-05` | Phân hoạch | action: P3; upload_only: P2 | upload_only=True | {'action':'select_7'} | ValidationError 'Invalid picture selection.' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-06` | Phân hoạch | action: P4; file: P1; file.size: P1 | required=False | {'action':'upload','file':SimpleUploadedFile('a.png', <png hợp lệ>, 'image/png')} (size ~1KB) | trả về chính file đó | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-07` | Phân hoạch | value: I1 | - | value=None | trả None | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-08` | Phân hoạch | action: I1 | - | {'action':'foo'} | kỳ vọng ValidationError invalid; thực tế trả None (coi như keep) [NGHI LỖI: action không hợp lệ bị bỏ qua im lặng, bỏ qua cả kiểm tra required] | Fail (NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)) | **Fail** |
-| `U041-BB-09` | Phân hoạch | action: I2 | - | {'action':None} | kỳ vọng ValidationError/None; thực tế AttributeError ('NoneType' has no attribute 'startswith') [NGHI LỖI] | Fail (NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None) | **Fail** |
-| `U041-BB-10` | Phân hoạch | pk trong select_<pk>: I1 | upload_only=False | {'action':'select_abc'} | ValidationError 'Invalid picture selection.' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-11` | Phân hoạch | pk trong select_<pk>: I2 | upload_only=False; pk=8 thuộc user khác | {'action':'select_8'} | ValidationError 'Invalid picture selection.' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-12` | Phân hoạch | file: I1 | - | {'action':'upload','file':None} | ValidationError 'No file was uploaded.' code='required' | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-13` | Phân hoạch | file: I2 | - | upload file 'a.png' content_type='application/pdf' | ValidationError 'Please upload an image file (JPG, PNG, GIF, or WebP).' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-14` | Phân hoạch | file: I3 | - | upload 'a.png', image/png, nội dung b'xx' | ValidationError 'Upload a valid image. ...' (từ validate_image) | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-15` | Biên | file.size: 10485760 byte (biên tối đa) | size=10485760 | {'action':'upload','file':f} | trả f | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-16` | Cận biên | file.size: 10485759 byte (cận dưới) | file png hợp lệ, size mock=10485759 | {'action':'upload','file':f} | trả f | Đúng như kết quả mong đợi | **Pass** |
-| `U041-BB-17` | Cận biên | file.size: 10485761 byte (cận trên, vùng I1) | size=10485761 | {'action':'upload','file':f} | ValidationError 'Please do not upload files larger than 10 MB!' code='invalid' [NGHI LỖI: chuỗi '10 MB' cố định, sai nếu cấu hình files.upload_limit khác 10] | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-01` | Phân hoạch | value: P1; action: P1; required: P2; current_picture: P2; upload_only: P1 | required=False, current_picture=None, upload_only=False | {'action':'keep'} | trả None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-02` | Phân hoạch | value: P1; action: P1; required: P1; current_picture: P1 | required=True, current_picture=<pic> | {'action':'keep'} | trả None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-03` | Phân hoạch | action: P2; required: P2 | required=False | {'action':'remove'} | trả False | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-04` | Phân hoạch | action: P3; pk trong select_<pk>: P1; upload_only: P1 | upload_only=False; user u1 có ProfilePicture pk=7 | {'action':'select_7'} | trả ProfilePicture pk=7 | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-05` | Phân hoạch | action: P3; upload_only: P2 | upload_only=True | {'action':'select_7'} | ValidationError 'Invalid picture selection.' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-06` | Phân hoạch | action: P4; file: P1; file.size: P1 | required=False | {'action':'upload','file':SimpleUploadedFile('a.png', <png hợp lệ>, 'image/png')} (size ~1KB) | trả về chính file đó | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-07` | Phân hoạch | value: I1 | - | value=None | trả None | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-08` | Phân hoạch | action: I1 | - | {'action':'foo'} | kỳ vọng ValidationError invalid; thực tế trả None (coi như keep) [NGHI LỖI: action không hợp lệ bị bỏ qua im lặng, bỏ qua cả kiểm tra required] | Fail (NGHI LỖI: action không hợp lệ bị bỏ qua im lặng (trả None)) | **Fail** |
+| `V2-007-BB-09` | Phân hoạch | action: I2 | - | {'action':None} | kỳ vọng ValidationError/None; thực tế AttributeError ('NoneType' has no attribute 'startswith') [NGHI LỖI] | Fail (NGHI LỖI: action=None gây AttributeError thay vì ValidationError/None) | **Fail** |
+| `V2-007-BB-10` | Phân hoạch | pk trong select_<pk>: I1 | upload_only=False | {'action':'select_abc'} | ValidationError 'Invalid picture selection.' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-11` | Phân hoạch | pk trong select_<pk>: I2 | upload_only=False; pk=8 thuộc user khác | {'action':'select_8'} | ValidationError 'Invalid picture selection.' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-12` | Phân hoạch | file: I1 | - | {'action':'upload','file':None} | ValidationError 'No file was uploaded.' code='required' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-13` | Phân hoạch | file: I2 | - | upload file 'a.png' content_type='application/pdf' | ValidationError 'Please upload an image file (JPG, PNG, GIF, or WebP).' code='invalid' | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-14` | Phân hoạch | file: I3 | - | upload 'a.png', image/png, nội dung b'xx' | ValidationError 'Upload a valid image. ...' (từ validate_image) | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-15` | Biên | file.size: 10485760 byte (biên tối đa) | size=10485760 | {'action':'upload','file':f} | trả f | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-16` | Cận biên | file.size: 10485759 byte (cận dưới) | file png hợp lệ, size mock=10485759 | {'action':'upload','file':f} | trả f | Đúng như kết quả mong đợi | **Pass** |
+| `V2-007-BB-17` | Cận biên | file.size: 10485761 byte (cận trên, vùng I1) | size=10485761 | {'action':'upload','file':f} | ValidationError 'Please do not upload files larger than 10 MB!' code='invalid' [NGHI LỖI: chuỗi '10 MB' cố định, sai nếu cấu hình files.upload_limit khác 10] | Đúng như kết quả mong đợi | **Pass** |

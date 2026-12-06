@@ -28,20 +28,20 @@
     "robust_bva_tcs": 8,
     "failed_cases": [
       {
-        "test": "test_U309_BB_03",
+        "test": "test_V2_392_BB_03",
         "detail": "KeyError: 'a'"
       },
       {
-        "test": "test_integer_uuid_overflow_8[U309-BB-04]",
-        "detail": "AssertionError: assert 52523350144 <= ((2 ** 31) - 1)\n +  where 52523350144 = <Submission: Submission(code=BAAAAAAA, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=BAAAAAAA, title=, state=submitted)> = Submission(code='BAAAAAAA')"
+        "test": "test_integer_uuid_overflow_8[V2-392-BB-04]",
+        "detail": "AssertionError: assert 52523350144 <= ((2 ** 31) - 1)\n +  where 52523350144 = <Submission: Submission(code=BAAAAAAA, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=BAAAAAAA, title=, state=submitted)> = _make_submission('BAAAAAAA')"
       },
       {
-        "test": "test_U309_BB_07",
-        "detail": "AssertionError: assert 0 != 0\n +  where 0 = <Submission: Submission(code=, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=, title=, state=submitted)> = Submission(code='')\n +  and   0 = <Submission: Submission(code=AAAAAA, title=, state=submitted)>.integer_uuid\n +   "
+        "test": "test_V2_392_BB_07",
+        "detail": "AssertionError: assert 0 != 0\n +  where 0 = <Submission: Submission(code=, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=, title=, state=submitted)> = _make_submission('')\n +  and   0 = <Submission: Submission(code=AAAAAA, title=, state=submitted)>.integer_uuid\n +  "
       },
       {
-        "test": "test_U309_BB_10",
-        "detail": "AssertionError: assert 52523350143 <= ((2 ** 31) - 1)\n +  where 52523350143 = <Submission: Submission(code=0000000, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=0000000, title=, state=submitted)> = Submission(code='0000000')"
+        "test": "test_V2_392_BB_10",
+        "detail": "AssertionError: assert 52523350143 <= ((2 ** 31) - 1)\n +  where 52523350143 = <Submission: Submission(code=0000000, title=, state=submitted)>.integer_uuid\n +    where <Submission: Submission(code=0000000, title=, state=submitted)> = _make_submission('0000000')"
       }
     ]
   },

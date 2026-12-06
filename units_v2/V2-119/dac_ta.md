@@ -1,5 +1,5 @@
 ### V2-119 `FontSelect.create_option`
-`orga/forms/widgets.py:130-143` · phương thức · CC 4
+`orga/forms/widgets.py:130-143` · phương thức · V(G) 4
 
 **Input**
 

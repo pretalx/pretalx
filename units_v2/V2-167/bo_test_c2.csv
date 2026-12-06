@@ -1,4 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-167-WB-01,V2-167,apply_timezone_edit,test_V2_167_apply_timezone_edit.py,test_c2_branch_delta_nonzero,L413→L416 (Sai); L420→L421 (Đúng),START → 1 → 3 → 4 → 5 → EXIT,Pass
-V2-167-WB-02,V2-167,apply_timezone_edit,test_V2_167_apply_timezone_edit.py,test_c2_branch_delta_zero,L413→L416 (Sai); L420→thoát hàm (Sai),START → 1 → 3 → 4 → EXIT,Pass
-V2-167-WB-03,V2-167,apply_timezone_edit,test_V2_167_apply_timezone_edit.py,test_c2_branch_no_first_slot,L413→L414 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-167-WB-01,V2-167,apply_timezone_edit,test_V2_167_apply_timezone_edit.py,test_c2_branch_delta_nonzero,START → 1 → 3 → 4 → EXIT,"moved = []; slot = SimpleNamespace(start=dt.datetime(2026, 6, 10, 12, 0, 0, tzinfo=dt.UTC)); ev = _make_event(dt.UTC, first_slot=slot) (+2 thiết lập)","assert moved == [((ev, dt.timedelta(hours=1)), {'past': True})]",L413→L416 (Sai); L420→L421 (Đúng),Pass
+V2-167-WB-02,V2-167,apply_timezone_edit,test_V2_167_apply_timezone_edit.py,test_c2_branch_delta_zero,START → 1 → 3 → EXIT,"moved = []; slot = SimpleNamespace(start=dt.datetime(2026, 6, 10, 12, 0, 0, tzinfo=dt.UTC)); ev = _make_event(dt.UTC, first_slot=slot) (+2 thiết lập)",assert moved == [],L413→L416 (Sai); L420→thoát hàm (Sai),Pass
+V2-167-WB-03,V2-167,apply_timezone_edit,test_V2_167_apply_timezone_edit.py,test_c2_branch_no_first_slot,START → 1 → 2 → EXIT,"moved = []; ev = _make_event(dt.UTC, first_slot=None); old_ev = SimpleNamespace(tz=dt.timezone(dt.timedelta(hours=1))) (+1 thiết lập)",assert moved == [],L413→L414 (Đúng),Pass

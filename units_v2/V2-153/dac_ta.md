@@ -1,5 +1,5 @@
 ### V2-153 `CachedFile.build_absolute_url`
-`common/models/file.py:59-69` · phương thức tĩnh (`@staticmethod`) · CC 3
+`common/models/file.py:59-69` · phương thức tĩnh (`@staticmethod`) · V(G) 3
 
 **Input**
 

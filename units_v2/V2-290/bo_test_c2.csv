@@ -1,2 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-290-WB-01,V2-290,remove_team_member,test_V2_290_remove_team_member.py,test_V2_290_C2_loop_one_and_multiple_times,L111→L114 (lặp); L111→thoát hàm (thoát vòng lặp),START → 1 → 2 → 1 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-290-WB-01,V2-290,remove_team_member,test_V2_290_remove_team_member.py,test_V2_290_C2_loop_zero_times,START → 1 → 2 → EXIT,"update_mock = MagicMock(); team, member, actor = _make_actors([])","assert remove_team_member(team=team, member=member, actor=actor) is None; update_mock.assert_not_called()",L111→thoát hàm (thoát vòng lặp),Pass
+V2-290-WB-02,V2-290,remove_team_member,test_V2_290_remove_team_member.py,test_V2_290_C2_loop_one_and_multiple_times,START → 1 → 2 → 3 → 2 → EXIT,"update_mock = MagicMock(); t1 = SimpleNamespace(pk=1); team1, member1, actor1 = _make_actors([t1]) (+5 thiết lập)","update_mock.assert_called_once_with(t1); assert update_mock.call_args_list == [call(t2), call(t3)]",L111→L114 (lặp); L111→thoát hàm (thoát vòng lặp),Pass

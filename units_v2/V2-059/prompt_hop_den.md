@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_059_render_diff.py`
 
 ```markdown
-### U017 `render_diff`
-`common/text/diff.py:88-155` · hàm · CC 20
+### V2-059 `render_diff`
+`common/text/diff.py:88-155` · hàm · V(G) 6
 
 **Input**
 

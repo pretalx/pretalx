@@ -8,5 +8,5 @@ Event.get_feature_flag('attendee_signup'),P1: True -> không thêm exclude; P2: 
 
 === MUC 3: BANG TEST CASE HOP DEN HOP NHAT ===
 Test Case ID,Kỹ thuật,Biến / Vùng / Biên kiểm thử,Precondition,Input,EO,RO (Actual Output),Result
-U363-BB-01,Phân hoạch,event.get_feature_flag('attendee_signup'): P1,event feature_flags attendee_signup=True; trước đó đã tạo 1 TrackTable với flag False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' không có trong table.exclude (Meta.exclude của lớp không bị mutate); table.exclude là list,Đúng như kết quả mong đợi,Pass
-U363-BB-02,Phân hoạch,event.get_feature_flag('attendee_signup'): P2,attendee_signup=False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' có trong table.exclude,Đúng như kết quả mong đợi,Pass
+V2-312-BB-01,Phân hoạch,event.get_feature_flag('attendee_signup'): P1,event feature_flags attendee_signup=True; trước đó đã tạo 1 TrackTable với flag False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' không có trong table.exclude (Meta.exclude của lớp không bị mutate); table.exclude là list,Đúng như kết quả mong đợi,Pass
+V2-312-BB-02,Phân hoạch,event.get_feature_flag('attendee_signup'): P2,attendee_signup=False,"TrackTable(data=qs, event=event, user=orga)",'attendee_signup_required' có trong table.exclude,Đúng như kết quả mong đợi,Pass

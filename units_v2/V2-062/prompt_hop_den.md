@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-062 `apply_plugin_changes`
-`event/domain/plugins.py:7-23` · hàm · CC 6
+`event/domain/plugins.py:7-23` · hàm · V(G) 6
 
 **Input**
 

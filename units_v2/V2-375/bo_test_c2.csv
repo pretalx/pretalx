@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-375-WB-01,V2-375,Room.clean,test_V2_375_Room_clean.py,test_V2_375_C2_branch_L124_false_returns_none,L124→thoát hàm (Sai),START → 1 → EXIT,Pass
-V2-375-WB-02,V2-375,Room.clean,test_V2_375_Room_clean.py,test_V2_375_C2_branch_L124_true_raises_validation_error,L124→L125 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-375-WB-01,V2-375,Room.clean,test_V2_375_Room_clean.py,test_V2_375_C2_branch_L124_false_returns_none,START → 1 → EXIT,Gọi `test_V2_375_C2_branch_L124_false_returns_none`,assert room.clean() is None,L124→thoát hàm (Sai),Pass
+V2-375-WB-02,V2-375,Room.clean,test_V2_375_Room_clean.py,test_V2_375_C2_branch_L124_true_raises_validation_error,START → 1 → 2 → EXIT,"room, super_clean = _make_room(monkeypatch, hidden=True, pk=10, is_in_use=True); room.clean()",Ném ngoại lệ (pytest.raises(ValidationError)); super_clean.assert_called_once_with(); assert exc_info.value.message_dict == {'hidden': [str(ROOM_IN_USE_ERROR)]},L124→L125 (Đúng),Pass

@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-337-WB-01,V2-337,TableExportView.export_table_class,test_V2_337_TableExportView_export_table_class.py,test_v2_337_c2_branch_false_object_none,L75→L77 (Sai),START → 1 → 3 → EXIT,Pass
-V2-337-WB-02,V2-337,TableExportView.export_table_class,test_V2_337_TableExportView_export_table_class.py,test_v2_337_c2_branch_true_object_exists,L75→L76 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-337-WB-01,V2-337,TableExportView.export_table_class,test_V2_337_TableExportView_export_table_class.py,test_v2_337_c2_branch_true_object_exists,START → 1 → 2 → EXIT,tbl = object(); view = TableExportView(); view.object = SimpleNamespace(table_class=tbl) (+1 thiết lập),assert view.export_table_class is tbl; get_table_mock.assert_not_called(),L75→L76 (Đúng),Pass
+V2-337-WB-02,V2-337,TableExportView.export_table_class,test_V2_337_TableExportView_export_table_class.py,test_v2_337_c2_branch_false_object_none,START → 1 → 3 → EXIT,tbl = object(); ev = SimpleNamespace(); view = TableExportView() (+3 thiết lập),"assert view.export_table_class is tbl; get_table_mock.assert_called_once_with(ev, 'speakers')",L75→L77 (Sai),Pass

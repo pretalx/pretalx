@@ -1,5 +1,5 @@
 ### V2-281 `get_htmx_current_url`
-`common/views/helpers.py:35-42` · hàm · CC 2
+`common/views/helpers.py:35-42` · hàm · V(G) 2
 
 **Input**
 

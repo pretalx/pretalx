@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-285 `LargeResultSetPage.end_index`
-`common/views/pagination.py:28-31` · phương thức · CC 2
+`common/views/pagination.py:28-31` · phương thức · V(G) 2
 
 **Input**
 

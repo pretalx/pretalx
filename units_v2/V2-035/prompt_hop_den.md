@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_035_orga_events.py`
 
 ```markdown
-### U035 `orga_events`
-`orga/context_processors.py:23-82` · hàm (context processor) · CC 17
+### V2-035 `orga_events`
+`orga/context_processors.py:23-82` · hàm (context processor) · V(G) 7
 
 **Input**
 

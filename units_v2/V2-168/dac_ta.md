@@ -1,5 +1,5 @@
 ### V2-168 `create_team_invite`
-`event/domain/team.py:58-65` · hàm · CC 3
+`event/domain/team.py:58-65` · hàm · V(G) 3
 
 **Input**
 

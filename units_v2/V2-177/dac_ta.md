@@ -1,5 +1,5 @@
 ### V2-177 `DashboardEventListView.get_context_data`
-`orga/views/dashboard.py:78-88` · phương thức · CC 3
+`orga/views/dashboard.py:78-88` · phương thức · V(G) 3
 
 **Input**
 

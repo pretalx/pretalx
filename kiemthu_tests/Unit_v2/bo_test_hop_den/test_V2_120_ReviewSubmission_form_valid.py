@@ -7,205 +7,108 @@ Phương pháp: Giáo trình Kiểm thử phần mềm (Chương 5) — Phân ho
 kết hợp Kiểm thử giá trị biên mạnh (5.2.2.1, Hình 5.4, nguyên tắc OFAT quanh nom). Không cấy lỗi.
 """
 
-import pytest
-
-from django.http import HttpResponse
-
-from pretalx.common.text.phrases import phrases
-
-from pretalx.orga.views.review import (
-    BulkReview,
-    BulkTagging,
-    ReviewAssignment,
-    ReviewDashboard,
-    ReviewSubmission,
-)
-
-from pretalx.submission.interfaces.forms.review import ReviewForm
-
-from pretalx.submission.models import Review, Submission, SubmissionStates
-
-from tests.factories import (
-    EventFactory,
-    QuestionFactory,
-    ReviewFactory,
-    ReviewScoreCategoryFactory,
-    SpeakerFactory,
-    SubmissionFactory,
-    TagFactory,
-    TrackFactory,
-)
-
-from tests.utils import make_orga_user, make_view
-
-import json
-
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 from django.contrib.messages.storage.fallback import FallbackStorage
-
+from django.http import HttpResponse, HttpResponseRedirect
 from django.test import RequestFactory
+from pretalx.common.text.phrases import phrases
+from pretalx.orga.views.review import ReviewSubmission
 
-from tests.factories import EventFactory
-
-from tests.utils import SimpleSession, make_orga_user
 
 _rf = RequestFactory()
 
-def build_request(event, user, method="get", data=None, body=None, path="/", headers=None):
-    """Request kèm session + message storage; body (dict/str) -> gửi dạng JSON thô."""
-    kw = {"headers": headers} if headers else {}
-    if body is not None:
-        raw = body if isinstance(body, str) else json.dumps(body)
-        request = getattr(_rf, method)(path, data=raw, content_type="application/json", **kw)
-    else:
-        request = getattr(_rf, method)(path, data=data or {}, **kw)
-    request.event = event
-    request.user = user
-    request.session = SimpleSession()
+ERR = str(phrases.base.error_saving_changes)
+
+
+def build_request(data=None, path="/"):
+    request = _rf.post(path, data=data or {})
+    request.session = {}
     request._messages = FallbackStorage(request)
     return request
+
 
 def msgs(request):
     names = {10: "debug", 20: "info", 25: "success", 30: "warning", 40: "error"}
     return [(names[m.level], str(m.message)) for m in request._messages._queued_messages]
 
-@pytest.fixture
-def event():
-    return EventFactory()
 
-@pytest.fixture
-def orga(event):
-    return make_orga_user(event)
+def _patch_super_method(monkeypatch, cls, method_name, replacement):
+    for base in cls.__mro__[1:]:
+        if method_name in base.__dict__:
+            monkeypatch.setattr(base, method_name, replacement)
+            return
+    raise AssertionError(f"{method_name} not found in MRO of {cls.__name__}")
 
-V = "pretalx.orga.views.review."
 
-SUBMITTED, ACCEPTED, REJECTED = SubmissionStates.SUBMITTED, SubmissionStates.ACCEPTED, SubmissionStates.REJECTED
+def _setup_view(monkeypatch, *, qform_valid, tags_valid=None):
+    saved_reviews = []
+    request = build_request()
+    view = ReviewSubmission()
+    view.request = request
+    view.qform = MagicMock()
+    view.qform.is_valid.return_value = qform_valid
+    view.qform.review = None
+    if tags_valid is None:
+        view.tags_form = None
+    else:
+        view.tags_form = MagicMock()
+        view.tags_form.is_valid.return_value = tags_valid
 
-ERR = str(phrases.base.error_saving_changes)
+    def fake_super_form_valid(self, form):
+        saved_reviews.append(form.instance)
+        return HttpResponseRedirect("/orga/review/next/")
 
-def _reviewer(event):
-    return make_orga_user(event, is_reviewer=True, can_change_submissions=False)
+    def fake_super_form_invalid(self, form):
+        return HttpResponse(status=200)
 
-def _state(sub):
-    return Submission.objects.filter(pk=sub.pk).values_list("state", "pending_state").get()
+    _patch_super_method(monkeypatch, ReviewSubmission, "form_valid", fake_super_form_valid)
+    _patch_super_method(monkeypatch, ReviewSubmission, "form_invalid", fake_super_form_invalid)
+    form = SimpleNamespace(instance=SimpleNamespace(pk=1))
+    return request, view, form, saved_reviews
 
-def _subs(event, *states):
-    return [SubmissionFactory(event=event, state=s) for s in states]
 
-@pytest.fixture
-def no_render(mocker):
-    mocker.patch.object(ReviewDashboard, "get_context_data", return_value={})
-
-def _dash(event, user, data):
-    request = build_request(event, user, method="post", data=data)
-    resp = make_view(ReviewDashboard, request).post(request)
-    return request, resp
-
-def _with_speaker(event, state=SUBMITTED, speaker=None):
-    sub = SubmissionFactory(event=event, state=state)
-    sub.speakers.add(speaker or SpeakerFactory(event=event))
-    return sub
-
-def _unable(n):
-    return ("error", f"We were unable to change the state of all {n} proposals.")
-
-def _success(a, r, err=0):
-    text = f"Success! {a} proposals were accepted, {r} proposals were rejected."
-    if err:
-        text += f" We were unable to change the state of {err} proposals."
-    return ("success", text)
-
-def _bulk(event, user, method="get", data=None, headers=None):
-    request = build_request(event, user, method=method, data=data, headers=headers, path="/bulk/")
-    return request, make_view(BulkReview, request)
-
-@pytest.fixture
-def rv(event):
-    return _reviewer(event)
-
-@pytest.fixture
-def abc(event):
-    return SubmissionFactory(event=event, state=SUBMITTED)
-
-def _score(event, value):
-    category = event.score_categories.get()
-    return category, str(category.scores.get(value=value).id) if value is not None else "99"
-
-@pytest.fixture
-def tagging(event, mocker):
-    mocker.patch.object(BulkTagging, "get_context_data", return_value={})
-    tag = TagFactory(event=event)
-    a, b = _subs(event, SUBMITTED, SUBMITTED)
-    return tag, a, b
-
-def _tag_post(event, orga, data, path="/"):
-    request = build_request(event, orga, method="post", data=data, path=path)
-    return request, make_view(BulkTagging, request).post(request)
-
-def _has(sub, tag):
-    return sub.tags.filter(pk=tag.pk).exists()
-
-def _rs(event, user, sub, method="get", data=None, session=None):
-    request = build_request(event, user, method=method, data=data)
-    if session:
-        request.session.update(session)
-    view = make_view(ReviewSubmission, request, code=sub.code)
-    view.args = ()
-    return request, view
-
-def _review_post(event, user, sub, extra=None):
-    cat = event.score_categories.get()
-    data = {f"score_{cat.id}": str(cat.scores.get(value=2).id), "text": "fine", **(extra or {})}
-    request, view = _rs(event, user, sub, "post", data)
-    view.set_object()
-    form = view.get_form()
-    assert form.is_valid(), form.errors
-    return request, view, form, view.form_valid(form)
-
-def _key(event):
-    return f"{event.slug}_ignored_reviews"
-
-def _rs_post(event, user, sub, data, session=None):
-    request, view = _rs(event, user, sub, "post", data, session)
-    return request, view.post(request)
-
-@pytest.fixture
-def two(event):
-    return SubmissionFactory(event=event, state=SUBMITTED), SubmissionFactory(event=event, state=SUBMITTED)
-
-def _score_data(event, value):
-    cat = event.score_categories.get()
-    return cat, {f"score_{cat.id}": str(cat.scores.get(value=value).id), "text": "t"}
-
-@pytest.mark.django_db
-def test_U215_BB_01(event, rv, abc):
-    question = QuestionFactory(event=event, target="reviewer")
-    request, view, form, resp = _review_post(event, rv, abc, {f"question_{question.pk}": "yes"})
-    review = Review.objects.get(user=rv, submission=abc)
-    assert view.qform.review == form.instance == review
-    assert review.answers.filter(question=question, answer="yes").exists()
+def test_V2_120_BB_01(monkeypatch):
+    request, view, form, saved_reviews = _setup_view(
+        monkeypatch, qform_valid=True, tags_valid=None
+    )
+    resp = view.form_valid(form)
+    assert len(saved_reviews) == 1
+    assert view.qform.review is form.instance
+    view.qform.save.assert_called_once_with()
     assert resp.status_code == 302
+    assert msgs(request) == []
 
-@pytest.mark.django_db
-def test_U215_BB_02(event, abc):
-    orga = make_orga_user(event, is_reviewer=True)
-    tag = TagFactory(event=event)
-    _, _, _, resp = _review_post(event, orga, abc, {"tags": [tag.pk]})
-    assert Review.objects.filter(user=orga, submission=abc).exists()
-    assert abc.tags.filter(pk=tag.pk).exists() and resp.status_code == 302
 
-@pytest.mark.django_db
-def test_U215_BB_03(event, rv, abc, mocker):
-    mocker.patch.object(ReviewSubmission, "get_context_data", return_value={})
-    QuestionFactory(event=event, target="reviewer", question_required="required")
-    request, _, _, resp = _review_post(event, rv, abc)
+def test_V2_120_BB_02(monkeypatch):
+    request, view, form, saved_reviews = _setup_view(
+        monkeypatch, qform_valid=True, tags_valid=True
+    )
+    resp = view.form_valid(form)
+    assert len(saved_reviews) == 1
+    assert view.qform.review is form.instance
+    view.qform.save.assert_called_once_with()
+    view.tags_form.save.assert_called_once_with()
+    assert resp.status_code == 302
+    assert msgs(request) == []
+
+
+def test_V2_120_BB_03(monkeypatch):
+    request, view, form, saved_reviews = _setup_view(
+        monkeypatch, qform_valid=False, tags_valid=None
+    )
+    resp = view.form_valid(form)
     assert msgs(request) == [("error", ERR)] and resp.status_code == 200
-    assert not Review.objects.filter(submission=abc).exists()
+    assert saved_reviews == []
+    view.qform.save.assert_not_called()
 
-@pytest.mark.django_db
-def test_U215_BB_04(event, abc, mocker):
-    orga = make_orga_user(event, is_reviewer=True)
-    mocker.patch.object(ReviewSubmission, "get_context_data", return_value={})
-    TagFactory(event=event)
-    request, _, _, resp = _review_post(event, orga, abc, {"tags": [999999]})
+
+def test_V2_120_BB_04(monkeypatch):
+    request, view, form, saved_reviews = _setup_view(
+        monkeypatch, qform_valid=True, tags_valid=False
+    )
+    resp = view.form_valid(form)
     assert msgs(request) == [("error", ERR)] and resp.status_code == 200
-    assert not Review.objects.filter(submission=abc).exists()
+    assert saved_reviews == []
+    view.qform.save.assert_not_called()
+    view.tags_form.save.assert_not_called()

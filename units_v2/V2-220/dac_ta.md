@@ -1,5 +1,5 @@
 ### V2-220 `ScheduleViewSet.redirect_version`
-`api/views/schedule.py:143-156` · phương thức · CC 2
+`api/views/schedule.py:143-156` · phương thức · V(G) 2
 
 **Input**
 

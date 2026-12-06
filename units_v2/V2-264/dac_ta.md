@@ -1,5 +1,5 @@
 ### V2-264 `QuestionColumnMixin.get_questions`
-`common/tables/table.py:35-38` · phương thức lớp (`@classmethod`) · CC 2
+`common/tables/table.py:35-38` · phương thức lớp (`@classmethod`) · V(G) 2
 
 **Input**
 

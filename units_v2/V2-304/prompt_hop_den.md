@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-304 `WriteTeamsMailForm.__init__`
-`mail/interfaces/forms/compose.py:44-61` · hàm khởi tạo (`__init__`) · CC 2
+`mail/interfaces/forms/compose.py:44-61` · hàm khởi tạo (`__init__`) · V(G) 2
 
 **Input**
 

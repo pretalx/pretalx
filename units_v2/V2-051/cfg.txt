@@ -1,19 +1,20 @@
-Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 15, E = 16, V(G) = 6)
+Số điểm rẽ nhánh: 5 (Tổng nhánh C2: 10; N = 16, E = 22, V(G) = 8)
 
 START → 1
 1   L43: if f is None:   đúng → 2   sai → 3
 2   L44: return   → EXIT
 3   L46: if hasattr(f, "temporary_file_path"):   đúng → 4   sai → 5
-4   L47: file = f.temporary_file_path()
+4   L47: file = f.temporary_file_path()   → 10
 5   L48: elif hasattr(f, "read"):   đúng → 6   sai → 9
 6   L49: if hasattr(f, "seek") and callable(f.seek):   đúng → 7   sai → 8
 7   L50: f.seek(0)   → 8
-8   L51: file = BytesIO(f.read())
-9   L53: file = BytesIO(f["content"])
-10  L57–72: try: … if hasattr(f, "seek") and callable(f.seek):   đúng → 13   sai → EXIT
-11  L60–61: except (Image.DecompressionBombError, Image.… … raise ValidationError(   → EXIT
-12  L66–67: except Exception as exc: … raise ValidationError(   → EXIT
-13  L73: f.seek(0)   → EXIT
+8   L51: file = BytesIO(f.read())   → 10
+9   L53: file = BytesIO(f["content"])   → 10
+10  L55–58: from PIL import Image # noqa: PLC0415 -- slo… … image = _open_image(file)   nhánh → 11   ngoại lệ → 12   ngoại lệ → 13
+11  L59–72: image.verify() … if hasattr(f, "seek") and callable(f.seek):   đúng → 14   sai → EXIT
+12  L60–61: except (Image.DecompressionBombError, Image.… … raise ValidationError(   → EXIT
+13  L66–67: except Exception as exc: … raise ValidationError(   → EXIT
+14  L73: f.seek(0)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L43→L44 (Đúng)

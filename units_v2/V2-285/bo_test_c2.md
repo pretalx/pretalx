@@ -3,8 +3,9 @@
 - Source File: `src/pretalx/common/views/pagination.py` (dòng 28–31)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_285_LargeResultSetPage_end_index.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 5`, `E = 5`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- Số ca kiểm thử thực tế: **2 ca** (mỗi ca `parametrize` tính 1 dòng)
 
-## 1. Test Paths (theo số node trong `cfg.txt`)
+## 1. Đường đi kiểm thử (Test Paths — ánh xạ từ cung `coverage.py` sang nút `cfg.txt`)
 
 | Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
@@ -13,7 +14,7 @@
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
-|---|---|---|---|---|---|
-| V2-285-WB-01 | P1 | `test_c2_branch_empty_object_list` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_285_LargeResultSetPage_end_index.py` | L29→L30 (Đúng) | Pass |
-| V2-285-WB-02 | P2 | `test_c2_branch_non_empty_object_list` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_285_LargeResultSetPage_end_index.py` | L29→L31 (Sai) | Pass |
+| Test Case ID | Path | Test Function | Input | Expected Output (EO) | Covered Branches | Result |
+|---|---|---|---|---|---|---|
+| V2-285-WB-01 | P1 | `test_c2_branch_empty_object_list` | page = SimpleNamespace(object_list=[], start_index=lambda: 1) | assert LargeResultSetPage.end_index(page) == 0 | L29→L30 (Đúng) | Pass |
+| V2-285-WB-02 | P2 | `test_c2_branch_non_empty_object_list` | page = SimpleNamespace(object_list=[1, 2, 3, 4], start_index=lambda: 5) | assert LargeResultSetPage.end_index(page) == 8 | L29→L31 (Sai) | Pass |

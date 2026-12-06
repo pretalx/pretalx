@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-165 `OrgaCRUDView.get_reverse_kwargs`
-`common/views/generic.py:796-802` · phương thức · CC 3
+`common/views/generic.py:796-802` · phương thức · V(G) 3
 
 **Input**
 

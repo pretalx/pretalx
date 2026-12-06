@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
-V2-292-WB-01,V2-292,BaseEventExtraLinkFormSet.get_queryset,test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py,test_V2_292_C2_branch_L425_false_hasattr,L425→L427 (Sai),START → 1 → 3 → EXIT,Pass
-V2-292-WB-02,V2-292,BaseEventExtraLinkFormSet.get_queryset,test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py,test_V2_292_C2_branch_L425_true_not_hasattr,L425→L426 (Đúng),START → 1 → 2 → EXIT,Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Test Path,Input,Expected Output (EO),Covered Targets,Result
+V2-292-WB-01,V2-292,BaseEventExtraLinkFormSet.get_queryset,test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py,test_V2_292_C2_branch_L425_true_not_hasattr,START → 1 → 2 → 3 → EXIT,filtered = ['link1']; base_qs = MagicMock(); base_qs.filter.return_value = filtered (+2 thiết lập),assert obj.get_queryset() == filtered; base_qs.filter.assert_called_once_with(role='header'),L425→L426 (Đúng),Pass
+V2-292-WB-02,V2-292,BaseEventExtraLinkFormSet.get_queryset,test_V2_292_BaseEventExtraLinkFormSet_get_queryset.py,test_V2_292_C2_branch_L425_false_hasattr,START → 1 → 3 → EXIT,super_mock = MagicMock(); obj = BaseEventExtraLinkFormSet.__new__(BaseEventExtraLinkFormSet); obj._queryset = ['cached'],assert obj.get_queryset() == ['cached']; super_mock.assert_not_called(),L425→L427 (Sai),Pass

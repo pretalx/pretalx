@@ -67,16 +67,16 @@ A2 = {"start": "2024-01-02T10:00", "end": "2024-01-02T12:00"}
 
 A3 = {"start": "2024-01-03T10:00", "end": "2024-01-03T12:00"}
 
-def test_U269_BB_01():
+def test_V2_238_BB_01():
     field = CssField(disabled=True)
     assert field.has_changed(None, [SimpleUploadedFile("a.css", b""), "x"]) is False
 
-def test_U269_BB_02():
+def test_V2_238_BB_02():
     assert CssField().has_changed(None, [SimpleUploadedFile("a.css", b""), ""]) is True
 
-def test_U269_BB_03():
+def test_V2_238_BB_03():
     initial = ContentFile(b"a{}", name="a.css")
     assert CssField().has_changed(initial, [None, "b{}"]) is True
 
-def test_U269_BB_04():
+def test_V2_238_BB_04():
     assert CssField().has_changed(None, None) is False

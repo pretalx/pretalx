@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_004_merge_speaker_profiles.py`
 
 ```markdown
-### U019 `merge_speaker_profiles`
-`person/domain/profile.py:171-244` · hàm · CC 20
+### V2-004 `merge_speaker_profiles`
+`person/domain/profile.py:171-244` · hàm · V(G) 15
 
 **Input**
 

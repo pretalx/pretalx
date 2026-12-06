@@ -1,4 +1,4 @@
-Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 15, E = 20, V(G) = 7)
+Số điểm rẽ nhánh: 6 (Tổng nhánh C2: 12; N = 16, E = 22, V(G) = 8)
 
 START → 1
 1   L58: if mail._state.adding:   đúng → 2   sai → 3
@@ -11,9 +11,10 @@ START → 1
 8   L77: if mail.sent and mail.state != QueuedMailStates.SENT:   sai → 10   đúng → 9
 9   L78–79: mail.state = QueuedMailStates.SENT … mail.save(update_fields=["state", "sent"])   → 10
 10  L80: return   → EXIT
-11  L82–107: mail.state = QueuedMailStates.SENDING … if event:   đúng → 13   sai → EXIT
+11  L82–91: mail.state = QueuedMailStates.SENDING … task_send_draft.apply_async(args=[mail.pk], …   ngoại lệ → 12   nhánh → 13
 12  L92–94: except (OSError, OperationalError) as exc: … return   → EXIT
-13  L108: queuedmail_post_send.send_robust(sender=event, mail=mail)   → EXIT
+13  L96–107: mail.log_action( … if event:   đúng → 14   sai → EXIT
+14  L108: queuedmail_post_send.send_robust(sender=event, mail=mail)   → EXIT
 
 Danh sách nhánh C2 cần phủ:
   1. L58→L59 (Đúng)

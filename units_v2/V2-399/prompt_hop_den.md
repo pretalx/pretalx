@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-399 `validate_speaker_on_talk`
-`submission/validators/feedback.py:8-12` · hàm · CC 2
+`submission/validators/feedback.py:8-12` · hàm · V(G) 2
 
 **Input**
 

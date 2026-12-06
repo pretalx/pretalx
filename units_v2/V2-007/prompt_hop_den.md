@@ -84,8 +84,8 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 - File test đích (duy nhất cho Hộp đen): `kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_007_ProfilePictureField_clean.py`
 
 ```markdown
-### U041 `ProfilePictureField.clean`
-`common/forms/fields.py:291-350` · phương thức · CC 16
+### V2-007 `ProfilePictureField.clean`
+`common/forms/fields.py:291-350` · phương thức · V(G) 12
 
 **Input**
 

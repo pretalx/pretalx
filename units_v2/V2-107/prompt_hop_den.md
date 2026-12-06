@@ -85,7 +85,7 @@ Bạn là kỹ sư kiểm thử phần mềm (Software Test Engineer). Dựa **d
 
 ```markdown
 ### V2-107 `copy_table_exports`
-`common/receivers.py:111-148` · hàm (signal receiver) · CC 4
+`common/receivers.py:111-148` · hàm (signal receiver) · V(G) 4
 
 **Input**
 

@@ -1,5 +1,5 @@
-### U309 `Submission.integer_uuid`
-`submission/models/submission.py:507-529` · thuộc tính (cached) · CC 3
+### V2-392 `Submission.integer_uuid`
+`submission/models/submission.py:507-529` · thuộc tính (cached) · V(G) 2
 
 **Input**
 
