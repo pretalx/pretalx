@@ -13,8 +13,9 @@
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_233_SubmissionInviteAcceptView_post.py"
   },
   "visual_reports": {
-    "c2_unit_html": "units_v2/V2-233/c2_coverage.html",
-    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+    "tool": "coverage.py (official html_report with show_contexts=True)",
+    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_1a220b022d30e5ee_user_py.html#t735",
+    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 2,

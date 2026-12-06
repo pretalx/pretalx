@@ -13,8 +13,9 @@
     "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_187_UserApiToken_has_endpoint_permission.py"
   },
   "visual_reports": {
-    "c2_unit_html": "units_v2/V2-187/c2_coverage.html",
-    "c2_covpy_html": "reports/unitv2/c2_html/index.html"
+    "tool": "coverage.py (official html_report with show_contexts=True)",
+    "c2_covpy_unit_html": "reports/unitv2/c2_html/z_bbd7631c7f93c8d9_auth_token_py.html#t110",
+    "c2_covpy_index_html": "reports/unitv2/c2_html/index.html"
   },
   "blackbox_result": {
     "total": 7,

@@ -16,5 +16,5 @@ THỐNG KÊ ĐO THỰC TẾ 2 BỘ KIỂM THỬ UNIT V2 (400 UNIT — pretalx)
 
 3. VISUALIZE HTML:
    - Báo cáo Coverage.py HTML tổng thể : reports/unitv2/c2_html/index.html
-   - Trang Visualize C2 từng unit      : units_v2/V2-xxx/c2_coverage.html (400 file)
+   - Trỏ thẳng từng unit trong tool    : reports/unitv2/c2_html/<file>_py.html#t<line> (ghi trong từng result.json)
    - Dashboard tổng hợp 400 unit       : reports/unitv2/tong_hop_unitv2_400.html
