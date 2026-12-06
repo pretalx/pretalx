@@ -165,21 +165,10 @@ def _generate_c2_docs(
     all_arc_keys = {(a["from"], a["to"]): a for a in arcs}
     uid_file = uid.replace("-", "_")
 
-    # Filter contexts belonging to this unit's C2 test file
+    # Filter contexts STRICTLY belonging to this unit's OWN C2 test file (no cross-file fallback!)
     unit_ctxs = []
     for ctx_name, raw_arcs in by_ctx.items():
         if f"test_{uid_file}_" in ctx_name or Path(c2_rel).stem in ctx_name:
-            translated = {
-                (a, EXIT if b < 0 else b)
-                for a, b in parser.translate_arcs(raw_arcs)
-            }
-            hit = [all_arc_keys[k] for k in all_arc_keys if k in translated]
-            if hit:
-                unit_ctxs.append((ctx_name, hit))
-
-    # Fallback: if contexts didn't match filename (e.g. shared helper), use any context hitting this unit's arcs
-    if not unit_ctxs:
-        for ctx_name, raw_arcs in by_ctx.items():
             translated = {
                 (a, EXIT if b < 0 else b)
                 for a, b in parser.translate_arcs(raw_arcs)
@@ -209,14 +198,14 @@ def _generate_c2_docs(
     covered_count = len(arcs) - len(uncovered)
     pct = 100.0 * covered_count / len(arcs) if arcs else 100.0
 
-    # Only overwrite bo_test_c2.md/.csv if missing (keep rich migrated ones, or write fresh for new 302)
-    if not (u_dir / "bo_test_c2.md").is_file() or not (u_dir / "bo_test_c2.csv").is_file():
+    # Always write fresh bo_test_c2.md/.csv strictly from THIS unit's own v2 C2 test file
+    if True:
         md_lines = [
             f"# {uid} · `{unit.name}` — Bộ test Hộp trắng (C2)",
             "",
             f"- Source File: `{unit.source_file}` (dòng {unit.def_line}–{unit.end})",
             f"- Test File: `{c2_rel}`",
-            f"- CFG: [cfg.txt](./cfg.txt) (`N = {cfg['nodes']}`, `E = {cfg['edges']}`, `V(G) = {cfg['vg']}`, `C2 = {covered_count}/{len(arcs)} ({pct:.1f}%)`)",
+            f"- CFG: [cfg.txt](./cfg.txt) (`N = {len(cfg['nodes']) if isinstance(cfg['nodes'], list) else cfg['nodes']}`, `E = {len(cfg['edges']) if isinstance(cfg['edges'], list) else cfg['edges']}`, `V(G) = {cfg['vg']}`, `C2 = {covered_count}/{len(arcs)} ({pct:.1f}%)`)",
             "",
             "## 1. Test Paths (theo số node trong `cfg.txt`)",
             "",

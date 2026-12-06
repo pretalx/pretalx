@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/common/image.py` (dòng 106–121)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_148_load_img.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 9`, `E = [{'from': 'B2', 'to': 'B4', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B5', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'B7', 'label': ''}, {'from': 'B5', 'to': 'B6', 'label': 'Đúng'}, {'from': 'B5', 'to': 'B7', 'label': 'Sai'}, {'from': 'B6', 'to': 'B7', 'label': ''}, {'from': 'B7', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 9`, `E = 9`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

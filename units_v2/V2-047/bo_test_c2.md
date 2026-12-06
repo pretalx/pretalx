@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/cfp/views/auth.py` (dòng 145–181)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_047_EventAuth_post.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 12`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B3', 'label': 'Sai'}, {'from': 'B10', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'B10', 'label': 'Sai'}, {'from': 'B3', 'to': 'B4', 'label': 'Đúng'}, {'from': 'B4', 'to': 'B5', 'label': 'khớp'}, {'from': 'B4', 'to': 'B6', 'label': 'không khớp'}, {'from': 'B5', 'to': 'B10', 'label': ''}, {'from': 'B6', 'to': 'B7', 'label': 'khớp'}, {'from': 'B6', 'to': 'B8', 'label': 'không khớp'}, {'from': 'B7', 'to': 'B10', 'label': ''}, {'from': 'B8', 'to': 'B10', 'label': 'không khớp'}, {'from': 'B8', 'to': 'B9', 'label': 'khớp'}, {'from': 'B9', 'to': 'B10', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 12`, `E = 16`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

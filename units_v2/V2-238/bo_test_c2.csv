@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U269-WB-01,U269,CssField.has_changed,test_U269_CssField_has_changed.py,test_css_field_has_changed_branches[False-None-data1-True],L239→L241 (Sai),"disabled=False; initial=None; data=[<SimpleUploadedFile: a.css (text/plain)>, '']","expected=True | assert field.has_changed(initial, data) is expected",Pass
-U269-WB-02,U269,CssField.has_changed,test_U269_CssField_has_changed.py,test_css_field_has_changed_branches[True-None-data0-False],L239→L240 (Đúng),"disabled=True; initial=None; data=[None, 'changed {}']","expected=False | assert field.has_changed(initial, data) is expected",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-238-WB-01,V2-238,CssField.has_changed,test_V2_238_CssField_has_changed.py,test_css_field_has_changed_branches[False-None-data1-True],L239→L241 (Sai),START → 1 → 3 → EXIT,Pass
+V2-238-WB-02,V2-238,CssField.has_changed,test_V2_238_CssField_has_changed.py,test_css_field_has_changed_branches[True-None-data0-False],L239→L240 (Đúng),START → 1 → 2 → EXIT,Pass

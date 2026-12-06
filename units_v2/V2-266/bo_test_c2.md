@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/common/tables/table.py` (dòng 263–271)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_266_PretalxTable_configure_export.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 4`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'EXIT', 'label': 'Sai'}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 4`, `E = 4`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

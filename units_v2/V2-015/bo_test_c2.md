@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/api/serializers/question.py` (dòng 355–388)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_015_AnswerCreateSerializer_validate.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 16`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B7', 'label': 'Sai'}, {'from': 'B10', 'to': 'B11', 'label': 'Đúng'}, {'from': 'B10', 'to': 'B12', 'label': 'Sai'}, {'from': 'B11', 'to': 'B9', 'label': ''}, {'from': 'B12', 'to': 'B13', 'label': 'Đúng'}, {'from': 'B12', 'to': 'B9', 'label': 'Sai'}, {'from': 'B13', 'to': 'EXIT', 'label': ''}, {'from': 'B14', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'B5', 'label': 'lặp'}, {'from': 'B4', 'to': 'B7', 'label': 'thoát vòng lặp'}, {'from': 'B5', 'to': 'B4', 'label': 'Sai'}, {'from': 'B5', 'to': 'B6', 'label': 'Đúng'}, {'from': 'B6', 'to': 'EXIT', 'label': ''}, {'from': 'B7', 'to': 'B8', 'label': 'Đúng'}, {'from': 'B7', 'to': 'B9', 'label': 'Sai'}, {'from': 'B8', 'to': 'EXIT', 'label': ''}, {'from': 'B9', 'to': 'B10', 'label': 'lặp'}, {'from': 'B9', 'to': 'B14', 'label': 'thoát vòng lặp'}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 9`, `C2 = 16/16 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 16`, `E = 23`, `V(G) = 9`, `C2 = 16/16 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

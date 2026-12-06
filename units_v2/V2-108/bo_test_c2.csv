@@ -1,5 +1,5 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U158-WB-01,U158,datetimerange,test_U158_datetimerange.py,test_datetimerange_different_day_uses_spaced_en_dash[end0],L50→L52 (Sai); L52→L54 (Sai); L57→L66 (Sai),"end=datetime.datetime(2025, 5, 2, 12, 0, tzinfo=datetime.timezone.utc)","assert '<span class=""timerange-block"">' in result; assert ""</time> – <time "" in result",Pass
-U158-WB-02,U158,datetimerange,test_U158_datetimerange.py,test_datetimerange_renders_single_time_when_end_missing,L50→L52 (Sai); L52→L53 (Đúng),Kịch bản dựng trong test: renders single time when end missing,"assert result.startswith(""<time ""); assert 'class=""timerange-block""' not in result",Pass
-U158-WB-03,U158,datetimerange,test_U158_datetimerange.py,test_datetimerange_returns_empty_when_both_missing,L50→L51 (Đúng),Kịch bản dựng trong test: returns empty when both missing,"assert datetimerange(None, None) == """"",Pass
-U158-WB-04,U158,datetimerange,test_U158_datetimerange.py,test_datetimerange_same_day_uses_en_dash_without_spaces,L50→L52 (Sai); L52→L54 (Sai); L57→L58 (Đúng),Kịch bản dựng trong test: same day uses en dash without spaces,"assert '<span class=""timerange-block"">' in result; assert ""</time>–<time "" in result",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-108-WB-01,V2-108,datetimerange,test_V2_108_datetimerange.py,test_datetimerange_different_day_uses_spaced_en_dash[end0],L50→L52 (Sai); L52→L54 (Sai); L57→L66 (Sai),START → 1 → 3 → 5 → 6 → 8 → EXIT,Pass
+V2-108-WB-02,V2-108,datetimerange,test_V2_108_datetimerange.py,test_datetimerange_renders_single_time_when_end_missing,L50→L52 (Sai); L52→L53 (Đúng),START → 1 → 3 → 4 → EXIT,Pass
+V2-108-WB-03,V2-108,datetimerange,test_V2_108_datetimerange.py,test_datetimerange_returns_empty_when_both_missing,L50→L51 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-108-WB-04,V2-108,datetimerange,test_V2_108_datetimerange.py,test_datetimerange_same_day_uses_en_dash_without_spaces,L50→L52 (Sai); L52→L54 (Sai); L57→L58 (Đúng),START → 1 → 3 → 5 → 6 → 7 → EXIT,Pass

@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/cfp/flow/utils.py` (dòng 43–67)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_029_i18n_string.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 15`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B3', 'label': 'Sai'}, {'from': 'B10', 'to': 'B11', 'label': 'lặp'}, {'from': 'B10', 'to': 'B13', 'label': 'thoát vòng lặp'}, {'from': 'B11', 'to': 'B10', 'label': 'Sai'}, {'from': 'B11', 'to': 'B12', 'label': 'Đúng'}, {'from': 'B12', 'to': 'B10', 'label': ''}, {'from': 'B13', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'B4', 'label': 'Đúng'}, {'from': 'B3', 'to': 'B5', 'label': 'Sai'}, {'from': 'B4', 'to': 'B5', 'label': ''}, {'from': 'B5', 'to': 'B6', 'label': 'Đúng'}, {'from': 'B5', 'to': 'B7', 'label': 'Sai'}, {'from': 'B6', 'to': 'B9', 'label': ''}, {'from': 'B7', 'to': 'B8', 'label': 'Đúng'}, {'from': 'B7', 'to': 'B9', 'label': 'Sai'}, {'from': 'B8', 'to': 'B9', 'label': ''}, {'from': 'B9', 'to': 'B10', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 7`, `C2 = 12/12 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 15`, `E = 20`, `V(G) = 7`, `C2 = 12/12 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

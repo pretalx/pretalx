@@ -1,19 +1,19 @@
-# U213 · `can_view_speaker_names` — Bộ test Hộp trắng (C2)
+# V2-311 · `can_view_speaker_names` — Bộ test Hộp trắng (C2)
 
 - Source File: `src/pretalx/orga/rules.py` (dòng 8–18)
-- Test File: `kiemthu_tests/Unit/bo_test_c2/test_U213_can_view_speaker_names.py`
+- Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_311_can_view_speaker_names.py`
 - CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = 5`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 
-| Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh / điều kiện phủ |
+| Path | Test Case ID | Đường đi (theo số node CFG) | Các nhánh C2 phủ |
 |---|---|---|---|
-| P1 | U213-WB-01 | `START → 2 → 3 → EXIT` | L14→L15 (Đúng) |
-| P2 | U213-WB-02 | `START → 2 → 4 → EXIT` | L14→L16 (Sai) |
+| P1 | V2-311-WB-01 | `START → 1 → 2 → EXIT` | L14→L15 (Đúng) |
+| P2 | V2-311-WB-02 | `START → 1 → 3 → EXIT` | L14→L16 (Sai) |
 
 ## 2. Bảng Test Case Hộp trắng (C2)
 
-| Test Case ID | Path | Input | Expected Output (EO) | Covered Branches / Conditions | Result |
+| Test Case ID | Path | Test Function / Input | Expected Output (EO) | Covered Branches | Result |
 |---|---|---|---|---|---|
-| U213-WB-01 | P1 | teams=[namespace(force_hide_speaker_names=True)]; phase=namespace(can_see_speaker_names=True) | expected=False ¦ assert can_view_speaker_names(SimpleNamespace(pk=1), obj) is expected | L14→L15 (Đúng) | Pass |
-| U213-WB-02 | P2 | teams=[namespace(force_hide_speaker_names=False)]; phase=namespace(can_see_speaker_names=True) | expected=True ¦ assert can_view_speaker_names(SimpleNamespace(pk=1), obj) is expected | L14→L16 (Sai) | Pass |
+| V2-311-WB-01 | P1 | `test_can_view_speaker_names_branches[teams0-phase0-False]` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_311_can_view_speaker_names.py` | L14→L15 (Đúng) | Pass |
+| V2-311-WB-02 | P2 | `test_can_view_speaker_names_branches[teams1-phase1-True]` | Thực thi thành công nhánh đích và khớp assertion trong `test_V2_311_can_view_speaker_names.py` | L14→L16 (Sai) | Pass |

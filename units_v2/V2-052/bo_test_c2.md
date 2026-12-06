@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/common/management/commands/create_test_event.py` (dòng 54–132)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_052_Command_build_event.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 16`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B3', 'label': 'Sai'}, {'from': 'B12', 'to': 'B13', 'label': ''}, {'from': 'B13', 'to': 'B14', 'label': 'lặp'}, {'from': 'B13', 'to': 'B15', 'label': 'thoát vòng lặp'}, {'from': 'B14', 'to': 'B13', 'label': ''}, {'from': 'B15', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'B4', 'label': 'khớp'}, {'from': 'B3', 'to': 'B5', 'label': 'không khớp'}, {'from': 'B4', 'to': 'B10', 'label': ''}, {'from': 'B5', 'to': 'B6', 'label': 'khớp'}, {'from': 'B5', 'to': 'B7', 'label': 'không khớp'}, {'from': 'B6', 'to': 'B10', 'label': ''}, {'from': 'B7', 'to': 'B8', 'label': 'khớp'}, {'from': 'B7', 'to': 'B9', 'label': 'không khớp'}, {'from': 'B8', 'to': 'B10', 'label': ''}, {'from': 'B9', 'to': 'B10', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 16`, `E = 19`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

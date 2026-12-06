@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/submission/domain/submission.py` (dòng 383–404)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_096_send_state_mail.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 12`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'khớp'}, {'from': 'B1', 'to': 'B3', 'label': 'không khớp'}, {'from': 'B10', 'to': 'B7', 'label': ''}, {'from': 'B2', 'to': 'B6', 'label': ''}, {'from': 'B3', 'to': 'B4', 'label': 'khớp'}, {'from': 'B3', 'to': 'B5', 'label': 'không khớp'}, {'from': 'B4', 'to': 'B6', 'label': ''}, {'from': 'B5', 'to': 'EXIT', 'label': ''}, {'from': 'B6', 'to': 'B7', 'label': ''}, {'from': 'B7', 'to': 'B8', 'label': 'lặp'}, {'from': 'B7', 'to': 'EXIT', 'label': 'thoát vòng lặp'}, {'from': 'B8', 'to': 'B10', 'label': 'Sai'}, {'from': 'B8', 'to': 'B9', 'label': 'Đúng'}, {'from': 'B9', 'to': 'B7', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 5`, `C2 = 8/8 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 12`, `E = 15`, `V(G) = 5`, `C2 = 8/8 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

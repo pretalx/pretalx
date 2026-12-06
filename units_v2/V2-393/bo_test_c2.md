@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/submission/models/submission.py` (dòng 587–595)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_393_Submission_display_title_with_speakers.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 5`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B3', 'label': 'Sai'}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 5`, `E = 5`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

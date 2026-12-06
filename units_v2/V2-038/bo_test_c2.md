@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/orga/views/submission.py` (dòng 254–305)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_038_SubmissionStateChange_form_valid.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 14`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B6', 'label': 'Sai'}, {'from': 'B10', 'to': 'B11', 'label': 'Đúng'}, {'from': 'B10', 'to': 'B12', 'label': 'Sai'}, {'from': 'B11', 'to': 'B12', 'label': ''}, {'from': 'B12', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B4', 'to': 'B6', 'label': 'Sai'}, {'from': 'B5', 'to': 'EXIT', 'label': ''}, {'from': 'B6', 'to': 'B8', 'label': 'Đúng'}, {'from': 'B6', 'to': 'B9', 'label': 'Sai'}, {'from': 'B7', 'to': 'EXIT', 'label': ''}, {'from': 'B8', 'to': 'EXIT', 'label': ''}, {'from': 'B9', 'to': 'B10', 'label': 'Đúng'}, {'from': 'B9', 'to': 'B12', 'label': 'Sai'}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 7`, `C2 = 12/12 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 14`, `E = 19`, `V(G) = 7`, `C2 = 12/12 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

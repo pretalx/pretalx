@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/common/signals.py` (dòng 91–125)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_057_EventPluginSignal_send_robust.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 13`, `E = [{'from': 'B10', 'to': 'B8', 'label': ''}, {'from': 'B11', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B4', 'to': 'B6', 'label': 'Sai'}, {'from': 'B5', 'to': 'EXIT', 'label': ''}, {'from': 'B6', 'to': 'B7', 'label': 'Đúng'}, {'from': 'B6', 'to': 'B8', 'label': 'Sai'}, {'from': 'B7', 'to': 'B8', 'label': ''}, {'from': 'B8', 'to': 'B11', 'label': 'thoát vòng lặp'}, {'from': 'B8', 'to': 'B9', 'label': 'lặp'}, {'from': 'B9', 'to': 'B10', 'label': 'Đúng'}, {'from': 'B9', 'to': 'B8', 'label': 'Sai'}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 13`, `E = 16`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

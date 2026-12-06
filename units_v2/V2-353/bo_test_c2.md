@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/orga/views/submission.py` (dòng 543–551)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_353_SubmissionContent_object.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = [{'from': 'B1', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = 6`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

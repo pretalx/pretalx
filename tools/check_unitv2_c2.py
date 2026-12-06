@@ -50,7 +50,7 @@ def main() -> int:
     args = ap.parse_args()
 
     data_path = Path(args.data_file)
-    if not data_path.is_absolute():
+    if not data_path.is_absolute() and not data_path.exists():
         data_path = ROOT / data_path
     data = CoverageData(str(data_path))
     data.read()

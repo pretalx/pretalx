@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/event/domain/plugins.py` (dòng 7–23)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_062_apply_plugin_changes.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 11`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B3', 'label': 'Sai'}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'B4', 'label': 'lặp'}, {'from': 'B3', 'to': 'B6', 'label': 'thoát vòng lặp'}, {'from': 'B4', 'to': 'B3', 'label': 'Sai'}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B5', 'to': 'B3', 'label': ''}, {'from': 'B6', 'to': 'B7', 'label': 'lặp'}, {'from': 'B6', 'to': 'B9', 'label': 'thoát vòng lặp'}, {'from': 'B7', 'to': 'B6', 'label': 'Sai'}, {'from': 'B7', 'to': 'B8', 'label': 'Đúng'}, {'from': 'B8', 'to': 'B6', 'label': ''}, {'from': 'B9', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 11`, `E = 15`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

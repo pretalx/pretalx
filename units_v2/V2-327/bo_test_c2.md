@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/orga/views/cfp.py` (dòng 594–618)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_327_CfPQuestionRemind_form_valid.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 7`, `E = [{'from': 'B1', 'to': 'B2', 'label': ''}, {'from': 'B2', 'to': 'B3', 'label': 'lặp'}, {'from': 'B2', 'to': 'B5', 'label': 'thoát vòng lặp'}, {'from': 'B3', 'to': 'B2', 'label': ''}, {'from': 'B4', 'to': 'B2', 'label': ''}, {'from': 'B5', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 7`, `E = 7`, `V(G) = 2`, `C2 = 2/2 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

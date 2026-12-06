@@ -1,4 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U216-WB-01,U216,ReviewSubmission.post,test_U216_ReviewSubmission_post.py,test_review_submission_post_delegates_to_super,L695→L700 (Sai); L700→L706 (Sai),Kịch bản dựng trong test: review submission post delegates to super,"assert view.post(request) == ""super-post""",Pass
-U216-WB-02,U216,ReviewSubmission.post,test_U216_ReviewSubmission_post.py,test_review_submission_post_abstain,L695→L696 (Đúng),Kịch bản dựng trong test: review submission post abstain,"assert calls == [{""user"": request.user, ""submission"": view.submission}]; assert response.status_code == 302; assert response.url == ""/orga/review/next/""",Pass
-U216-WB-03,U216,ReviewSubmission.post,test_U216_ReviewSubmission_post.py,test_review_submission_post_skip_for_now,L695→L700 (Sai); L700→L701 (Đúng),Kịch bản dựng trong test: review submission post skip for now,"assert request.session[""conf_ignored_reviews""] == [42]; assert response.status_code == 302; assert response.url == ""/orga/review/next/""",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-182-WB-01,V2-182,ReviewSubmission.post,test_V2_182_ReviewSubmission_post.py,test_review_submission_post_delegates_to_super,L695→L700 (Sai); L700→L706 (Sai),START → 1 → 3 → 5 → EXIT,Pass
+V2-182-WB-02,V2-182,ReviewSubmission.post,test_V2_182_ReviewSubmission_post.py,test_review_submission_post_abstain,L695→L696 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-182-WB-03,V2-182,ReviewSubmission.post,test_V2_182_ReviewSubmission_post.py,test_review_submission_post_skip_for_now,L695→L700 (Sai); L700→L701 (Đúng),START → 1 → 3 → 4 → EXIT,Pass

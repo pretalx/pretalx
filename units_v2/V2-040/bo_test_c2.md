@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/person/models/user.py` (dòng 289–311)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_040_User_get_events_with_any_permission.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 14`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B3', 'label': 'Sai'}, {'from': 'B10', 'to': 'B9', 'label': ''}, {'from': 'B11', 'to': 'EXIT', 'label': ''}, {'from': 'B12', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'B12', 'label': 'Sai'}, {'from': 'B3', 'to': 'B4', 'label': 'Đúng'}, {'from': 'B4', 'to': 'B5', 'label': ''}, {'from': 'B5', 'to': 'B11', 'label': 'thoát vòng lặp'}, {'from': 'B5', 'to': 'B6', 'label': 'lặp'}, {'from': 'B6', 'to': 'B7', 'label': 'Đúng'}, {'from': 'B6', 'to': 'B9', 'label': 'Sai'}, {'from': 'B7', 'to': 'B5', 'label': 'thoát vòng lặp'}, {'from': 'B7', 'to': 'B8', 'label': 'lặp'}, {'from': 'B8', 'to': 'B7', 'label': ''}, {'from': 'B9', 'to': 'B10', 'label': 'lặp'}, {'from': 'B9', 'to': 'B5', 'label': 'thoát vòng lặp'}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 7`, `C2 = 12/12 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 14`, `E = 19`, `V(G) = 7`, `C2 = 12/12 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

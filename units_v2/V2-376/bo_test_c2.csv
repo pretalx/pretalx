@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U387-WB-01,U387,Schedule.previous_schedule,test_U387_Schedule_previous_schedule.py,test_previous_schedule_with_published_filters_earlier,L116→L117 (Đúng),Kịch bản dựng trong test: with published filters earlier,"assert result is prev; assert query.calls == [ (""exclude"", {""pk"": 2}), (""filter"", {""published__lt"": published}), (""order_by"", (""-published"",)), ]",Pass
-U387-WB-02,U387,Schedule.previous_schedule,test_U387_Schedule_previous_schedule.py,test_previous_schedule_without_published_skips_published_filter,L116→L118 (Sai),Kịch bản dựng trong test: without published skips published filter,"assert result is prev; assert query.calls == [ (""exclude"", {""pk"": 3}), (""order_by"", (""-published"",)), ]",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-376-WB-01,V2-376,Schedule.previous_schedule,test_V2_376_Schedule_previous_schedule.py,test_previous_schedule_with_published_filters_earlier,L116→L117 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-376-WB-02,V2-376,Schedule.previous_schedule,test_V2_376_Schedule_previous_schedule.py,test_previous_schedule_without_published_skips_published_filter,L116→L118 (Sai),START → 1 → 3 → EXIT,Pass

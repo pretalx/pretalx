@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/common/receivers.py` (dòng 111–148)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_107_copy_table_exports.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 10`, `E = [{'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B4', 'to': 'B6', 'label': 'Sai'}, {'from': 'B5', 'to': 'EXIT', 'label': ''}, {'from': 'B6', 'to': 'B7', 'label': ''}, {'from': 'B7', 'to': 'B8', 'label': 'lặp'}, {'from': 'B7', 'to': 'EXIT', 'label': 'thoát vòng lặp'}, {'from': 'B8', 'to': 'B7', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 4`, `C2 = 6/6 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 10`, `E = 11`, `V(G) = 4`, `C2 = 6/6 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

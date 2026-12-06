@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/orga/forms/submission.py` (dòng 187–215)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_023_AddSpeakerForm_clean.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 16`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B7', 'label': 'Sai'}, {'from': 'B10', 'to': 'B11', 'label': 'Đúng'}, {'from': 'B10', 'to': 'B14', 'label': 'Sai'}, {'from': 'B11', 'to': 'B14', 'label': ''}, {'from': 'B12', 'to': 'B13', 'label': 'Đúng'}, {'from': 'B12', 'to': 'B14', 'label': 'Sai'}, {'from': 'B13', 'to': 'B14', 'label': ''}, {'from': 'B14', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B6', 'label': 'Sai'}, {'from': 'B3', 'to': 'B4', 'label': 'Đúng'}, {'from': 'B3', 'to': 'B5', 'label': 'Sai'}, {'from': 'B4', 'to': 'B6', 'label': ''}, {'from': 'B5', 'to': 'B6', 'label': ''}, {'from': 'B6', 'to': 'EXIT', 'label': ''}, {'from': 'B7', 'to': 'B8', 'label': 'Đúng'}, {'from': 'B7', 'to': 'B9', 'label': 'Sai'}, {'from': 'B8', 'to': 'B9', 'label': ''}, {'from': 'B9', 'to': 'B10', 'label': 'Đúng'}, {'from': 'B9', 'to': 'B12', 'label': 'Sai'}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 8`, `C2 = 14/14 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 16`, `E = 22`, `V(G) = 8`, `C2 = 14/14 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

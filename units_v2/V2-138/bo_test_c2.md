@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/cfp/flow/base.py` (dòng 65–70)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_138_BaseCfPStep_get_prev_applicable.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'Đúng'}, {'from': 'B1', 'to': 'EXIT', 'label': 'Sai'}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'EXIT', 'label': ''}, {'from': 'B4', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 6`, `E = 7`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

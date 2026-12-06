@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U191-WB-01,U191,create_speaker_profile,test_U191_create_speaker_profile.py,test_create_speaker_profile_requires_email_or_name,L25→L26 (Đúng),Kịch bản dựng trong test: requires email or name,ném ValueError,Pass
-U191-WB-02,U191,create_speaker_profile,test_U191_create_speaker_profile.py,test_create_speaker_profile_saves_and_logs,L25→L27 (Sai),Kịch bản dựng trong test: saves and logs,"assert result is created[0]; assert result.saved is True; assert result.kwargs == { ""event"": event, ""name"": ""Ada Lovelace"", ""email"": ""ada@example.com"", ""locale"": ""en"", ""origin"": SpeakerProfileOrigin.ORGA, }; … (+1 assert)",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-358-WB-01,V2-358,create_speaker_profile,test_V2_358_create_speaker_profile.py,test_create_speaker_profile_requires_email_or_name,L25→L26 (Đúng),START → 1 → 2 → EXIT,Pass
+V2-358-WB-02,V2-358,create_speaker_profile,test_V2_358_create_speaker_profile.py,test_create_speaker_profile_saves_and_logs,L25→L27 (Sai),START → 1 → 3 → EXIT,Pass

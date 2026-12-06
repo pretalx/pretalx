@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/common/components.py` (dòng 79–88)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_048_find_slots.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 9`, `E = [{'from': 'B1', 'to': 'B2', 'label': 'lặp'}, {'from': 'B1', 'to': 'EXIT', 'label': 'thoát vòng lặp'}, {'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'B1', 'label': ''}, {'from': 'B4', 'to': 'B1', 'label': 'Sai'}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B5', 'to': 'B1', 'label': 'thoát vòng lặp'}, {'from': 'B5', 'to': 'B6', 'label': 'lặp'}, {'from': 'B6', 'to': 'B5', 'label': 'Sai'}, {'from': 'B6', 'to': 'B7', 'label': 'Đúng'}, {'from': 'B7', 'to': 'B5', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 9`, `E = 13`, `V(G) = 6`, `C2 = 10/10 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

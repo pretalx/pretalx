@@ -1,3 +1,3 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U302-WB-01,U302,get_full_notifications,test_U302_get_full_notifications.py,test_get_full_notifications_filters_scheduled_talks_for_speaker,L41→L43 (Sai),Kịch bản dựng trong test: filters scheduled talks for speaker,"assert result == {""create"": filtered_talks, ""update"": []}; assert calls == [{""submission__speakers"": speaker}]",Pass
-U302-WB-02,U302,get_full_notifications,test_U302_get_full_notifications.py,test_get_full_notifications_returns_empty_without_schedule_or_speaker[None-speaker0],L41→L42 (Đúng),current_schedule=None; speaker=namespace(pk=1),"assert get_full_notifications(speaker, event) == {""create"": [], ""update"": []}",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-373-WB-01,V2-373,get_full_notifications,test_V2_373_get_full_notifications.py,test_get_full_notifications_filters_scheduled_talks_for_speaker,L41→L43 (Sai),START → 1 → 3 → EXIT,Pass
+V2-373-WB-02,V2-373,get_full_notifications,test_V2_373_get_full_notifications.py,test_get_full_notifications_returns_empty_without_schedule_or_speaker[None-speaker0],L41→L42 (Đúng),START → 1 → 2 → EXIT,Pass

@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/person/validators.py` (dòng 8–27)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_190_validate_email_unique.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 7`, `E = [{'from': 'B2', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B2', 'to': 'B4', 'label': 'Sai'}, {'from': 'B3', 'to': 'B4', 'label': ''}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B4', 'to': 'EXIT', 'label': 'Sai'}, {'from': 'B5', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 7`, `E = 7`, `V(G) = 3`, `C2 = 4/4 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

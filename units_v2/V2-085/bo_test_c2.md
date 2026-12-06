@@ -2,7 +2,7 @@
 
 - Source File: `src/pretalx/orga/views/mails.py` (dòng 164–189)
 - Test File: `kiemthu_tests/Unit_v2/bo_test_c2/test_V2_085_OutboxSend_single_send.py`
-- CFG: [cfg.txt](./cfg.txt) (`N = 13`, `E = [{'from': 'B1', 'to': 'B3', 'label': 'Đúng'}, {'from': 'B1', 'to': 'B4', 'label': 'Sai'}, {'from': 'B10', 'to': 'B11', 'label': ''}, {'from': 'B11', 'to': 'EXIT', 'label': ''}, {'from': 'B2', 'to': 'EXIT', 'label': ''}, {'from': 'B3', 'to': 'B11', 'label': ''}, {'from': 'B4', 'to': 'B5', 'label': 'Đúng'}, {'from': 'B4', 'to': 'B8', 'label': 'Sai'}, {'from': 'B5', 'to': 'B6', 'label': 'lặp'}, {'from': 'B5', 'to': 'B7', 'label': 'thoát vòng lặp'}, {'from': 'B6', 'to': 'B5', 'label': ''}, {'from': 'B7', 'to': 'EXIT', 'label': ''}, {'from': 'B8', 'to': 'B10', 'label': 'Sai'}, {'from': 'B8', 'to': 'B9', 'label': 'Đúng'}, {'from': 'B9', 'to': 'EXIT', 'label': ''}, {'from': 'START', 'to': 'B1', 'label': ''}]`, `V(G) = 5`, `C2 = 8/8 (100.0%)`)
+- CFG: [cfg.txt](./cfg.txt) (`N = 13`, `E = 16`, `V(G) = 5`, `C2 = 8/8 (100.0%)`)
 
 ## 1. Test Paths (theo số node trong `cfg.txt`)
 

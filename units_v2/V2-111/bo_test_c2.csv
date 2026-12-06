@@ -1,4 +1,4 @@
-﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Input,Expected Output (EO),Result
-U120-WB-01,U120,Event.clean,test_U120_Event_clean.py,test_event_clean_normalises_slug_and_validates_uniqueness,L467→L468 (Đúng); L467→L469 (Sai); L472→L474 (Sai); L474→thoát hàm (Sai),Kịch bản dựng trong test: normalises slug and validates uniqueness,"assert ev_new.slug == ""myevent""; assert calls[0] == (""myevent"", None); assert ev_existing.slug == """"; … (+1 assert)",Pass
-U120-WB-02,U120,Event.clean,test_U120_Event_clean.py,test_event_clean_rejects_date_from_after_date_to,L467→L468 (Đúng); L472→L473 (Đúng),Kịch bản dựng trong test: rejects date from after date to,"assert ""date_from"" in exc_info.value.message_dict; ném ValidationError",Pass
-U120-WB-03,U120,Event.clean,test_U120_Event_clean.py,test_event_clean_rejects_locale_not_in_locales,L467→L468 (Đúng); L472→L474 (Sai); L474→L475 (Đúng),Kịch bản dựng trong test: rejects locale not in locales,"assert ""locale"" in exc_info.value.message_dict; ném ValidationError",Pass
+﻿Test Case ID,Unit ID,Unit,Test File,Test,Covered Targets,Test Path,Result
+V2-111-WB-01,V2-111,Event.clean,test_V2_111_Event_clean.py,test_event_clean_normalises_slug_and_validates_uniqueness,L467→L468 (Đúng); L467→L469 (Sai); L472→L474 (Sai); L474→thoát hàm (Sai),START → 1 → 2 → 1 → 3 → 4 → 6 → EXIT,Pass
+V2-111-WB-02,V2-111,Event.clean,test_V2_111_Event_clean.py,test_event_clean_rejects_date_from_after_date_to,L467→L468 (Đúng); L472→L473 (Đúng),START → 1 → 2 → 4 → 5 → EXIT,Pass
+V2-111-WB-03,V2-111,Event.clean,test_V2_111_Event_clean.py,test_event_clean_rejects_locale_not_in_locales,L467→L468 (Đúng); L472→L474 (Sai); L474→L475 (Đúng),START → 1 → 2 → 4 → 6 → 7 → EXIT,Pass
