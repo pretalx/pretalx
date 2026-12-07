@@ -47,7 +47,7 @@ B. Isolation
 
 #. ``related_name`` values on foreign keys to pretalx models start with the
    plugin's name or are otherwise very clearly namespaced to prevent future
-   collisisons.
+   collisions.
 
 C. Security
 -----------
@@ -56,10 +56,14 @@ C. Security
    ``PermissionRequired`` or a ``has_perm`` check. Remember that the middleware
    only checks that the user may view the event at all.
 
+#. Public views check the ``event.view_event`` permission, for example
+   through ``EventPageMixin``. The middleware does not check whether the
+   event is public.
+
 #. API views use ``ApiPermission & PluginPermission`` and set
    ``plugin_required``.
 
-#. Querysets in views filter by ``request.event``, including whenn looking up
+#. Querysets in views filter by ``request.event``, including when looking up
    objects by ID.
 
 #. Models with an event relation use ``django_scopes.ScopedManager``, so a
