@@ -10,6 +10,7 @@ from pretalx.api.documentation import extend_schema
 from pretalx.api.serializers.log import ActivityLogSerializer
 from pretalx.api.versions import get_api_version_from_request, get_serializer_by_version
 from pretalx.event.models import Event
+from pretalx.person.rules import is_only_reviewer
 
 
 class ApiVersionException(exceptions.APIException):
@@ -129,8 +130,10 @@ class ActivityLogMixin:
     @action(detail=True, methods=["GET"], url_path="log")
     def log(self, request, **kwargs):
         """Return log entries for this object."""
-        if request.user.is_anonymous or not request.user.has_perm(
-            self.log_permission, self.event
+        if (
+            request.user.is_anonymous
+            or not request.user.has_perm(self.log_permission, self.event)
+            or is_only_reviewer(request.user, self.event)
         ):
             raise exceptions.PermissionDenied
         obj = self.get_object()

@@ -342,4 +342,8 @@ reviewers in all views, including expanded fields several layers deep, would be
 too easy to get wrong, so instead, we’re disabling API access for that time
 entirely.
 
+For the same reason, users with *only* reviewer permissions cannot access
+the ``…/{id}/log/`` endpoints at any time, as log entries may contain data
+that reviewers are not allowed to see.
+
 .. _CSRF policies: https://docs.djangoproject.com/en/stable/howto/csrf/#using-csrf-protection-with-ajax
