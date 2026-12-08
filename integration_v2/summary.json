@@ -1,0 +1,866 @@
+{
+  "scope": {
+    "source_root": "src/pretalx",
+    "excluded_dirs": [
+      "migrations",
+      "tests"
+    ],
+    "base_module_in_degree_threshold": 25,
+    "unit_v2_source": "reports/unitv2/unitv2_400.csv"
+  },
+  "metrics": {
+    "module_count": 466,
+    "import_edge_count": 1753,
+    "package_l2_count": 17,
+    "package_edge_count": 86,
+    "bidirectional_package_pair_count": 32,
+    "modules_with_unit_v2_count": 175,
+    "base_module_count": 12,
+    "interface_call_count": 2483,
+    "edges_with_calls_count": 1084
+  },
+  "preliminary_check": {
+    "module_count": {
+      "expected": 466,
+      "measured": 466,
+      "match": true
+    },
+    "import_edge_count": {
+      "expected": 1753,
+      "measured": 1753,
+      "match": true
+    },
+    "package_l2_count": {
+      "expected": 17,
+      "measured": 17,
+      "match": true
+    },
+    "package_edge_count": {
+      "expected": 86,
+      "measured": 86,
+      "match": true
+    },
+    "bidirectional_package_pair_count": {
+      "expected": 32,
+      "measured": 32,
+      "match": true
+    },
+    "modules_with_unit_v2_count": {
+      "expected": 175,
+      "measured": 175,
+      "match": true
+    },
+    "base_module_count": {
+      "expected": 12,
+      "measured": 12,
+      "match": true
+    }
+  },
+  "packages_l2": [
+    "__init__",
+    "__main__",
+    "_build",
+    "agenda",
+    "api",
+    "celery_app",
+    "cfp",
+    "common",
+    "event",
+    "mail",
+    "orga",
+    "person",
+    "schedule",
+    "settings",
+    "submission",
+    "urls",
+    "wsgi"
+  ],
+  "bidirectional_package_pairs": [
+    {
+      "pkg_a": "agenda",
+      "pkg_b": "orga"
+    },
+    {
+      "pkg_a": "agenda",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "agenda",
+      "pkg_b": "schedule"
+    },
+    {
+      "pkg_a": "agenda",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "api",
+      "pkg_b": "orga"
+    },
+    {
+      "pkg_a": "api",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "celery_app",
+      "pkg_b": "common"
+    },
+    {
+      "pkg_a": "cfp",
+      "pkg_b": "common"
+    },
+    {
+      "pkg_a": "cfp",
+      "pkg_b": "event"
+    },
+    {
+      "pkg_a": "cfp",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "cfp",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "event"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "mail"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "orga"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "schedule"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "settings"
+    },
+    {
+      "pkg_a": "common",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "event",
+      "pkg_b": "mail"
+    },
+    {
+      "pkg_a": "event",
+      "pkg_b": "orga"
+    },
+    {
+      "pkg_a": "event",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "event",
+      "pkg_b": "schedule"
+    },
+    {
+      "pkg_a": "event",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "mail",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "mail",
+      "pkg_b": "schedule"
+    },
+    {
+      "pkg_a": "mail",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "orga",
+      "pkg_b": "person"
+    },
+    {
+      "pkg_a": "orga",
+      "pkg_b": "schedule"
+    },
+    {
+      "pkg_a": "orga",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "person",
+      "pkg_b": "schedule"
+    },
+    {
+      "pkg_a": "person",
+      "pkg_b": "submission"
+    },
+    {
+      "pkg_a": "schedule",
+      "pkg_b": "submission"
+    }
+  ],
+  "base_modules": [
+    {
+      "module": "submission.models",
+      "in_degree": 85,
+      "out_degree": 12,
+      "package_l2": "submission"
+    },
+    {
+      "module": "person.models",
+      "in_degree": 68,
+      "out_degree": 7,
+      "package_l2": "person"
+    },
+    {
+      "module": "common.text.phrases",
+      "in_degree": 62,
+      "out_degree": 0,
+      "package_l2": "common"
+    },
+    {
+      "module": "event.models",
+      "in_degree": 38,
+      "out_degree": 2,
+      "package_l2": "event"
+    },
+    {
+      "module": "submission.domain.queries.submission",
+      "in_degree": 36,
+      "out_degree": 7,
+      "package_l2": "submission"
+    },
+    {
+      "module": "common.models.mixins",
+      "in_degree": 30,
+      "out_degree": 5,
+      "package_l2": "common"
+    },
+    {
+      "module": "schedule.models",
+      "in_degree": 30,
+      "out_degree": 4,
+      "package_l2": "schedule"
+    },
+    {
+      "module": "submission.enums",
+      "in_degree": 30,
+      "out_degree": 0,
+      "package_l2": "submission"
+    },
+    {
+      "module": "common.forms.widgets",
+      "in_degree": 29,
+      "out_degree": 5,
+      "package_l2": "common"
+    },
+    {
+      "module": "common.urls",
+      "in_degree": 28,
+      "out_degree": 0,
+      "package_l2": "common"
+    },
+    {
+      "module": "common.signals",
+      "in_degree": 26,
+      "out_degree": 1,
+      "package_l2": "common"
+    },
+    {
+      "module": "mail.enums",
+      "in_degree": 26,
+      "out_degree": 0,
+      "package_l2": "mail"
+    }
+  ],
+  "base_module_policy": "Các module nền (được từ 25 module khác import trở lên) được xử lý như tầng dưới cùng, có sẵn thật khi chạy kiểm thử tích hợp cùng CSDL test của Django; không đưa vào cây cụm tích hợp.",
+  "ast_limitations": [
+    "Phân tích AST tĩnh bỏ sót phụ thuộc gián tiếp như tín hiệu Django (signal dispatch động), import_string và cơ chế plugin.",
+    "Các lời gọi qua thuộc tính động trên biến/tham số kiểu không xác định tĩnh không được nối thành cạnh import trực tiếp.",
+    "Chỉ tích hợp các phụ thuộc import trực tiếp giữa các module trong src/pretalx/."
+  ],
+  "cluster_selection": {
+    "rules": {
+      "max_depth_levels": 3,
+      "require_all_3_levels": true,
+      "max_modules_per_cluster": 12,
+      "exclude_base_modules": true,
+      "ranking_key": "(-unit_v2_module_count, module_count, root_module)",
+      "target_cluster_count": 4,
+      "distinct_root_packages": true,
+      "max_pairwise_module_overlap": 2
+    },
+    "candidate_count_check": {
+      "expected": 125,
+      "measured": 125,
+      "match": true
+    },
+    "selected_clusters": [
+      {
+        "cluster_id": "C1",
+        "rank": 1,
+        "root_module": "common.models.log",
+        "root_pkg": "common",
+        "module_count": 12,
+        "unit_v2_module_count": 10,
+        "level_counts": {
+          "level0": 1,
+          "level1": 3,
+          "level2": 8
+        },
+        "levels": {
+          "level0": [
+            "common.models.log"
+          ],
+          "level1": [
+            "common.log",
+            "common.models.fields",
+            "common.models.managers"
+          ],
+          "level2": [
+            "common.forms.fields",
+            "common.language",
+            "event.interfaces.forms.event",
+            "event.models.event",
+            "mail.interfaces.forms.config",
+            "mail.models",
+            "orga.forms.cfp",
+            "submission.interfaces.forms.review"
+          ]
+        },
+        "tree_edges": [
+          {
+            "source": "common.log",
+            "target": "common.language",
+            "interface_call_count": 1
+          },
+          {
+            "source": "common.log",
+            "target": "event.interfaces.forms.event",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.log",
+            "target": "event.models.event",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.log",
+            "target": "mail.interfaces.forms.config",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.log",
+            "target": "mail.models",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.log",
+            "target": "orga.forms.cfp",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.log",
+            "target": "submission.interfaces.forms.review",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.models.fields",
+            "target": "common.forms.fields",
+            "interface_call_count": 0
+          },
+          {
+            "source": "common.models.log",
+            "target": "common.log",
+            "interface_call_count": 2
+          },
+          {
+            "source": "common.models.log",
+            "target": "common.models.fields",
+            "interface_call_count": 1
+          },
+          {
+            "source": "common.models.log",
+            "target": "common.models.managers",
+            "interface_call_count": 1
+          }
+        ],
+        "back_or_same_level_edges": [
+          {
+            "source": "common.log",
+            "target": "common.models.log",
+            "interface_call_count": 0
+          },
+          {
+            "source": "event.interfaces.forms.event",
+            "target": "common.forms.fields",
+            "interface_call_count": 4
+          },
+          {
+            "source": "event.interfaces.forms.event",
+            "target": "event.models.event",
+            "interface_call_count": 0
+          },
+          {
+            "source": "event.models.event",
+            "target": "common.language",
+            "interface_call_count": 0
+          },
+          {
+            "source": "event.models.event",
+            "target": "common.models.fields",
+            "interface_call_count": 2
+          },
+          {
+            "source": "event.models.event",
+            "target": "common.models.managers",
+            "interface_call_count": 2
+          }
+        ],
+        "tree_interface_call_count": 5,
+        "back_edge_interface_call_count": 8
+      },
+      {
+        "cluster_id": "C2",
+        "rank": 3,
+        "root_module": "cfp.views.wizard",
+        "root_pkg": "cfp",
+        "module_count": 11,
+        "unit_v2_module_count": 8,
+        "level_counts": {
+          "level0": 1,
+          "level1": 3,
+          "level2": 7
+        },
+        "levels": {
+          "level0": [
+            "cfp.views.wizard"
+          ],
+          "level1": [
+            "cfp.flow",
+            "cfp.views.event",
+            "submission.domain.cfp"
+          ],
+          "level2": [
+            "cfp.flow.base",
+            "cfp.flow.flow",
+            "cfp.flow.steps",
+            "cfp.flow.utils",
+            "common.views.mixins",
+            "event.domain.queries.event",
+            "submission.domain.submission"
+          ]
+        },
+        "tree_edges": [
+          {
+            "source": "cfp.flow",
+            "target": "cfp.flow.base",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.flow",
+            "target": "cfp.flow.flow",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.flow",
+            "target": "cfp.flow.steps",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.flow",
+            "target": "cfp.flow.utils",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.views.event",
+            "target": "common.views.mixins",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.views.event",
+            "target": "event.domain.queries.event",
+            "interface_call_count": 1
+          },
+          {
+            "source": "cfp.views.wizard",
+            "target": "cfp.flow",
+            "interface_call_count": 3
+          },
+          {
+            "source": "cfp.views.wizard",
+            "target": "cfp.views.event",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.views.wizard",
+            "target": "submission.domain.cfp",
+            "interface_call_count": 2
+          },
+          {
+            "source": "submission.domain.cfp",
+            "target": "submission.domain.submission",
+            "interface_call_count": 2
+          }
+        ],
+        "back_or_same_level_edges": [
+          {
+            "source": "cfp.flow.base",
+            "target": "cfp.flow.utils",
+            "interface_call_count": 3
+          },
+          {
+            "source": "cfp.flow.flow",
+            "target": "cfp.flow.steps",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.flow.flow",
+            "target": "cfp.flow.utils",
+            "interface_call_count": 2
+          },
+          {
+            "source": "cfp.flow.steps",
+            "target": "cfp.flow.base",
+            "interface_call_count": 0
+          },
+          {
+            "source": "cfp.flow.steps",
+            "target": "submission.domain.submission",
+            "interface_call_count": 3
+          }
+        ],
+        "tree_interface_call_count": 8,
+        "back_edge_interface_call_count": 8
+      },
+      {
+        "cluster_id": "C3",
+        "rank": 4,
+        "root_module": "submission.interfaces.forms.access_code",
+        "root_pkg": "submission",
+        "module_count": 11,
+        "unit_v2_module_count": 8,
+        "level_counts": {
+          "level0": 1,
+          "level1": 3,
+          "level2": 7
+        },
+        "levels": {
+          "level0": [
+            "submission.interfaces.forms.access_code"
+          ],
+          "level1": [
+            "common.text.formatting",
+            "mail.domain.context",
+            "mail.domain.render"
+          ],
+          "level2": [
+            "common.exceptions",
+            "common.templatetags.rich_text",
+            "mail.domain.placeholders",
+            "mail.domain.recipient",
+            "mail.models",
+            "mail.signals",
+            "schedule.domain.notifications"
+          ]
+        },
+        "tree_edges": [
+          {
+            "source": "mail.domain.context",
+            "target": "common.exceptions",
+            "interface_call_count": 1
+          },
+          {
+            "source": "mail.domain.context",
+            "target": "mail.domain.placeholders",
+            "interface_call_count": 24
+          },
+          {
+            "source": "mail.domain.context",
+            "target": "mail.domain.recipient",
+            "interface_call_count": 4
+          },
+          {
+            "source": "mail.domain.context",
+            "target": "mail.signals",
+            "interface_call_count": 1
+          },
+          {
+            "source": "mail.domain.context",
+            "target": "schedule.domain.notifications",
+            "interface_call_count": 5
+          },
+          {
+            "source": "mail.domain.render",
+            "target": "common.exceptions",
+            "interface_call_count": 1
+          },
+          {
+            "source": "mail.domain.render",
+            "target": "common.templatetags.rich_text",
+            "interface_call_count": 2
+          },
+          {
+            "source": "mail.domain.render",
+            "target": "mail.models",
+            "interface_call_count": 2
+          },
+          {
+            "source": "submission.interfaces.forms.access_code",
+            "target": "common.text.formatting",
+            "interface_call_count": 1
+          },
+          {
+            "source": "submission.interfaces.forms.access_code",
+            "target": "mail.domain.context",
+            "interface_call_count": 1
+          },
+          {
+            "source": "submission.interfaces.forms.access_code",
+            "target": "mail.domain.render",
+            "interface_call_count": 1
+          }
+        ],
+        "back_or_same_level_edges": [
+          {
+            "source": "mail.domain.context",
+            "target": "common.text.formatting",
+            "interface_call_count": 0
+          },
+          {
+            "source": "mail.domain.placeholders",
+            "target": "common.templatetags.rich_text",
+            "interface_call_count": 3
+          },
+          {
+            "source": "mail.domain.placeholders",
+            "target": "common.text.formatting",
+            "interface_call_count": 7
+          },
+          {
+            "source": "mail.domain.placeholders",
+            "target": "mail.signals",
+            "interface_call_count": 1
+          },
+          {
+            "source": "mail.domain.render",
+            "target": "common.text.formatting",
+            "interface_call_count": 4
+          },
+          {
+            "source": "mail.domain.render",
+            "target": "mail.domain.context",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.domain.notifications",
+            "target": "mail.domain.recipient",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.domain.notifications",
+            "target": "mail.domain.render",
+            "interface_call_count": 1
+          }
+        ],
+        "tree_interface_call_count": 43,
+        "back_edge_interface_call_count": 18
+      },
+      {
+        "cluster_id": "C4",
+        "rank": 6,
+        "root_module": "schedule.models.room",
+        "root_pkg": "schedule",
+        "module_count": 12,
+        "unit_v2_module_count": 8,
+        "level_counts": {
+          "level0": 1,
+          "level1": 7,
+          "level2": 4
+        },
+        "levels": {
+          "level0": [
+            "schedule.models.room"
+          ],
+          "level1": [
+            "agenda.rules",
+            "common.models.managers",
+            "common.models.settings",
+            "event.rules",
+            "schedule.domain.room",
+            "schedule.models.availability",
+            "submission.rules"
+          ],
+          "level2": [
+            "event.domain.queries.team",
+            "orga.rules",
+            "person.rules",
+            "submission.domain.queries.question"
+          ]
+        },
+        "tree_edges": [
+          {
+            "source": "agenda.rules",
+            "target": "orga.rules",
+            "interface_call_count": 0
+          },
+          {
+            "source": "agenda.rules",
+            "target": "person.rules",
+            "interface_call_count": 0
+          },
+          {
+            "source": "event.rules",
+            "target": "event.domain.queries.team",
+            "interface_call_count": 3
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "agenda.rules",
+            "interface_call_count": 0
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "common.models.managers",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "common.models.settings",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "event.rules",
+            "interface_call_count": 0
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "schedule.domain.room",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "schedule.models.availability",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.models.room",
+            "target": "submission.rules",
+            "interface_call_count": 0
+          },
+          {
+            "source": "submission.rules",
+            "target": "person.rules",
+            "interface_call_count": 1
+          },
+          {
+            "source": "submission.rules",
+            "target": "submission.domain.queries.question",
+            "interface_call_count": 1
+          }
+        ],
+        "back_or_same_level_edges": [
+          {
+            "source": "agenda.rules",
+            "target": "submission.rules",
+            "interface_call_count": 1
+          },
+          {
+            "source": "orga.rules",
+            "target": "event.domain.queries.team",
+            "interface_call_count": 1
+          },
+          {
+            "source": "person.rules",
+            "target": "event.domain.queries.team",
+            "interface_call_count": 1
+          },
+          {
+            "source": "schedule.domain.room",
+            "target": "schedule.models.room",
+            "interface_call_count": 0
+          },
+          {
+            "source": "submission.domain.queries.question",
+            "target": "orga.rules",
+            "interface_call_count": 1
+          },
+          {
+            "source": "submission.domain.queries.question",
+            "target": "person.rules",
+            "interface_call_count": 1
+          }
+        ],
+        "tree_interface_call_count": 9,
+        "back_edge_interface_call_count": 5
+      }
+    ],
+    "pairwise_overlaps": [
+      {
+        "cluster_a": "C1",
+        "cluster_b": "C2",
+        "overlap_count": 0,
+        "shared_modules": []
+      },
+      {
+        "cluster_a": "C1",
+        "cluster_b": "C3",
+        "overlap_count": 1,
+        "shared_modules": [
+          "mail.models"
+        ]
+      },
+      {
+        "cluster_a": "C1",
+        "cluster_b": "C4",
+        "overlap_count": 1,
+        "shared_modules": [
+          "common.models.managers"
+        ]
+      },
+      {
+        "cluster_a": "C2",
+        "cluster_b": "C3",
+        "overlap_count": 0,
+        "shared_modules": []
+      },
+      {
+        "cluster_a": "C2",
+        "cluster_b": "C4",
+        "overlap_count": 0,
+        "shared_modules": []
+      },
+      {
+        "cluster_a": "C3",
+        "cluster_b": "C4",
+        "overlap_count": 0,
+        "shared_modules": []
+      }
+    ],
+    "skipped_top_candidates": [
+      {
+        "rank": 2,
+        "root_module": "submission.models.review",
+        "root_pkg": "submission",
+        "module_count": 9,
+        "unit_v2_module_count": 8,
+        "skip_reason": "Dùng chung > 2 module với C1 (3 module chung: common.forms.fields, common.models.fields, common.models.managers)"
+      },
+      {
+        "rank": 5,
+        "root_module": "common.views.mixins",
+        "root_pkg": "common",
+        "module_count": 12,
+        "unit_v2_module_count": 8,
+        "skip_reason": "Trùng package cấp 2 'common' với C1"
+      }
+    ]
+  }
+}
