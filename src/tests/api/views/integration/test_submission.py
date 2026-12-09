@@ -1355,20 +1355,18 @@ def test_submission_answer_visibility_to_reviewers(
     assert len(content["results"][0]["answers"]) == expected_answer_count
 
 
-def test_submission_reviewer_log_access(client, event, submission, review_token):
+def test_submission_log_denied_for_reviewer(client, event, submission, review_token):
     with scopes_disabled(), scope(event=event):
-        submission.log_action("pretalx.submission.update", data={"note": "Reviewed"})
+        submission.log_action("pretalx.submission.update", data={"note": "Secret"})
 
     response = client.get(
         event.api_urls.submissions + f"{submission.code}/log/",
         follow=True,
         headers={"Authorization": f"Token {review_token.token}"},
     )
-    assert response.status_code == 200
-    content = response.json()
-    assert content["count"] == 1
-    assert content["results"][0]["action_type"] == "pretalx.submission.update"
-    assert content["results"][0]["data"] == {"note": "Reviewed"}
+
+    assert response.status_code == 403
+    assert "Secret" not in response.text
 
 
 @pytest.mark.parametrize(

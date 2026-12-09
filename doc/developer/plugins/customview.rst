@@ -104,11 +104,19 @@ related URLs or ``f"^p/mypluginname"`` for global views. You can then write a
 regular view. It will be automatically ensured that:
 
 * The requested event exists
-* The requested event is visible (either by being public, or if an organiser looks at it)
 * The request involves the correct domain for the event
 * The ``request.event`` attribute contains the correct ``Event`` object
 * The organiser has enabled the plugin
 * The locale middleware has processed the request
+
+pretalx does **not** check that the event is public. Use
+``pretalx.cfp.views.event.EventPageMixin`` (or check the ``event.view_event``
+permission), or your view will show data of events that are not public yet::
+
+    from pretalx.cfp.views.event import EventPageMixin
+
+    class FrontendView(EventPageMixin, TemplateView):
+        ...
 
 
 API views

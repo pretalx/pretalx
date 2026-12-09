@@ -1,14 +1,14 @@
 # SPDX-FileCopyrightText: 2025-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
-from django.db.models import Count, Q
+from django.db.models import Count, Exists, F, OuterRef, Q
 
 from pretalx.orga.rules import can_view_speaker_names
 from pretalx.person.domain.queries.profile import submitters_for_event
 from pretalx.person.models import SpeakerProfile
 from pretalx.person.rules import is_reviewer
 from pretalx.submission.enums import QuestionTarget, QuestionVariant, SubmissionStates
-from pretalx.submission.models import Answer, Submission
+from pretalx.submission.models import Answer, Question, Submission
 
 
 def active_questions(
@@ -262,15 +262,45 @@ def answers_for_user(event, user):
     )
 
 
+def public_speaker_answer_filter():
+    return Q(
+        question__is_public=True,
+        question__active=True,
+        question__event=F("speaker__event"),
+        question__target=QuestionTarget.SPEAKER,
+    )
+
+
+def public_submission_answer_filter():
+    types = Question.submission_types.through.objects.filter(
+        question=OuterRef("question")
+    )
+    tracks = Question.tracks.through.objects.filter(question=OuterRef("question"))
+    return (
+        Q(
+            question__is_public=True,
+            question__active=True,
+            question__event=F("submission__event"),
+            question__target=QuestionTarget.SUBMISSION,
+        )
+        & (
+            ~Exists(types)
+            | Exists(
+                types.filter(submissiontype=OuterRef("submission__submission_type"))
+            )
+        )
+        & (
+            Q(submission__track__isnull=True)
+            | ~Exists(tracks)
+            | Exists(tracks.filter(track=OuterRef("submission__track")))
+        )
+    )
+
+
 def public_answers_for_speaker(speaker):
     """Public-facing speaker-target answers for speaker's profile page."""
     return (
-        speaker.answers.filter(
-            question__is_public=True,
-            question__active=True,
-            question__event=speaker.event,
-            question__target=QuestionTarget.SPEAKER,
-        )
+        speaker.answers.filter(public_speaker_answer_filter())
         .select_related("question")
         .order_by("question__position")
     )
@@ -278,21 +308,9 @@ def public_answers_for_speaker(speaker):
 
 def public_answers_for_submission(submission):
     """Public-facing submission answers for the public talk page."""
-    qs = submission.answers.filter(
-        Q(question__submission_types__in=[submission.submission_type])
-        | Q(question__submission_types__isnull=True),
-        question__is_public=True,
-        question__active=True,
-        question__event=submission.event,
-        question__target=QuestionTarget.SUBMISSION,
-    )
-    if submission.track:
-        qs = qs.filter(
-            Q(question__tracks__in=[submission.track])
-            | Q(question__tracks__isnull=True)
-        )
     return (
-        qs.select_related("question")
+        submission.answers.filter(public_submission_answer_filter())
+        .select_related("question")
         .prefetch_related("options")
         .order_by("question__position")
     )

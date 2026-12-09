@@ -14,6 +14,9 @@ If you’re not quite sure what kind of plugin you’d like to work on, check ou
 our `plugin idea collection`_, or add entries there yourself. If you develop
 a plugin, please add it to our `plugin list`_!
 
+Before you publish your plugin, go through the :ref:`plugin quality
+checklist <pluginquality>`.
+
 .. toctree::
    :maxdepth: 2
 
@@ -22,6 +25,7 @@ a plugin, please add it to our `plugin list`_!
    recording
    exporter
    authentication
+   quality
 
 .. _plugin idea collection: https://github.com/pretalx/pretalx/wiki/Plugin-ideas
 .. _plugin list: https://github.com/pretalx/pretalx/wiki/Plugins
