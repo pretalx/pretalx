@@ -94,8 +94,9 @@
         },
         "time_zone_name": {
           "type": "string",
-          "examples": ["Europe/Amsterdam", "Europe/Berlin", "UTC"],
-          "pattern": "^([A-Z][a-z]+/[A-Z][a-z]+)|UTC$"
+          "description": "IANA time zone database name (tzdb), e.g. as listed in https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. The pattern only checks the syntax, not that the zone exists.",
+          "examples": ["Europe/Amsterdam", "Europe/Berlin", "America/New_York", "US/Pacific", "UTC"],
+          "pattern": "^[A-Z][A-Za-z0-9_+-]*(/[A-Z][A-Za-z0-9_+-]*)*$"
         },
         "logo": {
           "type": "string",
@@ -351,7 +352,7 @@
         "guid": {
           "type": "string",
           "format": "uuid",
-          "description": "Person UUID generated from email address via uuid5(NS_URL, 'acct:user@domain.tld') or random uuid4() if email not available"
+          "description": "Person UUID, if not available it can be generated from email address via uuid5(NS_URL, 'acct:user@domain.tld') or random uuid4() if email not available"
         },
         "id": {
           "type": "integer",
