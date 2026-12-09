@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1080" width="1480" height="1080" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow-pkg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="arrow-pkg-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309"/>
+</marker>
+</defs>
+<rect width="1480" height="1080" fill="#f8fafc"/>
+<text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">Đồ thị phụ thuộc mức Package cấp 2 — pretalx</text>
+<text x="36" y="68" font-size="13" fill="#475569">17 packages · 86 cạnh có hướng giữa package (32 cặp hai chiều) · Độ dày cạnh tỉ lệ với số cạnh import giữa module</text>
+<path d="M 495.6 193.7 Q 350.6 327.9 219.4 483.2" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>agenda → __init__: 1 import edges</title></path>
+<path d="M 1178.6 538.0 Q 1125.9 632.7 1106.9 735.5" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>api → orga: 1 import edges</title></path>
+<path d="M 956.9 854.0 Q 854.2 502.3 719.8 190.9" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>celery_app → common: 1 import edges</title></path>
+<path d="M 654.6 152.4 Q 524.6 173.6 395.3 233.2" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>common → cfp: 1 import edges</title></path>
+<path d="M 729.4 180.4 Q 923.1 413.1 1161.2 630.1" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>common → settings: 1 import edges</title></path>
+<path d="M 279.4 384.7 Q 599.6 631.2 941.1 860.9" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>event → celery_app: 1 import edges</title></path>
+<path d="M 282.0 347.1 Q 325.1 322.6 347.0 279.7" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>event → cfp: 1 import edges</title></path>
+<path d="M 252.4 659.6 Q 587.1 775.4 937.4 868.9" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>mail → celery_app: 1 import edges</title></path>
+<path d="M 1118.1 743.7 Q 1171.0 648.9 1190.0 546.3" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>orga → api: 1 import edges</title></path>
+<path d="M 1063.8 795.4 Q 1022.9 815.6 982.0 856.9" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>orga → celery_app: 1 import edges</title></path>
+<path d="M 1067.9 754.1 Q 739.3 501.7 392.5 267.9" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>orga → cfp: 1 import edges</title></path>
+<path d="M 443.3 840.7 Q 501.9 526.6 517.6 208.0" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>person → agenda: 1 import edges</title></path>
+<path d="M 472.4 873.2 Q 771.4 850.7 1056.8 787.4" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>person → orga: 1 import edges</title></path>
+<path d="M 763.3 906.0 Q 505.2 704.6 224.4 518.3" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>schedule → __init__: 1 import edges</title></path>
+<path d="M 827.7 923.2 Q 881.6 915.4 939.2 887.5" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>schedule → celery_app: 1 import edges</title></path>
+<path d="M 826.3 917.0 Q 956.0 874.7 1063.2 802.3" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>schedule → orga: 1 import edges</title></path>
+<path d="M 757.1 918.3 Q 617.8 878.3 476.5 876.4" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>schedule → person: 1 import edges</title></path>
+<path d="M 1158.6 644.1 Q 693.6 562.0 228.6 506.7" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>settings → __init__: 1 import edges</title></path>
+<path d="M 1030.1 289.6 Q 986.1 560.3 965.1 849.2" fill="none" stroke="#64748b" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg)"><title>submission → celery_app: 1 import edges</title></path>
+<path d="M 1038.0 290.2 Q 1044.1 515.9 1090.1 735.7" fill="none" stroke="#d97706" stroke-width="1.36" stroke-opacity="0.42" marker-end="url(#arrow-pkg-bi)"><title>submission → orga: 1 import edges</title></path>
+<path d="M 535.7 199.6 Q 729.5 531.2 948.2 853.7" fill="none" stroke="#64748b" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg)"><title>agenda → celery_app: 2 import edges</title></path>
+<path d="M 491.6 188.3 Q 377.7 256.4 281.3 339.2" fill="none" stroke="#64748b" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg)"><title>agenda → event: 2 import edges</title></path>
+<path d="M 350.6 276.9 Q 277.9 443.4 229.9 610.4" fill="none" stroke="#64748b" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg)"><title>cfp → mail: 2 import edges</title></path>
+<path d="M 722.0 185.4 Q 879.2 474.3 1073.6 743.0" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>common → orga: 2 import edges</title></path>
+<path d="M 282.2 380.4 Q 665.2 592.5 1059.2 761.0" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>event → orga: 2 import edges</title></path>
+<path d="M 228.9 614.2 Q 259.6 508.8 254.3 401.9" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>mail → event: 2 import edges</title></path>
+<path d="M 249.5 665.9 Q 494.9 809.7 754.5 913.4" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>mail → schedule: 2 import edges</title></path>
+<path d="M 469.7 862.0 Q 827.9 711.3 1160.0 524.8" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>person → api: 2 import edges</title></path>
+<path d="M 435.3 840.1 Q 423.8 559.2 369.9 282.9" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>person → cfp: 2 import edges</title></path>
+<path d="M 471.1 885.7 Q 610.8 925.8 751.7 927.7" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>person → schedule: 2 import edges</title></path>
+<path d="M 1166.4 630.6 Q 957.8 380.0 737.0 178.7" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>settings → common: 2 import edges</title></path>
+<path d="M 994.9 245.1 Q 700.0 224.1 398.5 245.6" fill="none" stroke="#d97706" stroke-width="1.55" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>submission → cfp: 2 import edges</title></path>
+<path d="M 540.4 196.3 Q 791.8 491.4 1067.4 748.5" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>agenda → orga: 3 import edges</title></path>
+<path d="M 513.4 203.5 Q 454.2 521.0 438.7 836.1" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>agenda → person: 3 import edges</title></path>
+<path d="M 335.8 263.6 Q 290.4 289.4 269.7 330.1" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>cfp → event: 3 import edges</title></path>
+<path d="M 661.5 170.2 Q 442.9 312.9 223.1 487.0" fill="none" stroke="#64748b" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg)"><title>common → __init__: 3 import edges</title></path>
+<path d="M 693.0 190.5 Q 640.2 535.0 610.3 901.7" fill="none" stroke="#64748b" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg)"><title>common → _build: 3 import edges</title></path>
+<path d="M 274.4 389.9 Q 504.8 662.7 762.4 901.0" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>event → schedule: 3 import edges</title></path>
+<path d="M 1073.5 748.1 Q 826.5 458.3 546.0 196.5" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>orga → agenda: 3 import edges</title></path>
+<path d="M 427.7 841.3 Q 367.2 611.8 268.4 398.4" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>person → event: 3 import edges</title></path>
+<path d="M 781.7 893.5 Q 678.2 541.8 533.7 205.1" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>schedule → agenda: 3 import edges</title></path>
+<path d="M 768.5 900.6 Q 539.5 629.5 280.3 389.8" fill="none" stroke="#d97706" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>schedule → event: 3 import edges</title></path>
+<path d="M 1127.8 352.8 Q 929.9 241.9 746.1 164.4" fill="none" stroke="#64748b" stroke-width="1.69" stroke-opacity="0.43" marker-end="url(#arrow-pkg)"><title>urls → common: 3 import edges</title></path>
+<path d="M 712.9 189.2 Q 809.0 518.6 952.6 851.3" fill="none" stroke="#d97706" stroke-width="1.81" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>common → celery_app: 4 import edges</title></path>
+<path d="M 666.0 176.0 Q 442.2 380.0 244.2 617.9" fill="none" stroke="#d97706" stroke-width="1.81" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>common → mail: 4 import edges</title></path>
+<path d="M 251.5 634.3 Q 638.5 469.7 996.6 270.5" fill="none" stroke="#d97706" stroke-width="1.81" stroke-opacity="0.43" marker-end="url(#arrow-pkg-bi)"><title>mail → submission: 4 import edges</title></path>
+<path d="M 1158.7 508.2 Q 706.4 562.0 257.8 641.3" fill="none" stroke="#64748b" stroke-width="1.92" stroke-opacity="0.44" marker-end="url(#arrow-pkg)"><title>api → mail: 5 import edges</title></path>
+<path d="M 261.1 396.8 Q 322.0 628.0 420.1 839.8" fill="none" stroke="#d97706" stroke-width="1.92" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>event → person: 5 import edges</title></path>
+<path d="M 995.9 238.2 Q 781.6 186.1 555.7 173.7" fill="none" stroke="#d97706" stroke-width="1.92" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>submission → agenda: 5 import edges</title></path>
+<path d="M 994.9 251.7 Q 641.1 282.3 289.6 356.1" fill="none" stroke="#d97706" stroke-width="1.92" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>submission → event: 5 import edges</title></path>
+<path d="M 702.6 190.9 Q 722.1 539.4 784.8 888.7" fill="none" stroke="#d97706" stroke-width="2.02" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>common → schedule: 6 import edges</title></path>
+<path d="M 286.3 361.0 Q 648.1 329.8 991.7 257.6" fill="none" stroke="#d97706" stroke-width="2.02" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>event → submission: 6 import edges</title></path>
+<path d="M 242.9 396.6 Q 211.9 503.2 217.1 608.9" fill="none" stroke="#d97706" stroke-width="2.11" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>event → mail: 7 import edges</title></path>
+<path d="M 760.6 910.0 Q 516.0 766.6 255.6 662.7" fill="none" stroke="#d97706" stroke-width="2.11" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>schedule → mail: 7 import edges</title></path>
+<path d="M 1020.0 286.7 Q 891.8 580.1 803.0 889.6" fill="none" stroke="#d97706" stroke-width="2.11" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>submission → schedule: 7 import edges</title></path>
+<path d="M 239.3 677.0 Q 310.6 778.6 405.3 851.6" fill="none" stroke="#d97706" stroke-width="2.19" stroke-opacity="0.44" marker-end="url(#arrow-pkg-bi)"><title>mail → person: 8 import edges</title></path>
+<path d="M 1159.0 496.6 Q 727.2 419.9 290.2 368.4" fill="none" stroke="#64748b" stroke-width="2.34" stroke-opacity="0.45" marker-end="url(#arrow-pkg)"><title>api → event: 10 import edges</title></path>
+<path d="M 528.5 202.7 Q 633.0 558.1 776.0 891.3" fill="none" stroke="#d97706" stroke-width="2.41" stroke-opacity="0.45" marker-end="url(#arrow-pkg-bi)"><title>agenda → schedule: 11 import edges</title></path>
+<path d="M 364.4 279.5 Q 376.1 564.8 429.2 836.8" fill="none" stroke="#d97706" stroke-width="2.48" stroke-opacity="0.46" marker-end="url(#arrow-pkg-bi)"><title>cfp → person: 12 import edges</title></path>
+<path d="M 550.8 179.3 Q 774.6 233.6 990.8 245.6" fill="none" stroke="#d97706" stroke-width="2.55" stroke-opacity="0.46" marker-end="url(#arrow-pkg-bi)"><title>agenda → submission: 13 import edges</title></path>
+<path d="M 416.3 846.6 Q 345.3 745.4 250.2 672.1" fill="none" stroke="#d97706" stroke-width="2.55" stroke-opacity="0.46" marker-end="url(#arrow-pkg-bi)"><title>person → mail: 13 import edges</title></path>
+<path d="M 1169.3 530.8 Q 984.8 706.2 818.2 897.9" fill="none" stroke="#64748b" stroke-width="2.61" stroke-opacity="0.46" marker-end="url(#arrow-pkg)"><title>api → schedule: 14 import edges</title></path>
+<path d="M 1061.7 790.2 Q 934.9 831.6 825.2 905.8" fill="none" stroke="#d97706" stroke-width="2.61" stroke-opacity="0.46" marker-end="url(#arrow-pkg-bi)"><title>orga → schedule: 14 import edges</title></path>
+<path d="M 462.9 851.4 Q 754.2 578.5 1006.9 283.1" fill="none" stroke="#d97706" stroke-width="2.61" stroke-opacity="0.46" marker-end="url(#arrow-pkg-bi)"><title>person → submission: 14 import edges</title></path>
+<path d="M 1166.9 479.1 Q 957.1 312.9 741.9 172.3" fill="none" stroke="#64748b" stroke-width="2.67" stroke-opacity="0.47" marker-end="url(#arrow-pkg)"><title>api → common: 15 import edges</title></path>
+<path d="M 741.8 164.3 Q 861.4 219.5 991.3 240.7" fill="none" stroke="#d97706" stroke-width="2.67" stroke-opacity="0.47" marker-end="url(#arrow-pkg-bi)"><title>common → submission: 15 import edges</title></path>
+<path d="M 806.4 895.1 Q 936.9 596.3 1024.1 292.4" fill="none" stroke="#d97706" stroke-width="2.67" stroke-opacity="0.47" marker-end="url(#arrow-pkg-bi)"><title>schedule → submission: 15 import edges</title></path>
+<path d="M 998.1 264.6 Q 617.4 426.5 253.4 629.0" fill="none" stroke="#d97706" stroke-width="2.67" stroke-opacity="0.47" marker-end="url(#arrow-pkg-bi)"><title>submission → mail: 15 import edges</title></path>
+<path d="M 656.9 161.2 Q 465.7 232.9 284.8 344.0" fill="none" stroke="#d97706" stroke-width="2.84" stroke-opacity="0.48" marker-end="url(#arrow-pkg-bi)"><title>common → event: 18 import edges</title></path>
+<path d="M 1006.1 276.9 Q 719.5 545.4 462.6 845.6" fill="none" stroke="#d97706" stroke-width="2.84" stroke-opacity="0.48" marker-end="url(#arrow-pkg-bi)"><title>submission → person: 18 import edges</title></path>
+<path d="M 394.5 250.3 Q 700.0 272.1 990.9 251.4" fill="none" stroke="#d97706" stroke-width="2.94" stroke-opacity="0.48" marker-end="url(#arrow-pkg-bi)"><title>cfp → submission: 20 import edges</title></path>
+<path d="M 551.8 171.9 Q 611.7 172.2 652.2 159.7" fill="none" stroke="#64748b" stroke-width="3.04" stroke-opacity="0.49" marker-end="url(#arrow-pkg)"><title>agenda → common: 22 import edges</title></path>
+<path d="M 1161.5 518.9 Q 806.8 668.1 471.4 856.4" fill="none" stroke="#d97706" stroke-width="3.04" stroke-opacity="0.49" marker-end="url(#arrow-pkg-bi)"><title>api → person: 22 import edges</title></path>
+<path d="M 394.2 243.0 Q 538.6 219.5 654.6 166.0" fill="none" stroke="#d97706" stroke-width="3.04" stroke-opacity="0.49" marker-end="url(#arrow-pkg-bi)"><title>cfp → common: 22 import edges</title></path>
+<path d="M 681.8 187.2 Q 545.8 502.3 447.9 837.7" fill="none" stroke="#d97706" stroke-width="3.04" stroke-opacity="0.49" marker-end="url(#arrow-pkg-bi)"><title>common → person: 22 import edges</title></path>
+<path d="M 1064.6 759.0 Q 686.3 549.4 287.4 378.9" fill="none" stroke="#d97706" stroke-width="3.18" stroke-opacity="0.50" marker-end="url(#arrow-pkg-bi)"><title>orga → event: 25 import edges</title></path>
+<path d="M 1060.3 771.1 Q 661.1 699.2 258.1 652.6" fill="none" stroke="#64748b" stroke-width="3.56" stroke-opacity="0.53" marker-end="url(#arrow-pkg)"><title>orga → mail: 34 import edges</title></path>
+<path d="M 789.8 892.1 Q 769.8 533.8 708.8 194.2" fill="none" stroke="#d97706" stroke-width="3.56" stroke-opacity="0.53" marker-end="url(#arrow-pkg-bi)"><title>schedule → common: 34 import edges</title></path>
+<path d="M 245.2 624.3 Q 476.9 413.1 668.0 183.4" fill="none" stroke="#d97706" stroke-width="3.64" stroke-opacity="0.53" marker-end="url(#arrow-pkg-bi)"><title>mail → common: 36 import edges</title></path>
+<path d="M 284.3 352.0 Q 486.8 276.0 657.4 171.2" fill="none" stroke="#d97706" stroke-width="3.68" stroke-opacity="0.53" marker-end="url(#arrow-pkg-bi)"><title>event → common: 37 import edges</title></path>
+<path d="M 1059.8 781.0 Q 764.4 803.2 475.6 867.2" fill="none" stroke="#d97706" stroke-width="3.79" stroke-opacity="0.54" marker-end="url(#arrow-pkg-bi)"><title>orga → person: 40 import edges</title></path>
+<path d="M 450.9 843.0 Q 591.0 518.6 686.0 193.0" fill="none" stroke="#d97706" stroke-width="4.06" stroke-opacity="0.57" marker-end="url(#arrow-pkg-bi)"><title>person → common: 48 import edges</title></path>
+<path d="M 1180.0 468.4 Q 1129.2 368.4 1064.9 284.7" fill="none" stroke="#64748b" stroke-width="4.26" stroke-opacity="0.59" marker-end="url(#arrow-pkg)"><title>api → submission: 54 import edges</title></path>
+<path d="M 1097.9 738.8 Q 1091.8 510.3 1046.3 293.2" fill="none" stroke="#d97706" stroke-width="4.75" stroke-opacity="0.64" marker-end="url(#arrow-pkg-bi)"><title>orga → submission: 71 import edges</title></path>
+<path d="M 998.6 230.4 Q 875.4 173.6 749.3 153.0" fill="none" stroke="#d97706" stroke-width="5.51" stroke-opacity="0.74" marker-end="url(#arrow-pkg-bi)"><title>submission → common: 102 import edges</title></path>
+<path d="M 1080.2 743.5 Q 919.8 448.7 729.3 185.5" fill="none" stroke="#d97706" stroke-width="6.40" stroke-opacity="0.87" marker-end="url(#arrow-pkg-bi)"><title>orga → common: 145 import edges</title></path>
+<g><circle cx="700.0" cy="145.0" r="44.0" fill="#2563eb" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="700.0" y="149.0" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">121</text>
+<text x="700.0" y="83.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">common</text><title>common: 121 modules, 47 có unit v2, in=12, out=11</title></g>
+<g><circle cx="880.6" cy="171.7" r="20.7" fill="#0284c7" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="880.6" y="175.7" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="895.9" y="136.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">wsgi</text><title>wsgi: 1 modules, 0 có unit v2, in=0, out=0</title></g>
+<g><circle cx="1036.8" cy="248.1" r="40.1" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="1036.8" y="252.1" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">67</text>
+<text x="1077.7" y="208.7" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">submission</text><title>submission: 67 modules, 21 có unit v2, in=9, out=9</title></g>
+<g><circle cx="1147.6" cy="363.9" r="20.7" fill="#be123c" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="1147.6" y="367.9" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="1179.9" y="347.2" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">urls</text><title>urls: 1 modules, 0 có unit v2, in=0, out=1</title></g>
+<g><circle cx="1197.9" cy="503.6" r="37.5" fill="#65a30d" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="1197.9" y="507.6" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">52</text>
+<text x="1249.2" y="503.8" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">api</text><title>api: 52 modules, 19 có unit v2, in=2, out=7</title></g>
+<g><circle cx="1180.9" cy="648.1" r="20.7" fill="#9333ea" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="1180.9" y="652.1" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="1214.8" y="659.7" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">settings</text><title>settings: 1 modules, 0 có unit v2, in=1, out=2</title></g>
+<g><circle cx="1099.0" cy="778.0" r="37.3" fill="#059669" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="1099.0" y="782.0" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">51</text>
+<text x="1143.0" y="814.3" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">orga</text><title>orga: 51 modules, 24 có unit v2, in=7, out=10</title></g>
+<g><circle cx="963.2" cy="875.8" r="20.7" fill="#0d9488" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="963.2" y="879.8" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="984.6" y="913.1" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">celery_app</text><title>celery_app: 1 modules, 0 có unit v2, in=7, out=1</title></g>
+<g><circle cx="791.9" cy="928.3" r="34.2" fill="#0891b2" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="791.9" y="932.3" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">36</text>
+<text x="803.0" y="985.2" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">schedule</text><title>schedule: 36 modules, 10 có unit v2, in=8, out=9</title></g>
+<g><circle cx="608.1" cy="928.3" r="20.7" fill="#334155" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="608.1" y="932.3" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="600.1" y="972.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">_build</text><title>_build: 1 modules, 0 có unit v2, in=1, out=0</title></g>
+<g><circle cx="436.8" cy="875.8" r="33.7" fill="#7c3aed" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="436.8" y="879.8" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">34</text>
+<text x="407.3" y="923.4" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">person</text><title>person: 34 modules, 13 có unit v2, in=9, out=9</title></g>
+<g><circle cx="301.0" cy="778.0" r="20.7" fill="#b45309" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="301.0" y="782.0" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="271.2" y="805.8" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">__main__</text><title>__main__: 1 modules, 0 có unit v2, in=0, out=0</title></g>
+<g><circle cx="219.1" cy="648.1" r="33.3" fill="#db2777" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="219.1" y="652.1" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">32</text>
+<text x="173.0" y="662.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">mail</text><title>mail: 32 modules, 11 có unit v2, in=8, out=6</title></g>
+<g><circle cx="202.1" cy="503.6" r="20.7" fill="#475569" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="202.1" y="507.6" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="167.5" y="505.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">__init__</text><title>__init__: 1 modules, 0 có unit v2, in=4, out=0</title></g>
+<g><circle cx="252.4" cy="363.9" r="32.0" fill="#d97706" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="252.4" y="367.9" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">27</text>
+<text x="209.6" y="343.1" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">event</text><title>event: 27 modules, 13 có unit v2, in=9, out=8</title></g>
+<g><circle cx="363.2" cy="248.1" r="29.5" fill="#ea580c" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="363.2" y="252.1" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">18</text>
+<text x="330.3" y="215.6" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">cfp</text><title>cfp: 18 modules, 8 có unit v2, in=5, out=5</title></g>
+<g><circle cx="519.4" cy="171.7" r="30.4" fill="#4f46e5" fill-opacity="0.92" stroke="#0f172a" stroke-width="2"/>
+<text x="519.4" y="175.7" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">21</text>
+<text x="499.8" y="127.8" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">agenda</text><title>agenda: 21 modules, 9 có unit v2, in=4, out=8</title></g>
+<rect x="1170" y="90" width="280" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1186" y="118" font-size="14" font-weight="700" fill="#0f172a">Chú giải</text>
+<circle cx="1198" cy="146" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="1218" y="150" font-size="12" fill="#334155">Package cấp 2 (số = số module)</text>
+<line x1="1186" y1="180" x2="1214" y2="180" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow-pkg)"/>
+<text x="1222" y="184" font-size="12" fill="#334155">Phụ thuộc một chiều</text>
+<line x1="1186" y1="210" x2="1214" y2="210" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-pkg-bi)"/>
+<text x="1222" y="214" font-size="12" fill="#334155">Cặp phụ thuộc hai chiều (32 cặp)</text>
+<line x1="1186" y1="240" x2="1214" y2="240" stroke="#475569" stroke-width="6"/>
+<text x="1222" y="244" font-size="12" fill="#334155">Độ dày ~ số import module</text>
+<text x="1186" y="278" font-size="12" font-weight="600" fill="#0f172a">Top cặp import nhiều nhất:</text>
+<text x="1186" y="296" font-size="11" fill="#475569">• orga → common: 145</text>
+<text x="1186" y="312" font-size="11" fill="#475569">• submission → common: 102</text>
+<text x="1186" y="328" font-size="11" fill="#475569">• orga → submission: 71</text>
+</svg>

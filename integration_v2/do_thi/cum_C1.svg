@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2124 740" width="2124" height="740" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow-tree" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M 0 1 L 9 5 L 0 9 z" fill="#1e293b"/>
+</marker>
+<marker id="arrow-back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+</marker>
+</defs>
+<rect width="2124" height="740" fill="#f8fafc"/>
+<text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">Cụm tích hợp C1: common.models.log</text>
+<text x="36" y="68" font-size="13.5" fill="#475569">Package gốc: common · 12 module (10 có unit v2) · Tầng 0/1/2: 1/3/8 · 11 cạnh cây · 6 cạnh ngược/cùng tầng · 5 lời gọi trên cạnh cây</text>
+<rect x="24" y="93.0" width="2076" height="130" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="38" y="113.0" font-size="12" font-weight="700" fill="#64748b">Tầng 0 (Gốc — Bước 0)</text>
+<rect x="24" y="298.0" width="2076" height="130" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="38" y="318.0" font-size="12" font-weight="700" fill="#64748b">Tầng 1 (Bước 1–3)</text>
+<rect x="24" y="503.0" width="2076" height="130" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="38" y="523.0" font-size="12" font-weight="700" fill="#64748b">Tầng 2 (Bước 4–11)</text>
+<path d="M 814.0 394.0 C 814.0 454.3, 442.0 467.7, 442.0 528.0" fill="none" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arrow-tree)"/>
+<rect x="602.0" y="452.0" width="52" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="628.0" y="464.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">1 calls</text>
+<path d="M 814.0 394.0 C 814.0 454.3, 690.0 467.7, 690.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 814.0 394.0 C 814.0 454.3, 938.0 467.7, 938.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 814.0 394.0 C 814.0 454.3, 1186.0 467.7, 1186.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 814.0 394.0 C 814.0 454.3, 1434.0 467.7, 1434.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 814.0 394.0 C 814.0 454.3, 1682.0 467.7, 1682.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 814.0 394.0 C 814.0 454.3, 1930.0 467.7, 1930.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 1062.0 394.0 C 1062.0 454.3, 194.0 467.7, 194.0 528.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-tree)"/>
+<path d="M 1062.0 189.0 C 1062.0 249.3, 814.0 262.7, 814.0 323.0" fill="none" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arrow-tree)"/>
+<rect x="937.9" y="239.2" width="52" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="963.9" y="251.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">2 calls</text>
+<path d="M 1062.0 189.0 C 1062.0 249.3, 1062.0 262.7, 1062.0 323.0" fill="none" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arrow-tree)"/>
+<rect x="1036.0" y="254.8" width="52" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1062.0" y="266.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">1 calls</text>
+<path d="M 1062.0 189.0 C 1062.0 249.3, 1310.0 262.7, 1310.0 323.0" fill="none" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arrow-tree)"/>
+<rect x="1160.0" y="247.0" width="52" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1186.0" y="259.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">1 calls</text>
+<path d="M 924.0 360.0 C 1227.0 360.0, 1227.0 155.0, 1172.0 155.0" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<path d="M 690.0 531.0 Q 442.0 481.0 194.0 531.0" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<text x="442.0" y="506.0" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">4</text>
+<path d="M 690.0 599.0 Q 814.0 661.0 938.0 599.0" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<path d="M 938.0 531.0 Q 690.0 493.0 442.0 531.0" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<path d="M 1048.0 565.0 C 1242.0 565.0, 1242.0 360.0, 1172.0 360.0" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<path d="M 1048.0 565.0 C 1505.0 565.0, 1505.0 360.0, 1420.0 360.0" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<rect x="952.0" y="121.0" width="220" height="68" rx="8" fill="#eff6ff" stroke="#0f172a" stroke-width="2.8"/>
+<rect x="960.0" y="129.0" width="60" height="18" rx="4" fill="#0f172a"/>
+<text x="990.0" y="141.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 0</text>
+<rect x="1100.0" y="129.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1132.0" y="141.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 1</text>
+<text x="1062.0" y="166.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">common.models.log</text>
+<rect x="704.0" y="326.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="712.0" y="334.0" width="60" height="18" rx="4" fill="#2563eb"/>
+<text x="742.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 1</text>
+<rect x="852.0" y="334.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="884.0" y="346.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 6</text>
+<text x="814.0" y="371.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">common.log</text>
+<rect x="952.0" y="326.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="960.0" y="334.0" width="60" height="18" rx="4" fill="#2563eb"/>
+<text x="990.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 2</text>
+<rect x="1100.0" y="334.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1132.0" y="346.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 1</text>
+<text x="1062.0" y="371.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">common.models.fields</text>
+<rect x="1200.0" y="326.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="1208.0" y="334.0" width="60" height="18" rx="4" fill="#2563eb"/>
+<text x="1238.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 3</text>
+<rect x="1348.0" y="334.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1380.0" y="346.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 1</text>
+<text x="1310.0" y="371.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">common.models.managers</text>
+<rect x="84.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="92.0" y="539.0" width="60" height="18" rx="4" fill="#2563eb"/>
+<text x="122.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 4</text>
+<rect x="232.0" y="539.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="264.0" y="551.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 7</text>
+<text x="194.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">common.forms.fields</text>
+<rect x="332.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="340.0" y="539.0" width="60" height="18" rx="4" fill="#2563eb"/>
+<text x="370.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 5</text>
+<rect x="480.0" y="539.0" width="64" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="512.0" y="551.5" text-anchor="middle" font-size="10" fill="#64748b">chưa có v2</text>
+<text x="442.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">common.language</text>
+<rect x="580.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="588.0" y="539.0" width="60" height="18" rx="4" fill="#d97706"/>
+<text x="618.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 6</text>
+<rect x="728.0" y="539.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="760.0" y="551.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 5</text>
+<text x="690.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">event.interfaces.forms.event</text>
+<rect x="828.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="836.0" y="539.0" width="60" height="18" rx="4" fill="#d97706"/>
+<text x="866.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 7</text>
+<rect x="976.0" y="539.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1008.0" y="551.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 3</text>
+<text x="938.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">event.models.event</text>
+<rect x="1076.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<rect x="1084.0" y="539.0" width="60" height="18" rx="4" fill="#db2777"/>
+<text x="1114.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 8</text>
+<rect x="1224.0" y="539.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1256.0" y="551.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 1</text>
+<text x="1186.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">mail.interfaces.forms.config</text>
+<rect x="1324.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<rect x="1332.0" y="539.0" width="60" height="18" rx="4" fill="#db2777"/>
+<text x="1362.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 9</text>
+<rect x="1472.0" y="539.0" width="64" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="1504.0" y="551.5" text-anchor="middle" font-size="10" fill="#64748b">chưa có v2</text>
+<text x="1434.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">mail.models</text>
+<rect x="1572.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<rect x="1580.0" y="539.0" width="60" height="18" rx="4" fill="#059669"/>
+<text x="1610.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 10</text>
+<rect x="1720.0" y="539.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1752.0" y="551.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 1</text>
+<text x="1682.0" y="576.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">orga.forms.cfp</text>
+<rect x="1820.0" y="531.0" width="220" height="68" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="1828.0" y="539.0" width="60" height="18" rx="4" fill="#dc2626"/>
+<text x="1858.0" y="551.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Bước 11</text>
+<rect x="1968.0" y="539.0" width="64" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.8"/>
+<text x="2000.0" y="551.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">v2: 1</text>
+<text x="1930.0" y="571.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">submission.interfaces.</text>
+<text x="1930.0" y="585.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">forms.review</text>
+<line x1="36" y1="686" x2="72" y2="686" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arrow-tree)"/>
+<text x="80" y="690" font-size="12" fill="#334155">Cạnh cây (tạo thứ tự tích hợp từ trên xuống; nhãn xanh = số lời gọi qua chỗ nối)</text>
+<line x1="600" y1="686" x2="636" y2="686" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+<text x="644" y="690" font-size="12" fill="#334155">Cạnh ngược / cùng tầng (ghi nhận riêng, không tạo bước lắp)</text>
+</svg>
