@@ -990,7 +990,7 @@ class SubmissionSignup(SubmissionViewMixin, Filterable, OrgaTableMixin, ListView
 
 class SubmissionHistory(SubmissionViewMixin, ListView):
     template_name = "orga/submission/history.html"
-    permission_required = "person.orga_list_speakerprofile"
+    permission_required = "submission.orga_update_submission"
     paginate_by = 200
     context_object_name = "log_entries"
 
@@ -1018,7 +1018,7 @@ class SubmissionHistory(SubmissionViewMixin, ListView):
         return context
 
     def get_permission_object(self):
-        return self.request.event
+        return self.submission
 
 
 def serialize_pie_chart_data(counter):
