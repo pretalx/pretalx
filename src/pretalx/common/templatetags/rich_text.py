@@ -159,7 +159,9 @@ def link_regexes():
     )
 
 
-def _linkify_kwargs(callback, *, skip_tags):
+def linkify_kwargs(callback, *, skip_tags):
+    """Default linkifier kwargs. Plugins building their own linkifier should
+    build on these instead of rolling their own."""
     import bleach  # noqa: PLC0415 -- slow import
 
     url_re, email_re = link_regexes()
@@ -192,17 +194,8 @@ def build_linkify_filter(callback, *, skip_tags):
     import bleach  # noqa: PLC0415 -- slow import
 
     return partial(
-        bleach.linkifier.LinkifyFilter, **_linkify_kwargs(callback, skip_tags=skip_tags)
+        bleach.linkifier.LinkifyFilter, **linkify_kwargs(callback, skip_tags=skip_tags)
     )
-
-
-def build_linker(callback=abslink_callback, *, skip_tags=None):
-    """A Linker class that works like the core one. Plugins that linkify
-    without going through Markdown and a cleaner should use this instead
-    of a hand-built linker, as they'd lose the TLD list and Fedi links."""
-    import bleach  # noqa: PLC0415 -- slow import
-
-    return bleach.linkifier.Linker(**_linkify_kwargs(callback, skip_tags=skip_tags))
 
 
 @cache

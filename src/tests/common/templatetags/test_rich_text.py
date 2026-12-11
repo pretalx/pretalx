@@ -5,7 +5,6 @@ import time
 import pytest
 
 from pretalx.common.templatetags.rich_text import (
-    build_linker,
     link_callback,
     render_mail_body,
     render_markdown,
@@ -168,13 +167,6 @@ def test_rich_text_links_fediverse_handles(text, expected_href, expected_text):
     assert "mailto:" not in result
 
 
-def test_build_linker_links_plain_text_with_our_tlds():
-    result = build_linker().linkify("Toot at @rixx@chaos.social")
-
-    assert 'href="https://chaos.social/@rixx"' in result
-    assert ">@rixx@chaos.social</a>" in result
-
-
 @pytest.mark.parametrize(
     "text",
     ("a" * 50000, "a1b." * 12500, "a" * 25000 + "@" + "a" * 25000),
@@ -182,10 +174,10 @@ def test_build_linker_links_plain_text_with_our_tlds():
 )
 def test_linkify_is_linear_on_long_unbroken_runs(text):
     start = time.perf_counter()
-    result = build_linker().linkify(text)
+    result = str(rich_text_abslinks(text))
 
     assert time.perf_counter() - start < 2
-    assert result == text
+    assert result == f"<p>{text}</p>"
 
 
 @pytest.mark.parametrize("text", ("@user@notatld", "@user@", "@@example.com"))
