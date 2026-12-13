@@ -28,7 +28,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
             {% block wizard_form %}
                 {{ wizard.form }}
             {% endblock %}
-            {% include "orga/includes/submit_row.html" %}
+            {% include "orga/includes/submit_row.html" with hide_dirty_state=True %}
         </fieldset>
     </form>
 {% endblock content %}
