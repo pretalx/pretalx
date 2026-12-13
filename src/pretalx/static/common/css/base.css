@@ -321,6 +321,20 @@ legend {
   margin-bottom: 0.5rem;
 }
 
+.btn-split {
+  display: flex;
+  align-items: stretch;
+
+  & > details.dropdown {
+    height: auto;
+
+    & > summary {
+      height: 100%;
+      align-items: center;
+    }
+  }
+}
+
 button:where(:not(.btn-plain)),
 [role="button"]:not(.copyable-text, .dragsort-handle, .btn-plain),
 a.btn,
@@ -355,6 +369,16 @@ summary.btn {
     padding: 0.25rem 0.5rem;
     font-size: 0.875rem;
     border-radius: var(--radius-nav);
+  }
+
+  .btn-split > &:first-child {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .btn-split details.dropdown > & {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
   }
 
   &.large,

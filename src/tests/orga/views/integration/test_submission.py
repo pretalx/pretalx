@@ -4,6 +4,7 @@ import datetime as dt
 from urllib.parse import urlencode
 
 import pytest
+from django.contrib.messages import get_messages
 from django.core import mail as djmail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils.timezone import now
@@ -15,6 +16,7 @@ from pretalx.mail.enums import QueuedMailStates
 from pretalx.person.enums import SpeakerProfileOrigin
 from pretalx.person.models import SpeakerProfile
 from pretalx.schedule.models import TalkSlot
+from pretalx.submission.domain.submission import set_pending_state
 from pretalx.submission.models import Submission, SubmissionInvitation, SubmissionStates
 from pretalx.submission.models.comment import SubmissionComment
 from pretalx.submission.models.question import QuestionRequired, QuestionVariant
@@ -1413,6 +1415,89 @@ def test_submission_apply_pending_bulk(client, event):
     assert _states(submission) == (SubmissionStates.ACCEPTED, None)
     with scopes_disabled():
         assert event.queued_mails.count() == 1
+
+
+def test_submission_clear_pending_bulk_post(client, event):
+    with scopes_disabled():
+        user = make_orga_user(event, can_change_submissions=True)
+        submission = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
+        set_pending_state(submission, SubmissionStates.ACCEPTED)
+        other = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
+        set_pending_state(other, SubmissionStates.REJECTED)
+        untouched = SubmissionFactory(event=event, state=SubmissionStates.REJECTED)
+        assert event.wip_schedule.talks.filter(submission=submission).count() == 1
+    client.force_login(user)
+
+    response = client.get(event.orga_urls.clear_pending)
+    assert response.status_code == 200
+    assert _states(submission) == (
+        SubmissionStates.SUBMITTED,
+        SubmissionStates.ACCEPTED,
+    )
+
+    response = client.post(event.orga_urls.clear_pending)
+
+    assert response.status_code == 302
+    messages = [(m.level_tag, str(m)) for m in get_messages(response.wsgi_request)]
+    assert len(messages) == 1
+    assert messages[0][0] == "success"
+    assert "2 proposals" in messages[0][1]
+    with scopes_disabled():
+        submission.refresh_from_db()
+        other.refresh_from_db()
+        untouched.refresh_from_db()
+        assert submission.state == SubmissionStates.SUBMITTED
+        assert submission.pending_state is None
+        assert other.pending_state is None
+        assert not event.wip_schedule.talks.filter(submission=submission).exists()
+        assert untouched.state == SubmissionStates.REJECTED
+        assert event.queued_mails.count() == 0
+
+
+def test_submission_clear_pending_bulk_honours_filter_params(client, event):
+    with scopes_disabled():
+        user = make_orga_user(event, can_change_submissions=True)
+        submitted = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
+        set_pending_state(submitted, SubmissionStates.ACCEPTED)
+        rejected = SubmissionFactory(event=event, state=SubmissionStates.REJECTED)
+        set_pending_state(rejected, SubmissionStates.ACCEPTED)
+    client.force_login(user)
+    url = f"{event.orga_urls.clear_pending}?state=submitted"
+
+    response = client.get(url)
+    assert response.context["pending_changes"] == 1
+
+    response = client.post(url)
+
+    assert response.status_code == 302
+    with scopes_disabled():
+        submitted.refresh_from_db()
+        rejected.refresh_from_db()
+        assert submitted.pending_state is None
+        assert rejected.pending_state == SubmissionStates.ACCEPTED
+
+
+def test_submission_clear_pending_bulk_post_without_pending_states(client, event):
+    with scopes_disabled():
+        user = make_orga_user(event, can_change_submissions=True)
+        submission = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
+    client.force_login(user)
+
+    response = client.get(event.orga_urls.clear_pending)
+
+    assert response.status_code == 200
+    assert response.context["pending_changes"] == 0
+
+    response = client.post(event.orga_urls.clear_pending)
+
+    assert response.status_code == 302
+    messages = [(m.level_tag, str(m)) for m in get_messages(response.wsgi_request)]
+    assert len(messages) == 1
+    assert messages[0][0] == "info"
+    assert "pending" in messages[0][1].lower()
+    with scopes_disabled():
+        submission.refresh_from_db()
+        assert submission.state == SubmissionStates.SUBMITTED
 
 
 @pytest.mark.parametrize("item_count", (1, 3))

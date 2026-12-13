@@ -33,6 +33,7 @@ class OrgaPhrases(Phrases, app="orga"):
     team = pgettext_lazy("organiser team", "Team")
     send_email = pgettext_lazy("action: send email to speaker(s)", "Send email")
     apply_pending_changes = _("Apply pending changes")
+    clear_pending_changes = _("Clear pending changes")
     custom_field_active = _(
         "This field is currently active, it will be asked during submission."
     )
