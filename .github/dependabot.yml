@@ -8,11 +8,17 @@ updates:
     schedule:
       interval: weekly
     versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: npm
     directory: "src/pretalx/frontend/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
