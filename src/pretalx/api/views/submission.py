@@ -138,7 +138,7 @@ class RemoveSpeakerSerializer(serializers.Serializer):
         summary="Create Submission",
         description="Note that a submission created via the API will start in the submitted state and without speakers. No notification emails will be sent, and the submission may be in an invalid state (e.g. if the event has required custom fields).",
         request=SubmissionOrgaSerializer,
-        responses={200: SubmissionOrgaSerializer},
+        responses={201: SubmissionOrgaSerializer},
     ),
     update=extend_schema(
         summary="Update Submission",
