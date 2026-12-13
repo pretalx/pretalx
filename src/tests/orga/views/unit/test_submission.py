@@ -200,7 +200,11 @@ def test_submission_list_properties(event):
     )
     SubmissionFactory(event=event, state=SubmissionStates.REJECTED)
     SubmissionFactory(event=event, state=SubmissionStates.CANCELED)
-    SubmissionFactory(event=event, state=SubmissionStates.WITHDRAWN)
+    SubmissionFactory(
+        event=event,
+        state=SubmissionStates.WITHDRAWN,
+        pending_state=SubmissionStates.ACCEPTED,
+    )
     request = make_request(event, user=user)
     request.GET = query_dict()
     view = make_view(SubmissionList, request)
@@ -461,11 +465,11 @@ def test_submission_history_queryset(event):
 
 
 @pytest.mark.parametrize(
-    "state",
-    (SubmissionStates.SUBMITTED, SubmissionStates.REJECTED),
+    ("state", "included"),
+    ((SubmissionStates.SUBMITTED, True), (SubmissionStates.REJECTED, False)),
     ids=("live_state", "dead_state"),
 )
-def test_apply_pending_bulk_submissions(event, state):
+def test_apply_pending_bulk_submissions(event, state, included):
     user = make_orga_user(event, can_change_submissions=True)
     sub1 = SubmissionFactory(
         event=event, state=state, pending_state=SubmissionStates.ACCEPTED
@@ -476,8 +480,8 @@ def test_apply_pending_bulk_submissions(event, state):
     request.GET = query_dict()
     view = make_view(ApplyPendingBulk, request)
 
-    assert list(view.submissions) == [sub1]
-    assert view.submission_count == 1
+    assert list(view.pending_submissions) == ([sub1] if included else [])
+    assert view.pending_changes == int(included)
 
 
 @pytest.mark.parametrize(
