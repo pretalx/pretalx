@@ -181,16 +181,16 @@ def test_send_verification_mail_change_kind_goes_to_pending_address():
 
 
 @pytest.mark.parametrize(
-    ("elapsed", "expected"),
-    ((None, 0), (150, 150), (400, 0)),
+    ("until", "expected"),
+    ((None, 0), (150, 150), (-100, 0)),
     ids=["never_sent", "mid_cooldown", "clamped_to_zero"],
 )
-def test_send_cooldown_remaining(elapsed, expected):
+def test_send_cooldown_remaining(until, expected):
     user = UserFactory()
-    if elapsed is not None:
+    if until is not None:
         cache.set(
             f"pretalx_email_verification_cooldown_{user.pk}",
-            now().timestamp() - elapsed,
+            now().timestamp() + until,
             timeout=300,
         )
 
@@ -531,6 +531,7 @@ def test_finalize_registration_without_invite_routes_to_orga_surface():
 
     assert len(djmail.outbox) == 1
     assert "/orga/verify/" in djmail.outbox[0].body
+    assert send_cooldown_remaining(user) == 60
 
 
 @pytest.mark.parametrize(

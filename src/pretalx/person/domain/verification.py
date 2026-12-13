@@ -118,11 +118,10 @@ def _cooldown_key(user):
 
 
 def send_cooldown_remaining(user):
-    sent = cache.get(_cooldown_key(user))
-    if not sent:
+    until = cache.get(_cooldown_key(user))
+    if not until:
         return 0
-    remaining = SEND_COOLDOWN.total_seconds() - (now().timestamp() - sent)
-    return max(0, math.ceil(remaining))
+    return max(0, math.ceil(until - now().timestamp()))
 
 
 def _free_correction_key(user):
@@ -141,7 +140,9 @@ def check_send_cooldown(user, *, free_pass=False):
     raise SendCooldownError(remaining)
 
 
-def send_verification_mail(user, kind, *, event=None, orga=False, free_pass=False):
+def send_verification_mail(
+    user, kind, *, event=None, orga=False, free_pass=False, cooldown=SEND_COOLDOWN
+):
     to = user.pending_email if kind == KIND_CHANGE else user.email
     if not to:
         raise ValueError("Cannot send a change link without a pending email address")
@@ -157,7 +158,9 @@ def send_verification_mail(user, kind, *, event=None, orga=False, free_pass=Fals
         context_kwargs={"user": user},
     )
     cache.set(
-        _cooldown_key(user), now().timestamp(), timeout=SEND_COOLDOWN.total_seconds()
+        _cooldown_key(user),
+        now().timestamp() + cooldown.total_seconds(),
+        timeout=cooldown.total_seconds(),
     )
     user.log_action(
         "pretalx.user.email.verification.send", data={"email": to, "kind": kind}
@@ -324,4 +327,7 @@ def set_verification_state(user, state, *, actor):
 def finalize_registration(user, *, event=None, orga=False, invited_email=None):
     if promote_on_invitation_match(user, invited_email):
         return
-    send_verification_mail(user, KIND_VERIFY, event=event, orga=orga)
+    # First resend after 60s, every other one after five minutes
+    send_verification_mail(
+        user, KIND_VERIFY, event=event, orga=orga, cooldown=dt.timedelta(minutes=1)
+    )
