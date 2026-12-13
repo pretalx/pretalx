@@ -543,10 +543,10 @@ msgstr "Кажете нещо за себе си!"
 #: pretalx/cfp/flow/steps.py
 msgid ""
 "This information will be publicly displayed next to your session - you can "
-"always edit for as long as proposals are still open."
+"edit it for as long as proposals are still open."
 msgstr ""
 "Тази информация ще бъде публично показана с Вашата сесия – може да "
-"редактирате по всяко време, докато предложенията са отворени."
+"редактирате, докато предложенията са отворени."
 
 #: pretalx/cfp/flow/utils.py
 #: pretalx/cfp/templates/cfp/event/user_submissions.html
@@ -5944,13 +5944,11 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid ""
-"Your event has been created and you’re ready to go! Check out the event "
-"settings, set up your Call for Proposals with session types and custom "
-"fields, and you’re ready to go!"
+"Your event has been created! Check out the event settings, set up your Call "
+"for Proposals with session types and custom fields, and you’re ready to go!"
 msgstr ""
-"Събитието е създадено и може да продължите! Проверете настройките на "
-"събитието, настройте поканата за предложения с видовете сесии и допълнителни "
-"полета и сте готови!"
+"Събитието е създадено! Проверете настройките на събитието, настройте "
+"поканата за предложения с видовете сесии и допълнителни полета и сте готови!"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Your event is currently"

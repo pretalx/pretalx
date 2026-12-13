@@ -532,10 +532,8 @@ msgstr "본인에 대해 알려주세요!"
 #: pretalx/cfp/flow/steps.py
 msgid ""
 "This information will be publicly displayed next to your session - you can "
-"always edit for as long as proposals are still open."
-msgstr ""
-"이 정보는 세션 옆에 공개되며, 제안서 공모 기간에는 언제든지 수정할 수 "
-"있습니다."
+"edit it for as long as proposals are still open."
+msgstr "이 정보는 세션 옆에 공개되며, 제안서 공모 기간에는 수정할 수 있습니다."
 
 #: pretalx/cfp/flow/utils.py
 #: pretalx/cfp/templates/cfp/event/user_submissions.html
@@ -5820,12 +5818,11 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid ""
-"Your event has been created and you’re ready to go! Check out the event "
-"settings, set up your Call for Proposals with session types and custom "
-"fields, and you’re ready to go!"
+"Your event has been created! Check out the event settings, set up your Call "
+"for Proposals with session types and custom fields, and you’re ready to go!"
 msgstr ""
-"행사가 생성되었으며 준비가 완료되었습니다! 행사 설정을 확인하고, 세션 유형 "
-"및 사용자 정의 필드로 CfP를 설정하면 준비 완료입니다!"
+"행사가 생성되었습니다! 행사 설정을 확인하고, 세션 유형 및 사용자 정의 필드"
+"로 CfP를 설정하면 준비 완료입니다!"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Your event is currently"

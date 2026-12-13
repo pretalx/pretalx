@@ -636,19 +636,27 @@ def test_user_step_is_applicable(is_authenticated, expected):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
-    ("path", "hide_name"),
-    (("/", True), ("/?draft=1", False)),
-    ids=("submission", "draft"),
+    ("current", "query", "profile_name", "hide_name"),
+    (
+        ("user", "", None, True),
+        ("user", "?draft=1", None, False),
+        ("user", "?draft=1", "Jane", False),
+        ("profile", "?draft=1", "Jane", True),
+    ),
+    ids=("submission", "draft", "draft_on_user_step", "draft_on_profile_step"),
 )
-def test_user_step_get_form_kwargs_includes_request(path, hide_name):
+def test_user_step_get_form_kwargs_includes_request(
+    current, query, profile_name, hide_name
+):
     event = EventFactory()
     flow = CfPFlow(event)
     step = flow.steps_dict["user"]
+    data = {"profile": {"name": profile_name}} if profile_name else None
     request = make_request(
         event,
-        path=path,
+        path=f"/{event.slug}/submit/abc123/{current}/{query}",
         resolver_match=make_resolver(event=event.slug, step="user"),
-        session=make_cfp_session(),
+        session=make_cfp_session(data=data),
     )
     step.request = request
 
