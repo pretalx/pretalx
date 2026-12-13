@@ -694,6 +694,28 @@ def test_profile_step_keeps_avatar_upload_when_name_missing(make_image):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("field_order", "expected"),
+    (
+        (None, ["name", "biography", "avatar", "availabilities"]),
+        (["biography", "avatar"], ["name", "biography", "avatar", "availabilities"]),
+        (["biography", "name"], ["biography", "name", "avatar", "availabilities"]),
+    ),
+    ids=("unconfigured", "name_not_configured", "name_configured"),
+)
+def test_profile_step_form_follows_cfp_editor_field_order(field_order, expected):
+    event = EventFactory(cfp__fields={"availabilities": {"visibility": "optional"}})
+    if field_order:
+        CfPFlow(event).update_field_order("profile", field_order)
+    step = event.cfp_flow.steps_dict["profile"]
+    step.request = make_request(
+        event, resolver_match=make_resolver(), session=make_cfp_session()
+    )
+
+    assert list(step.get_form().fields) == expected
+
+
+@pytest.mark.django_db
 def test_profile_step_set_data_stores_posted_avatar_action_unless_keep():
     event = EventFactory()
 
