@@ -587,18 +587,25 @@ def test_user_form_save_returns_user_id_for_login(rf):
     assert result == user.pk
 
 
-def test_user_form_save_creates_user_for_registration(rf):
+@pytest.mark.parametrize(
+    ("hide_name", "name"),
+    ((False, "Padded Name"), (True, "")),
+    ids=("with_name", "hide_name"),
+)
+def test_user_form_save_creates_user_for_registration(rf, hide_name, name):
     form = UserForm(
         data=REGISTER_DATA
         | {"register_name": "  Padded Name  ", "register_email": "UPPER@Example.COM"},
         request=rf.post("/register/"),
+        hide_name=hide_name,
     )
+    assert ("register_name" in form.fields) is not hide_name
     assert form.is_valid(), form.errors
 
     result = form.save()
 
     user = User.objects.get(pk=result)
-    assert user.name == "Padded Name"
+    assert user.name == name
     assert user.email == "upper@example.com"
     assert user.check_password("Str0ngP@ss!")
     assert user.locale == "en"

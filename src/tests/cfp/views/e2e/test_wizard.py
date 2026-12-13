@@ -10,6 +10,7 @@ from django_scopes import scope, scopes_disabled
 
 from pretalx.mail.domain.template import mail_template_by_role
 from pretalx.person.enums import EmailVerificationState
+from pretalx.person.models import User
 from pretalx.submission.models import Submission, SubmissionStates
 from pretalx.submission.models.question import QuestionRequired, QuestionVariant
 from tests.cfp.views.conftest import get_response_and_url, info_data, start_wizard
@@ -37,12 +38,14 @@ def _post_questions(client, url, question_data):
     return get_response_and_url(client, url, data=question_data)
 
 
-def _register_user(client, url, email="testuser@example.com", password="testpassw0rd!"):
+def _register_user(
+    client, url, email="testuser@example.com", password="testpassw0rd!", **extra
+):
     data = {
-        "register_name": email,
         "register_email": email,
         "register_password": password,
         "register_password_repeat": password,
+        **extra,
     }
     return get_response_and_url(client, url, data=data)
 
@@ -164,6 +167,7 @@ def test_e2e_new_user_submission_with_questions(
 
     sub = _assert_submission(cfp_event, question=submission_question)
     user = _assert_speaker(sub)
+    assert user.name == "Jane Doe"
     assert user.email_verification_state == EmailVerificationState.UNVERIFIED
     assert len(djmail.outbox) == 2
     assert djmail.outbox[0].to == ["testuser@example.com"]
@@ -450,7 +454,7 @@ def test_e2e_draft_anonymous_register_lands_on_verification_page_with_ack(
     _, user_url = get_response_and_url(client, info_url, data=data)
     assert "draft=1" in user_url
 
-    response, final_url = _register_user(client, user_url)
+    response, final_url = _register_user(client, user_url, register_name="Jane Doe")
 
     assert final_url == f"/{cfp_event.slug}/verify/"
     assert [str(message) for message in response.context["messages"]] == [
@@ -459,9 +463,67 @@ def test_e2e_draft_anonymous_register_lands_on_verification_page_with_ack(
     with scope(event=cfp_event):
         draft = Submission.all_objects.filter(state=SubmissionStates.DRAFT).last()
         assert draft.title == "Registered Draft"
+        assert draft.speakers.select_related("user").get().user.name == "Jane Doe"
     assert len(djmail.outbox) == 1
     assert djmail.outbox[0].to == ["testuser@example.com"]
     assert f"/{cfp_event.slug}/verify/" in djmail.outbox[0].body
+
+
+def test_e2e_draft_from_account_step_requires_name(cfp_event, client):
+    _, info_url = start_wizard(client, cfp_event)
+    _, user_url = _post_info(client, info_url, cfp_event, title="Account Draft")
+    assert "/user/" in user_url
+
+    response, stay_url = _register_user(client, user_url, action="draft")
+
+    assert stay_url == user_url
+    assert response.context["form"].errors == {
+        "register_name": ["Please enter your name."]
+    }
+    assert not User.objects.filter(email="testuser@example.com").exists()
+
+    _, final_url = _register_user(
+        client, user_url, action="draft", register_name="Jane Doe"
+    )
+
+    assert final_url == f"/{cfp_event.slug}/verify/"
+    assert User.objects.get(email="testuser@example.com").name == "Jane Doe"
+
+
+def test_e2e_draft_after_nameless_registration_asks_for_name(cfp_event, client):
+    _, info_url = start_wizard(client, cfp_event)
+    _, user_url = _post_info(client, info_url, cfp_event, title="Late Draft")
+    _, profile_url = _register_user(client, user_url)
+    assert "/profile/" in profile_url
+
+    response, draft_url = _post_info(
+        client, info_url, cfp_event, title="Late Draft", action="draft"
+    )
+
+    assert draft_url == f"{user_url}?draft=1"
+    assert "register_name" in response.context["form"].fields
+    assert not User.objects.filter(email="testuser@example.com").exists()
+
+
+def test_e2e_draft_from_profile_after_nameless_registration(cfp_event, client):
+    _, info_url = start_wizard(client, cfp_event)
+    _, user_url = _post_info(client, info_url, cfp_event, title="Profile Draft")
+    _, profile_url = _register_user(client, user_url)
+    assert "/profile/" in profile_url
+
+    _, final_url = get_response_and_url(
+        client,
+        profile_url,
+        data={"name": "Jane Doe", "biography": "l337 hax0r", "action": "draft"},
+    )
+
+    assert final_url == f"/{cfp_event.slug}/verify/"
+    with scope(event=cfp_event):
+        draft = Submission.all_objects.get(state=SubmissionStates.DRAFT)
+        assert draft.title == "Profile Draft"
+        profile = draft.speakers.select_related("user").get()
+    assert profile.user.name == "Jane Doe"
+    assert profile.biography == "l337 hax0r"
 
 
 @pytest.mark.parametrize(
