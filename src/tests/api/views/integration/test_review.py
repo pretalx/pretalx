@@ -455,6 +455,60 @@ def test_reviewviewset_create_own_submission_returns_400(
     assert response.json()["submission"]
 
 
+@pytest.mark.parametrize("state", ("accepted", "confirmed", "rejected", "withdrawn"))
+def test_reviewviewset_create_non_reviewable_submission_returns_400(
+    client, review_token, event, submission, state
+):
+    with scopes_disabled():
+        submission.state = state
+        submission.save()
+
+    response = client.post(
+        event.api_urls.reviews,
+        data={"submission": submission.code, "text": "Too late."},
+        content_type="application/json",
+        headers={"Authorization": f"Token {review_token.token}"},
+    )
+
+    assert response.status_code == 400, response.text
+    assert response.json()["submission"]
+    with scopes_disabled():
+        assert not Review.objects.filter(submission=submission).exists()
+
+
+def test_reviewviewset_update_cannot_move_review(
+    client, review_token, event, submission, other_submission, review_user
+):
+    review = ReviewFactory(submission=submission, user=review_user, text="Mine")
+    url = event.api_urls.reviews + f"{review.pk}/"
+    headers = {"Authorization": f"Token {review_token.token}"}
+
+    patch = client.patch(
+        url,
+        data={"submission": other_submission.code},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert patch.status_code == 200, patch.text
+    with scopes_disabled():
+        review.refresh_from_db()
+        assert review.submission_id == submission.pk
+
+    put = client.put(
+        url,
+        data={"submission": submission.code, "text": "Mine, again"},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert put.status_code == 200, put.text
+    with scopes_disabled():
+        review.refresh_from_db()
+        assert review.submission_id == submission.pk
+        assert review.text == "Mine, again"
+
+
 def test_reviewviewset_create_phase_disallows_returns_403(
     client, review_token, event, submission
 ):
