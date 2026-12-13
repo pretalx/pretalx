@@ -39,7 +39,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
             {% if not hide_login and not hide_register %}
                 <h4 class="text-center">{% translate "I need a new account" %}</h4>
             {% endif %}
-            {{ form.register_name.as_field_group }}
+            {% if "register_name" in form.fields %}{{ form.register_name.as_field_group }}{% endif %}
             {{ form.register_email.as_field_group }}
             {{ form.register_password.as_field_group }}
             {{ form.register_password_repeat.as_field_group }}

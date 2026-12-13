@@ -12,6 +12,7 @@ from django.contrib import messages
 from django.forms import ValidationError
 from django.forms.models import modelformset_factory
 from django.http import QueryDict
+from django.urls import resolve
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
@@ -376,6 +377,19 @@ class UserStep(FormFlowStep):
         result = super().get_form_kwargs()
         result["request"] = self.request
         result["no_buttons"] = True
+        is_draft = (
+            self.request.GET.get("draft") == "1"
+            or self.request.POST.get("action") == "draft"
+        )
+        result["hide_name"] = not is_draft
+        if is_draft and self.cfp_session.get("data", {}).get("profile", {}).get("name"):
+            current = resolve(self.request.path_info).kwargs.get("step")
+            for step in self.event.cfp_flow.steps:
+                if step.identifier == "profile":
+                    result["hide_name"] = True
+                    break
+                if step.identifier == current:
+                    break
         result["success_url"] = self.get_next_url(self.request)
         return result
 
@@ -432,6 +446,13 @@ class ProfileStep(FormFlowStep):
                 self.config.get("fields"), self.field_keys, self.always_required_fields
             )
         )
+        name_field = form.fields["name"]
+        model_help_text = User._meta.get_field("name").help_text
+        if (
+            not (form.user and form.user.name)
+            and name_field.help_text == model_help_text
+        ):
+            name_field.help_text = ""
         return form
 
     def set_data(self, data):
@@ -456,7 +477,7 @@ class ProfileStep(FormFlowStep):
         if not user and self.request.user.is_authenticated:
             user = self.request.user
         result["instance"] = user.get_speaker(self.request.event) if user else None
-        result["name"] = user.name if user else user_data.get("register_name")
+        result["name"] = user.name if user else None
         result["read_only"] = False
         result["essential_only"] = True
         return result

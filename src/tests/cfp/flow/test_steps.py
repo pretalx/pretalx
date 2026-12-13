@@ -635,12 +635,18 @@ def test_user_step_is_applicable(is_authenticated, expected):
 
 
 @pytest.mark.django_db
-def test_user_step_get_form_kwargs_includes_request():
+@pytest.mark.parametrize(
+    ("path", "hide_name"),
+    (("/", True), ("/?draft=1", False)),
+    ids=("submission", "draft"),
+)
+def test_user_step_get_form_kwargs_includes_request(path, hide_name):
     event = EventFactory()
     flow = CfPFlow(event)
     step = flow.steps_dict["user"]
     request = make_request(
         event,
+        path=path,
         resolver_match=make_resolver(event=event.slug, step="user"),
         session=make_cfp_session(),
     )
@@ -650,6 +656,7 @@ def test_user_step_get_form_kwargs_includes_request():
 
     assert result["request"] is request
     assert result["no_buttons"] is True
+    assert result["hide_name"] is hide_name
     assert f"/{event.slug}/submit/abc123/profile/" in result["success_url"]
 
 
@@ -716,6 +723,27 @@ def test_profile_step_form_follows_cfp_editor_field_order(field_order, expected)
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("user_name", "expected"),
+    (
+        (None, ""),
+        ("", ""),
+        ("Jane", "Changes to the speaker name apply to this event only."),
+    ),
+    ids=("registering", "nameless_account", "named_account"),
+)
+def test_profile_step_name_help_text_only_for_named_accounts(user_name, expected):
+    event = EventFactory()
+    step = event.cfp_flow.steps_dict["profile"]
+    user = UserFactory(name=user_name) if user_name is not None else None
+    step.request = make_request(
+        event, user=user, resolver_match=make_resolver(), session=make_cfp_session()
+    )
+
+    assert step.get_form().fields["name"].help_text == expected
+
+
+@pytest.mark.django_db
 def test_profile_step_set_data_stores_posted_avatar_action_unless_keep():
     event = EventFactory()
 
@@ -765,8 +793,6 @@ def test_profile_step_get_form_kwargs_resolves_user_from_request_or_session():
     assert from_session["instance"] == user.get_speaker(event)
     assert from_session["name"] == user.name
 
-    registering = form_kwargs(
-        session=make_cfp_session(data={"user": {"register_name": "New Person"}})
-    )
+    registering = form_kwargs(session=make_cfp_session(data={"user": {}}))
     assert registering["instance"] is None
-    assert registering["name"] == "New Person"
+    assert registering["name"] is None

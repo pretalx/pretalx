@@ -284,6 +284,7 @@ class UserForm(CfPFormMixin, forms.Form):
         request=None,
         hide_login=False,
         hide_register=False,
+        hide_name=False,
         no_buttons=False,
         password_reset_link=None,
         success_url=None,
@@ -301,6 +302,8 @@ class UserForm(CfPFormMixin, forms.Form):
         super().__init__(*args, **kwargs)
         if not orga:
             del self.fields["keep_logged_in"]
+        if hide_name:
+            del self.fields["register_name"]
 
     def get_context(self):
         context = super().get_context()
@@ -403,10 +406,12 @@ class UserForm(CfPFormMixin, forms.Form):
         is_register = (
             data.get("register_email")
             and data.get("register_password")
-            and data.get("register_name")
+            and (data.get("register_name") or "register_name" not in self.fields)
         )
 
         if not (is_login or is_register):
+            if data.get("register_email") and data.get("register_password"):
+                raise ValidationError({"register_name": _("Please enter your name.")})
             raise ValidationError(self.FIELDS_ERROR)
 
         if self._is_rate_limited():
@@ -425,7 +430,7 @@ class UserForm(CfPFormMixin, forms.Form):
 
         user = create_user(
             email=data["register_email"],
-            name=data["register_name"],
+            name=data.get("register_name", ""),
             password=data["register_password"],
         )
         data["user_id"] = user.pk
