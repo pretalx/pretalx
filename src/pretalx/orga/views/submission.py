@@ -41,7 +41,6 @@ from pretalx.common.views.mixins import (
     ConfirmDialogMixin,
     EventPermissionRequired,
     Filterable,
-    PaginationMixin,
     PermissionRequired,
 )
 from pretalx.common.views.redirect import get_next_url
@@ -810,12 +809,14 @@ class SubmissionList(SubmissionListMixin, EventPermissionRequired, ListView):
         qs = super().get_queryset()
         return qs.order_by("state", "pending_state", "pk")
 
+    @cached_property
+    def pending_submissions(self):
+        return self._get_base_queryset().filter(pending_state__isnull=False).distinct()
+
     @context
     @cached_property
     def pending_changes(self):
-        return self.request.event.submissions.filter(
-            pending_state__isnull=False
-        ).count()
+        return self.pending_submissions.count()
 
 
 class FeedbackList(SubmissionViewMixin, OrgaTableMixin, ListView):
@@ -1298,24 +1299,37 @@ class CommentDelete(SubmissionViewMixin, ActionConfirmMixin, TemplateView):
         return redirect(comment.submission.orga_urls.comments)
 
 
-class ApplyPendingBulk(
-    EventPermissionRequired, SubmissionListMixin, PaginationMixin, ListView
-):
+class PendingStateBulk(SubmissionList):
     permission_required = "submission.state_change_submission"
-    template_name = "orga/submission/apply_pending.html"
 
     @cached_property
-    def submissions(self):
-        return self.get_queryset().filter(pending_state__isnull=False)
+    def next_url(self):
+        return get_next_url(self.request) or self.request.event.orga_urls.submissions
 
-    @context
-    @cached_property
-    def submission_count(self):
-        return self.submissions.count()
+
+class ApplyPendingBulk(ActionConfirmMixin, PendingStateBulk):
+    action_object_name = ""
+    action_confirm_color = "success"
+    action_confirm_label = phrases.orga.apply_pending_changes
+
+    def action_title(self):
+        return _("Apply %(count)s pending changes?") % {"count": self.pending_changes}
+
+    def action_text(self):
+        if not self.pending_changes:
+            return _("There are no pending changes to apply right now.")
+        return _(
+            "Please confirm that you really want to change the state of these "
+            "%(count)s proposals."
+        ) % {"count": self.pending_changes}
+
+    @property
+    def action_back_url(self):
+        return self.next_url
 
     def post(self, request, *args, **kwargs):
         errors = []
-        for submission in self.submissions:
+        for submission in self.pending_submissions:
             try:
                 apply_pending_state(submission, person=self.request.user)
             except SubmissionError as e:
@@ -1326,18 +1340,8 @@ class ApplyPendingBulk(
         messages.success(
             self.request,
             str(_("Changed {count} proposal states.")).format(
-                count=self.submission_count - len(errors)
+                count=self.pending_changes - len(errors)
             ),
         )
         return redirect(self.next_url)
 
-    @cached_property
-    def next_url(self):
-        return get_next_url(self.request) or self.request.event.orga_urls.submissions
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["submit_buttons_extra"] = [back_button(self.next_url)]
-        if self.submission_count:
-            context["submit_buttons"] = [Button(label=_("Do it"))]
-        return context

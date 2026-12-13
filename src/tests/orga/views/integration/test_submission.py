@@ -1389,8 +1389,7 @@ def test_submission_apply_pending_bulk(client, event):
 
     response = client.get(event.orga_urls.apply_pending)
     assert response.status_code == 200
-    # No submit button when there are no pending submissions
-    assert "Do it" not in response.content.decode()
+    assert response.context["pending_changes"] == 0
 
     with scopes_disabled():
         submission = SubmissionFactory(
@@ -1403,7 +1402,7 @@ def test_submission_apply_pending_bulk(client, event):
 
     response = client.get(event.orga_urls.apply_pending)
     assert response.status_code == 200
-    assert "Do it" in response.content.decode()
+    assert response.context["pending_changes"] == 1
     assert _states(submission) == (
         SubmissionStates.SUBMITTED,
         SubmissionStates.ACCEPTED,
