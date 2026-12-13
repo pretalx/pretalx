@@ -891,7 +891,7 @@ def test_collect_content_fields_lists_model_fields_and_answers(
         ("Abstract", "An abstract"),
         ("Description", "A description"),
         ("Notes", "Some notes"),
-        ("Language", "en"),
+        ("Language", "English"),
         ("Don’t record this session.", "Yes"),
         ("Bool?", "Yes"),
         ("File?", "http://testserver" + file_answer.answer_file.url),
@@ -912,7 +912,7 @@ def test_content_for_mail_placeholder_uses_custom_labels_in_recipient_locale():
     assert list(_collect_content_fields(submission)) == [
         ("Proposal title", "My Talk"),
         ("Tell us more", "An abstract"),
-        ("Language", "en"),
+        ("Language", "English"),
         ("Don’t record this session.", "Yes"),
     ]
 
@@ -922,7 +922,7 @@ def test_content_for_mail_placeholder_uses_custom_labels_in_recipient_locale():
         )
 
     expected = (
-        "**Titel**: My Talk\n\n**Erzähl mehr**: An abstract\n\n**Sprache**: en\n\n"
+        "**Titel**: My Talk\n\n**Erzähl mehr**: An abstract\n\n**Sprache**: English\n\n"
         "**Zeichnet meine Veranstaltung nicht auf.**: Ja"
     )
     assert result.plain == expected
@@ -975,7 +975,7 @@ def test_content_for_mail_placeholder_appends_speaker_profile_section():
     result = _content_for_mail_placeholder(submission, speaker=speaker, locale="en")
 
     assert result.plain == (
-        "**Proposal title**: My Talk\n\n**Language**: en\n\n"
+        "**Proposal title**: My Talk\n\n**Language**: English\n\n"
         "**About you**: I build things\n\n**Pronouns?**: she/her\n\n**Vegan?**: No"
         "\n\n**Arrival?**: 2026-05-01 12:00\n\n**Hiking?**: -"
     )
@@ -1001,7 +1001,7 @@ def test_content_for_mail_placeholder_skips_file_answer_of_retyped_question():
 
     result = _content_for_mail_placeholder(submission, speaker=speaker, locale="en")
 
-    assert result.plain == "**Proposal title**: My Talk\n\n**Language**: en"
+    assert result.plain == "**Proposal title**: My Talk\n\n**Language**: English"
 
 
 def test_notify_speaker_added_drafts_notification():

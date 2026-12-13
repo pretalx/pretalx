@@ -586,6 +586,8 @@ def _collect_content_fields(submission):
         value = getattr(submission, field, None)
         if not value:
             continue
+        if field == "content_locale":
+            value = submission.get_content_locale_display()
         yield (
             _field_label(cfp_flow, cfp_flow.STEP_INFO, submission, field),
             _display(value, base_url=base_url),
