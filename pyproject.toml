@@ -156,7 +156,7 @@ filterwarnings = [
     # Unclosed FieldFile handles during GC — per-test markers can't cover session/worker cleanup
     "ignore::pytest.PytestUnraisableExceptionWarning",
 ]
-addopts = "-p no:doctest -p no:pastebin -p no:nose"
+addopts = "-p no:doctest -p no:pastebin -p no:nose --nomigrations"
 markers = [
     "unit: Unit tests",
     "integration: Integration tests",
