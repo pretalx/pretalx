@@ -159,8 +159,10 @@ def test_review_write_serializer_validate_scores_requires_unique_categories():
 
 
 def test_review_write_serializer_validate_submission_rejects_already_reviewed():
-    review = ReviewFactory()
-    event = review.submission.event
+    event = EventFactory()
+    review = ReviewFactory(
+        submission__event=event, user=make_orga_user(event, is_reviewer=True)
+    )
     unreviewed = SubmissionFactory(event=event)
     request = make_api_request(event, user=review.user)
     serializer = ReviewWriteSerializer(context={"request": request})
@@ -173,7 +175,7 @@ def test_review_write_serializer_validate_submission_rejects_already_reviewed():
 def test_review_write_serializer_create_sets_user():
     event = EventFactory()
     submission = SubmissionFactory(event=event)
-    user = UserFactory()
+    user = make_orga_user(event, is_reviewer=True)
     request = make_api_request(event, user=user)
 
     serializer = ReviewWriteSerializer(
@@ -192,7 +194,7 @@ def test_review_write_serializer_create_sets_user():
 def test_review_write_serializer_create_concurrent_duplicate_raises_validation_error():
     event = EventFactory()
     submission = SubmissionFactory(event=event)
-    user = UserFactory()
+    user = make_orga_user(event, is_reviewer=True)
     request = make_api_request(event, user=user)
     serializer = ReviewWriteSerializer(
         data={"submission": submission.code, "text": "Second save"},
@@ -216,7 +218,7 @@ def test_review_write_serializer_create_with_scores():
     submission = SubmissionFactory(event=event)
     category = ReviewScoreCategoryFactory(event=event)
     score = ReviewScoreFactory(category=category)
-    user = UserFactory()
+    user = make_orga_user(event, is_reviewer=True)
     request = make_api_request(event, user=user)
 
     serializer = ReviewWriteSerializer(

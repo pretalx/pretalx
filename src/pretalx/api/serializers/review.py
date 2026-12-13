@@ -71,6 +71,8 @@ class ReviewWriteSerializer(PretalxSerializer):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["score"].read_only = True
+        if self.instance is not None:
+            self.fields["submission"].read_only = True
         if self.event:
             scores_field = self.fields["scores"]
             # ReviewSerializer (read-only) overrides scores with a nested
@@ -89,7 +91,7 @@ class ReviewWriteSerializer(PretalxSerializer):
     class Meta:
         model = Review
         fields = ["id", "submission", "text", "score", "scores", "answers", "user"]
-        read_only_fields = ("submission", "answers")
+        read_only_fields = ("answers",)
         expandable_fields = {
             "submission": (
                 "pretalx.api.serializers.submission.SubmissionSerializer",
@@ -119,6 +121,10 @@ class ReviewWriteSerializer(PretalxSerializer):
             user=self.context["request"].user, submission=value
         ).exists():
             raise ValidationError("You have already reviewed this submission.")
+        if not self.context["request"].user.has_perm(
+            "submission.review_submission", value
+        ):
+            raise ValidationError("This submission cannot be reviewed at the moment.")
         return value
 
     def create(self, validated_data):
