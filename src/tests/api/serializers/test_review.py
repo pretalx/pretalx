@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 import pytest
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django_scopes import scope
 from rest_framework.exceptions import ValidationError
 
 from pretalx.api.serializers.review import (
@@ -12,10 +13,12 @@ from pretalx.api.serializers.review import (
     ReviewWriteSerializer,
 )
 from tests.factories import (
+    AnswerFactory,
     EventFactory,
     ReviewFactory,
     ReviewScoreCategoryFactory,
     ReviewScoreFactory,
+    SpeakerFactory,
     SubmissionFactory,
     TrackFactory,
     UserFactory,
@@ -83,7 +86,7 @@ def test_review_write_serializer_init_without_event():
     request = make_api_request(event=None)
     serializer = ReviewWriteSerializer(context={"request": request})
 
-    assert serializer.fields["answers"].required is False
+    assert serializer.fields["answers"].read_only is True
     assert serializer.fields["score"].read_only is True
 
 
@@ -174,7 +177,7 @@ def test_review_write_serializer_create_sets_user():
     request = make_api_request(event, user=user)
 
     serializer = ReviewWriteSerializer(
-        data={"submission": submission.code, "text": "Great talk", "answers": []},
+        data={"submission": submission.code, "text": "Great talk"},
         context={"request": request, "submissions": event.submissions.all()},
     )
     assert serializer.is_valid(), serializer.errors
@@ -192,7 +195,7 @@ def test_review_write_serializer_create_concurrent_duplicate_raises_validation_e
     user = UserFactory()
     request = make_api_request(event, user=user)
     serializer = ReviewWriteSerializer(
-        data={"submission": submission.code, "text": "Second save", "answers": []},
+        data={"submission": submission.code, "text": "Second save"},
         context={"request": request, "submissions": event.submissions.all()},
     )
     assert serializer.is_valid(), serializer.errors
@@ -217,12 +220,7 @@ def test_review_write_serializer_create_with_scores():
     request = make_api_request(event, user=user)
 
     serializer = ReviewWriteSerializer(
-        data={
-            "submission": submission.code,
-            "text": "Nice",
-            "scores": [score.pk],
-            "answers": [],
-        },
+        data={"submission": submission.code, "text": "Nice", "scores": [score.pk]},
         context={"request": request, "submissions": event.submissions.all()},
     )
     assert serializer.is_valid(), serializer.errors
@@ -237,7 +235,7 @@ def test_review_write_serializer_update_sets_user():
 
     serializer = ReviewWriteSerializer(
         instance=review,
-        data={"text": "Updated text", "answers": []},
+        data={"text": "Updated text"},
         partial=True,
         context={"request": request},
     )
@@ -248,6 +246,40 @@ def test_review_write_serializer_update_sets_user():
     assert updated.text == "Updated text"
 
 
+def test_review_write_serializer_update_does_not_rebind_answers():
+    review = ReviewFactory()
+    event = review.submission.event
+    other_review = ReviewFactory(submission=review.submission)
+    reviewer_answer = AnswerFactory(
+        question__event=event,
+        question__target="reviewer",
+        submission=other_review.submission,
+        review=other_review,
+    )
+    speaker_answer = AnswerFactory(
+        question__event=event,
+        question__target="speaker",
+        submission=None,
+        speaker=SpeakerFactory(event=event),
+    )
+    request = make_api_request(event, user=review.user)
+
+    with scope(event=event):
+        serializer = ReviewWriteSerializer(
+            instance=review,
+            data={"answers": [reviewer_answer.pk, speaker_answer.pk]},
+            partial=True,
+            context={"request": request},
+        )
+        assert serializer.is_valid(), serializer.errors
+        serializer.save()
+
+    reviewer_answer.refresh_from_db()
+    speaker_answer.refresh_from_db()
+    assert reviewer_answer.review_id == other_review.pk
+    assert speaker_answer.review_id is None
+
+
 def test_review_write_serializer_update_with_scores():
     review = ReviewFactory()
     category = ReviewScoreCategoryFactory(event=review.submission.event)
@@ -255,9 +287,7 @@ def test_review_write_serializer_update_with_scores():
     request = make_api_request(review.submission.event, user=review.user)
 
     serializer = ReviewWriteSerializer(context={"request": request})
-    updated = serializer.update(
-        review, {"text": "Updated", "scores": [score], "answers": []}
-    )
+    updated = serializer.update(review, {"text": "Updated", "scores": [score]})
     assert list(updated.scores.all()) == [score]
 
 

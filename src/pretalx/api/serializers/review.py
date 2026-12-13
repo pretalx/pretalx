@@ -70,7 +70,6 @@ class ReviewWriteSerializer(PretalxSerializer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["answers"].required = False
         self.fields["score"].read_only = True
         if self.event:
             scores_field = self.fields["scores"]
@@ -90,7 +89,7 @@ class ReviewWriteSerializer(PretalxSerializer):
     class Meta:
         model = Review
         fields = ["id", "submission", "text", "score", "scores", "answers", "user"]
-        read_only_fields = ("submission",)
+        read_only_fields = ("submission", "answers")
         expandable_fields = {
             "submission": (
                 "pretalx.api.serializers.submission.SubmissionSerializer",
