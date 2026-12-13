@@ -384,12 +384,12 @@ class UserStep(FormFlowStep):
         result["hide_name"] = not is_draft
         if is_draft and self.cfp_session.get("data", {}).get("profile", {}).get("name"):
             current = resolve(self.request.path_info).kwargs.get("step")
-            for step in self.event.cfp_flow.steps:
-                if step.identifier == "profile":
-                    result["hide_name"] = True
-                    break
-                if step.identifier == current:
-                    break
+            first = next(
+                step.identifier
+                for step in self.event.cfp_flow.steps
+                if step.identifier in ("profile", current)
+            )
+            result["hide_name"] = first == "profile"
         result["success_url"] = self.get_next_url(self.request)
         return result
 
@@ -498,7 +498,7 @@ class ProfileStep(FormFlowStep):
     @property
     def _text(self):
         return _(
-            "This information will be publicly displayed next to your session - you can always edit for as long as proposals are still open."
+            "This information will be publicly displayed next to your session - you can edit it for as long as proposals are still open."
         )
 
 
