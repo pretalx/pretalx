@@ -40,6 +40,21 @@ def cfp_field_labels():
     }
 
 
+def ordered_field_keys(fields_config, step_fields, always_required=None):
+    always_required = always_required or set()
+    if fields_config:
+        ordered_keys = [f.get("key") for f in fields_config if f.get("key")]
+        for key in step_fields:
+            if key not in ordered_keys:
+                if key in always_required:
+                    ordered_keys.insert(0, key)
+                else:
+                    ordered_keys.append(key)
+    else:
+        ordered_keys = list(step_fields)
+    return ordered_keys
+
+
 def i18n_string(data, locales):
     """Normalize ``data`` to a :class:`LazyI18nString` covering ``locales``.
 

@@ -16,6 +16,7 @@ from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
 from pretalx.cfp.flow.base import DedraftMixin, FormFlowStep
+from pretalx.cfp.flow.utils import ordered_field_keys
 from pretalx.common.security import session_login
 from pretalx.common.text.phrases import phrases
 from pretalx.person.domain.verification import finalize_registration
@@ -423,6 +424,15 @@ class ProfileStep(FormFlowStep):
     field_keys = ["name", "biography", "avatar", "availabilities"]
     always_required_fields = {"name"}
     label_model = SpeakerProfile
+
+    def get_form(self, from_storage=False):
+        form = super().get_form(from_storage=from_storage)
+        form.order_fields(
+            ordered_field_keys(
+                self.config.get("fields"), self.field_keys, self.always_required_fields
+            )
+        )
+        return form
 
     def set_data(self, data):
         super().set_data(data)

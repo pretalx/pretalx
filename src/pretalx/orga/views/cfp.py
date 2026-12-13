@@ -24,6 +24,7 @@ from django_tables2 import RequestConfig
 from i18nfield.strings import LazyI18nString
 
 from pretalx.cfp.flow import CfPFlow, cfp_field_labels
+from pretalx.cfp.flow.utils import ordered_field_keys
 from pretalx.common.forms import I18nEventFormSet, save_related_formset
 from pretalx.common.forms.widgets import MarkdownWidget
 from pretalx.common.log import log_settings_changes
@@ -936,9 +937,7 @@ class CfPEditorMixin:
         auto_required = self.auto_required | always_required
 
         form = self._get_preview_form(step)
-        ordered_keys = self._get_ordered_field_keys(
-            fields_config, step_fields, always_required
-        )
+        ordered_keys = ordered_field_keys(fields_config, step_fields, always_required)
 
         result = []
         for key in ordered_keys:
@@ -957,20 +956,6 @@ class CfPEditorMixin:
         if step.identifier == "profile":
             return SpeakerProfileForm(event=self.request.event, read_only=True)
         return None
-
-    def _get_ordered_field_keys(self, fields_config, step_fields, always_required=None):
-        always_required = always_required or set()
-        if fields_config:
-            ordered_keys = [f.get("key") for f in fields_config if f.get("key")]
-            for key in step_fields:
-                if key not in ordered_keys:
-                    if key in always_required:
-                        ordered_keys.insert(0, key)
-                    else:
-                        ordered_keys.append(key)
-        else:
-            ordered_keys = list(step_fields)
-        return ordered_keys
 
     def _build_field_data(self, key, fields_config, step, form, auto_required):
         auto_hidden_reason = self.auto_hidden.get(key)
