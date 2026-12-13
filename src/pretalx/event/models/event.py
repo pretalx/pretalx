@@ -393,6 +393,7 @@ class Event(PretalxModel):
         new_submission = "{submissions}new"
         feedback = "{submissions}feedback/"
         apply_pending = "{submissions}apply-pending/"
+        clear_pending = "{submissions}clear-pending/"
         speakers = "{base}speakers/"
         new_speaker = "{speakers}new/"
         speaker_search = "{speakers}api/search/"

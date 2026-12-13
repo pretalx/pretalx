@@ -10,6 +10,7 @@ The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
 - :security:`api` The ``answers`` field of reviews is now read-only in the API. Previously, reviewers could attach any answer of the event to their own review via the API, including speaker answers and other reviewers' answers, read it back, and remove it from the review it belonged to. Thanks go to Paco Cartones for reporting the issue.
+- :feature:`orga:submission,2720` Pending proposal state changes can now be discarded in bulk, just like they could already be applied.
 - :bug:`orga:submission` Setting or discarding a proposal’s pending state left no entry in the proposal history.
 - :security:`orga:review` Reviewers without permission to change proposals can no longer see a proposal’s history, as it can contain data that reviewers should not see.
 - :security:`api` Users with only reviewer permissions can no longer access the activity log (``…/log/``) endpoints in the API, as log entries can contain data that reviewers should not see. Thanks go to Peter Wilfahrt for reporting the issue.

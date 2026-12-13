@@ -425,6 +425,9 @@ def set_pending_state(submission, new_state, *, person=None, log=True):
         or new_state in SubmissionStates.accepted_states
     ):
         update_talk_slots(submission)
+        transaction.on_commit(
+            lambda: invalidate_unreleased_schedule_changes(submission.event)
+        )
 
 
 def apply_pending_state(submission, *, person=None):

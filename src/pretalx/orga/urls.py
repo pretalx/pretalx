@@ -351,6 +351,11 @@ urlpatterns = [
                     name="submissions.apply_pending.bulk",
                 ),
                 path(
+                    "submissions/clear-pending/",
+                    submission.ClearPendingBulk.as_view(),
+                    name="submissions.clear_pending.bulk",
+                ),
+                path(
                     "submissions/statistics/",
                     submission.SubmissionStats.as_view(),
                     name="submissions.statistics",

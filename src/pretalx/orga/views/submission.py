@@ -18,7 +18,7 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
-from django.utils.translation import pgettext_lazy
+from django.utils.translation import ngettext_lazy, pgettext_lazy
 from django.views.generic import FormView, ListView, TemplateView, UpdateView, View
 from django_context_decorator import context
 
@@ -1345,3 +1345,43 @@ class ApplyPendingBulk(ActionConfirmMixin, PendingStateBulk):
         )
         return redirect(self.next_url)
 
+
+class ClearPendingBulk(ActionConfirmMixin, PendingStateBulk):
+    action_object_name = ""
+    action_confirm_label = phrases.orga.clear_pending_changes
+
+    def action_title(self):
+        return ngettext_lazy(
+            "Clear the pending state of %(count)d proposal?",
+            "Clear the pending state of %(count)d proposals?",
+            "count",
+        ) % {"count": self.pending_changes}
+
+    def action_text(self):
+        if not self.pending_changes:
+            return _("There are no pending changes to clear right now.")
+        return _("The proposals will keep the state they are in right now.")
+
+    @property
+    def action_back_url(self):
+        return self.next_url
+
+    @transaction.atomic
+    def post(self, request, *args, **kwargs):
+        count = 0
+        for submission in self.pending_submissions:
+            set_pending_state(submission, None, person=self.request.user)
+            count += 1
+        if count:
+            messages.success(
+                self.request,
+                ngettext_lazy(
+                    "Cleared the pending state of %(count)d proposal.",
+                    "Cleared the pending state of %(count)d proposals.",
+                    "count",
+                )
+                % {"count": count},
+            )
+        else:
+            messages.info(self.request, _("There were no pending changes to clear."))
+        return redirect(self.next_url)
