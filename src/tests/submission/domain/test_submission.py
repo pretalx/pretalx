@@ -400,6 +400,57 @@ def test_set_submission_state_initial_submit_skips_log_and_signal(
     assert before == []
 
 
+def test_set_pending_state_logs_only_actual_changes():
+    event = EventFactory()
+    submission = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
+    user = UserFactory()
+
+    with scope(event=event):
+        set_pending_state(submission, SubmissionStates.ACCEPTED, person=user)
+        set_pending_state(submission, SubmissionStates.ACCEPTED, person=user)
+        set_pending_state(submission, None, person=user)
+        logs = list(submission.logged_actions().order_by("pk"))
+
+    assert [log.action_type for log in logs] == [
+        "pretalx.submission.pending_state.set",
+        "pretalx.submission.pending_state.clear",
+    ]
+    assert all(log.person == user and log.is_orga_action for log in logs)
+    assert logs[0].data == {
+        "changes": {"pending_state": {"old": None, "new": "accepted"}}
+    }
+    assert logs[1].data == {
+        "changes": {"pending_state": {"old": "accepted", "new": None}}
+    }
+
+
+@pytest.mark.parametrize(
+    ("apply_queued", "expected_actions"),
+    ((True, []), (False, ["pretalx.submission.pending_state.clear"])),
+)
+def test_set_pending_state_equal_state_discard_log(apply_queued, expected_actions):
+    event = EventFactory()
+    submission = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
+    user = UserFactory()
+
+    with scope(event=event):
+        submission.pending_state = SubmissionStates.SUBMITTED
+        submission.save(update_fields=["pending_state"])
+        seen = submission.logged_actions().count()
+        if apply_queued:
+            apply_pending_state(submission, person=user)
+        else:
+            set_submission_state(
+                submission, SubmissionStates.SUBMITTED, person=user, orga=True
+            )
+        actions = [
+            log.action_type for log in submission.logged_actions().order_by("pk")[seen:]
+        ]
+
+    assert actions == expected_actions
+    assert submission.pending_state is None
+
+
 def test_set_pending_state_reconciles_slots_and_refuses_current_state(
     django_assert_num_queries,
 ):
@@ -428,8 +479,9 @@ def test_set_pending_state_reconciles_slots_and_refuses_current_state(
         assert submission.pending_state is None
         assert talks.count() == 0
 
-        with django_assert_num_queries(1):
-            # Exactly the pending_state UPDATE, no slot reconciliation queries.
+        with django_assert_num_queries(2):
+            # The pending_state UPDATE and the log entry, no slot reconciliation
+            # queries.
             set_pending_state(submission, SubmissionStates.REJECTED)
 
         with pytest.raises(SubmissionError):

@@ -268,6 +268,8 @@ ACTION_LABELS = {
     "skipped": pgettext_lazy("email status", "Not sent"),
     "hide": _("Room hidden"),
     "unhide": _("Room made visible"),
+    "pending_state.set": _("State change queued"),
+    "pending_state.clear": _("Queued state change discarded"),
     "option.create": _("Option created"),
     "option.update": _("Option modified"),
     "option.delete": _("Option deleted"),
@@ -387,6 +389,10 @@ LOG_NAMES = {
     "pretalx.submission.deleted": _(
         "The proposal has been deleted."
     ),  # backwards compatibility
+    "pretalx.submission.pending_state.set": _("A state change was queued."),
+    "pretalx.submission.pending_state.clear": _(
+        "The queued state change was discarded."
+    ),
     "pretalx.submission.reject": _("The proposal was rejected."),
     "pretalx.submission.resource.create": _("A proposal resource was added."),
     "pretalx.submission.resource.delete": _("A proposal resource was deleted."),
