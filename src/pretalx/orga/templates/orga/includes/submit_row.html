@@ -7,12 +7,14 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
 <div class="submit-group flex-row-reverse">
     <span>
-        <span class="submit-group-dirty">
-            <span class="submit-group-dirty-label">{% translate "Unsaved changes" %}</span>
-            <button type="button" class="btn btn-secondary submit-group-discard">
-                {% translate "Discard" %}
-            </button>
-        </span>
+        {% if not hide_dirty_state %}
+            <span class="submit-group-dirty">
+                <span class="submit-group-dirty-label">{% translate "Unsaved changes" %}</span>
+                <button type="button" class="btn btn-secondary submit-group-discard">
+                    {% translate "Discard" %}
+                </button>
+            </span>
+        {% endif %}
         {{ extra_content_right }}
         {% partialdef buttons inline %}
             {% for button in submit_buttons %}
