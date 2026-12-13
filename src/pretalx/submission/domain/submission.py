@@ -206,7 +206,7 @@ def set_submission_state(
     """
     previous = submission.state
     if previous == new_state:
-        set_pending_state(submission, None)
+        set_pending_state(submission, None, person=person, log=not from_pending)
         return
 
     is_initial_submit = new_state == SubmissionStates.SUBMITTED and previous in (
@@ -404,7 +404,7 @@ def send_state_mail(submission):
         save_draft(mail, to_speakers=[speaker], submissions=[submission])
 
 
-def set_pending_state(submission, new_state):
+def set_pending_state(submission, new_state, *, person=None, log=True):
     if new_state == submission.state:
         raise SubmissionError(
             "A proposal's pending state cannot be the same as its current state."
@@ -412,6 +412,14 @@ def set_pending_state(submission, new_state):
     previous = submission.pending_state
     submission.pending_state = new_state
     submission.save(update_fields=["pending_state"])
+    if log and previous != new_state:
+        submission.log_action(
+            ".pending_state.clear" if new_state is None else ".pending_state.set",
+            person=person,
+            orga=True,
+            old_data={"pending_state": previous},
+            new_data={"pending_state": new_state},
+        )
     if (
         previous in SubmissionStates.accepted_states
         or new_state in SubmissionStates.accepted_states

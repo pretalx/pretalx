@@ -244,7 +244,7 @@ class SubmissionStateChange(SubmissionViewMixin, ConfirmDialogMixin, FormView):
 
     def do(self, pending=False):
         if pending:
-            set_pending_state(self.object, self._target)
+            set_pending_state(self.object, self._target, person=self.request.user)
         else:
             set_submission_state(
                 self.object, self._target, person=self.request.user, orga=True

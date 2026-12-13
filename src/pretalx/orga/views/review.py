@@ -168,7 +168,7 @@ class ReviewDashboard(
                 total["error"] += 1
                 continue
             if pending:
-                set_pending_state(submission, target_states[value])
+                set_pending_state(submission, target_states[value], person=request.user)
             else:
                 set_submission_state(
                     submission, target_states[value], person=request.user, orga=True
