@@ -32,9 +32,9 @@ install-plugin path:
 # Upgrade locked dependencies to their latest compatible versions
 [group('dependencies')]
 deps-upgrade:
-    uv lock --upgrade
+    uv lock --upgrade --exclude-newer "7 days"
     uv sync --inexact --all-extras
-    {{ npm }} install
+    {{ npm }} install --before=$(date -d '7 days ago' +%F)
 
 # Set up development environment (install deps, database, test event, start server)
 [group('development')]

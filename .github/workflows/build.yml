@@ -36,6 +36,8 @@ jobs:
         python-version: ["3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
         with:
@@ -43,7 +45,7 @@ jobs:
           # Until actions/python-versions publishes 3.15.0
           allow-prereleases: true
       - name: Install uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7.6.0
         with:
           enable-cache: true
       - name: Install just
