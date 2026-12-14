@@ -37,7 +37,7 @@ from pretalx.person.domain.verification import (
 )
 from pretalx.person.enums import EmailVerificationState
 from pretalx.person.models import User
-from pretalx.submission.models import Submission
+from pretalx.submission.models import Submission, SubmissionStates
 
 
 class AdminDashboard(PermissionRequired, TemplateView):
@@ -178,7 +178,13 @@ class AdminUserView(OrgaCRUDView):
                 "teams__organiser__events",
                 "teams__limit_events",
             )
-            .annotate(submission_count=Count("profiles__submissions", distinct=True))
+            .annotate(
+                submission_count=Count(
+                    "profiles__submissions",
+                    filter=~Q(profiles__submissions__state=SubmissionStates.DRAFT),
+                    distinct=True,
+                )
+            )
         )
 
     def has_permission(self, *args):
