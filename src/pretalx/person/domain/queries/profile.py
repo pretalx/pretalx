@@ -138,7 +138,9 @@ def annotate_speaker_submission_counts(qs, *, event, submissions):
 def annotate_user_submission_counts(qs, *, events):
     """Annotate a User queryset with submission_count and
     accepted_submission_count, scoped to ``events`` via the user's profiles."""
-    events_filter = Q(profiles__submissions__event__in=events)
+    events_filter = Q(profiles__submissions__event__in=events) & ~Q(
+        profiles__submissions__state=SubmissionStates.DRAFT
+    )
     return qs.annotate(
         submission_count=Count(
             "profiles__submissions", filter=events_filter, distinct=True

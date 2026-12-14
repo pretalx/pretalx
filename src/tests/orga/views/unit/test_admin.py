@@ -5,6 +5,7 @@ import pytest
 from django.test import override_settings
 
 from pretalx.orga.views.admin import AdminDashboard, AdminUserView
+from pretalx.submission.models import SubmissionStates
 from tests.factories import (
     ActivityLogFactory,
     EventFactory,
@@ -53,6 +54,7 @@ def test_admin_user_view_get_queryset(action, query, expected):
     speaker = SpeakerFactory(user__name="Searchable Name", event=event)
     for _ in range(2):
         SubmissionFactory(event=event).speakers.add(speaker)
+    SubmissionFactory(event=event, state=SubmissionStates.DRAFT).speakers.add(speaker)
     UserFactory(name="Find Me", email="findme@example.com")
     admin_user = UserFactory(name="Admin", is_administrator=True)
     request = make_request(event, user=admin_user)

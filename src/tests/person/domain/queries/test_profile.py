@@ -80,6 +80,8 @@ def test_annotate_user_submission_counts_counts_per_events():
     profile = SpeakerFactory(user=user, event=event)
     accepted = SubmissionFactory(event=event, state="accepted")
     accepted.speakers.add(profile)
+    draft = SubmissionFactory(event=event, state=SubmissionStates.DRAFT)
+    draft.speakers.add(profile)
 
     qs = annotate_user_submission_counts(
         User.objects.filter(pk=user.pk), events=[event]
