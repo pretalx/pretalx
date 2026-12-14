@@ -20,7 +20,7 @@ from django.utils.translation import gettext_lazy as _
 from pretalx.cfp.forms import CfPFormMixin
 from pretalx.common.forms.fields import NewPasswordConfirmationField, NewPasswordField
 from pretalx.common.forms.renderers import InlineFormLabelRenderer, InlineFormRenderer
-from pretalx.common.forms.widgets import PasswordInput
+from pretalx.common.forms.widgets import CurrentPasswordInput, PasswordInput
 from pretalx.common.text.phrases import phrases
 from pretalx.person.domain.profile import apply_speaker_profile_changes
 from pretalx.person.domain.user import change_password, create_user
@@ -85,7 +85,16 @@ class UserCredentialsFormMixin:
 class LoginInfoForm(UserCredentialsFormMixin, forms.Form):
     email = User._meta.get_field("email").formfield()
     old_password = forms.CharField(
-        widget=PasswordInput, label=_("Password (current)"), required=True
+        widget=CurrentPasswordInput(
+            attrs={
+                "autocomplete": "current-password",
+                "data-confirm-prompt": _(
+                    "Please confirm these changes with your current password."
+                ),
+            }
+        ),
+        label=_("Password (current)"),
+        required=False,
     )
     password = NewPasswordField(label=phrases.base.new_password, required=False)
     password_repeat = NewPasswordConfirmationField(
@@ -103,6 +112,7 @@ class LoginInfoForm(UserCredentialsFormMixin, forms.Form):
     def __init__(self, *args, user, **kwargs):
         kwargs.setdefault("initial", {}).setdefault("email", user.email)
         super().__init__(*args, user=user, **kwargs)
+        self.fields["email"].widget.attrs["data-initial"] = self.initial["email"]
         if user.email_verification_state == EmailVerificationState.UNVERIFIED:
             self.fields["email"].disabled = True
             self.fields["email"].help_text = format_html(
@@ -121,10 +131,29 @@ class LoginInfoForm(UserCredentialsFormMixin, forms.Form):
         return pending_email_expired(self.user)
 
     def clean_old_password(self):
+        if not self.cleaned_data.get("old_password"):
+            return ""
         return self.check_current_password(self.cleaned_data.get("old_password"))
 
     def clean(self):
         data = super().clean()
+        changes_login_data = (
+            "email" in self.changed_data
+            or data.get("password")
+            or data.get("logout_others")
+        )
+        if (
+            changes_login_data
+            and not data.get("old_password")
+            and "old_password" not in self.errors
+        ):
+            self.add_error(
+                "old_password",
+                forms.ValidationError(
+                    _("Please enter your current password to change your login data."),
+                    code="pw_current_required",
+                ),
+            )
         password = data.get("password")
         if password and password != data.get("password_repeat"):
             self.add_error(
@@ -166,10 +195,6 @@ class SpeakerLoginInfoForm(LoginInfoForm):
                 "Used to log in and for password resets. Emails from this event "
                 "go to the contact email below when you set one."
             )
-        self.fields["old_password"].required = False
-        self.fields["old_password"].help_text = _(
-            "Your old password is only required if you change your account email address or password, or log out your other sessions."
-        )
         contact_field = self.fields["contact_email"]
         contact_field.widget.attrs.setdefault("placeholder", self.user.email)
         contact_field.help_text = format_lazy(
@@ -184,32 +209,6 @@ class SpeakerLoginInfoForm(LoginInfoForm):
         return reverse(
             "cfp:event.verification", kwargs={"event": self.speaker.event.slug}
         )
-
-    def clean_old_password(self):
-        if not self.cleaned_data.get("old_password"):
-            return ""
-        return super().clean_old_password()
-
-    def clean(self):
-        data = super().clean()
-        changes_login_data = (
-            "email" in self.changed_data
-            or data.get("password")
-            or data.get("logout_others")
-        )
-        if (
-            changes_login_data
-            and not data.get("old_password")
-            and "old_password" not in self.errors
-        ):
-            self.add_error(
-                "old_password",
-                forms.ValidationError(
-                    _("Please enter your current password to change your login data."),
-                    code="pw_current_required",
-                ),
-            )
-        return data
 
     @transaction.atomic
     def save(self):

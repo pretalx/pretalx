@@ -65,6 +65,16 @@ class PasswordInput(forms.PasswordInput):
         css = {"all": ["common/css/forms/password.css"]}
 
 
+class CurrentPasswordInput(PasswordInput):
+    """With JavaScript, the field moves into a popover that asks for the
+    current password only when the form is submitted with changes that need
+    it."""
+
+    class Media:
+        js = [forms.Script("common/js/forms/current-password.js", defer="")]
+        css = {"all": ["common/css/forms/current-password.css"]}
+
+
 class PasswordStrengthInput(PasswordInput):
     css_class = "password_strength"
 
