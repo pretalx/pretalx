@@ -23,6 +23,12 @@ from pretalx.person.domain.user import (
     reset_password,
     shred_user,
 )
+from pretalx.person.domain.verification import (
+    KIND_CHANGE,
+    InvalidVerificationTokenError,
+    make_verification_token,
+    parse_verification_token,
+)
 from pretalx.person.enums import EmailVerificationState
 from pretalx.person.models import ProfilePicture, SpeakerProfile, User, UserApiToken
 from pretalx.person.signals import delete_user as delete_user_signal
@@ -345,8 +351,12 @@ def test_reset_password(event):
     assert djmail.outbox[1].body == f"Custom {user.name} {expected_url}"
 
 
-def test_change_password():
-    user = UserFactory()
+def test_change_password_clears_reset_token_and_pending_email_change():
+    user = UserFactory(pw_reset_token="resettoken", pw_reset_time=timezone.now())
+    user.pending_email = "attacker@example.com"
+    user.pending_email_sent = timezone.now()
+    user.save()
+    change_token = make_verification_token(user, KIND_CHANGE)
     djmail.outbox = []
 
     change_password(user, "newpassword123!")
@@ -355,6 +365,10 @@ def test_change_password():
     assert user.check_password("newpassword123!")
     assert user.pw_reset_token is None
     assert user.pw_reset_time is None
+    assert user.pending_email is None
+    assert user.pending_email_sent is None
+    with pytest.raises(InvalidVerificationTokenError):
+        parse_verification_token(change_token)
     assert len(djmail.outbox) == 1
     assert djmail.outbox[0].to == [user.email]
     actions = list(actions_by(user).filter(action_type="pretalx.user.password.update"))

@@ -6,6 +6,7 @@ import json
 
 import pytest
 from django.core import mail as djmail
+from django.test import Client
 from django.urls import reverse
 from django.utils.timezone import now as tz_now
 from django_scopes import scopes_disabled
@@ -30,6 +31,8 @@ def test_user_settings_profile_and_password_forms(client, event):
     url = reverse("orga:user.view")
     user = make_orga_user(event)
     token = UserApiTokenFactory(user=user, name="Prod token")
+    other_client = Client()
+    other_client.force_login(user)
 
     response = client.get(url)
 
@@ -72,12 +75,39 @@ def test_user_settings_profile_and_password_forms(client, event):
     user.refresh_from_db()
     assert user.check_password("testpassword!")
 
+    assert other_client.get(url).status_code == 200
+
     response = client.post(url, {**login_data, "old_password": "testpassword!"})
 
     assert response.status_code == 302
     assert response.url == url
     user.refresh_from_db()
     assert user.check_password("newpassword1!")
+    assert client.get(url).status_code == 200
+    response = other_client.get(url)
+    assert response.status_code == 302
+    assert response.url == f"/orga/login/?next={url}"
+
+    other_client.force_login(user)
+    assert other_client.get(url).status_code == 200
+
+    response = client.post(
+        url,
+        {
+            **login_data,
+            "old_password": "newpassword1!",
+            "password": "",
+            "password_repeat": "",
+            "logout_others": "on",
+        },
+    )
+
+    assert response.status_code == 302
+    assert response.url == url
+    assert client.get(url).status_code == 200
+    response = other_client.get(url)
+    assert response.status_code == 302
+    assert response.url == f"/orga/login/?next={url}"
 
 
 def test_user_settings_email_change_is_deferred_until_confirmed_or_cancelled(client):

@@ -5,7 +5,7 @@ import textwrap
 import urllib
 
 from django.contrib import messages
-from django.contrib.auth import logout
+from django.contrib.auth import logout, update_session_auth_hash
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
@@ -151,6 +151,7 @@ class ProfileView(LoggedInEventPageMixin, TemplateView):
                 .get_instance_data()
             )
             self.login_form.save()
+            update_session_auth_hash(request, self.login_form.user)
             if self.login_form.email_change_requested:
                 messages.info(
                     request,

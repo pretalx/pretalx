@@ -3,6 +3,7 @@
 import json
 
 from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
 from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect
@@ -84,6 +85,7 @@ class UserSettings(TemplateView):
             messages.success(request, phrases.base.email_change_cancelled)
         elif self.login_form.is_bound and self.login_form.is_valid():
             self.login_form.save()
+            update_session_auth_hash(request, self.login_form.user)
             messages.success(request, phrases.base.saved)
             if self.login_form.email_change_requested:
                 messages.info(

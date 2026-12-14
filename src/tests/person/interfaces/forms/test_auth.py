@@ -174,22 +174,37 @@ def test_login_info_form_save_changes_password_email_and_session_token():
     assert [(m.to, "password" in m.subject.lower()) for m in djmail.outbox] == [
         (["mine@example.com"], True)
     ]
+    assert user.session_token == original_token
 
     djmail.outbox = []
+    newer_pw = "N3werStr0ngP@ss!"
     email_form = LoginInfoForm(
         user=user,
-        data=LOGIN_INFO_DATA | {"old_password": new_pw, "email": "new@example.com"},
+        data=LOGIN_INFO_DATA
+        | {
+            "old_password": new_pw,
+            "email": "new@example.com",
+            "password": newer_pw,
+            "password_repeat": newer_pw,
+            "logout_others": True,
+        },
     )
     assert email_form.is_valid(), email_form.errors
     email_form.save()
     user.refresh_from_db()
+    assert user.check_password(newer_pw)
+    assert user.session_token != original_token
     assert user.email == "mine@example.com"
     assert user.pending_email == "new@example.com"
     assert user.pending_email_sent is not None
     assert email_form.email_change_requested is True
-    assert [m.to for m in djmail.outbox] == [["new@example.com"], ["mine@example.com"]]
-    assert "/orga/verify/" in djmail.outbox[0].body
-    assert "new@example.com" in djmail.outbox[1].body
+    assert [m.to for m in djmail.outbox] == [
+        ["mine@example.com"],
+        ["new@example.com"],
+        ["mine@example.com"],
+    ]
+    assert "/orga/verify/" in djmail.outbox[1].body
+    assert "new@example.com" in djmail.outbox[2].body
     action = (
         actions_by(user).filter(action_type="pretalx.user.email.change.request").get()
     )
@@ -293,12 +308,18 @@ def test_speaker_login_info_form_contact_email_changes_need_no_password():
             {"password": "newpassword!!", "password_repeat": "newpassword!!"},
             "pw_current_required",
         ),
+        ({"logout_others": True}, "pw_current_required"),
         (
             {"email": "new@example.com", "old_password": "wrongpassword"},
             "pw_current_wrong",
         ),
     ),
-    ids=("email_without_password", "password_without_password", "wrong_password"),
+    ids=(
+        "email_without_password",
+        "password_without_password",
+        "logout_others_without_password",
+        "wrong_password",
+    ),
 )
 def test_speaker_login_info_form_login_data_change_requires_current_password(
     data, code

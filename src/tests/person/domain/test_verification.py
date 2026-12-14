@@ -310,7 +310,9 @@ def test_confirm_verification_verify_kind_verifies_once_and_sends_parked_invitat
     ids=["verified", "legacy"],
 )
 def test_confirm_verification_change_kind_applies_pending_change(state):
-    user = UserFactory(email="old@example.com")
+    user = UserFactory(
+        email="old@example.com", pw_reset_token="resettoken", pw_reset_time=now()
+    )
     user.email_verification_state = state
     user.pending_email = "new@example.com"
     user.pending_email_sent = now()

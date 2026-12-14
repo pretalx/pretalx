@@ -13,6 +13,7 @@ from django.contrib.auth.models import (
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.db import models
 from django.db.models.functions import Lower, Upper
+from django.utils.crypto import get_random_string, salted_hmac
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 from rules.contrib.models import RulesModelBase, RulesModelMixin
@@ -67,6 +68,10 @@ def validate_username(value):
     result = html.unescape(result)  # permit single <, > etc
     if result != value:
         raise ValidationError(_("Your username must not contain HTML or other markup."))
+
+
+def generate_session_token():
+    return get_random_string(length=32)
 
 
 class User(
@@ -143,6 +148,7 @@ class User(
         null=True, max_length=160, verbose_name="Password reset token"
     )
     pw_reset_time = models.DateTimeField(null=True, verbose_name="Password reset time")
+    session_token = models.CharField(max_length=32, default=generate_session_token)
 
     class Meta:
         verbose_name_plural = _("Users")
@@ -258,6 +264,20 @@ class User(
             content_object=content_object or self,
             **kwargs,
         )
+
+    def _get_session_auth_hash(self, secret=None):
+        # Django's hash covers only the password; the session token lets a
+        # user log out their other sessions without changing it.
+        return salted_hmac(
+            "django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash",
+            self.password + self.session_token,
+            secret=secret,
+            algorithm="sha256",
+        ).hexdigest()
+
+    def update_session_token(self):
+        self.session_token = generate_session_token()
+        self.save(update_fields=["session_token"])
 
     def delete_files(self):
         for picture in self.pictures.all():
