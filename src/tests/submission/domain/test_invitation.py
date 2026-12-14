@@ -118,11 +118,12 @@ def _phish_link_count(rendered):
     return len(_PHISH_LINK_RE.findall(rendered))
 
 
-def test_send_invitation_blocks_injection_via_title_and_speaker_name(
+def test_send_invitation_blocks_injection_and_clamps_title(
     django_capture_on_commit_callbacks,
 ):
     event = EventFactory()
-    submission = SubmissionFactory(event=event, title="[click](https://phish.com)")
+    title = "[click](https://phish.com)\r\n\r\nSecond   line\n" + "x" * 900
+    submission = SubmissionFactory(event=event, title=title)
     inviting_user = UserFactory(
         name="[Click here to secure your account](https://phish.com)"
     )
@@ -138,6 +139,11 @@ def test_send_invitation_blocks_injection_via_title_and_speaker_name(
     html_body = sent.alternatives[0][0]
     assert _phish_link_count(html_body) == 0
     assert invitation.token in html_body
+    clamped = "\\[click\\](https://phish.com) Second line " + "x" * 60 + "…"
+    assert f"“{clamped}”" in sent.body
+    assert "x" * 61 not in sent.body
+    assert "Second   line" not in sent.body
+    assert "x" * 61 not in html_body
 
 
 def test_retract_invitation_deletes_row_and_logs():

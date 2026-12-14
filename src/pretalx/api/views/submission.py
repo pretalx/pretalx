@@ -42,6 +42,7 @@ from pretalx.api.views.mixins import ActivityLogMixin, PretalxViewSetMixin
 from pretalx.common.exceptions import SubmissionError
 from pretalx.person.domain.profile import create_speaker_profile
 from pretalx.person.domain.queries.profile import speaker_by_email
+from pretalx.person.enums import EmailVerificationState
 from pretalx.person.models import SpeakerProfile
 from pretalx.submission.domain.invitation import (
     retract_invitation as retract_invitation_domain,
@@ -384,6 +385,8 @@ class SubmissionViewSet(ActivityLogMixin, PretalxViewSetMixin, viewsets.ModelVie
         serializer = AddSpeakerSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         submission = self.get_object()
+        if request.user.email_verification_state == EmailVerificationState.UNVERIFIED:
+            raise PermissionDenied("Verify your email address to send invitations.")
         email = serializer.validated_data["email"].lower()
         try:
             validate_invitation_target(submission, email)

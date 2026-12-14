@@ -9,6 +9,7 @@ from django.core import signing
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.utils.timezone import now
+from django_scopes import scopes_disabled
 
 from pretalx.common.domain.queries.log import actions_by
 from pretalx.common.urls import build_absolute_uri
@@ -40,7 +41,15 @@ from pretalx.person.domain.verification import (
     set_verification_state,
 )
 from pretalx.person.enums import EmailVerificationState
-from tests.factories import UserFactory
+from pretalx.submission.models import SubmissionStates
+from tests.factories import (
+    EventFactory,
+    SpeakerFactory,
+    SubmissionFactory,
+    SubmissionTypeFactory,
+    UserFactory,
+)
+from tests.utils import refresh
 
 pytestmark = [pytest.mark.unit, pytest.mark.django_db]
 
@@ -197,11 +206,69 @@ def test_send_cooldown_remaining(until, expected):
     assert send_cooldown_remaining(user) == expected
 
 
-def test_confirm_verification_verify_kind_sets_verified_once():
+def test_confirm_verification_verify_kind_verifies_once_and_sends_parked_invitations(
+    django_capture_on_commit_callbacks,
+):
     user = UserFactory(email_verification_state=EmailVerificationState.UNVERIFIED)
+    event = EventFactory()
+    speaker = SpeakerFactory(user=user, event=event)
+    submitted = SubmissionFactory(
+        event=event,
+        state=SubmissionStates.SUBMITTED,
+        draft_additional_speakers=["co@example.com"],
+    )
+    draft = SubmissionFactory(
+        event=event,
+        state=SubmissionStates.DRAFT,
+        draft_additional_speakers=["draft-co@example.com"],
+    )
+    foreign = SubmissionFactory(
+        event=event,
+        state=SubmissionStates.SUBMITTED,
+        draft_additional_speakers=["foreign-co@example.com"],
+    )
+    closed = [
+        SubmissionFactory(
+            event=event,
+            state=SubmissionStates.WITHDRAWN,
+            draft_additional_speakers=["withdrawn-co@example.com"],
+        ),
+        SubmissionFactory(
+            event=event,
+            state=SubmissionStates.REJECTED,
+            draft_additional_speakers=["rejected-co@example.com"],
+        ),
+        SubmissionFactory(
+            event=event,
+            state=SubmissionStates.SUBMITTED,
+            submission_type=SubmissionTypeFactory(
+                event=event, deadline=now() - dt.timedelta(days=1)
+            ),
+            draft_additional_speakers=["late-co@example.com"],
+        ),
+        SubmissionFactory(
+            event=EventFactory(
+                cfp__fields={"additional_speaker": {"visibility": "do_not_ask"}}
+            ),
+            state=SubmissionStates.SUBMITTED,
+            draft_additional_speakers=["unasked-co@example.com"],
+        ),
+    ]
+    with scopes_disabled():
+        submitted.speakers.add(speaker)
+        draft.speakers.add(speaker)
+        foreign.speakers.add(SpeakerFactory(event=event))
+        for submission in closed:
+            submission.speakers.add(
+                SpeakerFactory(user=user, event=submission.event)
+                if submission.event != event
+                else speaker
+            )
     token = make_verification_token(user, KIND_VERIFY)
+    djmail.outbox = []
 
-    result = confirm_verification(token)
+    with django_capture_on_commit_callbacks(execute=True):
+        result = confirm_verification(token)
 
     user.refresh_from_db()
     assert result == (user, KIND_VERIFY)
@@ -209,6 +276,25 @@ def test_confirm_verification_verify_kind_sets_verified_once():
     actions = _log_entries(user, "pretalx.user.email.verification.confirm")
     assert len(actions) == 1
     assert actions[0].data == {"email": user.email}
+    assert [mail.to for mail in djmail.outbox] == [["co@example.com"]]
+    with scopes_disabled():
+        assert list(submitted.invitations.values_list("email", flat=True)) == [
+            "co@example.com"
+        ]
+        assert list(draft.invitations.all()) == []
+        assert list(foreign.invitations.all()) == []
+    submitted.refresh_from_db()
+    draft.refresh_from_db()
+    foreign.refresh_from_db()
+    assert submitted.draft_additional_speakers == []
+    assert draft.draft_additional_speakers == ["draft-co@example.com"]
+    assert foreign.draft_additional_speakers == ["foreign-co@example.com"]
+    assert [refresh(submission).draft_additional_speakers for submission in closed] == [
+        ["withdrawn-co@example.com"],
+        ["rejected-co@example.com"],
+        ["late-co@example.com"],
+        ["unasked-co@example.com"],
+    ]
 
     with pytest.raises(AlreadyVerifiedError):
         confirm_verification(token)
@@ -623,3 +709,49 @@ def test_set_verification_state_rejects_invalid_states(state):
 
     user.refresh_from_db()
     assert user.email_verification_state == EmailVerificationState.VERIFIED
+
+
+@pytest.mark.parametrize(
+    ("transition", "expected_mail", "expected_parked"),
+    (
+        (
+            lambda user: promote_on_invitation_match(user, user.email),
+            [["co@example.com"]],
+            [],
+        ),
+        (
+            lambda user: set_verification_state(
+                user, EmailVerificationState.VERIFIED, actor=UserFactory()
+            ),
+            [["co@example.com"]],
+            [],
+        ),
+        (
+            lambda user: set_verification_state(
+                user, EmailVerificationState.UNVERIFIED, actor=UserFactory()
+            ),
+            [],
+            ["co@example.com"],
+        ),
+    ),
+    ids=["promote", "admin_verify", "admin_unverify"],
+)
+def test_verification_transitions_send_parked_invitations_only_when_verifying(
+    django_capture_on_commit_callbacks, transition, expected_mail, expected_parked
+):
+    user = UserFactory(email_verification_state=EmailVerificationState.LEGACY)
+    event = EventFactory()
+    submission = SubmissionFactory(
+        event=event,
+        state=SubmissionStates.SUBMITTED,
+        draft_additional_speakers=["co@example.com"],
+    )
+    with scopes_disabled():
+        submission.speakers.add(SpeakerFactory(user=user, event=event))
+    djmail.outbox = []
+
+    with django_capture_on_commit_callbacks(execute=True):
+        transition(user)
+
+    assert [mail.to for mail in djmail.outbox] == expected_mail
+    assert refresh(submission).draft_additional_speakers == expected_parked

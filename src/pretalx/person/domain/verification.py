@@ -27,6 +27,7 @@ from pretalx.mail.template_phrases import (
 from pretalx.person.enums import EmailVerificationState
 from pretalx.person.models import User
 from pretalx.person.validators import validate_email_unique
+from pretalx.submission.domain.submission import send_parked_invitations
 
 VERIFICATION_SALT = "email-verification"
 SEND_COOLDOWN = dt.timedelta(minutes=5)
@@ -227,6 +228,7 @@ def confirm_verification(token):
                 "pretalx.user.email.change.confirm",
                 data={"old_email": old_email, "new_email": user.email},
             )
+            send_parked_invitations(user)
     else:
         if user.email_verification_state == EmailVerificationState.VERIFIED:
             raise AlreadyVerifiedError
@@ -236,6 +238,7 @@ def confirm_verification(token):
             user.log_action(
                 "pretalx.user.email.verification.confirm", data={"email": user.email}
             )
+            send_parked_invitations(user)
     return user, kind
 
 
@@ -301,6 +304,7 @@ def promote_on_invitation_match(user, invited_email):
         user.log_action(
             "pretalx.user.email.verification.promote", data={"email": user.email}
         )
+        send_parked_invitations(user)
     return True
 
 
@@ -322,6 +326,8 @@ def set_verification_state(user, state, *, actor):
         orga=True,
         data={"state": state},
     )
+    if state == EmailVerificationState.VERIFIED:
+        send_parked_invitations(user)
 
 
 def finalize_registration(user, *, event=None, orga=False, invited_email=None):
