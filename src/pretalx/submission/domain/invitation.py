@@ -4,9 +4,11 @@
 import logging
 
 from django.db import transaction
+from django.utils.text import Truncator
 
 from pretalx.common.exceptions import SendMailException
 from pretalx.common.text.phrases import phrases
+from pretalx.mail.domain.placeholders import untrusted_plain_value
 from pretalx.mail.domain.render import render_to_mail
 from pretalx.mail.domain.send import send_transient
 
@@ -28,7 +30,12 @@ def send_invitation(submission, *, email, sender, orga=False):
             text_template=phrases.cfp.invite_text,
             event=submission.event,
             locale=submission.get_email_locale(),
-            safe_extra_context={"url": invitation.urls.base},
+            safe_extra_context={
+                "url": invitation.urls.base,
+                "proposal_title": untrusted_plain_value(
+                    Truncator(" ".join(submission.title.split())).chars(100)
+                ),
+            },
             context_kwargs={"submission": submission, "inviting_user": sender},
         )
         mail.to = invitation.email

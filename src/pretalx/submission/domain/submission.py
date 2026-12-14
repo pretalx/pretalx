@@ -8,6 +8,7 @@ from django.db.models.fields.files import FieldFile
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import override
+from django_scopes import scopes_disabled
 
 from pretalx.common.exceptions import SubmissionError
 from pretalx.common.text.formatting import EmailAlternativeString
@@ -18,6 +19,7 @@ from pretalx.mail.domain.render import render_template_to_mail
 from pretalx.mail.domain.send import send_draft, send_transient
 from pretalx.mail.domain.template import mail_template_by_role
 from pretalx.mail.enums import MailTemplateRoles
+from pretalx.person.enums import EmailVerificationState
 from pretalx.schedule.domain.changes import invalidate_unreleased_schedule_changes
 from pretalx.schedule.domain.slot import move_slot
 from pretalx.schedule.tasks import task_update_unreleased_schedule_changes
@@ -175,7 +177,10 @@ def apply_invite_addresses(submission, addresses, *, sender):
     the value changes.
     """
     addresses = list(addresses or [])
-    if submission.state == SubmissionStates.DRAFT:
+    if (
+        submission.state == SubmissionStates.DRAFT
+        or sender.email_verification_state == EmailVerificationState.UNVERIFIED
+    ):
         if submission.draft_additional_speakers != addresses:
             submission.draft_additional_speakers = addresses
             submission.save(update_fields=["draft_additional_speakers"])
@@ -185,6 +190,21 @@ def apply_invite_addresses(submission, addresses, *, sender):
     if submission.draft_additional_speakers:
         submission.draft_additional_speakers = []
         submission.save(update_fields=["draft_additional_speakers"])
+
+
+@scopes_disabled()
+def send_parked_invitations(user):
+    """Send invitations that could not be sent while the user was unverified."""
+    submissions = (
+        Submission.objects.filter(speakers__user=user)
+        .exclude(draft_additional_speakers=[])
+        .select_related("event", "event__cfp", "submission_type")
+    )
+    for submission in submissions:
+        if submission.editable and submission.event.cfp.request_additional_speaker:
+            apply_invite_addresses(
+                submission, submission.draft_additional_speakers, sender=user
+            )
 
 
 def set_submission_state(

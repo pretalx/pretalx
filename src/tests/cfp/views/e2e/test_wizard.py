@@ -9,6 +9,11 @@ from django.utils.timezone import now
 from django_scopes import scope, scopes_disabled
 
 from pretalx.mail.domain.template import mail_template_by_role
+from pretalx.person.domain.verification import (
+    KIND_VERIFY,
+    confirm_verification,
+    make_verification_token,
+)
 from pretalx.person.enums import EmailVerificationState
 from pretalx.person.models import User
 from pretalx.submission.models import Submission, SubmissionStates
@@ -382,6 +387,52 @@ def test_e2e_additional_speakers_send_invitations(
         "speaker3@example.com",
         cfp_user.email,
     ]
+
+
+def test_e2e_unverified_registrant_invitations_wait_for_verification(
+    cfp_event, client, django_capture_on_commit_callbacks
+):
+    djmail.outbox = []
+    _, info_url = start_wizard(client, cfp_event)
+    _, user_url = _post_info(
+        client,
+        info_url,
+        cfp_event,
+        additional_speaker="speaker2@example.com,speaker3@example.com",
+    )
+    _, profile_url = _register_user(client, user_url)
+    with django_capture_on_commit_callbacks(execute=True):
+        _post_profile(client, profile_url)
+
+    assert [mail.to for mail in djmail.outbox] == [
+        ["testuser@example.com"],
+        ["testuser@example.com"],
+    ]
+    with scopes_disabled():
+        user = User.objects.get(email="testuser@example.com")
+        submission = Submission.objects.get(speakers__user=user)
+        assert list(submission.invitations.all()) == []
+        assert submission.draft_additional_speakers == [
+            "speaker2@example.com",
+            "speaker3@example.com",
+        ]
+    djmail.outbox = []
+
+    with django_capture_on_commit_callbacks(execute=True):
+        confirm_verification(make_verification_token(user, KIND_VERIFY))
+
+    assert sorted(mail.to[0] for mail in djmail.outbox) == [
+        "speaker2@example.com",
+        "speaker3@example.com",
+    ]
+    assert all("Jane Doe" in mail.body for mail in djmail.outbox)
+    with scopes_disabled():
+        submission.refresh_from_db()
+        assert sorted(submission.invitations.values_list("email", flat=True)) == [
+            "speaker2@example.com",
+            "speaker3@example.com",
+        ]
+        assert submission.draft_additional_speakers == []
 
 
 def test_e2e_draft_save_and_resume(cfp_event, client, cfp_user):

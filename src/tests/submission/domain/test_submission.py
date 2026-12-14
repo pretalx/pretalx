@@ -13,6 +13,7 @@ from pretalx.cfp.flow import CfPFlow
 from pretalx.common.exceptions import SubmissionError
 from pretalx.mail.domain.template import mail_template_by_role
 from pretalx.mail.enums import MailTemplateRoles, QueuedMailStates
+from pretalx.person.enums import EmailVerificationState
 from pretalx.schedule.domain.changes import has_unreleased_schedule_changes
 from pretalx.schedule.domain.release import freeze_schedule
 from pretalx.submission.domain.submission import (
@@ -356,6 +357,18 @@ def test_apply_invite_addresses_parks_for_draft_and_dispatches_otherwise(monkeyp
 
         submission.refresh_from_db(fields=["draft_additional_speakers"])
         assert sent == ["c@example.com"]
+        assert submission.draft_additional_speakers == []
+
+        user.email_verification_state = EmailVerificationState.UNVERIFIED
+        apply_invite_addresses(submission, ["d@example.com"], sender=user)
+        submission.refresh_from_db(fields=["draft_additional_speakers"])
+        assert sent == ["c@example.com"]
+        assert submission.draft_additional_speakers == ["d@example.com"]
+
+        user.email_verification_state = EmailVerificationState.LEGACY
+        apply_invite_addresses(submission, ["d@example.com"], sender=user)
+        submission.refresh_from_db(fields=["draft_additional_speakers"])
+        assert sent == ["c@example.com", "d@example.com"]
         assert submission.draft_additional_speakers == []
 
 

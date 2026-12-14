@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
 import pytest
+from django.core import mail as djmail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 from django_scopes import scope, scopes_disabled
 
 from pretalx.common.exceptions import SubmissionError
-from pretalx.person.enums import SpeakerProfileOrigin
+from pretalx.person.enums import EmailVerificationState, SpeakerProfileOrigin
 from pretalx.person.models import SpeakerProfile
 from pretalx.person.models.auth_token import ENDPOINTS
 from pretalx.schedule.domain.release import freeze_schedule
@@ -569,7 +570,7 @@ def test_submission_remove_speaker(client, event, orga_user_write_token, submiss
 
 
 def test_submission_invitation_lifecycle(
-    client, event, orga_user_write_token, submission
+    client, event, organiser_user, orga_user_write_token, submission
 ):
     email = "invited@example.com"
     with scopes_disabled():
@@ -578,6 +579,22 @@ def test_submission_invitation_lifecycle(
         speaker_email = submission.speakers.select_related("user").first().user.email
     url = event.api_urls.submissions + f"{submission.code}/invitations/"
     headers = {"Authorization": f"Token {orga_user_write_token.token}"}
+    organiser_user.email_verification_state = EmailVerificationState.UNVERIFIED
+    organiser_user.save(update_fields=["email_verification_state"])
+    djmail.outbox = []
+
+    anonymous = client.post(url, data={"email": email}, content_type="application/json")
+    unverified = client.post(
+        url, data={"email": email}, content_type="application/json", headers=headers
+    )
+
+    assert anonymous.status_code == 404
+    assert unverified.status_code == 403
+    assert djmail.outbox == []
+    with scopes_disabled():
+        assert not SubmissionInvitation.objects.filter(submission=submission).exists()
+    organiser_user.email_verification_state = EmailVerificationState.VERIFIED
+    organiser_user.save(update_fields=["email_verification_state"])
 
     response = client.post(
         url,
