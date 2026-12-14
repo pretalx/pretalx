@@ -145,10 +145,11 @@ def test_login_info_form_clean(data, errors):
     )
 
 
-def test_login_info_form_save_changes_password_then_defers_email_change():
+def test_login_info_form_save_changes_password_email_and_session_token():
     djmail.outbox = []
     user = UserFactory(email="mine@example.com", password="correcthorse")
     original_password = user.password
+    original_token = user.session_token
 
     unchanged = LoginInfoForm(user=user, data=LOGIN_INFO_DATA)
     assert unchanged.is_valid(), unchanged.errors
@@ -157,6 +158,7 @@ def test_login_info_form_save_changes_password_then_defers_email_change():
     assert user.email == "mine@example.com"
     assert user.pending_email is None
     assert user.password == original_password
+    assert user.session_token == original_token
     assert unchanged.email_change_requested is False
     assert djmail.outbox == []
 

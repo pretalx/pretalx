@@ -176,12 +176,22 @@ def reset_password(user, *, event=None, orga=False, log_actor=None, mail_text=No
 
 @transaction.atomic
 def change_password(user, new_password):
-    """Set ``new_password``, clear any pending reset token, send the
-    confirmation mail and log the change."""
+    """Set ``new_password``, clear any pending reset token and pending
+    email change, send the confirmation mail and log the change."""
     user.set_password(new_password)
     user.pw_reset_token = None
     user.pw_reset_time = None
-    user.save(update_fields=["password", "pw_reset_token", "pw_reset_time"])
+    user.pending_email = None
+    user.pending_email_sent = None
+    user.save(
+        update_fields=[
+            "password",
+            "pw_reset_token",
+            "pw_reset_time",
+            "pending_email",
+            "pending_email_sent",
+        ]
+    )
 
     send_system_mail(
         subject=PASSWORD_CHANGED_SUBJECT,
