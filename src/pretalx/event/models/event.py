@@ -451,7 +451,12 @@ class Event(PretalxModel):
         ]
         indexes = [
             # Django uses UPPER to do __iexact lookups on Postgres
-            models.Index(Upper("slug"), name="event_slug_upper_idx")
+            models.Index(Upper("slug"), name="event_slug_upper_idx"),
+            models.Index(
+                fields=["custom_domain"],
+                name="event_custom_domain_idx",
+                condition=models.Q(custom_domain__isnull=False),
+            ),
         ]
         rules_permissions = {
             "orga_access": has_any_permission,

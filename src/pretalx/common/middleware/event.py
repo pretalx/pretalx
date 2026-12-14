@@ -214,7 +214,7 @@ class EventMiddleware:
         ):
             # Non-event page on custom domain is redirected to most recent event if possible
             request.custom_domain_events = events
-            public_event = events.filter(is_public=True).first()
+            public_event = next((event for event in events if event.is_public), None)
             if public_event:
                 return redirect(public_event.urls.base.full())
             # Events exist, but no public ones. We accept leaking the domain (which
