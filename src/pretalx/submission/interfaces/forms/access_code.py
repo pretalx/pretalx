@@ -29,6 +29,18 @@ class SubmitterAccessCodeForm(forms.ModelForm):
         else:
             self.fields.pop("tracks")
 
+    def clean_code(self):
+        code = self.cleaned_data["code"]
+        if (
+            self.event.submitter_access_codes.filter(code=code)
+            .exclude(pk=self.instance.pk)
+            .exists()
+        ):
+            raise forms.ValidationError(
+                _("This access code is already in use. Please choose another one.")
+            )
+        return code
+
     class Meta:
         model = SubmitterAccessCode
         fields = (
