@@ -46,6 +46,22 @@ def test_access_code_form_init_scopes_choices_and_generates_code():
     assert "tracks" not in form.fields
 
 
+def test_access_code_form_rejects_code_taken_in_same_event_only():
+    event = EventFactory()
+    taken = SubmitterAccessCodeFactory(event=event, code="taken")
+    SubmitterAccessCodeFactory(event=EventFactory(), code="elsewhere")
+
+    form = SubmitterAccessCodeForm(data={"code": "taken"}, event=event)
+    assert not form.is_valid()
+    assert "code" in form.errors
+
+    form = SubmitterAccessCodeForm(data={"code": "elsewhere"}, event=event)
+    assert form.is_valid(), form.errors
+
+    form = SubmitterAccessCodeForm(data={"code": "taken"}, instance=taken, event=event)
+    assert form.is_valid(), form.errors
+
+
 def test_access_code_send_form_describes_restrictions():
     event = EventFactory(feature_flags={"use_tracks": True})
     event.mail_settings["subject_prefix"] = "TestConf"

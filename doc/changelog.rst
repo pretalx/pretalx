@@ -9,6 +9,7 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
+- :bug:`orga` Creating or editing an access code with a code that is already in use for the event now shows an error message instead of failing with a server error.
 - :security:`api` The ``answers`` field of reviews is now read-only in the API. Previously, reviewers could attach any answer of the event to their own review via the API, including speaker answers and other reviewers' answers, read it back, and remove it from the review it belonged to. Thanks go to Paco Cartones for reporting the issue.
 - :feature:`orga:submission,2720` Pending proposal state changes can now be discarded in bulk, just like they could already be applied.
 - :bug:`orga:submission` Setting or discarding a proposal’s pending state left no entry in the proposal history.
