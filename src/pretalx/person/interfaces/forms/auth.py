@@ -184,7 +184,11 @@ class SpeakerLoginInfoForm(LoginInfoForm):
 
     def clean(self):
         data = super().clean()
-        changes_login_data = "email" in self.changed_data or data.get("password")
+        changes_login_data = (
+            "email" in self.changed_data
+            or data.get("password")
+            or data.get("logout_others")
+        )
         if (
             changes_login_data
             and not data.get("old_password")

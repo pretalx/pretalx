@@ -326,6 +326,8 @@ def test_confirm_verification_change_kind_applies_pending_change(state):
     assert user.pending_email is None
     assert user.pending_email_sent is None
     assert user.email_verification_state == EmailVerificationState.VERIFIED
+    assert user.pw_reset_token is None
+    assert user.pw_reset_time is None
     assert len(djmail.outbox) == 1
     assert djmail.outbox[0].to == ["old@example.com"]
     actions = _log_entries(user, "pretalx.user.email.change.confirm")
@@ -499,6 +501,8 @@ def test_correct_unverified_email_replaces_address_once_during_cooldown(event):
     user = UserFactory(
         email="typo@example.com",
         email_verification_state=EmailVerificationState.UNVERIFIED,
+        pw_reset_token="resettoken",
+        pw_reset_time=now(),
     )
     old_token = make_verification_token(user, KIND_VERIFY)
     send_verification_mail(user, KIND_VERIFY)
@@ -511,6 +515,8 @@ def test_correct_unverified_email_replaces_address_once_during_cooldown(event):
     user.refresh_from_db()
     assert user.email == "fixed@example.com"
     assert user.email_verification_state == EmailVerificationState.UNVERIFIED
+    assert user.pw_reset_token is None
+    assert user.pw_reset_time is None
     assert len(djmail.outbox) == 1
     assert djmail.outbox[0].to == ["fixed@example.com"]
     assert f"/{event.slug}/verify/" in djmail.outbox[0].body

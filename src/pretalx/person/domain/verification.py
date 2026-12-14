@@ -202,12 +202,17 @@ def confirm_verification(token):
             user.pending_email = None
             user.pending_email_sent = None
             user.email_verification_state = EmailVerificationState.VERIFIED
+            # Invalidate reset links sent to the old address
+            user.pw_reset_token = None
+            user.pw_reset_time = None
             user.save(
                 update_fields=[
                     "email",
                     "pending_email",
                     "pending_email_sent",
                     "email_verification_state",
+                    "pw_reset_token",
+                    "pw_reset_time",
                 ]
             )
             send_system_mail(
@@ -285,7 +290,9 @@ def correct_unverified_email(user, address, *, event=None, orga=False):
         raise PendingEmailTakenError from error
     old_email = user.email
     user.email = address
-    user.save(update_fields=["email"])
+    user.pw_reset_token = None
+    user.pw_reset_time = None
+    user.save(update_fields=["email", "pw_reset_token", "pw_reset_time"])
     send_verification_mail(user, KIND_VERIFY, event=event, orga=orga, free_pass=True)
     user.log_action(
         "pretalx.user.email.verification.correct",

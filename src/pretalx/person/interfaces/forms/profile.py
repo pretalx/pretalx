@@ -214,6 +214,10 @@ class OrgaProfileForm(forms.ModelForm):
         model = User
         fields = ("name", "locale")
 
+    def save(self):
+        self.instance.save(update_fields=self._meta.fields)
+        return self.instance
+
 
 class SpeakerInviteForm(forms.Form):
     subject = forms.CharField(label=_("Subject"))
