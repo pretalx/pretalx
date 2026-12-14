@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
+import datetime as dt
 from types import SimpleNamespace
 
 import pytest
@@ -511,11 +512,23 @@ def test_call_orga_on_unknown_domain_redirects_to_site_url():
 
 @pytest.mark.django_db
 @override_settings(SITE_NETLOC="testserver.com", DEBUG=False)
-def test_call_custom_domain_redirects_to_public_event():
-    event = EventFactory(custom_domain="http://custom.example.com", is_public=True)
+def test_call_custom_domain_redirects_to_public_event(django_assert_num_queries):
+    event = EventFactory(
+        custom_domain="http://custom.example.com",
+        is_public=True,
+        date_from=dt.date(2025, 1, 1),
+        date_to=dt.date(2025, 1, 2),
+    )
+    EventFactory(
+        custom_domain="http://custom.example.com",
+        is_public=False,
+        date_from=dt.date(2026, 1, 1),
+        date_to=dt.date(2026, 1, 2),
+    )
     request = _domain_request("/400", "custom.example.com")
 
-    response = _make_middleware()(request)
+    with django_assert_num_queries(1):
+        response = _make_middleware()(request)
 
     assert response.status_code == 302
     assert response.url == f"http://custom.example.com/{event.slug}/"
