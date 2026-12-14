@@ -21,7 +21,7 @@ class LocaleSet(View):
         if locale in (lc for lc, __ in settings.LANGUAGES):
             if request.user.is_authenticated:
                 request.user.locale = locale
-                request.user.save()
+                request.user.save(update_fields=["locale"])
                 event = getattr(request, "event", None)
                 if event and (profile := request.user.get_speaker(event, create=False)):
                     profile.locale = locale

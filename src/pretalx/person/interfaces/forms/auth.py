@@ -91,6 +91,11 @@ class LoginInfoForm(UserCredentialsFormMixin, forms.Form):
     password_repeat = NewPasswordConfirmationField(
         label=phrases.base.password_repeat, required=False, confirm_with="password"
     )
+    logout_others = forms.BooleanField(
+        required=False,
+        label=_("Log out all other sessions"),
+        help_text=_("You stay logged in on this device."),
+    )
 
     email_change_context = {"orga": True}
     email_change_requested = False
@@ -135,14 +140,17 @@ class LoginInfoForm(UserCredentialsFormMixin, forms.Form):
         return data
 
     def save(self):
+        # change_password discards any pending email change, so it has to run first
+        password = self.cleaned_data.get("password")
+        if password:
+            change_password(self.user, password)
         if "email" in self.changed_data:
             request_email_change(
                 self.user, self.cleaned_data.get("email"), **self.email_change_context
             )
             self.email_change_requested = True
-        password = self.cleaned_data.get("password")
-        if password:
-            change_password(self.user, password)
+        if self.cleaned_data.get("logout_others"):
+            self.user.update_session_token()
 
 
 class SpeakerLoginInfoForm(LoginInfoForm):
@@ -160,7 +168,7 @@ class SpeakerLoginInfoForm(LoginInfoForm):
             )
         self.fields["old_password"].required = False
         self.fields["old_password"].help_text = _(
-            "Your old password is only required if you change your account email address or password."
+            "Your old password is only required if you change your account email address or password, or log out your other sessions."
         )
         contact_field = self.fields["contact_email"]
         contact_field.widget.attrs.setdefault("placeholder", self.user.email)

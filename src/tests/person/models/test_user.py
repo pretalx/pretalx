@@ -475,3 +475,16 @@ def test_user_get_permissions_for_event_non_reviewer_team(event):
     assert cached["reviewer_team_pks"] == set()
     assert "is_reviewer" not in cached["permissions"]
     assert "can_change_submissions" in cached["permissions"]
+
+
+def test_user_update_session_token_changes_session_auth_hash():
+    user = UserFactory()
+    old_token = user.session_token
+    old_hash = user.get_session_auth_hash()
+
+    user.update_session_token()
+
+    user.refresh_from_db()
+    assert len(user.session_token) == 32
+    assert user.session_token != old_token
+    assert user.get_session_auth_hash() != old_hash

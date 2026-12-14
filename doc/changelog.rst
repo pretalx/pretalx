@@ -10,6 +10,7 @@ The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
 - :bug:`cfp` Speakers who create their account while submitting a proposal now need to confirm their email address before their co-speakers receive invitations.
+- :feature:`-` The account settings now offer to log out all other sessions. After the upgrade, every user is logged out once and has to log in again.
 - :security:`-` Changing the account email address now invalidates password reset links that were sent to the old address.
 - :bug:`orga` Creating or editing an access code with a code that is already in use for the event now shows an error message instead of failing with a server error.
 - :security:`api` The ``answers`` field of reviews is now read-only in the API. Previously, reviewers could attach any answer of the event to their own review via the API, including speaker answers and other reviewers' answers, read it back, and remove it from the review it belonged to. Thanks go to Paco Cartones for reporting the issue.

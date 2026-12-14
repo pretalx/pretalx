@@ -8,6 +8,7 @@ import pytest
 from django.contrib.messages import get_messages
 from django.core import mail as djmail
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import Client
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
 
@@ -871,12 +872,14 @@ def test_profile_view_set_and_clear_contact_email_logs_with_actor(client, event)
         assert not log.changes["email"]["new"]
 
 
-def test_profile_view_edit_login_info_defers_email_change_after_password_check(
+def test_profile_view_edit_login_info_defers_email_change_and_logs_out_others(
     client, event
 ):
     with scopes_disabled():
         speaker = SpeakerFactory(event=event)
     client.force_login(speaker.user)
+    other_client = Client()
+    other_client.force_login(speaker.user)
     original_email = speaker.user.email
     djmail.outbox = []
 
@@ -898,6 +901,7 @@ def test_profile_view_edit_login_info_defers_email_change_after_password_check(
         assert speaker.user.email == original_email
         assert speaker.user.pending_email is None
     assert djmail.outbox == []
+    assert other_client.get(event.urls.user).status_code == 200
 
     response = client.post(
         event.urls.user,
@@ -906,12 +910,19 @@ def test_profile_view_edit_login_info_defers_email_change_after_password_check(
             "email": "new_email@speaker.org",
             "password": "",
             "password_repeat": "",
+            "logout_others": "on",
             "form": "login",
         },
         follow=True,
     )
 
+    assert response.redirect_chain == [(event.urls.user, 302)]
     assert response.status_code == 200
+    response_other = other_client.get(event.urls.user)
+    assert response_other.status_code == 302
+    assert response_other.url == (
+        f"http://testserver{event.urls.login}?next={event.urls.user}"
+    )
     speaker.user.refresh_from_db()
     assert speaker.user.email == original_email
     assert speaker.user.pending_email == "new_email@speaker.org"
