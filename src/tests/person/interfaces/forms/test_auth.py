@@ -100,6 +100,11 @@ def test_login_info_form_init_sets_initial_email():
     ("data", "errors"),
     (
         ({}, {}),
+        ({"old_password": ""}, {}),
+        (
+            {"old_password": "", "email": "unique@example.com"},
+            {"old_password": ["pw_current_required"]},
+        ),
         ({"old_password": "wrongpassword"}, {"old_password": ["pw_current_wrong"]}),
         ({"email": "unique@example.com"}, {}),
         ({"email": "taken@example.com"}, {"email": [None]}),
@@ -121,6 +126,8 @@ def test_login_info_form_init_sets_initial_email():
     ),
     ids=(
         "unchanged",
+        "unchanged_without_password",
+        "email_without_password",
         "wrong_password",
         "unique_email",
         "taken_email",
