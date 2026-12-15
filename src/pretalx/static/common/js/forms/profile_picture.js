@@ -115,7 +115,9 @@ const initProfilePicture = () => {
             if (!currentCropper || cropApply.classList.contains("btn-loading")) return
 
             const btnText = cropApply.textContent
-            cropApply.innerHTML = `<i class="fa fa-cog animate-spin pr-0"></i> ${btnText}`
+            const spinner = document.createElement("i")
+            spinner.className = "fa fa-cog animate-spin pr-0"
+            cropApply.replaceChildren(spinner, ` ${btnText}`)
             cropApply.classList.add("btn-loading")
 
             const canvas = currentCropper.getCroppedCanvas({

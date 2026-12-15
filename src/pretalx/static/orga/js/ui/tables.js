@@ -2,14 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 
 const refreshTableContent = (tableName, url) => {
-    const tableContainer = document.querySelector(`#table-content-${tableName}`)
+    const tableContainer = document.querySelector(
+        `#table-content-${CSS.escape(tableName)}`,
+    )
     if (!tableContainer || typeof htmx === "undefined") {
         window.location.reload()
         return
     }
 
     htmx.ajax("GET", url, {
-        target: `#table-content-${tableName}`,
+        target: tableContainer,
         swap: "innerHTML",
         source: tableContainer,
     })
@@ -19,7 +21,7 @@ const setupTableHtmx = (tableContent) => {
     const tableName = tableContent.dataset.tableName
     if (!tableName) return
 
-    const targetSelector = `#table-content-${tableName}`
+    const targetSelector = `#table-content-${CSS.escape(tableName)}`
 
     tableContent.querySelectorAll(".table-sort-link").forEach((link) => {
         link.setAttribute("hx-get", link.href)
@@ -44,8 +46,8 @@ const setupTableHtmx = (tableContent) => {
 }
 
 const writeHiddenList = (form, name, values) => {
-    form.querySelectorAll(`input[type=hidden][name="${name}"]`).forEach((el) =>
-        el.remove(),
+    form.querySelectorAll(`input[type=hidden][name="${CSS.escape(name)}"]`).forEach(
+        (el) => el.remove(),
     )
     values.forEach((value) => {
         const input = document.createElement("input")
@@ -411,7 +413,9 @@ const renderPrintOverlay = (html) => {
 
 const printCurrentTable = (tableName) => {
     // Called when there is no preferences form, so we just print the current table.
-    const tableContent = document.querySelector(`#table-content-${tableName}`)
+    const tableContent = document.querySelector(
+        `#table-content-${CSS.escape(tableName)}`,
+    )
     if (!tableContent) return
     renderPrintOverlay(tableContent.innerHTML)
 }

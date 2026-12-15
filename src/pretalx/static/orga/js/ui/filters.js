@@ -33,7 +33,7 @@ const applyFilters = (tableName, url) => {
     // Applyin filters re-renders the table AND the filter pills AND the popover
     // footer, but not the popover itself, because doing that while it's open
     // would introduce so much jank.
-    const content = document.querySelector(`#table-content-${tableName}`)
+    const content = document.querySelector(`#table-content-${CSS.escape(tableName)}`)
     if (!content || typeof htmx === "undefined") {
         window.location.href = url
         return
@@ -61,7 +61,7 @@ document.addEventListener("htmx:oobAfterSwap", (event) => {
     if (!id.startsWith("filter-status-")) return
     const tableName = id.slice("filter-status-".length)
     const root = document.querySelector(
-        `.table-filter-controls[data-table-name="${tableName}"]`,
+        `.table-filter-controls[data-table-name="${CSS.escape(tableName)}"]`,
     )
     const popover = root?.querySelector(".filter-popover")
     if (root && popover) anchorPopover(root, popover)

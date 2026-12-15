@@ -73,7 +73,7 @@ const initSelect = (element) => {
         }
     }
     if (showPlaceholder) {
-        const label = document.querySelector(`label[for=${element.id}]`)
+        const label = document.querySelector(`label[for="${CSS.escape(element.id)}"]`)
         if (isVisible(label)) {
             showPlaceholder = label.textContent !== element.title
         }

@@ -59,7 +59,7 @@
         getEmptyForm(type) {
             if (type) {
                 return this.formset.querySelector(
-                    `${this.opts.emptyForm}[data-formset-empty-form="${type}"]`,
+                    `${this.opts.emptyForm}[data-formset-empty-form="${CSS.escape(type)}"]`,
                 )
             }
             return this.formset.querySelector(this.opts.emptyForm)
@@ -106,7 +106,9 @@
             const prefix = `${this.formsetPrefix}-${index}`
             form.dataset.formsetFormPrefix = prefix
 
-            const deleteCheckbox = form.querySelector(`[name="${prefix}-DELETE"]`)
+            const deleteCheckbox = form.querySelector(
+                `[name="${CSS.escape(prefix)}-DELETE"]`,
+            )
             if (!deleteCheckbox) return
 
             const onChangeDelete = () => {
@@ -248,7 +250,9 @@
         }
 
         getManagementForm(name) {
-            return this.formset.querySelector(`[name="${this.formsetPrefix}-${name}"]`)
+            return this.formset.querySelector(
+                `[name="${CSS.escape(this.formsetPrefix)}-${CSS.escape(name)}"]`,
+            )
         }
 
         totalFormCount() {

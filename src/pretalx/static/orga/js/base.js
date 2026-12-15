@@ -378,7 +378,7 @@ const initCommandPalette = () => {
         }
         if (chordPrefix) {
             const row = document.querySelector(
-                `[data-palette-shortcut="${chordPrefix} ${key}"]`,
+                `[data-palette-shortcut="${CSS.escape(`${chordPrefix} ${key}`)}"]`,
             )
             resetChord()
             if (row?.href) {

@@ -178,7 +178,9 @@ const updateContrast = (field, rgb, hex) => {
     const note = wrapper.querySelector(".contrast-state")
     note.classList.remove("text-success", "text-warning", "text-danger")
     note.classList.add(meta.css)
-    note.innerHTML = `<span class='fa fa-fw ${meta.icon}'></span> ${field.dataset[meta.key]}`
+    const icon = document.createElement("span")
+    icon.className = `fa fa-fw ${meta.icon}`
+    note.replaceChildren(icon, ` ${field.dataset[meta.key]}`)
 }
 
 const buildSamples = () => {

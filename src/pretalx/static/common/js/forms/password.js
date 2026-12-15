@@ -126,7 +126,9 @@ const setupPasswordStrength = () => {
             const confirmWith = confirmationField.dataset.confirmWith
 
             if (confirmWith) {
-                passwordField = document.querySelector(`[name=${confirmWith}]`)
+                passwordField = document.querySelector(
+                    `[name="${CSS.escape(confirmWith)}"]`,
+                )
             } else {
                 passwordField = document.querySelector(".password_strength")
             }
