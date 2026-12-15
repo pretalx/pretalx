@@ -31,11 +31,20 @@ def annotate_review_count(queryset):
     return queryset.annotate(review_count=Coalesce(Subquery(review_count), Value(0)))
 
 
+def _scored_review_aggregate(aggregate):
+    # Subquery instead of a join to keep query and response time sane
+    return Subquery(
+        Review.objects.filter(submission=OuterRef("pk"), score__isnull=False)
+        .order_by()
+        .values("submission")
+        .annotate(value=aggregate)
+        .values("value")
+    )
+
+
 def annotate_scored_review_count(queryset):
     return queryset.annotate(
-        review_nonnull_count=Count(
-            "reviews", distinct=True, filter=Q(reviews__score__isnull=False)
-        )
+        review_nonnull_count=Coalesce(_scored_review_aggregate(Count("pk")), Value(0))
     )
 
 
@@ -48,8 +57,8 @@ def annotate_user_review_score(queryset, user):
 
 def annotate_aggregate_scores(queryset):
     return queryset.annotate(
-        median_score=Median("reviews__score", filter=Q(reviews__score__isnull=False)),
-        mean_score=Avg("reviews__score", filter=Q(reviews__score__isnull=False)),
+        median_score=_scored_review_aggregate(Median("score")),
+        mean_score=_scored_review_aggregate(Avg("score")),
     )
 
 

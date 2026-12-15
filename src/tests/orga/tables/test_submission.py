@@ -694,9 +694,13 @@ def test_review_table_annotations_and_filter_options(event):
     submission = SubmissionFactory(event=event)
     ReviewFactory(submission=submission, user=orga, score=3)
     ReviewFactory(submission=submission, score=None)
+    ReviewFactory(submission=SubmissionFactory(event=event), score=1)
+    other_submission = SubmissionFactory(event=EventFactory())
+    for _ in range(3):
+        ReviewFactory(submission=other_submission, score=1)
 
     row = ReviewTable.augment_queryset(
-        event.submissions.all(), event=event, user=orga
+        event.submissions.filter(pk=submission.pk), event=event, user=orga
     ).get()
     options = ReviewTable.get_filter_options(event, orga)
 

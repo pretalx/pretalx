@@ -34,6 +34,7 @@ from tests.factories import (
     SpeakerFactory,
     SubmissionCommentFactory,
     SubmissionFactory,
+    SubmissionInvitationFactory,
     SubmissionTypeFactory,
     TagFactory,
     TalkSlotFactory,
@@ -214,7 +215,7 @@ def test_submission_list_properties(event):
     assert set(view.get_queryset()) == {submitted, confirmed}
 
 
-def test_submission_list_annotates_resource_count(event):
+def test_submission_list_annotates_resource_and_invitation_counts(event):
     user = make_orga_user(event, can_change_submissions=True)
     with_resources = SubmissionFactory(event=event)
     with_resources.speakers.add(
@@ -222,6 +223,9 @@ def test_submission_list_annotates_resource_count(event):
     )
     ResourceFactory(submission=with_resources)
     ResourceFactory(submission=with_resources)
+    SubmissionInvitationFactory(submission=with_resources)
+    SubmissionInvitationFactory(submission=with_resources)
+    SubmissionInvitationFactory(submission=with_resources)
     mixed_resources = SubmissionFactory(event=event)
     ResourceFactory(submission=mixed_resources)
     ResourceFactory(submission=mixed_resources, link="", resource="None")
@@ -229,19 +233,21 @@ def test_submission_list_annotates_resource_count(event):
     ResourceFactory(submission=with_dead_resources, link="")
     ResourceFactory(submission=with_dead_resources, link="", resource="None")
     without_resources = SubmissionFactory(event=event)
+    SubmissionInvitationFactory(submission=without_resources)
 
     request = make_request(event, user=user)
     view = make_view(SubmissionList, request)
 
     counts = {
-        submission.code: submission.resource_count for submission in view.get_queryset()
+        submission.code: (submission.resource_count, submission.invitation_count)
+        for submission in view.get_queryset()
     }
 
     assert counts == {
-        with_resources.code: 2,
-        mixed_resources.code: 1,
-        with_dead_resources.code: 0,
-        without_resources.code: 0,
+        with_resources.code: (2, 3),
+        mixed_resources.code: (1, 0),
+        with_dead_resources.code: (0, 0),
+        without_resources.code: (0, 1),
     }
 
 

@@ -54,7 +54,14 @@ from pretalx.submission.interfaces.filters import (
     review_list_filters,
     submission_list_filters,
 )
-from pretalx.submission.models import Review, SpeakerRole, Submission, Tag
+from pretalx.submission.models import (
+    Resource,
+    Review,
+    SpeakerRole,
+    Submission,
+    SubmissionInvitation,
+    Tag,
+)
 from pretalx.submission.models.resource import active_resource_filter
 
 
@@ -81,6 +88,27 @@ def _split_label(field, part):
     else:
         part_label = _("time")
     return format_lazy("{} ({})", label, part_label)
+
+
+def _submission_count(queryset):
+    # Counting in a subquery instead of a join to keep the outer query fast
+    # and keep all related data in, not just the data matched by search/filter
+    return Coalesce(
+        Subquery(
+            queryset.filter(submission=OuterRef("pk"))
+            .order_by()
+            .values("submission")
+            .annotate(count=Count("pk"))
+            .values("count")
+        ),
+        Value(0),
+    )
+
+
+def _related_url(record, attribute):
+    related = getattr(record, attribute)
+    related.event = record.event
+    return related.urls.base
 
 
 class SubmissionValuesMixin:
@@ -226,7 +254,7 @@ class SubmissionTable(SubmissionValuesMixin, QuestionColumnMixin, PretalxTable):
         initial_sort_descending=True,
     )
     submission_type = SortableColumn(
-        linkify=lambda record: record.submission_type.urls.base,
+        linkify=lambda record: _related_url(record, "submission_type"),
         order_by=Lower(Translate("submission_type__name")),
     )
     duration = tables.Column(
@@ -237,7 +265,7 @@ class SubmissionTable(SubmissionValuesMixin, QuestionColumnMixin, PretalxTable):
     )
     track = ColourColumn(
         order_by=Lower(Translate("track__name")),
-        linkify=lambda record: record.track.urls.base if record.track else None,
+        linkify=lambda record: _related_url(record, "track"),
     )
     state = TemplateColumn(
         template_name="orga/submission/state_dropdown.html",
@@ -371,41 +399,17 @@ class SubmissionTable(SubmissionValuesMixin, QuestionColumnMixin, PretalxTable):
 
     @classmethod
     def base_queryset(cls, event, user):
-        queryset = (
-            submissions_for_user(event, user)
-            .select_related(
-                "track__event",
-                "track__event__cfp",
-                "submission_type__event",
-                "submission_type__event__cfp",
-            )
-            .with_sorted_speakers()
-        )
+        queryset = submissions_for_user(event, user).with_sorted_speakers()
         return annotate_assigned_reviews(queryset, event, user)
 
     @classmethod
     def augment_queryset(cls, queryset, *, event, user):
-        # We have to count via subqueries to avoid only counting speakers
-        # matched by the search terms
-        speaker_count = (
-            SpeakerRole.objects.filter(submission=OuterRef("pk"))
-            .order_by()
-            .values("submission")
-            .annotate(count=Count("pk"))
-            .values("count")
-        )
-        queryset = (
-            queryset.distinct()
-            .select_related("event", "event__cfp")
-            .annotate(
-                speaker_count=Coalesce(Subquery(speaker_count), Value(0)),
-                invitation_count=Count("invitations", distinct=True),
-                resource_count=Count(
-                    "resources",
-                    filter=active_resource_filter("resources__"),
-                    distinct=True,
-                ),
-            )
+        queryset = queryset.annotate(
+            speaker_count=_submission_count(SpeakerRole.objects.all()),
+            invitation_count=_submission_count(SubmissionInvitation.objects.all()),
+            resource_count=_submission_count(
+                Resource.objects.filter(active_resource_filter())
+            ),
         )
         if event.get_feature_flag("attendee_signup"):
             queryset = annotate_confirmed_signup_count(
@@ -536,7 +540,7 @@ class ReviewTable(SubmissionValuesMixin, QuestionColumnMixin, PretalxTable):
     track = ColourColumn(
         order_by=Lower(Translate("track__name")),
         attrs={"td": {"class": "nowrap"}},
-        linkify=lambda record: record.track.urls.base if record.track else None,
+        linkify=lambda record: _related_url(record, "track"),
     )
     tags = TemplateColumn(
         template_name="orga/tables/columns/review_tags.html",
@@ -551,7 +555,7 @@ class ReviewTable(SubmissionValuesMixin, QuestionColumnMixin, PretalxTable):
     )
     submission_type = SortableColumn(
         order_by=Lower(Translate("submission_type__name")),
-        linkify=lambda record: record.submission_type.urls.base,
+        linkify=lambda record: _related_url(record, "submission_type"),
     )
     state = TemplateColumn(
         template_name="cfp/event/fragment_state.html",
@@ -719,8 +723,10 @@ class ReviewTable(SubmissionValuesMixin, QuestionColumnMixin, PretalxTable):
         options = super().get_filter_options(event, user)
         if event:
             options["max_review_count"] = (
-                event.submissions.all()
-                .annotate(review_count=Count("reviews", distinct=True))
+                Review.objects.filter(submission__in=event.submissions.all())
+                .order_by()
+                .values("submission")
+                .annotate(review_count=Count("pk"))
                 .aggregate(Max("review_count"))
                 .get("review_count__max")
             )

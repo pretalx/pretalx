@@ -310,6 +310,26 @@ def test_search_submissions_honours_speaker_visibility_and_anonymisation():
         ) == {redacted}
 
 
+@pytest.mark.parametrize("query", ("zebrafish", "an"))
+def test_search_submissions_returns_multi_speaker_submission_once(query):
+    event = EventFactory()
+    submission = SubmissionFactory(event=event, title="Zebrafish talk")
+    SpeakerRoleFactory(
+        submission=submission, speaker=SpeakerFactory(event=event, name="Anna")
+    )
+    SpeakerRoleFactory(
+        submission=submission,
+        speaker=SpeakerFactory(event=event, name="", user__name="Anton"),
+    )
+    SubmissionFactory(event=event, title="Other", code="XXXXXX")
+
+    with scope(event=event):
+        result = search_submissions(
+            event.submissions.all(), query, can_view_speakers=True
+        )
+        assert list(result) == [submission]
+
+
 def test_search_speakers_matches_effective_name_and_email():
     event = EventFactory()
     by_name = SpeakerFactory(event=event, name="Needle")
