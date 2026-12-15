@@ -4,16 +4,24 @@
 from django.db.models import Count, Q
 
 from pretalx.mail.enums import QueuedMailStates
+from pretalx.mail.models import QueuedMail
 from pretalx.submission.domain.queries.submission import search_speakers
 
 
-def search_mails(qs, query, fulltext=False, context=None):
-    return search_speakers(
-        qs,
+def search_mails(qs, query, fulltext=False, *, context):
+    # Matching across a m2m relationship can cause duplicate rows (one per match)
+    # in the result. We could handle that via DISTINCT, but that runs over full
+    # rows and can get expensive, so we run a subquery instead.
+    recipients = search_speakers(
+        QueuedMail.to_speakers.through.objects.filter(
+            speakerprofile__event=context.event
+        ),
         query,
-        prefix="to_speakers__",
-        or_q=Q(to__icontains=query) | Q(subject__icontains=query),
-    ).distinct()
+        prefix="speakerprofile__",
+    ).values("queuedmail_id")
+    return qs.filter(
+        Q(to__icontains=query) | Q(subject__icontains=query) | Q(pk__in=recipients)
+    )
 
 
 def draft_mail_counts(event):

@@ -220,7 +220,7 @@ def test_submission_boolean_filters_narrow_both_ways():
     event = EventFactory()
     marked = SubmissionFactory(event=event, is_featured=True, do_not_record=True)
     plain = SubmissionFactory(event=event, is_featured=False, do_not_record=False)
-    SubmissionInvitationFactory(submission=plain)
+    SubmissionInvitationFactory.create_batch(2, submission=plain)
     submissions = event.submissions.all()
 
     assert list(submission_set(event, "is_featured=true").filter(submissions)) == [

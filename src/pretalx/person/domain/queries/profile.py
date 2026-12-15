@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
-from django.db.models import Count, Exists, OuterRef, Q
+from django.db.models import Count, Exists, OuterRef, Q, Subquery, Value
+from django.db.models.functions import Coalesce
 
 from pretalx.person.enums import SpeakerProfileOrigin
 from pretalx.person.models import SpeakerProfile
@@ -71,10 +72,14 @@ def speakers_for_event(event):
     sessions and public speakers.
     """
     return (
-        SpeakerProfile.objects.filter(submissions__in=talks_for_event(event))
+        # pk__in instead of Exists; cheaper in some cases
+        SpeakerProfile.objects.filter(
+            pk__in=SpeakerRole.objects.filter(
+                submission__in=talks_for_event(event)
+            ).values("speaker")
+        )
         .select_related("event", "user", "profile_picture")
         .order_by("id")
-        .distinct()
     )
 
 
@@ -85,17 +90,17 @@ def submitters_for_event(event, include_bare=False):
     included. CfP-origin speakers without any sessions are excluded
     as they are likely noise or have only drafts.
     """
-    submitter_filter = Q(submissions__in=event.submissions.all())
+    roles = SpeakerRole.objects.filter(speaker=OuterRef("pk"))
+    submitter_filter = Q(Exists(roles.filter(submission__in=event.submissions.all())))
     if include_bare:
         submitter_filter |= Q(
-            submissions__isnull=True,
+            ~Exists(roles),
             origin__in=(SpeakerProfileOrigin.ORGA, SpeakerProfileOrigin.IMPORT),
         )
     return (
         SpeakerProfile.objects.filter(submitter_filter, event=event)
         .select_related("event", "user", "profile_picture")
         .order_by("id")
-        .distinct()
     )
 
 
@@ -123,14 +128,25 @@ def annotate_speaker_submission_counts(qs, *, event, submissions):
     Pass submissions the user may see, usually submissions_for_user.
     Need to be passed so that the counts are accurate and not e.g. limited
     by a pre-existing search on the queryset."""
-    event_filter = Q(submissions__event=event) & Q(submissions__in=submissions)
+    roles = SpeakerRole.objects.filter(
+        speaker=OuterRef("pk"), submission__event=event, submission__in=submissions
+    )
+
+    def count(roles):
+        return Coalesce(
+            Subquery(
+                roles.order_by()
+                .values("speaker")
+                .annotate(count=Count("pk"))
+                .values("count")
+            ),
+            Value(0),
+        )
+
     return qs.annotate(
-        submission_count=Count("submissions", filter=event_filter, distinct=True),
-        accepted_submission_count=Count(
-            "submissions",
-            filter=event_filter
-            & Q(submissions__state__in=SubmissionStates.accepted_states),
-            distinct=True,
+        submission_count=count(roles),
+        accepted_submission_count=count(
+            roles.filter(submission__state__in=SubmissionStates.accepted_states)
         ),
     )
 

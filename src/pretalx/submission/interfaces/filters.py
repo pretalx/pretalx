@@ -40,7 +40,7 @@ from pretalx.submission.enums import (
     QuestionTarget,
     SubmissionStates,
 )
-from pretalx.submission.models import Answer, Resource
+from pretalx.submission.models import Answer, Resource, SubmissionInvitation
 from pretalx.submission.models.resource import active_resource_filter
 
 PENDING_PREFIX = "pending_state__"
@@ -382,7 +382,8 @@ class RequiresSignupFilter(BooleanFilter):
 
 class PendingInvitationsFilter(BooleanFilter):
     def filter(self, qs, value):
-        return qs.filter(invitations__isnull=not value).distinct()
+        invitations = SubmissionInvitation.objects.filter(submission=OuterRef("pk"))
+        return qs.filter(Exists(invitations) if value else ~Exists(invitations))
 
 
 class ResourcesFilter(BooleanFilter):
