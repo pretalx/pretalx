@@ -12,7 +12,9 @@ sys.path.insert(0, str(Path("./_extensions").resolve()))
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "pretalx.settings")
 import django
+from django.conf import settings
 
+settings.LOGGING["loggers"][""]["level"] = "INFO"
 django.setup()
 
 project = "pretalx"
