@@ -183,6 +183,8 @@ class TalkView(TalkMixin, TemplateView):
     def _split_answers(self):
         short, long, icon = [], [], []
         for answer in self.submission.public_answers:
+            if not answer.is_answered:
+                continue
             if answer.question.variant not in QuestionVariant.short_answers:
                 long.append(answer)
             else:

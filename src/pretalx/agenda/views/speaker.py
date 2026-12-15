@@ -76,6 +76,8 @@ class SpeakerView(PermissionRequired, TemplateView):
         long_answers = []
         icon_answers = []
         for answer in answers:
+            if not answer.is_answered:
+                continue
             if answer.question.variant in QuestionVariant.short_answers:
                 if answer.question.show_icon:
                     icon_answers.append(answer)

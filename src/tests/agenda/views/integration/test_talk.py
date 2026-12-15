@@ -359,19 +359,31 @@ def test_talk_view_shows_edit_button_for_speaker(
     assert slot.submission.urls.user_base in response.content.decode()
 
 
-def test_talk_view_shows_do_not_record_indicator(
+def test_talk_view_shows_do_not_record_indicator_only_when_requested(
     client, django_assert_num_queries, published_talk_slot
 ):
     slot = published_talk_slot
     with scopes_disabled():
         slot.submission.do_not_record = True
         slot.submission.save()
+        cfp = slot.submission.event.cfp
+        cfp.fields["do_not_record"] = {"visibility": "optional"}
+        cfp.save()
 
     with django_assert_num_queries(14):
         response = client.get(slot.submission.urls.public, follow=True)
 
     assert response.status_code == 200
     assert str(phrases.agenda.schedule_do_not_record) in response.content.decode()
+
+    with scopes_disabled():
+        cfp.fields["do_not_record"] = {"visibility": "do_not_ask"}
+        cfp.save()
+
+    response = client.get(slot.submission.urls.public, follow=True)
+
+    assert response.status_code == 200
+    assert str(phrases.agenda.schedule_do_not_record) not in response.content.decode()
 
 
 def test_talk_view_feedback_link_shown_for_past_talk(

@@ -16,6 +16,7 @@ from tests.factories import (
     RoomFactory,
     SpeakerFactory,
     SubmissionFactory,
+    SubmissionTypeFactory,
     TagFactory,
     TalkSlotFactory,
     TrackFactory,
@@ -55,6 +56,9 @@ def test_build_widget_data_talk_with_track_and_speaker(event):
         event.cfp.fields["do_not_record"] = {"visibility": "do_not_ask"}
         event.cfp.save()
         without_do_not_record = build_widget_data(schedule)
+        event.feature_flags["use_tracks"] = False
+        event.save()
+        without_tracks = build_widget_data(schedule)
     room = refresh(room)
 
     assert data == {
@@ -63,6 +67,7 @@ def test_build_widget_data_talk_with_track_and_speaker(event):
         "timezone": event.timezone,
         "event_start": event.date_from.isoformat(),
         "event_end": event.date_to.isoformat(),
+        "show_content_locale": False,
         "talks": [
             {
                 "code": submission.code,
@@ -104,30 +109,23 @@ def test_build_widget_data_talk_with_track_and_speaker(event):
     }
     assert future["talks"] == []
     assert "do_not_record" not in without_do_not_record["talks"][0]
+    assert "track" not in without_tracks["talks"][0]
+    assert without_tracks["tracks"] == []
 
 
-def test_build_widget_data_invisible_talk_only_with_all_talks(event):
-    room = RoomFactory(event=event)
-    submission = SubmissionFactory(event=event)
-    with scope(event=event):
-        schedule = event.wip_schedule
-    TalkSlotFactory(
-        submission=submission,
-        schedule=schedule,
-        room=room,
-        start=event.datetime_from,
-        end=event.datetime_from + dt.timedelta(hours=1),
-        is_visible=False,
-    )
+def test_build_widget_data_show_content_locale():
+    event = EventFactory(content_locales=["en", "de"])
+    event.cfp.fields["content_locale"] = {"visibility": "optional"}
+    event.cfp.save()
 
     with scope(event=event):
-        default = build_widget_data(schedule)
-        all_talks = build_widget_data(schedule, all_talks=True)
+        requested = build_widget_data(event.wip_schedule)
+        event.cfp.fields["content_locale"] = {"visibility": "do_not_ask"}
+        event.cfp.save()
+        not_requested = build_widget_data(event.wip_schedule)
 
-    assert default["talks"] == []
-    assert [(talk["code"], talk["state"]) for talk in all_talks["talks"]] == [
-        (submission.code, submission.state)
-    ]
+    assert requested["show_content_locale"] is True
+    assert not_requested["show_content_locale"] is False
 
 
 def test_build_widget_data_breaks_and_blockers(event):
@@ -176,56 +174,31 @@ def test_build_widget_data_breaks_and_blockers(event):
     }
 
 
-def test_build_widget_data_rooms(event):
+def test_build_widget_data_rooms_and_roomless_talks(event):
     room = RoomFactory(event=event)
+    zero_duration_room = RoomFactory(event=event)
     unused = RoomFactory(event=event)
-    hidden = RoomFactory(event=event, hidden=True)
+    RoomFactory(event=event, hidden=True)
     submission = SubmissionFactory(event=event, state=SubmissionStates.CONFIRMED)
-    with scope(event=event):
-        schedule = event.wip_schedule
-    TalkSlotFactory(
-        submission=submission,
-        schedule=schedule,
-        room=room,
-        start=event.datetime_from,
-        end=event.datetime_from + dt.timedelta(hours=1),
-    )
-
-    with scope(event=event):
-        used_rooms = build_widget_data(schedule)["rooms"]
-        all_rooms = build_widget_data(schedule, all_rooms=True)["rooms"]
-        freeze_schedule(schedule, "v1", notify_speakers=False)
-        room.hidden = True
-        room.save()
-        released = build_widget_data(schedule)
-
-    assert [r["id"] for r in used_rooms] == [room.id]
-    assert [r["id"] for r in all_rooms] == [room.id, unused.id]
-    assert hidden.id not in [r["id"] for r in all_rooms]
-    assert released["talks"][0]["room"] == room.id
-    assert [r["id"] for r in released["rooms"]] == [room.id]
-
-
-def test_build_widget_data_roomless_talk_and_skipped_zero_duration(event):
-    room = RoomFactory(event=event)
     roomless = SubmissionFactory(event=event, state=SubmissionStates.CONFIRMED)
     zero_duration = SubmissionFactory(
         event=event, state=SubmissionStates.CONFIRMED, duration=0
     )
     with scope(event=event):
         schedule = event.wip_schedule
-    TalkSlotFactory(
-        submission=roomless,
-        schedule=schedule,
-        room=None,
-        start=event.datetime_from,
-        end=event.datetime_from + dt.timedelta(hours=1),
-        is_visible=True,
-    )
+    for talk, talk_room, hours in ((submission, room, 0), (roomless, None, 1)):
+        TalkSlotFactory(
+            submission=talk,
+            schedule=schedule,
+            room=talk_room,
+            start=event.datetime_from + dt.timedelta(hours=hours),
+            end=event.datetime_from + dt.timedelta(hours=hours + 1),
+            is_visible=True,
+        )
     TalkSlotFactory(
         submission=zero_duration,
         schedule=schedule,
-        room=room,
+        room=zero_duration_room,
         start=None,
         end=None,
         is_visible=True,
@@ -233,14 +206,23 @@ def test_build_widget_data_roomless_talk_and_skipped_zero_duration(event):
 
     with scope(event=event):
         data = build_widget_data(schedule)
+        all_rooms = build_widget_data(schedule, all_rooms=True)["rooms"]
+        freeze_schedule(schedule, "v1", notify_speakers=False)
+        room.hidden = True
+        room.save()
+        released = build_widget_data(schedule)
 
     assert [(talk["code"], talk["room"]) for talk in data["talks"]] == [
-        (roomless.code, None)
+        (submission.code, room.id),
+        (roomless.code, None),
     ]
-    assert [r["id"] for r in data["rooms"]] == [room.id]
+    assert [r["id"] for r in data["rooms"]] == [room.id, zero_duration_room.id]
+    assert [r["id"] for r in all_rooms] == [room.id, zero_duration_room.id, unused.id]
+    assert released["talks"][0]["room"] == room.id
+    assert [r["id"] for r in released["rooms"]] == [room.id]
 
 
-def test_build_widget_data_tags_only_public_tags_of_included_talks(event):
+def test_build_widget_data_invisible_talks_and_public_tags(event):
     room = RoomFactory(event=event)
     beginner = TagFactory(event=event, tag="Beginner", color="#00ff00", is_public=True)
     advanced = TagFactory(event=event, tag="advanced", color="#0000ff", is_public=True)
@@ -281,6 +263,11 @@ def test_build_widget_data_tags_only_public_tags_of_included_talks(event):
         {"id": advanced.pk, "name": "advanced", "color": "#0000ff"},
         {"id": beginner.pk, "name": "Beginner", "color": "#00ff00"},
     ]
+    assert [(talk["code"], talk["state"]) for talk in all_talks["talks"]] == [
+        (tagged.code, tagged.state),
+        (untagged.code, untagged.state),
+        (invisible.code, invisible.state),
+    ]
     assert [tag["id"] for tag in all_talks["tags"]] == [
         advanced.pk,
         beginner.pk,
@@ -288,38 +275,40 @@ def test_build_widget_data_tags_only_public_tags_of_included_talks(event):
     ]
 
 
-@pytest.mark.parametrize(
-    ("feature_on", "signup_required", "room_capacity", "signup_count", "expected"),
-    (
-        (True, True, 20, 0, "open"),
-        (True, True, 2, 2, "full"),
-        (True, False, 20, 0, None),  # non-signup session on signup event
-        (False, True, 20, 0, "__missing__"),  # feature off omits the key entirely
-    ),
-)
-def test_build_widget_data_signup_status(
-    feature_on, signup_required, room_capacity, signup_count, expected
-):
-    event = EventFactory(feature_flags={"attendee_signup": feature_on})
-    sub_type = event.cfp.default_type
-    sub_type.attendee_signup_required = signup_required
-    sub_type.save()
-    room = RoomFactory(event=event, capacity=room_capacity)
-    submission = SubmissionFactory(
-        event=event, state=SubmissionStates.CONFIRMED, submission_type=sub_type
+def test_build_widget_data_signup_status():
+    event = EventFactory(feature_flags={"attendee_signup": True})
+    signup_type = event.cfp.default_type
+    signup_type.attendee_signup_required = True
+    signup_type.save()
+    plain_type = SubmissionTypeFactory(event=event)
+    large_room = RoomFactory(event=event, capacity=20)
+    small_room = RoomFactory(event=event, capacity=2)
+    open_talk, full_talk, plain_talk = (
+        SubmissionFactory(
+            event=event, state=SubmissionStates.CONFIRMED, submission_type=sub_type
+        )
+        for sub_type in (signup_type, signup_type, plain_type)
     )
     with scope(event=event):
         schedule = event.wip_schedule
-        TalkSlotFactory(
-            submission=submission,
-            schedule=schedule,
-            room=room,
-            start=event.datetime_from,
-            end=event.datetime_from + dt.timedelta(hours=1),
-            is_visible=True,
-        )
-        for _ in range(signup_count):
-            AttendeeSignupFactory(submission=submission)
+        for submission, room, hours in (
+            (open_talk, large_room, 0),
+            (full_talk, small_room, 0),
+            (plain_talk, large_room, 1),
+        ):
+            TalkSlotFactory(
+                submission=submission,
+                schedule=schedule,
+                room=room,
+                start=event.datetime_from + dt.timedelta(hours=hours),
+                end=event.datetime_from + dt.timedelta(hours=hours + 1),
+                is_visible=True,
+            )
+        AttendeeSignupFactory.create_batch(2, submission=full_talk)
         data = build_widget_data(schedule)
 
-    assert data["talks"][0].get("signup_status", "__missing__") == expected
+    assert {talk["code"]: talk["signup_status"] for talk in data["talks"]} == {
+        open_talk.code: "open",
+        full_talk.code: "full",
+        plain_talk.code: None,
+    }

@@ -11,7 +11,7 @@ SPDX-License-Identifier: Apache-2.0
 				img(v-if="answer.question.icon?.length && answer.question.icon !== '-' && remoteApiUrl", :src="`${remoteApiUrl}questions/${answer.question.id}/icon/`", :alt="getLocalizedString(answer.question.question)", width="16", height="16")
 				span(v-else) {{ getLocalizedString(answer.question.question) }}
 	.inline-answer(v-for="answer in shortAnswers", :key="answer.id")
-		template(v-if="answer.question.variant === 'url' && answer.answer")
+		template(v-if="answer.question.variant === 'url'")
 			strong.question
 				a(:href="answer.answer", target="_blank", rel="noopener noreferrer") {{ getLocalizedString(answer.question.question) }}
 		template(v-else)
@@ -19,11 +19,10 @@ SPDX-License-Identifier: Apache-2.0
 				strong {{ getLocalizedString(answer.question.question) }}:
 			span.answer(v-if="answer.question.variant === 'file'")
 				i.fa.fa-file-o
-				a(v-if="answer.answer_file", :href="answer.answer_file") {{ fileName(answer.answer_file) }}
-				span(v-else) {{ translationMessages.no_file_provided || 'No file provided' }}
+				a(:href="answer.answer_file") {{ fileName(answer.answer_file) }}
 			span.answer(v-else-if="answer.question.variant === 'boolean'") {{ answer.answer === 'True' ? (translationMessages.answer_yes || 'Yes') : (translationMessages.answer_no || 'No') }}
-			span.answer(v-else-if="answer.answer", v-html="renderMarkdown(answer.answer)")
-			span.answer(v-else) {{ translationMessages.no_response || 'No response' }}
+			span.answer(v-else-if="answer.question.variant === 'choices' || answer.question.variant === 'multiple_choice'") {{ answer.options.map((option) => getLocalizedString(option.answer)).join(', ') }}
+			span.answer(v-else, v-html="renderMarkdown(answer.answer)")
 </template>
 
 <script>

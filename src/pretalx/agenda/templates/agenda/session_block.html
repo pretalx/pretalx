@@ -67,7 +67,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
         {% endif %}
         <div class="bottom-info">
             <div class="track">
-                {% if session.submission and session.submission.track %}{{ session.submission.track.name|default:"" }}{% endif %}
+                {% if session.submission and request.event|get_feature_flag:"use_tracks" and session.submission.track %}{{ session.submission.track.name|default:"" }}{% endif %}
             </div>
             <div class="room">
                 {% if session.room %}{{ session.room.name|default:"" }}{% endif %}
@@ -92,7 +92,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
                         title="{% translate 'Requires signup' %}"
                     ></i>
                 {% endif %}
-                {% if session.submission.do_not_record %}
+                {% if session.submission.do_not_record and request.event.cfp.request_do_not_record %}
                     <span class="fa-stack do-not-record-stack" title="{{ phrases.agenda.schedule_do_not_record }}">
                         <i class="fa fa-video-camera fa-stack-1x"></i>
                         <i class="fa fa-ban do-not-record fa-stack-2x" aria-hidden="true"></i>

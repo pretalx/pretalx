@@ -21,6 +21,15 @@
     max-width: 95%;
   }
 
+  .answers > .question {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .speaker-talks-title {
+    font-size: 24px;
+  }
+
   a:has(.pretalx-session):hover,
   .speaker-avatar a:hover {
     text-decoration: none;

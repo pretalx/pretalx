@@ -47,15 +47,19 @@ def build_widget_data(
         "timezone": schedule.event.timezone,
         "event_start": schedule.event.date_from.isoformat(),
         "event_end": schedule.event.date_to.isoformat(),
+        "show_content_locale": schedule.event.is_multilingual
+        and schedule.event.cfp.request_content_locale,
     }
     show_do_not_record = schedule.event.cfp.request_do_not_record
+    show_tracks = schedule.event.get_feature_flag("use_tracks")
     for talk in talks:
         if talk.room:
             rooms.add(talk.room)
         if talk.submission:
             if not talk.submission.get_duration() and not (talk.start and talk.end):
                 continue
-            tracks.add(talk.submission.track)
+            if show_tracks:
+                tracks.add(talk.submission.track)
             speakers |= set(talk.submission.sorted_speakers)
             public_tags = talk.submission.public_tags
             tags.update(public_tags)
@@ -67,7 +71,6 @@ def build_widget_data(
                 "speakers": [
                     speaker.code for speaker in talk.submission.sorted_speakers
                 ],
-                "track": talk.submission.track_id,
                 "start": talk.local_start,
                 "end": talk.local_end,
                 "room": talk.room_id,
@@ -77,6 +80,8 @@ def build_widget_data(
                 "content_lang": talk.submission.content_language_tag,
                 "tags": [tag.pk for tag in public_tags],
             }
+            if show_tracks:
+                talk_data["track"] = talk.submission.track_id
             if all_talks:
                 talk_data["state"] = talk.submission.state
             if show_do_not_record:

@@ -87,23 +87,25 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
             </section>
             {% if long_answers %}
                 <hr>
-                <section class="answers">
-                    {% for answer in long_answers %}
-                        <span class="question"><strong>{{ answer.question.question }}</strong></span>
-                        <span class="answer">– {% include "common/question_answer.html" with answer=answer %}</span>
-                    {% endfor %}
-                </section>
+                {% for answer in long_answers %}
+                    <section class="answers">
+                        <h3 class="question">{{ answer.question.question }}</h3>
+                        <div class="answer">
+                            {% include "common/question_answer.html" with answer=answer %}
+                        </div>
+                    </section>
+                {% endfor %}
             {% endif %}
             <hr>
             {% if speaker.current_talk_slots %}
                 <section class="speaker-talks">
-                    <h4>
+                    <h3 class="speaker-talks-title">
                         {% blocktranslate trimmed count count=speaker.current_talk_slots|length %}
                             Session
                         {% plural %}
                             Sessions
                         {% endblocktranslate %}
-                    </h4>
+                    </h3>
                     {% for session in speaker.current_talk_slots %}
                         <a href="{{ session.submission.urls.public }}">
                             {% include "agenda/session_block.html" with show_date=True %}

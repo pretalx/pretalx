@@ -302,6 +302,7 @@ def public_answers_for_speaker(speaker):
     return (
         speaker.answers.filter(public_speaker_answer_filter())
         .select_related("question")
+        .prefetch_related("options")
         .order_by("question__position")
     )
 
