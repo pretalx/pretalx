@@ -10,6 +10,7 @@ The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
 - :bug:`cfp` Signed-in users who submit a proposal or save a draft no longer break the forms they have open in other tabs.
+- :bug:`api` The API no longer lets you move objects between parents through relation fields: the ``reviews`` field of proposals and the ``invites`` field of teams are now read-only, answers only accept options of their own question, and reviews only accept scores from score categories that apply to the reviewed proposal.
 - :bug:`cfp` Speakers who create their account while submitting a proposal now need to confirm their email address before their co-speakers receive invitations.
 - :feature:`-` The account settings now offer to log out all other sessions. After the upgrade, every user is logged out once and has to log in again.
 - :security:`-` Changing the account email address now invalidates password reset links that were sent to the old address.

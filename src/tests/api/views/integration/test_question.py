@@ -811,7 +811,7 @@ def test_answerviewset_edit_organiser(client, event, orga_write_token, submissio
         assert answer.answer == "ohno.png"
 
 
-def test_answerviewset_update_rejects_option_count_over_limit(
+def test_answerviewset_update_rejects_invalid_options(
     client, event, orga_write_token, submission
 ):
     with scopes_disabled():
@@ -825,17 +825,40 @@ def test_answerviewset_update_rejects_option_count_over_limit(
         )
         first_option = AnswerOptionFactory(question=question)
         second_option = AnswerOptionFactory(question=question)
+        foreign_option = AnswerOptionFactory(
+            question=QuestionFactory(
+                event=event, variant=QuestionVariant.MULTIPLE, target="submission"
+            )
+        )
         answer = AnswerFactory(question=question, submission=submission)
         answer.options.set([first_option])
+    url = event.api_urls.answers + f"{answer.pk}/"
+    headers = {"Authorization": f"Token {orga_write_token.token}"}
 
     response = client.patch(
-        event.api_urls.answers + f"{answer.pk}/",
+        url,
         data={"options": [first_option.pk, second_option.pk]},
         content_type="application/json",
-        headers={"Authorization": f"Token {orga_write_token.token}"},
+        headers=headers,
     )
 
     assert response.status_code == 400, response.text
+    with scopes_disabled():
+        assert list(answer.options.all()) == [first_option]
+
+    response = client.patch(
+        url,
+        data={"options": [foreign_option.pk]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 400, response.text
+    assert response.json() == {
+        "options": [
+            f"Option {foreign_option.pk} does not belong to question {question.pk}."
+        ]
+    }
     with scopes_disabled():
         assert list(answer.options.all()) == [first_option]
 

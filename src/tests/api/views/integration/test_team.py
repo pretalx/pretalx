@@ -302,10 +302,17 @@ def test_team_create_rejected_with_read_token(client, orga_read_token, event):
 
 
 def test_team_update_with_write_token(client, orga_write_token, event, team):
+    other_team = TeamFactory(organiser=event.organiser, can_change_submissions=True)
+    foreign_invite = TeamInviteFactory(team=other_team)
+
     response = client.patch(
         _team_url(event.organiser, team.pk),
         follow=True,
-        data={"name": "Updated Team Name", "is_reviewer": True},
+        data={
+            "name": "Updated Team Name",
+            "is_reviewer": True,
+            "invites": [foreign_invite.pk],
+        },
         content_type="application/json",
         headers={"Authorization": f"Token {orga_write_token.token}"},
     )
@@ -314,6 +321,9 @@ def test_team_update_with_write_token(client, orga_write_token, event, team):
     team.refresh_from_db()
     assert team.name == "Updated Team Name"
     assert team.is_reviewer is True
+    assert response.json()["invites"] == []
+    foreign_invite.refresh_from_db()
+    assert foreign_invite.team_id == other_team.pk
 
 
 @pytest.mark.parametrize(

@@ -543,6 +543,15 @@ def test_reviewviewset_update_and_delete_own(
         )
         review.scores.add(review_score_negative)
         update_review_score(review)
+        inactive_score = ReviewScoreFactory(
+            category=ReviewScoreCategoryFactory(event=event, active=False),
+            value=Decimal("2.0"),
+        )
+        other_track_category = ReviewScoreCategoryFactory(event=event)
+        other_track_category.limit_tracks.add(TrackFactory(event=event))
+        other_track_score = ReviewScoreFactory(
+            category=other_track_category, value=Decimal("2.0")
+        )
         answer = AnswerFactory(
             review=review, question__event=event, question__target="reviewer"
         )
@@ -579,6 +588,21 @@ def test_reviewviewset_update_and_delete_own(
         assert (
             review.score == review_score_positive.value * review_score_category.weight
         )
+
+    for rejected_score in (inactive_score, other_track_score):
+        response = client.patch(
+            url,
+            data={"scores": [rejected_score.pk]},
+            content_type="application/json",
+            headers=headers,
+        )
+
+        assert response.status_code == 400, response.text
+        assert response.json() == {
+            "scores": [f"Score {rejected_score.pk} is not valid for this submission."]
+        }
+        with scopes_disabled():
+            assert list(review.scores.all()) == [review_score_positive]
 
     response = client.delete(url, headers=headers)
 

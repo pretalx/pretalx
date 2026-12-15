@@ -42,9 +42,7 @@ class TeamSerializer(PretalxSerializer):
     members = serializers.SlugRelatedField(
         slug_field="code", many=True, required=False, queryset=User.objects.none()
     )
-    invites = serializers.PrimaryKeyRelatedField(
-        many=True, required=False, queryset=TeamInvite.objects.none()
-    )
+    invites = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
     organiser = HiddenField(default=CurrentOrganiserDefault())
 
     class Meta:
@@ -84,9 +82,6 @@ class TeamSerializer(PretalxSerializer):
             ].child_relation.queryset = request.organiser.events.all()
             self.fields["limit_tracks"].child_relation.queryset = Track.objects.filter(
                 event__organiser=request.organiser
-            )
-            self.fields["invites"].child_relation.queryset = TeamInvite.objects.filter(
-                team__organiser=request.organiser
             )
         if (
             self.instance
