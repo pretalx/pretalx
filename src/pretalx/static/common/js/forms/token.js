@@ -8,7 +8,7 @@ const handleTokenTable = () => {
 }
 
 const updateRowAllCheckbox = (endpoint) => {
-    const row = document.querySelector(`tr[data-endpoint="${endpoint}"]`)
+    const row = document.querySelector(`tr[data-endpoint="${CSS.escape(endpoint)}"]`)
     const checkboxes = row.querySelectorAll('input[type="checkbox"][data-permission]')
     const rowAllCheckbox = row.querySelector(".permission-row-all")
     const allChecked = Array.from(checkboxes).every((cb) => cb.checked)
@@ -17,10 +17,10 @@ const updateRowAllCheckbox = (endpoint) => {
 
 const updateColAllCheckbox = (permission) => {
     const checkboxes = document.querySelectorAll(
-        `#endpoint-permissions-table tbody input[type="checkbox"][data-permission="${permission}"]`,
+        `#endpoint-permissions-table tbody input[type="checkbox"][data-permission="${CSS.escape(permission)}"]`,
     )
     const colAllCheckbox = document.querySelector(
-        `.permission-col-all[data-permission="${permission}"]`,
+        `.permission-col-all[data-permission="${CSS.escape(permission)}"]`,
     )
     const allChecked = Array.from(checkboxes).every((cb) => cb.checked)
     colAllCheckbox.checked = allChecked
@@ -42,7 +42,9 @@ const setupPermissionCheckboxes = () => {
     table.querySelectorAll(".permission-row-all").forEach((rowAllCb) => {
         rowAllCb.addEventListener("change", () => {
             const endpoint = rowAllCb.dataset.endpoint
-            const row = document.querySelector(`tr[data-endpoint="${endpoint}"]`)
+            const row = document.querySelector(
+                `tr[data-endpoint="${CSS.escape(endpoint)}"]`,
+            )
             const checkboxes = row.querySelectorAll(
                 'input[type="checkbox"][data-permission]',
             )
@@ -57,7 +59,7 @@ const setupPermissionCheckboxes = () => {
         colAllCb.addEventListener("change", () => {
             const permission = colAllCb.dataset.permission
             const checkboxes = table.querySelectorAll(
-                `input[type="checkbox"][data-permission="${permission}"]`,
+                `input[type="checkbox"][data-permission="${CSS.escape(permission)}"]`,
             )
             checkboxes.forEach((cb) => (cb.checked = colAllCb.checked))
             document.querySelectorAll(".permission-row-all").forEach((cb) => {

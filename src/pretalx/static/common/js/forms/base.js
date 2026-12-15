@@ -97,7 +97,9 @@ const setButtonLoading = (button) => {
         e.preventDefault()
         e.stopImmediatePropagation()
     }
-    button.innerHTML = `<i class="fa fa-cog animate-spin pr-0"></i> ${button.textContent}`
+    const spinner = document.createElement("i")
+    spinner.className = "fa fa-cog animate-spin pr-0"
+    button.replaceChildren(spinner, ` ${button.textContent}`)
     button.classList.add("btn-loading")
     button.addEventListener("click", blockClick, true)
     return () => {
@@ -205,10 +207,13 @@ const initFormButton = (form) => {
         }
     })
     submitButtons.forEach((submitButton) => {
+        const originalContent = submitButton.innerHTML
         const submitButtonText = submitButton.textContent
         let lastSubmit = 0
         form.addEventListener("submit", () => {
-            submitButton.innerHTML = `<i class="fa fa-cog animate-spin pr-0"></i> ${submitButtonText}`
+            const spinner = document.createElement("i")
+            spinner.className = "fa fa-cog animate-spin pr-0"
+            submitButton.replaceChildren(spinner, ` ${submitButtonText}`)
             lastSubmit = Date.now()
             submitButton.classList.add("btn-loading")
         })
@@ -228,7 +233,7 @@ const initFormButton = (form) => {
             if (submitButton.classList.contains("btn-loading")) {
                 if (Date.now() - lastSubmit > 5000) {
                     submitButton.classList.remove("btn-loading")
-                    submitButton.innerHTML = submitButtonText
+                    submitButton.innerHTML = originalContent
                 }
             }
         }

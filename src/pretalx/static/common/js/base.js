@@ -87,7 +87,7 @@ const jumpToPage = (link) => {
 
     const tableContent = link.closest(".table-content")
     if (tableContent?.id && typeof htmx !== "undefined") {
-        const target = `#${tableContent.id}`
+        const target = `#${CSS.escape(tableContent.id)}`
         link.setAttribute("hx-indicator", target)
         link.dataset.scrollToTable = "true"
         htmx.ajax("GET", url, { target, swap: "innerHTML", source: link })

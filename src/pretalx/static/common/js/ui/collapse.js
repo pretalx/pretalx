@@ -40,13 +40,17 @@ const handleCollapse = (controller, target) => {
     const wasVisible = controller.getAttribute("aria-expanded") === "true"
     const accordion = target.getAttribute("data-parent")
     if (accordion) {
-        document.querySelectorAll(`[data-parent="${accordion}"]`).forEach((element) => {
-            makeCollapsed(
-                document.querySelector(`[data-target="#${element.id}"]`),
-                element,
-                true,
-            )
-        })
+        document
+            .querySelectorAll(`[data-parent="${CSS.escape(accordion)}"]`)
+            .forEach((element) => {
+                makeCollapsed(
+                    document.querySelector(
+                        `[data-target="#${CSS.escape(element.id)}"]`,
+                    ),
+                    element,
+                    true,
+                )
+            })
     }
     makeCollapsed(controller, target, wasVisible)
 }
@@ -67,7 +71,7 @@ const revealCollapseFor = (element) => {
             const controller =
                 target.id &&
                 document.querySelector(
-                    `[data-toggle="collapse"][data-target="#${target.id}"]`,
+                    `[data-toggle="collapse"][data-target="#${CSS.escape(target.id)}"]`,
                 )
             if (controller) {
                 handleCollapse(controller, target)

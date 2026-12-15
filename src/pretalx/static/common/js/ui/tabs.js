@@ -28,14 +28,16 @@ const updateTabPanels = () => {
 const getTabFromHash = () => {
     const fragment = window.location.hash.substr(1)
     if (fragment) {
-        return document.querySelector(`${TAB_SELECTOR}#${fragment}`)
+        return document.querySelector(`${TAB_SELECTOR}#${CSS.escape(fragment)}`)
     }
 }
 
 const getTabForElement = (element) => {
     const panel = element.closest("[role=tabpanel]")
     if (!panel?.id) return
-    return document.querySelector(`${TAB_SELECTOR}[aria-controls="${panel.id}"]`)
+    return document.querySelector(
+        `${TAB_SELECTOR}[aria-controls="${CSS.escape(panel.id)}"]`,
+    )
 }
 
 const revealTabFor = (element) => {
