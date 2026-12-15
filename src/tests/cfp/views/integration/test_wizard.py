@@ -329,8 +329,12 @@ def test_wizard_repeat_final_post_reuses_submission(
     client, cfp_event, cfp_user, first, second, state
 ):
     client.force_login(cfp_user)
+    session = client.session
+    session["pretalx_auth_long_session"] = True
+    session.save()
     _, info_url = start_wizard(client, cfp_event)
     _, profile_url = get_response_and_url(client, info_url, data=info_data(cfp_event))
+    csrf_token = client.cookies["pretalx_csrftoken"].value
     profile_data = {"name": "Jane Doe", "biography": "bio"}
 
     get_response_and_url(client, profile_url, data={**profile_data, "action": first})
@@ -339,6 +343,8 @@ def test_wizard_repeat_final_post_reuses_submission(
     )
 
     assert "/me/submissions/" in final_url
+    assert client.session["pretalx_auth_long_session"] is True
+    assert client.cookies["pretalx_csrftoken"].value == csrf_token
     with scope(event=cfp_event):
         submission = Submission.all_objects.get()
     assert submission.state == state
