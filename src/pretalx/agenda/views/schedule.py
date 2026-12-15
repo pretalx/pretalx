@@ -21,6 +21,7 @@ from django.utils.translation import (
     get_language,
     get_language_bidi,
     gettext,
+    ngettext,
     pgettext_lazy,
 )
 from django.utils.translation import gettext_lazy as _
@@ -220,11 +221,10 @@ def schedule_messages(request, **kwargs):
         "filter": phrases.base.filter_action,
         "filters": _("Filters"),
         "jump_to_now": _("Jump to now"),
+        "language": phrases.base.language,
         "languages": _("Languages"),
-        "no_file_provided": _("No file provided"),
         "no_location": _("No location"),
         "no_matching_sessions": _("No sessions match your current filters."),
-        "no_response": _("No response"),
         "not_recorded": _("Not recorded"),
         # Reuses the existing catalogue entry from common/powered_by.html so
         # the widget footer doesn't introduce a duplicate msgid.
@@ -243,6 +243,8 @@ def schedule_messages(request, **kwargs):
         ),
         "show_results": _("Show results"),
         "search": phrases.base.search,
+        "session": ngettext("Session", "Sessions", 1),
+        "sessions": ngettext("Session", "Sessions", 2),
         "session_image": _("This session’s header image"),
         "signup": _("Sign up"),
         "signup_section": _("Signup"),

@@ -11,6 +11,7 @@ For already released changes, head over here:
 
 - :bug:`cfp` Signed-in users who submit a proposal or save a draft no longer break the forms they have open in other tabs.
 - :bug:`api` The API no longer lets you move objects between parents through relation fields: the ``reviews`` field of proposals and the ``invites`` field of teams are now read-only, answers only accept options of their own question, and reviews only accept scores from score categories that apply to the reviewed proposal.
+- :feature:`schedule` The session and speaker pop-ups in the embedded schedule widget now show the same information as the session and speaker pages: long-form custom fields and session language are included, and tracks and the “do not record” indicator are only shown when the main pretalx pages would also show them.
 - :bug:`cfp` Speakers who create their account while submitting a proposal now need to confirm their email address before their co-speakers receive invitations.
 - :feature:`-` The account settings now offer to log out all other sessions. After the upgrade, every user is logged out once and has to log in again.
 - :security:`-` Changing the account email address now invalidates password reset links that were sent to the old address.

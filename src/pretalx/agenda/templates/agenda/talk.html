@@ -176,7 +176,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
                                 {{ submission.get_content_locale_display }}
                             </div>
                         {% endif %}
-                        {% if submission.do_not_record %}
+                        {% if submission.do_not_record and request.event.cfp.request_do_not_record %}
                             <div class="talk-fact">
                                 <span class="fa-stack do-not-record-stack">
                                     <i class="fa fa-video-camera fa-stack-1x"></i>

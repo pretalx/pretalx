@@ -18,6 +18,10 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 {% else %}
     <span class="question">{{ answer.question.question }}:</span>
     <span class="answer">
-        {% include "common/question_answer.html" with answer=answer %}
+        {% if answer.question.variant == "boolean" %}
+            {{ answer.answer_string }}
+        {% else %}
+            {% include "common/question_answer.html" with answer=answer %}
+        {% endif %}
     </span>
 {% endif %}

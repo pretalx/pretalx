@@ -163,6 +163,12 @@ def test_talk_view_answers_split_by_length_and_icon(event):
     )
     private_q = QuestionFactory(event=event, is_public=False, target="submission")
     AnswerFactory(question=private_q, submission=submission, answer="Private")
+    removed_choice_q = QuestionFactory(
+        event=event, is_public=True, variant="choices", target="submission"
+    )
+    AnswerFactory(
+        question=removed_choice_q, submission=submission, answer="Removed option"
+    )
 
     request = make_request(event)
     view = make_view(TalkView, request, slug=submission.code)

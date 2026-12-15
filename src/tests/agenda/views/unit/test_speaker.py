@@ -122,6 +122,12 @@ def test_speaker_view_get_context_data_categorizes_public_speaker_answers(
         submission=None,
     )
     AnswerFactory(
+        question=question(variant=QuestionVariant.CHOICES),
+        speaker=speaker,
+        submission=None,
+        answer="Removed option",
+    )
+    AnswerFactory(
         question=QuestionFactory(
             event=event,
             target=QuestionTarget.SUBMISSION,

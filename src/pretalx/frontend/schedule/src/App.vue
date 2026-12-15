@@ -134,6 +134,8 @@ SPDX-License-Identifier: Apache-2.0
 		:onHomeServer="onHomeServer",
 		:favs="favs",
 		:eventUrl="eventUrl",
+		:showContentLocale="!!schedule?.show_content_locale",
+		:scheduleReleased="!!schedule?.version",
 		@toggleFav="favs.includes(modalContent?.contentObject.id) ? unfav(modalContent.contentObject.id) : fav(modalContent.contentObject.id)",
 		@showSpeaker="showSpeakerDetails",
 		@showSession="showSessionDetails",
@@ -793,7 +795,7 @@ export default {
 
 			speakerObj.isLoadingApiContent = true
 			try {
-				const apiData = await this.remoteApiRequest(`speakers/${speakerCode}/?expand=answers.question`, 'GET')
+				const apiData = await this.remoteApiRequest(`speakers/${speakerCode}/?expand=answers.question,answers.options`, 'GET')
 				speakerObj.apiContent = apiData
 			} catch (e) {
 				console.error(`Failed to fetch API content for speaker ${speakerCode}:`, e)
@@ -926,7 +928,7 @@ export default {
 					if (this.modalContent && this.modalContent.contentType === 'session' && this.modalContent.contentObject.id === session.id) {
 						this.modalContent.contentObject.isLoading = true;
 					}
-					talk.apiContent = await this.remoteApiRequest(`submissions/${session.id}/?expand=answers.question,resources,submission_type`, 'GET')
+					talk.apiContent = await this.remoteApiRequest(`submissions/${session.id}/?expand=answers.question,answers.options,resources,submission_type`, 'GET')
 					// Update content with fetched description if we are still on the same session
 					if (this.modalContent && this.modalContent.contentType === 'session' && this.modalContent.contentObject.id === session.id) {
 						this.modalContent = {

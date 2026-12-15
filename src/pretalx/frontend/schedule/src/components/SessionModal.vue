@@ -54,6 +54,9 @@ dialog.pretalx-modal#session-modal(ref="modal", @click.stop="close()")
 								span.talk-tag(v-for="tag in session.tags", :key="tag.id")
 									span.talk-tag-dot(:style="{'background-color': tag.color}")
 									| {{ tag.name }}
+							.talk-fact(v-if="showContentLocale && session.content_locale")
+								strong {{ translationMessages.language || 'Language' }}:
+								span {{ getLanguageName(session.content_locale) }}
 							.talk-fact(v-if="doNotRecord")
 								do-not-record-icon
 								span {{ translationMessages.not_recorded || 'Not recorded' }}
@@ -120,7 +123,11 @@ dialog.pretalx-modal#session-modal(ref="modal", @click.stop="close()")
 							bunt-progress-circular(size="big", :page="true")
 						template(v-else)
 							.biography(v-if="modalContent.contentObject.apiContent?.biography?.length > 0", v-html="renderMarkdown(modalContent.contentObject.apiContent.biography)")
+							.answers(v-for="answer in longAnswers", :key="answer.id")
+								h4.question {{ getLocalizedString(answer.question.question) }}
+								.answer(v-html="renderMarkdown(answer.answer)")
 			.speaker-sessions
+				h4.speaker-sessions-title(v-if="modalContent.contentObject.sessions?.length") {{ modalContent.contentObject.sessions.length === 1 ? (translationMessages.session || 'Session') : (translationMessages.sessions || 'Sessions') }}
 				session(
 					v-for="speakerSession in modalContent.contentObject.sessions",
 					:key="speakerSession.id",
@@ -168,7 +175,9 @@ export default {
 		eventUrl: {
 			type: String,
 			default: ''
-		}
+		},
+		showContentLocale: Boolean,
+		scheduleReleased: Boolean
 	},
 	emits: ['toggleFav', 'showSpeaker', 'showSession', 'fav', 'unfav'],
 	computed: {
@@ -196,7 +205,13 @@ export default {
 			const apiContent = this.modalContent?.contentObject?.apiContent
 			if (!apiContent || !apiContent.answers || !apiContent.answers.length) return []
 			return apiContent.answers.filter((answer) => {
-				return (answer.question.variant === 'file' && answer.answer_file?.length) || answer.answer?.length
+				switch (answer.question.variant) {
+					case 'file': return !!answer.answer_file
+					case 'choices':
+					case 'multiple_choice': return answer.options?.length > 0
+					case 'boolean': return answer.answer === 'True' || answer.answer === 'False'
+					default: return answer.answer?.length > 0
+				}
 			})
 
 		},
@@ -246,6 +261,7 @@ export default {
 		},
 		speakerIcalUrl () {
 			if (!this.modalContent || this.modalContent.contentType !== 'speaker') return ''
+			if (!this.scheduleReleased) return ''
 			const code = this.modalContent.contentObject?.code
 			if (!code || !this.eventUrl) return ''
 			const base = this.eventUrl.endsWith('/') ? this.eventUrl : `${this.eventUrl}/`
@@ -658,6 +674,9 @@ export default {
 				height: 60%
 				color: rgba(0,0,0,0.3)
 
+	.speaker-sessions-title
+		margin: 0 0 8px 0
+
 	.speaker-details
 		h3
 			margin-bottom: 0
@@ -755,4 +774,6 @@ export default {
 		.speaker-sessions
 			clear: both
 			margin: 0 -8px /* Counteract default session block margins, so that these align with speaker blocks and text blocks */
+			.speaker-sessions-title
+				margin: 0 8px 8px 8px
 </style>
