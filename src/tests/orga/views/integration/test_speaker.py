@@ -30,6 +30,7 @@ from tests.factories import (
     SpeakerFactory,
     SpeakerInformationFactory,
     SubmissionFactory,
+    TeamFactory,
     TrackFactory,
     UserFactory,
 )
@@ -1305,3 +1306,25 @@ def test_speaker_create_not_accessible_for_reviewer(client, event):
     assert response.status_code == 404
     with scopes_disabled():
         assert SpeakerProfile.objects.filter(event=event).count() == 0
+
+
+def test_speaker_detail_hides_team_limited_answers(client, event, talk_slot):
+    with scopes_disabled():
+        user = make_orga_user(event, can_change_submissions=True)
+        speaker = talk_slot.submission.speakers.select_related("user", "event").first()
+        open_question = QuestionFactory(event=event, target="speaker")
+        limited_question = QuestionFactory(event=event, target="speaker")
+        limited_question.limit_teams.add(
+            TeamFactory(organiser=event.organiser, all_events=True)
+        )
+        AnswerFactory(question=open_question, speaker=speaker, answer="OPEN-ANSWER")
+        AnswerFactory(
+            question=limited_question, speaker=speaker, answer="SECRET-ANSWER"
+        )
+    client.force_login(user)
+
+    response = client.get(speaker.orga_urls.base)
+
+    content = response.content.decode()
+    assert "OPEN-ANSWER" in content
+    assert "SECRET-ANSWER" not in content

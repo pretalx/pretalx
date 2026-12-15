@@ -671,3 +671,35 @@ def test_reviewviewset_update_other_review_returns_403(
     )
 
     assert response.status_code == 403, response.text
+
+
+def test_reviewviewset_list_hides_answers_to_team_limited_questions(
+    client, orga_read_token, review_token, event, submission, review_user
+):
+    review = ReviewFactory(submission=submission, user=review_user)
+    _allow_other_reviews(event)
+    with scopes_disabled():
+        open_question = QuestionFactory(event=event, target="reviewer")
+        limited_question = QuestionFactory(event=event, target="reviewer")
+        limited_question.limit_teams.add(review_user.teams.first())
+        open_answer = AnswerFactory(review=review, question=open_question)
+        limited_answer = AnswerFactory(review=review, question=limited_question)
+
+    orga_response = client.get(
+        event.api_urls.reviews,
+        follow=True,
+        headers={"Authorization": f"Token {orga_read_token.token}"},
+    )
+    reviewer_response = client.get(
+        event.api_urls.reviews,
+        follow=True,
+        headers={"Authorization": f"Token {review_token.token}"},
+    )
+
+    assert [a["id"] for a in orga_response.json()["results"][0]["answers"]] == [
+        open_answer.pk
+    ]
+    assert {a["id"] for a in reviewer_response.json()["results"][0]["answers"]} == {
+        open_answer.pk,
+        limited_answer.pk,
+    }

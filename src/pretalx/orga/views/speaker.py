@@ -178,6 +178,7 @@ class SpeakerDetail(SpeakerViewMixin, HistoryTabMixin, CreateOrUpdateView):
             target="speaker",
             speaker=self.object,
             event=self.request.event,
+            user=self.request.user,
             for_reviewers=(
                 not self.request.user.has_perm(
                     "submission.orga_update_submission", self.request.event

@@ -83,11 +83,18 @@ def questions_for_user(event, user):
     else:
         return event.questions.none()
 
+    return (
+        queryset.filter(limit_teams_filter(user))
+        .select_related("event", "event__cfp")
+        .distinct()
+    )
+
+
+def limit_teams_filter(user):
+    """A filter for questions the user may see depending on team filters."""
     if user.is_anonymous:
-        team_filter = Q(limit_teams__isnull=True)
-    else:
-        team_filter = Q(limit_teams__isnull=True) | Q(limit_teams__in=user.teams.all())
-    return queryset.filter(team_filter).select_related("event", "event__cfp").distinct()
+        return Q(limit_teams__isnull=True)
+    return Q(limit_teams__isnull=True) | Q(limit_teams__in=user.teams.all())
 
 
 def filter_submissions_by_speaker_role(qs, role):

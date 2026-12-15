@@ -37,9 +37,10 @@ from tests.factories import (
     SpeakerFactory,
     SubmissionFactory,
     SubmissionTypeFactory,
+    TeamFactory,
     TrackFactory,
 )
-from tests.utils import refresh
+from tests.utils import make_orga_user, refresh
 
 pytestmark = [pytest.mark.unit, pytest.mark.django_db]
 
@@ -138,6 +139,39 @@ def test_questions_form_speaker_submissions_filters_restricted_questions():
     )
 
     assert set(form.fields) == {f"question_{unrestricted.pk}"}
+
+
+def test_questions_form_user_hides_and_protects_team_limited_questions():
+    event = EventFactory()
+    submission = SubmissionFactory(event=event)
+    open_q = QuestionFactory(event=event, variant=QuestionVariant.STRING)
+    limited_q = QuestionFactory(event=event, variant=QuestionVariant.STRING)
+    teams = TeamFactory.create_batch(2, organiser=event.organiser, all_events=True)
+    limited_q.limit_teams.add(*teams)
+    allowed = make_orga_user(teams=teams)
+    outsider = make_orga_user(event)
+    secret = AnswerFactory(question=limited_q, submission=submission, answer="Secret")
+
+    assert set(QuestionsForm(event=event, submission=submission).fields) == {
+        f"question_{open_q.pk}",
+        f"question_{limited_q.pk}",
+    }
+    assert list(
+        QuestionsForm(event=event, submission=submission, user=allowed).queryset
+    ) == [open_q, limited_q]
+
+    form = QuestionsForm(
+        event=event,
+        submission=submission,
+        user=outsider,
+        data={f"question_{open_q.pk}": "Open", f"question_{limited_q.pk}": ""},
+    )
+    assert list(form.fields) == [f"question_{open_q.pk}"]
+    assert form.is_valid(), form.errors
+    form.save()
+
+    assert submission.answers.get(question=open_q).answer == "Open"
+    assert refresh(secret).answer == "Secret"
 
 
 def test_questions_form_save_creates_updates_and_deletes_answers():

@@ -38,6 +38,7 @@ from tests.factories import (
     SubmissionTypeFactory,
     TagFactory,
     TalkSlotFactory,
+    TeamFactory,
     TrackFactory,
     UserFactory,
 )
@@ -2169,3 +2170,42 @@ def test_submission_content_post_attendee_signup_required(client, has_signup, ex
     with scopes_disabled():
         submission.refresh_from_db()
         assert submission.attendee_signup_required is expected
+
+
+def test_submission_content_hides_and_keeps_team_limited_answers(client, event):
+    with scopes_disabled():
+        user = make_orga_user(event, can_change_submissions=True)
+        submission = SubmissionFactory(event=event)
+        limited_question = QuestionFactory(event=event, target="submission")
+        limited_question.limit_teams.add(
+            TeamFactory(organiser=event.organiser, all_events=True)
+        )
+        secret = AnswerFactory(
+            question=limited_question, submission=submission, answer="SECRET-ANSWER"
+        )
+    client.force_login(user)
+
+    response = client.get(submission.orga_urls.base)
+    client.post(
+        submission.orga_urls.base,
+        data={
+            "abstract": "abstract",
+            "content_locale": "en",
+            "description": "description",
+            "duration": "",
+            "notes": "notes",
+            "title": "new title",
+            "submission_type": submission.submission_type.pk,
+            "resource-TOTAL_FORMS": 0,
+            "resource-INITIAL_FORMS": 0,
+            f"question_{limited_question.pk}": "Overwritten",
+        },
+    )
+
+    assert "SECRET-ANSWER" not in response.content.decode()
+    with scopes_disabled():
+        submission.refresh_from_db()
+        assert submission.title == "new title"
+        assert list(submission.answers.all()) == [secret]
+    secret.refresh_from_db()
+    assert secret.answer == "SECRET-ANSWER"
