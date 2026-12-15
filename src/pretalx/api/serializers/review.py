@@ -127,6 +127,20 @@ class ReviewWriteSerializer(PretalxSerializer):
             raise ValidationError("This submission cannot be reviewed at the moment.")
         return value
 
+    def validate(self, data):
+        data = super().validate(data)
+        if "scores" in data:
+            submission = self.get_with_fallback(data, "submission")
+            categories = set(submission.score_categories.values_list("pk", flat=True))
+            for score in data["scores"]:
+                if score.category_id not in categories:
+                    raise ValidationError(
+                        {
+                            "scores": f"Score {score.pk} is not valid for this submission."
+                        }
+                    )
+        return data
+
     def create(self, validated_data):
         try:
             with transaction.atomic():

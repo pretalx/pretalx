@@ -30,6 +30,7 @@ from tests.factories import (
     EventFactory,
     QuestionFactory,
     ResourceFactory,
+    ReviewFactory,
     SpeakerFactory,
     SpeakerRoleFactory,
     SubmissionFactory,
@@ -281,9 +282,10 @@ def test_submission_create_readonly_token_returns_403(client, event, orga_user_t
 
 
 def test_submission_update_and_delete_with_write_token(
-    client, event, orga_user_write_token, submission
+    client, event, orga_user_write_token, submission, other_submission
 ):
     with scopes_disabled():
+        foreign_review = ReviewFactory(submission=other_submission)
         TalkSlotFactory(submission=submission)
         freeze_schedule(event.wip_schedule, "v1", notify_speakers=False)
         freeze_schedule(event.wip_schedule, "v2", notify_speakers=False)
@@ -293,13 +295,16 @@ def test_submission_update_and_delete_with_write_token(
     response = client.patch(
         url,
         follow=True,
-        data={"title": "Updated Title"},
+        data={"title": "Updated Title", "reviews": [foreign_review.pk]},
         content_type="application/json",
         headers=headers,
     )
 
     assert response.status_code == 200
+    assert response.json()["reviews"] == []
     with scopes_disabled():
+        foreign_review.refresh_from_db()
+        assert foreign_review.submission_id == other_submission.pk
         submission.refresh_from_db()
         assert submission.title == "Updated Title"
         action = submission.logged_actions().get(

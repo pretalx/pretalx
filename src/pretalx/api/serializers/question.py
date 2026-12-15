@@ -274,6 +274,13 @@ class AnswerSerializer(PretalxSerializer):
     def validate(self, data):
         data = super().validate(data)
         question = self.get_with_fallback(data, "question")
+        for option in data.get("options", ()):
+            if option.question_id != question.pk:
+                raise exceptions.ValidationError(
+                    {
+                        "options": f"Option {option.pk} does not belong to question {question.pk}."
+                    }
+                )
         if "options" in data and question.variant == QuestionVariant.MULTIPLE:
             try:
                 validate_option_count(
@@ -355,21 +362,15 @@ class AnswerCreateSerializer(AnswerSerializer):
     def validate(self, data):
         question = self.get_with_fallback(data, "question")
 
-        if question.variant in (QuestionVariant.CHOICES, QuestionVariant.MULTIPLE):
-            options = self.get_with_fallback(data, "options")
-            if not options:
-                raise exceptions.ValidationError(
-                    {
-                        "options": "This field is required for choice or multiple-choice question."
-                    }
-                )
-            for option in options:
-                if option.question_id != question.pk:
-                    raise exceptions.ValidationError(
-                        {
-                            "options": f"Option {option.pk} does not belong to question {question.pk}."
-                        }
-                    )
+        if question.variant in (
+            QuestionVariant.CHOICES,
+            QuestionVariant.MULTIPLE,
+        ) and not self.get_with_fallback(data, "options"):
+            raise exceptions.ValidationError(
+                {
+                    "options": "This field is required for choice or multiple-choice question."
+                }
+            )
 
         target = question.target
         required_input = self._INPUT_FIELDS[target]

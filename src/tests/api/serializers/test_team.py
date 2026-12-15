@@ -47,12 +47,10 @@ def test_team_serializer_init_scopes_querysets_to_organiser():
     organiser = OrganiserFactory()
     event = EventFactory(organiser=organiser)
     track = TrackFactory(event=event)
-    invite = TeamInviteFactory(team__organiser=organiser)
 
     other_organiser = OrganiserFactory()
     EventFactory(organiser=other_organiser)
     TrackFactory(event=EventFactory(organiser=other_organiser))
-    TeamInviteFactory(team__organiser=other_organiser)
 
     serializer = TeamSerializer(
         context={"request": make_api_request(organiser=organiser)}
@@ -60,7 +58,6 @@ def test_team_serializer_init_scopes_querysets_to_organiser():
 
     assert list(serializer.fields["limit_events"].child_relation.queryset) == [event]
     assert list(serializer.fields["limit_tracks"].child_relation.queryset) == [track]
-    assert list(serializer.fields["invites"].child_relation.queryset) == [invite]
 
 
 def test_team_serializer_init_with_instance_scopes_members():
@@ -162,7 +159,6 @@ def test_team_serializer_init_without_organiser_uses_empty_querysets():
 
     assert list(serializer.fields["limit_events"].child_relation.queryset) == []
     assert list(serializer.fields["limit_tracks"].child_relation.queryset) == []
-    assert list(serializer.fields["invites"].child_relation.queryset) == []
 
 
 def test_team_serializer_serializes_all_fields():

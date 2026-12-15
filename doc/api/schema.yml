@@ -8061,6 +8061,7 @@ components:
           type: array
           items:
             type: integer
+          readOnly: true
         assigned_reviewers:
           type: array
           items:
@@ -8101,6 +8102,7 @@ components:
       - mean_score
       - median_score
       - resources
+      - reviews
       - signup_status
       - slots
       - speakers
@@ -8197,10 +8199,6 @@ components:
           nullable: true
           maxLength: 32
         anonymised_data: {}
-        reviews:
-          type: array
-          items:
-            type: integer
         assigned_reviewers:
           type: array
           items:
@@ -8631,6 +8629,7 @@ components:
           type: array
           items:
             type: integer
+          readOnly: true
         all_events:
           type: boolean
           title: Apply permissions to all events by this organiser (including newly
@@ -8668,6 +8667,7 @@ components:
             hide speaker names for this team.
       required:
       - id
+      - invites
       - name
     TeamInviteCreateRequest:
       type: object
@@ -8705,10 +8705,6 @@ components:
             type: string
             nullable: true
             minLength: 1
-        invites:
-          type: array
-          items:
-            type: integer
         all_events:
           type: boolean
           title: Apply permissions to all events by this organiser (including newly

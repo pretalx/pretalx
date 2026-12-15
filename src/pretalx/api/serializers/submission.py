@@ -365,7 +365,6 @@ class SubmissionOrgaSerializer(SubmissionSerializer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["reviews"].required = False
         if self.event:
             self.fields["tags"].child_relation.queryset = self.event.tags.all()
             self.fields[
@@ -459,6 +458,7 @@ class SubmissionOrgaSerializer(SubmissionSerializer):
             "invitations",
             "event",
         ]
+        read_only_fields = (*SubmissionSerializer.Meta.read_only_fields, "reviews")
         # Tags are a plain relation here, so they expand like other relations.
         expandable_fields = SubmissionSerializer.Meta.expandable_fields | {
             "tags": (

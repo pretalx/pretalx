@@ -394,13 +394,12 @@ def test_answer_create_serializer_validate_requires_options_for_choice_variant(v
     }
 
 
-def test_answer_create_serializer_validate_options_must_match_question():
+def test_answer_serializer_validate_options_must_match_question():
     question = QuestionFactory(variant=QuestionVariant.CHOICES)
     other_question = QuestionFactory()
     wrong_option = AnswerOptionFactory(question=other_question)
 
-    serializer = AnswerCreateSerializer()
-    serializer.instance = None
+    serializer = AnswerSerializer()
 
     with pytest.raises(exceptions.ValidationError) as exc_info:
         serializer.validate({"question": question, "options": [wrong_option]})
