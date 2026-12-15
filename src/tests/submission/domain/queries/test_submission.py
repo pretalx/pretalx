@@ -166,6 +166,12 @@ def test_submissions_for_user_by_role_and_context():
                     event, refresh(user), context=SubmissionContext.PUBLIC
                 )
             ) == {talk.pk}
+        assert not submissions_for_user(
+            event, refresh(plain_user), context=SubmissionContext.ORGA
+        )
+        assert _pks(
+            submissions_for_user(event, refresh(orga), context=SubmissionContext.ORGA)
+        ) == everything | {talk.pk}
 
 
 def test_reviewable_submissions_for_user_order_and_exclusions():

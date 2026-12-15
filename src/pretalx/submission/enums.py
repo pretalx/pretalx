@@ -59,6 +59,7 @@ class SubmissionContext(StrEnum):
     PUBLIC = "public"
     REVIEW = "review"
     GENERAL = "general"
+    ORGA = "orga"
 
 
 class SignupStatus(StrEnum):

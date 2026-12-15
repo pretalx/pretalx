@@ -293,8 +293,7 @@ class Submission(GenerateCode, PretalxModel):
             "view_feedback_page": agenda_rules.event_uses_feedback
             & agenda_rules.is_agenda_submission_visible,
             "view_scheduling_details": agenda_rules.is_submission_visible_via_schedule,
-            "view_feedback": rules.is_speaker
-            | rules.has_reviewer_access
+            "view_feedback": rules.has_reviewer_access
             | rules.orga_can_change_submissions,
             "give_feedback": agenda_rules.is_agenda_submission_visible
             & rules.is_feedback_ready,

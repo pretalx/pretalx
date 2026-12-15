@@ -78,6 +78,7 @@ from pretalx.submission.domain.submission import (
     set_submission_state,
     set_wip_slot,
 )
+from pretalx.submission.enums import SubmissionContext
 from pretalx.submission.interfaces.forms import (
     AnonymiseForm,
     QuestionsForm,
@@ -107,7 +108,9 @@ from pretalx.submission.rules import (
 class SubmissionViewMixin(PermissionRequired):
     def _get_submission_queryset(self):
         return self._annotate_for_signup(
-            submissions_for_user(self.request.event, self.request.user)
+            submissions_for_user(
+                self.request.event, self.request.user, context=SubmissionContext.ORGA
+            )
             .select_related(
                 "event__cfp", "event__organiser", "track", "submission_type"
             )
@@ -121,7 +124,9 @@ class SubmissionViewMixin(PermissionRequired):
         CommentList) – the full queryset is the default because
         SubmissionContent needs all those relations for the main edit form."""
         return self._annotate_for_signup(
-            submissions_for_user(self.request.event, self.request.user)
+            submissions_for_user(
+                self.request.event, self.request.user, context=SubmissionContext.ORGA
+            )
             .select_related(
                 "event__cfp", "event__organiser", "track", "submission_type"
             )
@@ -356,7 +361,7 @@ class SubmissionDelete(SubmissionViewMixin, ActionConfirmMixin, TemplateView):
 
 
 class SubmissionSpeakersDelete(SubmissionViewMixin, ActionConfirmMixin, FormView):
-    permission_required = "submission.update_submission"
+    permission_required = "submission.orga_update_submission"
     form_class = RemoveSpeakerForm
     action_title = _("Remove speaker")
     action_confirm_label = pgettext_lazy("button", "Remove")
@@ -414,7 +419,7 @@ class SubmissionSpeakersDelete(SubmissionViewMixin, ActionConfirmMixin, FormView
 
 
 class SubmissionSpeakersReorder(SubmissionViewMixin, View):
-    permission_required = "submission.update_submission"
+    permission_required = "submission.orga_update_submission"
 
     @transaction.atomic
     def post(self, request, *args, **kwargs):
@@ -433,7 +438,7 @@ class SubmissionSpeakersReorder(SubmissionViewMixin, View):
 class SubmissionInvitationRetract(
     SubmissionViewMixin, ActionConfirmMixin, TemplateView
 ):
-    permission_required = "submission.update_submission"
+    permission_required = "submission.orga_update_submission"
     action_title = _("Retract invitation")
     action_confirm_color = "danger"
     action_confirm_label = _("Retract")
@@ -472,7 +477,7 @@ class SubmissionSpeakers(ReviewerSubmissionFilter, SubmissionViewMixin, FormView
     form_class = AddSpeakerInlineForm
 
     def post(self, request, *args, **kwargs):
-        if not request.user.has_perm("submission.update_submission", self.object):
+        if not request.user.has_perm("submission.orga_update_submission", self.object):
             raise Http404
         return super().post(request, *args, **kwargs)
 
@@ -551,7 +556,7 @@ class SubmissionContent(
 
     @cached_property
     def write_permission_required(self):
-        return "submission.update_submission"
+        return "submission.orga_update_submission"
 
     @cached_property
     def create_permission_required(self):

@@ -251,8 +251,14 @@ class EventMiddleware:
     def _handle_orga_url(self, request, url):
         if request.uses_custom_domain:
             return redirect(urljoin(settings.SITE_URL, request.get_full_path()))
-        if request.user.is_anonymous and url.url_name not in UNAUTHENTICATED_ORGA_URLS:
+        if url.url_name in UNAUTHENTICATED_ORGA_URLS:
+            return None
+        if request.user.is_anonymous:
             return get_login_redirect(request)
+        if request.event and not request.user.has_perm(
+            "event.orga_access_event", request.event
+        ):
+            raise Http404
         return None
 
     def _update_csp(self, request, response):

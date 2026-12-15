@@ -355,6 +355,8 @@ def submissions_for_user(event, user, context=SubmissionContext.GENERAL):
       every proposal but their own as they must not see reviews on those.
     - GENERAL: reviewers with limited perms get their reviewable proposals,
       other organisers get all submissions, everybody else gets public ones.
+    - ORGA: like GENERAL, but users without organiser or reviewer access get
+      nothing instead of public sessions. Use for organiser views.
     """
     if context != SubmissionContext.PUBLIC and not user.is_anonymous:
         if is_only_reviewer(user, event):
@@ -374,6 +376,8 @@ def submissions_for_user(event, user, context=SubmissionContext.GENERAL):
 
     # Fall through: anon users and authenticated users without
     # orga/reviewer permissions (e.g. speakers or attendees).
+    if context == SubmissionContext.ORGA:
+        return event.submissions.none()
     if user.has_perm("schedule.list_schedule", event) and event.current_schedule:
         return event.current_schedule.slots
     return event.submissions.none()

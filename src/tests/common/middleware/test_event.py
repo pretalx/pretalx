@@ -23,6 +23,7 @@ from tests.factories import (
     SubmissionFactory,
     UserFactory,
 )
+from tests.utils import make_orga_user
 
 pytestmark = pytest.mark.unit
 
@@ -192,7 +193,7 @@ def test_call_annotates_has_cfp_submissions_false_for_non_speaker():
 @pytest.mark.django_db
 def test_call_does_not_annotate_has_cfp_submissions_on_orga_path():
     event = EventFactory()
-    speaker = SpeakerFactory(event=event)
+    speaker = SpeakerFactory(event=event, user=make_orga_user(event))
     SpeakerRoleFactory(submission=SubmissionFactory(event=event), speaker=speaker)
 
     request = rf.get(f"/orga/event/{event.slug}/")
@@ -279,6 +280,31 @@ def test_call_orga_url_anonymous_redirects_to_login(event):
 
     assert response.status_code == 302
     assert "/login/" in response.url
+
+
+@pytest.mark.django_db
+def test_call_orga_event_url_without_team_access_raises_404():
+    event = EventFactory()
+    speaker = SpeakerFactory(event=event)
+    SpeakerRoleFactory(submission=SubmissionFactory(event=event), speaker=speaker)
+    request = rf.get(f"/orga/event/{event.slug}/submissions/")
+    request.user = speaker.user
+    request.COOKIES = {}
+
+    with pytest.raises(Http404):
+        _make_middleware()(request)
+
+
+@pytest.mark.django_db
+def test_call_orga_event_login_allowed_without_team_access():
+    event = EventFactory()
+    request = rf.get(f"/orga/event/{event.slug}/login/")
+    request.user = UserFactory()
+    request.COOKIES = {}
+
+    response = _make_middleware()(request)
+
+    assert response.content == b"ok"
 
 
 @pytest.mark.django_db
@@ -434,7 +460,7 @@ def test_call_event_custom_domain_match_sets_flag():
 def test_call_orga_url_stays_on_default_domain_with_custom_domain():
     event = EventFactory(custom_domain="https://custom.example.com")
     request = _domain_request(
-        f"/orga/event/{event.slug}/", "testserver", user=UserFactory()
+        f"/orga/event/{event.slug}/", "testserver", user=make_orga_user(event)
     )
 
     response = _make_middleware()(request)
