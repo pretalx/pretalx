@@ -326,6 +326,54 @@ def test_team_update_with_write_token(client, orga_write_token, event, team):
     assert foreign_invite.team_id == other_team.pk
 
 
+def test_team_update_limit_events_and_tracks(client, event, orga_user):
+    token = UserApiTokenFactory(
+        user=orga_user,
+        all_events=True,
+        endpoints={key: ["list", "retrieve", "update"] for key in ENDPOINTS},
+    )
+    with scopes_disabled():
+        other_event = EventFactory(organiser=event.organiser)
+        track = TrackFactory(event=event)
+        other_track = TrackFactory(event=other_event)
+        limited = TeamFactory(organiser=event.organiser, all_events=False)
+        limited.limit_events.add(event)
+    url = _team_url(event.organiser, limited.pk)
+    headers = {"Authorization": f"Token {token.token}"}
+
+    response = client.patch(
+        url,
+        data={"limit_tracks": [other_track.pk]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 400, response.text
+    with scopes_disabled():
+        assert list(limited.limit_tracks.all()) == []
+
+    response = client.patch(
+        url,
+        data={"limit_events": [event.slug, other_event.slug]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    assert set(limited.limit_events.all()) == {event, other_event}
+
+    response = client.patch(
+        url,
+        data={"limit_tracks": [track.pk, other_track.pk]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    with scopes_disabled():
+        assert set(limited.limit_tracks.all()) == {track, other_track}
+
+
 @pytest.mark.parametrize(
     "data",
     (
