@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2025-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
-from django.db.models import Prefetch, Q
+from django.db.models import Exists, OuterRef, Prefetch, Q
 
 from pretalx.person.enums import SpeakerProfileOrigin
 from pretalx.person.models import SpeakerProfile
 from pretalx.submission.domain.queries.submission import submissions_for_user
+from pretalx.submission.models import SpeakerRole
 
 
 def speakers_for_user(
@@ -15,13 +16,18 @@ def speakers_for_user(
     submissions = (
         submissions if submissions is not None else submissions_for_user(event, user)
     )
-    visibility = Q(submissions__in=submissions)
+    visibility = Q(
+        Exists(
+            SpeakerRole.objects.filter(
+                speaker=OuterRef("pk"), submission__in=submissions
+            )
+        )
+    )
     if include_bare:
         visibility |= ~Q(origin=SpeakerProfileOrigin.CFP)
     queryset = (
         SpeakerProfile.objects.filter(visibility, event=event)
         .select_related("event", "user", "profile_picture", "user__profile_picture")
-        .distinct()
         .order_by("code", "pk")
     )
     if prefetch_submissions:

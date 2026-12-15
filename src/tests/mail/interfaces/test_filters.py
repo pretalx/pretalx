@@ -9,6 +9,7 @@ from pretalx.mail.enums import QueuedMailStates
 from pretalx.mail.interfaces.filters import queued_mail_filters
 from tests.factories.event import EventFactory
 from tests.factories.mail import QueuedMailFactory
+from tests.factories.person import SpeakerFactory
 from tests.factories.submission import SubmissionFactory, TrackFactory
 
 pytestmark = [pytest.mark.unit, pytest.mark.django_db]
@@ -100,6 +101,22 @@ def test_search_matches_subject_and_recipient():
     QueuedMailFactory(event=event, subject="Unrelated")
 
     filterset = build(event, sent=False, query="q=room")
+
+    assert list(filterset.filter(event.queued_mails.all())) == [match]
+
+
+def test_search_returns_a_mail_once_when_several_recipients_match():
+    event = EventFactory()
+    match = QueuedMailFactory(event=event, subject="Hello")
+    match.to_speakers.add(
+        SpeakerFactory(event=event, name="Ada Lovelace"),
+        SpeakerFactory(event=event, name="Ada Byron"),
+    )
+    QueuedMailFactory(event=event, subject="Unrelated").to_speakers.add(
+        SpeakerFactory(event=event, name="Grace Hopper")
+    )
+
+    filterset = build(event, sent=False, query="q=ada")
 
     assert list(filterset.filter(event.queued_mails.all())) == [match]
 

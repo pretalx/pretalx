@@ -117,6 +117,15 @@ class TableFilter:
     def get_initial(self):
         return None
 
+    def _filter_lookup(self, qs, lookup):
+        if not self.distinct:
+            return qs.filter(**lookup)
+        # A to-many lookup returns one row per match. This row could be collapsed
+        # with DISTINCT, but that runs over the full row and can get expensive,
+        # so we run a subquery instead.
+        matching = qs.model._base_manager.filter(**lookup).values("pk")
+        return qs.filter(pk__in=matching)
+
     @property
     def param(self):
         return self._param or self.name
@@ -276,8 +285,7 @@ class MultiChoiceFilter(ChoiceFilterBase):
         return [str(entry) for entry in value or []]
 
     def filter(self, qs, value):
-        qs = qs.filter(**{f"{self.field}__in": value})
-        return qs.distinct() if self.distinct else qs
+        return self._filter_lookup(qs, {f"{self.field}__in": value})
 
     def get_pills(self, value):
         pills = [self._choice_pill(entry) for entry in value]
@@ -327,8 +335,7 @@ class ChoiceFilter(ChoiceFilterBase):
         return value if value in self.choices_by_value else ""
 
     def filter(self, qs, value):
-        qs = qs.filter(**{self.field: value})
-        return qs.distinct() if self.distinct else qs
+        return self._filter_lookup(qs, {self.field: value})
 
     def get_pills(self, value):
         pill = self._choice_pill(value)

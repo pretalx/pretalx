@@ -83,7 +83,6 @@ class ReviewExportTable(QuestionColumnMixin, PretalxTable):
             reviews.select_related("submission", "user")
             .prefetch_related("scores", "scores__category")
             .order_by("submission__code", "pk")
-            .distinct()
         )
 
     updated = DateTimeColumn()

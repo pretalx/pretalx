@@ -61,7 +61,7 @@ class SpeakerList(EventPermissionRequired, Filterable, OrgaTableMixin, ListView)
     def get_queryset(self):
         qs = super().get_queryset()
         qs = self.filter_queryset(qs)
-        return qs.order_by("id").distinct().order_by(Lower("effective_name"), "pk")
+        return qs.order_by(Lower("effective_name"), "pk")
 
     def get_table_data(self):
         return self.get_queryset()
