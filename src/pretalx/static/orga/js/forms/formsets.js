@@ -80,6 +80,7 @@
 
             // create temporary container to parse html
             const temp = document.createElement("div")
+            // innerHTML is fine here, newFormHtml is server-rendered and we only replace a number
             temp.innerHTML = newFormHtml
 
             // hide before appending to avoid flicker

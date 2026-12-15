@@ -42,6 +42,7 @@ const validateSelect = (element, addErrors = false) => {
 const decodeEntities = (value) => {
     if (!value?.includes("&")) return value
     const holder = document.createElement("textarea")
+    // innerHTML is fine on textareas
     holder.innerHTML = value
     return holder.value
 }

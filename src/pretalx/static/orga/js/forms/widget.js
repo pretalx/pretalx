@@ -5,6 +5,7 @@ document.querySelector("button#generate-widget").addEventListener("click", (_eve
     document.querySelector("#widget-generation").classList.add("d-none")
     document.querySelector("#generated-widget").classList.remove("d-none")
     const secondPre = document.querySelector("pre#widget-body")
+    // innerHTML is fine here, all values are server-defined and safe
     secondPre.innerHTML = secondPre.innerHTML.replace(
         "LOCALE",
         document.querySelector("#id_locale").value,

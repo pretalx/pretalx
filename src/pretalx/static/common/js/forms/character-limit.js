@@ -166,6 +166,7 @@ onReady(() => {
             highlightDiv.style.display = "none"
             return
         }
+        // innerHTML is fine, all user text goes through escapeHtml
         highlightDiv.innerHTML =
             escapeHtml(normalized.substring(0, index)) +
             '<mark class="character-limit-excess">' +
