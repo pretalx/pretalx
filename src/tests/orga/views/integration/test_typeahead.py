@@ -117,6 +117,10 @@ def test_nav_typeahead_submission_speaker_and_admin_results(client, event):
         SubmissionFactory(event=event, title=f"About {plain.code} and more")
         k8s = SubmissionFactory(event=event, title="Kubernetes deep dive")
         k8s.speakers.add(SpeakerFactory(event=event, name="Guido van Rossum"))
+        foreign = SubmissionFactory(title="Foreign talk")
+        foreign.speakers.add(
+            SpeakerFactory(event=foreign.event, name="Guido Elsewhere")
+        )
         plain.speakers.add(
             SpeakerFactory(
                 event=event,
@@ -243,7 +247,7 @@ def test_nav_typeahead_query_count_with_submissions(
             sub.speakers.add(speaker)
     client.force_login(user)
 
-    with django_assert_num_queries(10):
+    with django_assert_num_queries(11):
         response = client.get(URL, {"query": "Kubernetes"})
 
     assert response.status_code == 200
