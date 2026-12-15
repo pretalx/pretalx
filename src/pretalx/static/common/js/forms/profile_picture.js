@@ -61,6 +61,7 @@ const initProfilePicture = () => {
                 }
                 preview.classList.remove("pp-empty")
             } else {
+                // innerHTML is fine for constant markup
                 preview.innerHTML = '<i class="fa fa-user pp-placeholder-icon"></i>'
                 preview.classList.add("pp-empty")
             }

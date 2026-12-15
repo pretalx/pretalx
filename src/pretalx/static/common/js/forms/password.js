@@ -81,7 +81,7 @@ const updatePasswordStrength = (passwordField) => {
 
         passwordStrengthBar.style.width = `${((result.score + 1) / 5) * 100}%`
         passwordStrengthBar.setAttribute("aria-valuenow", result.score + 1)
-        passwordStrengthInfo.querySelector(".password_strength_time").innerHTML =
+        passwordStrengthInfo.querySelector(".password_strength_time").textContent =
             crackTime
         passwordStrengthInfo.classList.remove("d-none")
     }

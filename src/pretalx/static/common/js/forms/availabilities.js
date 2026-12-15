@@ -314,6 +314,7 @@ const initAvailabilities = (element) => {
     editor.classList.add("availabilities-editor")
     editor.setAttribute("data-name", element.getAttribute("name"))
     element.insertAdjacentElement("afterend", editor)
+    // innerHTML is fine here, we escape the only variable
     editor.innerHTML = `
         <div class="av-scroll"><div class="av-grid" role="grid"></div></div>
         <div class="av-legend"></div>
@@ -330,6 +331,7 @@ const initAvailabilities = (element) => {
 
     const timezoneHint = document.createElement("span")
     timezoneHint.className = "av-timezone"
+    // innerHTML is fine; variable strings are escaped
     timezoneHint.innerHTML = `<i class="fa fa-globe" aria-hidden="true"></i>${escapeHtml((strings.timezone || "").replace("{tz}", data.event.timezone))}`
     const helpText =
         (element.id && document.getElementById(`${element.id}_helptext`)) ||
@@ -378,6 +380,7 @@ const initAvailabilities = (element) => {
             html += swatch("closed", strings.no_rooms)
             if (hasStale()) html += swatch("stale", strings.stale)
         }
+        // innerHTML is fine, swatch() runs escapeHtml
         legend.innerHTML = html
     }
 
@@ -430,6 +433,7 @@ const initAvailabilities = (element) => {
             const block = blockMarkup(day, run)
             if (!block) continue
             const cell = column[block.cellMinute]
+            // insertAdjacentHTML is fine here, blockMarkup is only numbers/literals, range/ariaLabel are escapeHtml'd
             if (cell) cell.insertAdjacentHTML("beforeend", block.html)
         }
         if (!hoveredBlock?.isConnected) hoveredBlock = null
@@ -438,6 +442,7 @@ const initAvailabilities = (element) => {
     const afterChange = () => {
         element.setAttribute("value", JSON.stringify({ availabilities: serialize() }))
         if (!painting) {
+            // innerHTML is fine here, days/ranges are escapeHtml'd
             summary.innerHTML = Array.from({ length: dayCount }, (_, day) => {
                 const ranges = runs(day, false)
                     .map((run) => `${clock(run.start)}–${clock(run.end)}`)
@@ -499,6 +504,7 @@ const initAvailabilities = (element) => {
             }
             html += "</div>"
         }
+        // innerHTML fine: date/aria labels are escaped and everything else is a number
         grid.innerHTML = html
         cells = []
         dayButtons = [...grid.querySelectorAll(".av-day-all")]

@@ -393,6 +393,7 @@ const handleTableHtmx = () => {
 const renderPrintOverlay = (html) => {
     const overlay = document.createElement("div")
     overlay.id = "table-print-overlay"
+    // innerHTML is fine here, the overlay is server-generated
     overlay.innerHTML = html
     overlay
         .querySelectorAll(

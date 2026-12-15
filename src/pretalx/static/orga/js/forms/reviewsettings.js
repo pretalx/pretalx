@@ -45,6 +45,7 @@ const addNewScores = (ev) => {
         </div>
     </div>`
     const newElement = document.createElement("div")
+    // innerHTML is fine; fixed template where the only inserted values are backend-provided integers
     newElement.innerHTML = newRow
     parentElement.querySelector(".score-input").appendChild(newElement)
     scoresList.value += `,${newID}`
