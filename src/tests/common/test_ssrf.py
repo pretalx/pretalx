@@ -34,6 +34,12 @@ pytestmark = pytest.mark.unit
         ("fc00::1", "private"),
         ("100.100.100.100", "RFC 6598"),
         ("::ffff:100.64.0.1", "RFC 6598"),
+        ("64:ff9b::7f00:1", "local"),
+        ("64:ff9b::a9fe:a9fe", "local"),
+        ("64:ff9b::c0a8:503", "private"),
+        ("64:ff9b:1::a00:1", "private"),
+        ("64:ff9b::6440:1", "RFC 6598"),
+        ("fec0::1", "private"),
     ),
 )
 def test_should_block_access_blocks_non_public(ip, reason):
@@ -43,7 +49,9 @@ def test_should_block_access_blocks_non_public(ip, reason):
     )
 
 
-@pytest.mark.parametrize("ip", ("8.8.8.8", "9.9.9.9", "2001:4860:4860::8888"))
+@pytest.mark.parametrize(
+    "ip", ("8.8.8.8", "9.9.9.9", "2001:4860:4860::8888", "64:ff9b::808:808")
+)
 def test_should_block_access_allows_public(ip):
     assert should_block_access((ip, 443)) == (False, None)
 

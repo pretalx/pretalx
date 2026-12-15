@@ -25,22 +25,35 @@ from urllib3.util.connection import (
 from urllib3.util.timeout import _DEFAULT_TIMEOUT
 
 CGNAT_NET = ipaddress.ip_network("100.64.0.0/10")
+NAT64_NET = ipaddress.ip_network("64:ff9b::/96")
+
+
+def unwrap_address(ip_addr):
+    # Return the IPv4 address embedded in an IPv4-mapped or NAT64 address,
+    # so that the checks below see where the connection actually ends up.
+    if isinstance(ip_addr, ipaddress.IPv4Address):
+        return ip_addr
+
+    if mapped_ipv4 := getattr(ip_addr, "ipv4_mapped", None):
+        return mapped_ipv4
+
+    if ip_addr in NAT64_NET:
+        return ipaddress.IPv4Address(int(ip_addr) & 0xFFFFFFFF)
+
+    return ip_addr
 
 
 def should_block_access(sa):
     # Decide for a resolved socket address tuple whether connecting to it
     # would reach a non-public network. Returns (blocked, reason).
-    ip_addr = ipaddress.ip_address(sa[0])
-    check_ip4 = (
-        ip_addr.ipv4_mapped if getattr(ip_addr, "ipv4_mapped", None) else ip_addr
-    )
+    ip_addr = unwrap_address(ipaddress.ip_address(sa[0]))
     if ip_addr.is_multicast:
         return True, f"Request to multicast address {sa[0]} blocked"
     if ip_addr.is_loopback or ip_addr.is_link_local:
         return True, f"Request to local address {sa[0]} blocked"
-    if ip_addr.is_private:
+    if ip_addr.is_private or getattr(ip_addr, "is_site_local", False):
         return True, f"Request to private address {sa[0]} blocked"
-    if check_ip4 in CGNAT_NET:
+    if ip_addr in CGNAT_NET:
         return True, f"Request to RFC 6598 address {sa[0]} blocked"
 
     return False, None
