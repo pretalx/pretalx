@@ -41,7 +41,7 @@ from tests.factories import (
     TrackFactory,
     UserFactory,
 )
-from tests.utils import DIALOG_HEADERS, make_orga_user
+from tests.utils import DIALOG_HEADERS, make_orga_user, make_published_schedule
 
 pytestmark = [pytest.mark.integration, pytest.mark.django_db]
 
@@ -1176,6 +1176,29 @@ def test_submission_speakers_remove(client, event):
         assert submission.speakers.count() == 0
         assert not SpeakerProfile.objects.filter(pk=managed.pk).exists()
         assert not event.queued_mails.filter(pk=mail.pk).exists()
+
+
+def test_submission_orga_views_hidden_from_co_speaker_without_submission_access(
+    client, event
+):
+    with scopes_disabled():
+        (submission,) = make_published_schedule(event, 1)
+        other = submission.speakers.get()
+        user = make_orga_user(
+            event, can_change_submissions=False, can_change_teams=True
+        )
+        caller = SpeakerFactory(event=event, user=user)
+        submission.speakers.add(caller)
+        FeedbackFactory(talk=submission, speaker=other, review="For the other one")
+    client.force_login(user)
+
+    feedback = client.get(submission.orga_urls.feedback)
+    delete = client.post(f"{submission.orga_urls.delete_speaker}?id={other.pk}")
+
+    with scopes_disabled():
+        assert set(submission.speakers.all()) == {other, caller}
+    assert feedback.status_code == 404
+    assert delete.status_code == 404
 
 
 def test_submission_speakers_reorder(client, event):

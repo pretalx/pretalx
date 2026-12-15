@@ -27,7 +27,7 @@ SPDX-FileContributor: Florian Mösch
 {% endblock submission_title %}
 
 {% block submission_content %}
-    {% has_perm "submission.update_submission" request.user submission as can_edit_speakers %}
+    {% has_perm "submission.orga_update_submission" request.user submission as can_edit_speakers %}
     {% has_perm "mail.send_queuedmail" request.user request.event as can_send_mails %}
     {% has_perm "person.mark_arrived_speakerprofile" request.user request.event as can_mark_speaker %}
 
