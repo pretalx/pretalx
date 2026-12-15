@@ -31,7 +31,7 @@ from pretalx.submission.enums import (
     SubmissionContext,
     SubmissionStates,
 )
-from pretalx.submission.models import Submission
+from pretalx.submission.models import AttendeeSignup, Submission
 
 
 def sorted_speakers_prefetch(prefix=""):
@@ -111,9 +111,14 @@ def search_submissions(qs, query, *, can_view_speakers, fulltext=False):
     filters = Q()
     for field in fields:
         filters |= Q(**{field: query})
-    return search_speakers(
-        qs, query, prefix="speakers__", include_email=False, or_q=filters
+    # Use Exists() rather than JOINing speakers, so a submission with multiple speakers
+    # is included only once.
+    matching_speakers = search_speakers(
+        SpeakerProfile.objects.filter(submissions=OuterRef("pk")),
+        query,
+        include_email=False,
     )
+    return qs.filter(filters | Exists(matching_speakers))
 
 
 def _anonymised_search(qs, query, fields):
@@ -243,14 +248,18 @@ def annotate_slot_requires_signup(slot_queryset):
 def annotate_confirmed_signup_count(queryset, target=None):
     if "_annotated_confirmed_signup_count" in queryset.query.annotations:
         return queryset
-    prefix = f"{target}__" if target else ""
-    relation = f"{prefix}attendee_signups"
-    return queryset.annotate(
-        _annotated_confirmed_signup_count=Count(
-            relation,
-            filter=Q(**{f"{relation}__state": AttendeeSignupStates.CONFIRMED}),
-            distinct=True,
+    confirmed = (
+        AttendeeSignup.objects.filter(
+            submission=OuterRef(f"{target}_id" if target else "pk"),
+            state=AttendeeSignupStates.CONFIRMED,
         )
+        .order_by()
+        .values("submission")
+        .annotate(count=Count("pk"))
+        .values("count")
+    )
+    return queryset.annotate(
+        _annotated_confirmed_signup_count=Coalesce(Subquery(confirmed), Value(0))
     )
 
 
