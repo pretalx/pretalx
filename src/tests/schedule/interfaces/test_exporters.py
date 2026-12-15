@@ -22,6 +22,7 @@ from tests.factories import (
     AttendeeSignupFactory,
     EventFactory,
     RoomFactory,
+    ScheduleFactory,
     SubmissionFactory,
     SubmissionTypeFactory,
     TalkSlotFactory,
@@ -157,14 +158,20 @@ def test_schedule_data_export_rooms_omits_only_hidden_rooms_without_sessions(eve
     visible = RoomFactory(event=event, name="Room A")
     RoomFactory(event=event, name="Attic", hidden=True)
     used_hidden = RoomFactory(event=event, name="Basement", hidden=True)
+    for _ in range(2):
+        TalkSlotFactory(
+            submission=SubmissionFactory(event=event), room=used_hidden, is_visible=True
+        )
     TalkSlotFactory(
-        submission=SubmissionFactory(event=event), room=used_hidden, is_visible=True
+        submission=SubmissionFactory(event=event),
+        room=RoomFactory(event=event, name="Cellar", hidden=True),
+        schedule=ScheduleFactory(event=event, version="v1"),
     )
 
     sd = ScheduleData(event.wip_schedule, with_accepted=True)
 
     with scope(event=event):
-        assert set(sd.export_rooms) == {visible, used_hidden}
+        assert list(sd.export_rooms) == [visible, used_hidden]
 
 
 def test_schedule_data_data_assigns_late_night_talk_to_previous_day_and_skips_out_of_range(

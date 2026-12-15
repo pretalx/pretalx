@@ -5,7 +5,8 @@
 # SPDX-FileContributor: Florian Mösch
 # SPDX-FileContributor: luto
 
-from django.db.models import Count, Q
+from django.db.models import Count, OuterRef, Q, Subquery
+from django.db.models.functions import Coalesce
 from django.shortcuts import redirect
 from django.template.defaultfilters import timeuntil
 from django.urls import reverse
@@ -33,10 +34,7 @@ from pretalx.mail.enums import QueuedMailStates
 from pretalx.orga.signals import dashboard_tile
 from pretalx.person.domain.queries.profile import submitters_for_event
 from pretalx.submission.domain.cfp import access_code_blocker
-from pretalx.submission.domain.queries.submission import (
-    annotate_submission_count,
-    unreviewed_submissions_for_user,
-)
+from pretalx.submission.domain.queries.submission import unreviewed_submissions_for_user
 from pretalx.submission.models import CfP, Submission, SubmissionStates
 
 
@@ -70,7 +68,19 @@ class DashboardEventListView(TemplateView):
 
     @cached_property
     def queryset(self):
-        qs = annotate_submission_count(self.base_queryset).order_by("-date_from")
+        # local version of annotate_submission_count to prevent expensive
+        # join + group by
+        submission_count = (
+            Submission.objects.with_scopes_disabled()
+            .filter(event=OuterRef("pk"))
+            .order_by()
+            .values("event")
+            .annotate(count=Count("pk"))
+            .values("count")
+        )
+        qs = self.base_queryset.annotate(
+            submission_count=Coalesce(Subquery(submission_count), 0)
+        ).order_by("-date_from", "-pk")
         if search := self.request.GET.get("q"):
             qs = qs.filter(Q(name__icontains=search) | Q(slug__icontains=search))
         return qs

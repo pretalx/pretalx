@@ -49,12 +49,20 @@ def test_event_list_view_queryset(event):
     draft.speakers.add(speaker)
     submitted = SubmissionFactory(event=event, state=SubmissionStates.SUBMITTED)
     submitted.speakers.add(speaker)
+    empty = EventFactory(
+        organiser=event.organiser,
+        date_from=event.date_from - dt.timedelta(days=30),
+        date_to=event.date_to - dt.timedelta(days=30),
+    )
     user = make_orga_user(event)
 
     view = _event_list_view(event, user)
 
-    assert list(view.base_queryset) == [event]
-    assert [(e.pk, e.submission_count) for e in view.queryset] == [(event.pk, 1)]
+    assert set(view.base_queryset) == {event, empty}
+    assert [(e.pk, e.submission_count) for e in view.queryset] == [
+        (event.pk, 1),
+        (empty.pk, 0),
+    ]
     assert list(_event_list_view(event, user, event.slug).queryset) == [event]
     assert list(_event_list_view(event, user, "nonexistent-slug-xyz").queryset) == []
 

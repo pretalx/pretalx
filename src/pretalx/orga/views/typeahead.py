@@ -159,15 +159,18 @@ def nav_typeahead(request):
         # Speaker search uses the same access logic as the organiser-level
         # speaker list, which includes reviewer events when the user has
         # explicit speakerprofile listing permission and skips track-limited
-        # reviewer teams. The helper returns a subquery-only queryset; we let
-        # it embed lazily into ``event__in`` rather than evaluating it here.
+        # reviewer teams.
+        speaker_events = speaker_access_events_for_user(user=request.user)
+        if not request.user.is_administrator:
+            # Subquery against pk is much cheaper than a join here
+            speaker_events = list(speaker_events.values_list("pk", flat=True))
         qs_speakers = (
             SpeakerProfile.objects.filter(
                 Q(effective_name__icontains=query)
                 | Q(effective_email__iexact=query)
                 | Q(user__code__istartswith=query)
                 | Q(code__istartswith=query),
-                event__in=speaker_access_events_for_user(user=request.user),
+                event__in=speaker_events,
             )
             .annotate(
                 has_submission=Exists(
