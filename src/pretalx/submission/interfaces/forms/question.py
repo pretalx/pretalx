@@ -46,6 +46,7 @@ from pretalx.common.templatetags.rich_text import rich_text
 from pretalx.common.text.phrases import phrases
 from pretalx.submission.domain.queries.question import (
     active_questions,
+    limit_teams_filter,
     question_applies_to_any_submission,
     question_scope_speakers,
     question_scope_submissions,
@@ -292,6 +293,7 @@ class QuestionsForm(CfPFormMixin, ReadOnlyFlag, forms.Form):
         for_reviewers=False,
         skip_limited_questions=False,
         speaker_submissions=None,
+        user=None,
         **kwargs,
     ):
         self.event = event
@@ -315,6 +317,8 @@ class QuestionsForm(CfPFormMixin, ReadOnlyFlag, forms.Form):
             for_reviewers=self.for_reviewers,
             skip_limited=skip_limited_questions,
         )
+        if user is not None:
+            self.queryset = self.queryset.filter(limit_teams_filter(user)).distinct()
         if speaker_submissions is not None:
             self.queryset = [
                 question

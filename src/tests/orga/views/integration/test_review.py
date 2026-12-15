@@ -1149,3 +1149,24 @@ def test_review_submission_skip_for_now_session(client, event):
     session = client.session
     key = f"{event.slug}_ignored_reviews"
     assert submission.pk in session[key]
+
+
+def test_review_submission_hides_team_limited_answers_of_other_reviews(client, event):
+    with scopes_disabled():
+        orga_user = make_orga_user(event, can_change_submissions=True)
+        submission = SubmissionFactory(event=event)
+        submission.speakers.add(SpeakerFactory(event=event))
+        reviewer = _make_reviewer(event)
+        review = ReviewFactory(submission=submission, user=reviewer)
+        open_question = QuestionFactory(event=event, target="reviewer")
+        limited_question = QuestionFactory(event=event, target="reviewer")
+        limited_question.limit_teams.add(reviewer.teams.first())
+        AnswerFactory(review=review, question=open_question, answer="OPEN-ANSWER")
+        AnswerFactory(review=review, question=limited_question, answer="SECRET-ANSWER")
+    client.force_login(orga_user)
+
+    response = client.get(submission.orga_urls.reviews)
+
+    content = response.content.decode()
+    assert "OPEN-ANSWER" in content
+    assert "SECRET-ANSWER" not in content

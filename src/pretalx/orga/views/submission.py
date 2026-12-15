@@ -626,6 +626,7 @@ class SubmissionContent(
             "target": "submission",
             "submission": self.submission,
             "event": self.request.event,
+            "user": self.request.user,
             "for_reviewers": (
                 not self.request.user.has_perm(
                     "submission.orga_update_submission", self.request.event

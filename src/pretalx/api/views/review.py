@@ -17,6 +17,7 @@ from pretalx.api.filters.ordering import TiebreakerOrderingFilter
 from pretalx.api.filters.review import ReviewFilter
 from pretalx.api.serializers.review import ReviewSerializer, ReviewWriteSerializer
 from pretalx.api.views.mixins import ActivityLogMixin, PretalxViewSetMixin
+from pretalx.submission.domain.queries.question import limit_teams_filter
 from pretalx.submission.domain.queries.submission import submissions_for_user
 from pretalx.submission.domain.review import delete_review
 from pretalx.submission.enums import SubmissionContext
@@ -121,9 +122,13 @@ class ReviewViewSet(ActivityLogMixin, PretalxViewSetMixin, viewsets.ModelViewSet
             .prefetch_related(
                 Prefetch(
                     "answers",
-                    queryset=Answer.objects.select_related(
-                        "submission", "speaker"
-                    ).prefetch_related("options"),
+                    queryset=Answer.objects.filter(
+                        question__in=self.request.event.questions(
+                            manager="all_objects"
+                        ).filter(limit_teams_filter(self.request.user))
+                    )
+                    .select_related("submission", "speaker")
+                    .prefetch_related("options"),
                 )
             )
             .order_by("pk")

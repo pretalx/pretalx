@@ -623,6 +623,7 @@ class ReviewSubmission(ReviewViewMixin, PermissionRequired, CreateOrUpdateView):
         return QuestionsForm(
             target="reviewer",
             event=self.request.event,
+            user=self.request.user,
             data=(self.request.POST if self.request.method == "POST" else None),
             files=(self.request.FILES if self.request.method == "POST" else None),
             speaker=self.request.user,
