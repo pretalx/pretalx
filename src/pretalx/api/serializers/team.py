@@ -76,21 +76,27 @@ class TeamSerializer(PretalxSerializer):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         request = kwargs.get("context", {}).get("request")
+        is_updating = (
+            self.instance
+            and not isinstance(self.instance, list)
+            and not self.instance._state.adding
+        )
         if request and hasattr(request, "organiser"):
             self.fields[
                 "limit_events"
             ].child_relation.queryset = request.organiser.events.all()
-            self.fields["limit_tracks"].child_relation.queryset = Track.objects.filter(
-                event__organiser=request.organiser
-            )
-        if (
-            self.instance
-            and not isinstance(self.instance, list)
-            and not self.instance._state.adding
-        ):
-            self.fields[
-                "limit_events"
-            ].child_relation.queryset = self.instance.events.all()
+            if (
+                is_updating
+                and not self.instance.all_events
+                and self.instance.limit_events.exists()
+            ):
+                tracks = Track.objects.filter(
+                    event__in=self.instance.limit_events.all()
+                )
+            else:
+                tracks = Track.objects.filter(event__organiser=request.organiser)
+            self.fields["limit_tracks"].child_relation.queryset = tracks
+        if is_updating:
             self.fields["members"].child_relation.queryset = self.instance.members.all()
 
     def validate(self, data):
