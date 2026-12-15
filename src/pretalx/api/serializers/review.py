@@ -129,15 +129,23 @@ class ReviewWriteSerializer(PretalxSerializer):
 
     def validate(self, data):
         data = super().validate(data)
-        if "scores" in data:
+        if "scores" in data or self.instance is None:
             submission = self.get_with_fallback(data, "submission")
-            categories = set(submission.score_categories.values_list("pk", flat=True))
-            for score in data["scores"]:
-                if score.category_id not in categories:
+            scores = data.get("scores", [])
+            categories = submission.score_categories
+            valid_ids = {category.pk for category in categories}
+            for score in scores:
+                if score.category_id not in valid_ids:
                     raise ValidationError(
                         {
                             "scores": f"Score {score.pk} is not valid for this submission."
                         }
+                    )
+            scored_ids = {score.category_id for score in scores}
+            for category in categories:
+                if category.required and category.pk not in scored_ids:
+                    raise ValidationError(
+                        {"scores": f"A score for category {category.pk} is required."}
                     )
         return data
 

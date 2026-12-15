@@ -396,12 +396,28 @@ def test_reviewviewset_create_reviewer(client, review_token, event, submission):
     with scopes_disabled():
         assert event.active_review_phase.can_review is True
         review_score_category = ReviewScoreCategoryFactory(
-            event=event, name="Impact", weight=1
+            event=event, name="Impact", weight=1, required=True
         )
         review_score_positive = ReviewScoreFactory(
             category=review_score_category, value=Decimal("2.0"), label="Good"
         )
+        other_track_category = ReviewScoreCategoryFactory(event=event, required=True)
+        other_track_category.limit_tracks.add(TrackFactory(event=event))
     headers = {"Authorization": f"Token {review_token.token}"}
+
+    missing_required = client.post(
+        event.api_urls.reviews,
+        data={"submission": submission.code, "text": "Review without scores."},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert missing_required.status_code == 400, missing_required.text
+    assert missing_required.json() == {
+        "scores": [f"A score for category {review_score_category.pk} is required."]
+    }
+    with scopes_disabled():
+        assert not Review.objects.filter(submission=submission).exists()
 
     response = client.post(
         event.api_urls.reviews,
@@ -533,7 +549,7 @@ def test_reviewviewset_update_and_delete_own(
     review = ReviewFactory(submission=submission, user=review_user, text="Looks great!")
     with scopes_disabled():
         review_score_category = ReviewScoreCategoryFactory(
-            event=event, name="Impact", weight=1
+            event=event, name="Impact", weight=1, required=True
         )
         review_score_positive = ReviewScoreFactory(
             category=review_score_category, value=Decimal("2.0"), label="Good"
@@ -543,6 +559,9 @@ def test_reviewviewset_update_and_delete_own(
         )
         review.scores.add(review_score_negative)
         update_review_score(review)
+        optional_score = ReviewScoreFactory(
+            category=ReviewScoreCategoryFactory(event=event), value=Decimal("1.0")
+        )
         inactive_score = ReviewScoreFactory(
             category=ReviewScoreCategoryFactory(event=event, active=False),
             value=Decimal("2.0"),
@@ -603,6 +622,33 @@ def test_reviewviewset_update_and_delete_own(
         }
         with scopes_disabled():
             assert list(review.scores.all()) == [review_score_positive]
+
+    response = client.patch(
+        url,
+        data={"scores": [optional_score.pk]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 400, response.text
+    assert response.json() == {
+        "scores": [f"A score for category {review_score_category.pk} is required."]
+    }
+    with scopes_disabled():
+        assert list(review.scores.all()) == [review_score_positive]
+
+    response = client.patch(
+        url,
+        data={"text": "Text only."},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    with scopes_disabled():
+        review.refresh_from_db()
+        assert review.text == "Text only."
+        assert list(review.scores.all()) == [review_score_positive]
 
     response = client.delete(url, headers=headers)
 

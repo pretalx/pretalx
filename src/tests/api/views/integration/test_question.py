@@ -862,6 +862,90 @@ def test_answerviewset_update_rejects_invalid_options(
     with scopes_disabled():
         assert list(answer.options.all()) == [first_option]
 
+    response = client.patch(
+        url,
+        data={"options": [second_option.pk]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    with scopes_disabled():
+        answer.refresh_from_db()
+        assert list(answer.options.all()) == [second_option]
+        assert answer.answer == str(second_option)
+
+    response = client.patch(
+        url,
+        data={"options": [first_option.pk, first_option.pk]},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    with scopes_disabled():
+        answer.refresh_from_db()
+        assert list(answer.options.all()) == [first_option]
+        assert answer.answer == str(first_option)
+
+
+def test_answerviewset_update_choice_options(
+    client, event, orga_write_token, submission
+):
+    with scopes_disabled():
+        question = QuestionFactory(
+            event=event, variant=QuestionVariant.CHOICES, target="submission"
+        )
+        first_option = AnswerOptionFactory(question=question)
+        second_option = AnswerOptionFactory(question=question)
+        answer = AnswerFactory(
+            question=question, submission=submission, answer=str(first_option)
+        )
+        answer.options.set([first_option])
+    url = event.api_urls.answers + f"{answer.pk}/"
+    headers = {"Authorization": f"Token {orga_write_token.token}"}
+
+    for options in ([], [first_option.pk, second_option.pk]):
+        response = client.patch(
+            url,
+            data={"options": options},
+            content_type="application/json",
+            headers=headers,
+        )
+
+        assert response.status_code == 400, response.text
+        with scopes_disabled():
+            answer.refresh_from_db()
+            assert list(answer.options.all()) == [first_option]
+            assert answer.answer == str(first_option)
+
+    response = client.patch(
+        url,
+        data={"options": [second_option.pk], "answer": "stale"},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["answer"] == str(second_option)
+    with scopes_disabled():
+        answer.refresh_from_db()
+        assert list(answer.options.all()) == [second_option]
+        assert answer.answer == str(second_option)
+
+    response = client.patch(
+        url,
+        data={"answer": "not an option"},
+        content_type="application/json",
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    with scopes_disabled():
+        answer.refresh_from_db()
+        assert list(answer.options.all()) == [second_option]
+        assert answer.answer == str(second_option)
+
 
 def test_answerviewset_create_required_fields(client, event, orga_write_token):
     response = client.post(

@@ -28,7 +28,7 @@ from pretalx.common.files import (
 from pretalx.person.domain.queries.profile import submitters_for_event
 from pretalx.person.models import SpeakerProfile
 from pretalx.submission.domain.queries.question import questions_for_user
-from pretalx.submission.domain.question import replace_question_options
+from pretalx.submission.domain.question import replace_question_options, save_answer
 from pretalx.submission.models import (
     Answer,
     AnswerOption,
@@ -274,6 +274,8 @@ class AnswerSerializer(PretalxSerializer):
     def validate(self, data):
         data = super().validate(data)
         question = self.get_with_fallback(data, "question")
+        if "options" in data:
+            data["options"] = list(dict.fromkeys(data["options"]))
         for option in data.get("options", ()):
             if option.question_id != question.pk:
                 raise exceptions.ValidationError(
@@ -281,6 +283,14 @@ class AnswerSerializer(PretalxSerializer):
                         "options": f"Option {option.pk} does not belong to question {question.pk}."
                     }
                 )
+        if (
+            "options" in data
+            and question.variant == QuestionVariant.CHOICES
+            and len(data["options"]) > 1
+        ):
+            raise exceptions.ValidationError(
+                {"options": "Choice questions accept only one option."}
+            )
         if "options" in data and question.variant == QuestionVariant.MULTIPLE:
             try:
                 validate_option_count(
@@ -302,6 +312,24 @@ class AnswerSerializer(PretalxSerializer):
                     }
                 )
         return data
+
+    def update(self, instance, validated_data):
+        options = validated_data.pop("options", None)
+        question = instance.question
+        if question.variant in (QuestionVariant.CHOICES, QuestionVariant.MULTIPLE):
+            validated_data.pop("answer", None)
+        instance = super().update(instance, validated_data)
+        if options is not None:
+            value = (
+                options[0] if question.variant == QuestionVariant.CHOICES else options
+            )
+            save_answer(
+                question=question,
+                value=value,
+                target_object=instance.target_object,
+                existing=instance,
+            )
+        return instance
 
 
 @register_serializer()
