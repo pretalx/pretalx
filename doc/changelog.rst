@@ -9,6 +9,7 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
+- :bug:`cfp` Signed-in users who submit a proposal or save a draft no longer break the forms they have open in other tabs.
 - :bug:`cfp` Speakers who create their account while submitting a proposal now need to confirm their email address before their co-speakers receive invitations.
 - :feature:`-` The account settings now offer to log out all other sessions. After the upgrade, every user is logged out once and has to log in again.
 - :security:`-` Changing the account email address now invalidates password reset links that were sent to the old address.
