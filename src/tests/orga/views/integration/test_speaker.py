@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
+import datetime as dt
 import json
 from urllib.parse import parse_qs, urljoin, urlparse
 
@@ -639,6 +640,23 @@ def test_speaker_toggle_arrived(client, event, talk_slot):
         assert (
             speaker.logged_actions().first().action_type == "pretalx.speaker.unarrived"
         )
+
+
+def test_speaker_toggle_arrived_outside_event_window_404s(client, event, talk_slot):
+    with scopes_disabled():
+        event.date_from = event.date_from + dt.timedelta(days=10)
+        event.date_to = event.date_from + dt.timedelta(days=2)
+        event.save()
+        user = make_orga_user(event, can_change_submissions=True)
+        speaker = talk_slot.submission.speakers.select_related("event").first()
+    client.force_login(user)
+
+    response = client.post(speaker.orga_urls.toggle_arrived)
+
+    assert response.status_code == 404
+    with scopes_disabled():
+        speaker.refresh_from_db(fields=["has_arrived"])
+        assert speaker.has_arrived is False
 
 
 @pytest.mark.parametrize("item_count", (1, 3))
