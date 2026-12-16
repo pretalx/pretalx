@@ -3,13 +3,14 @@
 
 from .room import RoomForm
 from .schedule import ScheduleReleaseForm
-from .slot import QuickScheduleForm
+from .slot import QuickScheduleForm, SlotEditorForm
 from .widget import WidgetGenerationForm, WidgetSettingsForm
 
 __all__ = [
     "QuickScheduleForm",
     "RoomForm",
     "ScheduleReleaseForm",
+    "SlotEditorForm",
     "WidgetGenerationForm",
     "WidgetSettingsForm",
 ]

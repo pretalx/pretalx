@@ -4,7 +4,7 @@ import datetime as dt
 
 import pytest
 
-from pretalx.schedule.interfaces.forms import QuickScheduleForm
+from pretalx.schedule.interfaces.forms import QuickScheduleForm, SlotEditorForm
 from tests.factories import RoomFactory, SubmissionFactory, TalkSlotFactory
 
 pytestmark = [pytest.mark.unit, pytest.mark.django_db]
@@ -51,3 +51,52 @@ def test_quick_schedule_form_save_sets_start_and_end(event, explicit_duration):
     expected_end = expected_start + dt.timedelta(minutes=expected_duration)
     assert saved_slot.start == expected_start
     assert saved_slot.end == expected_end
+
+
+@pytest.mark.parametrize(
+    "data",
+    (
+        {"start": "tomorrow"},
+        {"start": 12},
+        {"start": "0999-12-31T10:00:00+00:00"},
+        {"end": "5001-01-01T10:00:00+00:00"},
+        {"duration": "long"},
+        {"duration": [45]},
+        {"duration": float("inf")},
+        {"duration": -1},
+        {"duration": 2**31},
+        {"room": "abc"},
+        {"room": [1]},
+        {"room": True},
+        {"room": float("inf")},
+        {"title": [1]},
+        {"title": {"en": 1}},
+    ),
+)
+def test_slot_editor_form_rejects_malformed_data(event, data):
+    form = SlotEditorForm(data=data, event=event)
+
+    assert not form.is_valid()
+    assert list(form.errors) == list(data)
+
+
+def test_slot_editor_form_accepts_editor_payload(event):
+    room = RoomFactory(event=event)
+    data = {
+        "start": "2024-01-01T10:00:00+00:00",
+        "end": None,
+        "duration": 0,
+        "room": {"id": room.pk},
+        "title": {"en": "Coffee"},
+    }
+
+    form = SlotEditorForm(data=data, event=event)
+
+    assert form.is_valid(), form.errors
+    assert form.cleaned_data == {
+        "start": dt.datetime(2024, 1, 1, 10, tzinfo=dt.UTC),
+        "end": None,
+        "duration": 0,
+        "room": room,
+        "title": {"en": "Coffee"},
+    }

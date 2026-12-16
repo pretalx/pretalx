@@ -371,6 +371,10 @@ def test_talk_update_patch_and_delete_submission_slot(client, talk_slot):
         assert talk_slot.end is None
         assert talk_slot.room is None
 
+    response = patch(url, {"start": new_start.isoformat()})
+    assert response.status_code == 400
+    assert response.json()["error"] == "Room unavailable."
+
     response = client.delete(url)
     assert response.status_code == 200
     assert "error" in response.json()
@@ -379,6 +383,43 @@ def test_talk_update_patch_and_delete_submission_slot(client, talk_slot):
 
     response = client.delete(f"{event.orga_urls.schedule_api}talks/999999/")
     assert response.status_code == 404
+
+
+@pytest.mark.parametrize("method", ("patch", "post"))
+@pytest.mark.parametrize(
+    "body",
+    (
+        b"",
+        b'{"start": "2024-01-01T10:00:00+00:00", "room": ROOM, "title": [1]}',
+        b'{"start": "0001-01-01T00:00:00+00:00", "room": ROOM}',
+        b'{"start": "9999-12-31T23:50:00+00:00", "end": "9999-12-31T23:59:00+00:00", "room": ROOM}',
+    ),
+    ids=("empty", "title", "year-1", "year-9999"),
+)
+def test_talk_api_rejects_malformed_payload(client, talk_slot, method, body):
+    event = talk_slot.submission.event
+    body = body.replace(b"ROOM", str(talk_slot.room_id).encode())
+    with scopes_disabled():
+        event.timezone = "America/New_York"
+        event.save()
+        user = make_orga_user(event, can_change_submissions=True)
+        initial_count = event.wip_schedule.talks.count()
+        start, room_id = talk_slot.start, talk_slot.room_id
+    client.force_login(user)
+    url = (
+        f"{event.orga_urls.schedule_api}talks/{talk_slot.pk}/"
+        if method == "patch"
+        else event.orga_urls.talks_api
+    )
+
+    response = getattr(client, method)(url, data=body, content_type="application/json")
+
+    assert response.status_code == 400
+    assert response.json()["error"] == "Invalid data."
+    with scopes_disabled():
+        talk_slot.refresh_from_db()
+        assert (talk_slot.start, talk_slot.room_id) == (start, room_id)
+        assert event.wip_schedule.talks.count() == initial_count
 
 
 def test_talk_update_patch_and_delete_break_slot(client, event):
