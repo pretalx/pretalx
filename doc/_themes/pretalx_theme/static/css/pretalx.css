@@ -1251,14 +1251,48 @@ redoc#redoc {
 .changelog-category-heading { margin-bottom: 0.3em; }
 .changelog-category-security { color: #D9534F; }
 .changelog-security-notice {
-    border-left: 4px solid #D9534F;
-    background: #FDF2F2;
-    color: #6B1F1F;
+    border-left: 4px solid #BBBBBB;
+    background: #F6F6F6;
     padding: 0.6em 0.9em;
     margin: 0.8em 0;
     border-radius: 3px;
 }
-.changelog-security-notice strong { color: #B23A3A; }
+.changelog-security-notice-urgent {
+    border-left-color: #D9534F;
+    background: #FDF2F2;
+    color: #6B1F1F;
+}
+.changelog-security-notice-urgent strong { color: #B23A3A; }
+.changelog-severity {
+    display: inline-block;
+    min-width: 4.8em;
+    padding: 0 0.4em;
+    margin-right: 0.2em;
+    border: 1px solid #D0D0D0;
+    border-radius: 3px;
+    background: #F4F4F4;
+    color: #555555;
+    font-size: 80%;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: 0.1em;
+}
+.changelog-severity-medium {
+    border-color: #A9A9A9;
+    color: #333333;
+}
+.changelog-severity-high {
+    border-color: #D9534F;
+    background: #FDF2F2;
+    color: #A02622;
+    font-weight: 600;
+}
+.changelog-severity-critical {
+    border-color: #A02622;
+    background: #C9302C;
+    color: white;
+    font-weight: 600;
+}
 .changelog-nav {
     margin: 1em 0;
     display: flex;

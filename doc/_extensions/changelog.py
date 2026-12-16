@@ -8,9 +8,11 @@ Usage in ReST files:
     - :bug:`admin,123` Descriptive text
     - :feature:`admin` More text
     - :announcement:`123` Even more text
+    - :security:`api,medium` Security fix text
 
 Numbers will be replaced with links to the corresponding GitHub issues, other tags
 will refer to the categories defined below for grouping.
+Security entries also need exactly one severity (low, medium, high, critical).
 
 This Sphinx extension is heavily inspired by the `releases` Sphinx extension by Jeff
 'bitprophet' Forcier.
@@ -43,21 +45,71 @@ ISSUE_TYPES = {
 
 SECURITY_BUCKET = "__security__"
 
-SECURITY_NOTICE_HTML = (
-    '<div class="changelog-security-notice" role="alert">'
-    "<strong>Security fixes in this release.</strong> "
-    "Administrators of self-hosted instances should upgrade as soon as "
-    "possible to apply these fixes."
-    "</div>"
-)
+# High and critical get styled as red and get an "upgrade asap" notice
+SEVERITIES = ("low", "medium", "high", "critical")
+URGENT_SEVERITY = "high"
+
+
+def severity_rank(severity):
+    return SEVERITIES.index(severity) if severity in SEVERITIES else -1
+
+
+def is_urgent(severity):
+    return severity_rank(severity) >= severity_rank(URGENT_SEVERITY)
+
+
+def severity_badge_html(severity):
+    if severity not in SEVERITIES:
+        return ""
+    return (
+        f'<span class="changelog-severity changelog-severity-{severity}">'
+        f"{severity.capitalize()}</span> "
+    )
+
+
+def security_notice_html(issues, version=None):
+    """Summarise a release's security fixes by severity."""
+    counts = defaultdict(int)
+    for issue in issues:
+        counts[issue.severity] += 1
+    summary = ", ".join(
+        f"{counts[severity]} {severity}"
+        for severity in reversed(SEVERITIES)
+        if counts[severity]
+    )
+    urgent = any(is_urgent(issue.severity) for issue in issues)
+    if urgent:
+        advice = (
+            "Administrators of self-hosted instances should upgrade as soon as "
+            "possible."
+        )
+    else:
+        advice = (
+            "None of them is rated high or critical. Administrators of "
+            "self-hosted instances should apply them with their next regular upgrade."
+        )
+    if version and version != "next":
+        affected = (
+            "Unless stated otherwise, all pretalx versions before "
+            f"{html_escape(version)} are affected."
+        )
+    else:
+        affected = (
+            "Unless stated otherwise, all released pretalx versions are affected."
+        )
+    css_class = "changelog-security-notice"
+    if urgent:
+        css_class += " changelog-security-notice-urgent"
+    return (
+        f'<div class="{css_class}" role="{"alert" if urgent else "note"}">'
+        f"<strong>Security fixes in this release: {summary}.</strong> "
+        f"{advice} {affected}"
+        "</div>"
+    )
+
 
 CATEGORIES = {
-    SECURITY_BUCKET: {
-        "label": "Security",
-        "order": -1,
-        "heading_class": "changelog-category-security",
-        "hide_entry_label": True,
-    },
+    SECURITY_BUCKET: {"label": "Security", "order": -1, "hide_entry_label": True},
     "": {"label": "General", "order": 10},
     "admin": {"label": "Administrators", "order": 11},
     "api": {"label": "API", "order": 8},
@@ -87,6 +139,10 @@ class Issue(nodes.Element):
     def category(self):
         return self.get("category", "")
 
+    @property
+    def severity(self):
+        return self.get("severity")
+
     def __repr__(self):
         return f"<{self.type} #{self.number}>"
 
@@ -106,6 +162,22 @@ def issue_role(name, rawtext, text, lineno, inliner, *args, **kwargs):
         for attr in utils.unescape(text).split(",")
         if attr not in ("", "-", "0")
     ]
+
+    severities = [a for a in attrs if a in SEVERITIES]
+    severity = severities[0] if severities else None
+    if name == "security" and len(severities) != 1:
+        logger.warning(
+            "Security changelog entry (line %d) needs exactly one severity "
+            "(%s), found: %s",
+            lineno,
+            ", ".join(SEVERITIES),
+            ", ".join(severities) or "none",
+        )
+    elif name != "security" and severities:
+        logger.warning(
+            "Severity %r on a non-security changelog entry (line %d)", severity, lineno
+        )
+    attrs = [a for a in attrs if a not in SEVERITIES]
 
     categories = [c for c in attrs if c in CATEGORIES]
     category = categories[0] if categories else ""
@@ -149,6 +221,7 @@ def issue_role(name, rawtext, text, lineno, inliner, *args, **kwargs):
             nodes.inline(text=" "),
         ],
         category=category,
+        severity=severity,
     )
     return [node], []
 
@@ -250,6 +323,9 @@ def construct_issue_nodes(issue, description, show_label=True):
     if show_label:
         for node in reversed(issue["nodelist"]):
             description[0].insert(0, node)
+    elif issue.severity:
+        badge = severity_badge_html(issue.severity)
+        description[0].insert(0, nodes.raw(rawtext="", text=badge, format="html"))
 
     return description
 
@@ -263,8 +339,11 @@ def construct_release_nodes(release, entries, description=None, header_html=None
     if header_html:
         section.append(nodes.raw(rawtext="", text=header_html, format="html"))
 
-    if entries.get(SECURITY_BUCKET):
-        section.append(nodes.raw(rawtext="", text=SECURITY_NOTICE_HTML, format="html"))
+    security_issues = [e["issue"] for e in entries.get(SECURITY_BUCKET, [])]
+    urgent = any(is_urgent(issue.severity) for issue in security_issues)
+    if security_issues:
+        notice = security_notice_html(security_issues, release.number)
+        section.append(nodes.raw(rawtext="", text=notice, format="html"))
 
     show_category_headers = len(entries) > 1
 
@@ -273,11 +352,9 @@ def construct_release_nodes(release, entries, description=None, header_html=None
         if not cat_issues:
             continue
         if show_category_headers:
-            heading_class = " ".join(
-                filter(
-                    None, ["changelog-category-heading", cat_info.get("heading_class")]
-                )
-            )
+            heading_class = "changelog-category-heading"
+            if category == SECURITY_BUCKET and urgent:
+                heading_class += " changelog-category-security"
             section.append(
                 nodes.raw(
                     rawtext="",
@@ -286,7 +363,11 @@ def construct_release_nodes(release, entries, description=None, header_html=None
                 )
             )
         cat_issues = sorted(
-            cat_issues, key=lambda i: ISSUE_TYPES[i["issue"].type]["order"]
+            cat_issues,
+            key=lambda i: (
+                ISSUE_TYPES[i["issue"].type]["order"],
+                -severity_rank(i["issue"].severity),
+            ),
         )
         show_label = not cat_info.get("hide_entry_label", False)
         issue_nodes = [
