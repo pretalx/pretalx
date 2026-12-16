@@ -9,19 +9,19 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
-- :security:`orga` Custom fields limited to specific teams are now hidden from organisers and reviewers outside those teams on the session, speaker and review pages and in the reviews API, where they were previously readable and writable. Thanks go to Shunyu Yao for reporting the issue.
+- :security:`orga,medium` Custom fields limited to specific teams are now hidden from organisers and reviewers outside those teams on the session, speaker and review pages and in the reviews API, where they were previously readable and writable. Thanks go to Shunyu Yao for reporting the issue.
 - :bug:`cfp` Signed-in users who submit a proposal or save a draft no longer break the forms they have open in other tabs.
 - :bug:`api` The API no longer lets you move objects between parents through relation fields: the ``reviews`` field of proposals and the ``invites`` field of teams are now read-only, answers only accept options of their own question, and reviews only accept scores from score categories that apply to the reviewed proposal.
 - :feature:`schedule` The session and speaker pop-ups in the embedded schedule widget now show the same information as the session and speaker pages: long-form custom fields and session language are included, and tracks and the “do not record” indicator are only shown when the main pretalx pages would also show them.
 - :bug:`cfp` Speakers who create their account while submitting a proposal now need to confirm their email address before their co-speakers receive invitations.
 - :feature:`-` The account settings now offer to log out all other sessions. After the upgrade, every user is logged out once and has to log in again.
-- :security:`-` Changing the account email address now invalidates password reset links that were sent to the old address.
+- :security:`low` Changing the account email address now invalidates password reset links that were sent to the old address.
 - :bug:`orga` Creating or editing an access code with a code that is already in use for the event now shows an error message instead of failing with a server error.
-- :security:`api` The ``answers`` field of reviews is now read-only in the API. Previously, reviewers could attach any answer of the event to their own review via the API, including speaker answers and other reviewers' answers, read it back, and remove it from the review it belonged to. Thanks go to Paco Cartones for reporting the issue.
+- :security:`api,medium` The ``answers`` field of reviews is now read-only in the API. Previously, reviewers could attach any answer of the event to their own review via the API, including speaker answers and other reviewers' answers, read it back, and remove it from the review it belonged to. Thanks go to Paco Cartones for reporting the issue.
 - :feature:`orga:submission,2720` Pending proposal state changes can now be discarded in bulk, just like they could already be applied.
 - :bug:`orga:submission` Setting or discarding a proposal’s pending state left no entry in the proposal history.
-- :security:`orga:review` Reviewers without permission to change proposals can no longer see a proposal’s history, as it can contain data that reviewers should not see.
-- :security:`api` Users with only reviewer permissions can no longer access the activity log (``…/log/``) endpoints in the API, as log entries can contain data that reviewers should not see. Thanks go to Peter Wilfahrt for reporting the issue.
+- :security:`orga:review,low` Reviewers without permission to change proposals can no longer see a proposal’s history, as it can contain data that reviewers should not see.
+- :security:`api,low` Users with only reviewer permissions can no longer access the activity log (``…/log/``) endpoints in the API, as log entries can contain data that reviewers should not see. Thanks go to Peter Wilfahrt for reporting the issue.
 - :feature:`cfp` The confirmation email sent after submitting a proposal now also contains the speaker's biography and their answers to custom speaker fields.
 - :feature:`cfp` Organisers can now limit how many proposals a speaker can submit.
 - :feature:`orga:submission,2912` Organisers can now filter the session and review lists by whether a session has internal notes.
@@ -146,7 +146,7 @@ For already released changes, head over here:
 - :announcement:`dev` The legacy ``orga.change_settings`` permission alias, deprecated since v2025.1.0, has been removed. Plugins that still check it have to use ``event.update_event`` instead.
 - :announcement:`dev` The ``html_signal`` template tag and the ``html_head`` signals no longer mark all signal responses as safe HTML. Responses are now escaped unless a plugin explicitly marks them as safe, for example by using ``format_html`` or by rendering a template. If your plugin returns HTML as plain strings in response to these signals, please update them to return a string that is marked as safe.
 - :bug:`orga:submission` When creating a session in the organiser area with a speaker, if the creation step failed due to form validation, the selected speaker email disappeared from the speaker field and had to be entered again.
-- :security:`dev` The ``html_signal`` template tag and the ``html_head`` signals no longer mark all signal responses as safe HTML. Responses are now escaped unless a plugin explicitly marks them as safe, for example by using ``format_html`` or by rendering a template. If your plugin returns HTML as plain strings in response to these signals, please update them to return a string that is marked as safe.
+- :security:`dev,low` The ``html_signal`` template tag and the ``html_head`` signals no longer mark all signal responses as safe HTML. Responses are now escaped unless a plugin explicitly marks them as safe, for example by using ``format_html`` or by rendering a template. If your plugin returns HTML as plain strings in response to these signals, please update them to return a string that is marked as safe.
 - :feature:`cfp` Proposal titles can now be up to 1000 characters long instead of 200. If you want to keep titles short, you can configure a maximum title length in the CfP editor.
 - :bug:`cfp` Fields that failed validation lost their accessibility error marker in some cases, so screen readers no longer announced them as invalid.
 - :feature:`cfp` If fields are limited to a set number of words rather than characters, pretalx now shows the same kind of progress indicator and highlights for content beyond the configured maximum length.
@@ -178,17 +178,17 @@ For already released changes, head over here:
 - :announcement:`api` API v2 has been released. It has one breaking change: it renames the access code fields ``track``/``submission_type`` to ``tracks``/``submission_types``, which now contain lists of IDs. If you do not use the API for access code data, you can safely upgrade your tokens to v2.
 - :bug:`api` Files uploaded via the API are now copied into permanent storage when they are attached to a session resource, event image, or speaker avatar. Previously, the attached file kept pointing at the temporary upload storage, whose files are deleted after a day, leaving the attachment broken.
 - :bug:`schedule` Session pages no longer show a server error when an uploaded session resource has disappeared from storage.
-- :security:`cfp` File uploads and proposal attachments are now restricted to a safe set of file types.
+- :feature:`cfp` File uploads and proposal attachments are now restricted to a fixed set of file types.
 - :feature:`admin` If you use a CDN, a load balancer or other additional proxies in front of your standard HTTP proxy, please set the new ``trusted_proxy_count`` setting accordingly. As always, make sure that pretalx can only be reached through your proxies and not directly.
-- :security:`admin` The login and registration rate limit can no longer be bypassed by spoofing the ``X-Forwarded-For`` header.
+- :security:`admin,low` The login and registration rate limit can no longer be bypassed by spoofing the ``X-Forwarded-For`` header.
 - :feature:`api` You can now change the list of events an API token applies to after it has been created, so you can e.g. update the scope to a new event, or remove an old event, so that a token in active use only has access to the data it really needs. Endpoints and permissions remain fixed and cannot be edited after the token was created.
 - :feature:`api` API tokens can now be set to apply to all events you have access to, including events not yet created (just like team permissions), so you do not have to update your API token every time you set up a new event.
-- :security:`api` An API token restricted to specific events could still read and modify organiser-wide team data (including team member details and invitation tokens) for other events of the same organiser. Such tokens are now refused on organiser-level endpoints unless they cover all of the organiser's events.
+- :security:`api,medium` An API token restricted to specific events could still read and modify organiser-wide team data (including team member details and invitation tokens) for other events of the same organiser. Such tokens are now refused on organiser-level endpoints unless they cover all of the organiser's events.
 - :bug:`api` The event list endpoint no longer contains the metadata of non-public events outside an API token's event scope.
-- :security:`orga:submission` Fixed a cross-site scripting vulnerability where the Markdown preview of a proposal could run scripts in the browser of an organiser or reviewer viewing it.
-- :security:`admin` The installation documentation now describes additional reverse-proxy hardening measures that you should add to the ``/media/`` path, so that uploaded files cannot be executed or rendered as scripts in other users' browsers.
-- :security:`orga` Fixed a cross-site scripting vulnerability where a custom field help text configured in the CfP editor was not sanitised, so an organiser could run scripts in the browser of other organisers viewing the editor.
-- :security:`orga` Fixed a cross-site scripting vulnerability where an organiser email address containing HTML was not escaped in the CfP settings, so it could run scripts in the browser of organisers viewing that page.
+- :security:`orga:submission,high` Fixed a cross-site scripting vulnerability where the Markdown preview of a proposal could run scripts in the browser of an organiser or reviewer viewing it.
+- :security:`admin,high` The installation documentation now describes additional reverse-proxy hardening measures that you should add to the ``/media/`` path, so that uploaded files cannot be executed or rendered as scripts in other users' browsers.
+- :security:`orga,medium` Fixed a cross-site scripting vulnerability where a custom field help text configured in the CfP editor was not sanitised, so an organiser could run scripts in the browser of other organisers viewing the editor.
+- :security:`orga,medium` Fixed a cross-site scripting vulnerability where an organiser email address containing HTML was not escaped in the CfP settings, so it could run scripts in the browser of organisers viewing that page.
 - :bug:`orga` Uploading a custom event stylesheet containing ``@import`` or other unsupported at-rules (like ``@keyframes``) now shows a validation error instead of a server error.
 - :bug:`orga:schedule` Downloading a schedule export now shows an error message instead of crashing when the export task could not produce a file, for example because the event has no released schedule yet.
 - :bug:`orga:email` The default templates for the acceptance and draft reminder emails no longer indent the confirmation and proposal links, which turned them into code blocks in the HTML version of the emails.
@@ -246,7 +246,7 @@ For already released changes, head over here:
 - :bug:`schedule` The public schedule widget and other request-path views no longer regenerate missing avatar thumbnails synchronously; regeneration is queued and the full-size avatar is served until the thumbnail is ready. This also means that schedule and speaker pages now load even when thumbnail generation is broken.
 - :bug:`schedule` The calendar attachments sent to speakers on schedule release are now localised to the speaker's preferred language, so translatable content like room names is rendered in the correct language.
 - :release:`2026.1.2 <2026-04-30>` Bugfix and security release for pretalx 2026.1. See the `release blog post <https://pretalx.com/p/news/releasing-pretalx-2026-1-0/>`_.
-- :security:`cfp` The CfP submission form for a new submission contained public resources from other submissions of the same event in the resource section when the CfP form was opened via an access code link.
+- :security:`cfp,medium` The CfP submission form for a new submission contained public resources from other submissions of the same event in the resource section when the CfP form was opened via an access code link.
 - :bug:`orga:submission` Deleting a session that had answers to reviewer questions attached to its reviews no longer crashes with a database error.
 - :bug:`schedule` Single session times on the public talk page are now correctly converted into the visitor's local timezone again, instead of being shown unchanged in the event's timezone.
 - :bug:`orga:schedule` Breaks copied to other rooms via the schedule editor are now correctly displayed as breaks immediately, instead of briefly appearing as regular sessions until the page is reloaded.
@@ -258,13 +258,13 @@ For already released changes, head over here:
 - :release:`2026.1.0 <2026-04-17>` See the `release blog post <https://pretalx.com/p/news/releasing-pretalx-2026-1-0/>`_.
 - :bug:`orga:submission` Submitting the new proposal form with invalid input to required custom fields no longer crashes with an internal server error, and correctly re-renders the form instead.
 - :bug:`cfp` CfP submissions with resource uploads no longer return a 500 error when the uploaded temp file vanishes between request parsing and storage; the user now sees a "please try again" message and can re-upload.
-- :security:`orga:email` Fix an email injection vulnerability that allowed unauthenticated attackers to send phishing emails by embedding HTML or markdown in user-controlled placeholder values (e.g. speaker name, proposal title). Mail bodies are now rendered via a trust-aware two-pass formatter that escapes user content and fences it off from the autolinker. The co-speaker invitation form now always uses the built-in invite template.
+- :security:`orga:email,medium` Fix an email injection vulnerability that allowed unauthenticated attackers to send phishing emails by embedding HTML or markdown in user-controlled placeholder values (e.g. speaker name, proposal title). Mail bodies are now rendered via a trust-aware two-pass formatter that escapes user content and fences it off from the autolinker. The co-speaker invitation form now always uses the built-in invite template.
 - :announcement:`dev` Mail placeholders now declare their trust level explicitly (``TrustedPlain…``, ``TrustedMarkdown…``, ``UntrustedPlain…``, ``UntrustedMarkdown…``). The legacy ``SimpleFunctionalMailTextPlaceholder`` and ``MarkdownMailTextPlaceholder`` names remain as aliases for the trusted variants; plugins emitting user-supplied content should migrate to the matching ``Untrusted…`` class.
 - :bug:`api` Speaker email addresses can no longer be changed via the API; the ``email`` field on the speaker endpoint is now read-only.
 - :bug:`api` The file upload API endpoint now requires the token to have write access to at least one endpoint, matching its only legitimate use.
 - :bug:`-` The external redirect confirmation page now escapes HTML in the target hostname instead of rendering it as markup. Thanks go to Elad Meged from Novee Security for finding and reporting the problem.
 - :bug:`api` API tokens can no longer be created without any endpoint permissions.
-- :security:`orga` Fixed a vulnerability in the organiser search: a speaker could put harmful code in their name or a session title that would run in an organiser's browser when the organiser searched for that speaker or session. Thanks go to Elad Meged from Novee Security for finding and reporting this issue.
+- :security:`orga,high` Fixed a vulnerability in the organiser search: a speaker could put harmful code in their name or a session title that would run in an organiser's browser when the organiser searched for that speaker or session. Thanks go to Elad Meged from Novee Security for finding and reporting this issue.
 - :bug:`cfp` When the content locale field was hidden or the event had only one content locale, new submissions would incorrectly get the default language instead of the event's content locale.
 - :bug:`orga` Sortable list pages (tracks, rooms, questions, session types, access codes) are no longer paginated, fixing broken drag-and-drop reordering when more than 50 items are present.
 - :feature:`orga:email,2177` Sending emails to many recipients (composing and bulk outbox send) now runs in the background, preventing gateway timeouts. Composing and bulk sending show a progress page.
@@ -519,7 +519,7 @@ For already released changes, head over here:
 - :bug:`orga` The plugin list was always shown as empty, even when there were plugins installed.
 - :feature:`orga` Administrators can now also deactivate user accounts, which will log out that user and won't allow them to log in again.
 - :release:`2024.2.0 <2024-08-06>` See the `release blog post <https://pretalx.com/p/news/releasing-pretalx-2024-2-0/>`_.
-- :security:`orga` The markdown preview posed a security vulnerability by allowing speakers and organisers to include unsafe JavaScript. This JavaScript would only be executed when accessing the preview, i.e. when a speaker or organiser opened to proposal page (not attendees or the public). Thanks to Jorian Woltjer for reporting this issue.
+- :security:`orga,high` The markdown preview posed a security vulnerability by allowing speakers and organisers to include unsafe JavaScript. This JavaScript would only be executed when accessing the preview, i.e. when a speaker or organiser opened to proposal page (not attendees or the public). Thanks to Jorian Woltjer for reporting this issue.
 - :feature:`api` The submission API now has a filter for the ``is_featured`` field.
 - :feature:`cfp,1761` In the CfP submission multi-step form, the tab title now reflects the proposal title, to make it easier to work on multiple proposal submissions at the same time.
 - :bug:`orga:speaker,1768` When filtering the speaker list by only accepted/confirmed speakers, the listed proposal count would be incorrect (inflated).
@@ -941,7 +941,7 @@ For already released changes, head over here:
 - :bug:`orga` Some custom domains could not be set via the frontend.
 - :feature:`schedule` Organisers can now also see unconfirmed talks in their preview of the public schedule page. The unconfirmed talks are clearly marked to avoid confusion.
 - :release:`1.0.2 <2019-06-07>` Security release. See the `incident report <https://pretalx.com/p/news/incident-report-data-leak-in-pretalx-10/>`_ for details.
-- :security:`orga:email` Organisers were able to see all emails sent to a user in their events, instead of only emails sent for the currently active event. This is a data leak. You can find more information `on our blog <https://pretalx.com/p/news/incident-report-data-leak-in-pretalx-10/>`_.
+- :security:`orga:email,high` Organisers were able to see all emails sent to a user in their events, instead of only emails sent for the currently active event. This is a data leak. You can find more information `on our blog <https://pretalx.com/p/news/incident-report-data-leak-in-pretalx-10/>`_.
 - :feature:`admin` We now add a hash to all uploaded file names to avoid collisions.
 - :release:`1.0.1 <2019-06-03>` Security release. See the `incident report <https://pretalx.com/p/news/incident-report-data-leak-in-pretalx-10/>`_ for details.
 - :bug:`cfp,719` In the submission process, file upload questions would not be saved correctly.
@@ -990,7 +990,7 @@ For already released changes, head over here:
 - :bug:`orga:schedule` Changing the order of rooms made the schedule break.
 - :feature:`orga:review,433` Organisers can now view all reviews, except for their own submissions.
 - :feature:`orga,589` Before setting a new custom domain for an event, pretalx now checks if the domain has any DNS records.
-- :security:`cfp` A dependency of ours introduced an XSS vulnerability, which organisers could use to execute JavaScript during the CfP workflow of speakers via question texts. We have added a fix against this behaviour, and submitted a report including a patch to the upstream library. To prevent issues like this one in the future, we have moved all remaining JavaScript sources to files, and set the according CSP header, so that execution of inline JavaScript will be disabled.
+- :security:`cfp,high` A dependency of ours introduced an XSS vulnerability, which organisers could use to execute JavaScript during the CfP workflow of speakers via question texts. We have added a fix against this behaviour, and submitted a report including a patch to the upstream library. To prevent issues like this one in the future, we have moved all remaining JavaScript sources to files, and set the according CSP header, so that execution of inline JavaScript will be disabled.
 - :feature:`cfp,364` Speakers can now invite a co-speaker while in the submission process.
 - :feature:`schedule,62` Exporters can now opt in to show a QR code to their location. The XML and iCal exporters show a QR code linking their location by default.
 - :feature:`orga:schedule,477` If you only noticed after releasing your schedule that you wanted to changes something in your speaker notifications, you can now generate those emails again from the schedule editor actions menu.
