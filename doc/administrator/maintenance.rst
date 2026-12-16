@@ -83,8 +83,7 @@ pretalx uses the following versioning scheme:
 pretalx provides an update check that is turned on by default, and that will
 send you an email when a new update becomes available. The update check
 sends metadata about your instance to the pretalx developers (e.g. your Python
-version or the database engine you use). We use this information to decide
-which versions to support and which features and bug fixes to prioritise.
+version or the database engine you use).
 The data sent does not include any personal data, and we highly recommend that
 you do not turn it off, as skipping updates may introduce security issues.
 

@@ -22,8 +22,7 @@ class UpdateSettingsForm(GlobalSettingsForm):
             "During the update check, pretalx will report a random (but stable) installation ID, "
             "the current version of pretalx and of your installed plugins, your Python version "
             "and database engine, and the number of events in your installation to servers "
-            "operated by the pretalx developers. We use this information to decide which "
-            "versions to support and which features and bug fixes to prioritise."
+            "operated by the pretalx developers."
         ),
     )
     update_check_email = forms.EmailField(

@@ -23,8 +23,6 @@ See our :doc:`release-cycle` documentation for more details.
 Releases are published on `GitHub <https://github.com/pretalx/pretalx/releases>`_ and `PyPI <https://pypi.org/project/pretalx/>`_,
 and pretalx can notify the server administrators via email when a pretalx instance is out of date.
 
-If you require support for previous releases, please contact support@pretalx.com.
-
 Reporting vulnerabilities
 -------------------------
 
