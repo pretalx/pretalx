@@ -151,13 +151,10 @@ class Room(OrderedModel, PretalxModel):
         return uuid.uuid5(GlobalSettings().get_instance_identifier(), f"room:{self.pk}")
 
     @property
-    def slug(self) -> str:
-        """The slug makes tracks more readable in URLs.
-
-        It consists of the ID, followed by a slugified (and, in lookups,
-        optional) form of the track name.
-        """
-        return f"{self.id}-{slugify(self.name)}"
+    def frab_slug(self) -> str:
+        if name := slugify(self.name):
+            return f"{self.id}-{name}"
+        return str(self.id)
 
     @cached_property
     def full_availability(self):

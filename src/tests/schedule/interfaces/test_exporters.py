@@ -2,13 +2,17 @@
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 import datetime as dt
 import json
+from pathlib import Path
 
 import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.db.models import Q
 from django.urls import ResolverMatch
 from django_scopes import scope
+from jsonschema import validate
+from lxml import etree
 
+from pretalx.schedule.domain.release import freeze_schedule
 from pretalx.schedule.interfaces.exporters import (
     FavedICalExporter,
     FrabJsonExporter,
@@ -32,6 +36,8 @@ from tests.factories import (
 )
 
 pytestmark = [pytest.mark.unit, pytest.mark.django_db]
+
+FIXTURES_DIR = Path(__file__).parent.parent.parent / "fixtures"
 
 
 def _days_with_talks(data):
@@ -210,7 +216,7 @@ def test_frab_xml_exporter_get_data(event, talk_slot):
 
     assert result.startswith("<?xml")
     assert "<schedule>" in result
-    assert f"<acronym>{event.slug}</acronym>" in result
+    assert f"<acronym>{event.slug.replace('-', '')}</acronym>" in result
     assert '<generator name="pretalx" system="testserver"' in result
 
 
@@ -238,7 +244,7 @@ def test_frab_json_exporter_get_data(event, talk_slot):
     assert result["generator"]["name"] == "pretalx"
     assert result["generator"]["url"] == "http://testserver"
     conference = result["schedule"]["conference"]
-    assert conference["acronym"] == event.slug
+    assert conference["acronym"] == event.slug.replace("-", "")
     assert conference["title"] == str(event.name)
     assert conference["start"] == event.date_from.strftime("%Y-%m-%d")
     assert conference["end"] == event.date_to.strftime("%Y-%m-%d")
@@ -401,3 +407,45 @@ def test_frab_json_exporter_strips_control_characters(event, talk_slot):
     assert "Room" in rooms
     assert rooms["Room"][0]["title"] == "Talk[31mtitle"
     assert rooms["Room"][0]["track"] == "Track"
+
+
+def test_frab_exporters_match_schemas(make_image):
+    event = EventFactory(slug="Test.con-x")
+    with scope(event=event):
+        track = TrackFactory(event=event, name="90 Front Line")
+        TrackFactory(event=event, name="日本語", pk=91)
+        room = RoomFactory(event=event, name="日本語", pk=92)
+        start = event.datetime_from + dt.timedelta(hours=10)
+        TalkSlotFactory(
+            submission=SubmissionFactory(
+                event=event,
+                track=track,
+                image=make_image(),
+                state=SubmissionStates.CONFIRMED,
+            ),
+            room=room,
+            is_visible=True,
+            start=start,
+            end=start + dt.timedelta(hours=1),
+        )
+        TalkSlotFactory(
+            submission=SubmissionFactory(event=event, state=SubmissionStates.CONFIRMED),
+            room=room,
+            is_visible=True,
+            start=start + dt.timedelta(hours=2),
+            end=start + dt.timedelta(hours=3),
+        )
+        schedule, _ = freeze_schedule(event.wip_schedule, "v1", notify_speakers=False)
+    xml_schema = etree.XMLSchema(etree.parse(FIXTURES_DIR / "schedule.xsd"))
+    json_schema = json.loads((FIXTURES_DIR / "schedule.json").read_text())
+
+    with scope(event=event):
+        xml_result = FrabXmlExporter(schedule).get_data()
+        json_result = json.loads(FrabJsonExporter(schedule).get_data())
+
+    root = etree.fromstring(xml_result.encode())
+    assert xml_schema.validate(root), xml_schema.error_log
+    assert root.find("conference/acronym").text == "testconx"
+    assert root.find("day/room/event/logo").text.startswith("http://testserver/")
+    validate(instance=json_result, schema=json_schema)
+    assert json_result["schedule"]["conference"]["acronym"] == "testconx"

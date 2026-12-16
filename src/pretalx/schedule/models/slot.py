@@ -236,9 +236,10 @@ class TalkSlot(PretalxModel):
         title = unicodedata.normalize("NFD", title).encode("ASCII", "ignore").decode()
         title = re.sub(FRAB_SLUG_REGEX, "", title)
         title = title.strip("-")
+        event_slug = self.event.frab_slug
         if title:
-            return f"{self.event.slug}-{self.submission.pk}{self.id_suffix}-{title}"
-        return f"{self.event.slug}-{self.submission.pk}{self.id_suffix}"
+            return f"{event_slug}-{self.submission.pk}{self.id_suffix}-{title}"
+        return f"{event_slug}-{self.submission.pk}{self.id_suffix}"
 
     @cached_property
     def uuid(self):

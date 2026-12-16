@@ -203,7 +203,7 @@ class FrabJsonExporter(ScheduleData):
             "version": schedule.version,
             "base_url": self.metadata["base_url"],
             "conference": {
-                "acronym": self.event.slug,
+                "acronym": self.event.frab_slug,
                 "title": str(self.event.name),
                 "start": self.event.date_from.strftime("%Y-%m-%d"),
                 "end": self.event.date_to.strftime("%Y-%m-%d"),
@@ -214,7 +214,7 @@ class FrabJsonExporter(ScheduleData):
                 "rooms": [
                     {
                         "name": str(room.name),
-                        "slug": room.slug,
+                        "slug": room.frab_slug,
                         "guid": room.uuid,
                         "description": str(room.description) or None,
                         "capacity": room.capacity,

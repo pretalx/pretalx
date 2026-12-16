@@ -67,10 +67,15 @@ def test_room_uuid():
     assert unsaved.uuid == ""
 
 
-def test_room_slug():
-    room = RoomFactory(name="Main Hall")
+@pytest.mark.parametrize(
+    ("name", "suffix"),
+    (("Main Hall", "-main-hall"), ("日本語", "")),
+    ids=["ascii", "bare_id_without_ascii"],
+)
+def test_room_frab_slug(name, suffix):
+    room = RoomFactory(name=name)
 
-    assert room.slug == f"{room.id}-main-hall"
+    assert room.frab_slug == f"{room.id}{suffix}"
 
 
 def test_room_full_availability(event):
