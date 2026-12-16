@@ -9,11 +9,26 @@
 Security
 ========
 
-If you discover a vulnerability in pretalx, please report it to us so we can address it promptly.
+We publish resolved security issues in the pretalx :doc:`changelog </changelog>`.
+If a release contains security fixes, these are prominently shown at the top of the page.
+
+Version support
+---------------
+
+We recommend keeping your pretalx installation up to date to ensure you receive security patches.
+Security support is provided for the **current stable release** only.
+Due to limited development bandwidth, we cannot provide security patches for older releases.
+See our :doc:`release-cycle` documentation for more details.
+
+Releases are published on `GitHub <https://github.com/pretalx/pretalx/releases>`_ and `PyPI <https://pypi.org/project/pretalx/>`_,
+and pretalx can notify the server administrators via email when a pretalx instance is out of date.
+
+If you require support for previous releases, please contact support@pretalx.com.
 
 Reporting vulnerabilities
 -------------------------
 
+If you discover a vulnerability in pretalx, please report it to us so we can address it promptly.
 Please report security vulnerabilities to security@pretalx.com.
 We will respond in a timely manner and work with you to understand and address the issue.
 
@@ -31,25 +46,21 @@ If you find and report a vulnerability, please:
 - Do not access or modify data belonging to others
 - Do not degrade the availability of our services
 
-Version support
----------------
+CVEs, attribution and bug bounties
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Security support is provided for the **current stable release** only.
-Due to limited development bandwidth, we cannot provide security patches for older releases.
+With the rise of CVE hunting and AI-driven “security research”, we have settled on the following policy:
 
-If you require support for previous releases, please contact support@pretalx.com.
+**We request a CVE and publish a GitHub advisory for serious vulnerabilities.**
 
-We recommend keeping your pretalx installation up to date to ensure you receive security patches.
-See our :doc:`release-cycle` documentation for more details.
+For example, we would publish an advisory with a CVE if a vulnerability includes any of the following:
 
-Announcements
--------------
+- Server-side remote code execution, privilege escalation or sandbox escapes
+- Unauthenticated access to non-public data, or data from a separate organiser or event
+- Cross-site scripting and other exploits leading to a reproducible or plausible account takeover
 
-Security issues are announced on `our blog <https://pretalx.com/p/news>`_ along with regular release announcements.
-Releases are also published on `GitHub <https://github.com/pretalx/pretalx/releases>`_ and `PyPI <https://pypi.org/project/pretalx/>`_.
-
-Acknowledgements
-----------------
+For issues that are less severe, we usually do not request a CVE.
+However, all security issues are published in our :doc:`changelog </changelog>` and clearly marked as such.
 
 As a small open source project, we are unable to offer financial rewards for vulnerability reports.
-However, we gratefully acknowledge all confirmed issues in our blog posts and release notes.
+However, we gratefully acknowledge the reporters of confirmed issues in our blog posts and release notes.
