@@ -1,10 +1,17 @@
 # SPDX-FileCopyrightText: 2026-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 import pytest
+from django import forms
 from django.forms.models import BaseModelFormSet, inlineformset_factory
+from django.test import RequestFactory
 from django_scopes import scope
 
-from pretalx.common.forms import I18nEventFormSet, I18nFormSet, save_related_formset
+from pretalx.common.forms import (
+    I18nEventFormSet,
+    I18nFormSet,
+    form_instance_from_json,
+    save_related_formset,
+)
 from pretalx.submission.interfaces.forms import AnswerOptionForm, ResourceForm
 from pretalx.submission.models import AnswerOption, Question, Resource, Submission
 from pretalx.submission.models.question import QuestionVariant
@@ -151,3 +158,38 @@ def test_save_related_formset_saves_only_filled_new_forms():
         assert [(r.description, r.link) for r in submission.resources.all()] == [
             ("Filled", "https://example.com/filled")
         ]
+
+
+class NameForm(forms.Form):
+    name = forms.CharField()
+
+    def __init__(self, *args, prefix_name, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.prefix_name = prefix_name
+
+
+def _json_request(body):
+    return RequestFactory().post("/", data=body, content_type="application/json")
+
+
+def test_form_instance_from_json_binds_object():
+    form = form_instance_from_json(
+        NameForm, _json_request(b'{"name": "Jane"}'), prefix_name="Dr."
+    )
+
+    assert form.is_valid()
+    assert form.cleaned_data == {"name": "Jane"}
+    assert form.prefix_name == "Dr."
+
+
+@pytest.mark.parametrize(
+    "body",
+    (b"", b"not json", b"\xff", b"[" * 200000, b"[]", b'"x"'),
+    ids=("empty", "invalid", "utf8", "nested", "list", "string"),
+)
+def test_form_instance_from_json_leaves_form_unbound_on_bad_body(body):
+    form = form_instance_from_json(NameForm, _json_request(body), prefix_name="Dr.")
+
+    assert not form.is_bound
+    assert not form.is_valid()
+    assert form.errors == {}

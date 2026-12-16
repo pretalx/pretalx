@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2017-present Tobias Kunze
 # SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 
+import json
+
 import i18nfield.forms
 
 
@@ -43,3 +45,13 @@ def save_related_formset(formset, *, parent, fk_field):
             continue
         setattr(form.instance, fk_field, parent)
         form.save()
+
+
+def form_instance_from_json(form_class, request, **kwargs):
+    try:
+        data = json.loads(request.body)
+    except (ValueError, RecursionError):
+        data = None
+    if not isinstance(data, dict):
+        data = None
+    return form_class(data=data, **kwargs)

@@ -4,8 +4,6 @@
 # This file contains Apache-2.0 licensed contributions copyrighted by the following contributors:
 # SPDX-FileContributor: luto
 
-import datetime as dt
-import json
 
 from csp.decorators import csp_update
 from django.conf import settings
@@ -26,6 +24,7 @@ from django_context_decorator import context
 from i18nfield.strings import LazyI18nString
 from i18nfield.utils import I18nJSONEncoder
 
+from pretalx.common.forms import form_instance_from_json
 from pretalx.common.language import get_current_language_information
 from pretalx.common.text.phrases import phrases
 from pretalx.common.ui import Button, back_button
@@ -66,6 +65,7 @@ from pretalx.schedule.interfaces.forms import (
     QuickScheduleForm,
     RoomForm,
     ScheduleReleaseForm,
+    SlotEditorForm,
 )
 from pretalx.schedule.interfaces.widget import build_widget_data
 from pretalx.schedule.models import Room
@@ -277,6 +277,11 @@ def serialize_slot(slot, warnings=None):
     return base_data
 
 
+def invalid_slot_response(form):
+    error = "Room unavailable." if "room" in form.errors else "Invalid data."
+    return JsonResponse({"error": error}, status=400)
+
+
 class TalkList(EventPermissionRequired, View):
     permission_required = "schedule.release_schedule"
 
@@ -309,28 +314,20 @@ class TalkList(EventPermissionRequired, View):
         return JsonResponse(result, encoder=I18nJSONEncoder)
 
     def post(self, request, event):
-        data = json.loads(request.body.decode())
-        start = (
-            dt.datetime.fromisoformat(data.get("start"))
-            if data.get("start")
-            else request.event.datetime_from
-        )
-        end = dt.datetime.fromisoformat(data["end"]) if data.get("end") else None
-        duration = int(data["duration"]) if data.get("duration") else None
-        room = data.get("room")
-        room = room.get("id") if isinstance(room, dict) else room
-        if room:
-            room = request.event.rooms.visible().filter(pk=room).first()
-        if not room:
+        form = form_instance_from_json(SlotEditorForm, request, event=request.event)
+        if not form.is_valid():
+            return invalid_slot_response(form)
+        data = form.cleaned_data
+        if not data["room"]:
             return JsonResponse({"error": "Room unavailable."}, status=400)
         slot = create_slot(
             schedule=request.event.wip_schedule,
-            room=room,
-            slot_type=data.get("slot_type", "break"),
-            start=start,
-            end=end,
-            duration=duration,
-            description=LazyI18nString(data.get("title")),
+            room=data["room"],
+            slot_type=form.data.get("slot_type", "break"),
+            start=data["start"] or request.event.datetime_from,
+            end=data["end"],
+            duration=data["duration"],
+            description=LazyI18nString(data["title"]),
         )
         task_update_unreleased_schedule_changes.apply_async(
             kwargs={"event": request.event.slug}
@@ -384,21 +381,26 @@ class TalkUpdate(PermissionRequired, View):
 
     def patch(self, request, event, pk):
         talk = self.get_object()
-        data = json.loads(request.body.decode())
-        if data.get("start"):
-            pk = data.get("room") or getattr(talk.room, "pk", None)
-            room = request.event.rooms.visible().filter(pk=pk).first()
+        form = form_instance_from_json(SlotEditorForm, request, event=request.event)
+        if not form.is_valid():
+            return invalid_slot_response(form)
+        data = form.cleaned_data
+        if data["start"]:
+            room = (
+                data["room"]
+                or request.event.rooms.visible().filter(pk=talk.room_id).first()
+            )
             if not room:
                 return JsonResponse({"error": "Room unavailable."}, status=400)
             move_slot(
                 talk,
-                dt.datetime.fromisoformat(data["start"]),
+                data["start"],
                 room=room,
-                end=dt.datetime.fromisoformat(data["end"]) if data.get("end") else None,
-                duration=int(data["duration"]) if data.get("duration") else None,
+                end=data["end"],
+                duration=data["duration"],
             )
             if not talk.submission:
-                new_description = LazyI18nString(data.get("title", ""))
+                new_description = LazyI18nString(data["title"] or "")
                 if str(new_description):
                     talk.description = new_description
                     talk.save(update_fields=["description", "updated"])
