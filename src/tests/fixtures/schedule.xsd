@@ -129,7 +129,7 @@ Clients consuming this format include
       <xs:element type="duration" name="duration"/>
       <xs:element type="xs:string" name="abstract"/>
       <!-- only expose slug if is not generated 1:1 via title slugify, otherwise we will generate it ourselves -->
-      <xs:element type="voc-slug-new" name="slug" minOccurs="0"/>
+      <xs:element type="slug" name="slug" minOccurs="0"/>
       <xs:element type="xs:string" name="track"/>
       <!-- logo is the path or URL to an image, we use httpURI as type here as apps prefer full URLs now -->
       <xs:element type="emptyOrURI" name="logo" minOccurs="0" />
@@ -193,22 +193,10 @@ Clients consuming this format include
     </xs:restriction>
   </xs:simpleType>
 
-  <xs:simpleType name="voc-slug">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="[a-z0-9_]{4,}-[0-9]{1,6}-[a-z0-9\-_]{4,}"/>
-    </xs:restriction>
-  </xs:simpleType>
-
-  <xs:simpleType name="voc-slug-new">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="[a-z0-9_]{4,}-[a-z0-9\-_]{4,}"/>
-    </xs:restriction>
-  </xs:simpleType>
-
   <xs:simpleType name="slug">
     <xs:restriction base="xs:string">
-      <!-- lowercase letters, numbers and hyphens, must start with a letter and be at least two characters long -->
-      <xs:pattern value="[a-z][a-z0-9-]+"/>
+      <!-- lowercase letters, digits, hyphens and underscores, must not start or end with a hyphen or underscore, at least two characters long (see docs/adr/0008-slugs.md) -->
+      <xs:pattern value="[a-z0-9][a-z0-9_\-]*[a-z0-9]"/>
     </xs:restriction>
   </xs:simpleType>
 
