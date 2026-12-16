@@ -486,6 +486,10 @@ class Event(PretalxModel):
                 }
             )
 
+    @property
+    def frab_slug(self) -> str:
+        return self.slug.lower().replace(".", "").replace("-", "")
+
     @cached_property
     def is_multilingual(self) -> bool:
         return len(self.content_locales) > 1

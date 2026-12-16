@@ -5,7 +5,7 @@
     <version>{{ schedule.version|xmlescape }}</version>
     <conference>
         <title>{{ event.name|xmlescape }}</title>
-        <acronym>{{ event.slug }}</acronym>
+        <acronym>{{ event.frab_slug }}</acronym>
         <start>{{ event.date_from|date:"c" }}</start>
         <end>{{ event.date_to|date:"c" }}</end>
         <days>{{ event.duration }}</days>
@@ -15,7 +15,7 @@
         <time_zone_name>{{ event.timezone }}</time_zone_name>
         {% if event.color %}<color>{{ event.color }}</color>{% endif %}
         {% for track in tracks %}
-        <track name="{{ track.name|xmlescape }}" slug="{{ track.slug }}" {% if track.color %} color="{{ track.color.lower }}"{% endif %} />
+        <track name="{{ track.name|xmlescape }}" slug="track-{{ track.slug }}" {% if track.color %} color="{{ track.color.lower }}"{% endif %} />
         {% endfor %}
     </conference>
     {% for day in data %}<day index='{{ day.index }}' date='{{ day.start.date|date:"c" }}' start='{{ day.start|date:"c" }}' end='{{ day.end|date:"c" }}'>
@@ -31,7 +31,7 @@
                 <abstract>{{ talk.submission.abstract|xmlescape }}</abstract>
                 <slug>{{ talk.frab_slug }}</slug>
                 <track>{% if talk.submission.track %}{{ talk.submission.track.name|xmlescape }}{% endif %}</track>
-                {% if talk.submission.urls.image %}<logo>{{ talk.submission.urls.image }}</logo>{% endif %}
+                {% if talk.submission.image %}<logo>{{ talk.submission.urls.image.full }}</logo>{% endif %}
                 <persons>
                     {% for person in talk.submission.speakers.all %}<person id='{{ person.id }}'>{{ person.get_display_name|xmlescape }}</person>{% endfor %}
                 </persons>

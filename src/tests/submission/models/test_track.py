@@ -8,12 +8,17 @@ from tests.factories import EventFactory, SubmitterAccessCodeFactory, TrackFacto
 pytestmark = [pytest.mark.unit, pytest.mark.django_db]
 
 
-def test_track_properties():
-    track = TrackFactory(name="Web Security")
+@pytest.mark.parametrize(
+    ("name", "suffix"),
+    (("Web Security", "-web-security"), ("日本語", "")),
+    ids=["ascii", "bare_id_without_ascii"],
+)
+def test_track_properties(name, suffix):
+    track = TrackFactory(name=name)
 
-    assert str(track) == "Web Security"
+    assert str(track) == name
     assert track.log_parent == track.event
-    assert track.slug == f"{track.id}-web-security"
+    assert track.slug == f"{track.id}{suffix}"
 
 
 def test_track_ordering_by_position():

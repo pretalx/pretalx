@@ -97,12 +97,10 @@ class Track(OrderedModel, PretalxModel):
 
     @property
     def slug(self) -> str:
-        """The slug makes tracks more readable in URLs.
-
-        It consists of the ID, followed by a slugified (and, in lookups,
-        optional) form of the track name.
-        """
-        return f"{self.id}-{slugify(self.name)}"
+        # For nicer URLs. Only the ID is used for lookups
+        if name := slugify(self.name):
+            return f"{self.id}-{name}"
+        return str(self.id)
 
     def clean(self):
         super().clean()

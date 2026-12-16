@@ -128,15 +128,25 @@ def test_talkslot_id_suffix_numbers_multiple_slots_when_enabled():
 
 
 @pytest.mark.parametrize(
-    ("title", "suffix"),
-    (("my talk", "-my-talk"), ("Über Café", "-uber-cafe"), ("日本語", "")),
-    ids=["basic", "normalizes_unicode", "empty_after_normalization"],
+    ("event_slug", "title", "prefix", "suffix"),
+    (
+        ("myevent", "my talk", "myevent", "-my-talk"),
+        ("myevent", "Über Café", "myevent", "-uber-cafe"),
+        ("myevent", "日本語", "myevent", ""),
+        ("My.Ev-ent", "Talk", "myevent", "-talk"),
+    ),
+    ids=[
+        "basic",
+        "normalizes_unicode",
+        "empty_after_normalization",
+        "normalizes_event_slug",
+    ],
 )
-def test_talkslot_frab_slug(title, suffix):
-    submission = SubmissionFactory(title=title)
+def test_talkslot_frab_slug(event_slug, title, prefix, suffix):
+    submission = SubmissionFactory(event=EventFactory(slug=event_slug), title=title)
     slot = TalkSlotFactory(submission=submission)
 
-    assert slot.frab_slug == f"{slot.event.slug}-{submission.pk}{suffix}"
+    assert slot.frab_slug == f"{prefix}-{submission.pk}{suffix}"
 
 
 def test_talkslot_uuid_is_stable_uuid5():
