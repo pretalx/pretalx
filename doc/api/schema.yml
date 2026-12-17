@@ -5022,8 +5022,8 @@ paths:
       operationId: File upload
       description: 'Upload a file (image, PDF or office document) for temporary storage.
         Allowed file types match the web interface: images (PNG, JPEG, GIF, WebP),
-        PDF, office documents (DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS, ODP, RTF,
-        TXT, CSV), and ZIP archives.'
+        PDF, office documents (DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS, ODP, KEY,
+        RTF, TXT, CSV), and ZIP archives.'
       tags:
       - file-uploads
       requestBody:
@@ -5126,6 +5126,7 @@ components:
       - application/vnd.ms-powerpoint
       - application/vnd.openxmlformats-officedocument.presentationml.presentation
       - application/vnd.oasis.opendocument.presentation
+      - application/vnd.apple.keynote
       - text/csv
       - application/vnd.ms-excel
       - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
@@ -5151,6 +5152,7 @@ components:
         * `application/vnd.ms-powerpoint` - application/vnd.ms-powerpoint
         * `application/vnd.openxmlformats-officedocument.presentationml.presentation` - application/vnd.openxmlformats-officedocument.presentationml.presentation
         * `application/vnd.oasis.opendocument.presentation` - application/vnd.oasis.opendocument.presentation
+        * `application/vnd.apple.keynote` - application/vnd.apple.keynote
         * `text/csv` - text/csv
         * `application/vnd.ms-excel` - application/vnd.ms-excel
         * `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet

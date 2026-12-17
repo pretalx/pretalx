@@ -366,8 +366,8 @@ def test_build_question_field_file_restriction():
             (
                 "This filetype (.bmp) is not allowed, it has to be one of the "
                 "following: .png, .jpg, .jpeg, .gif, .webp, .pdf, .txt, .rtf, "
-                ".doc, .docx, .odt, .ppt, .pptx, .odp, .csv, .xls, .xlsx, .ods, "
-                ".zip"
+                ".doc, .docx, .odt, .ppt, .pptx, .odp, .key, .csv, .xls, .xlsx, "
+                ".ods, .zip"
             ),
         ),
     ),

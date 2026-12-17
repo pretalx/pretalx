@@ -348,8 +348,8 @@ def test_info_step_keeps_held_resource_when_replacement_rejected():
             (
                 "This filetype (.exe) is not allowed, it has to be one of "
                 "the following: .png, .jpg, .jpeg, .gif, .webp, .pdf, .txt, "
-                ".rtf, .doc, .docx, .odt, .ppt, .pptx, .odp, .csv, .xls, .xlsx, "
-                ".ods, .zip"
+                ".rtf, .doc, .docx, .odt, .ppt, .pptx, .odp, .key, .csv, .xls, "
+                ".xlsx, .ods, .zip"
             )
         ]
     }

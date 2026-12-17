@@ -33,6 +33,7 @@ IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"]
                 "application/vnd.ms-powerpoint",
                 "application/vnd.openxmlformats-officedocument.presentationml.presentation",
                 "application/vnd.oasis.opendocument.presentation",
+                "application/vnd.apple.keynote",
             ],
         ),
         (["image/*", "application/pdf"], [*IMAGE_TYPES, "application/pdf"]),

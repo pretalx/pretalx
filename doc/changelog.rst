@@ -9,6 +9,7 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
+- :feature:`cfp` Keynote presentations (``.key``) are now an allowed file format for session resources and custom file fields.
 - :security:`orga,medium` Custom fields limited to specific teams are now hidden from organisers and reviewers outside those teams on the session, speaker and review pages and in the reviews API, where they were previously readable and writable. Thanks go to Shunyu Yao for reporting the issue.
 - :bug:`cfp` Signed-in users who submit a proposal or save a draft no longer break the forms they have open in other tabs.
 - :bug:`api` The API no longer lets you move objects between parents through relation fields: the ``reviews`` field of proposals and the ``invites`` field of teams are now read-only, answers only accept options of their own question, and reviews only accept scores from score categories that apply to the reviewed proposal.

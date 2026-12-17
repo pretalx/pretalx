@@ -40,7 +40,7 @@ class UploadView(APIView):
         description="Upload a file (image, PDF or office document) for temporary "
         "storage. Allowed file types match the web interface: images (PNG, JPEG, "
         "GIF, WebP), PDF, office documents (DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, "
-        "ODS, ODP, RTF, TXT, CSV), and ZIP archives.",
+        "ODS, ODP, KEY, RTF, TXT, CSV), and ZIP archives.",
         request={
             "multipart/form-data": {
                 "type": "object",

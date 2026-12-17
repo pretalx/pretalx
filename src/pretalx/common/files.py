@@ -27,6 +27,7 @@ FILE_TYPE_GROUPS = {
             ".pptx"
         ],
         "application/vnd.oasis.opendocument.presentation": [".odp"],
+        "application/vnd.apple.keynote": [".key"],
     },
     "spreadsheet/*": {
         "text/csv": [".csv"],
