@@ -89,7 +89,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
                 <hr>
                 {% for answer in long_answers %}
                     <section class="answers">
-                        <h3 class="question">{{ answer.question.question }}</h3>
+                        <h3 class="question">{{ answer.question.ui_label }}</h3>
                         <div class="answer">
                             {% include "common/question_answer.html" with answer=answer %}
                         </div>

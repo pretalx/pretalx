@@ -124,7 +124,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
             {% endif %}
             {% for answer in filtered_reviewer_answers %}
                 {% #form_row value_class="mt-2" %}
-                {% #slot label %}{{ answer.question.question }}{% /slot %}
+                {% #slot label %}{{ answer.question.ui_label }}{% /slot %}
                 {% #slot field %}
                 {% include "common/question_answer.html" with answer=answer %}
                 {% /slot %}

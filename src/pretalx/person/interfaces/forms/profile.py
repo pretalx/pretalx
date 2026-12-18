@@ -313,7 +313,7 @@ class SpeakerMergeForm(forms.Form):
                 continue
             self._add_item(
                 f"question_{question.pk}",
-                label=question.question,
+                label=question.ui_label,
                 kind="text",
                 merged_value=merged_answer.answer_string if merged_answer else "",
                 survivor_value=survivor_answer.answer_string if survivor_answer else "",

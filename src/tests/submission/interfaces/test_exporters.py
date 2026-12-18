@@ -38,7 +38,7 @@ def test_speaker_question_data_get_csv_data_lists_visible_active_speaker_answers
     speaker = SpeakerFactory(event=event, name="Alice")
     managed = SpeakerFactory(event=event, user=None, name="Managed Speaker")
     question = QuestionFactory(
-        event=event, target="speaker", question="Favourite colour?"
+        event=event, target="speaker", question="Favourite colour:"
     )
     AnswerFactory(question=question, speaker=speaker, submission=None, answer="Blue")
     AnswerFactory(question=question, speaker=managed, submission=None, answer="Red")
@@ -66,14 +66,14 @@ def test_speaker_question_data_get_csv_data_lists_visible_active_speaker_answers
             "code": speaker.code,
             "name": "Alice",
             "email": speaker.user.email,
-            "question": "Favourite colour?",
+            "question": "Favourite colour",
             "answer": "Blue",
         },
         {
             "code": managed.code,
             "name": "Managed Speaker",
             "email": "",
-            "question": "Favourite colour?",
+            "question": "Favourite colour",
             "answer": "Red",
         },
     ]
@@ -84,7 +84,7 @@ def test_submission_question_data_get_csv_data_lists_this_events_answers():
     event = EventFactory()
     submission = SubmissionFactory(event=event)
     question = QuestionFactory(
-        event=event, target="submission", question="Session level?"
+        event=event, target="submission", question="Session level:"
     )
     AnswerFactory(question=question, submission=submission, answer="Beginner")
     other_event = EventFactory()
@@ -103,7 +103,7 @@ def test_submission_question_data_get_csv_data_lists_this_events_answers():
         {
             "code": submission.code,
             "title": submission.title,
-            "question": "Session level?",
+            "question": "Session level",
             "answer": "Beginner",
         }
     ]

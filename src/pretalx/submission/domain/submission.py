@@ -677,7 +677,7 @@ def _answer_field(answer):
         value = answer.answer_string or "-"
     else:
         value = answer.answer or "-"
-    return str(answer.question.question), value
+    return answer.question.ui_label, value
 
 
 def _content_for_mail_placeholder(submission, *, speaker, locale):

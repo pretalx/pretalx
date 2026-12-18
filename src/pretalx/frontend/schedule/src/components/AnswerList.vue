@@ -8,15 +8,15 @@ SPDX-License-Identifier: Apache-2.0
 	.icon-group(v-if="iconAnswers.length > 0")
 		.icon-link(v-for="answer in iconAnswers", :key="answer.id")
 			a(:href="answer.answer", target="_blank", rel="noopener noreferrer")
-				img(v-if="answer.question.icon?.length && answer.question.icon !== '-' && remoteApiUrl", :src="`${remoteApiUrl}questions/${answer.question.id}/icon/`", :alt="getLocalizedString(answer.question.question)", width="16", height="16")
-				span(v-else) {{ getLocalizedString(answer.question.question) }}
+				img(v-if="answer.question.icon?.length && answer.question.icon !== '-' && remoteApiUrl", :src="`${remoteApiUrl}questions/${answer.question.id}/icon/`", :alt="getQuestionLabel(answer.question)", width="16", height="16")
+				span(v-else) {{ getQuestionLabel(answer.question) }}
 	.inline-answer(v-for="answer in shortAnswers", :key="answer.id")
 		template(v-if="answer.question.variant === 'url'")
 			strong.question
-				a(:href="answer.answer", target="_blank", rel="noopener noreferrer") {{ getLocalizedString(answer.question.question) }}
+				a(:href="answer.answer", target="_blank", rel="noopener noreferrer") {{ getQuestionLabel(answer.question) }}
 		template(v-else)
 			span.question
-				strong {{ getLocalizedString(answer.question.question) }}:
+				strong {{ getQuestionLabel(answer.question) }}:
 			span.answer(v-if="answer.question.variant === 'file'")
 				i.fa.fa-file-o
 				a(:href="answer.answer_file") {{ fileName(answer.answer_file) }}

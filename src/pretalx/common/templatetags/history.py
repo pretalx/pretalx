@@ -71,7 +71,7 @@ def change_row(context, field, change, log):
     new_value = change.get("new")
     field_obj = change.get("field")
     form_field = change.get("form_field")
-    label = question.question if question else change.get("label")
+    label = question.ui_label if question else change.get("label")
     if not label:
         label = field
     if not question:

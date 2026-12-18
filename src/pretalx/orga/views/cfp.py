@@ -281,7 +281,7 @@ class QuestionView(OrderActionMixin, OrgaCRUDView):
         if instance:
             return (
                 _("Custom field")
-                + f" {phrases.base.quotation_open}{instance.question}{phrases.base.quotation_close}"
+                + f" {phrases.base.quotation_open}{instance.ui_label}{phrases.base.quotation_close}"
             )
         if self.action == "create":
             return _("New custom field")
@@ -605,7 +605,7 @@ class CfPQuestionRemind(EventPermissionRequired, FormView):
                 # Question text is organiser-authored, so the assembled
                 # markdown bullet list is trusted content.
                 data["questions"] = mark_safe(  # noqa: S308
-                    "\n".join(f"- {question.question}" for question in missing)
+                    "\n".join(f"- {question.ui_label}" for question in missing)
                 )
                 mail = render_template_to_mail(
                     mail_template_by_role(
@@ -1045,7 +1045,7 @@ class CfPEditorMixin:
         for question in questions:
             data = {
                 "key": f"question_{question.pk}",
-                "label": str(question.question),
+                "label": question.ui_label,
                 "is_question": True,
                 "question_id": question.pk,
             }

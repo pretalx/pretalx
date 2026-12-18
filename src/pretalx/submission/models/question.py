@@ -347,8 +347,15 @@ class Question(GenerateCode, OrderedModel, PretalxModel):
         toggle = "{base}toggle/"
         download = "{base}download/"
 
+    @property
+    def ui_label(self):
+        # Organisers can end labels with a colon because they do not anticipate how
+        # that looks. We show the version without colon nearly everywhere except in the API
+        label = str(self.question)
+        return label.rstrip().rstrip(":\uff1a").rstrip() or label
+
     def __str__(self):
-        return str(self.question)
+        return self.ui_label
 
     def clean(self):
         super().clean()

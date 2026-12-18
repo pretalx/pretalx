@@ -52,7 +52,7 @@ UNANSWERED = "__unanswered__"
 class QuestionAnswerFilter(MultiChoiceFilter):
     def __init__(self, *, question, answer_field="submission_id", **kwargs):
         kwargs.setdefault("name", f"question_{question.pk}")
-        kwargs.setdefault("label", question.question)
+        kwargs.setdefault("label", question.ui_label)
         kwargs.setdefault("section", _("Custom fields"))
         super().__init__(**kwargs)
         self.question = question
@@ -141,7 +141,7 @@ class QuestionAnswerFilter(MultiChoiceFilter):
             FilterPill(
                 param=pill.param,
                 value=pill.value,
-                label=f"{self.question.question}: {pill.label}",
+                label=f"{self.question.ui_label}: {pill.label}",
             )
             for pill in super().get_pills(value)
         ]
@@ -149,7 +149,7 @@ class QuestionAnswerFilter(MultiChoiceFilter):
             FilterPill(
                 param=self.param,
                 value=str(entry),
-                label=f"{self.question.question}: {entry}",
+                label=f"{self.question.ui_label}: {entry}",
             )
             for entry in value
             if str(entry) not in known

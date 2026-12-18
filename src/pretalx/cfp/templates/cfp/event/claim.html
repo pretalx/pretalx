@@ -110,7 +110,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
                 </dd>
             {% endif %}
             {% for answer in claimed_answers %}
-                <dt>{{ answer.question.question }}</dt>
+                <dt>{{ answer.question.ui_label }}</dt>
                 <dd>{{ answer.answer_string }}</dd>
             {% endfor %}
         </dl>

@@ -9,6 +9,7 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
+- :bug:`cfp` Custom field labels that organisers have configured to end in a colon no longer show a doubled or stray colon where it would be out of place.
 - :feature:`cfp` Keynote presentations (``.key``) are now an allowed file format for session resources and custom file fields.
 - :security:`orga,medium` Custom fields limited to specific teams are now hidden from organisers and reviewers outside those teams on the session, speaker and review pages and in the reviews API, where they were previously readable and writable. Thanks go to Shunyu Yao for reporting the issue.
 - :bug:`cfp` Signed-in users who submit a proposal or save a draft no longer break the forms they have open in other tabs.

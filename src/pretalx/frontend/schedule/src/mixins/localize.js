@@ -6,7 +6,7 @@
 // `widgetLocale`) rather than read from the host page's <html lang>, so
 // embedded and web-component mounts use the locale they were configured
 // with instead of the surrounding page's language.
-import { getLocalizedString, getLanguageName } from '~/utils'
+import { getLocalizedString, getLanguageName, getQuestionLabel } from '~/utils'
 
 export default {
 	inject: {
@@ -16,6 +16,9 @@ export default {
 	methods: {
 		getLocalizedString (string) {
 			return getLocalizedString(string, this.widgetLocale)
+		},
+		getQuestionLabel (question) {
+			return getQuestionLabel(question, this.widgetLocale)
 		},
 		getLanguageName (code) {
 			return getLanguageName(code, this.widgetLocale)
