@@ -41,10 +41,8 @@ msgstr "編輯或檢視您投稿的內容"
 
 #: pretalx/agenda/templates/agenda/changelog.html
 #: pretalx/agenda/templates/agenda/schedule.html
-#, fuzzy
-#| msgid "Schedule update"
 msgid "Schedule changes"
-msgstr "議程表更新"
+msgstr "議程表變更"
 
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have new sessions!"
@@ -357,10 +355,8 @@ msgid "Your favourites could only be saved locally in your browser."
 msgstr "您的最愛只能儲存在瀏覽器本地端。"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Filter"
 msgid "Filters"
-msgstr "過濾器"
+msgstr "篩選條件"
 
 #: pretalx/agenda/views/schedule.py
 #, fuzzy
@@ -790,15 +786,11 @@ msgid "Custom fields"
 msgstr "自訂欄位"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid ""
-#| "You can enter proposals until %(deadline)s (%(timezone)s), "
-#| "%(until_string)s from now."
+#, python-format
 msgid ""
 "Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
 msgstr ""
-"您可以在 %(deadline)s (%(timezone)s) 前送出投稿，距離現在還有 "
-"%(until_string)s。"
+"投稿將於 %(deadline)s (%(timezone)s) 截止，距離現在還有 %(until_string)s。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #, fuzzy, python-format
@@ -807,10 +799,9 @@ msgid "Submissions open on %(opening)s (%(timezone)s)."
 msgstr "徵求議程投稿階段已於 %(deadline)s (%(timezone)s) 關閉。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid "This Call for Papers closed on %(deadline)s (%(timezone)s)."
+#, python-format
 msgid "Submissions closed on %(deadline)s (%(timezone)s)."
-msgstr "徵求議程投稿階段已於 %(deadline)s (%(timezone)s) 關閉。"
+msgstr "投稿已於 %(deadline)s (%(timezone)s) 截止。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -833,8 +824,6 @@ msgstr "已確認"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
 msgstr "已取消"
 
@@ -1212,10 +1201,8 @@ msgid "File"
 msgstr "檔案"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#, fuzzy
-#| msgid "Resources will be publicly visible."
 msgid "Resources will be publicly visible unless marked as private."
-msgstr "資源將公開顯示。"
+msgstr "除非標記為私人，否則資源將公開顯示。"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 msgid "This proposal has no resources yet."
@@ -1223,8 +1210,6 @@ msgstr "此投稿尚未有任何資源。"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #: pretalx/orga/templates/orga/includes/event_links_formset.html
-#, fuzzy
-#| msgid "Add link"
 msgid "Add a link"
 msgstr "新增連結"
 
@@ -1260,10 +1245,8 @@ msgstr[0] "投稿者"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/templates/orga/organiser/team/update.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitation"
-msgstr "暫停的邀請"
+msgstr "待處理的邀請"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/views/organiser.py pretalx/orga/views/submission.py
@@ -1631,10 +1614,8 @@ msgid "Rooms"
 msgstr "會議室"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Schedule"
 msgid "Schedules"
-msgstr "議程表設定"
+msgstr "議程表"
 
 #: pretalx/common/log.py
 msgid "Slots"
@@ -1861,10 +1842,8 @@ msgid "An invitation was retracted."
 msgstr "團隊邀請已撤回。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "已送出邀請！"
+msgstr "已送出邀請。"
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -2059,10 +2038,8 @@ msgid "A speaker was removed from the proposal."
 msgstr "已從此議程投稿移除一名講者。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "已送出邀請！"
+msgstr "已送出講者邀請。"
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -3528,12 +3505,6 @@ msgid "Header image"
 msgstr "標頭影像"
 
 #: pretalx/event/models/event.py
-#, fuzzy
-#| msgid ""
-#| "If you provide a header image, it will be displayed instead of your "
-#| "event’s color and/or header pattern at the top of all event pages. It "
-#| "will be center-aligned, so when the window shrinks, the center parts will "
-#| "continue to be displayed, and not stretched."
 msgid ""
 "If you provide a header image, it will be displayed instead of your event’s "
 "color and/or header pattern at the top of all event pages. It will be center-"
@@ -3541,7 +3512,7 @@ msgid ""
 "displayed, and not stretched."
 msgstr ""
 "若您上傳了標頭影像，在活動的每個頁面的標頭都會改成顯示此影像。影像會置中，在"
-"視窗縮小時仍會顯示中間的部份，不會跟著縮小。"
+"視窗縮小時仍會顯示中間的部份，而不會被拉伸。"
 
 #: pretalx/event/models/event.py
 #, fuzzy
@@ -4681,24 +4652,15 @@ msgid "Perform update checks"
 msgstr "執行更新檢查"
 
 #: pretalx/orga/forms/admin.py
-#, fuzzy
-#| msgid ""
-#| "During the update check, pretalx will report an anonymous, unique "
-#| "installation ID, the current version of pretalx and your installed "
-#| "plugins and the number of active and inactive events in your installation "
-#| "to servers operated by the pretalx developers. We will only store "
-#| "anonymous data, never any IP addresses and we will not know who you are "
-#| "or where to find your instance. You can disable this behavior here at any "
-#| "time."
 msgid ""
 "During the update check, pretalx will report a random (but stable) "
 "installation ID, the current version of pretalx and of your installed "
 "plugins, your Python version and database engine, and the number of events "
 "in your installation to servers operated by the pretalx developers."
 msgstr ""
-"檢查更新時，pretalx 會匿名回報一個獨一的安裝代碼、pretalx 目前版本、您安裝的"
-"外掛程式，以及在您的實體中啟用和停用的活動數量到一個由 pretalx 開發者所建立的"
-"伺服器。任何時候您都可以選擇關閉此回報功能。"
+"檢查更新時，pretalx 會回報一個隨機（但固定）的安裝代碼、pretalx 及您安裝的外"
+"掛程式的目前版本、您的 Python 版本與資料庫引擎，以及您的實體中的活動數量到一"
+"個由 pretalx 開發者所建立的伺服器。"
 
 #: pretalx/orga/forms/admin.py
 msgid "Email notifications"
@@ -4783,8 +4745,6 @@ msgstr "留空則使用議程類型的預設時長。"
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "help text"
 msgid "Help text"
 msgstr "說明文字"
 
@@ -4799,8 +4759,6 @@ msgid "Visibility"
 msgstr "可參加日期"
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Require"
 msgid "Required"
 msgstr "必要"
 
@@ -5326,10 +5284,8 @@ msgstr "沒有講者"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitations"
-msgstr "暫停的邀請"
+msgstr "待處理的邀請"
 
 #: pretalx/orga/tables/submission.py
 #, fuzzy
@@ -6113,8 +6069,6 @@ msgid "Changes"
 msgstr "變更紀錄"
 
 #: pretalx/orga/templates/orga/event/history_detail_content.html
-#, fuzzy
-#| msgid "Fields"
 msgid "Field"
 msgstr "欄位"
 
@@ -7829,9 +7783,6 @@ msgid "General information"
 msgstr "一般資訊"
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgctxt "Type of plugin"
-#| msgid "Features"
 msgctxt "Event settings tab"
 msgid "Features"
 msgstr "功能"
@@ -7969,10 +7920,9 @@ msgid "Sending emails"
 msgstr "傳送郵件"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "{count} mails have been purged."
+#, python-brace-format
 msgid "{count} emails have been processed."
-msgstr "{count} 份郵件已被毀滅。"
+msgstr "{count} 份郵件已處理。"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -8896,8 +8846,6 @@ msgid "Polish"
 msgstr "波蘭文"
 
 #: pretalx/settings.py
-#, fuzzy
-#| msgid "Brasilian Portuguese"
 msgid "Brazilian Portuguese"
 msgstr "巴西葡萄牙文"
 
@@ -8974,8 +8922,6 @@ msgid "submitted"
 msgstr "已送出"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "已確認"
@@ -9125,11 +9071,10 @@ msgstr ""
 "這是 {event_name} 徵求議程投稿的存取代碼。"
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid "It will allow you to submit a proposal to the “{track}” track."
+#, python-brace-format
 msgid ""
 "It will allow you to submit a proposal to the following track(s): {tracks}."
-msgstr "您可以用這個代碼投稿到「{track}」議程軌。"
+msgstr "您可以用這個代碼投稿到以下議程軌：{tracks}。"
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -9146,15 +9091,7 @@ msgid "This access code is valid until {date}."
 msgstr "這個存取代碼可以用到 {date}。"
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "\n"
-#| "Please follow this URL to use the code:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "I’m looking forward to your proposal!\n"
-#| "{name}"
+#, python-brace-format
 msgid ""
 "\n"
 "Please follow this URL to use the code:\n"
@@ -9170,7 +9107,7 @@ msgstr ""
 "{url}\n"
 "\n"
 "歡迎您的投稿！\n"
-"{name}"
+"{inviting_speaker}"
 
 #: pretalx/submission/interfaces/forms/feedback.py
 msgid "All speakers"
@@ -9318,17 +9255,10 @@ msgid ""
 msgstr "如果您希望變更此投稿的演講頻率，請聯絡主辦單位。"
 
 #: pretalx/submission/interfaces/forms/submission.py
-#, fuzzy
-#| msgid ""
-#| "If you have a co-speaker, please add their email address here, and we "
-#| "will invite them to create an account. If you have more than one co-"
-#| "speaker, you can add more speakers after finishing the proposal process."
 msgid ""
 "If you have co-speakers, please add their email addresses here, and we will "
 "invite them to create an account."
-msgstr ""
-"如果您有共同講者，請在此新增其電子郵件地址，我們會邀請他們建立帳號。如果您有"
-"一位以上的共同講者，您可以在完成投稿流程後再新增更多講者。"
+msgstr "如果您有共同講者，請在此新增其電子郵件地址，我們會邀請他們建立帳號。"
 
 #: pretalx/submission/interfaces/forms/submission.py
 msgid "Proposal states"
@@ -9378,32 +9308,25 @@ msgid "You can create an access code <a href=\"{url}\">here</a>."
 msgstr "您可以在<a href=\"{url}\">這裡</a>建立存取代碼。"
 
 #: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgctxt "proposal/submission state"
-#| msgid "State"
 msgctxt "attendee signup state"
 msgid "State"
 msgstr "狀態"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single track, or leave it open for "
-#| "all tracks."
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
 "all non-restricted tracks."
-msgstr "您可以限制存取碼僅適用於單一議程軌，或留白使其適用於所有議程軌。"
+msgstr ""
+"您可以限制存取碼僅適用於一個或多個議程軌，或留白使其適用於所有未受限制的議程"
+"軌。"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single session type, or leave it "
-#| "open for all session types."
 msgid ""
 "You can restrict the access code to one or more session types, or leave it "
 "open for all non-restricted session types."
-msgstr "您可以限制存取碼僅適用於單一議程型態，或留白使其適用於所有議程型態。"
+msgstr ""
+"您可以限制存取碼僅適用於一個或多個議程型態，或留白使其適用於所有未受限制的議"
+"程型態。"
 
 #: pretalx/submission/models/access_code.py
 msgid "You can set or change this date later to invalidate the access code."
@@ -9775,8 +9698,6 @@ msgid "Tag"
 msgstr "標籤"
 
 #: pretalx/submission/models/tag.py pretalx/submission/models/track.py
-#, fuzzy
-#| msgid "Color"
 msgid "Colour"
 msgstr "顏色"
 
@@ -9904,10 +9825,8 @@ msgid "Please provide a link or upload a file!"
 msgstr "請提供連結或上傳檔案！"
 
 #: pretalx/submission/validators/review.py
-#, fuzzy
-#| msgid "Please provide a review score!"
 msgid "Please provide at least one review score!"
-msgstr "請提供審稿分數！"
+msgstr "請至少提供一項審稿分數！"
 
 #: pretalx/submission/validators/review.py
 msgid "You can only assign one score per category!"

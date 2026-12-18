@@ -753,10 +753,8 @@ msgstr "confirmada"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
-msgstr "cancel·lada"
+msgstr "Cancel·lada"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
@@ -844,10 +842,8 @@ msgstr "Segueix"
 
 #: pretalx/cfp/templates/cfp/event/submission_base.html
 #: pretalx/cfp/templates/cfp/event/user_submission_edit.html
-#, fuzzy
-#| msgid "Submit proposal!"
 msgid "Submit proposal"
-msgstr "Envia una proposta!"
+msgstr "Envia una proposta"
 
 #: pretalx/cfp/templates/cfp/event/submission_base.html
 msgid "or save as draft for now"
@@ -1554,10 +1550,8 @@ msgid "Modified"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "deleted"
 msgid "Deleted"
-msgstr "eliminat"
+msgstr "Eliminat"
 
 #: pretalx/common/log.py pretalx/orga/views/dashboard.py
 #: pretalx/submission/enums.py
@@ -2293,9 +2287,6 @@ msgstr ""
 
 #: pretalx/common/templates/common/forms/field.html pretalx/orga/forms/cfp.py
 #: pretalx/orga/templates/orga/settings/form.html
-#, fuzzy
-#| msgctxt "form"
-#| msgid "Optional"
 msgid "Optional"
 msgstr "Opcional"
 
@@ -4085,10 +4076,9 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "New proposal: {title}"
+#, python-brace-format
 msgid "New proposal: {proposal_title}"
-msgstr "Nova proposta:{title}"
+msgstr "Nova proposta: {proposal_title}"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -7021,9 +7011,6 @@ msgid "Your API tokens"
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgctxt "Version of the conference schedule"
-#| msgid "Version"
 msgctxt "API token version"
 msgid "Version"
 msgstr "Versió"
@@ -8418,8 +8405,6 @@ msgid "submitted"
 msgstr "enviat"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "confirmada"

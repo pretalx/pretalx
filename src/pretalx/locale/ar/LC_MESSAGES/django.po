@@ -288,16 +288,14 @@ msgid "Requires signup"
 msgstr "المتطلبات"
 
 #: pretalx/agenda/templates/agenda/speaker.html pretalx/orga/tables/feedback.py
-#, fuzzy
-#| msgid "Session"
 msgid "Session"
 msgid_plural "Sessions"
-msgstr[0] "حصة"
-msgstr[1] "حصة"
-msgstr[2] "حصة"
-msgstr[3] "حصة"
-msgstr[4] "حصة"
-msgstr[5] "حصة"
+msgstr[0] "الجلسات"
+msgstr[1] "جلسة"
+msgstr[2] "الجلسات"
+msgstr[3] "الجلسات"
+msgstr[4] "الجلسات"
+msgstr[5] "الجلسات"
 
 #: pretalx/agenda/templates/agenda/talk.html
 #, fuzzy
@@ -373,10 +371,8 @@ msgid "Your favourites could only be saved locally in your browser."
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Filter"
 msgid "Filters"
-msgstr "فلتر"
+msgstr "الفلاتر"
 
 #: pretalx/agenda/views/schedule.py
 #, fuzzy
@@ -609,10 +605,8 @@ msgid "Title"
 msgstr "العنوان"
 
 #: pretalx/cfp/flow/utils.py pretalx/submission/interfaces/forms/submission.py
-#, fuzzy
-#| msgid "Additional Speaker"
 msgid "Additional speakers"
-msgstr "متحدث إضافي"
+msgstr "متحدثون إضافيون"
 
 #: pretalx/cfp/flow/utils.py pretalx/schedule/interfaces/forms/room.py
 msgid "Availability"
@@ -826,15 +820,11 @@ msgid "Custom fields"
 msgstr "ايميل مخصص"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid ""
-#| "You can enter proposals until %(deadline)s (%(timezone)s), "
-#| "%(until_string)s from now."
+#, python-format
 msgid ""
 "Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
 msgstr ""
-"يمكنك الدخول الى الطلبات (المقترحات) %(deadline)s (%(timezone)s) , "
-"%(until_string)s من الأن."
+"يُغلق باب التقديم في %(deadline)s (%(timezone)s)، %(until_string)s من الآن."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #, fuzzy, python-format
@@ -843,10 +833,9 @@ msgid "Submissions open on %(opening)s (%(timezone)s)."
 msgstr "تم إغلاق هذه الدعوة لتقديم الأوراق في %(deadline)s (%(timezone)s)."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid "This Call for Papers closed on %(deadline)s (%(timezone)s)."
+#, python-format
 msgid "Submissions closed on %(deadline)s (%(timezone)s)."
-msgstr "تم إغلاق هذه الدعوة لتقديم الأوراق في %(deadline)s (%(timezone)s)."
+msgstr "أُغلق باب التقديم في %(deadline)s (%(timezone)s)."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -869,8 +858,6 @@ msgstr "تم التأكيد"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
 msgstr "ألغيت"
 
@@ -1289,20 +1276,12 @@ msgid "File"
 msgstr "الملفات"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#, fuzzy
-#| msgid ""
-#| "Resources will be publicly visible. Please try to keep your uploads below "
-#| "16MB."
 msgid "Resources will be publicly visible unless marked as private."
-msgstr ""
-"ستكون الموارد متاحة للعامة. يرجى محاولة إبقاء التحميلات الخاصة بك أقل من 16 "
-"ميغا بايت."
+msgstr "ستكون الموارد متاحة للعامة ما لم يتم تمييزها على أنها خاصة."
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#, fuzzy
-#| msgid "This proposal has no file uploads yet."
 msgid "This proposal has no resources yet."
-msgstr "هذا الاقتراح ليس لديه ملف تحميل حتى الآن."
+msgstr "هذا الاقتراح ليس لديه مصادر حتى الآن."
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #: pretalx/orga/templates/orga/includes/event_links_formset.html
@@ -1351,8 +1330,6 @@ msgstr[5] "عدد المقدمين"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/templates/orga/organiser/team/update.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitation"
 msgstr "دعوة معلقة"
 
@@ -1741,8 +1718,6 @@ msgstr ""
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
 #: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "Event"
 msgid "Event"
 msgid_plural "Events"
 msgstr[0] "الحدث"
@@ -1970,10 +1945,8 @@ msgid "An invitation was retracted."
 msgstr "ملاحظة معلومات المتحدث"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "تم إرسال الدعوة!"
+msgstr "تم إرسال دعوة."
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -2028,22 +2001,16 @@ msgid "The organiser was deleted."
 msgstr "تم حذف المقترح."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was added."
 msgid "A custom field was added."
-msgstr "تم إضافة السؤال."
+msgstr "تمت إضافة حقل مخصص."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was deleted."
 msgid "A custom field was deleted."
-msgstr "تم حذف السؤال."
+msgstr "تم حذف حقل مخصص."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was modified."
 msgid "A custom field was modified."
-msgstr "تم تعديل السؤال."
+msgstr "تم تعديل حقل مخصص."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2068,22 +2035,16 @@ msgid "The CfP configuration was reset to defaults."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was added."
 msgid "A custom field option was added."
-msgstr "تمت إضافة خيار السؤال."
+msgstr "تمت إضافة خيار حقل مخصص."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was deleted."
 msgid "A custom field option was deleted."
-msgstr "تمت حذف خيار السؤال."
+msgstr "تم حذف خيار حقل مخصص."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was modified."
 msgid "A custom field option was modified."
-msgstr "تم تعديل خيار السؤال."
+msgstr "تم تعديل خيار حقل مخصص."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2196,10 +2157,8 @@ msgid "A speaker was removed from the proposal."
 msgstr "تم حذف المتحدث من المقترح."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "تم إرسال الدعوة!"
+msgstr "تم إرسال دعوة إلى متحدث."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2592,9 +2551,6 @@ msgstr "التسجيل"
 
 #: pretalx/common/templates/common/forms/field.html pretalx/orga/forms/cfp.py
 #: pretalx/orga/templates/orga/settings/form.html
-#, fuzzy
-#| msgctxt "form"
-#| msgid "Optional"
 msgid "Optional"
 msgstr "اختياري"
 
@@ -2689,12 +2645,10 @@ msgid "Page %(page)s of %(of)s (%(count)s elements)"
 msgstr "صفحة %(page)s  من أصل  %(of)s (%(count)s"
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy, python-format
-#| msgid "%(count)s element"
-#| msgid_plural "%(count)s elements"
+#, python-format
 msgctxt "Shown at the bottom of lists, always > 1 elements."
 msgid "%(count)s elements"
-msgstr "عنصر"
+msgstr "%(count)s عناصر"
 
 #: pretalx/common/templates/common/includes/pagination.html
 msgctxt "Allows users to select how many lines/elements are shown in lists."
@@ -2909,8 +2863,6 @@ msgid "Send"
 msgstr "إرسال"
 
 #: pretalx/common/text/phrases.py pretalx/submission/models/review.py
-#, fuzzy
-#| msgid "all"
 msgid "All"
 msgstr "الكل"
 
@@ -3071,14 +3023,8 @@ msgstr ""
 "حتى يقومون بتعيين كلمة مرور جديدة."
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
-#| msgid ""
-#| "The duration in minutes. Leave empty for default duration for this "
-#| "session type."
 msgid "Leave empty to use the default duration for the session type."
-msgstr ""
-"المدة بالدقائق. اتركه فارغًا تديدها ضمن المدة الافتراضية وفقا ل نوع الجلسة "
-"هذا."
+msgstr "اتركه فارغًا لاستخدام المدة الافتراضية لنوع الجلسة."
 
 #: pretalx/common/text/phrases.py
 msgid "Use this if you want an illustration to go with your proposal."
@@ -3573,11 +3519,9 @@ msgstr ""
 "بذلك."
 
 #: pretalx/event/interfaces/forms/event.py
-#, fuzzy
-#| msgid "Default"
 msgctxt "default choice in a menu"
 msgid "Default"
-msgstr "بشكل افتراضي"
+msgstr "افتراضي"
 
 #: pretalx/event/interfaces/forms/event.py
 #, python-brace-format
@@ -3760,20 +3704,14 @@ msgid "Header image"
 msgstr "صورة الواجهة الرأسية"
 
 #: pretalx/event/models/event.py
-#, fuzzy
-#| msgid ""
-#| "If you provide a header image, it will be displayed instead of your "
-#| "event’s color and/or header pattern at the top of all event pages. It "
-#| "will be center-aligned, so when the window shrinks, the center parts will "
-#| "continue to be displayed, and not stretched."
 msgid ""
 "If you provide a header image, it will be displayed instead of your event’s "
 "color and/or header pattern at the top of all event pages. It will be center-"
 "aligned, so when the window shrinks, the center parts will continue to be "
 "displayed, and not stretched."
 msgstr ""
-"إذا قمت بتعيين صورة الواجهة الرأسسة ، فسيتم عرضها بدلاً من لون صفحة الحدث و / "
-"أو نمط العنوان في الجزء العلوي من جميع صفحات الحدث. ستكون الممحاذاة للوسط ، "
+"إذا قمت بتعيين صورة الواجهة الرأسية ، فسيتم عرضها بدلاً من لون صفحة الحدث و / "
+"أو نمط العنوان في الجزء العلوي من جميع صفحات الحدث. ستكون المحاذاة للوسط ، "
 "لذلك عندما تتقلص النافذة ، سيستمر عرض الأجزاء المركزية ، ولن يتم تمديدها."
 
 #: pretalx/event/models/event.py
@@ -4634,10 +4572,9 @@ msgstr ""
 "المنظمين {event_name}"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "New proposal: {title}"
+#, python-brace-format
 msgid "New proposal: {proposal_title}"
-msgstr "مقترح جديد :{title}"
+msgstr "مقترح جديد: {proposal_title}"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -4817,19 +4754,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi,\n"
-#| "\n"
-#| "just writing you to let you know that your Call for Participation is now\n"
-#| "closed. You’ll find a list of all your {submission_count} proposals "
-#| "here:\n"
-#| "{event_submissions}\n"
-#| "\n"
-#| "You can add reviewers here: {event_team}\n"
-#| "You can review proposals here: {event_review}\n"
-#| "And create your schedule here, once you have accepted proposals: "
-#| "{event_schedule}\n"
+#, python-brace-format
 msgid ""
 "Hi,\n"
 "\n"
@@ -4847,13 +4772,17 @@ msgid ""
 msgstr ""
 "نرحب بك،\n"
 "\n"
-"نحن نكتب لك لإعلامك بأنه دعوتك للمشاركة الآن مغلقة.\n"
-" ستجد قائمة بجميع مقترحاتك البالغ عددها {submission_count} هنا:\n"
-"{event_submissions}\n"
+"نحن نكتب لك لإعلامك بأن دعوتك لتقديم المقترحات مغلقة الآن.\n"
+"إليك قائمة بالروابط التي قد تكون مفيدة في الأيام القادمة:\n"
 "\n"
-"يمكنك إضافة مراجعين هنا: {event_team}\n"
-"يمكنك مراجعة العروض هنا: {event_review}\n"
-"وأنشئ جدولك هنا ، بمجرد قبولك للعروض: {event_schedule}\n"
+"- ستجد قائمة بجميع مقترحاتك البالغ عددها {submission_count} هنا:\n"
+"  {event_submissions}\n"
+"- يمكنك إضافة مراجعين هنا:\n"
+"  {event_team}\n"
+"- يمكنك مراجعة العروض هنا:\n"
+"  {event_review}\n"
+"- وأنشئ جدولك هنا ، بمجرد قبولك للعروض:\n"
+"  {event_schedule}\n"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -4908,25 +4837,16 @@ msgid "Perform update checks"
 msgstr "تحقق من التحديثات المتاحة"
 
 #: pretalx/orga/forms/admin.py
-#, fuzzy
-#| msgid ""
-#| "During the update check, pretalx will report an anonymous, unique "
-#| "installation ID, the current version of pretalx and your installed "
-#| "plugins and the number of active and inactive events in your installation "
-#| "to servers operated by the pretalx developers. We will only store "
-#| "anonymous data, never any IP addresses and we will not know who you are "
-#| "or where to find your instance. You can disable this behavior here at any "
-#| "time."
 msgid ""
 "During the update check, pretalx will report a random (but stable) "
 "installation ID, the current version of pretalx and of your installed "
 "plugins, your Python version and database engine, and the number of events "
 "in your installation to servers operated by the pretalx developers."
 msgstr ""
-"خلال عملية التحقق من التحديثات ، ستقدم خدمة Pretalx تقريرًا مجهولاً ومعرف "
-"تثبيت فريدًا، والإصدار الحالي من برنامج بريتالكس والمكونات الإضافية المثبتة "
-"وعدد الأحداث النشطة وغير النشطة في التثبيت الخاص بك إلى الخوادم التي يديرها "
-"مطورو بريتالكس. يمكنك تعطيل هذه الخاصية في أي وقت."
+"خلال عملية التحقق من التحديثات، سيرسل pretalx معرف تثبيت عشوائيًا (لكن "
+"ثابتًا)، والإصدار الحالي من pretalx والمكونات الإضافية المثبتة، وإصدار Python "
+"ومحرك قاعدة البيانات لديك، وعدد الأحداث في التثبيت الخاص بك إلى الخوادم التي "
+"يديرها مطورو pretalx."
 
 #: pretalx/orga/forms/admin.py
 msgid "Email notifications"
@@ -5015,8 +4935,6 @@ msgstr "اتركه فارغًا لاستخدام العنوان الأساسي: 
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "help text"
 msgid "Help text"
 msgstr "النص المساعد"
 
@@ -5120,16 +5038,12 @@ msgid "List separator"
 msgstr "فاصل القائمة"
 
 #: pretalx/orga/forms/export.py
-#, fuzzy
-#| msgid ""
-#| "How do you want to separate data within a single cell (for example, "
-#| "multiple speakers in one session)?"
 msgid ""
 "How multiple values in one cell are separated, for example several speakers "
 "of one session."
 msgstr ""
-"كيف تريد فصل البيانات داخل خلية واحدة (على سبيل المثال ، عدة متحدثين في جلسة "
-"واحدة)؟"
+"كيفية فصل القيم المتعددة داخل خلية واحدة، على سبيل المثال عدة متحدثين في "
+"جلسة واحدة."
 
 #: pretalx/orga/forms/export.py
 msgid "Newline"
@@ -5341,28 +5255,19 @@ msgid "Please provide an email address."
 msgstr "يرجى تقديم عنوان بريد إلكتروني فعال."
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid "Unofficial translation"
 msgid "Community translations"
-msgstr "ترجمة غير رسمية"
+msgstr "ترجمات المجتمع"
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid ""
-#| "This translation is not maintained by the pretalx team. We cannot vouch "
-#| "for its correctness and new or recently changed features might not be "
-#| "translated and will show in English instead. You can help translating at "
-#| "github.com/pretalx/pretalx."
 msgid ""
 "These translations are not maintained by the pretalx project. We cannot "
 "vouch for their correctness and new or recently changed features might not "
 "be translated and will show in English instead. You can improve community "
 "translations at translate.pretalx.com."
 msgstr ""
-"لا تتم عمليات الترجمة من قبل فريق pretalx. لا يمكننا ضمان صحتها وقد لا تتم "
-"ترجمة الميزات الجديدة أو التي تم تغييرها مؤخرًا وستظهر باللغة الإنجليزية بدلاً "
-"من ذلك. يمكنكالتطوع والمساعدة بعمليات الترجمة من خلال github.com/pretalx/"
-"pretalx."
+"لا تتم صيانة هذه الترجمات من قبل مشروع pretalx. لا يمكننا ضمان صحتها وقد لا "
+"تتم ترجمة الميزات الجديدة أو التي تم تغييرها مؤخرًا وستظهر باللغة الإنجليزية "
+"بدلاً من ذلك. يمكنك تحسين ترجمات المجتمع من خلال translate.pretalx.com."
 
 #: pretalx/orga/phrases.py
 #, fuzzy
@@ -5484,20 +5389,13 @@ msgstr ""
 "التوجه هنا:"
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid ""
-#| "This question is currently active, it will be asked during submission."
 msgid "This field is currently active, it will be asked during submission."
-msgstr "هذا السؤال نشط حاليًا ، وسيتم طرحه أثناء الإرسال."
+msgstr "هذا الحقل نشط حاليًا ، وسيتم طرحه أثناء الإرسال."
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid ""
-#| "This question is currently inactive, and will not be asked during "
-#| "submission."
 msgid ""
 "This field is currently inactive, and will not be asked during submission."
-msgstr "هذا السؤال غير نشط حاليًا ، ولن يتم طرحه أثناء الإرسال."
+msgstr "هذا الحقل غير نشط حاليًا ، ولن يتم طرحه أثناء الإرسال."
 
 #: pretalx/orga/tables/admin.py pretalx/submission/interfaces/exporters.py
 #, fuzzy
@@ -5549,8 +5447,6 @@ msgstr "القوالب"
 #: pretalx/orga/tables/mail.py
 #: pretalx/orga/templates/orga/mails/compose_choice.html
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Send mails"
 msgid "Send emails"
 msgstr "إرسال الإيميل"
 
@@ -5605,10 +5501,8 @@ msgstr "لا يوجد متحدثين"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitations"
-msgstr "دعوة معلقة"
+msgstr "دعوات معلقة"
 
 #: pretalx/orga/tables/submission.py
 #, fuzzy
@@ -5636,8 +5530,6 @@ msgid "Average"
 msgstr "المتوسط"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Your Score"
 msgid "Your score"
 msgstr "معدلك"
 
@@ -6172,19 +6064,14 @@ msgid "Edit field"
 msgstr "إخفاء الجدول"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
-#, fuzzy
-#| msgid ""
-#| "If you mark a Yes/No question as required, it means that the user has to "
-#| "select Yes and No is not accepted. If you want to allow both options, do "
-#| "not make this field required."
 msgid ""
 "If you mark a Yes/No field as required, it means that the user has to select "
 "Yes and No is not accepted. If you want to allow both options, do not make "
 "this field required."
 msgstr ""
-"إذا قمت بتعيين سؤال \"نعم / لا\" كحقل مطلوب الإجابة عمه ، فهذا يعني أنه "
-"يتوجب على المستخدم تحديد \"نعم\" أو \"لا\" . إذا كنت تريد السماح لكلا "
-"الخيارين ، فلا تجعل هذا الحقل مطلوبًا."
+"إذا قمت بتعيين حقل \"نعم / لا\" كحقل مطلوب، فهذا يعني أنه يتوجب على المستخدم "
+"تحديد \"نعم\" ولن يتم قبول \"لا\". إذا كنت تريد السماح لكلا الخيارين ، فلا "
+"تجعل هذا الحقل مطلوبًا."
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
 #, fuzzy
@@ -6199,8 +6086,6 @@ msgid "Input validation"
 msgstr "الدعوة"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
-#, fuzzy
-#| msgid "Answer options"
 msgid "Response options"
 msgstr "خيارات الإجابة"
 
@@ -6241,36 +6126,26 @@ msgid "Download all files"
 msgstr "تحميل الملف المضغوط"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy
-#| msgid "Nobody has answered this question at the moment."
 msgid "Nobody has responded to this field at the moment."
-msgstr "لم يجيب أحد على هذا السؤال في الوقت الحالي."
+msgstr "لم يجب أحد على هذا الحقل في الوقت الحالي."
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy, python-format
-#| msgid ""
-#| "This question has been answered <strong>%(count)s</strong>, "
-#| "<strong>%(missing)s</strong> answers <a "
-#| "href=\"%(base_search_url)sunanswered=1\">are still missing</a>."
+#, python-format
 msgid ""
 "This field has <strong>%(count)s</strong> responses, "
 "<strong>%(missing)s</strong> <a "
 "href=\"%(base_search_url)s__unanswered__\">are still missing</a>."
 msgstr ""
-"تمت الإجابة على هذا السؤال <strong>%(count)s</strong>, "
-"<strong>%(missing)s</strong> answers <a "
-"href=\"%(base_search_url)s__unanswered__\"> ماتزال مفقودة </a>."
+"يحتوي هذا الحقل على <strong>%(count)s</strong> إجابات، و<strong>%(missing)s</"
+"strong> <a href=\"%(base_search_url)s__unanswered__\">ما تزال مفقودة</a>."
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy, python-format
-#| msgid ""
-#| "This question has been answered <strong>%(count)s</strong>, and no "
-#| "answers are missing."
+#, python-format
 msgid ""
 "This field has <strong>%(count)s</strong> responses, and no answers are "
 "missing."
 msgstr ""
-"تمت الإجابة على هذا السؤال <strong>%(count)s</strong>: ولا توجد إجابات "
+"يحتوي هذا الحقل على <strong>%(count)s</strong> إجابات، ولا توجد إجابات "
 "مفقودة."
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
@@ -6288,28 +6163,20 @@ msgid "%%"
 msgstr "%%"
 
 #: pretalx/orga/templates/orga/cfp/question/list.html
-#, fuzzy
-#| msgid "Send out reminders for unanswered questions"
 msgid "Send out reminders for custom fields without responses"
-msgstr "إرسال تذكير للأسئلة التي لم يتم الرد عليها"
+msgstr "إرسال تذكير للحقول المخصصة التي لا تحتوي على إجابات"
 
 #: pretalx/orga/templates/orga/cfp/question/list.html
-#, fuzzy
-#| msgid ""
-#| "Questions can help you sort out additional details with speakers, such as "
-#| "clothing sizes, special requirements such as dietary needs, or "
-#| "accommodation. Questions can be asked either on a per-proposal level, or "
-#| "per speaker, as you see fit."
 msgid ""
 "Custom fields can help you sort out additional details with speakers, such "
 "as clothing sizes, special requirements such as dietary needs, or "
 "accommodation. Custom fields can be configured either on a per-proposal "
 "level, or per speaker, as you see fit."
 msgstr ""
-"يمكن أن تساعدك الأسئلة في ترتيب تفاصيل إضافية مع المتحدث ، مثل مقاسات "
-"الملابس ، والمتطلبات الخاصة مثل الاحتياجات الغذائية ، أو الإقامة. يمكن طرح "
-"الأسئلة إما على مستوى كل عرض مقترح ، أو على مستوىا كل متحدث ، كما تراه "
-"مناسبًا."
+"يمكن أن تساعدك الحقول المخصصة في ترتيب تفاصيل إضافية مع المتحدث ، مثل مقاسات "
+"الملابس ، والمتطلبات الخاصة مثل الاحتياجات الغذائية ، أو الإقامة. يمكن إعداد "
+"الحقول المخصصة إما على مستوى كل عرض مقترح ، أو على مستوىا كل متحدث ، كما "
+"تراه مناسبًا."
 
 #: pretalx/orga/templates/orga/cfp/question/remind.html
 msgid "Send out reminders"
@@ -6418,17 +6285,12 @@ msgstr ""
 "مفيدة لمساعدة الحاضرين على التنقل في جدولك الزمني."
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy
-#| msgid ""
-#| "Your event has been created and you’re ready to go! Check out the event "
-#| "settings, set up your Call for Papers with session types and questions, "
-#| "and you’re ready to go!"
 msgid ""
 "Your event has been created! Check out the event settings, set up your Call "
 "for Proposals with session types and custom fields, and you’re ready to go!"
 msgstr ""
-"تم إنشاء الحدث الخاص بك وأنت على جاهز للذنطلاق! تحقق من إعدادات الحدث ، وقم "
-"بإعداد Call for Papers بأنواع الجلسات والأسئلة ، وستكون جاهزًا للانطلاق!"
+"تم إنشاء الحدث الخاص بك! تحقق من إعدادات الحدث ، وقم بإعداد دعوة تقديم "
+"المقترحات بأنواع الجلسات والحقول المخصصة ، وستكون جاهزًا للانطلاق!"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Your event is <strong>not public</strong> yet"
@@ -6615,11 +6477,9 @@ msgid "Not public"
 msgstr "ليس عام"
 
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
-#, fuzzy
-#| msgid "Accept Mail"
 msgctxt "email template: acceptance notification"
 msgid "Accept email"
-msgstr "قبول الإيميل"
+msgstr "ايميل القبول"
 
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
 msgctxt "email template: rejection notification"
@@ -6722,8 +6582,6 @@ msgstr "انضم للفريق!"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "Mail Editor"
 msgid "Email editor"
 msgstr "محرر البريد"
 
@@ -6851,12 +6709,6 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/mailtemplate/list.html
-#, fuzzy
-#| msgid ""
-#| "You can edit the default templates and your custom templates for emails "
-#| "here. If you want to send emails to some or all of your speakers, head "
-#| "over to the “Send Emails” tab. Mails queued for sending are in the "
-#| "“Outbox” tab."
 msgid ""
 "You can edit the default templates and your custom templates for emails "
 "here. If you want to send emails to some or all of your speakers, head over "
@@ -7233,20 +7085,13 @@ msgid "Static HTML"
 msgstr "HTML ثابت"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-#, fuzzy
-#| msgid ""
-#| "The event schedule can be exported to a static HTML dump, so you can "
-#| "upload it to a normal file-serving web server like nginx. This is done "
-#| "automatically on schedule release, but you can also trigger that action "
-#| "here."
 msgid ""
 "A self-contained copy of the schedule pages, for hosting on any web server. "
 "Download builds the archive when none exists; regenerate it after schedule "
 "changes."
 msgstr ""
-"يمكن تصدير جدول الأحداث إلى ملف تفريغ HTML ثابت ، لذا يمكنك تحميله إلى خادم "
-"ويب عادي لخدمة الملفات مثل nginx. يتم ذلك تلقائيًا عند إصدار الجدول الزمني ، "
-"ولكن يمكنك أيضًا تشغيل هذا الإجراء هنا."
+"نسخة مستقلة من صفحات الجدول، لاستضافتها على أي خادم ويب. يؤدي التنزيل إلى "
+"إنشاء الأرشيف إذا لم يكن موجودًا؛ أعد إنشاءه بعد تغييرات الجدول."
 
 #: pretalx/orga/templates/orga/schedule/export.html
 #: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
@@ -7314,11 +7159,7 @@ msgid "This will be the very first schedule release."
 msgstr "سيكون الإصدار بنسخته الأولى للجدول الزمني."
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "When releasing this new schedule, <strong>%(notifications)s notifications "
-#| "emails </strong> will be generated and placed in the outbox, to tell "
-#| "speakers about their session slots."
+#, python-format
 msgid ""
 "When releasing this new schedule, <strong>one notifications email </strong> "
 "can be generated and placed in the outbox, to tell speakers about their "
@@ -7328,29 +7169,28 @@ msgid_plural ""
 "strong> can be generated and placed in the outbox, to tell speakers about "
 "their session slots."
 msgstr[0] ""
-"عند إصدار هذا الجدول الجديد ، سيتم إنشاء <strong>%(notifications)s إخطارات "
-"البريد الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن "
-"خانات الجلسات الخاصة بهم."
+"عند إصدار هذا الجدول الجديد ، يمكن إنشاء <strong>%(count)s إخطارات البريد "
+"الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن خانات "
+"الجلسات الخاصة بهم."
 msgstr[1] ""
-"عند إصدار هذا الجدول الجديد ، سيتم إنشاء <strong>%(notifications)s إخطارات "
-"البريد الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن "
-"خانات الجلسات الخاصة بهم."
+"عند إصدار هذا الجدول الجديد ، يمكن إنشاء <strong>رسالة إخطار واحدة </strong> "
+"ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن خانات الجلسات الخاصة بهم."
 msgstr[2] ""
-"عند إصدار هذا الجدول الجديد ، سيتم إنشاء <strong>%(notifications)s إخطارات "
-"البريد الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن "
-"خانات الجلسات الخاصة بهم."
+"عند إصدار هذا الجدول الجديد ، يمكن إنشاء <strong>%(count)s إخطارات البريد "
+"الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن خانات "
+"الجلسات الخاصة بهم."
 msgstr[3] ""
-"عند إصدار هذا الجدول الجديد ، سيتم إنشاء <strong>%(notifications)s إخطارات "
-"البريد الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن "
-"خانات الجلسات الخاصة بهم."
+"عند إصدار هذا الجدول الجديد ، يمكن إنشاء <strong>%(count)s إخطارات البريد "
+"الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن خانات "
+"الجلسات الخاصة بهم."
 msgstr[4] ""
-"عند إصدار هذا الجدول الجديد ، سيتم إنشاء <strong>%(notifications)s إخطارات "
-"البريد الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن "
-"خانات الجلسات الخاصة بهم."
+"عند إصدار هذا الجدول الجديد ، يمكن إنشاء <strong>%(count)s إخطارات البريد "
+"الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن خانات "
+"الجلسات الخاصة بهم."
 msgstr[5] ""
-"عند إصدار هذا الجدول الجديد ، سيتم إنشاء <strong>%(notifications)s إخطارات "
-"البريد الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن "
-"خانات الجلسات الخاصة بهم."
+"عند إصدار هذا الجدول الجديد ، يمكن إنشاء <strong>%(count)s إخطارات البريد "
+"الإلكتروني </strong> ووضعها في صندوق الصادرات ، لإخبار المتحدثين عن خانات "
+"الجلسات الخاصة بهم."
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid "New schedule version"
@@ -7365,10 +7205,7 @@ msgstr ""
 "strong> للمتحدثين."
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "%(unconfirmed)s sessions are still <strong>unconfirmed</strong> and will "
-#| "not show up on the public schedule."
+#, python-format
 msgid ""
 "One session is still <strong>unconfirmed</strong> and will not show up on "
 "the public schedule."
@@ -7376,23 +7213,22 @@ msgid_plural ""
 "%(count)s sessions are still <strong>unconfirmed</strong> and will not show "
 "up on the public schedule."
 msgstr[0] ""
-"%(unconfirmed)s لا تزال الجلسات <strong> غير مؤكدة </strong> ولن تظهر في "
-"الجدول العام."
+"لا تزال %(count)s من الجلسات <strong>غير مؤكدة</strong> ولن تظهر في الجدول "
+"العام."
 msgstr[1] ""
-"%(unconfirmed)s لا تزال الجلسات <strong> غير مؤكدة </strong> ولن تظهر في "
-"الجدول العام."
+"لا تزال جلسة واحدة <strong>غير مؤكدة</strong> ولن تظهر في الجدول العام."
 msgstr[2] ""
-"%(unconfirmed)s لا تزال الجلسات <strong> غير مؤكدة </strong> ولن تظهر في "
-"الجدول العام."
+"لا تزال %(count)s من الجلسات <strong>غير مؤكدة</strong> ولن تظهر في الجدول "
+"العام."
 msgstr[3] ""
-"%(unconfirmed)s لا تزال الجلسات <strong> غير مؤكدة </strong> ولن تظهر في "
-"الجدول العام."
+"لا تزال %(count)s من الجلسات <strong>غير مؤكدة</strong> ولن تظهر في الجدول "
+"العام."
 msgstr[4] ""
-"%(unconfirmed)s لا تزال الجلسات <strong> غير مؤكدة </strong> ولن تظهر في "
-"الجدول العام."
+"لا تزال %(count)s من الجلسات <strong>غير مؤكدة</strong> ولن تظهر في الجدول "
+"العام."
 msgstr[5] ""
-"%(unconfirmed)s لا تزال الجلسات <strong> غير مؤكدة </strong> ولن تظهر في "
-"الجدول العام."
+"لا تزال %(count)s من الجلسات <strong>غير مؤكدة</strong> ولن تظهر في الجدول "
+"العام."
 
 #: pretalx/orga/templates/orga/schedule/release.html
 #, fuzzy
@@ -7401,31 +7237,27 @@ msgid "See all unconfirmed sessions."
 msgstr "إطهار مزايا الحلسات"
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "%(unscheduled)s sessions have <strong>not yet been scheduled</strong>."
+#, python-format
 msgid "One session has <strong>not yet been scheduled</strong>."
 msgid_plural "%(count)s sessions have <strong>not yet been scheduled</strong>."
-msgstr[0] "%(unscheduled)s لن تتم جدولة الجلسات بعد."
-msgstr[1] "%(unscheduled)s لن تتم جدولة الجلسات بعد."
-msgstr[2] "%(unscheduled)s لن تتم جدولة الجلسات بعد."
-msgstr[3] "%(unscheduled)s لن تتم جدولة الجلسات بعد."
-msgstr[4] "%(unscheduled)s لن تتم جدولة الجلسات بعد."
-msgstr[5] "%(unscheduled)s لن تتم جدولة الجلسات بعد."
+msgstr[0] "%(count)s من الجلسات <strong>لم تتم جدولتها بعد</strong>."
+msgstr[1] "جلسة واحدة <strong>لم تتم جدولتها بعد</strong>."
+msgstr[2] "%(count)s من الجلسات <strong>لم تتم جدولتها بعد</strong>."
+msgstr[3] "%(count)s من الجلسات <strong>لم تتم جدولتها بعد</strong>."
+msgstr[4] "%(count)s من الجلسات <strong>لم تتم جدولتها بعد</strong>."
+msgstr[5] "%(count)s من الجلسات <strong>لم تتم جدولتها بعد</strong>."
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "%(no_track)s sessions have <strong>not yet been assigned a track</strong>."
+#, python-format
 msgid "One session has <strong>not yet been assigned a track</strong>."
 msgid_plural ""
 "%(count)s sessions have <strong>not yet been assigned a track</strong>."
-msgstr[0] "%(no_track)s الجلسات <strong> لم يتم تعيين مسار لها بعد</strong>."
-msgstr[1] "%(no_track)s الجلسات <strong> لم يتم تعيين مسار لها بعد</strong>."
-msgstr[2] "%(no_track)s الجلسات <strong> لم يتم تعيين مسار لها بعد</strong>."
-msgstr[3] "%(no_track)s الجلسات <strong> لم يتم تعيين مسار لها بعد</strong>."
-msgstr[4] "%(no_track)s الجلسات <strong> لم يتم تعيين مسار لها بعد</strong>."
-msgstr[5] "%(no_track)s الجلسات <strong> لم يتم تعيين مسار لها بعد</strong>."
+msgstr[0] "%(count)s من الجلسات <strong>لم يتم تعيين مسار لها بعد</strong>."
+msgstr[1] "جلسة واحدة <strong>لم يتم تعيين مسار لها بعد</strong>."
+msgstr[2] "%(count)s من الجلسات <strong>لم يتم تعيين مسار لها بعد</strong>."
+msgstr[3] "%(count)s من الجلسات <strong>لم يتم تعيين مسار لها بعد</strong>."
+msgstr[4] "%(count)s من الجلسات <strong>لم يتم تعيين مسار لها بعد</strong>."
+msgstr[5] "%(count)s من الجلسات <strong>لم يتم تعيين مسار لها بعد</strong>."
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid "Warnings"
@@ -7823,8 +7655,6 @@ msgid "There are no pending changes to apply right now."
 msgstr "لا يوجد منظمون يمكنك تعديلهم."
 
 #: pretalx/orga/templates/orga/submission/base.html
-#, fuzzy
-#| msgid "Send mail to speakers"
 msgid "Send email to speakers"
 msgstr "إرسال إيميل للمتحدثين"
 
@@ -7857,9 +7687,6 @@ msgid "This proposal was created using an access code:"
 msgstr "تم إنشاء هذا المقترح باستخدام رمز الوصول:"
 
 #: pretalx/orga/templates/orga/submission/content.html
-#, fuzzy
-#| msgid "Proposal"
-#| msgid_plural "Proposals"
 msgid "Proposal"
 msgstr "مقترح"
 
@@ -7875,10 +7702,8 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: pretalx/orga/templates/orga/submission/list.html
-#, fuzzy
-#| msgid "Add new proposal"
 msgid "Add new session or proposal"
-msgstr "إضافة مقترح جديد"
+msgstr "إضافة جلسة أو مقترح جديد"
 
 #: pretalx/orga/templates/orga/submission/review.html
 msgid "You’re not allowed to review or see reviews for your own proposals."
@@ -7971,11 +7796,9 @@ msgid "Add speaker"
 msgstr "إضافة متحدث"
 
 #: pretalx/orga/templates/orga/submission/state_change.html
-#, fuzzy
-#| msgid "Do you really want to change the state of this proposal?"
 msgid ""
 "Please confirm that you really want to change the state of this proposal."
-msgstr "هل تريد حقًا تغيير حالة هذا الاقتراح؟"
+msgstr "يرجى تأكيد رغبتك في تغيير حالة هذا الاقتراح."
 
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposal Statistics"
@@ -8109,18 +7932,13 @@ msgid "API Access"
 msgstr "الوصول الى API"
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy, python-format
-#| msgid ""
-#| "This token can be used to access the <a %(apiurl)s>pretalx API</a>. You "
-#| "can generate a new token, which will invalidate the old one. To find out "
-#| "more, please have a look at the <a %(docurl)s> API documentation</a>."
+#, python-format
 msgid ""
 "API tokens can be used to access the <a %(apiurl)s>pretalx API</a>. To find "
 "out more, please have a look at the <a %(docurl)s> API documentation</a>."
 msgstr ""
-"يمكن استخدام هذا الرمز للوصول إلى <a %(apiurl)s>pretalx API</a>. يمكنك إنشاء "
-"رمز جديد ، مما سيؤدي إلى إبطال الرمز القديم. لمعرفة المزيد ، يرجى إلقاء نظرة "
-"على<a %(docurl)s> API documentation</a>."
+"يمكن استخدام رموز API للوصول إلى <a %(apiurl)s>pretalx API</a>. لمعرفة "
+"المزيد ، يرجى إلقاء نظرة على<a %(docurl)s> API documentation</a>."
 
 #: pretalx/orga/templates/orga/user.html
 #, fuzzy
@@ -8253,16 +8071,12 @@ msgid ""
 msgstr "يمكنك تعيين هذا التاريخ أو تغييره لاحقًا لإبطال رمز الدخول."
 
 #: pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid ""
-#| "You cannot delete a question that has already been answered. We have "
-#| "deactivated the question instead."
 msgid ""
 "You cannot delete a custom field that has any responses. We have deactivated "
 "the field instead."
 msgstr ""
-"لا يمكنك حذف سؤال الذي تمت الإجابة مسبقا. لقد قمنا بإلغاء تنشيط السؤال بدلاً "
-"من ذلك."
+"لا يمكنك حذف حقل مخصص يحتوي على إجابات. لقد قمنا بإلغاء تنشيط الحقل بدلاً من "
+"ذلك."
 
 #: pretalx/orga/views/cfp.py
 msgid "This field does not support file downloads."
@@ -8761,10 +8575,8 @@ msgid "New email template"
 msgstr "تعديل القالب"
 
 #: pretalx/orga/views/organiser.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "The invitations have been sent."
-msgstr "تم إرسال الدعوة!"
+msgstr "تم إرسال الدعوات."
 
 #: pretalx/orga/views/organiser.py
 msgid "The team was removed."
@@ -8808,16 +8620,11 @@ msgid "The organiser and all related data have been deleted."
 msgstr "تم حذف المسار."
 
 #: pretalx/orga/views/person.py
-#, fuzzy
-#| msgid ""
-#| "Your API token has been regenerated. The previous token will not be "
-#| "usable any longer."
 msgid ""
 "This is your new API token. Please make sure to save it, as it will not be "
 "shown again:"
 msgstr ""
-"تم إعادة إنشاء رمز API المميز الخاص بك. لن يكون الرمز السابق قابلاً للاستخدام "
-"بعد الآن."
+"هذا هو رمز API الجديد الخاص بك. يرجى التأكد من حفظه، إذ لن يتم عرضه مرة أخرى:"
 
 #: pretalx/orga/views/person.py
 #, fuzzy
@@ -9282,26 +9089,23 @@ msgid "There already exists an account for this email address."
 msgstr ""
 
 #: pretalx/schedule/domain/warnings.py
-#, fuzzy, python-brace-format
-#| msgid "The room is not available at the scheduled time."
+#, python-brace-format
 msgid "Room {room_name} is not available at the scheduled time."
-msgstr "القاعة غير متوفرة في الوقت المحدد."
+msgstr "القاعة {room_name} غير متوفرة في الوقت المحدد."
 
 #: pretalx/schedule/domain/warnings.py
 msgid "Another session in the same room overlaps with this one."
 msgstr ""
 
 #: pretalx/schedule/domain/warnings.py
-#, fuzzy, python-brace-format
-#| msgid "A speaker is not available at the scheduled time."
+#, python-brace-format
 msgid "{speaker} is not available at the scheduled time."
-msgstr "المتحدث غير متوفر في الوقت المحدد."
+msgstr "{speaker} غير متوفر في الوقت المحدد."
 
 #: pretalx/schedule/domain/warnings.py
-#, fuzzy, python-brace-format
-#| msgid "A speaker is holding another session at the scheduled time."
+#, python-brace-format
 msgid "{speaker} is scheduled for another session at the same time."
-msgstr "المتحدث يعقد جلسة أخرى في الوقت المحدد."
+msgstr "{speaker} لديه جلسة أخرى في نفس الوقت."
 
 #: pretalx/schedule/domain/warnings.py
 #, python-brace-format
@@ -9706,8 +9510,6 @@ msgid "submitted"
 msgstr "تمت عملية التقديم"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "تم التأكيد"
@@ -9857,11 +9659,10 @@ msgstr ""
 "هذا رمز الوصول لـ{event_name} CfP."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid "It will allow you to submit a proposal to the “{track}” track."
+#, python-brace-format
 msgid ""
 "It will allow you to submit a proposal to the following track(s): {tracks}."
-msgstr "سيسمح لك بإرسال المقترح إلى المسار \"{track}\"."
+msgstr "سيسمح لك بإرسال المقترح إلى المسارات التالية: {tracks}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -9878,15 +9679,7 @@ msgid "This access code is valid until {date}."
 msgstr "رمز الوصول هذا صالح حتى تاريخ {date}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "\n"
-#| "Please follow this URL to use the code:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "I’m looking forward to your proposal!\n"
-#| "{name}"
+#, python-brace-format
 msgid ""
 "\n"
 "Please follow this URL to use the code:\n"
@@ -9902,7 +9695,7 @@ msgstr ""
 "   {url}\n"
 "\n"
 "نتطلع الى اقتراحكم!\n"
-"{name}"
+"{inviting_speaker}"
 
 #: pretalx/submission/interfaces/forms/feedback.py
 msgid "All speakers"
@@ -9951,10 +9744,8 @@ msgid "Confirmed speakers"
 msgstr "المتحدثين المعتمدين"
 
 #: pretalx/submission/interfaces/forms/question.py
-#, fuzzy
-#| msgid "If you select no question, all questions will be used."
 msgid "If you select no custom field, all will be used."
-msgstr "إذا لم تقم بتحدد أي سؤال ، فسيتم استخدام جميع الأسئلة."
+msgstr "إذا لم تقم بتحديد أي حقل مخصص ، فسيتم استخدامها جميعًا."
 
 #: pretalx/submission/interfaces/forms/review.py
 msgid "Enable submission comments"
@@ -10057,19 +9848,12 @@ msgstr ""
 "المقترح."
 
 #: pretalx/submission/interfaces/forms/submission.py
-#, fuzzy
-#| msgid ""
-#| "If you have a co-speaker, please add their email address here, and we "
-#| "will invite them to create an account. If you have more than one co-"
-#| "speaker, you can add more speakers after finishing the proposal process."
 msgid ""
 "If you have co-speakers, please add their email addresses here, and we will "
 "invite them to create an account."
 msgstr ""
-"إذا كان لديك متحدث مشارك ، يرجى إضافة عنوان بريده الإلكتروني هنا ، وسوف نقوم "
-"بدعوته/ها لإنشاء حساب. \n"
-"إذا كان لديك أكثر من متحدث مشارك ، فيمكنك إضافة المزيد من المتحدثين بعد "
-"الانتهاء من عملية تقديم الطلب (المقترح)."
+"إذا كان لديك متحدثون مشاركون ، يرجى إضافة عناوين بريدهم الإلكتروني هنا ، "
+"وسوف نقوم بدعوتهم لإنشاء حساب."
 
 #: pretalx/submission/interfaces/forms/submission.py
 msgid "Proposal states"
@@ -10126,34 +9910,25 @@ msgstr ""
 "يمكنك الإطلاع على الإصدار الحالي <a href=\"%(current_url)s\"> من هنا </a>."
 
 #: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgctxt "proposal/submission state"
-#| msgid "State"
 msgctxt "attendee signup state"
 msgid "State"
 msgstr "الحالة"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single track, or leave it open for "
-#| "all tracks."
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
 "all non-restricted tracks."
-msgstr "يمكنك تقييد رمز الوصول إلى مسار واحد ، أو تركه مفتوحًا لجميع المسارات."
+msgstr ""
+"يمكنك تقييد رمز الوصول إلى مسار واحد أو أكثر، أو تركه مفتوحًا لجميع المسارات "
+"غير المقيدة."
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single session type, or leave it "
-#| "open for all session types."
 msgid ""
 "You can restrict the access code to one or more session types, or leave it "
 "open for all non-restricted session types."
 msgstr ""
-"يمكنك تقييد رمز الدخول ضمن نوع جلسة واحدة ، أو تركه مفتوحًا لجميع أنواع "
-"الجلسات."
+"يمكنك تقييد رمز الدخول ضمن نوع جلسة واحد أو أكثر، أو تركه مفتوحًا لجميع أنواع "
+"الجلسات غير المقيدة."
 
 #: pretalx/submission/models/access_code.py
 msgid "You can set or change this date later to invalidate the access code."
@@ -10221,18 +9996,14 @@ msgid "Do you require an answer from every speaker or for every session?"
 msgstr "هل تطلب إجابة من كل متحدث أم لكل جلسة؟"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Set a deadline to make this question required after the given date."
 msgid "Set a deadline to make this field required after the given date."
-msgstr "وضع موعدًا نهائي لجعل هذا السؤال مطلوبًا بعد التاريخ المحدد."
+msgstr "وضع موعدًا نهائي لجعل هذا الحقل مطلوبًا بعد التاريخ المحدد."
 
 #: pretalx/submission/models/question.py
 msgid "freeze after"
 msgstr "بعد التعليق"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Set a deadline to stop changes to answers after the given date."
 msgid "Set a deadline to stop changes to responses after the given date."
 msgstr "تحدد موعدًا نهائيًا لإيقاف التغييرات على الإجابات بعد التاريخ المحدد."
 
@@ -10243,27 +10014,19 @@ msgid "Field required"
 msgstr "المتطلبات"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit this question to some tracks. Leave this field empty to "
-#| "apply to all tracks."
 msgid ""
 "You can limit this field to some tracks. Leave empty to apply to all tracks."
 msgstr ""
-"يمكنك تحديد هذا السؤال على بعض المسارات. اترك هذا الحقل فارغًا ليتم تطبيقه "
-"على جميع المسارات."
+"يمكنك قصر هذا الحقل على بعض المسارات. اتركه فارغًا ليتم تطبيقه على جميع "
+"المسارات."
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit this question to some session types. Leave this field empty "
-#| "to apply to all session types."
 msgid ""
 "You can limit this field to some session types. Leave empty to apply to all "
 "session types."
 msgstr ""
-"يمكنك طرح هذا السؤال ضمن أنواع الجلسات محددة. اترك هذا الحقل فارغًا لتطبيقه "
-"على جميع أنواع الجلسات."
+"يمكنك قصر هذا الحقل على أنواع جلسات محددة. اتركه فارغًا لتطبيقه على جميع "
+"أنواع الجلسات."
 
 #: pretalx/submission/models/question.py
 #, fuzzy
@@ -10289,10 +10052,8 @@ msgid "Label"
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Will appear just like this text below the question input field."
 msgid "Will appear just like this text below the custom input field."
-msgstr "سيظهر تمامًا مثل هذا النص أسفل حقل إدخال السؤال."
+msgstr "سيظهر تمامًا مثل هذا النص أسفل حقل الإدخال المخصص."
 
 #: pretalx/submission/models/question.py
 msgid "default answer"
@@ -10323,28 +10084,20 @@ msgid "active"
 msgstr "نشط"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Inactive questions will no longer be asked."
 msgid "Inactive fields will no longer be shown."
-msgstr "لن يتم طرح الأسئلة غير النشطة بعد الآن."
+msgstr "لن يتم عرض الحقول غير النشطة بعد الآن."
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Answers contain personal data"
 msgid "Responses contain personal data"
 msgstr "تحتوي الإجابات على بيانات شخصية"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "If a user deletes their account, answers of questions for personal data "
-#| "will be removed, too."
 msgid ""
 "If a user deletes their account, responses containing personal data will be "
 "removed, too."
 msgstr ""
-"إذا قام أحد المستخدمين بحذف حسابه ، فستتم أيضًا إزالة إجابات الأسئلة الخاصة "
-"بالبيانات الشخصية."
+"إذا قام أحد المستخدمين بحذف حسابه ، فستتم أيضًا إزالة الإجابات التي تحتوي على "
+"بيانات شخصية."
 
 #: pretalx/submission/models/question.py
 msgid "Minimum text length in characters or words (set in CfP settings)."
@@ -10381,15 +10134,11 @@ msgid "Show answers to reviewers"
 msgstr "عرض الإجابات للمراجعين"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "Should answers to this question be shown to reviewers? This is helpful if "
-#| "you want to collect personal information, but use anonymous reviews."
 msgid ""
 "Should responses to this field be shown to reviewers? This is helpful if you "
 "want to collect personal information, but use anonymous reviews."
 msgstr ""
-"هل يجب عرض الإجابات على هذا السؤال للمشاركين؟ هذا مفيد إذا كنت ترغب في جمع "
+"هل يجب عرض الإجابات على هذا الحقل للمراجعين؟ هذا مفيد إذا كنت ترغب في جمع "
 "المعلومات الشخصية ، ولكن استخدام المراجعات مجهولة المصدر."
 
 #: pretalx/submission/models/question.py
@@ -10582,8 +10331,6 @@ msgid "Tag"
 msgstr "Tag"
 
 #: pretalx/submission/models/tag.py pretalx/submission/models/track.py
-#, fuzzy
-#| msgid "Color"
 msgid "Colour"
 msgstr "اللون"
 
@@ -10685,11 +10432,8 @@ msgid "This speaker is not a speaker of the given submission."
 msgstr ""
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid ""
-#| "Please select a deadline after which the question should become mandatory."
 msgid "Please select a deadline after which the field should become mandatory."
-msgstr "الرجاء تحديد موعد نهائي يصبح السؤال بعده إلزاميًا."
+msgstr "الرجاء تحديد موعد نهائي يصبح الحقل بعده إلزاميًا."
 
 #: pretalx/submission/validators/question.py
 #, fuzzy

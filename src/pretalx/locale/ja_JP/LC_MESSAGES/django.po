@@ -124,20 +124,14 @@ msgstr ""
 "対してのものではありません。"
 
 #: pretalx/agenda/templates/agenda/feedback_form.html
-#, fuzzy
-#| msgid ""
-#| "Reviews are a valuable tool for speakers to improve their content and "
-#| "presentation. Even a very short review can prove very valuable to a "
-#| "speaker – but we’d like to ask you to take the time and find a "
-#| "constructive way to communicate your feedback."
 msgid ""
 "Feedback is a valuable tool for speakers to improve their content and "
 "presentation. Even short feedback can prove valuable to a speaker! Please "
 "take the time and communicate your thoughts in a constructive way."
 msgstr ""
-"レビューは、スピーカーにとって、内容やプレゼンテーションを改善するための貴重"
-"なツールです。短いレビューであっても、スピーカーにとっては非常に価値のあるも"
-"のですが、可能であれば時間をかけて建設的な方法で感想を伝えてください。"
+"感想は、スピーカーにとって、内容やプレゼンテーションを改善するための貴重な"
+"ツールです。短い感想であっても、スピーカーにとっては価値のあるものです！時間"
+"をかけて、建設的な方法で感想を伝えてください。"
 
 #: pretalx/agenda/templates/agenda/feedback_form.html
 msgid "You can’t give feedback for this session at this time."
@@ -270,8 +264,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/schedule_nojs.html
-#, fuzzy, python-format
-#| msgid "No talks on %(weekday)s, %(current_day)s."
+#, python-format
 msgid "No sessions on %(weekday)s, %(current_day)s."
 msgstr "%(weekday)s, %(current_day)s には講演がありません。"
 
@@ -293,8 +286,6 @@ msgid "Requires signup"
 msgstr "必須"
 
 #: pretalx/agenda/templates/agenda/speaker.html pretalx/orga/tables/feedback.py
-#, fuzzy
-#| msgid "Session"
 msgid "Session"
 msgid_plural "Sessions"
 msgstr[0] "講演"
@@ -376,8 +367,6 @@ msgid "Your favourites could only be saved locally in your browser."
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Filter"
 msgid "Filters"
 msgstr "フィルター"
 
@@ -616,8 +605,6 @@ msgid "Title"
 msgstr "タイトル"
 
 #: pretalx/cfp/flow/utils.py pretalx/submission/interfaces/forms/submission.py
-#, fuzzy
-#| msgid "Additional Speaker"
 msgid "Additional speakers"
 msgstr "追加講演者"
 
@@ -831,15 +818,12 @@ msgid "Custom fields"
 msgstr "カスタムメール"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid ""
-#| "You can enter proposals until %(deadline)s (%(timezone)s), "
-#| "%(until_string)s from now."
+#, python-format
 msgid ""
 "Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
 msgstr ""
-"今から %(deadline)s (%(timezone)s), %(until_string)s まで、投稿を入力できま"
-"す。"
+"投稿の受付は %(deadline)s (%(timezone)s) に締め切られます。今から "
+"%(until_string)s 後です。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #, fuzzy, python-format
@@ -848,10 +832,9 @@ msgid "Submissions open on %(opening)s (%(timezone)s)."
 msgstr "セッション公募は %(deadline)s (%(timezone)s) で締め切りました。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid "This Call for Papers closed on %(deadline)s (%(timezone)s)."
+#, python-format
 msgid "Submissions closed on %(deadline)s (%(timezone)s)."
-msgstr "セッション公募は %(deadline)s (%(timezone)s) で締め切りました。"
+msgstr "投稿の受付は %(deadline)s (%(timezone)s) に締め切りました。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -874,8 +857,6 @@ msgstr "確定済"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
 msgstr "キャンセル済"
 
@@ -1091,16 +1072,12 @@ msgstr ""
 "のデータは、提案内容が確定した時点で一般に公開されます。"
 
 #: pretalx/cfp/templates/cfp/event/user_submission_confirm.html
-#, fuzzy
-#| msgid ""
-#| "Please provide us with your available hours during the event, so that we "
-#| "can schedule your event accordingly:<p>"
 msgid ""
 "Please provide us with your available hours during the event, so that we can "
 "schedule your session accordingly:"
 msgstr ""
 "スケジュール作成の参考にしますので、イベント期間中あなたが参加可能な時間帯を"
-"入力してください。<p>"
+"入力してください。"
 
 #: pretalx/cfp/templates/cfp/event/user_submission_confirm_error.html
 #, fuzzy
@@ -1307,10 +1284,8 @@ msgid "Resources will be publicly visible unless marked as private."
 msgstr "公演スケジュールが公開されると、内容が一般に公開されます。"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#, fuzzy
-#| msgid "This proposal has no file uploads yet."
 msgid "This proposal has no resources yet."
-msgstr "この投稿にはまだファイルが添付されていません。"
+msgstr "この投稿にはまだ参考資料がありません。"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #: pretalx/orga/templates/orga/includes/event_links_formset.html
@@ -1346,8 +1321,6 @@ msgstr[0] "登壇者"
 msgstr[1] ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#, fuzzy
-#| msgid "Submitters"
 msgid "Submitter"
 msgid_plural "Submitters"
 msgstr[0] "投稿者"
@@ -1355,10 +1328,8 @@ msgstr[1] "投稿者"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/templates/orga/organiser/team/update.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitation"
-msgstr "招待送付の一時停止"
+msgstr "保留中の招待"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/views/organiser.py pretalx/orga/views/submission.py
@@ -1716,8 +1687,6 @@ msgid "Users"
 msgstr "User"
 
 #: pretalx/common/log.py pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Mail templates"
 msgid "Email templates"
 msgstr "メールテンプレート"
 
@@ -1745,8 +1714,6 @@ msgstr ""
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
 #: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "Event"
 msgid "Event"
 msgid_plural "Events"
 msgstr[0] "イベント"
@@ -1968,10 +1935,8 @@ msgid "An invitation was retracted."
 msgstr "チームへの招待が再トレースされました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "招待を送りました！"
+msgstr "招待を送りました。"
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -2028,22 +1993,16 @@ msgid "The organiser was deleted."
 msgstr "提案が削除されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was added."
 msgid "A custom field was added."
-msgstr "質問が追加されました。"
+msgstr "カスタムフィールドが追加されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was deleted."
 msgid "A custom field was deleted."
-msgstr "質問が削除されました。"
+msgstr "カスタムフィールドが削除されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was modified."
 msgid "A custom field was modified."
-msgstr "質問が変更されました。"
+msgstr "カスタムフィールドが変更されました。"
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2070,22 +2029,16 @@ msgid "The CfP configuration was reset to defaults."
 msgstr "情報が削除されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was added."
 msgid "A custom field option was added."
-msgstr "質問のオプションが追加されました。"
+msgstr "カスタムフィールドのオプションが追加されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was deleted."
 msgid "A custom field option was deleted."
-msgstr "質問のオプションが削除されました。"
+msgstr "カスタムフィールドのオプションが削除されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was modified."
 msgid "A custom field option was modified."
-msgstr "質問のオプションが変更されました。"
+msgstr "カスタムフィールドのオプションが変更されました。"
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2198,10 +2151,8 @@ msgid "A speaker was removed from the proposal."
 msgstr "登壇者が提案から削除されました。"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "招待を送りました！"
+msgstr "講演者への招待を送りました。"
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2396,8 +2347,6 @@ msgstr ""
 #: pretalx/orga/templates/orga/mails/send_draft_reminders.html
 #: pretalx/orga/templates/orga/schedule/release.html
 #: pretalx/orga/views/mails.py pretalx/schedule/interfaces/forms/schedule.py
-#, fuzzy
-#| msgid "Mail templates"
 msgid "Email template"
 msgstr "メールテンプレート"
 
@@ -2595,9 +2544,6 @@ msgstr "登録"
 
 #: pretalx/common/templates/common/forms/field.html pretalx/orga/forms/cfp.py
 #: pretalx/orga/templates/orga/settings/form.html
-#, fuzzy
-#| msgctxt "form"
-#| msgid "Optional"
 msgid "Optional"
 msgstr "オプション"
 
@@ -2693,9 +2639,7 @@ msgid "Page %(page)s of %(of)s (%(count)s elements)"
 msgstr "ページ %(page)s / %(of)s (%(count)s 要素)"
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy, python-format
-#| msgid "%(count)s element"
-#| msgid_plural "%(count)s elements"
+#, python-format
 msgctxt "Shown at the bottom of lists, always > 1 elements."
 msgid "%(count)s elements"
 msgstr "%(count)s 要素"
@@ -2914,8 +2858,6 @@ msgid "Send"
 msgstr "送信"
 
 #: pretalx/common/text/phrases.py pretalx/submission/models/review.py
-#, fuzzy
-#| msgid "all"
 msgid "All"
 msgstr "全て"
 
@@ -2987,9 +2929,6 @@ msgid "New password (again)"
 msgstr "新パスワード（確認用）"
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
-#| msgid ""
-#| "You entered two different passwords. Please input the same one twice!"
 msgid "You entered two different passwords. Please enter the same one twice!"
 msgstr "2つのパスワードの内容が違います。同じものを2回入力してください。"
 
@@ -3081,14 +3020,8 @@ msgstr ""
 "す: ."
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
-#| msgid ""
-#| "The duration in minutes. Leave empty for default duration for this "
-#| "session type."
 msgid "Leave empty to use the default duration for the session type."
-msgstr ""
-"待ち時間（分）。この投稿タイプには標準の待ち時間を適用する場合、空欄にしてお"
-"いてください。"
+msgstr "空欄にすると、投稿タイプの標準の所要時間が適用されます。"
 
 #: pretalx/common/text/phrases.py
 msgid "Use this if you want an illustration to go with your proposal."
@@ -3759,30 +3692,18 @@ msgid "Logo"
 msgstr "Logo"
 
 #: pretalx/event/models/event.py
-#, fuzzy
-#| msgid ""
-#| "If you provide a logo image, your event’s name will not be shown in the "
-#| "event header. The logo will be displayed left-aligned, and be allowed to "
-#| "grow up to the width of theevent content, if it is larger than that."
 msgid ""
 "If you provide a logo image, your event’s name will not be shown in the "
 "event header. The logo will be scaled down to a height of 140px."
 msgstr ""
 "ロゴ画像を提供した場合、イベントヘッダーにはイベント名は表示されません。ロゴ"
-"は左寄せで表示され、それ以上の大きさの場合はイベント内容の横幅まで大きくなる"
-"ことがあります。"
+"は高さ140pxに縮小されます。"
 
 #: pretalx/event/models/event.py
 msgid "Header image"
 msgstr "ヘッダイメージ"
 
 #: pretalx/event/models/event.py
-#, fuzzy
-#| msgid ""
-#| "If you provide a header image, it will be displayed instead of your "
-#| "event’s color and/or header pattern at the top of all event pages. It "
-#| "will be center-aligned, so when the window shrinks, the center parts will "
-#| "continue to be displayed, and not stretched."
 msgid ""
 "If you provide a header image, it will be displayed instead of your event’s "
 "color and/or header pattern at the top of all event pages. It will be center-"
@@ -4019,8 +3940,6 @@ msgid "Please pick at least one permission for this team!"
 msgstr "講演が行われる場所は、最低でも1つ以上入力してください。"
 
 #: pretalx/mail/domain/context.py
-#, fuzzy
-#| msgid "The event’s full name."
 msgid "The event’s full name"
 msgstr "イベントのフルネーム"
 
@@ -4132,10 +4051,8 @@ msgstr "提案が該当するトラック"
 
 #: pretalx/mail/domain/context.py pretalx/submission/models/submission.py
 #: pretalx/submission/models/type.py
-#, fuzzy
-#| msgid "Default duration in minutes"
 msgid "Duration in minutes"
-msgstr "標準の待ち時間（分）"
+msgstr "所要時間（分）"
 
 #: pretalx/mail/domain/context.py
 msgid ""
@@ -4679,20 +4596,7 @@ msgid "We have some questions about your proposal"
 msgstr "あなたの提案にたいしていくつか質問があります。"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "We have some open questions about yourself and your proposal that we’d\n"
-#| "like to ask you to answer:\n"
-#| "\n"
-#| "{questions}\n"
-#| "\n"
-#| "You can answer them at {url}.\n"
-#| "\n"
-#| "Please do not hesitate to contact us if you have any questions in turn!\n"
-#| "\n"
-#| "The {event_name} orga"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -4716,13 +4620,14 @@ msgstr ""
 "\n"
 "回答については、 {url} から入力することができます。\n"
 "\n"
+"ご不明な点がございましたら、お気軽にお問い合わせください。\n"
+"\n"
 "{event_name} 運営チーム"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "New {event} proposal: {title}"
+#, python-brace-format
 msgid "New proposal: {proposal_title}"
-msgstr "新しいイベント {event} への投稿: {title}"
+msgstr "新しい投稿: {proposal_title}"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -4750,28 +4655,12 @@ msgstr ""
 "{event_name} カンファレンスシステムより。\n"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "You have been added to a proposal for {event}"
+#, python-brace-format
 msgid "You have been added to a proposal for {event_name}"
-msgstr "あなたが {event} の投稿に加えられました"
+msgstr "あなたが {event_name} の投稿に加えられました"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "You have been set as the speaker of a proposal to the Call for "
-#| "Participation\n"
-#| "of {event}, titled “{title}”. An account has been created for you – "
-#| "please follow\n"
-#| "this link to set your account password.\n"
-#| "\n"
-#| "{invitation_link}\n"
-#| "\n"
-#| "Afterwards, you can edit your user profile and see the state of your "
-#| "proposal.\n"
-#| "\n"
-#| "The {event} orga crew"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -4788,35 +4677,18 @@ msgid ""
 msgstr ""
 "こんにちは！\n"
 "\n"
-"あなたが {event} の講演 “{title}” の参加公募に関する講演発表者として登録され"
-"ています。 \n"
-"あなたのアカウントは既に登録されていますので、以下のリンクをクリックし、パス"
-"ワードを設定してください。\n"
+"あなたは {event_name} の投稿 “{proposal_title}” に追加されました。\n"
+"主催者があなたの講演者プロフィールを作成しました。以下のリンクからプロフィー"
+"ルを引き継ぎ、内容を確認してください。\n"
 "\n"
 "    {invitation_link}\n"
 "\n"
-"アカウント設定後、ユーザプロファイルや、あなたの投稿の状態を管理することがで"
-"きます。\n"
+"その後、プロフィールの編集や、あなたの投稿の状態の確認ができます。\n"
 "\n"
 "{event} 開催チームより"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "You have been set as the speaker of a proposal to the Call for "
-#| "Participation\n"
-#| "of {event}, titled “{title}”. An account has been created for you – "
-#| "please follow\n"
-#| "this link to set your account password.\n"
-#| "\n"
-#| "{invitation_link}\n"
-#| "\n"
-#| "Afterwards, you can edit your user profile and see the state of your "
-#| "proposal.\n"
-#| "\n"
-#| "The {event} orga crew"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -4831,17 +4703,13 @@ msgid ""
 msgstr ""
 "こんにちは！\n"
 "\n"
-"あなたが {event} の講演 “{title}” の参加公募に関する講演発表者として登録され"
-"ています。 \n"
-"あなたのアカウントは既に登録されていますので、以下のリンクをクリックし、パス"
-"ワードを設定してください。\n"
+"あなたは {event_name} の投稿 “{proposal_title}” に追加されました。\n"
+"以下のリンクから、ユーザプロファイルの編集や、あなたの投稿の状態の確認ができ"
+"ます。\n"
 "\n"
-"    {invitation_link}\n"
+"    {proposal_url}\n"
 "\n"
-"アカウント設定後、ユーザプロファイルや、あなたの投稿の状態を管理することがで"
-"きます。\n"
-"\n"
-"{event} 開催チームより"
+"{event_name} 開催チームより"
 
 #: pretalx/mail/template_phrases.py
 #, fuzzy
@@ -4959,19 +4827,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi,\n"
-#| "\n"
-#| "just writing you to let you know that your Call for Participation is now\n"
-#| "closed. You’ll find a list of all your {submission_count} proposals "
-#| "here:\n"
-#| "{event_submissions}\n"
-#| "\n"
-#| "You can add reviewers here: {event_team}\n"
-#| "You can review proposals here: {event_review}\n"
-#| "And create your schedule here, once you have accepted proposals: "
-#| "{event_schedule}\n"
+#, python-brace-format
 msgid ""
 "Hi,\n"
 "\n"
@@ -4990,12 +4846,16 @@ msgstr ""
 "こんにちは！\n"
 "\n"
 "提案の受付期間が終了したので、ご連絡差し上げました。\n"
-"{submission_count} 個の提案をこちらのページから確認することができます:\n"
-"{event_submissions}\n"
+"今後数日間に役立つリンクを以下にまとめました:\n"
 "\n"
-"レビュアーを追加するのはこちら: {event_team}\n"
-"提案をレビューするのはこちら: {event_review}\n"
-"提案を受け付けたあと、スケジュールを作成するのはこちら: {event_schedule}\n"
+"- {submission_count} 個の提案をこちらのページから確認することができます:\n"
+"  {event_submissions}\n"
+"- レビュアーを追加するのはこちら:\n"
+"  {event_team}\n"
+"- 提案をレビューするのはこちら:\n"
+"  {event_review}\n"
+"- 提案を受け付けたあと、スケジュールを作成するのはこちら:\n"
+"  {event_schedule}\n"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5052,25 +4912,16 @@ msgid "Perform update checks"
 msgstr "更新チェックの実行"
 
 #: pretalx/orga/forms/admin.py
-#, fuzzy
-#| msgid ""
-#| "During the update check, pretalx will report an anonymous, unique "
-#| "installation ID, the current version of pretalx and your installed "
-#| "plugins and the number of active and inactive events in your installation "
-#| "to servers operated by the pretalx developers. We will only store "
-#| "anonymous data, never any IP addresses and we will not know who you are "
-#| "or where to find your instance. You can disable this behavior here at any "
-#| "time."
 msgid ""
 "During the update check, pretalx will report a random (but stable) "
 "installation ID, the current version of pretalx and of your installed "
 "plugins, your Python version and database engine, and the number of events "
 "in your installation to servers operated by the pretalx developers."
 msgstr ""
-"アップデートチェックの間、pretalxは匿名のユニークなインストールID、pretalxの"
-"現在のバージョン、インストールされているプラグイン、インストール中のアクティ"
-"ブなイベントと非アクティブなイベントの数をpretalx開発者によって運営されている"
-"サーバーに報告します。この機能はいつでも無効にすることができます。"
+"アップデートチェックの間、pretalxはランダムな（ただし不変の）インストールID、"
+"pretalxおよびインストールされているプラグインの現在のバージョン、Pythonのバー"
+"ジョンとデータベースエンジン、インストール中のイベントの数をpretalx開発者に"
+"よって運営されているサーバーに報告します。"
 
 #: pretalx/orga/forms/admin.py
 msgid "Email notifications"
@@ -5161,8 +5012,6 @@ msgstr "デフォルトのアドレスを使用するには空のままにしま
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "help text"
 msgid "Help text"
 msgstr "ヘルプテキスト"
 
@@ -5177,8 +5026,6 @@ msgid "Visibility"
 msgstr "空き時間"
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Require"
 msgid "Required"
 msgstr "必須"
 
@@ -5506,27 +5353,20 @@ msgid "Please provide an email address."
 msgstr "有効なメールアドレスをご記入ください。"
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid "Unofficial translation"
 msgid "Community translations"
-msgstr "非公式翻訳"
+msgstr "コミュニティ翻訳"
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid ""
-#| "This translation is not maintained by the pretalx team. We cannot vouch "
-#| "for its correctness and new or recently changed features might not be "
-#| "translated and will show in English instead. You can help translating at "
-#| "github.com/pretalx/pretalx."
 msgid ""
 "These translations are not maintained by the pretalx project. We cannot "
 "vouch for their correctness and new or recently changed features might not "
 "be translated and will show in English instead. You can improve community "
 "translations at translate.pretalx.com."
 msgstr ""
-"この翻訳はpretalxチームによって管理されているものではありません。また、新しい"
-"機能や変更点は翻訳されておらず、代わりに英語で表示される可能性があります。翻"
-"訳を手伝っていただける方は github.com/pretalx/pretalx までお願いします。"
+"これらの翻訳はpretalxプロジェクトによって管理されているものではありません。正"
+"確性は保証できません。また、新しい機能や変更点は翻訳されておらず、代わりに英"
+"語で表示される可能性があります。コミュニティ翻訳は translate.pretalx.com で改"
+"善できます。"
 
 #: pretalx/orga/phrases.py
 #, fuzzy
@@ -5647,20 +5487,13 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid ""
-#| "This question is currently active, it will be asked during submission."
 msgid "This field is currently active, it will be asked during submission."
-msgstr "この質問は現在有効です。提案時に質問として利用されます。"
+msgstr "このフィールドは現在有効です。提案時に質問として利用されます。"
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid ""
-#| "This question is currently inactive, and will not be asked during "
-#| "submission."
 msgid ""
 "This field is currently inactive, and will not be asked during submission."
-msgstr "この質問は現在無効なので、投稿中に質問されることはありません。"
+msgstr "このフィールドは現在無効なので、投稿中に質問されることはありません。"
 
 #: pretalx/orga/tables/admin.py pretalx/submission/interfaces/exporters.py
 #, fuzzy
@@ -5712,8 +5545,6 @@ msgstr "テンプレート"
 #: pretalx/orga/tables/mail.py
 #: pretalx/orga/templates/orga/mails/compose_choice.html
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Send mails"
 msgid "Send emails"
 msgstr "メールを送信"
 
@@ -5768,10 +5599,8 @@ msgstr "登壇者なし"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitations"
-msgstr "招待送付の一時停止"
+msgstr "保留中の招待"
 
 #: pretalx/orga/tables/submission.py
 #, fuzzy
@@ -5801,8 +5630,6 @@ msgid "Average"
 msgstr "平均スコア"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Your Score"
 msgid "Your score"
 msgstr "あなたのスコア"
 
@@ -6339,19 +6166,14 @@ msgid "Edit field"
 msgstr "スケジュールを非表示"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
-#, fuzzy
-#| msgid ""
-#| "If you mark a Yes/No question as required, it means that the user has to "
-#| "select Yes and No is not accepted. If you want to allow both options, do "
-#| "not make this field required."
 msgid ""
 "If you mark a Yes/No field as required, it means that the user has to select "
 "Yes and No is not accepted. If you want to allow both options, do not make "
 "this field required."
 msgstr ""
-"Yes/Noの質問を必須とマークした場合、ユーザーはYesを選択しなければならず、Noは"
-"受け付けられないことを意味します。両方のオプションを許可したい場合は、この"
-"フィールドを必須にしないでください。"
+"Yes/Noのフィールドを必須とマークした場合、ユーザーはYesを選択しなければなら"
+"ず、Noは受け付けられないことを意味します。両方のオプションを許可したい場合"
+"は、このフィールドを必須にしないでください。"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
 #, fuzzy
@@ -6366,8 +6188,6 @@ msgid "Input validation"
 msgstr "招待"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
-#, fuzzy
-#| msgid "Answer options"
 msgid "Response options"
 msgstr "回答の選択肢"
 
@@ -6409,34 +6229,28 @@ msgid "Download all files"
 msgstr "ZIPダウンロード"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy
-#| msgid "Nobody has answered this question at the moment."
 msgid "Nobody has responded to this field at the moment."
-msgstr "この質問には今のところ誰も答えていません。"
+msgstr "このフィールドには今のところ誰も回答していません。"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy, python-format
-#| msgid ""
-#| "This question has been answered <strong>%(count)s</strong>, "
-#| "<strong>%(missing)s</strong> answers are still missing."
+#, python-format
 msgid ""
 "This field has <strong>%(count)s</strong> responses, "
 "<strong>%(missing)s</strong> <a "
 "href=\"%(base_search_url)s__unanswered__\">are still missing</a>."
 msgstr ""
-"この質問は<strong>%(count)s</strong> "
-"個回答され、<strong>%(missing)s</strong>の回答がまだありません。"
+"このフィールドには<strong>%(count)s</strong>件の回答があり、"
+"<strong>%(missing)s</strong>件の回答が<a "
+"href=\"%(base_search_url)s__unanswered__\">まだありません</a>。"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy, python-format
-#| msgid ""
-#| "This question has been answered <strong>%(count)s</strong>, and no "
-#| "answers are missing."
+#, python-format
 msgid ""
 "This field has <strong>%(count)s</strong> responses, and no answers are "
 "missing."
 msgstr ""
-"この質問は<strong>%(count)s</strong>個回答され、未回答のものはありません。"
+"このフィールドには<strong>%(count)s</strong>件の回答があり、未回答のものはあ"
+"りません。"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
 #: pretalx/submission/models/question.py
@@ -6453,27 +6267,20 @@ msgid "%%"
 msgstr "%%"
 
 #: pretalx/orga/templates/orga/cfp/question/list.html
-#, fuzzy
-#| msgid "Send out reminders for unanswered questions"
 msgid "Send out reminders for custom fields without responses"
-msgstr "未回答の質問に対してリマインダーを送信する"
+msgstr "未回答のカスタムフィールドに対してリマインダーを送信する"
 
 #: pretalx/orga/templates/orga/cfp/question/list.html
-#, fuzzy
-#| msgid ""
-#| "Questions can help you sort out additional details with speakers, such as "
-#| "clothing sizes, special requirements such as dietary needs, or "
-#| "accommodation. Questions can be asked either on a per-proposal level, or "
-#| "per speaker, as you see fit."
 msgid ""
 "Custom fields can help you sort out additional details with speakers, such "
 "as clothing sizes, special requirements such as dietary needs, or "
 "accommodation. Custom fields can be configured either on a per-proposal "
 "level, or per speaker, as you see fit."
 msgstr ""
-"質問は、服装のサイズ、食事の必要性などの特別な要件、宿泊先など、スピーカーと"
-"の詳細を整理するのに役立ちます。質問は、応募者ごとのレベルでも、スピーカーご"
-"とのレベルでも、お好きなように質問することができます。"
+"カスタムフィールドは、服装のサイズ、食事の必要性などの特別な要件、宿泊先な"
+"ど、スピーカーとの詳細を整理するのに役立ちます。カスタムフィールドは、応募者"
+"ごとのレベルでも、スピーカーごとのレベルでも、お好きなように設定することがで"
+"きます。"
 
 #: pretalx/orga/templates/orga/cfp/question/remind.html
 msgid "Send out reminders"
@@ -6582,17 +6389,12 @@ msgstr ""
 "トラックの色は、参加者がスケジュールを選ぶのに役立ちます。"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy
-#| msgid ""
-#| "Your event has been created and you’re ready to go! Check out the event "
-#| "settings, set up your Call for Papers with session types and questions, "
-#| "and you’re ready to go!"
 msgid ""
 "Your event has been created! Check out the event settings, set up your Call "
 "for Proposals with session types and custom fields, and you’re ready to go!"
 msgstr ""
-"イベントが作成され、準備が整いました！イベントの設定を確認し、投稿タイプや質"
-"問をセットアップすることで論文募集を設定しましょう。"
+"イベントが作成されました！イベントの設定を確認し、投稿タイプやカスタムフィー"
+"ルドを設定して提案の募集を準備すれば、準備完了です！"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Your event is <strong>not public</strong> yet"
@@ -6777,11 +6579,9 @@ msgid "Not public"
 msgstr "非公開"
 
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
-#, fuzzy
-#| msgid "Accept Mail"
 msgctxt "email template: acceptance notification"
 msgid "Accept email"
-msgstr "受領されたメール"
+msgstr "受理メール"
 
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
 #, fuzzy
@@ -6889,8 +6689,6 @@ msgstr "チームへ参加する！"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "Mail Editor"
 msgid "Email editor"
 msgstr "メールエディタ"
 
@@ -7015,12 +6813,6 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/mailtemplate/list.html
-#, fuzzy
-#| msgid ""
-#| "You can edit the default templates and your custom templates for emails "
-#| "here. If you want to send emails to some or all of your speakers, head "
-#| "over to the “Send Emails” tab. Mails queued for sending are in the "
-#| "“Outbox” tab."
 msgid ""
 "You can edit the default templates and your custom templates for emails "
 "here. If you want to send emails to some or all of your speakers, head over "
@@ -7384,21 +7176,14 @@ msgid "Static HTML"
 msgstr "静的HTML"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-#, fuzzy
-#| msgid ""
-#| "The event schedule can be exported to a static HTML dump, so you can "
-#| "upload it to a normal file-serving web server like nginx. This is done "
-#| "automatically on schedule release, but you can also trigger that action "
-#| "here."
 msgid ""
 "A self-contained copy of the schedule pages, for hosting on any web server. "
 "Download builds the archive when none exists; regenerate it after schedule "
 "changes."
 msgstr ""
-"イベントスケジュールは静的なHTMLダンプファイルとしてエクスポートすることが可"
-"能で、生成されたHTMLファイルはnginxなどのウェブサーバに通常のファイル形式とし"
-"てアップロードすることができます。これはスケジュールをリリースする際に自動的"
-"に実施されますが、この項目から明示的に実施することも可能です。"
+"スケジュールページの自己完結型コピーで、任意のウェブサーバーでホストできま"
+"す。アーカイブがない場合は、ダウンロード時に作成されます。スケジュールを変更"
+"した後は再生成してください。"
 
 #: pretalx/orga/templates/orga/schedule/export.html
 #: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
@@ -7466,11 +7251,7 @@ msgid "This will be the very first schedule release."
 msgstr "初版のスケジュールリリースとなります。"
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "When releasing this new schedule, <strong>%(notifications)s notifications "
-#| "emails </strong> will be generated and placed in the outbox, to tell "
-#| "speakers about their session slots."
+#, python-format
 msgid ""
 "When releasing this new schedule, <strong>one notifications email </strong> "
 "can be generated and placed in the outbox, to tell speakers about their "
@@ -7481,12 +7262,11 @@ msgid_plural ""
 "their session slots."
 msgstr[0] ""
 "新しいスケジュールをリリースする際、講演者に対して講演のスロットについて連絡"
-"するための<strong>%(notifications)s 通知メール </strong>が生成され、送信箱に"
-"配置されます。"
+"するための<strong>1通の通知メール </strong>を生成し、送信箱に配置できます。"
 msgstr[1] ""
 "新しいスケジュールをリリースする際、講演者に対して講演のスロットについて連絡"
-"するための<strong>%(notifications)s 通知メール </strong>が生成され、送信箱に"
-"配置されます。"
+"するための<strong>%(count)s 通の通知メール </strong>を生成し、送信箱に配置で"
+"きます。"
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid "New schedule version"
@@ -7501,10 +7281,7 @@ msgstr ""
 "しません</strong>。"
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "%(unconfirmed)s sessions are still <strong>unconfirmed</strong> and will "
-#| "not show up on the public schedule."
+#, python-format
 msgid ""
 "One session is still <strong>unconfirmed</strong> and will not show up on "
 "the public schedule."
@@ -7512,11 +7289,11 @@ msgid_plural ""
 "%(count)s sessions are still <strong>unconfirmed</strong> and will not show "
 "up on the public schedule."
 msgstr[0] ""
-"講演 %(unconfirmed)s は<strong>未確認状態</strong>ですので、公開スケジュール"
-"にはまだ表示されていません。"
+"1件の講演は<strong>未確認状態</strong>ですので、公開スケジュールにはまだ表示"
+"されていません。"
 msgstr[1] ""
-"講演 %(unconfirmed)s は<strong>未確認状態</strong>ですので、公開スケジュール"
-"にはまだ表示されていません。"
+"%(count)s件の講演は<strong>未確認状態</strong>ですので、公開スケジュールには"
+"まだ表示されていません。"
 
 #: pretalx/orga/templates/orga/schedule/release.html
 #, fuzzy
@@ -7526,29 +7303,21 @@ msgid "See all unconfirmed sessions."
 msgstr "未確認の講演"
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "%(unscheduled)s sessions have <strong>not yet been scheduled</strong>."
+#, python-format
 msgid "One session has <strong>not yet been scheduled</strong>."
 msgid_plural "%(count)s sessions have <strong>not yet been scheduled</strong>."
-msgstr[0] ""
-"講演 %(unscheduled)s は<strong>まだスケジューリングされていません</strong>。"
+msgstr[0] "1件の講演は<strong>まだスケジューリングされていません</strong>。"
 msgstr[1] ""
-"講演 %(unscheduled)s は<strong>まだスケジューリングされていません</strong>。"
+"%(count)s件の講演は<strong>まだスケジューリングされていません</strong>。"
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid ""
-#| "%(no_track)s sessions have <strong>not yet been assigned a track</strong>."
+#, python-format
 msgid "One session has <strong>not yet been assigned a track</strong>."
 msgid_plural ""
 "%(count)s sessions have <strong>not yet been assigned a track</strong>."
-msgstr[0] ""
-"トラック %(no_track)s は<strong>まだトラックに割り当てられていません</"
-"strong>。"
+msgstr[0] "1件の講演が<strong>まだトラックに割り当てられていません</strong>。"
 msgstr[1] ""
-"トラック %(no_track)s は<strong>まだトラックに割り当てられていません</"
-"strong>。"
+"%(count)s件の講演が<strong>まだトラックに割り当てられていません</strong>。"
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid "Warnings"
@@ -7731,8 +7500,6 @@ msgid "Review Score category"
 msgstr "得点のレビュー"
 
 #: pretalx/orga/templates/orga/settings/review.html
-#, fuzzy
-#| msgid "Score"
 msgid "Scores"
 msgstr "スコア"
 
@@ -7840,12 +7607,10 @@ msgid "Widget preview"
 msgstr "ウィジェットプレビュー"
 
 #: pretalx/orga/templates/orga/settings/widget.html
-#, fuzzy
-#| msgid "This is roughly what your widget will look like by default:"
 msgid ""
 "This is roughly what your widget will look like if you choose the grid "
 "format:"
-msgstr "デフォルトの見た目は概ね以下のようになります: "
+msgstr "グリッド形式を選択した場合、概ね以下のような見た目になります:"
 
 #: pretalx/orga/templates/orga/speaker/export.html
 #, fuzzy
@@ -7939,8 +7704,6 @@ msgid "There are no pending changes to apply right now."
 msgstr "あなたが編集できる運営チームはありません"
 
 #: pretalx/orga/templates/orga/submission/base.html
-#, fuzzy
-#| msgid "Send mail to speakers"
 msgid "Send email to speakers"
 msgstr "講演者にメールを送信"
 
@@ -7985,10 +7748,8 @@ msgstr[0] "講演"
 msgstr[1] "講演"
 
 #: pretalx/orga/templates/orga/submission/list.html
-#, fuzzy
-#| msgid "Add new proposal"
 msgid "Add new session or proposal"
-msgstr "投稿を新規登録"
+msgstr "講演または投稿を新規登録"
 
 #: pretalx/orga/templates/orga/submission/review.html
 msgid "You’re not allowed to review or see reviews for your own proposals."
@@ -8085,11 +7846,9 @@ msgid "Add speaker"
 msgstr "講演者を追加"
 
 #: pretalx/orga/templates/orga/submission/state_change.html
-#, fuzzy
-#| msgid "Do you really want to change the state of this proposal?"
 msgid ""
 "Please confirm that you really want to change the state of this proposal."
-msgstr "この投稿の状態を変更して良いでしょうか？"
+msgstr "この投稿の状態を変更してよいか確認してください。"
 
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposal Statistics"
@@ -8225,18 +7984,13 @@ msgid "API Access"
 msgstr "APIアクセス"
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy, python-format
-#| msgid ""
-#| "This token can be used to access the <a %(apiurl)s>pretalx API</a>. You "
-#| "can generate a new token, which will invalidate the old one. To find out "
-#| "more, please have a look at the <a %(docurl)s> API documentation</a>."
+#, python-format
 msgid ""
 "API tokens can be used to access the <a %(apiurl)s>pretalx API</a>. To find "
 "out more, please have a look at the <a %(docurl)s> API documentation</a>."
 msgstr ""
-"このトークンを使って <a %(apiurl)s>pretalx API</a> を利用できます。新しいトー"
-"クンを生成すると、古いものは無効になります。詳細を知りたい場合 <a "
-"%(docurl)s> API documentation</a> をご覧ください。"
+"APIトークンを使って <a %(apiurl)s>pretalx API</a> を利用できます。詳細を知り"
+"たい場合 <a %(docurl)s>APIドキュメント</a> をご覧ください。"
 
 #: pretalx/orga/templates/orga/user.html
 #, fuzzy
@@ -8372,16 +8126,12 @@ msgstr ""
 "きます。"
 
 #: pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid ""
-#| "You cannot delete a question that has already been answered. We have "
-#| "deactivated the question instead."
 msgid ""
 "You cannot delete a custom field that has any responses. We have deactivated "
 "the field instead."
 msgstr ""
-"回答が行われた質問を削除することはできません。ただし、無効化することは可能で"
-"す。"
+"回答があるカスタムフィールドを削除することはできません。代わりにフィールドを"
+"無効化しました。"
 
 #: pretalx/orga/views/cfp.py
 msgid "This field does not support file downloads."
@@ -8490,13 +8240,10 @@ msgstr[0] "活動中のレビュアー"
 msgstr[1] "活動中のレビュアー"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "proposal is waiting for your review."
-#| msgid_plural "submissions are waiting for your review."
 msgid "proposal is waiting for your review"
 msgid_plural "proposals are waiting for your review"
-msgstr[0] "投稿は審査待ちです。"
-msgstr[1] "投稿は審査待ちです。"
+msgstr[0] "投稿は審査待ちです"
+msgstr[1] "投稿は審査待ちです"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -8689,10 +8436,9 @@ msgid "Sending emails"
 msgstr "メールを送信"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "{count} mails have been purged."
+#, python-brace-format
 msgid "{count} emails have been processed."
-msgstr "{count} 個のメールが切り離されました。"
+msgstr "{count} 個のメールが処理されました。"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -8700,14 +8446,10 @@ msgid "Do you really want to send {count} emails?"
 msgstr "本当に {count} 個のメールを送付して良いですか？"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid ""
-#| "This mail either does not exist or cannot be discarded because it was "
-#| "sent already."
 msgid ""
 "This email either does not exist or cannot be sent because it was sent "
 "already."
-msgstr "メールが存在しないか、あるいは送付済みのため破棄することができません"
+msgstr "メールが存在しないか、あるいは送付済みのため送信することができません。"
 
 #: pretalx/orga/views/mails.py
 msgid "This email had been sent already."
@@ -8786,8 +8528,7 @@ msgid "Composing emails"
 msgstr "メール作成"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "{count} mails have been sent."
+#, python-brace-format
 msgid "{count} emails have been sent."
 msgstr "{count} 個のメールが送付されました。"
 
@@ -8902,15 +8643,12 @@ msgid "The organiser and all related data have been deleted."
 msgstr "トラックが削除されました。"
 
 #: pretalx/orga/views/person.py
-#, fuzzy
-#| msgid ""
-#| "Your API token has been regenerated. The previous token will not be "
-#| "usable any longer."
 msgid ""
 "This is your new API token. Please make sure to save it, as it will not be "
 "shown again:"
 msgstr ""
-"APIトークンが再生成されました。以前のトークンはもう使うことができません。"
+"これが新しいAPIトークンです。再度表示されることはないので、必ず保存してくださ"
+"い:"
 
 #: pretalx/orga/views/person.py
 #, fuzzy
@@ -9316,10 +9054,8 @@ msgid "All accepted speakers"
 msgstr "すべての落選されたスピーカー"
 
 #: pretalx/person/models/information.py
-#, fuzzy
-#| msgid "All confirmed speakers"
 msgid "Only confirmed speakers"
-msgstr "すべての確認済みスピーカー"
+msgstr "確認済みのスピーカーのみ"
 
 #: pretalx/person/models/information.py
 #, fuzzy
@@ -9392,26 +9128,23 @@ msgid "There already exists an account for this email address."
 msgstr ""
 
 #: pretalx/schedule/domain/warnings.py
-#, fuzzy, python-brace-format
-#| msgid "The room is not available at the scheduled time."
+#, python-brace-format
 msgid "Room {room_name} is not available at the scheduled time."
-msgstr "予定された時間は部屋が使えません。"
+msgstr "予定された時間は部屋 {room_name} が使えません。"
 
 #: pretalx/schedule/domain/warnings.py
 msgid "Another session in the same room overlaps with this one."
 msgstr ""
 
 #: pretalx/schedule/domain/warnings.py
-#, fuzzy, python-brace-format
-#| msgid "A speaker is not available at the scheduled time."
+#, python-brace-format
 msgid "{speaker} is not available at the scheduled time."
-msgstr "予定された時間は発表者の都合がつかない時間児です。"
+msgstr "予定された時間は {speaker} の都合がつかない時間です。"
 
 #: pretalx/schedule/domain/warnings.py
-#, fuzzy, python-brace-format
-#| msgid "A speaker is holding another session at the scheduled time."
+#, python-brace-format
 msgid "{speaker} is scheduled for another session at the same time."
-msgstr "予定された時間に発表者が別の講演を行っています。"
+msgstr "{speaker} は同じ時間に別の講演が予定されています。"
 
 #: pretalx/schedule/domain/warnings.py
 #, python-brace-format
@@ -9817,8 +9550,6 @@ msgid "submitted"
 msgstr "提出済"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "確定済"
@@ -9978,11 +9709,10 @@ msgstr ""
 "イベント {event_name} のCfP のアクセスコードです."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid "It will allow you to submit a proposal to the “{track}” track."
+#, python-brace-format
 msgid ""
 "It will allow you to submit a proposal to the following track(s): {tracks}."
-msgstr "これにより、「{track}」トラックに提案を提出できるようになります。"
+msgstr "これにより、次のトラックに提案を提出できるようになります: {tracks}。"
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -9999,15 +9729,7 @@ msgid "This access code is valid until {date}."
 msgstr "このアクセスコードは{date}まで有効です。"
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "\n"
-#| "Please follow this URL to use the code:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "I’m looking forward to your proposal!\n"
-#| "{name}"
+#, python-brace-format
 msgid ""
 "\n"
 "Please follow this URL to use the code:\n"
@@ -10023,7 +9745,7 @@ msgstr ""
 "  {url}\n"
 "\n"
 "提案をお待ちしております！\n"
-"{name}"
+"{inviting_speaker}"
 
 #: pretalx/submission/interfaces/forms/feedback.py
 msgid "All speakers"
@@ -10177,18 +9899,12 @@ msgid ""
 msgstr "あなたの投稿の発表頻度を変更したい場合は、主催者までご連絡ください。"
 
 #: pretalx/submission/interfaces/forms/submission.py
-#, fuzzy
-#| msgid ""
-#| "If you have a co-speaker, please add their email address here, and we "
-#| "will invite them to create an account. If you have more than one co-"
-#| "speaker, you can add more speakers after finishing the proposal process."
 msgid ""
 "If you have co-speakers, please add their email addresses here, and we will "
 "invite them to create an account."
 msgstr ""
-"共同発表者がいる場合は、こちらにその方のメールアドレスを追加していただけれ"
-"ば、アカウントを作成するための招待を行います。複数の共同発表者がいる場合は、"
-"投稿プロセスが完了した後に追加することができます。"
+"共同発表者がいる場合は、こちらにその方々のメールアドレスを追加していただけれ"
+"ば、アカウントを作成するための招待を行います。"
 
 #: pretalx/submission/interfaces/forms/submission.py
 msgid "Proposal states"
@@ -10244,36 +9960,25 @@ msgid "You can create an access code <a href=\"{url}\">here</a>."
 msgstr "現在のバージョンは<a href=“%(current_url)s”>ここ</a>にあります。"
 
 #: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgctxt "proposal/submission state"
-#| msgid "State"
 msgctxt "attendee signup state"
 msgid "State"
 msgstr "状態"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single track, or leave it open for "
-#| "all tracks."
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
 "all non-restricted tracks."
 msgstr ""
-"アクセスコードは単一のトラックに限定することも可能ですし、すべてのトラックに"
-"適用することも可能です。"
+"アクセスコードは1つ以上のトラックに限定することも可能ですし、制限のないすべて"
+"のトラックに適用することも可能です。"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single session type, or leave it "
-#| "open for all session types."
 msgid ""
 "You can restrict the access code to one or more session types, or leave it "
 "open for all non-restricted session types."
 msgstr ""
-"アクセスコードは単一の投稿タイプに限定することも可能ですし、すべての投稿タイ"
-"プに適用することも可能です。"
+"アクセスコードは1つ以上の投稿タイプに限定することも可能ですし、制限のないすべ"
+"ての投稿タイプに適用することも可能です。"
 
 #: pretalx/submission/models/access_code.py
 msgid "You can set or change this date later to invalidate the access code."
@@ -10359,27 +10064,19 @@ msgid "Field required"
 msgstr "必須"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit this question to some tracks. Leave this field empty to "
-#| "apply to all tracks."
 msgid ""
 "You can limit this field to some tracks. Leave empty to apply to all tracks."
 msgstr ""
-"質問を特定のトラックに対してのみ適用することが可能です。すべてのトラックに対"
-"して質問を適用する場合、空欄にしておいてください。"
+"フィールドを特定のトラックに対してのみ適用することが可能です。すべてのトラッ"
+"クに対して適用する場合、空欄にしておいてください。"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit this question to some session types. Leave this field empty "
-#| "to apply to all session types."
 msgid ""
 "You can limit this field to some session types. Leave empty to apply to all "
 "session types."
 msgstr ""
-"質問を特定の投稿タイプに対してのみ適用することが可能です。すべての投稿タイプ"
-"に対して適用を行う場合は、空欄にしておいてください。"
+"フィールドを特定の投稿タイプに対してのみ適用することが可能です。すべての投稿"
+"タイプに対して適用を行う場合は、空欄にしておいてください。"
 
 #: pretalx/submission/models/question.py
 #, fuzzy
@@ -10405,8 +10102,6 @@ msgid "Label"
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Will appear just like this text below the question input field."
 msgid "Will appear just like this text below the custom input field."
 msgstr "このテキストのように、回答入力欄のすぐ下に表示されます。"
 
@@ -10440,28 +10135,20 @@ msgid "active"
 msgstr "有効"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Inactive questions will no longer be asked."
 msgid "Inactive fields will no longer be shown."
-msgstr "無効化された質問は実施されなくなります。"
+msgstr "無効化されたフィールドは表示されなくなります。"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Answers contain personal data"
 msgid "Responses contain personal data"
 msgstr "個人データを含む回答"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "If a user deletes their account, answers of questions for personal data "
-#| "will be removed, too."
 msgid ""
 "If a user deletes their account, responses containing personal data will be "
 "removed, too."
 msgstr ""
-"もしユーザがアカウントを削除した場合、個人データに関する質問の回答も同時に削"
-"除されます。"
+"もしユーザがアカウントを削除した場合、個人データを含む回答も同時に削除されま"
+"す。"
 
 #: pretalx/submission/models/question.py
 msgid "Minimum text length in characters or words (set in CfP settings)."
@@ -10496,16 +10183,12 @@ msgid "Show answers to reviewers"
 msgstr "回答をレビュアーに表示させる"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "Should answers to this question be shown to reviewers? This is helpful if "
-#| "you want to collect personal information, but use anonymous reviews."
 msgid ""
 "Should responses to this field be shown to reviewers? This is helpful if you "
 "want to collect personal information, but use anonymous reviews."
 msgstr ""
-"この質問への回答をレビュアーに表示させますか？この機能は、個人情報を収集した"
-"いけれどもレビューは匿名にしたいという場合に有効です。"
+"このフィールドへの回答をレビュアーに表示させますか？この機能は、個人情報を収"
+"集したいけれどもレビューは匿名にしたいという場合に有効です。"
 
 #: pretalx/submission/models/question.py
 msgid "Icon"
@@ -10669,10 +10352,8 @@ msgid "Override the room capacity for this session."
 msgstr "この講演に関する感想はまだありません。"
 
 #: pretalx/submission/models/submission.py
-#, fuzzy
-#| msgid "Show this submission in the list of featured talks."
 msgid "Show this session in public list of featured sessions."
-msgstr "この投稿を特別講演の一覧に表示します。"
+msgstr "この講演を公開の特別講演一覧に表示します。"
 
 #: pretalx/submission/models/submission.py
 msgid "Don’t record this session."
@@ -10703,8 +10384,6 @@ msgid "Tag"
 msgstr "ターゲット"
 
 #: pretalx/submission/models/tag.py pretalx/submission/models/track.py
-#, fuzzy
-#| msgid "Color"
 msgid "Colour"
 msgstr "カラー"
 
@@ -10863,10 +10542,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/validators/speaker.py
-#, fuzzy
-#| msgid "The speaker was already part of the proposal."
 msgid "This person is already a speaker on this proposal."
-msgstr "発表者はすでに投稿に参加しています。"
+msgstr "この方はすでにこの投稿の発表者です。"
 
 #: pretalx/submission/validators/speaker.py
 #, fuzzy

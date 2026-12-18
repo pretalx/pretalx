@@ -781,14 +781,12 @@ msgid "Custom fields"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid ""
-#| "You can enter proposals until %(deadline)s (%(timezone)s), "
-#| "%(until_string)s from now."
+#, python-format
 msgid ""
 "Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
 msgstr ""
-"Seje lahko vnesete do %(deadline)s (%(timezone)s), %(until_string)s od zdaj."
+"Oddaja predlogov se zaključi %(deadline)s (%(timezone)s), čez "
+"%(until_string)s."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #, fuzzy, python-format
@@ -797,10 +795,9 @@ msgid "Submissions open on %(opening)s (%(timezone)s)."
 msgstr "Ta Klic za Papirje se je zaprl na %(deadline)s (%(timezone)s)."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid "This Call for Papers closed on %(deadline)s (%(timezone)s)."
+#, python-format
 msgid "Submissions closed on %(deadline)s (%(timezone)s)."
-msgstr "Ta Klic za Papirje se je zaprl na %(deadline)s (%(timezone)s)."
+msgstr "Oddaja predlogov se je zaključila %(deadline)s (%(timezone)s)."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -823,8 +820,6 @@ msgstr "potrjeno"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
 msgstr "preklicano"
 
@@ -1233,13 +1228,8 @@ msgid "File"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#, fuzzy
-#| msgid ""
-#| "Resources will be publicly visible. Please try to keep your uploads below "
-#| "16MB."
 msgid "Resources will be publicly visible unless marked as private."
-msgstr ""
-"Viri bodo javno vidni. Prosimo, poskušajte oddati manj kot 16MB datotek."
+msgstr "Viri bodo javno vidni, razen če so označeni kot zasebni."
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #, fuzzy
@@ -1861,10 +1851,8 @@ msgid "An invitation was retracted."
 msgstr "E-poštni naslov govorca"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "Povabilo je bilo poslano!"
+msgstr "Povabilo je bilo poslano."
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -2063,10 +2051,8 @@ msgid "A speaker was removed from the proposal."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "Povabilo je bilo poslano!"
+msgstr "Povabilo govorcu je bilo poslano."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -8561,8 +8547,6 @@ msgid "submitted"
 msgstr "oddano"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "potrjeno"

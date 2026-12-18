@@ -4151,11 +4151,9 @@ msgid "Status"
 msgstr "Статус"
 
 #: pretalx/mail/interfaces/forms/queued_mail.py
-#, fuzzy
-#| msgid "pending"
 msgctxt "email status: not yet sent"
 msgid "Pending"
-msgstr "очікується"
+msgstr "Очікується"
 
 #: pretalx/mail/interfaces/forms/queued_mail.py
 #: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
@@ -4656,15 +4654,6 @@ msgid "Perform update checks"
 msgstr "Перевірити наявність оновлень"
 
 #: pretalx/orga/forms/admin.py
-#, fuzzy
-#| msgid ""
-#| "During the update check, pretalx will report an anonymous, unique "
-#| "installation ID, the current version of pretalx and your installed "
-#| "plugins and the number of active and inactive events in your installation "
-#| "to servers operated by the pretalx developers. We will only store "
-#| "anonymous data, never any IP addresses and we will not know who you are "
-#| "or where to find your instance. You can disable this behavior here at any "
-#| "time."
 msgid ""
 "During the update check, pretalx will report a random (but stable) "
 "installation ID, the current version of pretalx and of your installed "
@@ -4672,10 +4661,9 @@ msgid ""
 "in your installation to servers operated by the pretalx developers."
 msgstr ""
 "Під час перевірки оновлень pretalx надсилатиме на сервери, якими керують "
-"розробники pretalx, анонімний унікальний ідентифікатор встановлення, поточну "
-"версію pretalx, список встановлених плагінів, а також кількість активних і "
-"неактивних подій у вашій інсталяції. Ви можете вимкнути цю поведінку тут у "
-"будь-який час."
+"розробники pretalx, випадковий (але незмінний) ідентифікатор встановлення, "
+"поточну версію pretalx і встановлених плагінів, вашу версію Python і рушій "
+"бази даних, а також кількість подій у вашій інсталяції."
 
 #: pretalx/orga/forms/admin.py
 msgid "Email notifications"
@@ -7899,9 +7887,6 @@ msgid "General information"
 msgstr "Загальна інформація"
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgctxt "Type of plugin"
-#| msgid "Features"
 msgctxt "Event settings tab"
 msgid "Features"
 msgstr "Функції"
@@ -8049,10 +8034,9 @@ msgid "Sending emails"
 msgstr "Надіслати листи"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "{count} mails have been purged."
+#, python-brace-format
 msgid "{count} emails have been processed."
-msgstr "{count} листів було безповоротно видалено."
+msgstr "{count} листів було оброблено."
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -9087,8 +9071,6 @@ msgid "submitted"
 msgstr "надіслано"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "підтверджено"
@@ -9231,11 +9213,10 @@ msgstr ""
 "Це код доступу для прийому заявок (CfP) на {event_name}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid "It will allow you to submit a proposal to the “{track}” track."
+#, python-brace-format
 msgid ""
 "It will allow you to submit a proposal to the following track(s): {tracks}."
-msgstr "Він дозволить вам подати пропозицію для треку «{track}»."
+msgstr "Він дозволить вам подати пропозицію для таких треків: {tracks}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -9252,15 +9233,7 @@ msgid "This access code is valid until {date}."
 msgstr "Цей код доступу дійсний до {date}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "\n"
-#| "Please follow this URL to use the code:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "I’m looking forward to your proposal!\n"
-#| "{name}"
+#, python-brace-format
 msgid ""
 "\n"
 "Please follow this URL to use the code:\n"
@@ -9276,7 +9249,7 @@ msgstr ""
 "{url}\n"
 "\n"
 "Чекаю на вашу пропозицію!\n"
-"{name}"
+"{inviting_speaker}"
 
 #: pretalx/submission/interfaces/forms/feedback.py
 msgid "All speakers"
@@ -9489,36 +9462,25 @@ msgid "You can create an access code <a href=\"{url}\">here</a>."
 msgstr "Ви можете створити код доступу <a href=\"{url}\">тут</a>."
 
 #: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgctxt "proposal/submission state"
-#| msgid "State"
 msgctxt "attendee signup state"
 msgid "State"
 msgstr "Статус"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single track, or leave it open for "
-#| "all tracks."
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
 "all non-restricted tracks."
 msgstr ""
-"Ви можете обмежити код доступу одним треком або залишити його відкритим для "
-"всіх треків."
+"Ви можете обмежити код доступу одним або кількома треками або залишити його "
+"відкритим для всіх необмежених треків."
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single session type, or leave it "
-#| "open for all session types."
 msgid ""
 "You can restrict the access code to one or more session types, or leave it "
 "open for all non-restricted session types."
 msgstr ""
-"Ви можете обмежити код доступу одним типом сесії або залишити його відкритим "
-"для всіх типів сесій."
+"Ви можете обмежити код доступу одним або кількома типами сесій або залишити "
+"його відкритим для всіх необмежених типів сесій."
 
 #: pretalx/submission/models/access_code.py
 msgid "You can set or change this date later to invalidate the access code."

@@ -806,8 +806,6 @@ msgstr "подтверждено"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
 msgstr "отменено"
 
@@ -1780,10 +1778,8 @@ msgid "An invitation was retracted."
 msgstr "Вопрос был удален."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "Приглашение отправлено!"
+msgstr "Приглашение отправлено."
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -1836,22 +1832,16 @@ msgid "The organiser was deleted."
 msgstr "Вопрос был удален."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was added."
 msgid "A custom field was added."
-msgstr "Вопрос был добавлен."
+msgstr "Настраиваемое поле было добавлено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was deleted."
 msgid "A custom field was deleted."
-msgstr "Вопрос был удален."
+msgstr "Настраиваемое поле было удалено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was modified."
 msgid "A custom field was modified."
-msgstr "Вопрос был изменен."
+msgstr "Настраиваемое поле было изменено."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -1876,10 +1866,8 @@ msgid "The CfP configuration was reset to defaults."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was added."
 msgid "A custom field option was added."
-msgstr "Добавлена возможность задать вопрос."
+msgstr "Добавлен вариант настраиваемого поля."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -1998,10 +1986,8 @@ msgid "A speaker was removed from the proposal."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "Приглашение отправлено!"
+msgstr "Приглашение докладчику отправлено."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -3691,10 +3677,8 @@ msgstr ""
 
 #: pretalx/mail/domain/context.py pretalx/submission/models/submission.py
 #: pretalx/submission/models/type.py
-#, fuzzy
-#| msgid "Default duration in minutes"
 msgid "Duration in minutes"
-msgstr "Длительность по умолчанию в минутах"
+msgstr "Длительность в минутах"
 
 #: pretalx/mail/domain/context.py
 msgid ""
@@ -7676,16 +7660,12 @@ msgid "The organiser and all related data have been deleted."
 msgstr ""
 
 #: pretalx/orga/views/person.py
-#, fuzzy
-#| msgid ""
-#| "Your API token has been regenerated. The previous token will not be "
-#| "usable any longer."
 msgid ""
 "This is your new API token. Please make sure to save it, as it will not be "
 "shown again:"
 msgstr ""
-"Ваш API токен был обновлён. Предыдущий токен больше не доступен для "
-"использования."
+"Это ваш новый API токен. Обязательно сохраните его, так как он больше не "
+"будет показан:"
 
 #: pretalx/orga/views/person.py
 msgid "The API token has been upgraded."
@@ -8476,8 +8456,6 @@ msgid "submitted"
 msgstr ""
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "подтверждено"
@@ -8679,10 +8657,8 @@ msgid "JSON file does not contain a list of objects."
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
-#, fuzzy
-#| msgid "You cannot replace answer options without uploading new ones."
 msgid "You cannot replace options without uploading new ones."
-msgstr "Вы не можете заменить варианты ответов, не загрузив новые."
+msgstr "Вы не можете заменить варианты, не загрузив новые."
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid "Accepted or confirmed speakers"

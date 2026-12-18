@@ -1270,8 +1270,6 @@ msgstr "Esta proposta ainda não possui recursos."
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #: pretalx/orga/templates/orga/includes/event_links_formset.html
-#, fuzzy
-#| msgid "Add link"
 msgid "Add a link"
 msgstr "Adicionar link"
 
@@ -1311,10 +1309,8 @@ msgstr[1] "Proponentes"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/templates/orga/organiser/team/update.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitation"
-msgstr "convite pendente"
+msgstr "Convite pendente"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/views/organiser.py pretalx/orga/views/submission.py
@@ -1884,10 +1880,8 @@ msgid "An invitation was retracted."
 msgstr "O convite da equipe foi retirado."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "O convite foi enviado!"
+msgstr "Um convite foi enviado."
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -2082,10 +2076,8 @@ msgid "A speaker was removed from the proposal."
 msgstr "Pessoa palestrante foi removida da proposta."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "O convite foi enviado!"
+msgstr "Um convite de palestrante foi enviado."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -3588,12 +3580,6 @@ msgid "Header image"
 msgstr "Imagem do cabeçalho"
 
 #: pretalx/event/models/event.py
-#, fuzzy
-#| msgid ""
-#| "If you provide a header image, it will be displayed instead of your "
-#| "event’s color and/or header pattern at the top of all event pages. It "
-#| "will be center-aligned, so when the window shrinks, the center parts will "
-#| "continue to be displayed, and not stretched."
 msgid ""
 "If you provide a header image, it will be displayed instead of your event’s "
 "color and/or header pattern at the top of all event pages. It will be center-"
@@ -3602,7 +3588,7 @@ msgid ""
 msgstr ""
 "Se você fornecer uma imagem de cabeçalho, ela será exibida em vez da cor do "
 "seu evento e/ou padrão de cabeçalho na parte superior de todas as páginas do "
-"evento. Ela será alinhado ao centro, portanto, quando a janela encolher, as "
+"evento. Ela será alinhada ao centro, portanto, quando a janela encolher, as "
 "partes centrais continuarão a ser exibidas, e não esticadas."
 
 #: pretalx/event/models/event.py
@@ -4778,15 +4764,6 @@ msgid "Perform update checks"
 msgstr "Executar verificações de atualização"
 
 #: pretalx/orga/forms/admin.py
-#, fuzzy
-#| msgid ""
-#| "During the update check, pretalx will report an anonymous, unique "
-#| "installation ID, the current version of pretalx and your installed "
-#| "plugins and the number of active and inactive events in your installation "
-#| "to servers operated by the pretalx developers. We will only store "
-#| "anonymous data, never any IP addresses and we will not know who you are "
-#| "or where to find your instance. You can disable this behavior here at any "
-#| "time."
 msgid ""
 "During the update check, pretalx will report a random (but stable) "
 "installation ID, the current version of pretalx and of your installed "
@@ -4794,10 +4771,10 @@ msgid ""
 "in your installation to servers operated by the pretalx developers."
 msgstr ""
 "Durante a verificação de atualização, o pretalx enviará um ID de instalação "
-"único e anônimo, a versão atual do pretalx, seus plugins instalados e o "
-"número de eventos ativos e inativos na sua instalação para servidores "
-"operados pelos desenvolvedores do pretalx. Você pode desativar esse "
-"comportamento a qualquer momento aqui."
+"aleatório (mas estável), a versão atual do pretalx e dos seus plugins "
+"instalados, sua versão do Python e mecanismo de banco de dados, e o número "
+"de eventos na sua instalação para servidores operados pelos desenvolvedores "
+"do pretalx."
 
 #: pretalx/orga/forms/admin.py
 msgid "Email notifications"
@@ -4891,10 +4868,8 @@ msgstr "Deixe em branco para usar o endereço padrão: {}"
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "help text"
 msgid "Help text"
-msgstr "texto de ajuda"
+msgstr "Texto de ajuda"
 
 #: pretalx/orga/forms/cfp.py
 msgid "Additional instructions shown below the field."
@@ -4907,10 +4882,8 @@ msgid "Visibility"
 msgstr "Disponibilidade"
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "required"
 msgid "Required"
-msgstr "requerido"
+msgstr "Obrigatório"
 
 #: pretalx/orga/forms/cfp.py pretalx/submission/models/question.py
 msgid "Minimum length"
@@ -5455,10 +5428,8 @@ msgstr "Sem palestrantes"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending invitations"
-msgstr "convite pendente"
+msgstr "Convites pendentes"
 
 #: pretalx/orga/tables/submission.py
 msgid "Pending state"
@@ -8081,11 +8052,9 @@ msgid "General information"
 msgstr "Informações gerais"
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "Features"
 msgctxt "Event settings tab"
 msgid "Features"
-msgstr "Destaques"
+msgstr "Funcionalidades"
 
 #: pretalx/orga/views/event.py
 msgid "Localisation"
@@ -8228,10 +8197,9 @@ msgid "Sending emails"
 msgstr "Enviar e-mails"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "{count} mails have been purged."
+#, python-brace-format
 msgid "{count} emails have been processed."
-msgstr "{count} e-mails foram excluídos."
+msgstr "{count} e-mails foram processados."
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -8921,10 +8889,6 @@ msgid "All times are in the event timezone, {tz}."
 msgstr "Todos os horários estão no fuso horário do evento, {tz}."
 
 #: pretalx/schedule/interfaces/forms/room.py
-#, fuzzy
-#| msgid ""
-#| "If you set room availabilities, speakers will only be able to set their "
-#| "availability for when any room is available."
 msgid ""
 "If you set room availabilities, speakers will only be able to set their "
 "availability for when any room is available."
@@ -9200,8 +9164,6 @@ msgid "Polish"
 msgstr "Polonês"
 
 #: pretalx/settings.py
-#, fuzzy
-#| msgid "Brasilian Portuguese"
 msgid "Brazilian Portuguese"
 msgstr "Português Brasileiro"
 
@@ -9280,8 +9242,6 @@ msgid "submitted"
 msgstr "submetida"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
 msgstr "confirmada"
@@ -9431,11 +9391,12 @@ msgstr ""
 "Este é um código de acesso para a chamada de atividades de {event_name}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid "It will allow you to submit a proposal to the “{track}” track."
+#, python-brace-format
 msgid ""
 "It will allow you to submit a proposal to the following track(s): {tracks}."
-msgstr "Permitirá que você envie uma proposta para a trilha “{track}”."
+msgstr ""
+"Permitirá que você envie uma proposta para a(s) seguinte(s) trilha(s): "
+"{tracks}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -9453,15 +9414,7 @@ msgid "This access code is valid until {date}."
 msgstr "Este código de acesso é válido até {date}."
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "\n"
-#| "Please follow this URL to use the code:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "I’m looking forward to your proposal!\n"
-#| "{name}"
+#, python-brace-format
 msgid ""
 "\n"
 "Please follow this URL to use the code:\n"
@@ -9476,8 +9429,8 @@ msgstr ""
 "\n"
 "  {url}\n"
 "\n"
-"Aguardamos sua proposta!\n"
-"{name}"
+"Aguardo sua proposta!\n"
+"{inviting_speaker}"
 
 #: pretalx/submission/interfaces/forms/feedback.py
 msgid "All speakers"
@@ -9637,19 +9590,12 @@ msgstr ""
 "apresentação desta proposta."
 
 #: pretalx/submission/interfaces/forms/submission.py
-#, fuzzy
-#| msgid ""
-#| "If you have a co-speaker, please add their email address here, and we "
-#| "will invite them to create an account. If you have more than one co-"
-#| "speaker, you can add more speakers after finishing the proposal process."
 msgid ""
 "If you have co-speakers, please add their email addresses here, and we will "
 "invite them to create an account."
 msgstr ""
-"Se você tiver co-palestrante, adicione seu endereço de e-mail aqui e nós "
-"enviaremos um convite para criar uma conta. Se você tiver mais co-"
-"palestrantes, poderá adicionar mais palestrantes após concluir o processo de "
-"proposta."
+"Se você tiver co-palestrantes, adicione seus endereços de e-mail aqui e nós "
+"enviaremos um convite para criarem uma conta."
 
 #: pretalx/submission/interfaces/forms/submission.py
 msgid "Proposal states"
@@ -9699,36 +9645,25 @@ msgid "You can create an access code <a href=\"{url}\">here</a>."
 msgstr "Você pode criar um código de acesso <a href=\"{url}\">aqui</a>."
 
 #: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgctxt "proposal/submission state"
-#| msgid "State"
 msgctxt "attendee signup state"
 msgid "State"
 msgstr "Estado"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single track, or leave it open for "
-#| "all tracks."
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
 "all non-restricted tracks."
 msgstr ""
-"Você pode restringir o código de acesso a um único tema ou deixá-lo aberto "
-"para todos os temas."
+"Você pode restringir o código de acesso a uma ou mais trilhas ou deixá-lo "
+"aberto para todas as trilhas não restritas."
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can restrict the access code to a single session type, or leave it "
-#| "open for all session types."
 msgid ""
 "You can restrict the access code to one or more session types, or leave it "
 "open for all non-restricted session types."
 msgstr ""
-"Você pode restringir o código de acesso a um único tipo de sessão ou deixá-"
-"lo aberto para todos os tipos de sessão."
+"Você pode restringir o código de acesso a um ou mais tipos de sessão ou "
+"deixá-lo aberto para todos os tipos de sessão não restritos."
 
 #: pretalx/submission/models/access_code.py
 msgid "You can set or change this date later to invalidate the access code."
@@ -10124,8 +10059,6 @@ msgid "Tag"
 msgstr "Etiqueta"
 
 #: pretalx/submission/models/tag.py pretalx/submission/models/track.py
-#, fuzzy
-#| msgid "Color"
 msgid "Colour"
 msgstr "Cor"
 
@@ -10263,10 +10196,8 @@ msgid "Please provide a link or upload a file!"
 msgstr "Por favor, forneça um link ou faça envio de um arquivo!"
 
 #: pretalx/submission/validators/review.py
-#, fuzzy
-#| msgid "Please provide a review score!"
 msgid "Please provide at least one review score!"
-msgstr "Por favor, forneça uma pontuação de revisão!"
+msgstr "Por favor, forneça pelo menos uma pontuação de revisão!"
 
 #: pretalx/submission/validators/review.py
 msgid "You can only assign one score per category!"
@@ -10285,10 +10216,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/validators/speaker.py
-#, fuzzy
-#| msgid "The speaker was already part of the proposal."
 msgid "This person is already a speaker on this proposal."
-msgstr "O palestrante já fazia parte da proposta."
+msgstr "Esta pessoa já é palestrante nesta proposta."
 
 #: pretalx/submission/validators/speaker.py
 msgid "This person has already been invited to this proposal."

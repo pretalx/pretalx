@@ -801,15 +801,10 @@ msgid "Custom fields"
 msgstr "Datafält"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid ""
-#| "You can enter proposals until %(deadline)s (%(timezone)s), "
-#| "%(until_string)s from now."
+#, python-format
 msgid ""
 "Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
-msgstr ""
-"Du kan skicka in förslag fram till %(deadline)s%(timezone)s, stänger om "
-"%(until_string)s."
+msgstr "Inlämningen stänger %(deadline)s (%(timezone)s), om %(until_string)s."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #, fuzzy, python-format
@@ -818,10 +813,9 @@ msgid "Submissions open on %(opening)s (%(timezone)s)."
 msgstr "Denna Kallese för Medverkan stängde %(deadline)s (%(timezone)s)."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy, python-format
-#| msgid "This Call for Papers closed on %(deadline)s (%(timezone)s)."
+#, python-format
 msgid "Submissions closed on %(deadline)s (%(timezone)s)."
-msgstr "Denna Kallese för Medverkan stängde %(deadline)s (%(timezone)s)."
+msgstr "Inlämningen stängde %(deadline)s (%(timezone)s)."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -844,10 +838,8 @@ msgstr "bekräftat"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Cancelled"
-msgstr "inställt"
+msgstr "Inställt"
 
 #: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
 #: pretalx/submission/enums.py
@@ -1249,14 +1241,8 @@ msgid "File"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#, fuzzy
-#| msgid ""
-#| "Resources will be publicly visible. Please try to keep your uploads below "
-#| "16MB."
 msgid "Resources will be publicly visible unless marked as private."
-msgstr ""
-"Resurser är synliga offentligt. Vänligen se till att dina uppladdningar är "
-"mindre än 16MB."
+msgstr "Resurser är synliga offentligt om de inte markerats som privata."
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #, fuzzy
@@ -1661,10 +1647,8 @@ msgid "Users"
 msgstr ""
 
 #: pretalx/common/log.py pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Mail template"
 msgid "Email templates"
-msgstr "Epostmall"
+msgstr "Epostmallar"
 
 #: pretalx/common/log.py pretalx/orga/templates/orga/admin/admin.html
 #: pretalx/orga/templates/orga/base.html
@@ -1909,10 +1893,8 @@ msgid "An invitation was retracted."
 msgstr "En sessionstyp har raderats."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "An invitation was sent."
-msgstr "Inbjudan har skickats!"
+msgstr "En inbjudan har skickats."
 
 #: pretalx/common/log.py
 msgid "The invitation to the review team was retracted."
@@ -1967,22 +1949,16 @@ msgid "The organiser was deleted."
 msgstr "Detta förslag har raderats."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was added."
 msgid "A custom field was added."
-msgstr "En fråga har lagts till."
+msgstr "Ett anpassat fält har lagts till."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was deleted."
 msgid "A custom field was deleted."
-msgstr "En fråga har raderats."
+msgstr "Ett anpassat fält har raderats."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was modified."
 msgid "A custom field was modified."
-msgstr "En fråga har ändrats."
+msgstr "Ett anpassat fält har ändrats."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2007,22 +1983,16 @@ msgid "The CfP configuration was reset to defaults."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was added."
 msgid "A custom field option was added."
-msgstr "Ett svarsalternativ har lagts till."
+msgstr "Ett alternativ för ett anpassat fält har lagts till."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was deleted."
 msgid "A custom field option was deleted."
-msgstr "Ett svarsalternativ har raderats."
+msgstr "Ett alternativ för ett anpassat fält har raderats."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question option was modified."
 msgid "A custom field option was modified."
-msgstr "Ett svarsalternativ har ändrats."
+msgstr "Ett alternativ för ett anpassat fält har ändrats."
 
 #: pretalx/common/log.py
 msgid "A tag was added."
@@ -2129,10 +2099,8 @@ msgid "A speaker was removed from the proposal."
 msgstr "En föreläsare blev borttagen från förslaget."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The invitation was sent!"
 msgid "A speaker invitation was sent."
-msgstr "Inbjudan har skickats!"
+msgstr "En talarinbjudan har skickats."
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2375,12 +2343,9 @@ msgstr "Inspelningsintegrationer"
 
 #: pretalx/common/plugins.py
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
-#, fuzzy
-#| msgctxt "Type of plugin"
-#| msgid "Other"
 msgctxt "category of items"
 msgid "Other"
-msgstr "Annat"
+msgstr "Övrigt"
 
 #. Translators: This is the label on edit buttons.
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
@@ -2507,8 +2472,6 @@ msgstr "Registrera"
 
 #: pretalx/common/templates/common/forms/field.html pretalx/orga/forms/cfp.py
 #: pretalx/orga/templates/orga/settings/form.html
-#, fuzzy
-#| msgid "Optional"
 msgid "Optional"
 msgstr "Valfri"
 
@@ -4207,11 +4170,9 @@ msgid "Status"
 msgstr "Status"
 
 #: pretalx/mail/interfaces/forms/queued_mail.py
-#, fuzzy
-#| msgid "pending"
 msgctxt "email status: not yet sent"
 msgid "Pending"
-msgstr "väntande"
+msgstr "Väntande"
 
 #: pretalx/mail/interfaces/forms/queued_mail.py
 #: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
@@ -7330,9 +7291,6 @@ msgid "Your API tokens"
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgctxt "Version of the conference schedule"
-#| msgid "Version"
 msgctxt "API token version"
 msgid "Version"
 msgstr "Version"
@@ -7606,12 +7564,9 @@ msgid "General information"
 msgstr ""
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgctxt "Type of plugin"
-#| msgid "Features"
 msgctxt "Event settings tab"
 msgid "Features"
-msgstr "Egenskaper"
+msgstr "Funktioner"
 
 #: pretalx/orga/views/event.py
 msgid "Localisation"
@@ -7944,14 +7899,12 @@ msgid "The organiser and all related data have been deleted."
 msgstr "Detta förslag har raderats."
 
 #: pretalx/orga/views/person.py
-#, fuzzy
-#| msgid ""
-#| "Your API token has been regenerated. The previous token will not be "
-#| "usable any longer."
 msgid ""
 "This is your new API token. Please make sure to save it, as it will not be "
 "shown again:"
-msgstr "Ditt API-token har skapats. Det förra går inte längre att använda."
+msgstr ""
+"Detta är ditt nya API-token. Se till att spara det, eftersom det inte kommer "
+"att visas igen:"
 
 #: pretalx/orga/views/person.py
 #, fuzzy
@@ -8762,11 +8715,9 @@ msgid "submitted"
 msgstr "inskickat"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "confirmed"
 msgctxt "attendee signup status"
 msgid "confirmed"
-msgstr "bekräftat"
+msgstr "bekräftad"
 
 #: pretalx/submission/enums.py
 #, fuzzy
@@ -9129,9 +9080,6 @@ msgid "You can create an access code <a href=\"{url}\">here</a>."
 msgstr ""
 
 #: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgctxt "proposal/submission state"
-#| msgid "State"
 msgctxt "attendee signup state"
 msgid "State"
 msgstr "Status"
