@@ -2546,6 +2546,10 @@ msgctxt "button"
 msgid "Remove"
 msgstr "Loại bỏ"
 
+#: pretalx/common/forms/widgets.py
+msgid "Remove"
+msgstr "Loại bỏ"
+
 #: pretalx/common/templates/common/includes/_table.html
 #, fuzzy
 #| msgid "Move item"
@@ -2926,6 +2930,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Chủ đề"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Chủ đề"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr ""
@@ -2961,6 +2969,11 @@ msgstr "Tìm kiếm"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "Lọc"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "Lọc"
 
@@ -10152,6 +10165,10 @@ msgstr ""
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Trạng thái"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Trạng thái"
 

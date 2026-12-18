@@ -2927,6 +2927,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Asunto"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Asunto"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr ""
@@ -9713,6 +9717,10 @@ msgstr "no aceptada"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Estatus"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Estatus"
 

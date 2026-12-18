@@ -346,6 +346,11 @@ msgstr "Вашите любими могат да се съхранят само
 msgid "Filters"
 msgstr "Филтри"
 
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "Филтри"
+
 #: pretalx/agenda/views/schedule.py
 msgid "Jump to now"
 msgstr "Отиди до текущия момент"
@@ -2349,6 +2354,10 @@ msgctxt "button"
 msgid "Add"
 msgstr "Добави"
 
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Add"
+msgstr "Добави"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Remove selected columns"
 msgstr "Премахни избраните колони"
@@ -2356,6 +2365,10 @@ msgstr "Премахни избраните колони"
 #: pretalx/common/templates/common/includes/_table.html
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgctxt "button"
+msgid "Remove"
+msgstr "Премахване"
+
+#: pretalx/common/forms/widgets.py
 msgid "Remove"
 msgstr "Премахване"
 
@@ -2713,6 +2726,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Тема"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Тема"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "Вътрешни бележки"
@@ -2754,6 +2771,11 @@ msgstr "Търсене"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "Филтър"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "Филтър"
 
@@ -4062,6 +4084,10 @@ msgstr "Писмото трябва да има поне един получат
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "Състояние"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "Състояние"
 
@@ -8201,6 +8227,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "Внасяне"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "Внасяне"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "Рецензентите са зададени успешно."
@@ -8961,6 +8991,10 @@ msgstr "Адрес"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "Дата"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "Дата"
 
@@ -9817,6 +9851,10 @@ msgstr "неприето"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Състояние"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Състояние"
 

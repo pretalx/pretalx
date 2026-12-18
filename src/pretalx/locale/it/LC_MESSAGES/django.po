@@ -351,6 +351,11 @@ msgstr ""
 msgid "Filters"
 msgstr "Filtri"
 
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "Filtri"
+
 #: pretalx/agenda/views/schedule.py
 msgid "Jump to now"
 msgstr "Salta per adesso"
@@ -2372,6 +2377,10 @@ msgctxt "button"
 msgid "Add"
 msgstr "Aggiungi"
 
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Add"
+msgstr "Aggiungi"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Remove selected columns"
 msgstr "Rimuovi le colonne selezionate"
@@ -2379,6 +2388,10 @@ msgstr "Rimuovi le colonne selezionate"
 #: pretalx/common/templates/common/includes/_table.html
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgctxt "button"
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: pretalx/common/forms/widgets.py
 msgid "Remove"
 msgstr "Rimuovi"
 
@@ -2740,6 +2753,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Soggetto"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Soggetto"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "Note interne"
@@ -2780,6 +2797,11 @@ msgstr "Cerca"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "Filtro"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "Filtro"
 
@@ -4098,6 +4120,10 @@ msgstr "La mail deve avere almeno un destinatario."
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "Stato"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "Stato"
 
@@ -8269,6 +8295,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "Importa"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "Importazione"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "I revisori sono stati assegnati correttamente."
@@ -9046,6 +9076,10 @@ msgstr "URL"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "Data"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "Data"
 
@@ -9921,6 +9955,10 @@ msgstr "non accettata"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Stato"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Stato"
 

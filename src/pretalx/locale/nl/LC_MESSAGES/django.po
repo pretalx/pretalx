@@ -369,6 +369,11 @@ msgstr "Uw favorieten kunnen alleen lokaal in uw browser worden opgeslagen."
 msgid "Filters"
 msgstr "Filter"
 
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "Filter"
+
 #: pretalx/agenda/views/schedule.py
 #, fuzzy
 #| msgid "Skip for now"
@@ -2597,6 +2602,10 @@ msgctxt "button"
 msgid "Remove"
 msgstr "Verwijder"
 
+#: pretalx/common/forms/widgets.py
+msgid "Remove"
+msgstr "Verwijder"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Move up"
 msgstr "Verplaats naar boven"
@@ -2985,6 +2994,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Onderwerp"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Onderwerp"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "Interne notities"
@@ -3026,6 +3039,11 @@ msgstr "Zoek"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "Filter"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "Filter"
 
@@ -8798,6 +8816,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "Importeer"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "Import"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "De beoordelaars werden met succes toegewezen."
@@ -9608,6 +9630,10 @@ msgstr "URL"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "Datum"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "Datum"
 
@@ -10555,6 +10581,10 @@ msgstr "niet geaccepteerd"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Status"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Status"
 

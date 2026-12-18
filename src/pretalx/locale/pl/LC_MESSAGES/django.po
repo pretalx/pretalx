@@ -2566,6 +2566,10 @@ msgctxt "button"
 msgid "Add"
 msgstr "Dodaj"
 
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Add"
+msgstr "Dodaj"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Remove selected columns"
 msgstr "Usuń zaznaczone kolumny"
@@ -2573,6 +2577,10 @@ msgstr "Usuń zaznaczone kolumny"
 #: pretalx/common/templates/common/includes/_table.html
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgctxt "button"
+msgid "Remove"
+msgstr "Usuń"
+
+#: pretalx/common/forms/widgets.py
 msgid "Remove"
 msgstr "Usuń"
 
@@ -2960,6 +2968,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Temat"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Temat"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "Wewnętrzne notatki"
@@ -3001,6 +3013,11 @@ msgstr "Szukaj"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "Filtr"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "Filtr"
 
@@ -4341,6 +4358,10 @@ msgstr "Wiadomość e-mail musi posiadać przynajmniej jednego odbiorcę."
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "Stan"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "Stan"
 
@@ -8732,6 +8753,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "Importuj"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "Import"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "Recenzenci zostali przypisani pomyślnie."
@@ -9543,6 +9568,10 @@ msgstr "URL"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "Data"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "Data"
 
@@ -10442,6 +10471,10 @@ msgstr "nie zaakceptowane"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Stan"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Stan"
 

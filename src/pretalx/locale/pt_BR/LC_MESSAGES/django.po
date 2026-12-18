@@ -368,6 +368,11 @@ msgstr "Suas favoritas foram salvas apenas localmente no navegador."
 msgid "Filters"
 msgstr "Filtros"
 
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "Filtros"
+
 #: pretalx/agenda/views/schedule.py
 #, fuzzy
 #| msgid "Skip for now"
@@ -2475,6 +2480,10 @@ msgctxt "button"
 msgid "Add"
 msgstr "Adicionar"
 
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Add"
+msgstr "Adicionar"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Remove selected columns"
 msgstr "Remover colunas selecionadas"
@@ -2482,6 +2491,10 @@ msgstr "Remover colunas selecionadas"
 #: pretalx/common/templates/common/includes/_table.html
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgctxt "button"
+msgid "Remove"
+msgstr "Remover"
+
+#: pretalx/common/forms/widgets.py
 msgid "Remove"
 msgstr "Remover"
 
@@ -2864,6 +2877,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Assunto"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Assunto"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "Notas internas"
@@ -2905,6 +2922,11 @@ msgstr "Buscar"
 msgctxt "action: filter/narrow down results"
 msgid "Filter"
 msgstr "Filtrar"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
+msgid "Filter"
+msgstr "Filtro"
 
 #: pretalx/common/ui.py
 msgid "Documentation"
@@ -4232,6 +4254,10 @@ msgstr "Um e-mail precisa ter pelo menos um destinatário."
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "Estado"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "Estado"
 
@@ -8487,6 +8513,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "Importar"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "Importação"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "Revisoras foram atribuídas com sucesso."
@@ -9281,6 +9311,10 @@ msgstr "URL"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "Data"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "Data"
 
@@ -10185,6 +10219,10 @@ msgstr "não aceita"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Estado"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Estado"
 

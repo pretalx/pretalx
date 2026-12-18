@@ -2563,6 +2563,10 @@ msgctxt "button"
 msgid "Remove"
 msgstr "移除"
 
+#: pretalx/common/forms/widgets.py
+msgid "Remove"
+msgstr "移除"
+
 #: pretalx/common/templates/common/includes/_table.html
 #, fuzzy
 msgid "Move up"
@@ -2945,6 +2949,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "主题"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "主题"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "内部记录"
@@ -2984,6 +2992,11 @@ msgstr "搜索"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "过滤器"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "过滤器"
 
@@ -4269,6 +4282,10 @@ msgstr "一封电子邮件至少需要一个收件人。"
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "状态"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "状态"
 
@@ -8564,6 +8581,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "导入"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "导入"
+
 #: pretalx/orga/views/review.py
 #, fuzzy
 #| msgid "The reviewers were assigned successfully"
@@ -9357,6 +9378,10 @@ msgstr "URL (Uniform Resource Locator)"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "日期"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "日期"
 
@@ -10254,6 +10279,10 @@ msgstr "未接受"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "状态"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "状态"
 

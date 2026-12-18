@@ -348,6 +348,11 @@ msgstr "Nebylo možné uložit seznam oblíbených přednášek lokálně do pro
 msgid "Filters"
 msgstr "Filtry"
 
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "Filtry"
+
 #: pretalx/agenda/views/schedule.py
 msgid "Jump to now"
 msgstr "Přejít na teď"
@@ -2345,6 +2350,10 @@ msgctxt "button"
 msgid "Add"
 msgstr "Přidat"
 
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Add"
+msgstr "Přidat"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Remove selected columns"
 msgstr "Odebrat vybrané sloupce"
@@ -2352,6 +2361,10 @@ msgstr "Odebrat vybrané sloupce"
 #: pretalx/common/templates/common/includes/_table.html
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgctxt "button"
+msgid "Remove"
+msgstr "Smazat"
+
+#: pretalx/common/forms/widgets.py
 msgid "Remove"
 msgstr "Smazat"
 
@@ -2709,6 +2722,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Předmět"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Předmět"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "Interní poznámky"
@@ -2750,6 +2767,11 @@ msgstr "Hledat"
 msgctxt "action: filter/narrow down results"
 msgid "Filter"
 msgstr "Filtrovat"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
+msgid "Filter"
+msgstr "Filtr"
 
 #: pretalx/common/ui.py
 msgid "Documentation"
@@ -4047,6 +4069,10 @@ msgstr "E-mail musí mít alespoň jednoho příjemce."
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "Stav"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "Stav"
 
@@ -8164,6 +8190,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "Importovat"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "Import"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "Přihlášky byly úspěšně přiřazeny ke kontrole."
@@ -8912,6 +8942,10 @@ msgstr "URL"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "Datum"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "Datum"
 
@@ -9763,6 +9797,10 @@ msgstr "zamítnuto"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "Stav"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "Stav"
 

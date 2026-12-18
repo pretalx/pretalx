@@ -2826,6 +2826,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "Zadeva"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "Zadeva"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr ""

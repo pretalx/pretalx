@@ -343,6 +343,11 @@ msgstr "즐겨찾기는 브라우저에 로컬로만 저장할 수 있습니다.
 msgid "Filters"
 msgstr "필터"
 
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "필터"
+
 #: pretalx/agenda/views/schedule.py
 msgid "Jump to now"
 msgstr "현재 시간으로 이동"
@@ -2316,6 +2321,10 @@ msgctxt "button"
 msgid "Add"
 msgstr "추가"
 
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Add"
+msgstr "추가"
+
 #: pretalx/common/templates/common/includes/_table.html
 msgid "Remove selected columns"
 msgstr "선택한 열 삭제"
@@ -2323,6 +2332,10 @@ msgstr "선택한 열 삭제"
 #: pretalx/common/templates/common/includes/_table.html
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgctxt "button"
+msgid "Remove"
+msgstr "제거"
+
+#: pretalx/common/forms/widgets.py
 msgid "Remove"
 msgstr "제거"
 
@@ -2676,6 +2689,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "제목"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "제목"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "내부 메모"
@@ -2713,6 +2730,11 @@ msgstr "검색"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "필터"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "필터"
 
@@ -3980,6 +4002,10 @@ msgstr "이메일에는 최소한 한 명의 수신자가 필요합니다."
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "상태"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "상태"
 
@@ -7980,6 +8006,10 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "불러오기"
 
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "불러오기"
+
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "리뷰어가 성공적으로 할당되었습니다."
@@ -8720,6 +8750,10 @@ msgstr "URL"
 
 #: pretalx/submission/enums.py
 msgctxt "question field type"
+msgid "Date"
+msgstr "날짜"
+
+#: pretalx/orga/templates/orga/event_list.html
 msgid "Date"
 msgstr "날짜"
 
@@ -9546,6 +9580,10 @@ msgstr "수락되지 않음"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "상태"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "상태"
 

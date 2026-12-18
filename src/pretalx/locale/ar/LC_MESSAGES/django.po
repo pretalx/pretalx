@@ -2651,6 +2651,10 @@ msgctxt "button"
 msgid "Remove"
 msgstr "إزالة"
 
+#: pretalx/common/forms/widgets.py
+msgid "Remove"
+msgstr "إزالة"
+
 #: pretalx/common/templates/common/includes/_table.html
 #, fuzzy
 msgid "Move up"
@@ -3039,6 +3043,10 @@ msgctxt "email subject"
 msgid "Subject"
 msgstr "الموضوع"
 
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "الموضوع"
+
 #: pretalx/common/text/phrases.py
 msgid "Internal notes"
 msgstr "ملاحظات للمنظمين فقط"
@@ -3083,6 +3091,11 @@ msgstr "بحث"
 
 #: pretalx/common/text/phrases.py
 msgctxt "action: filter/narrow down results"
+msgid "Filter"
+msgstr "فلتر"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
 msgid "Filter"
 msgstr "فلتر"
 
@@ -4406,6 +4419,10 @@ msgstr "يحتاج البريد الإلكتروني إلى مستلم واحد 
 
 #: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
 msgctxt "email delivery status"
+msgid "Status"
+msgstr "الحالة"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Status"
 msgstr "الحالة"
 
@@ -10656,6 +10673,10 @@ msgstr "لم تتم الموافقة"
 
 #: pretalx/submission/phrases.py
 msgctxt "proposal/submission state"
+msgid "State"
+msgstr "الحالة"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
 msgid "State"
 msgstr "الحالة"
 
