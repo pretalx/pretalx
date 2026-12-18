@@ -1,6 +1,8 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://c3voc.de/schedule/schema.json",
+  "version": "unversioned",
+  "description": "JSON representation of the schedule.xml format (schedule1). The current version of this schema is available at https://c3voc.de/schedule/schema.json - previous versions can be found at https://forgejo.c3voc.de/voc/schedule/src/branch/develop/validator/json/schema.json and https://github.com/voc/schedule/blob/develop/validator/json/schema.json. This file is under version control, but like the XSD the schema itself has no version number for historical reasons: the URL above always serves the latest revision. To refer to a specific version, append the abbreviated git commit hash of that revision as a fragment, e.g. https://c3voc.de/schedule/schema.json#1a2b3c4",
   "type": "object",
   "additionalProperties": false,
   "properties": {

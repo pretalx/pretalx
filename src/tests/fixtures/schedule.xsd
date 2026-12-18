@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- 
+<!-- vim: set wrap linebreak :
 
 Schema for an XML representation of a conference schedule with speakers, talks and URLs to external content like images, videos or PDFs which are not included in the schedule itself. 
 
@@ -12,10 +12,12 @@ Media Type registration:
 https://www.iana.org/assignments/media-types/application/vnd.c3voc.schedule+xml
 
 
-The current version of this XSD is available at https://c3voc.de/schedule/schema.xsd – previous versions can be found at https://forgejo.c3voc.de/voc/schedule/src/branch/master/validator/xsd/schedule.xml.xsd and https://github.com/voc/schedule/blob/master/validator/xsd/schedule.xml.xsd
+The current version of this XSD is available at https://c3voc.de/schedule/schema.xsd - previous versions can be found at https://forgejo.c3voc.de/voc/schedule/src/branch/develop/validator/xsd/schedule.xml.xsd and https://github.com/voc/schedule/blob/develop/validator/xsd/schedule.xml.xsd
+
+This file is under version control, but the schema itself has no version number for historical reasons: the URL above always serves the latest revision. To refer to a specific version, append the abbreviated git commit hash of that revision as a fragment, e.g. https://c3voc.de/schedule/schema.xsd#1a2b3c4
 
 
-This is format supported by several software packages used at European conferences over the last 20 years, e.g. Chaos Communication Congress/Camp, and other events by CCC; FOSDEM; FrOSCon; FOSSGIS; etc. – c.f. https://c3voc.de/wiki/events for a more complete list.
+This is format supported by several software packages used at European conferences over the last 20 years, e.g. Chaos Communication Congress/Camp, and other events by CCC; FOSDEM; FrOSCon; FOSSGIS; etc. - c.f. https://c3voc.de/wiki/events for a more complete list.
 
 Clients consuming this format include
   - https://github.com/Wilm0r/giggity (Android, Java)
