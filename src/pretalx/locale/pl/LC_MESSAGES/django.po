@@ -153,7 +153,7 @@ msgid "This session is currently full."
 msgstr "Wystąpienie zostało zaplanowane."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-msgid "This session requires attendees to sign up."
+msgid "Signup required"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
@@ -4596,13 +4596,12 @@ msgid ""
 "\n"
 "You have been added to a proposal of {event_name}, titled "
 "“{proposal_title}”.\n"
-"An account has been created for you – please follow this link to set your "
-"account password.\n"
+"The organisers have created a speaker profile for you – please follow this "
+"link to claim and review it:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"Afterwards, you can edit your user profile and see the state of your "
-"proposal.\n"
+"Afterwards, you can edit your profile and see the state of your proposal.\n"
 "\n"
 "The {event} orga crew"
 msgstr ""
@@ -4610,13 +4609,13 @@ msgstr ""
 "\n"
 "Zostałeś dodany(-na) do zgłoszenia na {event_name} zatytułowanego "
 "„{proposal_title}”. \n"
-"Utworzyliśmy dla ciebie konto – kliknij ten link, aby ustawić do niego "
-"hasło.\n"
+"Organizatorzy utworzyli dla ciebie profil prelegenta – kliknij ten link, aby "
+"go przejąć i sprawdzić:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"Po ustawieniu hasła możesz modyfikować swój profil oraz sprawdzać status "
-"swojego zgłoszenia.\n"
+"Następnie możesz modyfikować swój profil oraz sprawdzać status swojego "
+"zgłoszenia.\n"
 "\n"
 "Ekipa organizacyjna {event}"
 
@@ -5088,8 +5087,8 @@ msgid "JSON export"
 msgstr "Eksport pliku JSON"
 
 #: pretalx/orga/forms/export.py
-msgid "Data delimiter"
-msgstr "Rozgranicznik danych"
+msgid "List separator"
+msgstr "Separator listy"
 
 #: pretalx/orga/forms/export.py
 #, fuzzy
@@ -5097,8 +5096,8 @@ msgstr "Rozgranicznik danych"
 #| "How do you want to separate data within a single cell (for example, "
 #| "multiple speakers in one session)?"
 msgid ""
-"How do you want to separate data within a single cell (for example, multiple "
-"speakers in one session/multiple sessions for one speaker)?"
+"How multiple values in one cell are separated, for example several speakers "
+"of one session."
 msgstr ""
 "Jak mają być rozdzielane dane w obrębie pojedynczej komórki (np. wielu "
 "prelegentów w ramach jednej sesji)?"
@@ -5314,18 +5313,17 @@ msgid "Community translations"
 msgstr "Tłumaczenia społeczności"
 
 #: pretalx/orga/forms/widgets.py
-#, python-brace-format
 msgid ""
-"These translations are not maintained by the pretalx team. We cannot vouch "
-"for their correctness, and new or recently changed features might not be "
-"translated and will show in English instead. You can <a href=\"{url}\" "
-"target=\"_blank\">contribute to the translations</a>."
+"These translations are not maintained by the pretalx project. We cannot "
+"vouch for their correctness and new or recently changed features might not "
+"be translated and will show in English instead. You can improve community "
+"translations at translate.pretalx.com."
 msgstr ""
-"Te tłumaczenia nie pochodzą od zespołu pretalx. Nie ręczymy za ich "
+"Te tłumaczenia nie pochodzą od projektu pretalx. Nie ręczymy za ich "
 "poprawność. Nowe lub niedawno zmienione elementy mogą nie być "
 "przetłumaczone. Jeśli to nastąpi, będą one wyświetlać się w języku "
-"angielskim. Ty też możesz <a href=\"{url}\" target=\"_blank\">pomóc w "
-"tłumaczeniu</a>."
+"angielskim. Tłumaczenia społeczności możesz poprawiać na "
+"translate.pretalx.com."
 
 #: pretalx/orga/phrases.py
 msgid "The event end cannot be before the start."
@@ -5494,10 +5492,6 @@ msgstr "Domyślny"
 msgid "Responses"
 msgstr "Odpowiedzi"
 
-#: pretalx/orga/tables/cfp.py pretalx/orga/views/event.py
-msgid "You have configured no custom fields yet."
-msgstr "Nie skonfigurowano jeszcze żadnych pól niestandardowych."
-
 #: pretalx/orga/tables/feedback.py pretalx/submission/models/feedback.py
 msgid "Rating"
 msgstr "Ocena"
@@ -5507,10 +5501,8 @@ msgid "There has been no feedback for this session yet."
 msgstr "Nikt jeszcze nie zamieścił opinii na temat tego wystąpienia."
 
 #: pretalx/orga/tables/feedback.py
-msgid "There has been no feedback for sessions in this event yet."
-msgstr ""
-"Dla wystąpień w ramach tego wydarzenia nie zostały jeszcze przesłane żadne "
-"informacje zwrotne."
+msgid "Nothing to show here."
+msgstr "Nie ma tu nic do wyświetlenia."
 
 #: pretalx/orga/tables/mail.py
 #, fuzzy
@@ -5545,16 +5537,6 @@ msgstr "Wszystkie wydarzenia"
 #: pretalx/orga/tables/organiser.py
 msgid "Reviewer"
 msgstr "Recenzent"
-
-#: pretalx/orga/tables/organiser.py
-#, fuzzy
-#| msgid "You don’t seem to have any proposals yet."
-msgid "You have not created any teams yet."
-msgstr "Nie masz jeszcze żadnych zgłoszeń."
-
-#: pretalx/orga/tables/schedule.py
-msgid "Please add at least one place in which sessions can take place."
-msgstr "Dodaj przynajmniej jedną salę, w której mogą odbywać się wystąpienia."
 
 #: pretalx/orga/tables/signup.py
 #, fuzzy
@@ -6362,19 +6344,14 @@ msgstr ""
 "typy sesji i niestandardowe pola w formularzu naboru zgłoszeń i do dzieła!"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-msgid "Your event is currently"
-msgstr "Twoje wydarzenie jest aktualnie"
+msgid "Your event is <strong>not public</strong> yet"
+msgstr "Twoje wydarzenie jeszcze <strong>nie jest publiczne</strong>"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 #: pretalx/orga/templates/orga/includes/dashboard_block_event.html
 msgctxt "event visibility: publicly accessible"
 msgid "live"
 msgstr "aktywne"
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-msgctxt "event visibility: not publicly accessible"
-msgid "not live"
-msgstr "nieaktywne"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Click here to change"
@@ -6426,8 +6403,9 @@ msgid "After"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/live.html
-msgid "Deactivate event"
-msgstr "Zdezaktywuj wydarzenie"
+#, python-format
+msgid "Take %(event)s offline?"
+msgstr "Przełączyć %(event)s w tryb offline?"
 
 #: pretalx/orga/templates/orga/event/live.html pretalx/orga/views/event.py
 msgctxt "event visibility: make publicly accessible"
@@ -6436,19 +6414,19 @@ msgstr "Aktywuj"
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently live and publicly visible. If you take it down, it "
-"will only be visible to you and your team."
+"Your event will no longer be publicly visible: the schedule, session and "
+"speaker pages will only be accessible to you and your team."
 msgstr ""
-"Twoje wydarzenie jest aktualnie aktywne i widoczne publicznie. Jeśli je "
-"dezaktywujesz, będzie ono widoczne tylko dla Ciebie i twojego zespołu."
+"Twoje wydarzenie nie będzie już widoczne publicznie: harmonogram oraz strony "
+"wystąpień i prelegentów będą dostępne tylko dla Ciebie i Twojego zespołu."
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently only visible to you and your team. By going live, it "
-"will be publicly visible."
+"Your event pages, including the CfP and any released schedule, will become "
+"publicly visible."
 msgstr ""
-"Twoje wydarzenie jest teraz widoczne tylko dla Ciebie i Twojego zespołu. "
-"Jeśli je aktywujesz, będzie ono widoczne publicznie."
+"Strony Twojego wydarzenia, w tym nabór zgłoszeń (CfP) i opublikowany "
+"harmonogram, jeśli istnieje, staną się widoczne publicznie."
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid "Your event may not be ready for release yet!"
@@ -7160,24 +7138,23 @@ msgid "Speaker exports"
 msgstr "Export prelegentów"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid ""
-"You haven’t released a schedule yet – many of these data exporters only work "
-"on a released schedule."
+msgid "Feeds become available with the first released schedule version."
 msgstr ""
-"Nie opublikowałeś jeszcze harmonogramu. Wiele spośród dostępnych eksportów "
-"działa wyłącznie dla harmonogramu, który został opublikowany."
+"Kanały staną się dostępne po opublikowaniu pierwszej wersji harmonogramu."
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid "HTML Export"
-msgstr "Eksport w formacie HTML"
+msgid "Static HTML"
+msgstr "Statyczny HTML"
 
 #: pretalx/orga/templates/orga/schedule/export.html
 msgid ""
-"The event schedule can be exported to a static HTML dump, so you can upload "
-"it to a normal file-serving web server like nginx."
+"A self-contained copy of the schedule pages, for hosting on any web server. "
+"Download builds the archive when none exists; regenerate it after schedule "
+"changes."
 msgstr ""
-"Harmonogram wydarzenia można wyeksportować jako statyczną stronę HTML, która "
-"może zostać umieszczona na standardowym serwerze WWW, np. nginx."
+"Samodzielna kopia stron harmonogramu, którą można umieścić na dowolnym "
+"serwerze WWW. Pobranie tworzy archiwum, jeśli jeszcze nie istnieje; po "
+"zmianach w harmonogramie wygeneruj je ponownie."
 
 #: pretalx/orga/templates/orga/schedule/export.html
 #: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
@@ -7638,8 +7615,8 @@ msgid "Export speaker data"
 msgstr "Wyeksportuj dane o prelegentach"
 
 #: pretalx/orga/templates/orga/speaker/export.html
-msgid "Schedule exports"
-msgstr "Eksport harmonogramu"
+msgid "Schedule feeds"
+msgstr "Kanały harmonogramu"
 
 #: pretalx/orga/templates/orga/speaker/export.html
 msgid ""
@@ -8267,14 +8244,9 @@ msgstr[1] "dni od końca wydarzenia"
 msgstr[2] "dni od końca wydarzenia"
 
 #: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "Day {number}"
-msgstr "Dzień {number}"
-
-#: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "of {total_days} days"
-msgstr "z {total_days} dni"
+#, python-format
+msgid "Day %(number)s of %(total)s"
+msgstr "Dzień %(number)s z %(total)s"
 
 #: pretalx/orga/views/dashboard.py
 msgid "current schedule"
@@ -9001,7 +8973,7 @@ msgstr "Niezaakceptowani zgłaszający"
 #: pretalx/person/interfaces/forms/filters.py
 #, fuzzy
 #| msgid "Submit sessions for your speakers"
-msgid "Submitters and speakers"
+msgid "Submitters"
 msgstr "Dodaj wystąpienia dla swoich prelegentów"
 
 #: pretalx/person/interfaces/forms/filters.py
@@ -9102,11 +9074,11 @@ msgstr ""
 
 #: pretalx/person/models/user.py
 msgid ""
-"Your email address will be used for password resets and notification about "
-"your event/proposals."
+"Used to log in and for password resets. Emails from this event go to the "
+"contact email below when you set one."
 msgstr ""
-"Ten adres e-mail będzie używany do przypomnienia hasła i powiadomień na "
-"temat Twoich wydarzeń lub zgłoszeń."
+"Używany do logowania i resetowania hasła. Wiadomości dotyczące tego "
+"wydarzenia trafiają na kontaktowy adres e-mail poniżej, jeśli go ustawisz."
 
 #: pretalx/person/models/user.py
 msgid "Preferred language"
@@ -9168,13 +9140,11 @@ msgstr "iCal (Twoje ulubione wystąpienia)"
 
 #: pretalx/schedule/interfaces/forms/room.py
 msgid ""
-"Please click and drag to mark your availability during the conference with "
-"green blocks. We will try to schedule your slot during these times. You can "
-"click a block twice to remove it."
+"Click or tap a slot to mark it as available, or use the “All day” button at "
+"the top to mark the whole day as available."
 msgstr ""
-"Kliknij i przeciągnij, aby zaznaczyć swoją dostępność podczas konferencji za "
-"pomocą zielonych bloków. Postaramy się zaplanować Twoje wystąpienie w tych "
-"godzinach. Kliknij blok dwukrotnie, aby go usunąć."
+"Kliknij lub dotknij przedziału czasu, aby oznaczyć go jako dostępny, albo "
+"użyj przycisku „Cały dzień” u góry, aby oznaczyć cały dzień jako dostępny."
 
 #: pretalx/schedule/interfaces/forms/room.py
 #, python-brace-format
@@ -9961,12 +9931,6 @@ msgctxt "attendee signup state"
 msgid "State"
 msgstr "Stan"
 
-#: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgid "There has been no feedback for this session yet."
-msgid "No attendees have signed up for this session yet."
-msgstr "Nikt jeszcze nie zamieścił opinii na temat tego wystąpienia."
-
 #: pretalx/submission/models/access_code.py
 #, fuzzy
 #| msgid ""
@@ -10400,9 +10364,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/models/tag.py
-msgid ""
-"In a future release of pretalx, public tags may also be shown in the public "
-"schedule."
+msgid "Public tags are shown in the schedule and on session pages."
 msgstr ""
 
 #: pretalx/submission/models/track.py

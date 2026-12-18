@@ -146,8 +146,8 @@ msgid "This session is currently full."
 msgstr "이 세션은 현재 정원이 찼습니다."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-msgid "This session requires attendees to sign up."
-msgstr "이 세션은 참석자의 사전 신청이 필요합니다."
+msgid "Signup required"
+msgstr "사전 신청 필요"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/orga/templates/orga/includes/async_download.html
@@ -4224,24 +4224,25 @@ msgid ""
 "\n"
 "You have been added to a proposal of {event_name}, titled "
 "“{proposal_title}”.\n"
-"An account has been created for you – please follow this link to set your "
-"account password.\n"
+"The organisers have created a speaker profile for you – please follow this "
+"link to claim and review it:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"Afterwards, you can edit your user profile and see the state of your "
-"proposal.\n"
+"Afterwards, you can edit your profile and see the state of your proposal.\n"
 "\n"
 "The {event} orga crew"
 msgstr ""
 "안녕하세요!\n"
 "\n"
-"귀하가 “{proposal_title}”이라는 제목의 {event_name} 제안서에 추가되었습니다. "
-"귀하의 계정을 설정하기 위해 이 링크를 따라 주십시오.\n"
+"귀하가 “{proposal_title}”이라는 제목의 {event_name} 제안서에 추가되었습니"
+"다.\n"
+"주최자가 귀하의 발표자 프로필을 생성했습니다. 프로필을 등록하고 확인하려면 아"
+"래 링크를 클릭해 주십시오:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"그 후, 사용자 프로필을 수정하고 귀하의 제안서 상태를 확인할 수 있습니다.\n"
+"그 후, 프로필을 수정하고 귀하의 제안서 상태를 확인할 수 있습니다.\n"
 "\n"
 "{event} 주최 팀 드림"
 
@@ -4650,16 +4651,15 @@ msgid "JSON export"
 msgstr "JSON 내보내기"
 
 #: pretalx/orga/forms/export.py
-msgid "Data delimiter"
-msgstr "데이터 구분 기호"
+msgid "List separator"
+msgstr "목록 구분 기호"
 
 #: pretalx/orga/forms/export.py
 msgid ""
-"How do you want to separate data within a single cell (for example, multiple "
-"speakers in one session/multiple sessions for one speaker)?"
+"How multiple values in one cell are separated, for example several speakers "
+"of one session."
 msgstr ""
-"하나의 셀 내에서 데이터를 어떻게 구분하시겠습니까 (예: 하나의 세션에서 여러 "
-"발표자/하나의 발표자에 대한 여러 세션)?"
+"하나의 셀에 있는 여러 값을 구분하는 방법입니다(예: 한 세션의 여러 발표자)."
 
 #: pretalx/orga/forms/export.py
 msgid "Newline"
@@ -4862,16 +4862,15 @@ msgid "Community translations"
 msgstr "커뮤니티 번역"
 
 #: pretalx/orga/forms/widgets.py
-#, python-brace-format
 msgid ""
-"These translations are not maintained by the pretalx team. We cannot vouch "
-"for their correctness, and new or recently changed features might not be "
-"translated and will show in English instead. You can <a href=\"{url}\" "
-"target=\"_blank\">contribute to the translations</a>."
+"These translations are not maintained by the pretalx project. We cannot "
+"vouch for their correctness and new or recently changed features might not "
+"be translated and will show in English instead. You can improve community "
+"translations at translate.pretalx.com."
 msgstr ""
-"이 번역은 pretalx 팀에서 유지 관리하지 않습니다. 정확성을 보장할 수 없으며, "
-"새로 추가되거나 최근에 변경된 기능은 번역되지 않을 수 있으며 대신 영어로 표시"
-"됩니다. <a href=\"{url}\" target=\"_blank\">번역에 기여할 수 있습니다</a>."
+"이 번역은 pretalx 프로젝트에서 유지 관리하지 않습니다. 정확성을 보장할 수 없"
+"으며, 새로 추가되거나 최근에 변경된 기능은 번역되지 않을 수 있으며 대신 영어"
+"로 표시됩니다. translate.pretalx.com에서 커뮤니티 번역을 개선할 수 있습니다."
 
 #: pretalx/orga/phrases.py
 msgid "The event end cannot be before the start."
@@ -5025,10 +5024,6 @@ msgstr "기본값으로 설정"
 msgid "Responses"
 msgstr "응답"
 
-#: pretalx/orga/tables/cfp.py pretalx/orga/views/event.py
-msgid "You have configured no custom fields yet."
-msgstr "아직 사용자 정의 필드를 구성하지 않았습니다."
-
 #: pretalx/orga/tables/feedback.py pretalx/submission/models/feedback.py
 msgid "Rating"
 msgstr "평가"
@@ -5038,8 +5033,8 @@ msgid "There has been no feedback for this session yet."
 msgstr "아직 이 세션에 대한 피드백이 없습니다."
 
 #: pretalx/orga/tables/feedback.py
-msgid "There has been no feedback for sessions in this event yet."
-msgstr "이 행사의 세션에 대한 피드백이 아직 없습니다."
+msgid "Nothing to show here."
+msgstr "표시할 내용이 없습니다."
 
 #: pretalx/orga/tables/mail.py
 msgid "Template"
@@ -5070,14 +5065,6 @@ msgstr "모든 행사"
 #: pretalx/orga/tables/organiser.py
 msgid "Reviewer"
 msgstr "리뷰어"
-
-#: pretalx/orga/tables/organiser.py
-msgid "You have not created any teams yet."
-msgstr "아직 팀을 생성하지 않았습니다."
-
-#: pretalx/orga/tables/schedule.py
-msgid "Please add at least one place in which sessions can take place."
-msgstr "세션이 진행될 수 있는 장소를 최소한 하나 추가해 주세요."
 
 #: pretalx/orga/tables/signup.py
 msgid "Position"
@@ -5822,19 +5809,14 @@ msgstr ""
 "로 CfP를 설정하면 준비 완료입니다!"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-msgid "Your event is currently"
-msgstr "행사는 현재"
+msgid "Your event is <strong>not public</strong> yet"
+msgstr "행사는 아직 <strong>비공개</strong>입니다"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 #: pretalx/orga/templates/orga/includes/dashboard_block_event.html
 msgctxt "event visibility: publicly accessible"
 msgid "live"
 msgstr "공개 중입니다"
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-msgctxt "event visibility: not publicly accessible"
-msgid "not live"
-msgstr "비공개입니다"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Click here to change"
@@ -5878,8 +5860,9 @@ msgid "After"
 msgstr "변경 후"
 
 #: pretalx/orga/templates/orga/event/live.html
-msgid "Deactivate event"
-msgstr "행사 비활성화"
+#, python-format
+msgid "Take %(event)s offline?"
+msgstr "%(event)s 행사를 비공개로 전환하시겠습니까?"
 
 #: pretalx/orga/templates/orga/event/live.html pretalx/orga/views/event.py
 msgctxt "event visibility: make publicly accessible"
@@ -5888,19 +5871,17 @@ msgstr "공개 전환"
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently live and publicly visible. If you take it down, it "
-"will only be visible to you and your team."
+"Your event will no longer be publicly visible: the schedule, session and "
+"speaker pages will only be accessible to you and your team."
 msgstr ""
-"행사는 현재 라이브 상태이며 공개적으로 볼 수 있습니다. 행사를 비활성화하면 "
-"나와 내 팀만 볼 수 있습니다."
+"행사가 더 이상 공개적으로 표시되지 않게 됩니다. 일정, 세션 및 발표자 페이지"
+"는 나와 내 팀만 접근할 수 있게 됩니다."
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently only visible to you and your team. By going live, it "
-"will be publicly visible."
-msgstr ""
-"행사는 현재 나와 내 팀에게만 표시됩니다. 라이브로 전환하면 공개적으로 볼 수 "
-"있게 됩니다."
+"Your event pages, including the CfP and any released schedule, will become "
+"publicly visible."
+msgstr "CfP와 공개된 일정을 포함한 행사 페이지가 공개적으로 표시됩니다."
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid "Your event may not be ready for release yet!"
@@ -6554,24 +6535,21 @@ msgid "Speaker exports"
 msgstr "발표자 내보내기"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid ""
-"You haven’t released a schedule yet – many of these data exporters only work "
-"on a released schedule."
-msgstr ""
-"아직 일정을 공개하지 않았습니다. 많은 내보내기 기능이 공개된 일정에서만 "
-"작동합니다."
+msgid "Feeds become available with the first released schedule version."
+msgstr "피드는 첫 번째 일정 버전이 공개되면 사용할 수 있습니다."
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid "HTML Export"
-msgstr "HTML 내보내기"
+msgid "Static HTML"
+msgstr "정적 HTML"
 
 #: pretalx/orga/templates/orga/schedule/export.html
 msgid ""
-"The event schedule can be exported to a static HTML dump, so you can upload "
-"it to a normal file-serving web server like nginx."
+"A self-contained copy of the schedule pages, for hosting on any web server. "
+"Download builds the archive when none exists; regenerate it after schedule "
+"changes."
 msgstr ""
-"행사 일정을 정적 HTML 덤프로 내보낼 수 있으므로, 이를 nginx와 같은 일반 파일 "
-"제공 웹 서버에 업로드할 수 있습니다."
+"어떤 웹 서버에서도 호스팅할 수 있는 일정 페이지의 독립형 사본입니다. 아카이브"
+"가 없으면 다운로드할 때 생성되며, 일정이 변경된 후에는 다시 생성하세요."
 
 #: pretalx/orga/templates/orga/schedule/export.html
 #: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
@@ -6989,8 +6967,8 @@ msgid "Export speaker data"
 msgstr "발표자 데이터 내보내기"
 
 #: pretalx/orga/templates/orga/speaker/export.html
-msgid "Schedule exports"
-msgstr "일정 내보내기"
+msgid "Schedule feeds"
+msgstr "일정 피드"
 
 #: pretalx/orga/templates/orga/speaker/export.html
 msgid ""
@@ -7569,14 +7547,9 @@ msgid_plural "days since event end"
 msgstr[0] "이벤트 종료 후 경과된 일수"
 
 #: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "Day {number}"
-msgstr "{number}일"
-
-#: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "of {total_days} days"
-msgstr "총 {total_days}일 중"
+#, python-format
+msgid "Day %(number)s of %(total)s"
+msgstr "총 %(total)s일 중 %(number)s일차"
 
 #: pretalx/orga/views/dashboard.py
 msgid "current schedule"
@@ -8230,8 +8203,8 @@ msgid "Non-accepted submitters"
 msgstr "미수락 제안자"
 
 #: pretalx/person/interfaces/forms/filters.py
-msgid "Submitters and speakers"
-msgstr "제안서 제출자와 발표자"
+msgid "Submitters"
+msgstr "제안서 제출자"
 
 #: pretalx/person/interfaces/forms/filters.py
 msgid "Any arrival status"
@@ -8312,9 +8285,11 @@ msgstr ""
 
 #: pretalx/person/models/user.py
 msgid ""
-"Your email address will be used for password resets and notification about "
-"your event/proposals."
-msgstr "이메일 주소는 비밀번호 재설정 및 행사/제안서에 대한 알림에 사용됩니다."
+"Used to log in and for password resets. Emails from this event go to the "
+"contact email below when you set one."
+msgstr ""
+"로그인 및 비밀번호 재설정에 사용됩니다. 아래에 연락처 이메일을 설정하면 이 행"
+"사의 이메일은 해당 주소로 발송됩니다."
 
 #: pretalx/person/models/user.py
 msgid "Preferred language"
@@ -8378,12 +8353,11 @@ msgstr "iCal (별표 표시된 세션)"
 
 #: pretalx/schedule/interfaces/forms/room.py
 msgid ""
-"Please click and drag to mark your availability during the conference with "
-"green blocks. We will try to schedule your slot during these times. You can "
-"click a block twice to remove it."
+"Click or tap a slot to mark it as available, or use the “All day” button at "
+"the top to mark the whole day as available."
 msgstr ""
-"행사 기간 중 가능한 시간을 녹색 블록으로 표시하려면 클릭하여 드래그하세요. "
-"이 시간대에 슬롯을 배정하겠습니다. 블록을 두 번 클릭하면 삭제할 수 있습니다."
+"시간대를 클릭하거나 탭하여 가능한 시간으로 표시하거나, 상단의 “하루 종일” 버"
+"튼을 사용하여 하루 전체를 가능한 시간으로 표시하세요."
 
 #: pretalx/schedule/interfaces/forms/room.py
 #, python-brace-format
@@ -9101,10 +9075,6 @@ msgctxt "attendee signup state"
 msgid "State"
 msgstr "상태"
 
-#: pretalx/submission/interfaces/tables.py
-msgid "No attendees have signed up for this session yet."
-msgstr "이 세션에 사전 신청한 참석자가 아직 없습니다."
-
 #: pretalx/submission/models/access_code.py
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
@@ -9502,10 +9472,8 @@ msgid ""
 msgstr "태그 필드를 활성화하면 제안자가 CfP에서 공개 태그를 선택할 수 있습니다."
 
 #: pretalx/submission/models/tag.py
-msgid ""
-"In a future release of pretalx, public tags may also be shown in the public "
-"schedule."
-msgstr "향후 pretalx 버전에서는 공개 일정에도 공개 태그가 표시될 수 있습니다."
+msgid "Public tags are shown in the schedule and on session pages."
+msgstr "공개 태그는 일정과 세션 페이지에 표시됩니다."
 
 #: pretalx/submission/models/track.py
 msgid ""

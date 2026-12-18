@@ -145,8 +145,8 @@ msgid "This session is currently full."
 msgstr "Сесията е пълна."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-msgid "This session requires attendees to sign up."
-msgstr "Тази сесия изисква от посетителите да се запишат за нея."
+msgid "Signup required"
+msgstr "Изисква се записване"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/orga/templates/orga/includes/async_download.html
@@ -4316,25 +4316,24 @@ msgid ""
 "\n"
 "You have been added to a proposal of {event_name}, titled "
 "“{proposal_title}”.\n"
-"An account has been created for you – please follow this link to set your "
-"account password.\n"
+"The organisers have created a speaker profile for you – please follow this "
+"link to claim and review it:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"Afterwards, you can edit your user profile and see the state of your "
-"proposal.\n"
+"Afterwards, you can edit your profile and see the state of your proposal.\n"
 "\n"
 "The {event} orga crew"
 msgstr ""
 "Здравейте!\n"
 "\n"
 "Добавени сте към предложение за {event_name}, с име „{proposal_title}“.\n"
-"Създадена Ви е регистрация – последвайте тази връзка, за да зададете "
-"паролата си.\n"
+"Организаторите са Ви създали профил на лектор – последвайте тази връзка, за "
+"да получите достъп до него и да го прегледате:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"След това ще може да редактирате потребителския си профил и състоянието на "
+"След това ще може да редактирате профила си и да видите състоянието на "
 "предложението си.\n"
 "\n"
 "Организационният екип на {event}"
@@ -4754,16 +4753,16 @@ msgid "JSON export"
 msgstr "Изнасяне в JSON"
 
 #: pretalx/orga/forms/export.py
-msgid "Data delimiter"
-msgstr "Разделител на данни"
+msgid "List separator"
+msgstr "Разделител на списъци"
 
 #: pretalx/orga/forms/export.py
 msgid ""
-"How do you want to separate data within a single cell (for example, multiple "
-"speakers in one session/multiple sessions for one speaker)?"
+"How multiple values in one cell are separated, for example several speakers "
+"of one session."
 msgstr ""
-"Как искате да разделяте отделните данни в една клетка (напр. множество "
-"лектори към една сесия)?"
+"Как се разделят множество стойности в една клетка, напр. няколко лектори към "
+"една сесия."
 
 #: pretalx/orga/forms/export.py
 msgid "Newline"
@@ -4970,17 +4969,16 @@ msgid "Community translations"
 msgstr "Преводи от общността"
 
 #: pretalx/orga/forms/widgets.py
-#, python-brace-format
 msgid ""
-"These translations are not maintained by the pretalx team. We cannot vouch "
-"for their correctness, and new or recently changed features might not be "
-"translated and will show in English instead. You can <a href=\"{url}\" "
-"target=\"_blank\">contribute to the translations</a>."
+"These translations are not maintained by the pretalx project. We cannot "
+"vouch for their correctness and new or recently changed features might not "
+"be translated and will show in English instead. You can improve community "
+"translations at translate.pretalx.com."
 msgstr ""
-"Тези преводи не се поддържат от екипа на pretalx. Не можем да гарантираме "
+"Тези преводи не се поддържат от проекта pretalx. Не можем да гарантираме "
 "качеството или пълнотата им. Някои нови възможности може да са все още само "
-"на английски, но при желание може да <a href='{url}' "
-"target='_blank'>допринесете за преводите</a>."
+"на английски. Може да подобрите преводите от общността на "
+"translate.pretalx.com."
 
 #: pretalx/orga/phrases.py
 msgid "The event end cannot be before the start."
@@ -5143,10 +5141,6 @@ msgstr "Направи по подразбиране"
 msgid "Responses"
 msgstr "О̀тговори"
 
-#: pretalx/orga/tables/cfp.py pretalx/orga/views/event.py
-msgid "You have configured no custom fields yet."
-msgstr "Не сте настройвали допълнителни полета."
-
 #: pretalx/orga/tables/feedback.py pretalx/submission/models/feedback.py
 msgid "Rating"
 msgstr "Оценка"
@@ -5156,8 +5150,8 @@ msgid "There has been no feedback for this session yet."
 msgstr "Все още няма отзиви за тази сесия."
 
 #: pretalx/orga/tables/feedback.py
-msgid "There has been no feedback for sessions in this event yet."
-msgstr "Все още няма отзиви за сесиите в това събитие."
+msgid "Nothing to show here."
+msgstr "Тук няма нищо за показване."
 
 #: pretalx/orga/tables/mail.py
 msgid "Template"
@@ -5188,14 +5182,6 @@ msgstr "Всички събития"
 #: pretalx/orga/tables/organiser.py
 msgid "Reviewer"
 msgstr "Рецензент"
-
-#: pretalx/orga/tables/organiser.py
-msgid "You have not created any teams yet."
-msgstr "Няма създадени екипи."
-
-#: pretalx/orga/tables/schedule.py
-msgid "Please add at least one place in which sessions can take place."
-msgstr "Добавете поне една зала за провеждането на сесии."
 
 #: pretalx/orga/tables/signup.py
 msgid "Position"
@@ -5948,19 +5934,14 @@ msgstr ""
 "поканата за предложения с видовете сесии и допълнителни полета и сте готови!"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-msgid "Your event is currently"
-msgstr "Събитието в момента е"
+msgid "Your event is <strong>not public</strong> yet"
+msgstr "Събитието все още <strong>не е публично</strong>"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 #: pretalx/orga/templates/orga/includes/dashboard_block_event.html
 msgctxt "event visibility: publicly accessible"
 msgid "live"
 msgstr "публично"
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-msgctxt "event visibility: not publicly accessible"
-msgid "not live"
-msgstr "скрито"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Click here to change"
@@ -6004,8 +5985,9 @@ msgid "After"
 msgstr "След"
 
 #: pretalx/orga/templates/orga/event/live.html
-msgid "Deactivate event"
-msgstr "Изключване на събитие"
+#, python-format
+msgid "Take %(event)s offline?"
+msgstr "Скриване на %(event)s?"
 
 #: pretalx/orga/templates/orga/event/live.html pretalx/orga/views/event.py
 msgctxt "event visibility: make publicly accessible"
@@ -6014,19 +5996,19 @@ msgstr "Публикуване"
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently live and publicly visible. If you take it down, it "
-"will only be visible to you and your team."
+"Your event will no longer be publicly visible: the schedule, session and "
+"speaker pages will only be accessible to you and your team."
 msgstr ""
-"Събитието е публикувано и видимо. Ако го изключите, ще е видимо само за "
-"екипа."
+"Събитието вече няма да е публично видимо: програмата и страниците на сесиите "
+"и лекторите ще са достъпни само за Вас и екипа Ви."
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently only visible to you and your team. By going live, it "
-"will be publicly visible."
+"Your event pages, including the CfP and any released schedule, will become "
+"publicly visible."
 msgstr ""
-"Събитието в момента се вижда само от екипа. Ако го публикувате, ще се вижда "
-"от всички."
+"Страниците на събитието, включително CfP и публикуваната програма, ако има "
+"такава, ще станат видими за всички."
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid "Your event may not be ready for release yet!"
@@ -6706,24 +6688,23 @@ msgid "Speaker exports"
 msgstr "Изнасяне за лекторите"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid ""
-"You haven’t released a schedule yet – many of these data exporters only work "
-"on a released schedule."
+msgid "Feeds become available with the first released schedule version."
 msgstr ""
-"Все още не е публикувана програма – много от видовете изнасяния се нуждаят "
-"от такава."
+"Емисиите стават достъпни с публикуването на първата версия на програмата."
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid "HTML Export"
-msgstr "Изнасяне в HTML"
+msgid "Static HTML"
+msgstr "Статичен HTML"
 
 #: pretalx/orga/templates/orga/schedule/export.html
 msgid ""
-"The event schedule can be exported to a static HTML dump, so you can upload "
-"it to a normal file-serving web server like nginx."
+"A self-contained copy of the schedule pages, for hosting on any web server. "
+"Download builds the archive when none exists; regenerate it after schedule "
+"changes."
 msgstr ""
-"Програмата може да се изнесе в статичен HTML файл, за да го качите на "
-"стандартен уеб сървър като nginx."
+"Самостоятелно копие на страниците на програмата, което може да се качи на "
+"всеки уеб сървър. Изтеглянето създава архива, ако още няма такъв; след "
+"промени в програмата го генерирайте отново."
 
 #: pretalx/orga/templates/orga/schedule/export.html
 #: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
@@ -7170,8 +7151,8 @@ msgid "Export speaker data"
 msgstr "Изнасяне на данни за лектори"
 
 #: pretalx/orga/templates/orga/speaker/export.html
-msgid "Schedule exports"
-msgstr "График на изнасянията"
+msgid "Schedule feeds"
+msgstr "Емисии на програмата"
 
 #: pretalx/orga/templates/orga/speaker/export.html
 msgid ""
@@ -7768,14 +7749,9 @@ msgstr[0] "ден след края на събитието"
 msgstr[1] "дни след края на събитието"
 
 #: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "Day {number}"
-msgstr "Ден {number}"
-
-#: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "of {total_days} days"
-msgstr "от общо {total_days} дни"
+#, python-format
+msgid "Day %(number)s of %(total)s"
+msgstr "Ден %(number)s от общо %(total)s"
 
 #: pretalx/orga/views/dashboard.py
 msgid "current schedule"
@@ -8459,8 +8435,8 @@ msgid "Non-accepted submitters"
 msgstr "Лектори само с отхвърлени предложения"
 
 #: pretalx/person/interfaces/forms/filters.py
-msgid "Submitters and speakers"
-msgstr "Изпращачи и лектори"
+msgid "Submitters"
+msgstr "Податели"
 
 #: pretalx/person/interfaces/forms/filters.py
 msgid "Any arrival status"
@@ -8545,11 +8521,11 @@ msgstr ""
 
 #: pretalx/person/models/user.py
 msgid ""
-"Your email address will be used for password resets and notification about "
-"your event/proposals."
+"Used to log in and for password resets. Emails from this event go to the "
+"contact email below when you set one."
 msgstr ""
-"Адресът Ви за е-поща ще се ползва при зануляване на паролата ви и за "
-"известия за събитието/предложенията Ви."
+"Използва се за вход и за зануляване на паролата. Писмата от това събитие се "
+"изпращат до адреса за контакт по-долу, ако сте задали такъв."
 
 #: pretalx/person/models/user.py
 msgid "Preferred language"
@@ -8613,13 +8589,12 @@ msgstr "iCal (отбелязаните ви сесии)"
 
 #: pretalx/schedule/interfaces/forms/room.py
 msgid ""
-"Please click and drag to mark your availability during the conference with "
-"green blocks. We will try to schedule your slot during these times. You can "
-"click a block twice to remove it."
+"Click or tap a slot to mark it as available, or use the “All day” button at "
+"the top to mark the whole day as available."
 msgstr ""
-"Натиснете и провлачете, за да отбележите наличността си по време на "
-"конференцията чрез зелените блокчета. Ще се опитаме презентацията ви да е по "
-"това време. С двойно натискане изтривате наличността си за даден период."
+"Натиснете или докоснете период, за да го отбележите като свободен, или "
+"използвайте бутона „Цял ден“ най-горе, за да отбележите целия ден като "
+"свободен."
 
 #: pretalx/schedule/interfaces/forms/room.py
 #, python-brace-format
@@ -9346,10 +9321,6 @@ msgctxt "attendee signup state"
 msgid "State"
 msgstr "Състояние"
 
-#: pretalx/submission/interfaces/tables.py
-msgid "No attendees have signed up for this session yet."
-msgstr "Няма записали се посетители за тази сесия."
-
 #: pretalx/submission/models/access_code.py
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
@@ -9767,12 +9738,8 @@ msgstr ""
 "полето за тагове."
 
 #: pretalx/submission/models/tag.py
-msgid ""
-"In a future release of pretalx, public tags may also be shown in the public "
-"schedule."
-msgstr ""
-"В бъдещи версии на pretalx, публичните тагове също може да са видими в "
-"публичната програма."
+msgid "Public tags are shown in the schedule and on session pages."
+msgstr "Публичните тагове се показват в програмата и на страниците на сесиите."
 
 #: pretalx/submission/models/track.py
 msgid ""

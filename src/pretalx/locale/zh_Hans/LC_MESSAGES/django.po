@@ -148,7 +148,7 @@ msgid "This session is currently full."
 msgstr "本次会议已经安排好。"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-msgid "This session requires attendees to sign up."
+msgid "Signup required"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
@@ -4526,13 +4526,12 @@ msgid ""
 "\n"
 "You have been added to a proposal of {event_name}, titled "
 "“{proposal_title}”.\n"
-"An account has been created for you – please follow this link to set your "
-"account password.\n"
+"The organisers have created a speaker profile for you – please follow this "
+"link to claim and review it:\n"
 "\n"
 "{invitation_link}\n"
 "\n"
-"Afterwards, you can edit your user profile and see the state of your "
-"proposal.\n"
+"Afterwards, you can edit your profile and see the state of your proposal.\n"
 "\n"
 "The {event} orga crew"
 msgstr ""
@@ -4992,8 +4991,8 @@ msgid "JSON export"
 msgstr "JSON导出"
 
 #: pretalx/orga/forms/export.py
-msgid "Data delimiter"
-msgstr "数据分隔符"
+msgid "List separator"
+msgstr "列表分隔符"
 
 #: pretalx/orga/forms/export.py
 #, fuzzy
@@ -5001,8 +5000,8 @@ msgstr "数据分隔符"
 #| "How do you want to separate data within a single cell (for example, "
 #| "multiple speakers in one session)?"
 msgid ""
-"How do you want to separate data within a single cell (for example, multiple "
-"speakers in one session/multiple sessions for one speaker)?"
+"How multiple values in one cell are separated, for example several speakers "
+"of one session."
 msgstr "你想如何分离单个单元格中的数据（例如，一个会话中的多个讲话者）？"
 
 #: pretalx/orga/forms/export.py
@@ -5218,17 +5217,17 @@ msgid "Community translations"
 msgstr "非官方翻译"
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid ""
 #| "This translation is not maintained by the pretalx team. We cannot vouch "
 #| "for its correctness and new or recently changed features might not be "
 #| "translated and will show in English instead. You can help translating at "
 #| "github.com/pretalx/pretalx."
 msgid ""
-"These translations are not maintained by the pretalx team. We cannot vouch "
-"for their correctness, and new or recently changed features might not be "
-"translated and will show in English instead. You can <a href=\"{url}\" "
-"target=\"_blank\">contribute to the translations</a>."
+"These translations are not maintained by the pretalx project. We cannot "
+"vouch for their correctness and new or recently changed features might not "
+"be translated and will show in English instead. You can improve community "
+"translations at translate.pretalx.com."
 msgstr ""
 "这个翻译不由pretalx团队维护。我们无法保证它的正确性，新的或最近更改的功能可能"
 "没有翻译，而会直接显示为英文。你可以在github.com/pretalx/pretalx上帮助翻译。"
@@ -5389,12 +5388,6 @@ msgstr "默认"
 msgid "Responses"
 msgstr ""
 
-#: pretalx/orga/tables/cfp.py pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "You have configured no questions yet."
-msgid "You have configured no custom fields yet."
-msgstr "您还没有配置任何问题"
-
 #: pretalx/orga/tables/feedback.py pretalx/submission/models/feedback.py
 msgid "Rating"
 msgstr "评分"
@@ -5404,8 +5397,8 @@ msgid "There has been no feedback for this session yet."
 msgstr "这次会议还没有任何反馈。"
 
 #: pretalx/orga/tables/feedback.py
-msgid "There has been no feedback for sessions in this event yet."
-msgstr "这个活动的会话目前还没有任何反馈。"
+msgid "Nothing to show here."
+msgstr "这里没有可显示的内容。"
 
 #: pretalx/orga/tables/mail.py
 #, fuzzy
@@ -5442,15 +5435,6 @@ msgstr "所有事件"
 #: pretalx/orga/tables/organiser.py
 msgid "Reviewer"
 msgstr "评论员"
-
-#: pretalx/orga/tables/organiser.py
-#, fuzzy
-msgid "You have not created any teams yet."
-msgstr "你还没有提议。"
-
-#: pretalx/orga/tables/schedule.py
-msgid "Please add at least one place in which sessions can take place."
-msgstr "请至少添加一个可用于会话的地点。"
 
 #: pretalx/orga/tables/signup.py
 msgid "Position"
@@ -6288,19 +6272,14 @@ msgstr ""
 "题。"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-msgid "Your event is currently"
-msgstr "你的活动当前"
+msgid "Your event is <strong>not public</strong> yet"
+msgstr "你的活动尚<strong>未公开</strong>"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 #: pretalx/orga/templates/orga/includes/dashboard_block_event.html
 msgctxt "event visibility: publicly accessible"
 msgid "live"
 msgstr "已发布"
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-msgctxt "event visibility: not publicly accessible"
-msgid "not live"
-msgstr "未发布"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Click here to change"
@@ -6352,8 +6331,9 @@ msgid "After"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/live.html
-msgid "Deactivate event"
-msgstr "取消事件"
+#, python-format
+msgid "Take %(event)s offline?"
+msgstr "将 %(event)s 下线？"
 
 #: pretalx/orga/templates/orga/event/live.html pretalx/orga/views/event.py
 msgctxt "event visibility: make publicly accessible"
@@ -6362,17 +6342,16 @@ msgstr "上线"
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently live and publicly visible. If you take it down, it "
-"will only be visible to you and your team."
+"Your event will no longer be publicly visible: the schedule, session and "
+"speaker pages will only be accessible to you and your team."
 msgstr ""
-"你的活动目前正在进行中并且是公共可见的。如果你把它取下，它将只对你和你的团队"
-"可见。"
+"您的活动将不再公开可见：只有您和您的团队可以访问日程表、会议和演讲者页面。"
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid ""
-"Your event is currently only visible to you and your team. By going live, it "
-"will be publicly visible."
-msgstr "您的活动目前只对您和您的团队可见。通过直播，它将公开可见。"
+"Your event pages, including the CfP and any released schedule, will become "
+"publicly visible."
+msgstr "您的活动页面（包括 CfP 和任何已发布的日程表）将公开可见。"
 
 #: pretalx/orga/templates/orga/event/live.html
 msgid "Your event may not be ready for release yet!"
@@ -7046,14 +7025,12 @@ msgid "Speaker exports"
 msgstr "演讲者导出"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid ""
-"You haven’t released a schedule yet – many of these data exporters only work "
-"on a released schedule."
-msgstr "您还没有发布时间表 - 这些数据导出器中许多只能在发布时间表上运行。"
+msgid "Feeds become available with the first released schedule version."
+msgstr "订阅源将在首个日程表版本发布后可用。"
 
 #: pretalx/orga/templates/orga/schedule/export.html
-msgid "HTML Export"
-msgstr "HTML导出"
+msgid "Static HTML"
+msgstr "静态HTML"
 
 #: pretalx/orga/templates/orga/schedule/export.html
 #, fuzzy
@@ -7063,8 +7040,9 @@ msgstr "HTML导出"
 #| "automatically on schedule release, but you can also trigger that action "
 #| "here."
 msgid ""
-"The event schedule can be exported to a static HTML dump, so you can upload "
-"it to a normal file-serving web server like nginx."
+"A self-contained copy of the schedule pages, for hosting on any web server. "
+"Download builds the archive when none exists; regenerate it after schedule "
+"changes."
 msgstr ""
 "事件日程表可以导出为静态HTML转储，因此您可以将其上传到像nginx这样的普通文件服"
 "务Web服务器上。这在时间表发布时会自动完成，但您也可以在此处触发该操作。"
@@ -7483,8 +7461,8 @@ msgid "Export speaker data"
 msgstr "导出演讲者数据"
 
 #: pretalx/orga/templates/orga/speaker/export.html
-msgid "Schedule exports"
-msgstr "日程导出"
+msgid "Schedule feeds"
+msgstr "日程表订阅源"
 
 #: pretalx/orga/templates/orga/speaker/export.html
 msgid ""
@@ -8109,14 +8087,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "Day {number}"
-msgstr "第 {number} 天"
-
-#: pretalx/orga/views/dashboard.py
-#, python-brace-format
-msgid "of {total_days} days"
-msgstr "共{total_days}天"
+#, python-format
+msgid "Day %(number)s of %(total)s"
+msgstr "第 %(number)s 天，共 %(total)s 天"
 
 #: pretalx/orga/views/dashboard.py
 msgid "current schedule"
@@ -8824,7 +8797,7 @@ msgstr "未被接受的提交者"
 #: pretalx/person/interfaces/forms/filters.py
 #, fuzzy
 #| msgid "Submit sessions for your speakers"
-msgid "Submitters and speakers"
+msgid "Submitters"
 msgstr "为您的演讲者提交会议议程"
 
 #: pretalx/person/interfaces/forms/filters.py
@@ -8919,9 +8892,10 @@ msgstr ""
 
 #: pretalx/person/models/user.py
 msgid ""
-"Your email address will be used for password resets and notification about "
-"your event/proposals."
-msgstr "你的电子邮件地址将用于密码重置和关于活动/提案的通知。"
+"Used to log in and for password resets. Emails from this event go to the "
+"contact email below when you set one."
+msgstr ""
+"用于登录和密码重置。如果你在下方设置了联系邮箱，此活动的邮件将发送到该邮箱。"
 
 #: pretalx/person/models/user.py
 msgid "Preferred language"
@@ -8988,12 +8962,11 @@ msgstr "欢迎来到我们的精选会议环节"
 
 #: pretalx/schedule/interfaces/forms/room.py
 msgid ""
-"Please click and drag to mark your availability during the conference with "
-"green blocks. We will try to schedule your slot during these times. You can "
-"click a block twice to remove it."
+"Click or tap a slot to mark it as available, or use the “All day” button at "
+"the top to mark the whole day as available."
 msgstr ""
-"请点击并拖动绿色方块标记您在会议期间的可用时间。我们将尽力安排您的时间段在这"
-"些时间内。您可以双击一个方块以删除它。"
+"点击或轻触某个时间段可将其标记为可用，也可以使用顶部的“全天”按钮将一整天标记"
+"为可用。"
 
 #: pretalx/schedule/interfaces/forms/room.py
 #, python-brace-format
@@ -9765,12 +9738,6 @@ msgctxt "attendee signup state"
 msgid "State"
 msgstr "状态"
 
-#: pretalx/submission/interfaces/tables.py
-#, fuzzy
-#| msgid "There has been no feedback for this session yet."
-msgid "No attendees have signed up for this session yet."
-msgstr "这次会议还没有任何反馈。"
-
 #: pretalx/submission/models/access_code.py
 #, fuzzy
 #| msgid ""
@@ -10214,9 +10181,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/models/tag.py
-msgid ""
-"In a future release of pretalx, public tags may also be shown in the public "
-"schedule."
+msgid "Public tags are shown in the schedule and on session pages."
 msgstr ""
 
 #: pretalx/submission/models/track.py
