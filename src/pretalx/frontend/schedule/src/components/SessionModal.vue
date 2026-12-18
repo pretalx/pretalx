@@ -21,7 +21,7 @@ dialog.pretalx-modal#session-modal(ref="modal", @click.stop="close()")
 							hr(v-if="(session.abstract?.length > 0) && (session.apiContent?.description?.length > 0)")
 							.description(v-if="session.apiContent?.description?.length > 0", :lang="session.content_lang", dir="auto", v-html="renderMarkdown(session.apiContent.description)")
 							.answers(v-for="answer in longAnswers", :key="answer.id")
-								h4.question {{ getLocalizedString(answer.question.question) }}
+								h4.question {{ getQuestionLabel(answer.question) }}
 								.answer(v-html="renderMarkdown(answer.answer)")
 					.talk-speakers(v-if="session.speakers?.length")
 						a.talk-speaker-card(v-for="speaker in session.speakers", :key="speaker.code", :href="`#speaker/${speaker.code}`", @click="handleSpeakerClick(speaker, $event)")
@@ -124,7 +124,7 @@ dialog.pretalx-modal#session-modal(ref="modal", @click.stop="close()")
 						template(v-else)
 							.biography(v-if="modalContent.contentObject.apiContent?.biography?.length > 0", v-html="renderMarkdown(modalContent.contentObject.apiContent.biography)")
 							.answers(v-for="answer in longAnswers", :key="answer.id")
-								h4.question {{ getLocalizedString(answer.question.question) }}
+								h4.question {{ getQuestionLabel(answer.question) }}
 								.answer(v-html="renderMarkdown(answer.answer)")
 			.speaker-sessions
 				h4.speaker-sessions-title(v-if="modalContent.contentObject.sessions?.length") {{ modalContent.contentObject.sessions.length === 1 ? (translationMessages.session || 'Session') : (translationMessages.sessions || 'Sessions') }}

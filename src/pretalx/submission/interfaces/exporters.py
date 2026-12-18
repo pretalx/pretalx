@@ -36,7 +36,7 @@ class SpeakerQuestionData(CSVExporterMixin, BaseExporter):
                 "code": answer.speaker.code,
                 "name": answer.speaker.get_display_name(),
                 "email": answer.speaker.effective_email or "",
-                "question": answer.question.question,
+                "question": answer.question.ui_label,
                 "answer": answer.answer_string,
             }
             for answer in qs
@@ -66,7 +66,7 @@ class SubmissionQuestionData(CSVExporterMixin, BaseExporter):
             {
                 "code": answer.submission.code,
                 "title": answer.submission.title,
-                "question": answer.question.question,
+                "question": answer.question.ui_label,
                 "answer": answer.answer_string,
             }
             for answer in qs

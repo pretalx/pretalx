@@ -253,7 +253,7 @@ def build_question_field(*, question, target_object=None, read_only=False):
         help_text=help_text,
     )
     field.disabled = read_only or question.read_only
-    field.label = question.question
+    field.label = question.ui_label
     field.required = question.required
     field.widget.is_required = field.required
     field.original_help_text = question.help_text

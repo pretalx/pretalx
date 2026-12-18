@@ -18,11 +18,11 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
     <script defer src="{% static 'orga/js/ui/questionstats.js' %}"></script>
 {% endblock scripts %}
 
-{% block extra_title %}{{ quotation_open }}{{ question.question }}{{ quotation_close }} ::
+{% block extra_title %}{{ quotation_open }}{{ question.ui_label }}{{ quotation_close }} ::
 {% endblock extra_title %}
 
 {% block inline_title %}
-    {{ quotation_open }}{{ question.question }}{{ quotation_close }}
+    {{ quotation_open }}{{ question.ui_label }}{{ quotation_close }}
     <small>({{ question.get_variant_display }})</small>
 
     {% if has_update_permission %}

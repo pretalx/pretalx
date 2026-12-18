@@ -211,7 +211,7 @@ def resolve_log_changes(activitylog):
                 question = activitylog.event.questions.filter(pk=question_pk).first()
             if question:
                 display["question"] = question
-                display["label"] = question.question
+                display["label"] = question.ui_label
         elif form_field := settings_form_fields().get(type(obj), {}).get(key):
             display["form_field"] = form_field
             display["label"] = form_field.label
@@ -528,18 +528,18 @@ def activitylog_object_parts(activitylog: ActivityLog):
         text = _submission_label_text(activitylog.content_object.submission)
     elif isinstance(activitylog.content_object, Question):
         url = activitylog.content_object.urls.base
-        link_text = escape(activitylog.content_object.question)
+        link_text = escape(activitylog.content_object.ui_label)
         text = _("Custom field")
     elif isinstance(activitylog.content_object, AnswerOption):
         url = activitylog.content_object.question.urls.base
-        link_text = escape(activitylog.content_object.question.question)
+        link_text = escape(activitylog.content_object.question.ui_label)
         text = _("Custom field")
     elif isinstance(activitylog.content_object, Answer):
         if activitylog.content_object.submission:
             url = activitylog.content_object.submission.orga_urls.base
         else:
             url = activitylog.content_object.question.urls.base
-        link_text = escape(activitylog.content_object.question.question)
+        link_text = escape(activitylog.content_object.question.ui_label)
         text = _("Response to custom field")
     elif isinstance(activitylog.content_object, CfP):
         url = activitylog.content_object.urls.text

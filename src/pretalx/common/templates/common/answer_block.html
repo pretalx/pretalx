@@ -9,14 +9,14 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
     <span class="question">
         <a href="{% safelink answer.answer %}">
             {% if answer.question.show_icon and answer.question.icon_url %}
-                <img src="{{ answer.question.icon_url }}" alt="{{ answer.question.question }}" width="16" height="16">
+                <img src="{{ answer.question.icon_url }}" alt="{{ answer.question.ui_label }}" width="16" height="16">
             {% else %}
-                {{ answer.question.question }}
+                {{ answer.question.ui_label }}
             {% endif %}
         </a>
     </span>
 {% else %}
-    <span class="question">{{ answer.question.question }}:</span>
+    <span class="question">{{ answer.question.ui_label }}:</span>
     <span class="answer">
         {% if answer.question.variant == "boolean" %}
             {{ answer.answer_string }}

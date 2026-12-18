@@ -129,6 +129,19 @@ def test_question_table_render_question_links_to_base_when_user_has_answer_acces
     )
 
 
+def test_question_table_question_cell_shows_ui_label(event):
+    question = QuestionFactory(event=event, question="Uses slides:")
+    table = QuestionTable(
+        [question],
+        event=event,
+        user=None,
+        target="sessions",
+        list_url=event.cfp.urls.questions,
+    )
+
+    assert table.rows[0].get_cell("question") == "Uses slides"
+
+
 def test_question_table_render_question_links_to_edit_when_no_answer_access(event):
     user = make_orga_user(event, can_change_submissions=False, all_events=False)
     question = QuestionFactory(event=event)

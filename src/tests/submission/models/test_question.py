@@ -61,6 +61,25 @@ def test_question_str_and_log_parent():
 
 
 @pytest.mark.parametrize(
+    ("label", "expected"),
+    (
+        ("Uses slides", "Uses slides"),
+        ("Uses slides:", "Uses slides"),
+        ("Uses slides::", "Uses slides"),
+        ("Speaker fun fact : ", "Speaker fun fact"),
+        ("使用幻灯片：", "使用幻灯片"),
+        ("Ratio 16:9", "Ratio 16:9"),
+        (":", ":"),
+    ),
+)
+def test_question_ui_label_strips_trailing_colon(label, expected):
+    question = Question(question=label)
+
+    assert question.ui_label == expected
+    assert str(question) == expected
+
+
+@pytest.mark.parametrize(
     ("question_required", "deadline_delta", "freeze_delta", "expected"),
     (
         (QuestionRequired.OPTIONAL, None, None, False),

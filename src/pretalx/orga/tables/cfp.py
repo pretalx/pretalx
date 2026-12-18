@@ -298,7 +298,7 @@ class QuestionTable(DragsortTable):
     target = None
     default_columns = ("question", "variant", "required", "active", "answer_count")
 
-    question = tables.Column(verbose_name=_("Custom field"))
+    question = tables.Column(verbose_name=_("Custom field"), accessor="ui_label")
     answer_count = tables.Column(
         verbose_name=_("Responses"),
         attrs={"th": {"class": "numeric"}, "td": {"class": "numeric"}},

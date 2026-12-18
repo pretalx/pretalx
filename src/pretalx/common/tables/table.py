@@ -49,7 +49,7 @@ class QuestionColumnMixin:
                 (
                     column_name,
                     QuestionColumn(
-                        verbose_name=question.question,
+                        verbose_name=question.ui_label,
                         question=question,
                         export_only=question.variant in QuestionVariant.long_answers,
                     ),

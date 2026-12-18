@@ -45,6 +45,12 @@ export function getLocalizedString (string, locale) {
 	return string[lang] || string[lang.split('-')[0]] || string.en || Object.values(string)[0] || ''
 }
 
+// Drop trailing colon, mirrors backend version
+export function getQuestionLabel (question, locale) {
+	const label = getLocalizedString(question?.question, locale)
+	return label.replace(/\s*[:：]+\s*$/, '') || label
+}
+
 const checkPropScrolling = (node, prop) => ['auto', 'scroll'].includes(getComputedStyle(node, null).getPropertyValue(prop))
 const isScrolling = node => checkPropScrolling(node, 'overflow') || checkPropScrolling(node, 'overflow-x') || checkPropScrolling(node, 'overflow-y')
 export function findScrollParent (node) {
