@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-07 15:20+0000\n"
+"POT-Creation-Date: 2026-12-18 23:33+0000\n"
 "PO-Revision-Date: 2025-12-04 17:41+0000\n"
 "Last-Translator: Robert Sim <contact@robertsky.com>\n"
 "Language-Team: none\n"
@@ -44,6 +44,12 @@ msgstr "编辑或查看您的提案"
 msgid "Schedule changes"
 msgstr "日程变更"
 
+#: pretalx/agenda/templates/agenda/changelog.html
+#, fuzzy
+#| msgid "New schedule version"
+msgid "Go to this schedule version"
+msgstr "新的时间表版本"
+
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have new sessions!"
 msgstr "我们有新的会期！"
@@ -71,6 +77,12 @@ msgstr ""
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have moved a session around: "
 msgstr "我们已经调整了一个会期的时间： "
+
+#: pretalx/agenda/templates/agenda/featured.html
+#, fuzzy
+#| msgid "Featured sessions text"
+msgid "Featured sessions"
+msgstr "特别会期注释"
 
 #: pretalx/agenda/templates/agenda/featured.html
 msgid "Welcome to our list of featured sessions!"
@@ -104,6 +116,8 @@ msgid "The first %(event_name)s schedule has been released!"
 msgstr "首个 %(event_name)s 的日程表已发布！"
 
 #: pretalx/agenda/templates/agenda/feedback.html
+#: pretalx/agenda/templates/agenda/feedback_form.html
+#: pretalx/agenda/templates/agenda/talk.html
 #: pretalx/cfp/templates/cfp/event/user_submissions.html
 #: pretalx/orga/tables/feedback.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/base.html
@@ -130,32 +144,10 @@ msgid "You can’t give feedback for this session at this time."
 msgstr "您目前无法针对此会期提供反馈。"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/agenda/templates/agenda/session_block.html
-#: pretalx/agenda/views/schedule.py
 #, fuzzy
-#| msgid "Don’t record this session."
-msgid "You are signed up for this session."
-msgstr "不要记录此次会议。"
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/agenda/templates/agenda/session_block.html
-#: pretalx/agenda/views/schedule.py pretalx/submission/domain/signup.py
-#, fuzzy
-#| msgid "The session has been scheduled."
-msgid "This session is currently full."
-msgstr "本次会议已经安排好。"
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-msgid "Signup required"
-msgstr ""
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/orga/templates/orga/includes/async_download.html
-#: pretalx/orga/templates/orga/includes/async_download_waiting.html
-#, fuzzy
-#| msgid "Download ZIP"
-msgid "Download"
-msgstr "下载ZIP"
+#| msgid "required"
+msgid "You’re signed up"
+msgstr "需要的。"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #, fuzzy
@@ -165,27 +157,31 @@ msgstr "取消"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #, fuzzy
+#| msgid "Sessions"
+msgid "Session is full"
+msgstr "会议"
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+msgid "Signup required"
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+#, fuzzy
+#| msgid "Pending {state}"
+msgid "Sign up to attend"
+msgstr "待定 {state}"
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+#, fuzzy
 #| msgid "You can’t give feedback for this session at this time."
 msgid "You cannot sign up for this session with this account."
 msgstr "您目前无法针对此会期提供反馈。"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Signal"
-msgid "Sign up"
-msgstr "Signal"
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/common/templates/common/includes/modals.html
-#: pretalx/common/templates/common/logs.html
-#: pretalx/common/templates/common/widgets/profile_picture.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-msgid "Close"
-msgstr "关闭"
+#, python-format
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Cancel your signup?"
@@ -207,8 +203,24 @@ msgid "You are signed up!"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
+#: pretalx/agenda/templates/agenda/session_block.html
+#: pretalx/agenda/views/schedule.py
+#, fuzzy
+#| msgid "Don’t record this session."
+msgid "You are signed up for this session."
+msgstr "不要记录此次会议。"
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Add it to your calendar so you don’t forget!"
 msgstr ""
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+#: pretalx/orga/templates/orga/includes/async_download.html
+#: pretalx/orga/templates/orga/includes/async_download_waiting.html
+#, fuzzy
+#| msgid "Download ZIP"
+msgid "Download"
+msgstr "下载ZIP"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/cfp/templates/cfp/event/submission_base.html
@@ -231,6 +243,7 @@ msgstr "请确认您确实想要更改此提案的状态。"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Cancel"
 msgstr "取消"
 
@@ -271,9 +284,16 @@ msgid "%(minutes)smin"
 msgstr "%(minutes)s分钟"
 
 #: pretalx/agenda/templates/agenda/session_block.html
-#: pretalx/agenda/views/schedule.py pretalx/orga/forms/export.py
-#: pretalx/orga/tables/submission.py
+#: pretalx/agenda/views/schedule.py pretalx/submission/domain/signup.py
+#, fuzzy
+#| msgid "The session has been scheduled."
+msgid "This session is currently full."
+msgstr "本次会议已经安排好。"
+
+#: pretalx/agenda/templates/agenda/session_block.html
+#: pretalx/agenda/views/schedule.py pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/base.html
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
 #: pretalx/submission/models/submission.py pretalx/submission/models/track.py
 #: pretalx/submission/models/type.py
@@ -282,10 +302,15 @@ msgstr "%(minutes)s分钟"
 msgid "Requires signup"
 msgstr "需要的。"
 
-#: pretalx/agenda/templates/agenda/speaker.html pretalx/orga/tables/feedback.py
+#: pretalx/agenda/templates/agenda/speaker.html
+#: pretalx/agenda/views/schedule.py
 msgid "Session"
 msgid_plural "Sessions"
 msgstr[0] "会期"
+
+#: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
+msgid "This session’s header image"
+msgstr "本次会期的页眉图片"
 
 #: pretalx/agenda/templates/agenda/talk.html
 msgid "Favourite this session"
@@ -295,17 +320,24 @@ msgstr "收藏本次会期"
 msgid "Remove this session from your favourites"
 msgstr "从收藏夹中移除此会期"
 
-#: pretalx/agenda/templates/agenda/talk.html
-msgid "This session’s header image"
-msgstr "本次会期的页眉图片"
+#: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
+#, fuzzy
+#| msgid "Saved!"
+msgid "Saved"
+msgstr "\"已保存！\""
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-msgid "See also:"
-msgstr "另见："
+#: pretalx/common/templates/common/includes/activity_list.html
+#, fuzzy
+#| msgid "Log in"
+msgid "Details"
+msgstr "登录"
 
-#: pretalx/agenda/templates/agenda/talk.html
-msgid "This speaker also appears in:"
-msgstr "这个演讲者也出现在："
+#: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
+#, fuzzy
+#| msgid "Favourite this session"
+msgid "Around this session"
+msgstr "收藏本次会期"
 
 #: pretalx/agenda/views/ascii.py
 msgid "No speakers"
@@ -317,15 +349,19 @@ msgstr "我们的时间表还未公布。"
 
 #: pretalx/agenda/views/schedule.py
 #: pretalx/cfp/templates/cfp/event/invitation.html
+#: pretalx/common/tables/export.py pretalx/common/tables/filters.py
 #: pretalx/event/domain/event.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/domain/submission.py
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/question.py
 msgid "No"
 msgstr "不。"
 
-#: pretalx/agenda/views/schedule.py pretalx/event/domain/event.py
+#: pretalx/agenda/views/schedule.py pretalx/common/tables/export.py
+#: pretalx/common/tables/filters.py pretalx/event/domain/event.py
 #: pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/domain/submission.py
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/question.py
 msgid "Yes"
 msgstr "是"
@@ -357,6 +393,8 @@ msgid "Your favourites could only be saved locally in your browser."
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
+#: pretalx/common/templates/common/tables/filter_bar.html
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
 msgid "Filters"
 msgstr "过滤器"
 
@@ -373,11 +411,6 @@ msgid "Languages"
 msgstr "语言"
 
 #: pretalx/agenda/views/schedule.py
-#: pretalx/common/templates/common/question_answer.html
-msgid "No file provided"
-msgstr "未提供文件"
-
-#: pretalx/agenda/views/schedule.py
 #, fuzzy
 #| msgid "Dates and location"
 msgid "No location"
@@ -385,11 +418,6 @@ msgstr "日期和地点"
 
 #: pretalx/agenda/views/schedule.py
 msgid "No sessions match your current filters."
-msgstr ""
-
-#: pretalx/agenda/views/schedule.py
-#: pretalx/common/templates/common/question_answer.html
-msgid "No response"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
@@ -416,6 +444,12 @@ msgstr "取消录音"
 msgid "Resource"
 msgstr "资源"
 
+#: pretalx/agenda/views/schedule.py pretalx/orga/tables/schedule.py
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/schedule.py
+#: pretalx/schedule/models/room.py
+msgid "Rooms"
+msgstr "房间"
+
 #: pretalx/agenda/views/schedule.py
 #, fuzzy
 #| msgid "There was an error sending the mail. Please try again later."
@@ -429,6 +463,12 @@ msgstr ""
 #: pretalx/agenda/views/schedule.py
 msgid "Show results"
 msgstr ""
+
+#: pretalx/agenda/views/schedule.py
+#, fuzzy
+#| msgid "Signal"
+msgid "Sign up"
+msgstr "Signal"
 
 #: pretalx/agenda/views/schedule.py
 #: pretalx/orga/templates/orga/submission/base.html
@@ -453,13 +493,25 @@ msgstr "隐藏问题"
 msgid "Your signed-up sessions could not be loaded. Please try again later."
 msgstr "发送邮件时出现错误，请稍后再试。"
 
-#: pretalx/agenda/views/schedule.py pretalx/common/log.py
-#: pretalx/orga/forms/review.py pretalx/orga/templates/orga/base.html
-#: pretalx/orga/views/submission.py
+#: pretalx/agenda/views/schedule.py pretalx/orga/forms/review.py
+#: pretalx/orga/tables/submission.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/submission.py pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-#: pretalx/submission/models/submission.py
+#: pretalx/submission/models/submission.py pretalx/submission/models/tag.py
 msgid "Tags"
 msgstr "标签"
+
+#: pretalx/agenda/views/schedule.py
+#, fuzzy
+#| msgid "Event logo"
+msgid "Event timezone"
+msgstr "事件标志"
+
+#: pretalx/agenda/views/schedule.py
+#, fuzzy
+#| msgid "Your score"
+msgid "Your timezone"
+msgstr "你的分数"
 
 #: pretalx/agenda/views/schedule.py
 msgid "Toggle favourites filter"
@@ -469,12 +521,11 @@ msgstr ""
 msgid "Toggle signed-up filter"
 msgstr ""
 
-#: pretalx/agenda/views/schedule.py pretalx/common/log.py
-#: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/cfp.py
-#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#: pretalx/submission/interfaces/forms/submission.py
+#: pretalx/agenda/views/schedule.py pretalx/mail/interfaces/filters.py
+#: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/cfp.py pretalx/orga/views/dashboard.py
 #: pretalx/submission/models/access_code.py
-#: pretalx/submission/models/question.py
+#: pretalx/submission/models/question.py pretalx/submission/models/track.py
 msgid "Tracks"
 msgstr "分支"
 
@@ -489,6 +540,12 @@ msgstr "{event} 会议上主题为 {title} 的会期"
 msgid "Your signup has been cancelled."
 msgstr "您的帐户现已被删除。"
 
+#: pretalx/api/views/schedule.py pretalx/orga/views/schedule.py
+#, fuzzy
+#| msgid "A new schedule version was released."
+msgid "This schedule version was already released."
+msgstr "发布了新的时间表版本。"
+
 #: pretalx/cfp/flow/base.py
 msgid "Your file upload could not be processed. Please try again."
 msgstr ""
@@ -501,17 +558,27 @@ msgstr "请提供一个有效的电子邮件地址！"
 
 #: pretalx/cfp/flow/steps.py
 msgid ""
-"Your draft was saved. You can continue to edit it as long as the CfP is open."
-msgstr "你的草稿已保存。只要审稿人征集稿件的通知还有效，你就可以继续编辑它。"
-
-#: pretalx/cfp/flow/steps.py
-msgid ""
 "Congratulations, you’ve submitted your proposal! You can continue to make "
 "changes to it up to the submission deadline, and you will be notified of any "
 "changes or questions."
 msgstr ""
 "祝贺您，您已经提交了您的提案！您可以在提交截止日期之前继续对其进行更改，并将"
 "收到任何更改或问题的通知。"
+
+#: pretalx/cfp/flow/steps.py
+msgid "Your draft has been saved. Confirm your email address to continue."
+msgstr ""
+
+#: pretalx/cfp/flow/steps.py
+msgid ""
+"Congratulations, you’ve submitted your proposal! Confirm your email address "
+"to continue."
+msgstr ""
+
+#: pretalx/cfp/flow/steps.py
+msgid ""
+"Your draft was saved. You can continue to edit it as long as the CfP is open."
+msgstr "你的草稿已保存。只要审稿人征集稿件的通知还有效，你就可以继续编辑它。"
 
 #: pretalx/cfp/flow/steps.py
 msgid "Hey, nice to meet you!"
@@ -543,7 +610,7 @@ msgid ""
 "help."
 msgstr "登录时出现错误，请联系组织者寻求进一步帮助。"
 
-#: pretalx/cfp/flow/steps.py
+#: pretalx/cfp/flow/steps.py pretalx/person/interfaces/filters.py
 msgid "Account"
 msgstr "账户"
 
@@ -560,7 +627,7 @@ msgstr ""
 "要创建您的建议，您需要在该页面上拥有一个帐户。这不仅为我们提供了一种与您联系"
 "的方式，还为您提供了编辑您的建议或查看其当前状态的可能性。"
 
-#: pretalx/cfp/flow/steps.py
+#: pretalx/cfp/flow/steps.py pretalx/orga/views/speaker.py
 msgid "Profile"
 msgstr "个人资料"
 
@@ -581,6 +648,7 @@ msgstr ""
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/review/bulk.html
 #: pretalx/orga/templates/orga/review/bulk_tag.html
+#: pretalx/orga/templates/orga/speaker/form.html
 #: pretalx/orga/templates/orga/submission/review.html
 msgid "Title"
 msgstr "标题"
@@ -589,14 +657,16 @@ msgstr "标题"
 msgid "Additional speakers"
 msgstr "附加演讲者"
 
-#: pretalx/cfp/flow/utils.py pretalx/schedule/interfaces/forms/room.py
+#: pretalx/cfp/flow/utils.py pretalx/person/interfaces/forms/profile.py
+#: pretalx/schedule/interfaces/forms/room.py
 msgid "Availability"
 msgstr "可用时间"
 
 #: pretalx/cfp/flow/utils.py
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#: pretalx/orga/forms/export.py
+#: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/review.html
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/resource.py
 msgid "Resources"
 msgstr "资源"
@@ -720,6 +790,15 @@ msgid ""
 msgstr "此提案目前无法确认 - 如果您认为这是一个错误，请与我们联系。"
 
 #: pretalx/cfp/phrases.py
+#, python-format
+msgid ""
+"You can submit %(limit)s proposal to this event and have reached that limit."
+msgid_plural ""
+"You can submit up to %(limit)s proposals to this event and have reached that "
+"limit."
+msgstr[0] ""
+
+#: pretalx/cfp/phrases.py
 #, fuzzy
 #| msgid ""
 #| "This proposal cannot be confirmed at this time – please contact us if you "
@@ -770,6 +849,7 @@ msgid "Please provide a valid email address."
 msgstr "请提供有效的电子邮件地址。"
 
 #: pretalx/cfp/phrases.py pretalx/orga/views/organiser.py
+#: pretalx/orga/views/speaker.py
 msgid "The invitation has been sent."
 msgstr "邀请已发送。"
 
@@ -783,18 +863,18 @@ msgid ""
 "submitted successfully!"
 msgstr "我们在发送邮件时遇到了困难，但您的会期已成功提交！"
 
-#: pretalx/cfp/phrases.py pretalx/common/log.py pretalx/orga/views/cfp.py
+#: pretalx/cfp/phrases.py pretalx/orga/views/cfp.py
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/models/question.py
 #, fuzzy
 #| msgid "Custom Mail"
 msgid "Custom fields"
 msgstr "定制邮件"
 
-#: pretalx/cfp/templates/cfp/event/cfp.html
-#, python-format
-msgid ""
-"Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
-msgstr ""
-"提交将于%(deadline)s (%(timezone)s)截止，距离现在还有%(until_string)s。"
+#: pretalx/cfp/templates/cfp/event/cfp.html pretalx/common/log.py
+#: pretalx/orga/templates/orga/base.html pretalx/submission/models/cfp.py
+msgid "Call for Proposals"
+msgstr "征集提案"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #, fuzzy, python-format
@@ -808,6 +888,21 @@ msgid "Submissions closed on %(deadline)s (%(timezone)s)."
 msgstr "提交已于%(deadline)s（%(timezone)s）截止。"
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
+#, python-format
+msgid ""
+"Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
+msgstr ""
+"提交将于%(deadline)s (%(timezone)s)截止，距离现在还有%(until_string)s。"
+
+#: pretalx/cfp/templates/cfp/event/cfp.html
+#, fuzzy
+#| msgid ""
+#| "This session type will only be shown to submitters with a matching access "
+#| "code."
+msgid "Submissions are only possible with an access code."
+msgstr "此类型的会话只会显示给具有匹配访问代码的提交者。"
+
+#: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
 msgid "Submit a proposal"
 msgstr "提交提案"
@@ -816,22 +911,96 @@ msgstr "提交提案"
 msgid "Proposals are closed"
 msgstr "提案已关闭"
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
-#: pretalx/submission/enums.py
+#: pretalx/cfp/templates/cfp/event/claim.html
+#: pretalx/cfp/templates/cfp/event/claim_auth.html
+#, fuzzy
+#| msgid "Speaker profile"
+msgid "Claim your speaker profile"
+msgstr "演讲者资料"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, fuzzy
+#| msgid "The team invitation was sent again."
+msgid "This invitation link is not valid"
+msgstr "团队邀请已再次发送。"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid ""
+"This invitation may have been retracted or replaced by a newer one. Please "
+"contact the event organisers to receive a new invitation link."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, fuzzy
+#| msgid "Speaker profile"
+msgid "Merge your speaker profiles"
+msgstr "演讲者资料"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#: pretalx/cfp/templates/cfp/event/claim_auth.html
+#, python-format
+msgid "The organisers of %(event)s have set up a speaker profile for you."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, python-format
+msgid ""
+"As you already had a speaker profile for %(event)s, the two profiles will be "
+"combined into one. Please choose which version to keep for each field below."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, fuzzy
+#| msgid "Organisers"
+msgid "Organiser version"
+msgstr "组织者"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, fuzzy
+#| msgid "version"
+msgid "Your version"
+msgstr "版本"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, fuzzy
+#| msgid "My profile"
+msgid "Merge profiles"
+msgstr "我的个人资料"
+
+#: pretalx/cfp/templates/cfp/event/claim.html pretalx/common/forms/fields.py
+#: pretalx/common/templates/common/widgets/profile_picture.html
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#: pretalx/person/interfaces/forms/profile.py pretalx/person/models/picture.py
+#: pretalx/person/models/profile.py
+msgid "Profile picture"
+msgstr "头像"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid "Claim this profile"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim_auth.html
+msgid ""
+"To claim and manage it yourself, please log in or create an account first. "
+"You will be able to review the profile before accepting it."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
+#: pretalx/orga/views/dashboard.py pretalx/submission/enums.py
 msgid "accepted"
 msgstr "接受"
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
 #: pretalx/orga/views/dashboard.py pretalx/submission/enums.py
 msgid "confirmed"
 msgstr "确认"
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
 #: pretalx/submission/enums.py
 msgid "Cancelled"
 msgstr "取消"
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
 #: pretalx/submission/enums.py
 msgid "withdrawn"
 msgstr "撤回"
@@ -902,10 +1071,6 @@ msgstr ""
 "如果您已经在此服务器上为另一个活动创建了建议书，则可以重复使用您的帐户登录此"
 "活动。"
 
-#: pretalx/cfp/templates/cfp/event/recover.html
-msgid "Set your password to access your profile and proposals"
-msgstr ""
-
 #: pretalx/cfp/templates/cfp/event/submission_base.html
 #: pretalx/orga/templates/orga/submission/content.html
 msgid "Create proposal"
@@ -916,7 +1081,8 @@ msgid "Save as draft"
 msgstr "保存为草稿"
 
 #: pretalx/cfp/templates/cfp/event/submission_base.html
-#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/auth/reauth.html
+#: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/exports.py
 msgid "Continue"
 msgstr "继续"
 
@@ -975,6 +1141,7 @@ msgstr ""
 "个页面作为一个辅助工具，以防你的邮箱地址不可用或者邮件以某种方式丢失。"
 
 #: pretalx/cfp/templates/cfp/event/user_profile.html
+#: pretalx/orga/templates/orga/base.html
 msgid "Your profile"
 msgstr "你的个人资料"
 
@@ -991,10 +1158,6 @@ msgstr "我们有一些问题。"
 #: pretalx/cfp/templates/cfp/event/user_profile.html
 msgid "Your Account"
 msgstr "你的帐户"
-
-#: pretalx/cfp/templates/cfp/event/user_profile.html
-msgid "You can change your login data here."
-msgstr "你可以在这里更改你的登录数据。"
 
 #: pretalx/cfp/templates/cfp/event/user_profile.html
 msgid "Account deletion"
@@ -1130,6 +1293,7 @@ msgstr ""
 "行会议，请联系组织者。"
 
 #: pretalx/cfp/templates/cfp/event/user_submission_edit.html
+#: pretalx/orga/templates/orga/includes/submit_row.html
 #: pretalx/orga/views/mails.py
 msgid "Discard"
 msgstr "丢弃"
@@ -1215,16 +1379,25 @@ msgstr "如果你还没有，为什么不立即创建一个提案呢？我们很
 msgid "Submit something now!"
 msgstr "提交一些信息"
 
-#: pretalx/cfp/templates/cfp/includes/_resource_row.html
+#: pretalx/cfp/templates/cfp/event/verification.html
+#: pretalx/cfp/templates/cfp/event/verify.html
+#: pretalx/common/templates/common/auth/verify_content.html
+#: pretalx/orga/templates/orga/auth/verification.html
+#: pretalx/orga/templates/orga/auth/verify.html
+#, fuzzy
+#| msgid "Organiser email address"
+msgid "Confirm your email address"
+msgstr "组织者电子邮件地址"
+
+#: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
+msgid "Resources will be publicly visible unless marked as private."
+msgstr "除非标记为私有，否则资源将会公开显示。"
+
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 #: pretalx/orga/forms/review.py pretalx/person/models/information.py
 #: pretalx/submission/models/resource.py
 msgid "File"
 msgstr "文件"
-
-#: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-msgid "Resources will be publicly visible unless marked as private."
-msgstr "除非标记为私有，否则资源将会公开显示。"
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 msgid "This proposal has no resources yet."
@@ -1273,7 +1446,9 @@ msgid "Pending invitation"
 msgstr "待处理的邀请"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#: pretalx/orga/views/organiser.py pretalx/orga/views/submission.py
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+#: pretalx/orga/views/organiser.py pretalx/orga/views/speaker.py
+#: pretalx/orga/views/submission.py
 #, fuzzy
 #| msgid "Accept invitation?"
 msgid "Retract invitation"
@@ -1288,12 +1463,15 @@ msgstr "每个演讲者"
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/tables/cfp.py
 #: pretalx/orga/templates/orga/submission/review.html pretalx/orga/views/cfp.py
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/submission.py
 msgid "Session type"
 msgstr "会期类型"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#: pretalx/orga/tables/submission.py pretalx/submission/models/submission.py
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/submission/review.html
+#: pretalx/submission/models/submission.py
 msgid "Duration"
 msgstr "持续时间"
 
@@ -1315,9 +1493,11 @@ msgid ""
 "with the organisers."
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/index.html
+#: pretalx/cfp/templates/cfp/index.html pretalx/event/models/event.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#: pretalx/orga/templates/orga/base.html pretalx/orga/templates/orga/user.html
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/organiser/list.html
+#: pretalx/orga/templates/orga/user.html pretalx/person/interfaces/filters.py
 msgid "Events"
 msgstr "事件"
 
@@ -1347,7 +1527,8 @@ msgstr "您的帐户现已被删除。"
 msgid "Are you really sure? Please tick the box"
 msgstr "你真的确定吗？请勾选方框。"
 
-#: pretalx/cfp/views/user.py pretalx/orga/views/submission.py
+#: pretalx/cfp/views/user.py pretalx/orga/views/speaker.py
+#: pretalx/orga/views/submission.py
 #, fuzzy
 #| msgid "The invitation has been sent."
 msgid "The invitation has been retracted."
@@ -1358,6 +1539,59 @@ msgstr "邀请已发送。"
 #| msgid "You cannot change the slug later on!"
 msgid "You cannot accept this invitation."
 msgstr "你不能稍后更改这个Slug！"
+
+#: pretalx/common/files.py
+msgid "Images"
+msgstr ""
+
+#: pretalx/common/files.py
+#, fuzzy
+#| msgid "Documentation"
+msgid "Documents"
+msgstr "文档化"
+
+#: pretalx/common/files.py
+#, fuzzy
+#| msgid "Answer options"
+msgid "Presentations"
+msgstr "答案选项"
+
+#: pretalx/common/files.py
+msgid "Spreadsheets"
+msgstr ""
+
+#: pretalx/common/files.py
+msgid "Archives"
+msgstr ""
+
+#: pretalx/common/forms/exports.py
+#, fuzzy
+#| msgid "Speaker exports"
+msgid "Save export"
+msgstr "演讲者导出"
+
+#: pretalx/common/forms/exports.py
+msgid ""
+"You can re-run a saved export to download current data in the same format."
+msgstr ""
+
+#: pretalx/common/forms/exports.py pretalx/common/models/exports.py
+#: pretalx/orga/tables/table_export.py
+msgid "Export format"
+msgstr "导出格式"
+
+#: pretalx/common/forms/exports.py pretalx/orga/tables/table_export.py
+#, fuzzy
+#| msgctxt "button: enable plugin"
+#| msgid "Enable"
+msgid "Table"
+msgstr "启用"
+
+#: pretalx/common/forms/exports.py
+msgid ""
+"Pick the data you want to export. You can configure fields, filters and the "
+"file format in the next step."
+msgstr ""
 
 #: pretalx/common/forms/fields.py
 #, python-brace-format
@@ -1372,11 +1606,11 @@ msgid ""
 msgstr "此文件类型 ({extension}) 不允许，必须是以下之一:"
 
 #: pretalx/common/forms/fields.py
-#: pretalx/common/templates/common/widgets/profile_picture.html
-#: pretalx/orga/templates/orga/admin/user_detail.html
-#: pretalx/person/models/picture.py pretalx/person/models/profile.py
-msgid "Profile picture"
-msgstr "头像"
+#: pretalx/submission/interfaces/forms/question.py
+#, fuzzy
+#| msgid "Cannot parse JSON file."
+msgid "Could not read file."
+msgstr "无法解析JSON文件。"
 
 #: pretalx/common/forms/fields.py
 #, fuzzy
@@ -1438,72 +1672,17 @@ msgstr "提交的可用性包含无效日期。"
 msgid "Please fill in your availability!"
 msgstr "请填写您的可用时间！"
 
-#: pretalx/common/forms/log.py
-#, fuzzy
-#| msgid "New type"
-msgid "Object type"
-msgstr "新型"
-
-#: pretalx/common/forms/log.py pretalx/orga/forms/review.py
-#, fuzzy
-#| msgid "Actions"
-msgid "Action"
-msgstr "操作"
-
-#: pretalx/common/forms/log.py
-#, fuzzy
-#| msgid "Session types"
-msgid "All object types"
-msgstr "会话类型"
-
-#: pretalx/common/forms/log.py
-#, fuzzy
-#| msgid "Session types"
-msgid "All action types"
-msgstr "会话类型"
-
-#: pretalx/common/forms/log.py
-#, fuzzy
-#| msgid "Gather your team"
-msgctxt "history filter category"
-msgid "Other"
-msgstr "组织您的团队"
+#: pretalx/common/forms/fields.py
+msgid ""
+"Click or tap a slot to mark it as available, or use the “All day” button at "
+"the top to mark the whole day as available."
+msgstr ""
+"点击或轻触某个时间段可将其标记为可用，也可以使用顶部的“全天”按钮将一整天标记"
+"为可用。"
 
 #: pretalx/common/forms/mixins.py
 msgid "You are trying to change read-only data."
 msgstr "您正在尝试更改只读数据。"
-
-#: pretalx/common/forms/tables.py
-msgid "A–Z / low to high ↑"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Z–A / high to low ↓"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Available Columns"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-#, fuzzy
-#| msgid "Selection"
-msgid "Selected Columns"
-msgstr "选择"
-
-#: pretalx/common/forms/tables.py
-msgid "Sort by"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-#, fuzzy
-#| msgid "Duration"
-msgid "Sort direction"
-msgstr "持续时间"
-
-#: pretalx/common/forms/tables.py
-msgid "Then by"
-msgstr ""
 
 #: pretalx/common/forms/widgets.py
 #, fuzzy
@@ -1529,6 +1708,32 @@ msgstr "警告"
 #: pretalx/common/forms/widgets.py
 msgid "Your passwords don’t match."
 msgstr "您的密码不匹配。"
+
+#: pretalx/common/forms/widgets.py
+#, fuzzy
+#| msgid "A proposal resource was deleted."
+msgid "No file selected"
+msgstr "一个提案资源被删除了。"
+
+#: pretalx/common/forms/widgets.py
+#, fuzzy
+#| msgid "Media files"
+msgid "Choose file"
+msgstr "媒体文件"
+
+#: pretalx/common/forms/widgets.py
+#, fuzzy
+#| msgid "current schedule"
+msgid "Current file"
+msgstr "当前日程"
+
+#: pretalx/common/forms/widgets.py
+msgid "Remove"
+msgstr "移除"
+
+#: pretalx/common/forms/widgets.py
+msgid "Undo"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 #, fuzzy
@@ -1559,6 +1764,33 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
+#, python-brace-format
+msgid "All times are in the event timezone, {tz}."
+msgstr "所有时间均为活动所在时区 {tz}。"
+
+#: pretalx/common/forms/widgets.py
+msgid "All day"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "No rooms open"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Show all 24 hours"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+#, fuzzy
+#| msgid "Mark speaker as arrived"
+msgid "Marked as available"
+msgstr "标记发言人已经到达。"
+
+#: pretalx/common/forms/widgets.py
+msgid "Marked as available (no rooms open)"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
 #, fuzzy, python-brace-format
 msgid "{count} events"
 msgstr "新活动"
@@ -1575,106 +1807,12 @@ msgid ""
 "corrupted image."
 msgstr "上传有效的图片。你上传的文件不是一张图片或者图片已损坏。"
 
-#: pretalx/common/log.py pretalx/mail/interfaces/forms/compose.py
-#: pretalx/orga/tables/cfp.py pretalx/orga/tables/mail.py
-#: pretalx/orga/tables/speaker.py pretalx/orga/tables/submission.py
-#: pretalx/orga/templates/orga/submission/stats.html
-#: pretalx/orga/views/admin.py
-msgid "Proposals"
-msgstr "提案"
-
-#: pretalx/common/log.py
+#: pretalx/common/log.py pretalx/person/models/user.py
 #, fuzzy
-#| msgid "Custom Mail"
-msgid "Custom field options"
-msgstr "定制邮件"
-
-#: pretalx/common/log.py pretalx/orga/tables/submission.py
-#: pretalx/orga/templates/orga/review/bulk.html
-#: pretalx/orga/templates/orga/review/dashboard.html
-#: pretalx/orga/templates/orga/submission/base.html
-#: pretalx/orga/templates/orga/submission/content.html
-#: pretalx/orga/templates/orga/submission/review.html
-#: pretalx/orga/views/dashboard.py
-msgid "Reviews"
-msgstr "评论"
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/submission/base.html
-#, fuzzy
-#| msgid "Comma"
-msgid "Comments"
-msgstr "逗号"
-
-#: pretalx/common/log.py pretalx/orga/tables/cfp.py
-#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#: pretalx/submission/interfaces/forms/submission.py
-#: pretalx/submission/models/access_code.py
-#: pretalx/submission/models/question.py
-msgid "Session types"
-msgstr "会话类型"
-
-#. Translators: Ideally a term that is as broad as possible, to refer to anybody who
-#. presents/owns a session. This word is also used to differentiate accepted „speakers“
-#. from not-yet-accepted „submitters“. Plural, used in headings.
-#: pretalx/common/log.py pretalx/orga/tables/submission.py
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-#: pretalx/schedule/phrases.py pretalx/submission/interfaces/exporters.py
-#: pretalx/submission/models/submission.py
-msgid "Speakers"
-msgstr "演讲者"
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/base.html
-#: pretalx/orga/views/admin.py
-#, fuzzy
-#| msgid "User"
-msgid "Users"
-msgstr "用户"
-
-#: pretalx/common/log.py pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Edit template"
-msgid "Email templates"
-msgstr "编辑模板"
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/admin/admin.html
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/speaker/form.html
-msgid "Emails"
-msgstr "电子邮件"
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/base.html
-#: pretalx/orga/views/schedule.py
-msgid "Rooms"
-msgstr "房间"
-
-#: pretalx/common/log.py
-#, fuzzy
-msgid "Schedules"
-msgstr "日程表"
-
-#: pretalx/common/log.py
-msgid "Slots"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/event/domain/stages.py
-#: pretalx/orga/templates/orga/admin/user_detail.html
-#: pretalx/orga/templates/orga/mails/_placeholder_group.html
-#: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/event.py
-msgid "Event"
-msgid_plural "Events"
-msgstr[0] "活动"
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/base.html
-msgid "Call for Proposals"
-msgstr "征集提案"
-
-#: pretalx/common/log.py pretalx/orga/tables/admin.py
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/admin.py
-#: pretalx/orga/views/organiser.py
-msgid "Teams"
-msgstr "团队"
+#| msgctxt "email template: acceptance notification"
+#| msgid "Accept email"
+msgid "Account email"
+msgstr "接受电子邮件"
 
 #: pretalx/common/log.py pretalx/common/models/mixins.py
 #: pretalx/orga/tables/admin.py
@@ -1692,11 +1830,6 @@ msgstr ""
 #| msgid "Delete"
 msgid "Deleted"
 msgstr "删除"
-
-#: pretalx/common/log.py pretalx/orga/views/dashboard.py
-#: pretalx/submission/enums.py
-msgid "rejected"
-msgstr "拒绝"
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -1719,6 +1852,44 @@ msgid "Reordered"
 msgstr "将特色项目放在最后排序"
 
 #: pretalx/common/log.py
+msgctxt "history log entry"
+msgid "Released"
+msgstr "释放"
+
+#: pretalx/common/log.py pretalx/mail/enums.py
+#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
+msgctxt "email status"
+msgid "Sent"
+msgstr "发送"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "Not answered"
+msgctxt "email status"
+msgid "Not sent"
+msgstr "未回答"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "deleted"
+msgid "Room hidden"
+msgstr "删除"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A track was modified."
+msgid "Room made visible"
+msgstr "一条轨迹被修改了。"
+
+#: pretalx/common/log.py
+msgid "State change queued"
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "Queued state change discarded"
+msgstr ""
+
+#: pretalx/common/log.py
 #, fuzzy
 #| msgctxt "form"
 #| msgid "Optional"
@@ -1735,61 +1906,23 @@ msgstr ""
 msgid "Option deleted"
 msgstr "删除"
 
-#: pretalx/common/log.py pretalx/mail/enums.py
-#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
-msgctxt "email status"
-msgid "Sent"
-msgstr "发送"
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "Signal"
+msgid "Signed up"
+msgstr "Signal"
 
 #: pretalx/common/log.py
 #, fuzzy
-#| msgid "Templates"
-msgid "Template created"
-msgstr "模板"
-
-#: pretalx/common/log.py
-#, fuzzy
-#| msgid "A mail template was modified."
-msgid "Template modified"
-msgstr "邮件模板已修改。"
-
-#: pretalx/common/log.py
-#, fuzzy
-#| msgid "A mail template was deleted."
-msgid "Template deleted"
-msgstr "一封邮件模板被删除了。"
-
-#: pretalx/common/log.py
-msgctxt "history filter category"
-msgid "Schedule"
-msgstr "日程表"
-
-#: pretalx/common/log.py
-msgctxt "history log entry"
-msgid "Released"
-msgstr "释放"
-
-#: pretalx/common/log.py
-msgid "Room created"
-msgstr ""
-
-#: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was modified."
-msgid "Room modified"
-msgstr "一条轨迹被修改了。"
+#| msgid "canceled"
+msgid "Signup cancelled"
+msgstr "取消"
 
 #: pretalx/common/log.py
 #, fuzzy
 #| msgid "deleted"
-msgid "Room deleted"
+msgid "Signup deleted"
 msgstr "删除"
-
-#: pretalx/common/log.py
-#, fuzzy
-#| msgid "The CfP has been modified."
-msgid "CfP modified"
-msgstr "\"征稿启事已经修改。\""
 
 #: pretalx/common/log.py
 #, python-brace-format
@@ -1898,6 +2031,12 @@ msgstr "团队已被移除。"
 
 #: pretalx/common/log.py
 #, fuzzy
+#| msgid "The event was deactivated."
+msgid "The team was deleted."
+msgstr "该事件已被停用。"
+
+#: pretalx/common/log.py
+#, fuzzy
 #| msgid "An email was sent."
 msgid "An email was created."
 msgstr "一封电子邮件被发送了。"
@@ -1913,6 +2052,11 @@ msgstr "所有待处理的电子邮件都已被删除。"
 #: pretalx/common/log.py
 msgid "An email was sent."
 msgstr "一封电子邮件被发送了。"
+
+#: pretalx/common/log.py
+msgid ""
+"An email was not sent to this speaker because they have no email address."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "An email was modified."
@@ -1985,6 +2129,24 @@ msgid "A custom field option was modified."
 msgstr "一个自定义字段选项被修改了。"
 
 #: pretalx/common/log.py
+#, fuzzy
+#| msgid "A tag was added."
+msgid "A table export was added."
+msgstr "添加了一个标签。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A tag was deleted."
+msgid "A table export was deleted."
+msgstr "一个标签已被删除。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A tag was modified."
+msgid "A table export was modified."
+msgstr "一个标签被修改了。"
+
+#: pretalx/common/log.py
 msgid "A tag was added."
 msgstr "添加了一个标签。"
 
@@ -1995,6 +2157,18 @@ msgstr "一个标签已被删除。"
 #: pretalx/common/log.py
 msgid "A tag was modified."
 msgstr "一个标签被修改了。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The event was deactivated."
+msgid "A review phase was activated."
+msgstr "该事件已被停用。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A track was deleted."
+msgid "A review phase was deleted."
+msgstr "一条轨迹被删除。"
 
 #: pretalx/common/log.py
 msgid "A new room was added."
@@ -2011,6 +2185,18 @@ msgstr "一条轨迹被修改了。"
 #| msgid "A track was deleted."
 msgid "A room was deleted."
 msgstr "一条轨迹被删除。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A new room was added."
+msgid "A room was hidden."
+msgstr "新增了一个房间。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A track was modified."
+msgid "A room was made visible again."
+msgstr "一条轨迹被修改了。"
 
 #: pretalx/common/log.py
 msgid "A new schedule version was released."
@@ -2035,6 +2221,18 @@ msgstr "这个提案被添加了。"
 #: pretalx/common/log.py pretalx/orga/views/submission.py
 msgid "The proposal has been deleted."
 msgstr "这个提议被删除了。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A tag was deleted."
+msgid "A state change was queued."
+msgstr "一个标签已被删除。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "Your drafts"
+msgid "The queued state change was discarded."
+msgstr "你的草稿"
 
 #: pretalx/common/log.py
 msgid "The proposal was rejected."
@@ -2201,12 +2399,42 @@ msgid "A track was modified."
 msgstr "一条轨迹被修改了。"
 
 #: pretalx/common/log.py
+#, fuzzy
+#| msgid "An email was sent."
+msgid "A speaker was created."
+msgstr "一封电子邮件被发送了。"
+
+#: pretalx/common/log.py
 msgid "A speaker has been marked as arrived."
 msgstr "一个演讲者已被标记为已到达。"
 
 #: pretalx/common/log.py
 msgid "A speaker has been marked as not arrived."
 msgstr "演讲者已标记为未到达。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The team invitation was sent again."
+msgid ""
+"A speaker invitation was invalidated because the contact email address "
+"changed."
+msgstr "团队邀请已再次发送。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The event was modified."
+msgid "The speaker claimed their profile."
+msgstr "该事件已被修改。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A track was deleted."
+msgid "A speaker was deleted."
+msgstr "一条轨迹被删除。"
+
+#: pretalx/common/log.py
+msgid "The speaker was merged into an existing speaker account."
+msgstr ""
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2221,6 +2449,12 @@ msgstr "一条发言人信息备注已被修改"
 #: pretalx/common/log.py
 msgid "A speaker information note was deleted."
 msgstr "一条发言人信息备注已被删除"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "A tag was deleted."
+msgid "An attendee profile was deleted."
+msgstr "一个标签已被删除。"
 
 #: pretalx/common/log.py
 #, fuzzy
@@ -2262,6 +2496,52 @@ msgstr "该事件已被修改。"
 msgid "The user changed their email address."
 msgstr "所指用户的电子邮件地址"
 
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "An email was sent."
+msgid "A verification email was sent."
+msgstr "一封电子邮件被发送了。"
+
+#: pretalx/common/log.py
+#, fuzzy
+msgid "The email address was verified."
+msgstr "组织者电子邮件地址"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The addressed user’s email address"
+msgid "The unverified email address was corrected."
+msgstr "所指用户的电子邮件地址"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The team invitation was sent again."
+msgid "The email verification state was set by an administrator."
+msgstr "团队邀请已再次发送。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "An email template was deleted."
+msgid "An email address change was requested."
+msgstr "一封邮件模板被删除了。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The proposal was confirmed."
+msgid "The email address change was confirmed."
+msgstr "这个提议已经确认。"
+
+#: pretalx/common/log.py
+#, fuzzy
+#| msgid "The proposal was cancelled."
+msgid "The email address change was cancelled."
+msgstr "这个提案被取消了。"
+
+#: pretalx/common/log.py
+msgid ""
+"The email address change was cancelled because the address is already in use."
+msgstr ""
+
 #: pretalx/common/log.py pretalx/orga/tables/cfp.py
 #: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/cfp.py
 msgid "Custom field"
@@ -2281,14 +2561,37 @@ msgid "Email template"
 msgstr "编辑模板"
 
 #: pretalx/common/log.py pretalx/event/models/organiser.py
-#: pretalx/orga/forms/export.py pretalx/orga/tables/signup.py
-#: pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/signup.py pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/organiser/team/update.html
-#: pretalx/person/models/user.py pretalx/submission/models/submission.py
+#: pretalx/orga/views/mails.py pretalx/submission/models/submission.py
 msgid "Email"
 msgstr "电子邮件"
+
+#: pretalx/common/log.py pretalx/orga/templates/orga/admin/user_detail.html
+#: pretalx/orga/templates/orga/mails/_placeholder_group.html
+#: pretalx/orga/views/event.py
+msgid "Event"
+msgid_plural "Events"
+msgstr[0] "活动"
+
+#: pretalx/common/models/exports.py pretalx/event/models/event.py
+#: pretalx/event/models/organiser.py pretalx/orga/forms/submission.py
+#: pretalx/orga/tables/organiser.py pretalx/orga/tables/schedule.py
+#: pretalx/orga/tables/speaker.py pretalx/orga/templates/orga/admin/admin.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/event_list.html
+#: pretalx/orga/templates/orga/organiser/list.html
+#: pretalx/orga/templates/orga/organiser/team/update.html
+#: pretalx/orga/templates/orga/user.html
+#: pretalx/person/interfaces/forms/auth.py pretalx/person/models/auth_token.py
+#: pretalx/person/models/profile.py pretalx/person/models/user.py
+#: pretalx/schedule/models/room.py pretalx/submission/interfaces/tables.py
+#: pretalx/submission/models/review.py pretalx/submission/models/track.py
+#: pretalx/submission/models/type.py
+msgid "Name"
+msgstr "名称"
 
 #: pretalx/common/models/mixins.py
 msgid "Updated"
@@ -2342,9 +2645,16 @@ msgctxt "category of items"
 msgid "Other"
 msgstr "组织您的团队"
 
+#: pretalx/common/tables/columns.py
+#: pretalx/orga/templates/orga/submission/list.html
+#, fuzzy
+#| msgid "Anonymisation"
+msgid "More actions"
+msgstr "匿名化"
+
 #. Translators: This is the label on edit buttons.
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
-#: pretalx/orga/templates/orga/user.html
+#: pretalx/common/views/generic.py pretalx/orga/templates/orga/user.html
 #: pretalx/orga/templatetags/orga_edit_link.py
 msgid "Edit"
 msgstr "编辑"
@@ -2353,20 +2663,109 @@ msgstr "编辑"
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
 #: pretalx/orga/templates/orga/submission/delete.html
 #: pretalx/orga/templates/orga/submission/review_fragment.html
-#: pretalx/orga/templates/orga/submission/state_dropdown.html
 msgid "Delete"
 msgstr "删除"
-
-#: pretalx/common/tables/columns.py
-#: pretalx/orga/templates/orga/cfp/question/_form.html
-#, fuzzy
-#| msgid "Remove filter"
-msgid "Move item"
-msgstr "移除过滤器"
 
 #: pretalx/common/tables/columns.py pretalx/orga/tables/cfp.py
 msgid "Copy access code link"
 msgstr "复制访问代码链接"
+
+#: pretalx/common/tables/export.py
+#, fuzzy
+#| msgid "Use languages"
+msgid "All languages"
+msgstr "使用语言"
+
+#. Translators: Used both for language selection for users, and for the language
+#. attribute of events and sessions.
+#: pretalx/common/tables/export.py pretalx/common/text/phrases.py
+#: pretalx/orga/tables/mail.py pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
+#: pretalx/submission/models/submission.py
+msgid "Language"
+msgstr "语言"
+
+#: pretalx/common/tables/export.py
+msgid "List separator"
+msgstr "列表分隔符"
+
+#: pretalx/common/tables/export.py
+msgid ""
+"How multiple values in one cell are separated, for example several speakers "
+"of one session."
+msgstr "单个单元格中多个值的分隔方式，例如一个会议中的多个讲话者。"
+
+#: pretalx/common/tables/export.py
+msgid "Newline"
+msgstr "换行"
+
+#: pretalx/common/tables/export.py
+msgid "Comma"
+msgstr "逗号"
+
+#: pretalx/common/tables/export.py
+msgid "CSV"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+#, fuzzy
+#| msgid "List separator"
+msgid "Field separator"
+msgstr "列表分隔符"
+
+#: pretalx/common/tables/export.py
+msgid "Semicolon"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+#, fuzzy
+#| msgctxt "proposal tag for organising"
+#| msgid "Tag"
+msgid "Tab"
+msgstr "标签"
+
+#: pretalx/common/tables/export.py
+msgid "JSON"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Microsoft Excel"
+msgstr ""
+
+#: pretalx/common/tables/filters.py
+msgid "Search full text"
+msgstr ""
+
+#: pretalx/common/tables/log.py
+#, fuzzy
+#| msgid "New type"
+msgid "Object type"
+msgstr "新型"
+
+#: pretalx/common/tables/log.py
+#, fuzzy
+#| msgid "Session types"
+msgid "All object types"
+msgstr "会话类型"
+
+#: pretalx/common/tables/log.py pretalx/orga/forms/review.py
+#, fuzzy
+#| msgid "Actions"
+msgid "Action"
+msgstr "操作"
+
+#: pretalx/common/tables/log.py
+#, fuzzy
+#| msgid "Session types"
+msgid "All action types"
+msgstr "会话类型"
+
+#: pretalx/common/tables/table.py pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/submission.py
+#, fuzzy
+#| msgid "GUID"
+msgid "ID"
+msgstr "GUID"
 
 #: pretalx/common/templates/400.html
 msgid ""
@@ -2395,6 +2794,159 @@ msgstr "内部服务器错误。"
 msgid "We have encountered an error."
 msgstr "我们遇到了一个错误。"
 
+#: pretalx/common/templates/common/auth/base.html
+#: pretalx/orga/templates/orga/base.html
+msgid "The pretalx logo"
+msgstr "Pretalx 的 logo"
+
+#: pretalx/common/templates/common/auth/base.html
+#: pretalx/common/templates/common/base.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+msgid "The event’s logo"
+msgstr "活动的徽标"
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#, python-format
+msgid "Your requested change to %(email)s has expired."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Confirmation links are valid for 24 hours."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#, python-format
+msgid ""
+"Your change to %(email)s is awaiting confirmation. We have sent a "
+"confirmation link to that address."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#, fuzzy
+#| msgid "Schedule update"
+msgid "Cancel email change"
+msgstr "日程更新"
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#, fuzzy
+#| msgid "The addressed user’s email address"
+msgid "One more step: confirm your email address"
+msgstr "所指用户的电子邮件地址"
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#: pretalx/common/text/phrases.py
+#, python-format
+msgid ""
+"We have sent a confirmation link to %(email)s. Please open that link to "
+"confirm that this address belongs to you."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#, fuzzy
+#| msgid "Send mails"
+msgid "Send the email again"
+msgstr "发送邮件"
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#, fuzzy
+#| msgid "Contact address"
+msgid "Wrong address?"
+msgstr "联系地址"
+
+#: pretalx/common/templates/common/auth/verification_content.html
+msgid ""
+"If you mistyped your email address, you can correct it here. We will send "
+"the confirmation link to the new address instead."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "Organiser email address"
+msgid "Change email address"
+msgstr "组织者电子邮件地址"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "This link has expired"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Request a fresh link"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "This email had been sent already."
+msgid "This email address is already verified"
+msgstr "这封邮件已经被发送了。"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "No celery workers have been configured."
+msgid "Your email address has already been confirmed."
+msgstr "没有配置芹菜工作者。"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "This email had been sent already."
+msgid "This email change has expired"
+msgstr "这封邮件已经被发送了。"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid ""
+"The requested email address change was not confirmed within 24 hours, so it "
+"is no longer valid. Your current address remains unchanged."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "This email had been sent already."
+msgid "This email address is already in use"
+msgstr "这封邮件已经被发送了。"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid ""
+"Another account is already using this email address, so the change could not "
+"be applied. Your current address remains unchanged."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "Organiser email address"
+msgid "Confirm your new email address"
+msgstr "组织者电子邮件地址"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, python-format
+msgid ""
+"You requested to change your account email address to %(email)s. Please "
+"confirm the change:"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy, python-format
+msgid "Please confirm that %(email)s is your email address."
+msgstr "请提供一个有效的电子邮件地址！"
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, fuzzy
+#| msgid "Organiser email address"
+msgid "Confirm email address"
+msgstr "组织者电子邮件地址"
+
+#: pretalx/common/templates/common/base.html
+#, fuzzy
+#| msgid "Your proposal:"
+msgid "Your local time:"
+msgstr "你的提案："
+
+#: pretalx/common/templates/common/base.html
+#, fuzzy, python-brace-format
+#| msgid "{name} ({duration} days)"
+msgid "{time} ({timezone})"
+msgstr "{name}（{duration}天）"
+
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
 #, fuzzy
@@ -2406,12 +2958,6 @@ msgstr "公共链接"
 #: pretalx/orga/templates/orga/base.html
 msgid "Skip to main content"
 msgstr ""
-
-#: pretalx/common/templates/common/base.html
-#: pretalx/orga/templates/orga/auth/base.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-msgid "The event’s logo"
-msgstr "活动的徽标"
 
 #: pretalx/common/templates/common/base.html
 msgid "My proposals"
@@ -2434,6 +2980,13 @@ msgstr "组织者区域"
 msgid "Log out"
 msgstr "注销"
 
+#: pretalx/common/templates/common/base.html
+#: pretalx/common/templates/common/forms/auth.html
+#: pretalx/orga/templates/orga/auth/login.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+msgid "Log in"
+msgstr "登录"
+
 #: pretalx/common/templates/common/error.html
 msgid "Take a step back"
 msgstr ""
@@ -2450,12 +3003,6 @@ msgid "I already have an account"
 msgstr "我已经有一个账户。"
 
 #: pretalx/common/templates/common/forms/auth.html
-#: pretalx/orga/templates/orga/auth/login.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-msgid "Log in"
-msgstr "登录"
-
-#: pretalx/common/templates/common/forms/auth.html
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "I need a new account"
 msgstr "我需要一个新的账户。"
@@ -2465,77 +3012,106 @@ msgstr "我需要一个新的账户。"
 msgid "Register"
 msgstr "注册"
 
-#: pretalx/common/templates/common/forms/field.html pretalx/orga/forms/cfp.py
-#: pretalx/orga/templates/orga/settings/form.html
+#: pretalx/common/templates/common/forms/field.html
+#: pretalx/common/templates/common/ui/form_row.html pretalx/orga/forms/cfp.py
 msgid "Optional"
 msgstr "可选的"
 
 #: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/submission/speakers.html
+msgid "Drag to reorder"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#, python-brace-format
+msgid "Moved to position {position} of {total}"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table.html
+msgid "Nothing to show here."
+msgstr "这里没有可显示的内容。"
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #, fuzzy
 #| msgid "always optional"
 msgid "Table options"
 msgstr "始终是可选的。"
 
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Reset to defaults"
 msgstr ""
 
-#. Translators: This is the label on save buttons.
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
-msgid "Save"
-msgstr "保存"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#, fuzzy
+#| msgid "Response options"
+msgid "More export options"
+msgstr "回答选项"
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Print this table"
-msgstr ""
-
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #, fuzzy
 #| msgid "Imprint"
 msgid "Print"
 msgstr "印记"
 
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #, fuzzy
 #| msgid "Answer options"
 msgid "Print options"
 msgstr "答案选项"
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Add selected columns"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgctxt "noun: data export"
+msgid "Export"
+msgstr "导出"
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
+msgid "Columns"
+msgstr "栏目"
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/schedule/models/room.py
+msgid "Hidden"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/common/templates/common/widgets/profile_picture.html
-msgctxt "button"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Hide column"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
+msgid "Sort"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Add"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Remove selected columns"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Sort by"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-msgctxt "button"
-msgid "Remove"
-msgstr "移除"
-
-#: pretalx/common/forms/widgets.py
-msgid "Remove"
-msgstr "移除"
-
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #, fuzzy
-msgid "Move up"
-msgstr "移动房间向上"
+#| msgid "Duration"
+msgid "Sort direction"
+msgstr "持续时间"
 
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #, fuzzy
-msgid "Move down"
-msgstr "移动房间向下"
+#| msgid "Remove team member"
+msgid "Remove sort level"
+msgstr "删除团队成员"
+
+#: pretalx/common/templates/common/includes/activity_list.html
+#, fuzzy
+#| msgid "Log in"
+msgid "Log Detail"
+msgstr "登录"
 
 #: pretalx/common/templates/common/includes/footer.html
 #, python-format
@@ -2550,9 +3126,38 @@ msgstr "联系我们"
 msgid "Imprint"
 msgstr "印记"
 
+#: pretalx/common/templates/common/includes/modals.html
+#: pretalx/common/templates/common/ui/dialog.html
+#: pretalx/common/templates/common/widgets/profile_picture.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+msgid "Close"
+msgstr "关闭"
+
 #: pretalx/common/templates/common/includes/nonpublic.html
 msgid "This schedule-related page is non-public. Only organisers can see it."
 msgstr "此日程相关页面为非公开页面。只有组织者可以看到它。"
+
+#: pretalx/common/templates/common/includes/pagination.html
+#, python-format
+msgid "Page %(page)s"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/pagination.html
+#, fuzzy
+#| msgid "Click here to change"
+msgid "Click to jump to a page"
+msgstr "点击此处更改"
+
+#: pretalx/common/templates/common/includes/pagination.html
+#, python-format
+msgid "Enter a page number between 1 and %(max)s."
+msgstr ""
+
+#: pretalx/common/templates/common/includes/pagination.html
+#, fuzzy
+#| msgid "Invalidate and regenerate"
+msgid "Invalid page number."
+msgstr "使无效并重建"
 
 #: pretalx/common/templates/common/includes/pagination.html
 #, python-format
@@ -2575,31 +3180,13 @@ msgstr ""
 msgid "<strong>%(number)s</strong> attendees signed up"
 msgstr ""
 
-#: pretalx/common/templates/common/logs.html
-#, fuzzy
-#| msgid "Schedule update"
-msgid "Recent Changes"
-msgstr "日程更新"
+#: pretalx/common/templates/common/question_answer.html
+msgid "No file provided"
+msgstr "未提供文件"
 
-#: pretalx/common/templates/common/logs.html
-#: pretalx/orga/templates/orga/event/history_detail_content.html
-#, fuzzy
-#| msgid "This change was performed by a member of the event orga."
-msgid "This change was performed by an event organiser."
-msgstr "这一变更是由活动组织成员执行的。"
-
-#: pretalx/common/templates/common/logs.html
-#, fuzzy
-#| msgid "Schedule update"
-msgid "View detailed changes"
-msgstr "日程更新"
-
-#: pretalx/common/templates/common/logs.html
-#: pretalx/orga/templates/orga/event/history_detail.html
-#, fuzzy
-#| msgid "Log in"
-msgid "Log Detail"
-msgstr "登录"
+#: pretalx/common/templates/common/question_answer.html
+msgid "No response"
+msgstr ""
 
 #: pretalx/common/templates/common/redirect.html
 msgctxt "page title: external redirect warning"
@@ -2622,16 +3209,70 @@ msgstr ""
 msgid "Proceed to %(host)s"
 msgstr ""
 
+#: pretalx/common/templates/common/tables/filter_bar.html
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "移除过滤器: %(value)s"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
+msgid "Filter"
+msgstr "过滤器"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+#, fuzzy
+#| msgid "Media files"
+msgid "Clear all filters"
+msgstr "媒体文件"
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+#, fuzzy, python-format
+#| msgid "Step %(current)s of %(total)s"
+msgid "Showing %(shown)s of %(total)s results"
+msgstr "第%(current)s步 / 共%(total)s步"
+
 #: pretalx/common/templates/common/widgets/biography.html
 msgid "Use a biography from another event"
 msgstr ""
+
+#: pretalx/common/templates/common/widgets/copyable_input.html
+#: pretalx/common/templatetags/copyable.py
+msgid "Copied!"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/copyable_input.html
+#: pretalx/common/templatetags/copyable.py
+msgid "Failed to copy"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/copyable_input.html
+#: pretalx/common/templatetags/copyable.py
+msgid "Copy"
+msgstr "复制"
+
+#: pretalx/common/templates/common/widgets/css_input.html
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/includes/sidebar_nav.html
+msgid "Toggle"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/css_input.html
+#: pretalx/event/models/event.py
+msgid "Custom Event CSS"
+msgstr "自定义事件CSS"
+
+#: pretalx/common/templates/common/widgets/css_input.html
+msgid "You can type in your CSS instead of uploading it, too."
+msgstr "您也可以直接打出您的CSS样式，而不是上传。"
 
 #. Translators: Text is used to describe the main text body of an email, or of
 #. similar options like the main text of the CfP or a review. It's separate from
 #. the "text" input type used in questions.
 #: pretalx/common/templates/common/widgets/markdown.html
 #: pretalx/common/text/phrases.py pretalx/mail/models/queued_mail.py
-#: pretalx/mail/models/templates.py pretalx/person/models/information.py
+#: pretalx/mail/models/templates.py pretalx/orga/forms/submission.py
+#: pretalx/person/interfaces/forms/profile.py
+#: pretalx/person/models/information.py
 msgid "Text"
 msgstr "文本"
 
@@ -2694,6 +3335,15 @@ msgid "Change"
 msgstr "公共变更日志"
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
+msgctxt "button"
+msgid "Add"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/profile_picture.html
+msgid "New picture, not saved yet"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/profile_picture.html
 #, fuzzy
 #| msgid "Header image"
 msgid "Upload image"
@@ -2728,22 +3378,6 @@ msgstr ""
 msgid "Back"
 msgstr "返回"
 
-#: pretalx/common/templates/common/widgets/toggle_choice.html
-msgid "Toggle value"
-msgstr ""
-
-#: pretalx/common/templatetags/copyable.py
-msgid "Copy"
-msgstr "复制"
-
-#: pretalx/common/templatetags/copyable.py
-msgid "Copied!"
-msgstr ""
-
-#: pretalx/common/templatetags/copyable.py
-msgid "Failed to copy"
-msgstr ""
-
 #: pretalx/common/templatetags/times.py
 msgid "once"
 msgstr "一旦"
@@ -2776,6 +3410,11 @@ msgstr "{date_from}至{date_to}"
 #: pretalx/common/text/phrases.py
 msgid "Send"
 msgstr "发送"
+
+#. Translators: This is the label on save buttons.
+#: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
+msgid "Save"
+msgstr "保存"
 
 #: pretalx/common/text/phrases.py pretalx/submission/models/review.py
 msgid "All"
@@ -2874,6 +3513,11 @@ msgid "The password was reset."
 msgstr "密码已重置。"
 
 #: pretalx/common/text/phrases.py
+#, fuzzy
+msgid "The pending email change has been cancelled."
+msgstr "团队已经创建。"
+
+#: pretalx/common/text/phrases.py
 #, python-brace-format
 msgid "You can use {link_start}Markdown{link_end} here."
 msgstr "你可以在这里使用{link_start}Markdown{link_end}。"
@@ -2888,14 +3532,6 @@ msgctxt "closing quotation mark"
 msgid "”"
 msgstr "”"
 
-#. Translators: Used both for language selection for users, and for the language
-#. attribute of events and sessions.
-#: pretalx/common/text/phrases.py pretalx/orga/tables/mail.py
-#: pretalx/orga/tables/speaker.py pretalx/orga/tables/submission.py
-#: pretalx/submission/models/submission.py
-msgid "Language"
-msgstr "语言"
-
 #. Translators: Used as settings/section heading
 #: pretalx/common/text/phrases.py
 msgctxt "settings section: general/miscellaneous"
@@ -2906,10 +3542,6 @@ msgstr "通用"
 #: pretalx/mail/models/templates.py pretalx/orga/tables/mail.py
 #: pretalx/person/models/information.py
 msgctxt "email subject"
-msgid "Subject"
-msgstr "主题"
-
-#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
 msgid "Subject"
 msgstr "主题"
 
@@ -2951,19 +3583,6 @@ msgctxt "action: filter/narrow down results"
 msgid "Filter"
 msgstr "过滤器"
 
-#: pretalx/common/templates/common/tables/filter_bar.html
-msgctxt "table filter button"
-msgid "Filter"
-msgstr "过滤器"
-
-#: pretalx/common/ui.py
-msgid "Documentation"
-msgstr "文档化"
-
-#: pretalx/common/ui.py
-msgid "Go to API"
-msgstr "去 API"
-
 #: pretalx/common/update_check.py
 msgid "pretalx update available"
 msgstr "pretalx 更新可用"
@@ -3001,6 +3620,11 @@ msgstr "插件"
 #: pretalx/common/validators.py
 msgid "Please either pick some events, or grant access to all your events!"
 msgstr "请选择一些事件，或授权所有事件的访问权限！"
+
+#: pretalx/common/views/generic.py
+#: pretalx/orga/templates/orga/submission/base.html
+msgid "History"
+msgstr "历史"
 
 #: pretalx/common/views/generic.py
 #, fuzzy
@@ -3049,13 +3673,30 @@ msgstr ""
 msgid "Could not start background task. Please try again."
 msgstr ""
 
+#: pretalx/common/views/verification.py pretalx/person/validators.py
+msgid "There already exists an account for this email address."
+msgstr ""
+
+#: pretalx/common/views/verification.py pretalx/person/models/user.py
+#: pretalx/person/validators.py
+msgid "Please choose a different email address."
+msgstr "请选择另一个电子邮件地址。"
+
+#: pretalx/common/views/verification.py
+msgid "Your new email address is confirmed and active now."
+msgstr ""
+
+#: pretalx/common/views/verification.py
+#, fuzzy
+msgid "Your email address is now verified."
+msgstr "组织者电子邮件地址"
+
 #: pretalx/event/domain/event.py
 #, python-brace-format
 msgid "Team {event.name}"
 msgstr "团队 {event.name}"
 
-#: pretalx/event/domain/event.py pretalx/event/domain/stages.py
-#: pretalx/orga/templates/orga/base.html
+#: pretalx/event/domain/event.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/review.html
 #: pretalx/submission/models/review.py
 msgid "Review"
@@ -3078,89 +3719,6 @@ msgstr "可能"
 #: pretalx/event/domain/mail.py
 msgid "News from your content system"
 msgstr "来自您内容系统的新闻"
-
-#: pretalx/event/domain/stages.py
-msgid "Preparation"
-msgstr "准备"
-
-#: pretalx/event/domain/stages.py
-msgid "Configure the event"
-msgstr "配置事件"
-
-#: pretalx/event/domain/stages.py
-msgid "Gather your team"
-msgstr "组织您的团队"
-
-#: pretalx/event/domain/stages.py
-msgid "Write a CfP"
-msgstr "写一份征文计划（CfP）"
-
-#: pretalx/event/domain/stages.py
-msgid "Customise email templates"
-msgstr "个性化邮件模板"
-
-#: pretalx/event/domain/stages.py
-msgid "CfP is open"
-msgstr "CfP 开放了。"
-
-#: pretalx/event/domain/stages.py
-msgid "Monitor proposals"
-msgstr "监视提案"
-
-#: pretalx/event/domain/stages.py
-msgid "Submit sessions for your speakers"
-msgstr "为您的演讲者提交会期"
-
-#: pretalx/event/domain/stages.py
-msgid "Invite reviewers"
-msgstr "邀请评论人"
-
-#: pretalx/event/domain/stages.py
-msgid "Let reviewers do their work"
-msgstr "让审稿人完成他们的工作。"
-
-#: pretalx/event/domain/stages.py
-msgid "Accept or reject proposals"
-msgstr "接受或拒绝提议"
-
-#: pretalx/event/domain/stages.py
-msgid "Build your first schedule"
-msgstr "构建您的第一个日程表。"
-
-#: pretalx/event/domain/stages.py
-msgid "Release schedules as needed"
-msgstr "按需发布时间表"
-
-#: pretalx/event/domain/stages.py
-msgid "Inform your speakers about the infrastructure"
-msgstr "通知您的演讲者有关基础设施的情况。"
-
-#: pretalx/event/domain/stages.py
-msgid "Provide a point of contact for the speakers"
-msgstr "为演讲者提供一个联系点。"
-
-#: pretalx/event/domain/stages.py
-msgid "Enjoy the event!"
-msgstr "享受活动！"
-
-#: pretalx/event/domain/stages.py
-msgid "Wrapup"
-msgstr ""
-"\"Wrapup\" (This word does not have an exact equivalent in Chinese as it is "
-"a slang term commonly used in the tech industry to refer to summarizing or "
-"concluding a project or meeting.)"
-
-#: pretalx/event/domain/stages.py
-msgid "Monitor incoming feedback"
-msgstr "监控收到的反馈。"
-
-#: pretalx/event/domain/stages.py
-msgid "Embed session recordings if available"
-msgstr "如果有可用的会期记录，请嵌入。"
-
-#: pretalx/event/domain/stages.py
-msgid "Release next event date?"
-msgstr "发布下一个事件日期？"
 
 #: pretalx/event/domain/team.py
 #, python-brace-format
@@ -3230,10 +3788,6 @@ msgstr "内容语言"
 #: pretalx/event/interfaces/forms/event.py
 msgid "Users will be able to submit proposals in these languages."
 msgstr "用户将能够以这些语言提交提案。"
-
-#: pretalx/event/interfaces/forms/event.py
-msgid "You can type in your CSS instead of uploading it, too."
-msgstr "您也可以直接打出您的CSS样式，而不是上传。"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Imprint URL"
@@ -3413,17 +3967,9 @@ msgid ""
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
-msgid "Use languages"
-msgstr "使用语言"
-
-#: pretalx/event/interfaces/forms/event.py
-msgid "Choose all languages that your event should be available in."
-msgstr "选择您的活动应该提供的所有语言。"
-
-#: pretalx/event/interfaces/forms/event.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/organiser/detail.html
-#: pretalx/orga/views/organiser.py
+#: pretalx/orga/views/organiser.py pretalx/person/enums.py
 msgid "Organiser"
 msgstr "组织者"
 
@@ -3432,20 +3978,6 @@ msgid ""
 "The organiser running the event can copy settings from previous events and "
 "share team permissions across all or multiple events."
 msgstr "组织者可以从先前的活动中复制设置，并在所有或多个活动中共享团队权限。"
-
-#: pretalx/event/interfaces/forms/event.py
-msgid ""
-"This is the address your event will be available at. Should be short, only "
-"contain lowercase letters and numbers, and must be unique. We recommend some "
-"kind of abbreviation with less than 30 characters that can be easily "
-"remembered."
-msgstr ""
-"这是您的活动可供访问的地址。应该是短的、只包含小写字母和数字，并且必须是唯一"
-"的。我们建议使用不到30个字符的缩写，可以轻松记忆。"
-
-#: pretalx/event/interfaces/forms/event.py
-msgid "You cannot change the slug later on!"
-msgstr "你不能稍后更改这个Slug！"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Copy configuration from"
@@ -3465,6 +3997,18 @@ msgid "Do not copy"
 msgstr "不要复制"
 
 #: pretalx/event/interfaces/forms/event.py
+msgid "Use languages"
+msgstr "使用语言"
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "Choose all languages that your event should be available in."
+msgstr "选择您的活动应该提供的所有语言。"
+
+#: pretalx/event/interfaces/forms/event.py pretalx/event/models/event.py
+msgid "Your default language needs to be one of your active languages."
+msgstr "你的默认语言必须是你的活跃语言之一。"
+
+#: pretalx/event/interfaces/forms/event.py
 msgid ""
 "The default deadline for your Call for Proposals. You can assign additional "
 "deadlines to individual session types, which will take precedence over this "
@@ -3472,6 +4016,34 @@ msgid ""
 msgstr ""
 "您的征文默认截稿日期。您可以分配给各个会期类型额外的截稿日期，这些日期将优先"
 "于默认截稿日期。"
+
+#: pretalx/event/interfaces/forms/event.py
+msgid ""
+"This is the address your event will be available at. Should be short, only "
+"contain lowercase letters and numbers, and must be unique. We recommend some "
+"kind of abbreviation with less than 30 characters that can be easily "
+"remembered."
+msgstr ""
+"这是您的活动可供访问的地址。应该是短的、只包含小写字母和数字，并且必须是唯一"
+"的。我们建议使用不到30个字符的缩写，可以轻松记忆。"
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "You cannot change the slug later on!"
+msgstr "你不能稍后更改这个Slug！"
+
+#: pretalx/event/interfaces/forms/event.py
+#, python-brace-format
+msgid ""
+"Members of these teams have access to the event you are copying: {teams}."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "Their track limits will apply to the copied tracks, too."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "Give the same teams access to the new event"
+msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py pretalx/event/models/event.py
 #: pretalx/orga/templates/orga/admin/admin.html
@@ -3490,20 +4062,6 @@ msgstr "电子邮件地址"
 #, python-brace-format
 msgid "Invalid event slug – this slug is reserved: {value}."
 msgstr "无效的事件代码 - 此代码已被保留：{value}。"
-
-#: pretalx/event/models/event.py pretalx/event/models/organiser.py
-#: pretalx/orga/tables/organiser.py pretalx/orga/tables/schedule.py
-#: pretalx/orga/tables/speaker.py pretalx/orga/templates/orga/admin/admin.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-#: pretalx/orga/templates/orga/organiser/team/update.html
-#: pretalx/orga/templates/orga/user.html
-#: pretalx/person/interfaces/forms/auth.py pretalx/person/models/auth_token.py
-#: pretalx/person/models/profile.py pretalx/person/models/user.py
-#: pretalx/schedule/models/room.py pretalx/submission/interfaces/tables.py
-#: pretalx/submission/models/review.py pretalx/submission/models/track.py
-#: pretalx/submission/models/type.py
-msgid "Name"
-msgstr "名称"
 
 #: pretalx/event/models/event.py pretalx/event/models/organiser.py
 msgid "Short form"
@@ -3552,10 +4110,6 @@ msgid ""
 "event’s colour scheme."
 msgstr ""
 "如果您想要使用活动颜色方案样式化Pretalx，请提供类似#00ff00的十六进制值。"
-
-#: pretalx/event/models/event.py
-msgid "Custom Event CSS"
-msgstr "自定义事件CSS"
 
 #: pretalx/event/models/event.py
 msgid ""
@@ -3652,10 +4206,6 @@ msgid "Graph Paper"
 msgstr "Graph Paper"
 
 #: pretalx/event/models/event.py
-msgid "Your default language needs to be one of your active languages."
-msgstr "你的默认语言必须是你的活跃语言之一。"
-
-#: pretalx/event/models/event.py
 #, fuzzy
 #| msgid "Landing page text"
 msgid "Link text"
@@ -3667,11 +4217,20 @@ msgstr "登陆页面文本"
 msgid "Link URL"
 msgstr "印记URL"
 
+#: pretalx/event/models/event.py
+msgid "Open in a new tab"
+msgstr ""
+
 #: pretalx/event/models/organiser.py
 msgid ""
 "Should be short, only contain lowercase letters and numbers, and must be "
 "unique, as it is used in URLs."
 msgstr "应该很短，只包含小写字母和数字，并且必须是唯一的，因为它用于 URL 中。"
+
+#: pretalx/event/models/organiser.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/organiser/list.html
+msgid "Organisers"
+msgstr "组织者"
 
 #: pretalx/event/models/organiser.py
 msgid "Team name"
@@ -3732,6 +4291,13 @@ msgid ""
 msgstr ""
 "通常，匿名化是在事件回顾设置中配置的。此设置将<strong>覆盖事件设置</strong>，"
 "并始终隐藏此团队的发言者姓名。"
+
+#: pretalx/event/models/organiser.py pretalx/orga/tables/admin.py
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/admin.py
+#: pretalx/orga/views/organiser.py
+msgid "Teams"
+msgstr "团队"
 
 #: pretalx/event/models/organiser.py
 #, python-brace-format
@@ -3964,6 +4530,12 @@ msgstr "此使用者公开可见会期的时间和地点清单。"
 
 #: pretalx/mail/domain/placeholders.py
 msgid ""
+"The link a user follows to claim the speaker profile an organiser created "
+"for them"
+msgstr ""
+
+#: pretalx/mail/domain/placeholders.py
+msgid ""
 "- First missing field\n"
 "- Second missing field"
 msgstr ""
@@ -3973,6 +4545,10 @@ msgid ""
 "The list of custom fields that the user has not responded to, as bullet "
 "points"
 msgstr "用户尚未填写的自定义字段清单，作为项目符号列出。"
+
+#: pretalx/mail/domain/preview.py
+msgid "This value will be replaced based on dynamic parameters."
+msgstr "该值将根据动态参数进行替换。"
 
 #: pretalx/mail/domain/send.py
 #, fuzzy
@@ -4025,6 +4601,12 @@ msgid "Add a speaker to a proposal (new account)"
 msgstr ""
 
 #: pretalx/mail/enums.py
+#, fuzzy
+#| msgid "The name(s) of all speakers in this proposal."
+msgid "Invite a speaker (no proposal)"
+msgstr "此提案中所有发言者的姓名。"
+
+#: pretalx/mail/enums.py
 msgid "Add a speaker to a proposal (existing account)"
 msgstr ""
 
@@ -4047,6 +4629,22 @@ msgstr "创建提案"
 #| msgid "Make schedule public"
 msgid "New schedule published"
 msgstr "公开日程安排"
+
+#: pretalx/mail/interfaces/filters.py
+msgctxt "email status: not yet sent"
+msgid "Pending"
+msgstr "等待中"
+
+#: pretalx/mail/interfaces/filters.py pretalx/mail/models/queued_mail.py
+#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
+msgctxt "email status"
+msgid "Failed"
+msgstr ""
+
+#: pretalx/mail/interfaces/filters.py pretalx/orga/tables/mail.py
+msgctxt "email delivery status"
+msgid "Status"
+msgstr "状态"
 
 #: pretalx/mail/interfaces/forms/compose.py
 #, fuzzy
@@ -4076,6 +4674,15 @@ msgstr "评论员"
 msgid "Other teams"
 msgstr "组织您的团队"
 
+#: pretalx/mail/interfaces/forms/compose.py pretalx/orga/tables/cfp.py
+#: pretalx/orga/tables/mail.py pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/event_list.html
+#: pretalx/orga/templates/orga/submission/stats.html
+#: pretalx/orga/views/admin.py pretalx/submission/models/submission.py
+msgid "Proposals"
+msgstr "提案"
+
 #: pretalx/mail/interfaces/forms/compose.py
 msgid ""
 "Select proposals that should receive the email regardless of the other "
@@ -4091,6 +4698,26 @@ msgid ""
 "Select speakers that should receive the email regardless of the other "
 "filters."
 msgstr "选择应该收到电子邮件的提议，而不考虑其它过滤器。"
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid "Managed status"
+msgstr ""
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid "Only managed"
+msgstr ""
+
+#: pretalx/mail/interfaces/forms/compose.py
+#, fuzzy
+#| msgid "exclude pending"
+msgid "Exclude managed"
+msgstr "排除待定"
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid ""
+"If your email includes links that require a speaker account, exclude managed "
+"speakers, who do not have an account."
+msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
 msgid ""
@@ -4221,26 +4848,6 @@ msgstr ""
 msgid "An email needs to have at least one recipient."
 msgstr "一封电子邮件至少需要一个收件人。"
 
-#: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
-msgctxt "email delivery status"
-msgid "Status"
-msgstr "状态"
-
-#: pretalx/orga/templates/orga/admin/update.html
-msgid "Status"
-msgstr "状态"
-
-#: pretalx/mail/interfaces/forms/queued_mail.py
-msgctxt "email status: not yet sent"
-msgid "Pending"
-msgstr "等待中"
-
-#: pretalx/mail/interfaces/forms/queued_mail.py
-#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
-msgctxt "email status"
-msgid "Failed"
-msgstr ""
-
 #: pretalx/mail/models/queued_mail.py pretalx/orga/tables/mail.py
 #: pretalx/submission/interfaces/forms/access_code.py
 msgid "To"
@@ -4270,6 +4877,12 @@ msgstr "BCC"
 msgid "Sent at"
 msgstr "发送于"
 
+#: pretalx/mail/models/queued_mail.py
+#: pretalx/orga/templates/orga/admin/admin.html
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/speaker.py
+msgid "Emails"
+msgstr "电子邮件"
+
 #: pretalx/mail/models/templates.py
 msgid ""
 "Change the Reply-To address if you do not want to use the default organiser "
@@ -4282,6 +4895,18 @@ msgid ""
 "sent from this template. This may be a LOT!"
 msgstr ""
 "输入逗号分隔的地址。将会收到此模板发送的每一封邮件的密送副本。这可能会很多！"
+
+#: pretalx/mail/models/templates.py pretalx/orga/tables/mail.py
+#: pretalx/orga/views/mails.py
+#, fuzzy
+#| msgid "Edit template"
+msgid "Email templates"
+msgstr "编辑模板"
+
+#: pretalx/mail/models/templates.py
+msgctxt "email template: custom/user-created"
+msgid "Custom email"
+msgstr "定制邮件"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -4488,6 +5113,51 @@ msgstr ""
 "{event}组织团队"
 
 #: pretalx/mail/template_phrases.py
+#, fuzzy, python-brace-format
+#| msgid "You have been added to a proposal for {event_name}"
+msgid "Your speaker profile for {event_name}"
+msgstr "你已被添加到一个有关 {event_name} 的提案中。"
+
+#: pretalx/mail/template_phrases.py
+#, fuzzy, python-brace-format
+#| msgid ""
+#| "Hi!\n"
+#| "\n"
+#| "You have been added to a proposal of {event_name}, titled "
+#| "“{proposal_title}”.\n"
+#| "The organisers have created a speaker profile for you – please follow "
+#| "this link to claim and review it:\n"
+#| "\n"
+#| "{invitation_link}\n"
+#| "\n"
+#| "Afterwards, you can edit your profile and see the state of your "
+#| "proposal.\n"
+#| "\n"
+#| "The {event} orga crew"
+msgid ""
+"Hi!\n"
+"\n"
+"The organisers of {event_name} have created a speaker profile for you.\n"
+"Please follow this link to claim and review it:\n"
+"\n"
+"{invitation_link}\n"
+"\n"
+"We look forward to seeing you at {event_name}!\n"
+"\n"
+"The {event_name} organisers"
+msgstr ""
+"你好！\n"
+"\n"
+"你已被添加到{event_name}的一项名为“{proposal_title}”的提案中。\n"
+"组织者已为你创建了讲者资料，请点击以下链接认领并查看：\n"
+"\n"
+"{invitation_link}\n"
+"\n"
+"之后，你可以编辑你的资料并查看你的提案状态。\n"
+"\n"
+"{event}组织团队"
+
+#: pretalx/mail/template_phrases.py
 #, python-brace-format
 msgid ""
 "Hi!\n"
@@ -4604,6 +5274,74 @@ msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, fuzzy
+#| msgid "Please provide a valid email address."
+msgid "[pretalx] Please confirm your email address"
+msgstr "请提供有效的电子邮件地址。"
+
+#: pretalx/mail/template_phrases.py
+#, fuzzy, python-brace-format
+#| msgid ""
+#| "Hi {name},\n"
+#| "\n"
+#| "you have requested a new password for your pretalx account.\n"
+#| "To reset your password, click on the following link:\n"
+#| "\n"
+#| "  {url}\n"
+#| "\n"
+#| "If this wasn’t you, you can just ignore this email.\n"
+#| "\n"
+#| "All the best,\n"
+#| "the pretalx robot"
+msgid ""
+"Hi,\n"
+"\n"
+"please confirm that you want to use this email address for your pretalx\n"
+"account by clicking the following link:\n"
+"\n"
+"  {url}\n"
+"\n"
+"The link is valid for 24 hours. If you did not request this email, you\n"
+"can ignore it.\n"
+"\n"
+"Best regards,\n"
+"the pretalx robot"
+msgstr ""
+"您好{name}，\n"
+"\n"
+"您已请求重置您的 pretalx 帐户密码。\n"
+"要重置密码，请单击以下链接：\n"
+"\n"
+"  {url}\n"
+"\n"
+"如果这不是您的操作，请忽略此电子邮件。\n"
+"\n"
+"祝好，\n"
+"pretalx 机器人"
+
+#: pretalx/mail/template_phrases.py
+#, fuzzy
+#| msgid "Email address"
+msgid "[pretalx] Email address change requested"
+msgstr "电子邮件地址"
+
+#: pretalx/mail/template_phrases.py
+#, python-brace-format
+msgid ""
+"Hi,\n"
+"\n"
+"A change of your pretalx account email address to {pending_email} has\n"
+"been requested. The change will only take effect once the new address\n"
+"has been confirmed.\n"
+"\n"
+"If you did not request this change, please change your password\n"
+"immediately.\n"
+"\n"
+"Best regards,\n"
+"the pretalx team"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
+#, fuzzy
 #| msgid "Email address"
 msgid "[pretalx] Email address changed"
 msgstr "电子邮件地址"
@@ -4697,6 +5435,13 @@ msgstr "未知的模板键！"
 
 #: pretalx/mail/validators.py
 #, python-brace-format
+msgid ""
+"Without the {invitation_link} placeholder, the speaker has no way to claim "
+"their profile. Please leave it in the text."
+msgstr ""
+
+#: pretalx/mail/validators.py
+#, python-brace-format
 msgid "You have an empty link in your email, labeled “{text}”!"
 msgstr "你的电子邮件中有一个空链接，标注为\"{text}\"！"
 
@@ -4787,6 +5532,20 @@ msgstr "文字"
 
 #: pretalx/orga/forms/cfp.py
 #, fuzzy
+#| msgid "Maximum uses"
+msgid "Maximum proposals per speaker"
+msgstr "最大使用次数"
+
+#: pretalx/orga/forms/cfp.py
+#, python-brace-format
+msgid ""
+"The “{field}” field is configured with a length of {length}, but it can only "
+"hold {max_length} characters. Please change its length before counting in "
+"characters."
+msgstr ""
+
+#: pretalx/orga/forms/cfp.py
+#, fuzzy
 #| msgid "Custom Mail"
 msgid "Custom label"
 msgstr "定制邮件"
@@ -4855,7 +5614,17 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
+#, fuzzy, python-brace-format
+#| msgid "Please write at most {max_length} characters."
+msgid "This field cannot be longer than {max_length} characters."
+msgstr "请最多写{max_length}个字符。"
+
+#: pretalx/orga/forms/cfp.py
 msgid "Minimum tags cannot be greater than maximum tags."
+msgstr ""
+
+#: pretalx/orga/forms/cfp.py
+msgid "Minimum length cannot be greater than maximum length."
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
@@ -4884,135 +5653,6 @@ msgstr "描述"
 #| "session type."
 msgid "Leave empty to use the default description."
 msgstr "持续时间（以分钟为单位）。如需使用此类型的默认持续时间，请勿填写。"
-
-#: pretalx/orga/forms/export.py
-msgid "Export format"
-msgstr "导出格式"
-
-#: pretalx/orga/forms/export.py
-msgid "A CSV export can be opened directly in Excel and similar applications."
-msgstr "CSV导出文件可以直接在Excel和类似应用程序中打开。"
-
-#: pretalx/orga/forms/export.py
-msgid "CSV export"
-msgstr "CSV导出"
-
-#: pretalx/orga/forms/export.py
-msgid "JSON export"
-msgstr "JSON导出"
-
-#: pretalx/orga/forms/export.py
-msgid "List separator"
-msgstr "列表分隔符"
-
-#: pretalx/orga/forms/export.py
-msgid ""
-"How multiple values in one cell are separated, for example several speakers "
-"of one session."
-msgstr "单个单元格中多个值的分隔方式，例如一个会议中的多个讲话者。"
-
-#: pretalx/orga/forms/export.py
-msgid "Newline"
-msgstr "换行"
-
-#: pretalx/orga/forms/export.py
-msgid "Comma"
-msgstr "逗号"
-
-#: pretalx/orga/forms/export.py
-msgid "Please select a delimiter for your CSV export."
-msgstr "请为您的 CSV 导出文件选择分隔符。"
-
-#: pretalx/orga/forms/export.py
-msgid "Proposal ID"
-msgstr "提议ID"
-
-#: pretalx/orga/forms/export.py
-msgid "Reviewer name"
-msgstr "审核者姓名"
-
-#: pretalx/orga/forms/export.py
-msgctxt "field: reviewer's email address"
-msgid "Reviewer email"
-msgstr "审核者电子邮件"
-
-#: pretalx/orga/forms/export.py
-#, python-brace-format
-msgid "Score in “{score_category}”"
-msgstr "在 “{score_category}” 方面的得分"
-
-#: pretalx/orga/forms/export.py
-msgid "Target group"
-msgstr "目标群体"
-
-#: pretalx/orga/forms/export.py
-msgid "Speaker IDs"
-msgstr "发言人ID"
-
-#: pretalx/orga/forms/export.py
-msgid "The unique ID of a speaker is used in the speaker URL and in exports"
-msgstr "说话者的唯一标识符在说话者网址和输出中使用。"
-
-#: pretalx/orga/forms/export.py
-msgid "Speaker names"
-msgstr "发言人姓名"
-
-#: pretalx/orga/forms/export.py
-msgctxt "date as in calendar date"
-msgid "date"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "time"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Median score"
-msgstr "中位数得分"
-
-#: pretalx/orga/forms/export.py
-msgid "Median review score, if there have been reviews yet"
-msgstr "如果已经有评论，则为中位数评分"
-
-#: pretalx/orga/forms/export.py
-msgid "Average (mean) score"
-msgstr "平均分数"
-
-#: pretalx/orga/forms/export.py
-msgid "Average review score, if there have been reviews yet"
-msgstr "如果已经有评论，平均评分。"
-
-#: pretalx/orga/forms/export.py
-msgid "Resources provided by the speaker, either as links or as uploaded files"
-msgstr "演讲者提供的资源，可以是链接或上传的文件。"
-
-#: pretalx/orga/forms/export.py pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
-msgid "Number of attendees"
-msgstr "审查数"
-
-#: pretalx/orga/forms/export.py
-#, fuzzy
-#| msgid "Reviewers can accept and reject proposals"
-msgid "Just speakers with accepted and confirmed proposals"
-msgstr "评审人员可以接受或拒绝提案。"
-
-#: pretalx/orga/forms/export.py
-msgid "Proposal IDs"
-msgstr "提案 ID"
-
-#: pretalx/orga/forms/export.py
-msgid "Proposal titles"
-msgstr "提案标题"
-
-#: pretalx/orga/forms/export.py
-msgid "Picture"
-msgstr "图片"
-
-#: pretalx/orga/forms/export.py
-msgid "The link to the speaker’s profile picture"
-msgstr "演讲者个人资料照片的链接"
 
 #: pretalx/orga/forms/review.py
 msgid "Assign proposals to reviewers"
@@ -5086,18 +5726,46 @@ msgstr ""
 "备好公开您的决定，您可以一次性为某些或所有提案应用挂起的更改。"
 
 #: pretalx/orga/forms/submission.py
+#, fuzzy
+msgid "Delete this speaker"
+msgstr "删除阶段"
+
+#: pretalx/orga/forms/submission.py
 msgid ""
-"The email address of the speaker holding the session. They will be invited "
-"to create an account."
-msgstr "主持此次会话的发言人的电子邮件地址。他们将被邀请创建一个账户。"
+"You are removing this speaker from their only session. Deleting the profile "
+"permanently removes everything recorded about this speaker, including emails "
+"sent to them. This action cannot be undone."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
-msgid "Speaker name"
-msgstr "演讲者姓名"
+#, fuzzy
+#| msgid "Please provide a valid email address."
+msgid "Add this speaker without an email address"
+msgstr "请提供有效的电子邮件地址。"
 
 #: pretalx/orga/forms/submission.py
-msgid "The name of the speaker that should be displayed publicly."
-msgstr "应该公开显示的演讲者姓名。"
+msgid ""
+"Without an email address, the speaker will not receive schedule updates or "
+"any other notifications."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+#: pretalx/orga/templates/orga/speaker/invite.html
+#, fuzzy
+#| msgid "Resend invitation"
+msgid "Send invitation"
+msgstr "重新发送邀请。"
+
+#: pretalx/orga/forms/submission.py
+msgid ""
+"Invite the speaker to claim their profile and manage it themselves. Without "
+"an invitation, the speaker remains managed by you: they cannot log in to see "
+"or edit their proposals, and you maintain their profile for them."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
+msgstr "主题"
 
 #: pretalx/orga/forms/submission.py
 #, fuzzy
@@ -5111,9 +5779,38 @@ msgstr ""
 
 #: pretalx/orga/forms/submission.py
 #, fuzzy
+#| msgid "This speaker also appears in:"
+msgid "This speaker already exists."
+msgstr "这个演讲者也出现在："
+
+#: pretalx/orga/forms/submission.py
+#, fuzzy
+#| msgid "This page does not exist."
+msgid "This speaker profile does not exist (anymore)."
+msgstr "该页面不存在。"
+
+#: pretalx/orga/forms/submission.py pretalx/person/domain/profile.py
+msgid ""
+"This speaker has no contact email address, so no invitation can be sent."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+msgid ""
+"You have not provided an email address for this speaker, so they cannot be "
+"invited or notified. Please confirm that you want to add them anyway."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+#, fuzzy
 #| msgid "Please provide a valid email address."
-msgid "Please provide an email address."
+msgid "Please provide a text for the invitation email."
 msgstr "请提供有效的电子邮件地址。"
+
+#: pretalx/orga/forms/widgets.py
+#, fuzzy
+#| msgid "Community translations"
+msgid "Official translations"
+msgstr "社区翻译"
 
 #: pretalx/orga/forms/widgets.py
 msgid "Community translations"
@@ -5128,6 +5825,11 @@ msgid ""
 msgstr ""
 "这些翻译不由pretalx项目维护。我们无法保证它们的正确性，新的或最近更改的功能可"
 "能没有翻译，而会直接显示为英文。你可以在translate.pretalx.com上改进社区翻译。"
+
+#: pretalx/orga/forms/widgets.py
+#, python-format
+msgid "%(percentage)s %% translated"
+msgstr "%(percentage)s %% 翻译完成"
 
 #: pretalx/orga/phrases.py
 msgid "The event end cannot be before the start."
@@ -5191,54 +5893,10 @@ msgid "Apply pending changes"
 msgstr "应用待定更改"
 
 #: pretalx/orga/phrases.py
-msgid "No data to be exported"
-msgstr "没有数据可以导出。"
-
-#: pretalx/orga/phrases.py
-msgid "You can also use the API to export or use data."
-msgstr "你也可以使用API来导出或使用数据。"
-
-#: pretalx/orga/phrases.py
-msgid ""
-"Some of the general exports are only accessible for organisers, or include "
-"more information when accessed with your organiser account. If you want to "
-"access the organiser version in automatic integrations, you'll have to "
-"provide your authentication token just like in the API, like this:"
-msgstr ""
-"一些普通的出口仅对组织者可用，或在使用组织者帐户访问时包含更多信息。如果您想"
-"在自动集成中访问组织者版本，则必须提供您的身份验证令牌，就像在API中一样，如下"
-"所示："
-
-#: pretalx/orga/phrases.py
-msgid ""
-"Your token needs \"action\" permissions to access the predefined schedule "
-"exports via the API."
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid ""
-"Build your own custom export here, by selecting all the data you need, and "
-"the export format. CSV exports can be opened with Excel and similar "
-"applications, while JSON exports are often used for integration with other "
-"tools."
-msgstr ""
-"在这里构建您自己的自定义导出，通过选择您所需的所有数据和导出格式。CSV导出可在"
-"Excel和类似应用程序中打开，而JSON导出通常用于与其他工具集成。"
-
-#: pretalx/orga/phrases.py
-msgid ""
-"pretalx provides a range of exports. If none of these match what you are "
-"looking for, you can also provide a custom plugin to export the data – "
-"please ask your administrator to install the plugin."
-msgstr ""
-"pretalx提供了各种导出选项。如果没有符合您需要的选项，您也可以提供一个自定义插"
-"件来导出数据 - 请向您的管理员请求安装该插件。"
-
-#: pretalx/orga/phrases.py
-msgid ""
-"If you are looking for exports of proposals, sessions or schedule data, "
-"please head here:"
-msgstr "如果您正在寻找提案、会议或日程表数据的导出，请前往这里："
+#, fuzzy
+#| msgid "Apply pending changes"
+msgid "Clear pending changes"
+msgstr "应用待定更改"
 
 #: pretalx/orga/phrases.py
 msgid "This field is currently active, it will be asked during submission."
@@ -5254,6 +5912,18 @@ msgstr "此字段目前处于未激活状态，将在提交过程中不会被询
 #| msgid "Sessions"
 msgid "Submissions"
 msgstr "会议"
+
+#: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/cfp.py pretalx/submission/models/access_code.py
+msgid "Access codes"
+msgstr "访问代码"
+
+#: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/cfp.py pretalx/orga/views/dashboard.py
+#: pretalx/submission/models/access_code.py
+#: pretalx/submission/models/question.py pretalx/submission/models/type.py
+msgid "Session types"
+msgstr "会话类型"
 
 #: pretalx/orga/tables/cfp.py
 msgctxt "number of redemptions"
@@ -5278,17 +5948,20 @@ msgstr "默认"
 msgid "Responses"
 msgstr ""
 
+#: pretalx/orga/tables/cfp.py pretalx/orga/tables/review.py
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/review/bulk.html
+#: pretalx/orga/templates/orga/review/dashboard.html
+#: pretalx/orga/templates/orga/submission/base.html
+#: pretalx/orga/templates/orga/submission/content.html
+#: pretalx/orga/templates/orga/submission/review.html pretalx/orga/views/cfp.py
+#: pretalx/submission/models/review.py
+msgid "Reviews"
+msgstr "评论"
+
 #: pretalx/orga/tables/feedback.py pretalx/submission/models/feedback.py
 msgid "Rating"
 msgstr "评分"
-
-#: pretalx/orga/tables/feedback.py pretalx/schedule/phrases.py
-msgid "There has been no feedback for this session yet."
-msgstr "这次会议还没有任何反馈。"
-
-#: pretalx/orga/tables/feedback.py
-msgid "Nothing to show here."
-msgstr "这里没有可显示的内容。"
 
 #: pretalx/orga/tables/mail.py
 #, fuzzy
@@ -5302,11 +5975,33 @@ msgstr "模板"
 msgid "Send emails"
 msgstr "发送邮件"
 
+#: pretalx/orga/tables/mail.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/mails/outbox_list.html
+msgid "Outbox"
+msgstr "发件箱"
+
+#: pretalx/orga/tables/mail.py
+#, fuzzy
+#| msgid "Sending emails"
+msgid "Sending failed"
+msgstr "发送邮件"
+
+#: pretalx/orga/tables/mail.py
+#, fuzzy
+#| msgid "Recipients"
+msgid "Recipient addresses"
+msgstr "收件人"
+
 #: pretalx/orga/tables/mail.py
 #, fuzzy
 #| msgid "Abstract"
 msgid "Retry"
 msgstr "摘要"
+
+#: pretalx/orga/tables/mail.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/mails/sent_list.html
+msgid "Sent emails"
+msgstr "发送邮件"
 
 #: pretalx/orga/tables/organiser.py
 #: pretalx/orga/templates/orga/organiser/team/update.html
@@ -5316,6 +6011,8 @@ msgstr "成员"
 
 #: pretalx/orga/tables/organiser.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/tables/columns/admin_user_events.html
 #: pretalx/orga/templates/orga/user.html
 msgid "All events"
 msgstr "所有事件"
@@ -5323,6 +6020,40 @@ msgstr "所有事件"
 #: pretalx/orga/tables/organiser.py
 msgid "Reviewer"
 msgstr "评论员"
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
+msgid "State"
+msgstr "状态"
+
+#: pretalx/orga/tables/review.py
+msgid "Proposal ID"
+msgstr "提议ID"
+
+#: pretalx/orga/tables/review.py
+msgid "Reviewer name"
+msgstr "审核者姓名"
+
+#: pretalx/orga/tables/review.py
+msgctxt "field: reviewer's email address"
+msgid "Reviewer email"
+msgstr "审核者电子邮件"
+
+#: pretalx/orga/tables/review.py
+#, python-brace-format
+msgid "Score in “{score_category}”"
+msgstr "在 “{score_category}” 方面的得分"
+
+#: pretalx/orga/tables/schedule.py pretalx/orga/views/schedule.py
+#, fuzzy
+#| msgid "New room"
+msgid "Hide room"
+msgstr "新房间"
+
+#: pretalx/orga/tables/schedule.py
+#: pretalx/orga/templates/orga/schedule/room/update.html
+#: pretalx/orga/views/schedule.py
+msgid "Make visible"
+msgstr ""
 
 #: pretalx/orga/tables/signup.py
 msgid "Position"
@@ -5332,11 +6063,17 @@ msgstr "位置"
 msgid "Signed up at"
 msgstr ""
 
-#: pretalx/orga/tables/speaker.py pretalx/orga/tables/submission.py
+#: pretalx/orga/tables/speaker.py pretalx/person/models/information.py
 #, fuzzy
-#| msgid "GUID"
-msgid "ID"
-msgstr "GUID"
+#| msgid "Speaker Information Notes"
+msgid "Speaker information notes"
+msgstr "演讲者信息说明"
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgid "Proposal not found"
+msgid "Proposal count"
+msgstr "提案未找到"
 
 #: pretalx/orga/tables/speaker.py
 msgid "Accepted proposal count"
@@ -5347,6 +6084,66 @@ msgstr "接受的提案数量"
 msgid "Arrived"
 msgstr "到达"
 
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgid "Content languages"
+msgid "Invite status"
+msgstr "内容语言"
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgid "Speaker name"
+msgid "Speaker type"
+msgstr "演讲者姓名"
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgctxt "action: preview the email before sending"
+#| msgid "Preview email"
+msgid "Can receive emails"
+msgstr "预览邮件"
+
+#: pretalx/orga/tables/speaker.py
+msgid "Picture"
+msgstr "图片"
+
+#: pretalx/orga/tables/speaker.py
+msgid "Proposal IDs"
+msgstr "提案 ID"
+
+#: pretalx/orga/tables/speaker.py
+msgid "Proposal titles"
+msgstr "提案标题"
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgid "Invitation"
+msgid "Invited"
+msgstr "邀请"
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy, python-brace-format
+#| msgid "Invitation"
+msgid "Invited {date}"
+msgstr "邀请"
+
+#: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
+msgid "Managed"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
+msgid "Self-managed"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgctxt "date as in calendar date"
+msgid "date"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "time"
+msgstr ""
+
 #: pretalx/orga/tables/submission.py
 #, fuzzy
 #| msgid "No speakers"
@@ -5355,6 +6152,7 @@ msgstr "没有演讲者"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
+#: pretalx/submission/interfaces/filters.py
 msgid "Pending invitations"
 msgstr "待处理的邀请"
 
@@ -5364,15 +6162,53 @@ msgstr "待处理的邀请"
 msgid "Pending state"
 msgstr "待定 {state}"
 
-#: pretalx/orga/tables/submission.py
+#: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
 msgid "Featured"
 msgstr "特色的"
 
-#: pretalx/orga/tables/submission.py
+#: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
 #, fuzzy
 #| msgid "Do not copy"
 msgid "Do not record"
 msgstr "不要复制"
+
+#: pretalx/orga/tables/submission.py
+#, fuzzy
+#| msgid "Number of reviews"
+msgid "Number of attendees"
+msgstr "审查数"
+
+#: pretalx/orga/tables/submission.py
+#, fuzzy
+#| msgid "Number of reviews"
+msgid "Number of resources"
+msgstr "审查数"
+
+#: pretalx/orga/tables/submission.py
+msgid "Image"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Speaker IDs"
+msgstr "发言人ID"
+
+#: pretalx/orga/tables/submission.py
+#, fuzzy
+#| msgctxt "field: speaker's email address"
+#| msgid "Speaker email"
+msgid "Speaker emails"
+msgstr "演讲者邮件"
+
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/submission/base.html
+msgid "Send email to speakers"
+msgstr "给发言者发送邮件"
+
+#: pretalx/orga/tables/submission.py
+#, fuzzy
+#| msgid "Review scoring"
+msgid "Review dashboard"
+msgstr "评审评分"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/submission/interfaces/forms/review.py
@@ -5386,6 +6222,49 @@ msgstr "平均"
 #: pretalx/orga/tables/submission.py
 msgid "Your score"
 msgstr "你的分数"
+
+#. Translators: Ideally a term that is as broad as possible, to refer to anybody who
+#. presents/owns a session. This word is also used to differentiate accepted „speakers“
+#. from not-yet-accepted „submitters“. Plural, used in headings.
+#: pretalx/orga/tables/submission.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/submission/speakers.html
+#: pretalx/orga/views/cfp.py pretalx/person/models/profile.py
+#: pretalx/schedule/phrases.py pretalx/submission/interfaces/exporters.py
+#: pretalx/submission/models/submission.py
+msgid "Speakers"
+msgstr "演讲者"
+
+#: pretalx/orga/tables/table_export.py
+#, fuzzy
+#| msgid "Configuration reference"
+msgid "Configuration"
+msgstr "配置参考"
+
+#: pretalx/orga/tables/table_export.py
+#, fuzzy
+#| msgid "Download ZIP"
+msgid "Download data"
+msgstr "下载ZIP"
+
+#: pretalx/orga/tables/table_export.py pretalx/orga/views/exports.py
+#, fuzzy
+#| msgid "New event"
+msgid "View data"
+msgstr "新活动"
+
+#: pretalx/orga/tables/table_export.py
+#, fuzzy, python-brace-format
+msgid "{count} columns"
+msgstr "新活动"
+
+#: pretalx/orga/tables/table_export.py
+#, fuzzy, python-brace-format
+msgid "{count} filters"
+msgstr "新活动"
+
+#: pretalx/orga/tables/table_export.py
+msgid "sorted"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
 #: pretalx/orga/templates/orga/base.html
@@ -5455,6 +6334,10 @@ msgid "Media files"
 msgstr "媒体文件"
 
 #: pretalx/orga/templates/orga/admin/admin.html
+msgid "Backend"
+msgstr "后端"
+
+#: pretalx/orga/templates/orga/admin/admin.html
 msgid "Host"
 msgstr "主机/主持人"
 
@@ -5505,10 +6388,6 @@ msgid "On errors, no emails will be sent."
 msgstr "关于错误，不会发送任何电子邮件。"
 
 #: pretalx/orga/templates/orga/admin/admin.html
-msgid "No redis server has been configured."
-msgstr "没有配置Redis服务器。"
-
-#: pretalx/orga/templates/orga/admin/admin.html
 msgid "Redis is used as cache backend:"
 msgstr "Redis用作缓存后端："
 
@@ -5519,10 +6398,6 @@ msgstr "没有配置芹菜工作者。"
 #: pretalx/orga/templates/orga/admin/admin.html
 msgid "Broker"
 msgstr "经纪人"
-
-#: pretalx/orga/templates/orga/admin/admin.html
-msgid "Backend"
-msgstr "后端"
 
 #: pretalx/orga/templates/orga/admin/admin.html
 msgid "Current queue length"
@@ -5579,10 +6454,6 @@ msgstr ""
 "执行更新检查。"
 
 #: pretalx/orga/templates/orga/admin/update.html
-msgid "Check for updates now"
-msgstr "立即检查更新"
-
-#: pretalx/orga/templates/orga/admin/update.html
 msgid "The last update check was not successful."
 msgstr "最后一次更新检查没有成功。"
 
@@ -5604,6 +6475,10 @@ msgid "Last updated: %(date)s"
 msgstr "最后更新时间: %(date)s"
 
 #: pretalx/orga/templates/orga/admin/update.html
+msgid "Check for updates now"
+msgstr "立即检查更新"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Component"
 msgstr "组件"
 
@@ -5616,8 +6491,60 @@ msgid "Latest version"
 msgstr "最新版本"
 
 #: pretalx/orga/templates/orga/admin/update.html
+msgid "Status"
+msgstr "状态"
+
+#: pretalx/orga/templates/orga/admin/update.html
+#, fuzzy
+#| msgid "pretalx update available"
+msgid "Update available"
+msgstr "pretalx 更新可用"
+
+#: pretalx/orga/templates/orga/admin/update.html
+#, fuzzy
+#| msgid "Copy to draft"
+msgid "Up to date"
+msgstr "复制到草稿"
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Update check settings"
 msgstr "更新检查设置"
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#, fuzzy
+#| msgid "Account"
+msgid "Account status"
+msgstr "账户"
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#, fuzzy
+#| msgid "Mark speaker as arrived"
+msgid "Mark as unverified"
+msgstr "标记发言人已经到达。"
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#, fuzzy
+#| msgid "Mark speaker as arrived"
+msgid "Mark as verified"
+msgstr "标记发言人已经到达。"
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#, fuzzy
+#| msgid "Sending emails"
+msgid "Pending email"
+msgstr "发送邮件"
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#, fuzzy
+#| msgid "Required"
+msgid "expired"
+msgstr "必填"
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#, fuzzy
+#| msgid "Admin information"
+msgid "awaiting confirmation"
+msgstr "管理员信息"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #, fuzzy
@@ -5657,16 +6584,36 @@ msgstr "提交提案"
 msgid "Search users by name or email address"
 msgstr "所指用户的电子邮件地址"
 
-#: pretalx/orga/templates/orga/auth/base.html
+#: pretalx/orga/templates/orga/auth/reauth.html
+#, fuzzy
+#| msgid "Welcome back!"
+msgid "Welcome back"
+msgstr "欢迎回来！"
+
+#: pretalx/orga/templates/orga/auth/reauth.html
+msgid ""
+"You have been away for a while. Please enter your password again to continue."
+msgstr ""
+
+#: pretalx/orga/templates/orga/auth/reauth.html
+msgid "Log in as someone else"
+msgstr ""
+
 #: pretalx/orga/templates/orga/base.html
-msgid "The pretalx logo"
-msgstr "Pretalx 的 logo"
+msgid "Toggle navigation"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 #, fuzzy
 #| msgid "New event"
 msgid "View event"
 msgstr "新活动"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Username"
+msgid "User menu"
+msgstr "用户名"
 
 #: pretalx/orga/templates/orga/base.html
 msgid "You’re using pretalx as a superuser. This is not recommended."
@@ -5689,12 +6636,6 @@ msgstr ""
 "子邮件地址，以通过电子邮件收到新的更新通知。此消息将在您点击后消失。"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Organiser area"
-msgid "Organiser account"
-msgstr "组织者区域"
-
-#: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/event_list.html
 msgid "Dashboard"
 msgstr "仪表盘"
@@ -5707,30 +6648,11 @@ msgstr "小部件"
 msgid "Editor"
 msgstr "编辑"
 
-#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-msgid "Access codes"
-msgstr "访问代码"
-
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/submission/stats.html
-msgid "Statistics"
-msgstr "统计"
-
-#: pretalx/orga/templates/orga/base.html
-msgctxt "noun: data export"
-msgid "Export"
-msgstr "导出"
-
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/review/assignment-import.html
 #: pretalx/orga/templates/orga/review/assignment.html
 msgid "Assign reviewers"
 msgstr "分配审稿人"
-
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/review/export.html
-msgid "Export reviews"
-msgstr "导出评论"
 
 #: pretalx/orga/templates/orga/base.html pretalx/schedule/models/room.py
 msgid "Speaker Information"
@@ -5742,26 +6664,32 @@ msgstr "演讲者信息"
 msgid "Unreleased schedule changes"
 msgstr "按需发布时间表"
 
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
+#, fuzzy
+#| msgid "Dataset"
+msgid "Data"
+msgstr "数据集"
+
 #: pretalx/orga/templates/orga/base.html
-msgid "Outbox"
-msgstr "发件箱"
+#: pretalx/orga/templates/orga/event/dashboard.html
+#: pretalx/orga/templates/orga/submission/stats.html
+msgid "Statistics"
+msgstr "统计"
+
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/exports/more.html pretalx/orga/views/exports.py
+#, fuzzy
+#| msgid "Other exports"
+msgid "Data exports"
+msgstr "其他导出"
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Compose emails"
 msgstr "撰写电子邮件"
 
 #: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/mails/sent_list.html
-msgid "Sent emails"
-msgstr "发送邮件"
-
-#: pretalx/orga/templates/orga/base.html
 msgid "Templates"
 msgstr "模板"
-
-#: pretalx/orga/templates/orga/base.html
-msgid "Organisers"
-msgstr "组织者"
 
 #: pretalx/orga/templates/orga/base.html
 #, fuzzy
@@ -5769,9 +6697,109 @@ msgstr "组织者"
 msgid "Administration"
 msgstr "管理员信息"
 
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/admin.py
+#: pretalx/person/models/user.py
+#, fuzzy
+#| msgid "User"
+msgid "Users"
+msgstr "用户"
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Collapse"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Keep open"
+msgstr ""
+
 #: pretalx/orga/templates/orga/base.html
 msgid "running in development mode"
 msgstr "运行在开发模式下"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Account deletion"
+msgid "Confirm action"
+msgstr "账户删除"
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Something went wrong. Please close this dialog and try again."
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Search and quick actions"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Search events, sessions, speakers…"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Anonymisation"
+msgid "Quick actions"
+msgstr "匿名化"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Show featured sessions"
+msgid "Go to sessions"
+msgstr "显示特别会期。"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+msgid "Go to reviews"
+msgstr "去 API"
+
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/submission/list.html
+msgid "Add new session or proposal"
+msgstr "添加新会议或提案"
+
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/speaker/create.html
+#: pretalx/orga/templates/orga/speaker/list.html
+#, fuzzy
+msgid "Add new speaker"
+msgstr "添加演讲者"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Gather your team"
+msgid "Manage teams"
+msgstr "组织您的团队"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Organiser"
+msgctxt "command palette scope hint"
+msgid "organiser"
+msgstr "组织者"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Skip for now"
+msgid "Jump to"
+msgstr "现在跳过"
+
+#: pretalx/orga/templates/orga/base.html
+msgctxt "command palette footer hint"
+msgid "navigate"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "CfP open"
+msgctxt "command palette footer hint"
+msgid "open"
+msgstr "征稿开放"
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Close"
+msgctxt "command palette footer hint"
+msgid "close"
+msgstr "关闭"
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/orga/templates/orga/cfp/text.html
@@ -5824,19 +6852,10 @@ msgid "Edit Step"
 msgstr "编辑模板"
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-msgid "Drag to reorder"
-msgstr ""
-
-#: pretalx/orga/templates/orga/cfp/editor.html
 #, fuzzy
 #| msgid "current schedule"
 msgid "Currently hidden"
 msgstr "当前日程"
-
-#: pretalx/orga/templates/orga/cfp/editor.html
-msgid "Session (30 minutes)"
-msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 #, fuzzy
@@ -5866,7 +6885,9 @@ msgstr "可用时间"
 msgid "Fields not shown to submitters. Click to add."
 msgstr ""
 
-#: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/cfp.py
+#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+#: pretalx/orga/templates/orga/settings/review.html pretalx/orga/views/cfp.py
 #, fuzzy
 #| msgid "New custom template"
 msgid "New custom field"
@@ -5946,8 +6967,40 @@ msgid "Answer option"
 msgstr "\"回答问题 “{q}”\" (Huídá wèntí “{q}”)"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
+#, fuzzy
+#| msgid "Remove filter"
+msgid "Move item"
+msgstr "移除过滤器"
+
+#: pretalx/orga/templates/orga/cfp/question/_form.html
 msgid "Add a new option"
 msgstr "添加一个新选项"
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+#, fuzzy
+#| msgid "per proposal"
+msgid "Once per proposal"
+msgstr "根据提议"
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+msgid ""
+"One answer per proposal, no matter how many speakers it has. Use this for "
+"information about the session and its content, like required equipment, "
+"content warnings, or intended audience."
+msgstr ""
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+#, fuzzy
+#| msgid "per speaker"
+msgid "Once per speaker"
+msgstr "每个演讲者"
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+msgid ""
+"Each speaker answers separately. They only have to provide their answer "
+"once, even if they are part of several proposals. Use this for information "
+"about the person, like social media profiles or dietary requirements."
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
 #: pretalx/orga/templates/orga/cfp/question/update.html
@@ -5976,9 +7029,8 @@ msgstr "目前还没有人填写这个字段。"
 #: pretalx/orga/templates/orga/cfp/question/detail.html
 #, python-format
 msgid ""
-"This field has <strong>%(count)s</strong> responses, "
-"<strong>%(missing)s</strong> <a "
-"href=\"%(base_search_url)s__unanswered__\">are still missing</a>."
+"This field has <strong>%(count)s</strong> responses, <strong>%(missing)s</"
+"strong> <a href=\"%(base_search_url)s__unanswered__\">are still missing</a>."
 msgstr ""
 "该字段已有<strong>%(count)s</strong>个回答，<strong>%(missing)s</strong>个<a "
 "href=\"%(base_search_url)s__unanswered__\">仍然缺失</a>。"
@@ -6029,20 +7081,6 @@ msgid ""
 msgstr ""
 "在这里，您可以限制谁可以收到提醒邮件。在邮件发送出去之前，您将有机会审核这些"
 "邮件。"
-
-#: pretalx/orga/templates/orga/cfp/question/update.html
-#, fuzzy
-#| msgid ""
-#| "This question has already been answered by some speakers – please "
-#| "consider carefully if modifying it would render those answers obsolete. "
-#| "You could also deactivate this question and start a new one instead."
-msgid ""
-"This custom field already has responses from some speakers – please consider "
-"carefully if modifying it would render those answers obsolete. You could "
-"also deactivate this field and create a new one instead."
-msgstr ""
-"这个问题已经被部分演讲者回答了 - 请仔细考虑，如果修改它是否会使这些答案过时。"
-"您也可以停用这个问题，改为开始一个新的问题。"
 
 #: pretalx/orga/templates/orga/cfp/submissiontype/list.html
 msgid ""
@@ -6129,23 +7167,65 @@ msgstr ""
 "后就可以开始了！"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
+#, python-format
+msgid "Day %(number)s of %(total)s"
+msgstr "第 %(number)s 天，共 %(total)s 天"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid "Live"
+msgstr "现场直播"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+#: pretalx/orga/templates/orga/event_list.html
+msgid "Not public"
+msgstr "不公开"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+#, python-format
+msgid "Take %(event)s offline?"
+msgstr "将 %(event)s 下线？"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+#, fuzzy, python-format
+#| msgid "Take %(event)s offline?"
+msgid "Make %(event)s public?"
+msgstr "将 %(event)s 下线？"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid ""
+"Your event will no longer be publicly visible: the schedule, session and "
+"speaker pages will only be accessible to you and your team."
+msgstr ""
+"您的活动将不再公开可见：只有您和您的团队可以访问日程表、会议和演讲者页面。"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid ""
+"Your event pages, including the CfP and any released schedule, will become "
+"publicly visible."
+msgstr "您的活动页面（包括 CfP 和任何已发布的日程表）将公开可见。"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid "Go offline"
+msgstr "下线"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgctxt "event visibility: make publicly accessible"
+msgid "Go live"
+msgstr "上线"
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid "Needs attention"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Your event is <strong>not public</strong> yet"
 msgstr "你的活动尚<strong>未公开</strong>"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-msgctxt "event visibility: publicly accessible"
-msgid "live"
-msgstr "已发布"
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-msgid "Click here to change"
-msgstr "点击此处更改"
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-#: pretalx/orga/templates/orga/submission/base.html
-msgid "History"
-msgstr "历史"
+#, fuzzy
+#| msgid "Activate phase"
+msgid "Activity"
+msgstr "激活阶段"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Full history"
@@ -6163,18 +7243,6 @@ msgstr "历史"
 
 #: pretalx/orga/templates/orga/event/history_detail_content.html
 #, fuzzy
-#| msgid "German"
-msgid "Permalink"
-msgstr "德国"
-
-#: pretalx/orga/templates/orga/event/history_detail_content.html
-#, fuzzy
-#| msgid "Public changelog"
-msgid "Changes"
-msgstr "公共变更日志"
-
-#: pretalx/orga/templates/orga/event/history_detail_content.html
-#, fuzzy
 #| msgid "New type"
 msgid "Field"
 msgstr "新型"
@@ -6187,42 +7255,14 @@ msgstr ""
 msgid "After"
 msgstr ""
 
-#: pretalx/orga/templates/orga/event/live.html
-#, python-format
-msgid "Take %(event)s offline?"
-msgstr "将 %(event)s 下线？"
-
-#: pretalx/orga/templates/orga/event/live.html pretalx/orga/views/event.py
-msgctxt "event visibility: make publicly accessible"
-msgid "Go live"
-msgstr "上线"
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid ""
-"Your event will no longer be publicly visible: the schedule, session and "
-"speaker pages will only be accessible to you and your team."
-msgstr ""
-"您的活动将不再公开可见：只有您和您的团队可以访问日程表、会议和演讲者页面。"
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid ""
-"Your event pages, including the CfP and any released schedule, will become "
-"publicly visible."
-msgstr "您的活动页面（包括 CfP 和任何已发布的日程表）将公开可见。"
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid "Your event may not be ready for release yet!"
-msgstr "你的活动可能还没有准备好发布！"
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid "Fix me"
-msgstr "修复"
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid "There may be easy ways to improve your event before its release!"
-msgstr "在发布之前，可能有简单的方法可以改进您的活动！"
+#: pretalx/orga/templates/orga/event/history_detail_content.html
+#, fuzzy
+#| msgid "German"
+msgid "Permalink"
+msgstr "德国"
 
 #: pretalx/orga/templates/orga/event/wizard/base.html
+#: pretalx/orga/templates/orga/event_list.html
 msgid "New event"
 msgstr "新活动"
 
@@ -6245,12 +7285,17 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/event_list.html
-msgid "Your upcoming events"
-msgstr "你即将到来的事件"
+msgid "Date"
+msgstr "日期"
 
 #: pretalx/orga/templates/orga/event_list.html
-msgid "Create a new event"
-msgstr "创建新活动"
+msgctxt "event visibility: publicly accessible"
+msgid "live"
+msgstr "已发布"
+
+#: pretalx/orga/templates/orga/event_list.html
+msgid "Your upcoming events"
+msgstr "你即将到来的事件"
 
 #: pretalx/orga/templates/orga/event_list.html
 msgid "Your most recent events"
@@ -6258,9 +7303,50 @@ msgstr "你最近的活动"
 
 #: pretalx/orga/templates/orga/event_list.html
 msgid ""
+"You do not have access to any events yet. If you are helping to organise an "
+"event, ask the organisers to add you to their team."
+msgstr ""
+
+#: pretalx/orga/templates/orga/event_list.html
+msgid ""
 "You are currently in the organiser area of pretalx. To view your submitted "
 "proposals, please go directly to the event page:"
 msgstr ""
+
+#: pretalx/orga/templates/orga/exports/_tabs.html
+#, fuzzy
+#| msgid "Speaker exports"
+msgid "Saved exports"
+msgstr "演讲者导出"
+
+#: pretalx/orga/templates/orga/exports/_tabs.html
+msgid "Other exports"
+msgstr "其他导出"
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid "Schedule feeds"
+msgstr "日程表订阅源"
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid "Feeds become available with the first released schedule version."
+msgstr "订阅源将在首个日程表版本发布后可用。"
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid "Static HTML"
+msgstr "静态HTML"
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid ""
+"A self-contained copy of the schedule pages, for hosting on any web server. "
+"Download builds the archive when none exists; regenerate it after schedule "
+"changes."
+msgstr ""
+"日程页面的独立副本，可托管在任何 Web 服务器上。如果尚无存档，下载时会自动生"
+"成；日程变更后请重新生成。"
+
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
+msgid "Export settings"
+msgstr "导出设置"
 
 #: pretalx/orga/templates/orga/includes/async_download.html
 #, fuzzy
@@ -6288,22 +7374,6 @@ msgstr "第%(current)s步 / 共%(total)s步"
 msgid "Go back"
 msgstr "回去"
 
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-#: pretalx/orga/templates/orga/speaker/form.html
-#: pretalx/orga/views/dashboard.py
-msgid "proposal"
-msgid_plural "proposals"
-msgstr[0] ""
-msgstr[1] ""
-
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-msgid "No proposals yet"
-msgstr "目前还没有提议。"
-
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-msgid "Not public"
-msgstr "不公开"
-
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
 msgctxt "email template: acceptance notification"
 msgid "Accept email"
@@ -6318,11 +7388,6 @@ msgstr "拒绝邮件"
 msgctxt "email template: schedule change notification"
 msgid "Schedule update"
 msgstr "日程更新"
-
-#: pretalx/orga/templates/orga/includes/mail_template_role.html
-msgctxt "email template: custom/user-created"
-msgid "Custom email"
-msgstr "定制邮件"
 
 #: pretalx/orga/templates/orga/includes/mark_speakers_arrived.html
 msgid "Mark speaker as not arrived"
@@ -6342,23 +7407,55 @@ msgstr "版本 %(v)s 作者 <em>%(a)s</em>"
 msgid "Version %(v)s"
 msgstr "版本 %(v)s"
 
-#: pretalx/orga/templates/orga/includes/review_filter_form.html
-msgid "Number of reviews"
-msgstr "审查数"
+#: pretalx/orga/templates/orga/includes/speaker_name.html
+#, fuzzy
+#| msgid "Your Account"
+msgid "No account"
+msgstr "你的帐户"
 
-#: pretalx/orga/templates/orga/includes/submission_filter_form.html
-#: pretalx/orga/templates/orga/speaker/list.html
-#, fuzzy, python-format
-#| msgid "List filtered by answers to question “%(question)s”."
-msgid "List filtered by responses to custom field “%(question)s”."
-msgstr "根据问题 “%(question)s” 的答案过滤的列表。"
+#: pretalx/orga/templates/orga/includes/speaker_name.html
+msgid "This speaker has no contact email address and cannot receive emails."
+msgstr ""
 
-#: pretalx/orga/templates/orga/includes/submission_filter_form.html
-#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#: pretalx/orga/templates/orga/speaker/list.html
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+msgid ""
+"This speaker is managed by the organisers. They have no account and cannot "
+"log in to see or edit their proposals and profile."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
 #, python-format
-msgid "Remove filter: %(value)s"
-msgstr "移除过滤器: %(value)s"
+msgid "They can receive emails at %(email)s."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+msgid "They cannot receive emails, as they have no contact email address."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+#, fuzzy, python-format
+#| msgid "An invitation to the event orga was sent."
+msgid ""
+"An invitation to claim this profile is pending: it was sent on %(date)s."
+msgstr "一份邀请函已经发送至orga的活动。"
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+#, fuzzy
+#| msgid "Resend invitation"
+msgid "Re-send account invitation"
+msgstr "重新发送邀请。"
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+#, fuzzy
+#| msgid "I need a new account"
+msgid "Invite to create account"
+msgstr "我需要一个新的账户。"
+
+#: pretalx/orga/templates/orga/includes/submit_row.html
+#, fuzzy
+#| msgid "Schedule changes"
+msgid "Unsaved changes"
+msgstr "日程变更"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -6411,14 +7508,10 @@ msgid "Email editor"
 msgstr "邮件编辑器"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/question.py
 msgid "Recipients"
 msgstr "收件人"
-
-#: pretalx/orga/templates/orga/mails/_mail_editor.html
-#: pretalx/orga/templates/orga/submission/base.html
-msgid "Content"
-msgstr "内容"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
 #, fuzzy
@@ -6427,20 +7520,9 @@ msgid "Advanced settings"
 msgstr "审核设置"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
-#: pretalx/orga/templates/orga/mails/mailtemplate/_form.html
-#, fuzzy
-#| msgid "Available placeholders:"
-msgid "Placeholders"
-msgstr "可用的占位符："
-
-#: pretalx/orga/templates/orga/mails/_mail_editor.html
-msgid "Email preview"
-msgstr "电子邮件预览"
-
-#: pretalx/orga/templates/orga/mails/_mail_editor.html
-#, python-format
-msgid "Roughly %(count)s emails will be generated."
-msgstr "大约会生成 %(count)s 封电子邮件。"
+#: pretalx/orga/templates/orga/submission/base.html
+msgid "Content"
+msgstr "内容"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
 msgid ""
@@ -6459,6 +7541,15 @@ msgstr ""
 "案尚未确定房间，则只会为已安排房间的提案创建电子邮件。"
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
+msgid "Email preview"
+msgstr "电子邮件预览"
+
+#: pretalx/orga/templates/orga/mails/_mail_editor.html
+#, python-format
+msgid "Roughly %(count)s emails will be generated."
+msgstr "大约会生成 %(count)s 封电子邮件。"
+
+#: pretalx/orga/templates/orga/mails/_mail_editor.html
 #, fuzzy, python-format
 #| msgid "Do you really want to send {count} emails?"
 msgid "You are about to immediately send %(count)s email."
@@ -6472,11 +7563,21 @@ msgid ""
 "to send them."
 msgstr ""
 
+#: pretalx/orga/templates/orga/mails/_placeholder_column.html
+#, fuzzy
+#| msgid "Available placeholders:"
+msgid "Placeholders"
+msgstr "可用的占位符："
+
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
 #, fuzzy
 #| msgid "pretalx update available"
 msgid "Unavailable"
 msgstr "pretalx 更新可用"
+
+#: pretalx/orga/templates/orga/mails/_placeholder_group.html
+msgid "Toggle explanation"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
 msgid "e.g."
@@ -6514,21 +7615,69 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+#, fuzzy
+#| msgid "Filters"
+msgctxt "email recipients"
+msgid "Filters"
+msgstr "过滤器"
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #, fuzzy, python-format
-#| msgid "List filtered by answers to question “%(question)s”."
-msgid "Recipients filtered by responses to the custom field “%(question)s”."
-msgstr "根据问题 “%(question)s” 的答案过滤的列表。"
+#| msgid "Favourite this session"
+msgid "%(count)s matching session"
+msgid_plural "%(count)s matching sessions"
+msgstr[0] "收藏本次会期"
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #, python-format
-msgid "Recipients filtered by search “%(search)s”."
-msgstr ""
+msgid "%(matching_sessions)s, with %(count)s speaker between them."
+msgid_plural "%(matching_sessions)s, with %(count)s speakers between them."
+msgstr[0] ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 msgid ""
 "Submission-level placeholders (like &#123;proposal_title}) are not available "
 "when emailing speakers directly. Select proposals or a proposal filter if "
 "you need them."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"Your email contains links that only work with a pretalx account, but some of "
+"the selected speakers have no account and cannot use them."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+#: pretalx/orga/templates/orga/schedule/release.html
+#, fuzzy
+#| msgid "Unknown template key!"
+msgid "Account-only placeholders:"
+msgstr "未知的模板键！"
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+#: pretalx/orga/templates/orga/schedule/release.html
+#, fuzzy
+#| msgid "All rejected speakers"
+msgid "Affected speakers:"
+msgstr "所有遭到拒绝的演讲者"
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"Consider sending this email with “Exclude speakers without accounts”, and "
+"then a separate email without these links to the remaining speakers with "
+"“Only speakers without accounts”."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"Your email uses proposal-specific placeholders, which are not available for "
+"directly selected speakers. No email will be created for:"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"The following speakers have no email address, so they cannot receive this "
+"email:"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/mailtemplate/list.html
@@ -6560,10 +7709,17 @@ msgid "This email failed to send:"
 msgstr "这封邮件已经被发送了。"
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
+#, fuzzy
+#| msgid "No speakers"
+msgid "To speakers"
+msgstr "没有演讲者"
+
+#: pretalx/orga/templates/orga/mails/outbox_form.html
 msgid "Copy to draft"
 msgstr "复制到草稿"
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
+#: pretalx/orga/templates/orga/mails/sidebar_count_fragment.html
 #, fuzzy, python-format
 #| msgid "{count} emails have been sent."
 msgid "%(count)s email failed to send."
@@ -6579,12 +7735,6 @@ msgid "Retry all failed"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
-msgid "pending email"
-msgid_plural "pending emails"
-msgstr[0] ""
-msgstr[1] ""
-
-#: pretalx/orga/templates/orga/mails/outbox_list.html
 msgid "Send all on this page"
 msgstr "将此页面上的所有内容发送"
 
@@ -6595,10 +7745,6 @@ msgstr "发送全部"
 #: pretalx/orga/templates/orga/mails/outbox_list.html
 msgid "Discard all"
 msgstr "舍弃全部"
-
-#: pretalx/orga/templates/orga/mails/outbox_list.html
-msgid "The current filters will be used when sending/discarding emails."
-msgstr ""
 
 #: pretalx/orga/templates/orga/mails/send_draft_reminders.html
 msgid "Send reminder to unsubmitted proposal drafts"
@@ -6612,24 +7758,20 @@ msgstr ""
 "这些邮件将立即发送！它们不会被保存到发件箱或先进行日志记录，以保护草稿作者的"
 "隐私。"
 
+#: pretalx/orga/templates/orga/mails/sidebar_count_fragment.html
+msgid "pending email"
+msgid_plural "pending emails"
+msgstr[0] ""
+msgstr[1] ""
+
 #: pretalx/orga/templates/orga/organiser/list.html
 #, fuzzy
-#| msgid "Team"
-msgctxt "number of teams"
-msgid "Team"
-msgid_plural "Teams"
-msgstr[0] "团队"
-msgstr[1] "团队"
+msgid "New organiser"
+msgstr "组织者"
 
 #: pretalx/orga/templates/orga/organiser/list.html
 msgid "There are no organisers you can edit."
 msgstr "没有你可以编辑的组织者。"
-
-#: pretalx/orga/templates/orga/organiser/speaker_list.html
-#: pretalx/orga/views/dashboard.py
-msgid "speaker"
-msgid_plural "speakers"
-msgstr[0] "演讲者"
 
 #: pretalx/orga/templates/orga/organiser/team/update.html
 msgid "Remove team member"
@@ -6796,9 +7938,6 @@ msgid "Apply"
 msgstr ""
 
 #: pretalx/orga/templates/orga/review/bulk_tag.html
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
 msgid "Select all"
 msgstr "选择全部"
 
@@ -6814,6 +7953,11 @@ msgstr ""
 #: pretalx/orga/templates/orga/review/bulk_tag.html
 msgid "No proposals found matching your filters."
 msgstr ""
+
+#: pretalx/orga/templates/orga/review/dashboard.html
+#: pretalx/orga/views/review.py
+msgid "Regenerate decision emails"
+msgstr "重新生成决定邮件"
 
 #: pretalx/orga/templates/orga/review/dashboard.html
 #, python-format
@@ -6842,61 +7986,6 @@ msgstr "审查目前已关闭。"
 #| msgid "You do not have permission to perform this action."
 msgid "You don’t have reviewer permissions for this event."
 msgstr "你没有执行此操作的权限。"
-
-#: pretalx/orga/templates/orga/review/dashboard.html
-#: pretalx/orga/views/review.py
-msgid "Regenerate decision emails"
-msgstr "重新生成决定邮件"
-
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Dataset"
-msgstr "数据集"
-
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Data fields"
-msgstr "数据字段"
-
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Export settings"
-msgstr "导出设置"
-
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/schedule/export_waiting.html
-msgid "Export schedule data"
-msgstr "导出日程数据"
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid "Speaker exports"
-msgstr "演讲者导出"
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid "Feeds become available with the first released schedule version."
-msgstr "订阅源将在首个日程表版本发布后可用。"
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid "Static HTML"
-msgstr "静态HTML"
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid ""
-"A self-contained copy of the schedule pages, for hosting on any web server. "
-"Download builds the archive when none exists; regenerate it after schedule "
-"changes."
-msgstr ""
-"日程页面的独立副本，可托管在任何 Web 服务器上。如果尚无存档，下载时会自动生"
-"成；日程变更后请重新生成。"
-
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
-#: pretalx/orga/views/speaker.py
-msgid "API"
-msgstr "API"
 
 #: pretalx/orga/templates/orga/schedule/index.html
 msgid "New release"
@@ -6978,6 +8067,21 @@ msgid ""
 "This schedule release would result in <strong>no notification emails</"
 "strong> for speakers."
 msgstr "这个时间表发布将不会为演讲者产生任何通知邮件。"
+
+#: pretalx/orga/templates/orga/schedule/release.html
+#, python-format
+msgid ""
+"One speaker has no email address and <strong>cannot be notified</strong>:"
+msgid_plural ""
+"%(count)s speakers have no email address and <strong>cannot be notified</"
+"strong>:"
+msgstr[0] ""
+
+#: pretalx/orga/templates/orga/schedule/release.html
+msgid ""
+"The notification email uses links that only work with a pretalx account. "
+"This link will be <strong>omitted</strong> for speakers without an account."
+msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
 #, python-format
@@ -7092,9 +8196,17 @@ msgstr "这就是新时间表版本将出现在公共变更日志和RSS订阅中
 msgid "You can include a comment here."
 msgstr "你可以在这里更改你的登录数据。"
 
+#: pretalx/orga/templates/orga/schedule/room/update.html
+#, fuzzy
+#| msgid "You are currently viewing an older schedule version."
+msgid "This room is currently hidden. You cannot schedule sessions in it."
+msgstr "您当前正在查看一个较早的日程版本。"
+
 #. Translators: Ideally a neutral term that will work for workshop, talks and special
 #. formats. Plural, used in headings.
-#: pretalx/orga/templates/orga/settings/form.html pretalx/schedule/phrases.py
+#: pretalx/orga/templates/orga/settings/form.html pretalx/orga/views/cfp.py
+#: pretalx/orga/views/speaker.py pretalx/person/interfaces/filters.py
+#: pretalx/schedule/phrases.py
 msgid "Sessions"
 msgstr "会议"
 
@@ -7285,22 +8397,14 @@ msgid ""
 "format:"
 msgstr "如果您选择网格格式，这大致就是您的小部件的外观："
 
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Export speaker data"
-msgstr "导出演讲者数据"
-
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Schedule feeds"
-msgstr "日程表订阅源"
-
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid ""
-"You can either create exactly the export you need in the “Custom” tab, or "
-"use these pre-built exports:"
-msgstr "您可以在“自定义”选项卡中创建所需的导出，或使用这些预先构建的导出："
+#: pretalx/orga/templates/orga/speaker/form.html
+#: pretalx/orga/views/dashboard.py
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/templates/orga/speaker/form.html
-#: pretalx/orga/templates/orga/tables/columns/review_state.html
 msgctxt "proposal status: pending state change"
 msgid "pending"
 msgstr "等待中"
@@ -7316,11 +8420,24 @@ msgid_plural "Speaker Information Notes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pretalx/orga/templates/orga/speaker/list.html
-#: pretalx/orga/views/dashboard.py
-msgid "submitter"
-msgid_plural "submitters"
-msgstr[0] "提交者"
+#: pretalx/orga/templates/orga/speaker/invite.html
+#, python-format
+msgid ""
+"This will send %(name)s (%(email)s) an invitation to claim their speaker "
+"profile with their own account."
+msgstr ""
+
+#: pretalx/orga/templates/orga/speaker/invite.html
+msgid ""
+"An earlier invitation is still pending: sending this one will replace it, "
+"and the previously sent link will stop working."
+msgstr ""
+
+#: pretalx/orga/templates/orga/speaker/invite.html
+msgid ""
+"This speaker has no contact email address, so no invitation can be sent. "
+"Please add a contact email address first."
+msgstr ""
 
 #: pretalx/orga/templates/orga/submission/anonymise.html
 #: pretalx/orga/templates/orga/submission/base.html
@@ -7349,26 +8466,6 @@ msgstr ""
 msgid "Replace selection with █"
 msgstr "用 █ 替换所选内容"
 
-#: pretalx/orga/templates/orga/submission/apply_pending.html
-#, python-format
-msgid "Apply %(count)s pending changes?"
-msgstr "应用 %(count)s 个待定的更改吗？"
-
-#: pretalx/orga/templates/orga/submission/apply_pending.html
-#, python-format
-msgid ""
-"Please confirm that you really want to change the state of these %(count)s "
-"proposals."
-msgstr "请确认您是否真的想要改变这些 %(count)s 个提案的状态。"
-
-#: pretalx/orga/templates/orga/submission/apply_pending.html
-msgid "There are no pending changes to apply right now."
-msgstr "当前没有待处理的更改。"
-
-#: pretalx/orga/templates/orga/submission/base.html
-msgid "Send email to speakers"
-msgstr "给发言者发送邮件"
-
 #: pretalx/orga/templates/orga/submission/base.html
 msgid "Public link"
 msgstr "公共链接"
@@ -7382,6 +8479,13 @@ msgstr "不公开"
 #: pretalx/orga/templates/orga/submission/base.html
 msgid "Secret public link"
 msgstr "秘密公共链接"
+
+#: pretalx/orga/templates/orga/submission/base.html
+#: pretalx/submission/models/comment.py
+#, fuzzy
+#| msgid "Comma"
+msgid "Comments"
+msgstr "逗号"
 
 #: pretalx/orga/templates/orga/submission/comments.html
 msgid "No comments yet."
@@ -7402,16 +8506,6 @@ msgstr "这个提案是使用访问代码创建的："
 #| msgid "Proposals"
 msgid "Proposal"
 msgstr "提案"
-
-#: pretalx/orga/templates/orga/submission/list.html
-#: pretalx/orga/views/dashboard.py
-msgid "session"
-msgid_plural "sessions"
-msgstr[0] "会期"
-
-#: pretalx/orga/templates/orga/submission/list.html
-msgid "Add new session or proposal"
-msgstr "添加新会议或提案"
 
 #: pretalx/orga/templates/orga/submission/review.html
 msgid "You’re not allowed to review or see reviews for your own proposals."
@@ -7494,6 +8588,12 @@ msgid "Change order"
 msgstr "公共变更日志"
 
 #: pretalx/orga/templates/orga/submission/speakers.html
+#: pretalx/orga/views/submission.py
+msgctxt "button"
+msgid "Remove"
+msgstr "移除"
+
+#: pretalx/orga/templates/orga/submission/speakers.html
 #, fuzzy
 #| msgid "Invitation"
 msgid "Invited on"
@@ -7504,11 +8604,6 @@ msgstr "邀请"
 msgid "Add speaker"
 msgstr "添加演讲者"
 
-#: pretalx/orga/templates/orga/submission/state_change.html
-msgid ""
-"Please confirm that you really want to change the state of this proposal."
-msgstr "请确认您确实想要更改此提案的状态。"
-
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposal Statistics"
 msgstr "提案统计"
@@ -7516,10 +8611,6 @@ msgstr "提案统计"
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposals by submission date"
 msgstr "按提交日期的提案"
-
-#: pretalx/orga/templates/orga/submission/stats.html
-msgid "Sessions by submission date"
-msgstr "提交日期排序的会话"
 
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Total proposals"
@@ -7549,7 +8640,7 @@ msgstr "提案状态"
 msgid "Sessions by state"
 msgstr "按州分类的会议记录"
 
-#: pretalx/orga/templates/orga/tables/columns/queued_mail_template_info.html
+#: pretalx/orga/templates/orga/tables/columns/queued_mail_template_role.html
 msgid "Contains an attachment"
 msgstr "包含附件"
 
@@ -7598,7 +8689,6 @@ msgid "Show this proposal in the list of featured sessions."
 msgstr "将此提案显示在特色会话列表中。"
 
 #: pretalx/orga/templates/orga/tables/columns/submission_type_name.html
-#: pretalx/orga/templates/orga/tables/columns/track_name.html
 #: pretalx/submission/models/track.py pretalx/submission/models/type.py
 msgid "Requires access code"
 msgstr "需要访问代码"
@@ -7720,11 +8810,6 @@ msgstr "创建新活动"
 msgid "No icon"
 msgstr ""
 
-#: pretalx/orga/templates/orga/widgets/multi_languages_widget.html
-#, python-format
-msgid "%(percentage)s %% translated"
-msgstr "%(percentage)s %% 翻译完成"
-
 #: pretalx/orga/views/admin.py
 msgid ""
 "No administrator email addresses are configured. Please set the 'email' "
@@ -7752,12 +8837,6 @@ msgstr ""
 #, python-brace-format
 msgid "Failed to send test email: {error}"
 msgstr ""
-
-#: pretalx/orga/views/admin.py
-#, fuzzy
-#| msgid "Anonymisation"
-msgid "Last actions"
-msgstr "匿名化"
 
 #: pretalx/orga/views/admin.py
 #, fuzzy
@@ -7863,10 +8942,6 @@ msgid "no public tags exist"
 msgstr "不公开"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Go to CfP"
-msgstr "前往CfP"
-
-#: pretalx/orga/views/dashboard.py
 msgid "until the CfP ends"
 msgstr "直到CfP结束"
 
@@ -7881,15 +8956,69 @@ msgid "Send reminder"
 msgstr "发送提醒"
 
 #: pretalx/orga/views/dashboard.py
+#, fuzzy
+#| msgid "reviews"
+msgid "review"
+msgid_plural "reviews"
+msgstr[0] "评论"
+
+#: pretalx/orga/views/dashboard.py
 msgid "active reviewer"
 msgid_plural "active reviewers"
 msgstr[0] "活跃的审查者"
+
+#: pretalx/orga/views/dashboard.py
+msgid ""
+"Your CfP is open, but every track requires an access code, so nobody can "
+"submit a proposal without one."
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
+msgid ""
+"Your CfP is open, but nobody can submit a proposal without an access code."
+msgstr ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "proposal is waiting for your review"
 msgid_plural "proposals are waiting for your review"
 msgstr[0] ""
 msgstr[1] ""
+
+#: pretalx/orga/views/dashboard.py
+#, fuzzy
+#| msgid "Review"
+msgid "Review now"
+msgstr "审查"
+
+#: pretalx/orga/views/dashboard.py
+#, fuzzy
+#| msgid "Apply pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "应用待定更改"
+msgstr[1] "应用待定更改"
+
+#: pretalx/orga/views/dashboard.py
+#, fuzzy
+#| msgid "Schedule changes"
+msgid "See changes"
+msgstr "日程变更"
+
+#: pretalx/orga/views/dashboard.py
+#, fuzzy
+#| msgid "A session type was modified."
+msgid "session is still unconfirmed"
+msgid_plural "sessions are still unconfirmed"
+msgstr[0] "一个会期类型被修改了。"
+
+#: pretalx/orga/views/dashboard.py
+msgid "Show"
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "email is waiting in the outbox"
+msgid_plural "emails are waiting in the outbox"
+msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7904,25 +9033,27 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: pretalx/orga/views/dashboard.py
-#, python-format
-msgid "Day %(number)s of %(total)s"
-msgstr "第 %(number)s 天，共 %(total)s 天"
-
-#: pretalx/orga/views/dashboard.py
-msgid "current schedule"
-msgstr "当前日程"
+msgid "session"
+msgid_plural "sessions"
+msgstr[0] "会期"
 
 #: pretalx/orga/views/dashboard.py
 msgid "unconfirmed"
 msgstr "未确认"
 
+#: pretalx/orga/views/dashboard.py pretalx/submission/enums.py
+msgid "rejected"
+msgstr "拒绝"
+
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Apply pending changes"
-msgid "submission has pending changes"
-msgid_plural "submissions have pending changes"
-msgstr[0] "应用待定更改"
-msgstr[1] "应用待定更改"
+msgid "speaker"
+msgid_plural "speakers"
+msgstr[0] "演讲者"
+
+#: pretalx/orga/views/dashboard.py
+msgid "submitter"
+msgid_plural "submitters"
+msgstr[0] "提交者"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -7962,30 +9093,6 @@ msgid "Delete event"
 msgstr "删除事件"
 
 #: pretalx/orga/views/event.py
-msgid "The CfP doesn’t have a full text yet."
-msgstr "CfP还没有完整的文本。"
-
-#: pretalx/orga/views/event.py
-msgid "The event doesn’t have a landing page text yet."
-msgstr "这个活动还没有着陆页面的文本。"
-
-#: pretalx/orga/views/event.py
-msgid ""
-"You want submitters to choose the tracks for their proposals, but you do not "
-"offer tracks for selection. Add at least one track!"
-msgstr ""
-"你希望提交者为他们的提案选择分支，但你并没有提供可供选择的分支。请至少添加一"
-"个分支！"
-
-#: pretalx/orga/views/event.py
-msgid "You have configured only one session type so far."
-msgstr "你迄今为止只配置了一种会话类型。"
-
-#: pretalx/orga/views/event.py
-msgid "Go offline"
-msgstr "下线"
-
-#: pretalx/orga/views/event.py
 msgid "This event was already live."
 msgstr "这个事件已经在直播了。"
 
@@ -8005,7 +9112,7 @@ msgstr "这个事件现在已隐藏。"
 msgid "Review scoring"
 msgstr "评审评分"
 
-#: pretalx/orga/views/event.py
+#: pretalx/orga/views/event.py pretalx/submission/models/review.py
 msgid "Review phases"
 msgstr "审查阶段"
 
@@ -8044,6 +9151,12 @@ msgid ""
 msgstr "您的身份验证出现问题，请联系主办方以获取进一步帮助。"
 
 #: pretalx/orga/views/event.py
+#, fuzzy
+#| msgid "Can create events"
+msgid "Create event"
+msgstr "可以创建事件"
+
+#: pretalx/orga/views/event.py
 msgid "Next step"
 msgstr "下一步"
 
@@ -8071,6 +9184,36 @@ msgstr "所有相关资料，如提案、演讲者简介和上传内容，也将
 #: pretalx/orga/views/event.py
 msgid "Generate widget"
 msgstr "生成小部件"
+
+#: pretalx/orga/views/exports.py
+#, fuzzy
+#| msgid "JSON export"
+msgid "New export"
+msgstr "JSON导出"
+
+#: pretalx/orga/views/exports.py
+#, fuzzy
+#| msgid "Save and send"
+msgid "Save and download"
+msgstr "保存并发送"
+
+#: pretalx/orga/views/exports.py
+#, fuzzy
+#| msgid "The tag has been saved."
+msgid "The export has been saved."
+msgstr "标签已保存。"
+
+#: pretalx/orga/views/exports.py
+msgid "This export refers to a table that no longer exists."
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "Regenerate Export"
+msgstr "重新生成导出"
+
+#: pretalx/orga/views/exports.py
+msgid "Download ZIP"
+msgstr "下载ZIP"
 
 #: pretalx/orga/views/mails.py
 msgid "Sending emails"
@@ -8156,6 +9299,12 @@ msgid "Discard all from this template"
 msgstr "删除此模板中的所有内容"
 
 #: pretalx/orga/views/mails.py
+msgid ""
+"The email could not be copied. None of the recipients can currently receive "
+"emails."
+msgstr ""
+
+#: pretalx/orga/views/mails.py
 msgid "The email has been copied, you can edit it now."
 msgstr "信件已经复制，您现在可以进行编辑。"
 
@@ -8199,10 +9348,6 @@ msgstr "发送到发件箱"
 #| msgid "There are no proposals or sessions matching this selection."
 msgid "There are no recipients matching this selection."
 msgstr "没有与此选择相匹配的提案或会议。"
-
-#: pretalx/orga/views/mails.py
-msgid "This value will be replaced based on dynamic parameters."
-msgstr "该值将根据动态参数进行替换。"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -8290,6 +9435,13 @@ msgstr "您现在是管理员，不再是超级用户。"
 #: pretalx/orga/views/review.py
 #, python-brace-format
 msgid ""
+"The following speakers have no account and were not emailed automatically: "
+"{names}"
+msgstr ""
+
+#: pretalx/orga/views/review.py
+#, python-brace-format
+msgid ""
 "Success! {accepted} proposals were accepted, {rejected} proposals were "
 "rejected."
 msgstr "成功！{accepted} 提案被接受，{rejected} 提案被拒绝。"
@@ -8372,30 +9524,9 @@ msgctxt "action: import data"
 msgid "Import"
 msgstr "导入"
 
-#: pretalx/person/enums.py
-msgid "Import"
-msgstr "导入"
-
 #: pretalx/orga/views/review.py
 msgid "The reviewers were assigned successfully."
 msgstr "评论人员已成功分配。"
-
-#: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
-#: pretalx/orga/views/speaker.py
-msgid "CSV/JSON exports"
-msgstr "CSV/JSON导出"
-
-#: pretalx/orga/views/schedule.py
-msgid "Download ZIP"
-msgstr "下载ZIP"
-
-#: pretalx/orga/views/schedule.py
-msgid "Regenerate Export"
-msgstr "重新生成导出"
-
-#: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "Other exports"
-msgstr "其他导出"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8440,6 +9571,64 @@ msgstr[0] ""
 msgid "There is or was a session scheduled in this room. It cannot be deleted."
 msgstr "这个房间安排了一次会议。它不能被删除。"
 
+#: pretalx/orga/views/schedule.py
+msgid ""
+"Hidden rooms are no longer offered for scheduling and disappear from the "
+"schedule editor, but released schedule versions keep showing them. You can "
+"make the room visible again at any time."
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+#, fuzzy
+#| msgid "The email has been sent."
+msgid "The room has been hidden."
+msgstr "电子邮件已发送。"
+
+#: pretalx/orga/views/schedule.py
+msgid "Make room visible"
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+msgid ""
+"The room will be offered for scheduling again, and will show up in the "
+"schedule editor."
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+msgid "The room is visible again."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py
+#, fuzzy
+msgid "The speaker has been created."
+msgstr "团队已经创建。"
+
+#: pretalx/orga/views/speaker.py
+#, fuzzy
+#| msgid "Do you really want to delete this organiser?"
+msgid ""
+"Do you really want to retract this invitation? The link in the invitation "
+"mail will stop working."
+msgstr "你真的想要删除这个组织者吗？"
+
+#: pretalx/orga/views/speaker.py
+msgid ""
+"Do you really want to delete this speaker profile? The profile and "
+"everything about it will be removed permanently, including all emails sent "
+"to this speaker. This action cannot be undone."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py pretalx/orga/views/submission.py
+#, fuzzy
+#| msgid "The proposal has been deleted."
+msgid "The speaker profile has been deleted."
+msgstr "这个提议被删除了。"
+
+#: pretalx/orga/views/speaker.py
+#, fuzzy
+msgid "Speakers in this event"
+msgstr "演讲者信息"
+
 #: pretalx/orga/views/speaker.py
 #, fuzzy
 #| msgid "Speaker Information"
@@ -8452,9 +9641,14 @@ msgstr "演讲者信息说明"
 
 #: pretalx/orga/views/submission.py
 msgid ""
-"Somebody else was faster than you: this proposal was already in the state "
-"you wanted to change it to."
-msgstr "别人比你更快：这个提案已经处于你想要改变的状态。"
+"Please confirm that you really want to change the state of this proposal."
+msgstr "请确认您确实想要更改此提案的状态。"
+
+#: pretalx/orga/views/submission.py
+msgid ""
+"This proposal is already in the selected state, so it cannot also be set as "
+"its pending state."
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid ""
@@ -8471,6 +9665,18 @@ msgid ""
 "This session is part of the current schedule. All its schedule slots will "
 "also be deleted. You may want to set it to the \"withdrawn\" state instead."
 msgstr ""
+
+#: pretalx/orga/views/submission.py
+#, fuzzy
+#| msgid "No speakers"
+msgid "Remove speaker"
+msgstr "没有演讲者"
+
+#: pretalx/orga/views/submission.py
+#, fuzzy, python-brace-format
+#| msgid "Do you really want to withdraw your proposal?"
+msgid "Do you really want to remove {name} from this proposal?"
+msgstr "你确认想要撤回你的提议吗？"
 
 #: pretalx/orga/views/submission.py
 msgid "The speaker has been removed from the proposal."
@@ -8533,24 +9739,192 @@ msgid "The comment has been deleted."
 msgstr "标签已被删除。"
 
 #: pretalx/orga/views/submission.py
+#, python-format
+msgid "Apply %(count)s pending changes?"
+msgstr "应用 %(count)s 个待定的更改吗？"
+
+#: pretalx/orga/views/submission.py
+msgid "There are no pending changes to apply right now."
+msgstr "当前没有待处理的更改。"
+
+#: pretalx/orga/views/submission.py
+#, python-format
+msgid ""
+"Please confirm that you really want to change the state of these %(count)s "
+"proposals."
+msgstr "请确认您是否真的想要改变这些 %(count)s 个提案的状态。"
+
+#: pretalx/orga/views/submission.py
 #, python-brace-format
 msgid "Changed {count} proposal states."
 msgstr "更改了{count}个提议状态。"
+
+#: pretalx/orga/views/submission.py
+#, fuzzy, python-format
+#| msgid "Current state of your proposal:"
+msgid "Clear the pending state of %(count)d proposal?"
+msgid_plural "Clear the pending state of %(count)d proposals?"
+msgstr[0] "你的提案当前的状态："
+
+#: pretalx/orga/views/submission.py
+#, fuzzy
+#| msgid "There are no pending changes to apply right now."
+msgid "There are no pending changes to clear right now."
+msgstr "当前没有待处理的更改。"
+
+#: pretalx/orga/views/submission.py
+msgid "The proposals will keep the state they are in right now."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+#, fuzzy, python-format
+#| msgid "We were unable to change the state of {count} proposals."
+msgid "Cleared the pending state of %(count)d proposal."
+msgid_plural "Cleared the pending state of %(count)d proposals."
+msgstr[0] "我们无法更改 {count} 个提案的状态。"
+
+#: pretalx/orga/views/submission.py
+#, fuzzy
+#| msgid "There are no pending changes to apply right now."
+msgid "There were no pending changes to clear."
+msgstr "当前没有待处理的更改。"
+
+#: pretalx/person/domain/profile.py
+msgid "This speaker already has an account and needs no invitation."
+msgstr ""
+
+#: pretalx/person/domain/verification.py
+#, python-format
+msgid "Please wait %(seconds)s more seconds before requesting another email."
+msgstr ""
+
+#: pretalx/person/enums.py
+msgid "CfP"
+msgstr "征文启示 (CfP)"
+
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr "导入"
+
+#: pretalx/person/enums.py
+msgid "Verified"
+msgstr ""
+
+#: pretalx/person/enums.py
+msgid "Unverified"
+msgstr ""
 
 #: pretalx/person/interfaces/exporters.py
 msgid "Speaker CSV"
 msgstr "说话者CSV"
 
-#: pretalx/person/interfaces/forms/auth.py
-msgid "Password (current)"
-msgstr "密码（当前）"
+#: pretalx/person/interfaces/filters.py
+msgid "Role"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+#, fuzzy
+#| msgid "Submit sessions for your speakers"
+msgid "Submitters"
+msgstr "为您的演讲者提交会议议程"
+
+#: pretalx/person/interfaces/filters.py
+#: pretalx/submission/interfaces/filters.py
+msgid "Without"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+#: pretalx/submission/interfaces/filters.py
+#, fuzzy
+#| msgid "Withdraw"
+msgid "With"
+msgstr "取回"
+
+#: pretalx/person/interfaces/filters.py
+#, fuzzy
+#| msgid "Arrived"
+msgid "Arrival"
+msgstr "到达"
+
+#: pretalx/person/interfaces/filters.py
+#, fuzzy
+#| msgid "Mark speaker as arrived"
+msgid "Marked as arrived"
+msgstr "标记发言人已经到达。"
+
+#: pretalx/person/interfaces/filters.py
+#, fuzzy
+#| msgid "Not arrived"
+msgid "Not yet arrived"
+msgstr "未到达"
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid "The current password you entered was not correct."
 msgstr "您输入的当前密码不正确。"
 
 #: pretalx/person/interfaces/forms/auth.py
+msgid "Please confirm these changes with your current password."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Password (current)"
+msgstr "密码（当前）"
+
+#: pretalx/person/interfaces/forms/auth.py
+#, fuzzy
+#| msgid "Don’t record this session."
+msgid "Log out all other sessions"
+msgstr "不要记录此次会议。"
+
+#: pretalx/person/interfaces/forms/auth.py
+#, fuzzy
+#| msgid "Don’t record this session."
+msgid "You stay logged in on this device."
+msgstr "不要记录此次会议。"
+
+#: pretalx/person/interfaces/forms/auth.py
+#, python-brace-format
+msgid ""
+"This address is not confirmed yet. To change it, use the <a {href}"
+">confirmation page</a>."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Please enter your current password to change your login data."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py pretalx/person/models/profile.py
+#, fuzzy
+#| msgid "Contact us"
+msgid "Contact email"
+msgstr "联系我们"
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid ""
+"Used to log in and for password resets. Emails from this event go to the "
+"contact email below when you set one."
+msgstr ""
+"用于登录和密码重置。如果你在下方设置了联系邮箱，此活动的邮件将发送到该邮箱。"
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "All emails this event sends to you go to this address."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+#: pretalx/person/interfaces/forms/profile.py
+#, fuzzy, python-brace-format
+#| msgid ""
+#| "The duration in minutes. Leave empty for default duration for this "
+#| "session type."
+msgid "Leave empty to use the account email address ({email})."
+msgstr "持续时间（以分钟为单位）。如需使用此类型的默认持续时间，请勿填写。"
+
+#: pretalx/person/interfaces/forms/auth.py
 msgid "For security reasons, please wait 5 minutes before you try again."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Keep me logged in"
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
@@ -8582,6 +9956,12 @@ msgid ""
 msgstr ""
 "我们已经有一个使用该电子邮件地址的用户了。您之前已经注册过了，只需要登录吗？"
 
+#: pretalx/person/interfaces/forms/auth.py
+#, fuzzy
+#| msgid "Gather your team"
+msgid "Please enter your name."
+msgstr "组织您的团队"
+
 #: pretalx/person/interfaces/forms/auth_token.py
 #, fuzzy
 #| msgid "Select all"
@@ -8598,35 +9978,17 @@ msgstr "权限"
 msgid "Choose a preset or configure detailed permissions below."
 msgstr ""
 
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Non-accepted submitters"
-msgstr "未被接受的提交者"
-
-#: pretalx/person/interfaces/forms/filters.py
-#, fuzzy
-#| msgid "Submit sessions for your speakers"
-msgid "Submitters"
-msgstr "为您的演讲者提交会议议程"
-
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Any arrival status"
+#: pretalx/person/interfaces/forms/profile.py
+#, python-brace-format
+msgid "Automatic ({locale})"
 msgstr ""
 
-#: pretalx/person/interfaces/forms/filters.py
-#, fuzzy
-#| msgid "Mark speaker as arrived"
-msgid "Marked as arrived"
-msgstr "标记发言人已经到达。"
+#: pretalx/person/interfaces/forms/profile.py
+msgid "Use the organisers’ version"
+msgstr ""
 
-#: pretalx/person/interfaces/forms/filters.py
-#, fuzzy
-#| msgid "Not arrived"
-msgid "Not yet arrived"
-msgstr "未到达"
-
-#: pretalx/person/interfaces/forms/filters.py
-#: pretalx/submission/interfaces/forms/submission.py
-msgid "Search full text"
+#: pretalx/person/interfaces/forms/profile.py
+msgid "Keep your own version"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py
@@ -8646,6 +10008,12 @@ msgstr ""
 #| msgid "version"
 msgid "API version"
 msgstr "版本"
+
+#: pretalx/person/models/auth_token.py
+#, fuzzy
+#| msgid "API Token"
+msgid "API tokens"
+msgstr "API令牌"
 
 #: pretalx/person/models/auth_token.py
 #, fuzzy
@@ -8677,6 +10045,10 @@ msgstr "不填则所有提案类型均显示此信息。"
 msgid "Please try to keep your upload small, preferably below 16 MB."
 msgstr "请尽量保持上传文件的大小较小，最好不要超过16兆字节。"
 
+#: pretalx/person/models/profile.py pretalx/person/models/user.py
+msgid "Preferred language"
+msgstr "首选语言"
+
 #: pretalx/person/models/profile.py
 msgid "The speaker has arrived"
 msgstr "发言人已经到了。"
@@ -8692,34 +10064,12 @@ msgid "Your username must not contain HTML or other markup."
 msgstr ""
 
 #: pretalx/person/models/user.py
-msgid ""
-"Please enter the name you wish to be displayed publicly. This name will be "
-"used for all events you are participating in on this server."
+msgid "Changes to the speaker name apply to this event only."
 msgstr ""
-"请键入您希望公开展示的姓名。此姓名将用于您在此服务器上参加的所有活动中。"
-
-#: pretalx/person/models/user.py
-msgid ""
-"Used to log in and for password resets. Emails from this event go to the "
-"contact email below when you set one."
-msgstr ""
-"用于登录和密码重置。如果你在下方设置了联系邮箱，此活动的邮件将发送到该邮箱。"
-
-#: pretalx/person/models/user.py
-msgid "Preferred language"
-msgstr "首选语言"
-
-#: pretalx/person/models/user.py pretalx/person/validators.py
-msgid "Please choose a different email address."
-msgstr "请选择另一个电子邮件地址。"
 
 #: pretalx/person/models/user.py
 msgid "Unnamed user"
 msgstr "未命名用户"
-
-#: pretalx/person/validators.py
-msgid "There already exists an account for this email address."
-msgstr ""
 
 #: pretalx/schedule/domain/warnings.py
 #, python-brace-format
@@ -8764,19 +10114,6 @@ msgstr ""
 #| msgid "Welcome to our list of featured sessions!"
 msgid "iCal (your starred sessions)"
 msgstr "欢迎来到我们的精选会议环节"
-
-#: pretalx/schedule/interfaces/forms/room.py
-msgid ""
-"Click or tap a slot to mark it as available, or use the “All day” button at "
-"the top to mark the whole day as available."
-msgstr ""
-"点击或轻触某个时间段可将其标记为可用，也可以使用顶部的“全天”按钮将一整天标记"
-"为可用。"
-
-#: pretalx/schedule/interfaces/forms/room.py
-#, python-brace-format
-msgid "All times are in the event timezone, {tz}."
-msgstr "所有时间均为活动所在时区 {tz}。"
 
 #: pretalx/schedule/interfaces/forms/room.py
 #, fuzzy
@@ -8869,6 +10206,12 @@ msgid "Widget language"
 msgstr "部件语言"
 
 #: pretalx/schedule/models/room.py
+msgid ""
+"This room has sessions in the current or the planned schedule, so it can "
+"neither be deleted nor hidden."
+msgstr ""
+
+#: pretalx/schedule/models/room.py
 msgid "GUID"
 msgstr "GUID"
 
@@ -8894,6 +10237,12 @@ msgstr "容量"
 msgid "How many people can fit in the room?"
 msgstr "这个房间能容纳多少人？"
 
+#: pretalx/schedule/models/room.py
+msgid ""
+"Hidden rooms are not offered for scheduling and do not show up in the "
+"schedule editor. Past schedule versions keep showing them."
+msgstr ""
+
 #: pretalx/schedule/models/schedule.py pretalx/schedule/phrases.py
 msgctxt "Version of the conference schedule"
 msgid "Version"
@@ -8902,6 +10251,17 @@ msgstr "版本"
 #: pretalx/schedule/models/schedule.py
 msgid "This text will be shown in the public changelog and the RSS feed."
 msgstr "此文字将显示在公开的变更日志和 RSS 预订源上。"
+
+#: pretalx/schedule/models/schedule.py
+#, fuzzy
+msgid "Schedules"
+msgstr "日程表"
+
+#: pretalx/schedule/models/slot.py
+msgid ""
+"This room is hidden, so no sessions can be scheduled in it. Make it visible "
+"first."
+msgstr ""
 
 #: pretalx/schedule/models/slot.py
 msgid "The room this session is scheduled in, if any"
@@ -8961,8 +10321,8 @@ msgid "All times in %(tz)s"
 msgstr "所有时间在%(tz)s。"
 
 #: pretalx/schedule/phrases.py
-msgid "The speaker's profile picture"
-msgstr "演讲者的个人资料照片"
+msgid "There has been no feedback for this session yet."
+msgstr "这次会议还没有任何反馈。"
 
 #: pretalx/schedule/templates/schedule/speaker_notification.txt
 #, python-format
@@ -8973,6 +10333,17 @@ msgstr "您的“%(title)s”会话将于%(start)s在%(location)s举行。"
 #, python-format
 msgid "- Your session “%(title)s” has been moved to %(start)s in %(location)s"
 msgstr "您的“%(title)s”会话已经被移动到%(start)s在%(location)s。"
+
+#: pretalx/schedule/validators/schedule.py
+msgid "Schedule versions cannot contain slashes or be “.” or “..”."
+msgstr ""
+
+#: pretalx/schedule/validators/schedule.py
+#, fuzzy
+#| msgid ""
+#| "This schedule version was used already, please choose a different one."
+msgid "This version name is reserved, please choose a different one."
+msgstr "此进度版本已被使用，请选择其他版本。"
 
 #: pretalx/schedule/validators/schedule.py
 msgid "This schedule version was used already, please choose a different one."
@@ -9161,10 +10532,6 @@ msgctxt "question field type"
 msgid "Date"
 msgstr "日期"
 
-#: pretalx/orga/templates/orga/event_list.html
-msgid "Date"
-msgstr "日期"
-
 #: pretalx/submission/enums.py
 msgid "Date and time"
 msgstr "日期和时间"
@@ -9263,6 +10630,75 @@ msgstr "{} 分钟，#{}, {}, {}"
 msgid "Custom fields data"
 msgstr "定制邮件"
 
+#: pretalx/submission/interfaces/filters.py
+#, fuzzy
+#| msgid "Answer"
+msgid "Answered"
+msgstr "答案"
+
+#: pretalx/submission/interfaces/filters.py
+msgid "Not answered"
+msgstr "未回答"
+
+#: pretalx/submission/interfaces/filters.py
+#, python-brace-format
+msgid "Pending {state}"
+msgstr "待定 {state}"
+
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/interfaces/forms/question.py
+msgid "Accepted or confirmed speakers"
+msgstr "接受或确认的发言人"
+
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/interfaces/forms/question.py
+msgid "Confirmed speakers"
+msgstr "确认的演讲者"
+
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/models/submission.py pretalx/submission/phrases.py
+msgid "Track"
+msgstr "分支"
+
+#: pretalx/submission/interfaces/filters.py
+#, fuzzy
+msgid "All tracks"
+msgstr "使用轨道"
+
+#: pretalx/submission/interfaces/filters.py
+#, fuzzy
+#| msgid "Session types"
+msgid "All session types"
+msgstr "会话类型"
+
+#: pretalx/submission/interfaces/filters.py pretalx/submission/models/signup.py
+#, fuzzy
+#| msgid "Pending {state}"
+msgid "Signup state"
+msgstr "待定 {state}"
+
+#: pretalx/submission/interfaces/filters.py
+#, python-brace-format
+msgid "Reviews: {low}–{high}"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+msgid "Number of reviews"
+msgstr "审查数"
+
+#: pretalx/submission/interfaces/filters.py
+#, fuzzy
+#| msgid "Pending {state}"
+msgid "Pending state changes"
+msgstr "待定 {state}"
+
+#: pretalx/submission/interfaces/forms/access_code.py
+#, fuzzy
+#| msgid ""
+#| "This schedule version was used already, please choose a different one."
+msgid "This access code is already in use. Please choose another one."
+msgstr "此进度版本已被使用，请选择其他版本。"
+
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
 msgid "Access code for the {event_name} CfP"
@@ -9324,6 +10760,24 @@ msgid "All speakers"
 msgstr "所有演讲者"
 
 #: pretalx/submission/interfaces/forms/question.py
+#, python-brace-format
+msgid "Allowed file types: {extensions}."
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/question.py
+#: pretalx/submission/models/question.py
+#, fuzzy
+#| msgid "Session types"
+msgid "Allowed file types"
+msgstr "会话类型"
+
+#: pretalx/submission/interfaces/forms/question.py
+msgid ""
+"Check a group to allow all of its file types. Leave everything unchecked to "
+"allow all file types."
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/question.py
 msgid ""
 "You can upload options here, one option per line. To use multiple languages, "
 "please upload a JSON file with a list of options:"
@@ -9342,12 +10796,6 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
-#, fuzzy
-#| msgid "Cannot parse JSON file."
-msgid "Could not read file."
-msgstr "无法解析JSON文件。"
-
-#: pretalx/submission/interfaces/forms/question.py
 msgid "JSON file does not contain a list."
 msgstr ""
 
@@ -9358,14 +10806,6 @@ msgstr ""
 #: pretalx/submission/interfaces/forms/question.py
 msgid "You cannot replace options without uploading new ones."
 msgstr ""
-
-#: pretalx/submission/interfaces/forms/question.py
-msgid "Accepted or confirmed speakers"
-msgstr "接受或确认的发言人"
-
-#: pretalx/submission/interfaces/forms/question.py
-msgid "Confirmed speakers"
-msgstr "确认的演讲者"
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid "If you select no custom field, all will be used."
@@ -9448,6 +10888,10 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/review.py
+msgid "A score cannot be used twice in the same review category."
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/review.py
 msgid "No score"
 msgstr "无得分"
 
@@ -9470,19 +10914,6 @@ msgstr ""
 "如果您有共同演讲者，请在此处添加他们的电子邮件地址，我们将邀请他们创建账户。"
 
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Proposal states"
-msgstr "提案状态"
-
-#: pretalx/submission/interfaces/forms/submission.py
-msgid "exclude pending"
-msgstr "排除待定"
-
-#: pretalx/submission/interfaces/forms/submission.py
-#, python-brace-format
-msgid "Pending {state}"
-msgstr "待定 {state}"
-
-#: pretalx/submission/interfaces/forms/submission.py
 msgid "No signup"
 msgstr ""
 
@@ -9503,13 +10934,6 @@ msgstr ""
 #: pretalx/submission/interfaces/forms/type.py
 msgid "minutes"
 msgstr ""
-
-#: pretalx/submission/interfaces/forms/submission.py
-#: pretalx/submission/models/signup.py
-#, fuzzy
-#| msgid "Pending {state}"
-msgid "Signup state"
-msgstr "待定 {state}"
 
 #: pretalx/submission/interfaces/forms/track.py
 #, fuzzy, python-brace-format
@@ -9594,10 +11018,6 @@ msgstr "逗号"
 #| msgid "New type"
 msgid "Field type"
 msgstr "新型"
-
-#: pretalx/submission/models/question.py
-msgid "Do you require an answer from every speaker or for every session?"
-msgstr "你需要每个发言者或每个环节都需要回答吗？"
 
 #: pretalx/submission/models/question.py
 msgid "Set a deadline to make this field required after the given date."
@@ -9713,6 +11133,28 @@ msgid "Maximum value"
 msgstr "最大值"
 
 #: pretalx/submission/models/question.py
+msgid "Minimum number of options"
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Minimum number of options that have to be selected."
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Maximum number of options"
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Maximum number of options that can be selected."
+msgstr ""
+
+#: pretalx/submission/models/question.py
+#, fuzzy
+#| msgid "Leave empty to include proposals of all session types."
+msgid "Leave empty to allow all supported file types."
+msgstr "留空包括所有类型的提案。"
+
+#: pretalx/submission/models/question.py
 msgid "Publish answers"
 msgstr "发布答案"
 
@@ -9744,10 +11186,9 @@ msgstr ""
 
 #: pretalx/submission/models/question.py
 #, fuzzy
-#| msgctxt "form"
-#| msgid "Optional"
-msgid "Options"
-msgstr "可选的"
+#| msgid "Custom Mail"
+msgid "Custom field options"
+msgstr "定制邮件"
 
 #: pretalx/submission/models/resource.py
 msgid "Publicly visible resource"
@@ -9850,10 +11291,6 @@ msgstr "一个阶段的结束必须在它的开始之后。"
 msgid "Proposal title"
 msgstr "提案标题"
 
-#: pretalx/submission/models/submission.py pretalx/submission/phrases.py
-msgid "Track"
-msgstr "分支"
-
 #: pretalx/submission/models/submission.py
 msgid "Proposal state"
 msgstr "提案状态"
@@ -9923,13 +11360,13 @@ msgid "Show tag publicly"
 msgstr "公开显示标签"
 
 #: pretalx/submission/models/tag.py
-msgid ""
-"Public tags can be selected by submitters in the CfP if you activate the "
-"tags field."
+msgid "Public tags are shown in the schedule and on session pages."
 msgstr ""
 
 #: pretalx/submission/models/tag.py
-msgid "Public tags are shown in the schedule and on session pages."
+msgid ""
+"Public tags can be selected by submitters in the CfP if you activate the "
+"tags field."
 msgstr ""
 
 #: pretalx/submission/models/track.py
@@ -9959,37 +11396,6 @@ msgid ""
 "code."
 msgstr "此类型的会话只会显示给具有匹配访问代码的提交者。"
 
-#: pretalx/submission/models/type.py
-#, fuzzy, python-brace-format
-#| msgid "{name} ({duration} days)"
-msgid "{name} (1 day)"
-msgstr "{name}（{duration}天）"
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{name} ({duration} days)"
-msgstr "{name}（{duration}天）"
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "1 hour, {minutes} minutes"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{hours} hours, {minutes} minutes"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{hours} hours"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{name} ({duration} minutes)"
-msgstr "{name}（{duration}分钟）"
-
 #: pretalx/submission/phrases.py
 msgctxt "proposal status"
 msgid "in review"
@@ -10005,15 +11411,53 @@ msgctxt "proposal/submission state"
 msgid "State"
 msgstr "状态"
 
-#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
-msgid "State"
-msgstr "状态"
-
 #: pretalx/submission/validators/feedback.py
 #, fuzzy
 #| msgid "The speaker was not part of this proposal."
 msgid "This speaker is not a speaker of the given submission."
 msgstr "这位演讲者不是这个提案的一部分。"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy, python-brace-format
+#| msgid "Please write at least {min_length} words."
+msgid "Please select exactly {count} options."
+msgstr "请至少写 {min_length} 个字。"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy, python-brace-format
+#| msgid "Please write between {min_length} and {max_length} words."
+msgid "Please select between {min} and {max} options."
+msgstr "请写下{min_length}到{max_length}字之间的文字。"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy, python-brace-format
+#| msgid "Please write at least {min_length} words."
+msgid "Please select at least {min} options."
+msgstr "请至少写 {min_length} 个字。"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy, python-brace-format
+#| msgid "Please write at most {max_length} words."
+msgid "Please select at most {max} options."
+msgstr "请最多写入 {max_length} 个单词。"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy, python-brace-format
+#| msgid "You wrote {count} words."
+msgid "You selected {count} options."
+msgstr "你写了{count}个单词。"
+
+#: pretalx/submission/validators/question.py
+msgid ""
+"Minimum number of options cannot be greater than maximum number of options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid ""
+"This custom field only has {count} options, so it cannot require {min} of "
+"them."
+msgstr ""
 
 #: pretalx/submission/validators/question.py
 msgid "Please select a deadline after which the field should become mandatory."
@@ -10032,6 +11476,18 @@ msgstr "此进度版本已被使用，请选择其他版本。"
 #| "This schedule version was used already, please choose a different one."
 msgid "This identifier is already used for a different option."
 msgstr "此进度版本已被使用，请选择其他版本。"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy
+#| msgid "Please provide a review score!"
+msgid "Please provide a list of file types."
+msgstr "请提供一份评价分数！"
+
+#: pretalx/submission/validators/question.py
+#, fuzzy, python-brace-format
+#| msgid "Unknown user: {}"
+msgid "Unknown file type: {types}"
+msgstr "未知用户: {}"
 
 #: pretalx/submission/validators/resource.py
 msgid "Please either provide a link or upload a file, you cannot do both!"
@@ -10128,6 +11584,363 @@ msgstr ""
 msgid "Hidden rooms"
 msgstr ""
 
+#~ msgid "See also:"
+#~ msgstr "另见："
+
+#~ msgid "You can change your login data here."
+#~ msgstr "你可以在这里更改你的登录数据。"
+
+#, fuzzy
+#~| msgid "Gather your team"
+#~ msgctxt "history filter category"
+#~ msgid "Other"
+#~ msgstr "组织您的团队"
+
+#, fuzzy
+#~| msgid "Selection"
+#~ msgid "Selected Columns"
+#~ msgstr "选择"
+
+#, fuzzy
+#~| msgid "Templates"
+#~ msgid "Template created"
+#~ msgstr "模板"
+
+#, fuzzy
+#~| msgid "A mail template was modified."
+#~ msgid "Template modified"
+#~ msgstr "邮件模板已修改。"
+
+#, fuzzy
+#~| msgid "A mail template was deleted."
+#~ msgid "Template deleted"
+#~ msgstr "一封邮件模板被删除了。"
+
+#~ msgctxt "history filter category"
+#~ msgid "Schedule"
+#~ msgstr "日程表"
+
+#, fuzzy
+#~| msgid "The CfP has been modified."
+#~ msgid "CfP modified"
+#~ msgstr "\"征稿启事已经修改。\""
+
+#, fuzzy
+#~ msgid "Move up"
+#~ msgstr "移动房间向上"
+
+#, fuzzy
+#~ msgid "Move down"
+#~ msgstr "移动房间向下"
+
+#, fuzzy
+#~| msgid "Schedule update"
+#~ msgid "Recent Changes"
+#~ msgstr "日程更新"
+
+#, fuzzy
+#~| msgid "This change was performed by a member of the event orga."
+#~ msgid "This change was performed by an event organiser."
+#~ msgstr "这一变更是由活动组织成员执行的。"
+
+#~ msgid "Go to API"
+#~ msgstr "去 API"
+
+#~ msgid "Preparation"
+#~ msgstr "准备"
+
+#~ msgid "Configure the event"
+#~ msgstr "配置事件"
+
+#~ msgid "Write a CfP"
+#~ msgstr "写一份征文计划（CfP）"
+
+#~ msgid "Customise email templates"
+#~ msgstr "个性化邮件模板"
+
+#~ msgid "CfP is open"
+#~ msgstr "CfP 开放了。"
+
+#~ msgid "Monitor proposals"
+#~ msgstr "监视提案"
+
+#~ msgid "Submit sessions for your speakers"
+#~ msgstr "为您的演讲者提交会期"
+
+#~ msgid "Invite reviewers"
+#~ msgstr "邀请评论人"
+
+#~ msgid "Let reviewers do their work"
+#~ msgstr "让审稿人完成他们的工作。"
+
+#~ msgid "Accept or reject proposals"
+#~ msgstr "接受或拒绝提议"
+
+#~ msgid "Build your first schedule"
+#~ msgstr "构建您的第一个日程表。"
+
+#~ msgid "Release schedules as needed"
+#~ msgstr "按需发布时间表"
+
+#~ msgid "Inform your speakers about the infrastructure"
+#~ msgstr "通知您的演讲者有关基础设施的情况。"
+
+#~ msgid "Provide a point of contact for the speakers"
+#~ msgstr "为演讲者提供一个联系点。"
+
+#~ msgid "Enjoy the event!"
+#~ msgstr "享受活动！"
+
+#~ msgid "Wrapup"
+#~ msgstr ""
+#~ "\"Wrapup\" (This word does not have an exact equivalent in Chinese as it "
+#~ "is a slang term commonly used in the tech industry to refer to "
+#~ "summarizing or concluding a project or meeting.)"
+
+#~ msgid "Monitor incoming feedback"
+#~ msgstr "监控收到的反馈。"
+
+#~ msgid "Embed session recordings if available"
+#~ msgstr "如果有可用的会期记录，请嵌入。"
+
+#~ msgid "Release next event date?"
+#~ msgstr "发布下一个事件日期？"
+
+#~ msgid ""
+#~ "A CSV export can be opened directly in Excel and similar applications."
+#~ msgstr "CSV导出文件可以直接在Excel和类似应用程序中打开。"
+
+#~ msgid "CSV export"
+#~ msgstr "CSV导出"
+
+#~ msgid "Please select a delimiter for your CSV export."
+#~ msgstr "请为您的 CSV 导出文件选择分隔符。"
+
+#~ msgid "Target group"
+#~ msgstr "目标群体"
+
+#~ msgid "The unique ID of a speaker is used in the speaker URL and in exports"
+#~ msgstr "说话者的唯一标识符在说话者网址和输出中使用。"
+
+#~ msgid "Speaker names"
+#~ msgstr "发言人姓名"
+
+#~ msgid "Median score"
+#~ msgstr "中位数得分"
+
+#~ msgid "Median review score, if there have been reviews yet"
+#~ msgstr "如果已经有评论，则为中位数评分"
+
+#~ msgid "Average (mean) score"
+#~ msgstr "平均分数"
+
+#~ msgid "Average review score, if there have been reviews yet"
+#~ msgstr "如果已经有评论，平均评分。"
+
+#~ msgid ""
+#~ "Resources provided by the speaker, either as links or as uploaded files"
+#~ msgstr "演讲者提供的资源，可以是链接或上传的文件。"
+
+#, fuzzy
+#~| msgid "Reviewers can accept and reject proposals"
+#~ msgid "Just speakers with accepted and confirmed proposals"
+#~ msgstr "评审人员可以接受或拒绝提案。"
+
+#~ msgid "The link to the speaker’s profile picture"
+#~ msgstr "演讲者个人资料照片的链接"
+
+#~ msgid ""
+#~ "The email address of the speaker holding the session. They will be "
+#~ "invited to create an account."
+#~ msgstr "主持此次会话的发言人的电子邮件地址。他们将被邀请创建一个账户。"
+
+#~ msgid "The name of the speaker that should be displayed publicly."
+#~ msgstr "应该公开显示的演讲者姓名。"
+
+#~ msgid "No data to be exported"
+#~ msgstr "没有数据可以导出。"
+
+#~ msgid "You can also use the API to export or use data."
+#~ msgstr "你也可以使用API来导出或使用数据。"
+
+#~ msgid ""
+#~ "Some of the general exports are only accessible for organisers, or "
+#~ "include more information when accessed with your organiser account. If "
+#~ "you want to access the organiser version in automatic integrations, "
+#~ "you'll have to provide your authentication token just like in the API, "
+#~ "like this:"
+#~ msgstr ""
+#~ "一些普通的出口仅对组织者可用，或在使用组织者帐户访问时包含更多信息。如果您"
+#~ "想在自动集成中访问组织者版本，则必须提供您的身份验证令牌，就像在API中一"
+#~ "样，如下所示："
+
+#~ msgid ""
+#~ "Build your own custom export here, by selecting all the data you need, "
+#~ "and the export format. CSV exports can be opened with Excel and similar "
+#~ "applications, while JSON exports are often used for integration with "
+#~ "other tools."
+#~ msgstr ""
+#~ "在这里构建您自己的自定义导出，通过选择您所需的所有数据和导出格式。CSV导出"
+#~ "可在Excel和类似应用程序中打开，而JSON导出通常用于与其他工具集成。"
+
+#~ msgid ""
+#~ "pretalx provides a range of exports. If none of these match what you are "
+#~ "looking for, you can also provide a custom plugin to export the data – "
+#~ "please ask your administrator to install the plugin."
+#~ msgstr ""
+#~ "pretalx提供了各种导出选项。如果没有符合您需要的选项，您也可以提供一个自定"
+#~ "义插件来导出数据 - 请向您的管理员请求安装该插件。"
+
+#~ msgid ""
+#~ "If you are looking for exports of proposals, sessions or schedule data, "
+#~ "please head here:"
+#~ msgstr "如果您正在寻找提案、会议或日程表数据的导出，请前往这里："
+
+#~ msgid "No redis server has been configured."
+#~ msgstr "没有配置Redis服务器。"
+
+#, fuzzy
+#~| msgid "Organiser area"
+#~ msgid "Organiser account"
+#~ msgstr "组织者区域"
+
+#~ msgid "Export reviews"
+#~ msgstr "导出评论"
+
+#, fuzzy
+#~| msgid ""
+#~| "This question has already been answered by some speakers – please "
+#~| "consider carefully if modifying it would render those answers obsolete. "
+#~| "You could also deactivate this question and start a new one instead."
+#~ msgid ""
+#~ "This custom field already has responses from some speakers – please "
+#~ "consider carefully if modifying it would render those answers obsolete. "
+#~ "You could also deactivate this field and create a new one instead."
+#~ msgstr ""
+#~ "这个问题已经被部分演讲者回答了 - 请仔细考虑，如果修改它是否会使这些答案过"
+#~ "时。您也可以停用这个问题，改为开始一个新的问题。"
+
+#, fuzzy
+#~| msgid "Public changelog"
+#~ msgid "Changes"
+#~ msgstr "公共变更日志"
+
+#~ msgid "Your event may not be ready for release yet!"
+#~ msgstr "你的活动可能还没有准备好发布！"
+
+#~ msgid "Fix me"
+#~ msgstr "修复"
+
+#~ msgid "There may be easy ways to improve your event before its release!"
+#~ msgstr "在发布之前，可能有简单的方法可以改进您的活动！"
+
+#~ msgid "Create a new event"
+#~ msgstr "创建新活动"
+
+#~ msgid "No proposals yet"
+#~ msgstr "目前还没有提议。"
+
+#, fuzzy, python-format
+#~| msgid "List filtered by answers to question “%(question)s”."
+#~ msgid "List filtered by responses to custom field “%(question)s”."
+#~ msgstr "根据问题 “%(question)s” 的答案过滤的列表。"
+
+#, fuzzy, python-format
+#~| msgid "List filtered by answers to question “%(question)s”."
+#~ msgid "Recipients filtered by responses to the custom field “%(question)s”."
+#~ msgstr "根据问题 “%(question)s” 的答案过滤的列表。"
+
+#, fuzzy
+#~| msgid "Team"
+#~ msgctxt "number of teams"
+#~ msgid "Team"
+#~ msgid_plural "Teams"
+#~ msgstr[0] "团队"
+#~ msgstr[1] "团队"
+
+#~ msgid "Data fields"
+#~ msgstr "数据字段"
+
+#~ msgid "Export schedule data"
+#~ msgstr "导出日程数据"
+
+#~ msgid "API"
+#~ msgstr "API"
+
+#~ msgid "Export speaker data"
+#~ msgstr "导出演讲者数据"
+
+#~ msgid ""
+#~ "You can either create exactly the export you need in the “Custom” tab, or "
+#~ "use these pre-built exports:"
+#~ msgstr "您可以在“自定义”选项卡中创建所需的导出，或使用这些预先构建的导出："
+
+#~ msgid "Sessions by submission date"
+#~ msgstr "提交日期排序的会话"
+
+#~ msgid "Go to CfP"
+#~ msgstr "前往CfP"
+
+#~ msgid "current schedule"
+#~ msgstr "当前日程"
+
+#~ msgid "The CfP doesn’t have a full text yet."
+#~ msgstr "CfP还没有完整的文本。"
+
+#~ msgid "The event doesn’t have a landing page text yet."
+#~ msgstr "这个活动还没有着陆页面的文本。"
+
+#~ msgid ""
+#~ "You want submitters to choose the tracks for their proposals, but you do "
+#~ "not offer tracks for selection. Add at least one track!"
+#~ msgstr ""
+#~ "你希望提交者为他们的提案选择分支，但你并没有提供可供选择的分支。请至少添加"
+#~ "一个分支！"
+
+#~ msgid "You have configured only one session type so far."
+#~ msgstr "你迄今为止只配置了一种会话类型。"
+
+#~ msgid "CSV/JSON exports"
+#~ msgstr "CSV/JSON导出"
+
+#~ msgid ""
+#~ "Somebody else was faster than you: this proposal was already in the state "
+#~ "you wanted to change it to."
+#~ msgstr "别人比你更快：这个提案已经处于你想要改变的状态。"
+
+#~ msgid "Non-accepted submitters"
+#~ msgstr "未被接受的提交者"
+
+#~ msgid ""
+#~ "Please enter the name you wish to be displayed publicly. This name will "
+#~ "be used for all events you are participating in on this server."
+#~ msgstr ""
+#~ "请键入您希望公开展示的姓名。此姓名将用于您在此服务器上参加的所有活动中。"
+
+#~ msgid "The speaker's profile picture"
+#~ msgstr "演讲者的个人资料照片"
+
+#~ msgid "Proposal states"
+#~ msgstr "提案状态"
+
+#~ msgid "Do you require an answer from every speaker or for every session?"
+#~ msgstr "你需要每个发言者或每个环节都需要回答吗？"
+
+#, fuzzy
+#~| msgctxt "form"
+#~| msgid "Optional"
+#~ msgid "Options"
+#~ msgstr "可选的"
+
+#, fuzzy, python-brace-format
+#~| msgid "{name} ({duration} days)"
+#~ msgid "{name} (1 day)"
+#~ msgstr "{name}（{duration}天）"
+
+#, python-brace-format
+#~ msgid "{name} ({duration} minutes)"
+#~ msgstr "{name}（{duration}分钟）"
+
 #, python-format
 #~ msgid ""
 #~ "Please help us to fix this by submitting <a href=\"%(link)s\" "
@@ -10135,9 +11948,6 @@ msgstr ""
 #~ msgstr ""
 #~ "请通过提交<a href=\"%(link)s\" rel=noopener>错误报告</a>来帮助我们修复这个"
 #~ "问题！"
-
-#~ msgid "This page does not exist."
-#~ msgstr "该页面不存在。"
 
 #~ msgid "Huh, I could have sworn there was something here."
 #~ msgstr "嗯，我本来以为这里有什么东西。"
@@ -10182,20 +11992,12 @@ msgstr ""
 #~ msgstr "内容"
 
 #, fuzzy
-#~ msgid "The page has been created."
-#~ msgstr "团队已经创建。"
-
-#, fuzzy
 #~ msgid "The page has been modified."
 #~ msgstr "\"征稿启事已经修改。\""
 
 #, fuzzy
 #~ msgid "The page has been deleted."
 #~ msgstr "标签已被删除。"
-
-#, fuzzy
-#~ msgid "Delete a page"
-#~ msgstr "删除阶段"
 
 #, fuzzy, python-format
 #~ msgid "Are you sure you want to delete the page <strong>%(name)s</strong>?"
@@ -10230,10 +12032,6 @@ msgstr ""
 #~ msgstr "我们在保存您的输入时遇到问题。请查看下面的细节。"
 
 #, fuzzy
-#~ msgid "The new page has been created."
-#~ msgstr "团队已经创建。"
-
-#, fuzzy
 #~ msgid "Venueless integration"
 #~ msgstr "待处理的邀请"
 
@@ -10257,10 +12055,6 @@ msgstr ""
 #~ msgstr "待处理的邀请"
 
 #, fuzzy
-#~ msgid "Go to video"
-#~ msgstr "去 API"
-
-#, fuzzy
 #~ msgid "Please provide a Vimeo URL!"
 #~ msgstr "请提供一篇评论文本！"
 
@@ -10272,17 +12066,9 @@ msgstr ""
 #~ msgid "The Vimeo URLs were updated."
 #~ msgstr "匿名化已更新。"
 
-#, fuzzy
-#~ msgid "Enter one email address per line."
-#~ msgstr "组织者电子邮件地址"
-
 #, fuzzy, python-format
 #~ msgid "“%(email)s” is not a valid email address."
 #~ msgstr "请提供有效的电子邮件地址。"
-
-#, fuzzy
-#~ msgid "Please enter at least one email address!"
-#~ msgstr "请提供一个有效的电子邮件地址！"
 
 #, python-brace-format
 #~ msgid "The code can be redeemed multiple times ({num})."
@@ -10304,9 +12090,6 @@ msgstr ""
 
 #~ msgid "The profile was modified."
 #~ msgstr "个人资料已修改。"
-
-#~ msgid "Speaker profile"
-#~ msgstr "演讲者资料"
 
 #~ msgid "Your avatar"
 #~ msgstr "你的头像"
@@ -10371,9 +12154,6 @@ msgstr ""
 #~ msgid "An invitation to the event orga was retracted."
 #~ msgstr "\"活动 orga 的邀请被撤回了。\""
 
-#~ msgid "An invitation to the event orga was sent."
-#~ msgstr "一份邀请函已经发送至orga的活动。"
-
 #~ msgid "What do you think?"
 #~ msgstr "你认为怎么样？"
 
@@ -10436,9 +12216,6 @@ msgstr ""
 #~ msgstr ""
 #~ "请在此处邀请另一个发言人参加您的提案。您可以给他们这个链接，而不是让我们发"
 #~ "送电子邮件（可能会被归类为垃圾邮件）。"
-
-#~ msgid "Current state of your proposal:"
-#~ msgstr "你的提案当前的状态："
 
 #~ msgid "This event is currently non-public. Only organisers can see it."
 #~ msgstr "此活动目前非公开。只有组织者可以看到。"
@@ -10540,9 +12317,6 @@ msgstr ""
 #~ msgid "Delete organiser"
 #~ msgstr "删除组织者"
 
-#~ msgid "Columns"
-#~ msgstr "栏目"
-
 #~ msgid ""
 #~ "Add important messages (e.g. “Please bring an HDMI adapter if required.”) "
 #~ "or files (e.g. a conference styleguide). <br> They are shown to the "
@@ -10556,10 +12330,6 @@ msgstr ""
 
 #~ msgid "All submitters"
 #~ msgstr "所有提交者"
-
-#, fuzzy
-#~ msgid "All tracks"
-#~ msgstr "使用轨道"
 
 #~ msgid ""
 #~ "Show this session on the list of featured sessions, once it was accepted"
@@ -10583,9 +12353,6 @@ msgstr ""
 #~ "答案将适当地显示在会议或演讲者页面上。请注意，在第一个答案被给出后，您不能"
 #~ "公开提问，以允许演讲者在发布信息前进行明确同意。"
 
-#~ msgid "Resend invitation"
-#~ msgstr "重新发送邀请。"
-
 #~ msgid ""
 #~ "Your API token has been regenerated. The previous token will not be "
 #~ "usable any longer."
@@ -10599,10 +12366,6 @@ msgstr ""
 
 #~ msgid "With rejected proposals"
 #~ msgstr "具有被拒绝的提案"
-
-#, fuzzy
-#~ msgid "Speaker information"
-#~ msgstr "演讲者信息"
 
 #, fuzzy
 #~ msgid "The API token has been revoked."
@@ -10622,9 +12385,6 @@ msgstr ""
 #~ msgid ""
 #~ "Generate a new token. The current token will not be usable any longer."
 #~ msgstr "生成新的令牌。当前令牌将不再可用。"
-
-#~ msgid "Invalidate and regenerate"
-#~ msgstr "使无效并重建"
 
 #~ msgid "Edit access code"
 #~ msgstr "编辑访问代码"
@@ -10667,13 +12427,6 @@ msgstr ""
 #~ msgid "Room deleted. Hopefully nobody was still in there …"
 #~ msgstr "房间已删除。希望没有人还在里面..."
 
-#~ msgid "Saved!"
-#~ msgstr "\"已保存！\""
-
-#, fuzzy
-#~ msgid "An organiser"
-#~ msgstr "组织者"
-
 #~ msgid "Questions"
 #~ msgstr "问题"
 
@@ -10686,9 +12439,6 @@ msgstr ""
 #~ msgid "Question"
 #~ msgstr "问题"
 
-#~ msgid "Not answered"
-#~ msgstr "未回答"
-
 #~ msgid "Unanswered questions reminder"
 #~ msgstr "未回答问题提醒"
 
@@ -10698,9 +12448,6 @@ msgstr ""
 
 #~ msgid "Activate question"
 #~ msgstr "激活问题"
-
-#~ msgid "Answer"
-#~ msgstr "答案"
 
 #~ msgid "New question"
 #~ msgstr "新问题"
@@ -10803,9 +12550,6 @@ msgstr ""
 #~ msgid "Your reviews have been saved."
 #~ msgstr "您的更改已保存。"
 
-#~ msgid "The tag has been saved."
-#~ msgstr "标签已保存。"
-
 #~ msgid "If possible, upload an image that is least 120 pixels wide."
 #~ msgstr "如果可能，请上传至少120像素宽的图像。"
 
@@ -10876,9 +12620,6 @@ msgstr ""
 
 #~ msgid "Text and deadline"
 #~ msgstr "文本和截止日期"
-
-#~ msgid "CfP open"
-#~ msgstr "征稿开放"
 
 #~ msgid "Sort by subject (a-z)"
 #~ msgstr "按主题排序（从A到Z）"
@@ -10977,9 +12718,6 @@ msgstr ""
 #~ msgid "Optional"
 #~ msgstr "可选的"
 
-#~ msgid "Live"
-#~ msgstr "现场直播"
-
 #~ msgctxt "Room information"
 #~ msgid "Room"
 #~ msgstr "房间"
@@ -11052,14 +12790,8 @@ msgstr ""
 #~ msgid "Your proposal"
 #~ msgstr "你的建议"
 
-#~ msgid "Your proposal:"
-#~ msgstr "你的提案："
-
 #~ msgid "Your draft:"
 #~ msgstr "草稿："
-
-#~ msgid "CfP"
-#~ msgstr "征文启示 (CfP)"
 
 #~ msgid "Access denied."
 #~ msgstr "访问被拒绝。"
@@ -11139,9 +12871,6 @@ msgstr ""
 #~ msgid "All confirmed speakers"
 #~ msgstr "所有确认的演讲者"
 
-#~ msgid "All rejected speakers"
-#~ msgstr "所有遭到拒绝的演讲者"
-
 #~ msgid "All canceled speakers"
 #~ msgstr "所有被取消的演讲者"
 
@@ -11159,9 +12888,6 @@ msgstr ""
 
 #~ msgid "All proposals of these types"
 #~ msgstr "所有这类建议"
-
-#~ msgid "Leave empty to include proposals of all session types."
-#~ msgstr "留空包括所有类型的提案。"
 
 #, fuzzy
 #~ msgid "Page history"

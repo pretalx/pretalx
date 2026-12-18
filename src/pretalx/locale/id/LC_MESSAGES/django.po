@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-07 15:20+0000\n"
+"POT-Creation-Date: 2026-12-18 23:33+0000\n"
 "PO-Revision-Date: 2023-02-28 19:43+0000\n"
 "Last-Translator: Robert Sim <contact@robertsky.com>\n"
 "Language-Team: none\n"
@@ -44,6 +44,10 @@ msgstr ""
 msgid "Schedule changes"
 msgstr ""
 
+#: pretalx/agenda/templates/agenda/changelog.html
+msgid "Go to this schedule version"
+msgstr ""
+
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have new sessions!"
 msgstr ""
@@ -68,6 +72,10 @@ msgstr ""
 
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have moved a session around: "
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/featured.html
+msgid "Featured sessions"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/featured.html
@@ -98,6 +106,8 @@ msgid "The first %(event_name)s schedule has been released!"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/feedback.html
+#: pretalx/agenda/templates/agenda/feedback_form.html
+#: pretalx/agenda/templates/agenda/talk.html
 #: pretalx/cfp/templates/cfp/event/user_submissions.html
 #: pretalx/orga/tables/feedback.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/base.html
@@ -122,25 +132,7 @@ msgid "You can’t give feedback for this session at this time."
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/agenda/templates/agenda/session_block.html
-#: pretalx/agenda/views/schedule.py
-msgid "You are signed up for this session."
-msgstr ""
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/agenda/templates/agenda/session_block.html
-#: pretalx/agenda/views/schedule.py pretalx/submission/domain/signup.py
-msgid "This session is currently full."
-msgstr ""
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-msgid "Signup required"
-msgstr ""
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/orga/templates/orga/includes/async_download.html
-#: pretalx/orga/templates/orga/includes/async_download_waiting.html
-msgid "Download"
+msgid "You’re signed up"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
@@ -148,24 +140,28 @@ msgid "Cancel signup"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
+#, fuzzy
+#| msgid "Session type"
+msgid "Session is full"
+msgstr "Jenis acara"
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+msgid "Signup required"
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+msgid "Sign up to attend"
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "You cannot sign up for this session with this account."
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/agenda/views/schedule.py
-msgid "Sign up"
-msgstr ""
-
-#: pretalx/agenda/templates/agenda/includes/signup.html
-#: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/common/templates/common/includes/modals.html
-#: pretalx/common/templates/common/logs.html
-#: pretalx/common/templates/common/widgets/profile_picture.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-msgid "Close"
-msgstr ""
+#, python-format
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Cancel your signup?"
@@ -187,7 +183,19 @@ msgid "You are signed up!"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
+#: pretalx/agenda/templates/agenda/session_block.html
+#: pretalx/agenda/views/schedule.py
+msgid "You are signed up for this session."
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Add it to your calendar so you don’t forget!"
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/includes/signup.html
+#: pretalx/orga/templates/orga/includes/async_download.html
+#: pretalx/orga/templates/orga/includes/async_download_waiting.html
+msgid "Download"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
@@ -206,6 +214,7 @@ msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Cancel"
 msgstr ""
 
@@ -242,21 +251,31 @@ msgid "%(minutes)smin"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/session_block.html
-#: pretalx/agenda/views/schedule.py pretalx/orga/forms/export.py
-#: pretalx/orga/tables/submission.py
+#: pretalx/agenda/views/schedule.py pretalx/submission/domain/signup.py
+msgid "This session is currently full."
+msgstr ""
+
+#: pretalx/agenda/templates/agenda/session_block.html
+#: pretalx/agenda/views/schedule.py pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/base.html
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
 #: pretalx/submission/models/submission.py pretalx/submission/models/track.py
 #: pretalx/submission/models/type.py
 msgid "Requires signup"
 msgstr ""
 
-#: pretalx/agenda/templates/agenda/speaker.html pretalx/orga/tables/feedback.py
+#: pretalx/agenda/templates/agenda/speaker.html
+#: pretalx/agenda/views/schedule.py
 #, fuzzy
 #| msgid "Session type"
 msgid "Session"
 msgid_plural "Sessions"
 msgstr[0] "Jenis acara"
+
+#: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
+msgid "This session’s header image"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/talk.html
 msgid "Favourite this session"
@@ -266,16 +285,17 @@ msgstr ""
 msgid "Remove this session from your favourites"
 msgstr ""
 
-#: pretalx/agenda/templates/agenda/talk.html
-msgid "This session’s header image"
+#: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
+msgid "Saved"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-msgid "See also:"
+#: pretalx/common/templates/common/includes/activity_list.html
+msgid "Details"
 msgstr ""
 
-#: pretalx/agenda/templates/agenda/talk.html
-msgid "This speaker also appears in:"
+#: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
+msgid "Around this session"
 msgstr ""
 
 #: pretalx/agenda/views/ascii.py
@@ -288,15 +308,19 @@ msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 #: pretalx/cfp/templates/cfp/event/invitation.html
+#: pretalx/common/tables/export.py pretalx/common/tables/filters.py
 #: pretalx/event/domain/event.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/domain/submission.py
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/question.py
 msgid "No"
 msgstr ""
 
-#: pretalx/agenda/views/schedule.py pretalx/event/domain/event.py
+#: pretalx/agenda/views/schedule.py pretalx/common/tables/export.py
+#: pretalx/common/tables/filters.py pretalx/event/domain/event.py
 #: pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/domain/submission.py
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/question.py
 msgid "Yes"
 msgstr ""
@@ -324,6 +348,8 @@ msgid "Your favourites could only be saved locally in your browser."
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
+#: pretalx/common/templates/common/tables/filter_bar.html
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
 msgid "Filters"
 msgstr ""
 
@@ -338,21 +364,11 @@ msgid "Languages"
 msgstr "Bahasa"
 
 #: pretalx/agenda/views/schedule.py
-#: pretalx/common/templates/common/question_answer.html
-msgid "No file provided"
-msgstr ""
-
-#: pretalx/agenda/views/schedule.py
 msgid "No location"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "No sessions match your current filters."
-msgstr ""
-
-#: pretalx/agenda/views/schedule.py
-#: pretalx/common/templates/common/question_answer.html
-msgid "No response"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
@@ -374,6 +390,12 @@ msgstr ""
 msgid "Resource"
 msgstr ""
 
+#: pretalx/agenda/views/schedule.py pretalx/orga/tables/schedule.py
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/schedule.py
+#: pretalx/schedule/models/room.py
+msgid "Rooms"
+msgstr ""
+
 #: pretalx/agenda/views/schedule.py
 msgid "An error occurred while loading the schedule. Please try again later."
 msgstr ""
@@ -384,6 +406,10 @@ msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "Show results"
+msgstr ""
+
+#: pretalx/agenda/views/schedule.py
+msgid "Sign up"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
@@ -403,12 +429,20 @@ msgstr ""
 msgid "Your signed-up sessions could not be loaded. Please try again later."
 msgstr ""
 
-#: pretalx/agenda/views/schedule.py pretalx/common/log.py
-#: pretalx/orga/forms/review.py pretalx/orga/templates/orga/base.html
-#: pretalx/orga/views/submission.py
+#: pretalx/agenda/views/schedule.py pretalx/orga/forms/review.py
+#: pretalx/orga/tables/submission.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/submission.py pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-#: pretalx/submission/models/submission.py
+#: pretalx/submission/models/submission.py pretalx/submission/models/tag.py
 msgid "Tags"
+msgstr ""
+
+#: pretalx/agenda/views/schedule.py
+msgid "Event timezone"
+msgstr ""
+
+#: pretalx/agenda/views/schedule.py
+msgid "Your timezone"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
@@ -419,12 +453,11 @@ msgstr ""
 msgid "Toggle signed-up filter"
 msgstr ""
 
-#: pretalx/agenda/views/schedule.py pretalx/common/log.py
-#: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/cfp.py
-#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#: pretalx/submission/interfaces/forms/submission.py
+#: pretalx/agenda/views/schedule.py pretalx/mail/interfaces/filters.py
+#: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/cfp.py pretalx/orga/views/dashboard.py
 #: pretalx/submission/models/access_code.py
-#: pretalx/submission/models/question.py
+#: pretalx/submission/models/question.py pretalx/submission/models/track.py
 msgid "Tracks"
 msgstr ""
 
@@ -437,6 +470,10 @@ msgstr ""
 msgid "Your signup has been cancelled."
 msgstr ""
 
+#: pretalx/api/views/schedule.py pretalx/orga/views/schedule.py
+msgid "This schedule version was already released."
+msgstr ""
+
 #: pretalx/cfp/flow/base.py
 msgid "Your file upload could not be processed. Please try again."
 msgstr ""
@@ -447,14 +484,24 @@ msgstr ""
 
 #: pretalx/cfp/flow/steps.py
 msgid ""
-"Your draft was saved. You can continue to edit it as long as the CfP is open."
+"Congratulations, you’ve submitted your proposal! You can continue to make "
+"changes to it up to the submission deadline, and you will be notified of any "
+"changes or questions."
+msgstr ""
+
+#: pretalx/cfp/flow/steps.py
+msgid "Your draft has been saved. Confirm your email address to continue."
 msgstr ""
 
 #: pretalx/cfp/flow/steps.py
 msgid ""
-"Congratulations, you’ve submitted your proposal! You can continue to make "
-"changes to it up to the submission deadline, and you will be notified of any "
-"changes or questions."
+"Congratulations, you’ve submitted your proposal! Confirm your email address "
+"to continue."
+msgstr ""
+
+#: pretalx/cfp/flow/steps.py
+msgid ""
+"Your draft was saved. You can continue to edit it as long as the CfP is open."
 msgstr ""
 
 #: pretalx/cfp/flow/steps.py
@@ -485,7 +532,7 @@ msgid ""
 "help."
 msgstr ""
 
-#: pretalx/cfp/flow/steps.py
+#: pretalx/cfp/flow/steps.py pretalx/person/interfaces/filters.py
 msgid "Account"
 msgstr ""
 
@@ -500,7 +547,7 @@ msgid ""
 "your proposal or to view its current state."
 msgstr ""
 
-#: pretalx/cfp/flow/steps.py
+#: pretalx/cfp/flow/steps.py pretalx/orga/views/speaker.py
 msgid "Profile"
 msgstr ""
 
@@ -520,6 +567,7 @@ msgstr ""
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/review/bulk.html
 #: pretalx/orga/templates/orga/review/bulk_tag.html
+#: pretalx/orga/templates/orga/speaker/form.html
 #: pretalx/orga/templates/orga/submission/review.html
 msgid "Title"
 msgstr ""
@@ -528,14 +576,16 @@ msgstr ""
 msgid "Additional speakers"
 msgstr ""
 
-#: pretalx/cfp/flow/utils.py pretalx/schedule/interfaces/forms/room.py
+#: pretalx/cfp/flow/utils.py pretalx/person/interfaces/forms/profile.py
+#: pretalx/schedule/interfaces/forms/room.py
 msgid "Availability"
 msgstr ""
 
 #: pretalx/cfp/flow/utils.py
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#: pretalx/orga/forms/export.py
+#: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/review.html
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/resource.py
 msgid "Resources"
 msgstr ""
@@ -650,6 +700,15 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/phrases.py
+#, python-format
+msgid ""
+"You can submit %(limit)s proposal to this event and have reached that limit."
+msgid_plural ""
+"You can submit up to %(limit)s proposals to this event and have reached that "
+"limit."
+msgstr[0] ""
+
+#: pretalx/cfp/phrases.py
 msgid ""
 "This proposal cannot be edited at this time. Please contact the organisers "
 "if you need to make changes."
@@ -687,6 +746,7 @@ msgid "Please provide a valid email address."
 msgstr ""
 
 #: pretalx/cfp/phrases.py pretalx/orga/views/organiser.py
+#: pretalx/orga/views/speaker.py
 msgid "The invitation has been sent."
 msgstr ""
 
@@ -700,14 +760,15 @@ msgid ""
 "submitted successfully!"
 msgstr ""
 
-#: pretalx/cfp/phrases.py pretalx/common/log.py pretalx/orga/views/cfp.py
+#: pretalx/cfp/phrases.py pretalx/orga/views/cfp.py
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/models/question.py
 msgid "Custom fields"
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/event/cfp.html
-#, python-format
-msgid ""
-"Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
+#: pretalx/cfp/templates/cfp/event/cfp.html pretalx/common/log.py
+#: pretalx/orga/templates/orga/base.html pretalx/submission/models/cfp.py
+msgid "Call for Proposals"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
@@ -721,6 +782,16 @@ msgid "Submissions closed on %(deadline)s (%(timezone)s)."
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
+#, python-format
+msgid ""
+"Submissions close on %(deadline)s (%(timezone)s), %(until_string)s from now."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/cfp.html
+msgid "Submissions are only possible with an access code."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
 msgid "Submit a proposal"
 msgstr ""
@@ -729,22 +800,87 @@ msgstr ""
 msgid "Proposals are closed"
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
-#: pretalx/submission/enums.py
+#: pretalx/cfp/templates/cfp/event/claim.html
+#: pretalx/cfp/templates/cfp/event/claim_auth.html
+msgid "Claim your speaker profile"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid "This invitation link is not valid"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid ""
+"This invitation may have been retracted or replaced by a newer one. Please "
+"contact the event organisers to receive a new invitation link."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid "Merge your speaker profiles"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#: pretalx/cfp/templates/cfp/event/claim_auth.html
+#, python-format
+msgid "The organisers of %(event)s have set up a speaker profile for you."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, python-format
+msgid ""
+"As you already had a speaker profile for %(event)s, the two profiles will be "
+"combined into one. Please choose which version to keep for each field below."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid "Organiser version"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+#, fuzzy
+#| msgctxt "Version of the conference schedule"
+#| msgid "Version"
+msgid "Your version"
+msgstr "Jenis acara"
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid "Merge profiles"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html pretalx/common/forms/fields.py
+#: pretalx/common/templates/common/widgets/profile_picture.html
+#: pretalx/orga/templates/orga/admin/user_detail.html
+#: pretalx/person/interfaces/forms/profile.py pretalx/person/models/picture.py
+#: pretalx/person/models/profile.py
+msgid "Profile picture"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim.html
+msgid "Claim this profile"
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/claim_auth.html
+msgid ""
+"To claim and manage it yourself, please log in or create an account first. "
+"You will be able to review the profile before accepting it."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
+#: pretalx/orga/views/dashboard.py pretalx/submission/enums.py
 msgid "accepted"
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
 #: pretalx/orga/views/dashboard.py pretalx/submission/enums.py
 msgid "confirmed"
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
 #: pretalx/submission/enums.py
 msgid "Cancelled"
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/event/fragment_state.html pretalx/common/log.py
+#: pretalx/cfp/templates/cfp/event/fragment_state.html
 #: pretalx/submission/enums.py
 msgid "withdrawn"
 msgstr ""
@@ -806,10 +942,6 @@ msgid ""
 "can re-use your account to log in for this event."
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/event/recover.html
-msgid "Set your password to access your profile and proposals"
-msgstr ""
-
 #: pretalx/cfp/templates/cfp/event/submission_base.html
 #: pretalx/orga/templates/orga/submission/content.html
 msgid "Create proposal"
@@ -820,7 +952,8 @@ msgid "Save as draft"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/submission_base.html
-#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/auth/reauth.html
+#: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/exports.py
 msgid "Continue"
 msgstr ""
 
@@ -873,6 +1006,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/user_profile.html
+#: pretalx/orga/templates/orga/base.html
 msgid "Your profile"
 msgstr ""
 
@@ -888,10 +1022,6 @@ msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/user_profile.html
 msgid "Your Account"
-msgstr ""
-
-#: pretalx/cfp/templates/cfp/event/user_profile.html
-msgid "You can change your login data here."
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/user_profile.html
@@ -1007,6 +1137,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/user_submission_edit.html
+#: pretalx/orga/templates/orga/includes/submit_row.html
 #: pretalx/orga/views/mails.py
 msgid "Discard"
 msgstr ""
@@ -1084,15 +1215,22 @@ msgstr ""
 msgid "Submit something now!"
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/includes/_resource_row.html
-#: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
-#: pretalx/orga/forms/review.py pretalx/person/models/information.py
-#: pretalx/submission/models/resource.py
-msgid "File"
+#: pretalx/cfp/templates/cfp/event/verification.html
+#: pretalx/cfp/templates/cfp/event/verify.html
+#: pretalx/common/templates/common/auth/verify_content.html
+#: pretalx/orga/templates/orga/auth/verification.html
+#: pretalx/orga/templates/orga/auth/verify.html
+msgid "Confirm your email address"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 msgid "Resources will be publicly visible unless marked as private."
+msgstr ""
+
+#: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
+#: pretalx/orga/forms/review.py pretalx/person/models/information.py
+#: pretalx/submission/models/resource.py
+msgid "File"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
@@ -1138,7 +1276,9 @@ msgid "Pending invitation"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#: pretalx/orga/views/organiser.py pretalx/orga/views/submission.py
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+#: pretalx/orga/views/organiser.py pretalx/orga/views/speaker.py
+#: pretalx/orga/views/submission.py
 msgid "Retract invitation"
 msgstr ""
 
@@ -1149,12 +1289,15 @@ msgstr ""
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/tables/cfp.py
 #: pretalx/orga/templates/orga/submission/review.html pretalx/orga/views/cfp.py
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/submission.py
 msgid "Session type"
 msgstr "Jenis acara"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#: pretalx/orga/tables/submission.py pretalx/submission/models/submission.py
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/submission/review.html
+#: pretalx/submission/models/submission.py
 msgid "Duration"
 msgstr ""
 
@@ -1174,9 +1317,11 @@ msgid ""
 "with the organisers."
 msgstr ""
 
-#: pretalx/cfp/templates/cfp/index.html
+#: pretalx/cfp/templates/cfp/index.html pretalx/event/models/event.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#: pretalx/orga/templates/orga/base.html pretalx/orga/templates/orga/user.html
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/organiser/list.html
+#: pretalx/orga/templates/orga/user.html pretalx/person/interfaces/filters.py
 msgid "Events"
 msgstr ""
 
@@ -1204,12 +1349,57 @@ msgstr ""
 msgid "Are you really sure? Please tick the box"
 msgstr ""
 
-#: pretalx/cfp/views/user.py pretalx/orga/views/submission.py
+#: pretalx/cfp/views/user.py pretalx/orga/views/speaker.py
+#: pretalx/orga/views/submission.py
 msgid "The invitation has been retracted."
 msgstr ""
 
 #: pretalx/cfp/views/user.py
 msgid "You cannot accept this invitation."
+msgstr ""
+
+#: pretalx/common/files.py
+msgid "Images"
+msgstr ""
+
+#: pretalx/common/files.py
+msgid "Documents"
+msgstr ""
+
+#: pretalx/common/files.py
+msgid "Presentations"
+msgstr ""
+
+#: pretalx/common/files.py
+msgid "Spreadsheets"
+msgstr ""
+
+#: pretalx/common/files.py
+msgid "Archives"
+msgstr ""
+
+#: pretalx/common/forms/exports.py
+msgid "Save export"
+msgstr ""
+
+#: pretalx/common/forms/exports.py
+msgid ""
+"You can re-run a saved export to download current data in the same format."
+msgstr ""
+
+#: pretalx/common/forms/exports.py pretalx/common/models/exports.py
+#: pretalx/orga/tables/table_export.py
+msgid "Export format"
+msgstr ""
+
+#: pretalx/common/forms/exports.py pretalx/orga/tables/table_export.py
+msgid "Table"
+msgstr ""
+
+#: pretalx/common/forms/exports.py
+msgid ""
+"Pick the data you want to export. You can configure fields, filters and the "
+"file format in the next step."
 msgstr ""
 
 #: pretalx/common/forms/fields.py
@@ -1225,10 +1415,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/forms/fields.py
-#: pretalx/common/templates/common/widgets/profile_picture.html
-#: pretalx/orga/templates/orga/admin/user_detail.html
-#: pretalx/person/models/picture.py pretalx/person/models/profile.py
-msgid "Profile picture"
+#: pretalx/submission/interfaces/forms/question.py
+msgid "Could not read file."
 msgstr ""
 
 #: pretalx/common/forms/fields.py
@@ -1281,57 +1469,14 @@ msgstr ""
 msgid "Please fill in your availability!"
 msgstr ""
 
-#: pretalx/common/forms/log.py
-msgid "Object type"
-msgstr ""
-
-#: pretalx/common/forms/log.py pretalx/orga/forms/review.py
-msgid "Action"
-msgstr ""
-
-#: pretalx/common/forms/log.py
-#, fuzzy
-#| msgid "Session type"
-msgid "All object types"
-msgstr "Jenis acara"
-
-#: pretalx/common/forms/log.py
-#, fuzzy
-#| msgid "Session type"
-msgid "All action types"
-msgstr "Jenis acara"
-
-#: pretalx/common/forms/log.py
-msgctxt "history filter category"
-msgid "Other"
+#: pretalx/common/forms/fields.py
+msgid ""
+"Click or tap a slot to mark it as available, or use the “All day” button at "
+"the top to mark the whole day as available."
 msgstr ""
 
 #: pretalx/common/forms/mixins.py
 msgid "You are trying to change read-only data."
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "A–Z / low to high ↑"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Z–A / high to low ↓"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Columns"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Sort by"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Sort direction"
-msgstr ""
-
-#: pretalx/common/forms/tables.py
-msgid "Then by"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
@@ -1353,6 +1498,26 @@ msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Your passwords don’t match."
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "No file selected"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Choose file"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Current file"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Remove"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Undo"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
@@ -1383,6 +1548,31 @@ msgstr ""
 
 #: pretalx/common/forms/widgets.py
 #, python-brace-format
+msgid "All times are in the event timezone, {tz}."
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "All day"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "No rooms open"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Show all 24 hours"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Marked as available"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+msgid "Marked as available (no rooms open)"
+msgstr ""
+
+#: pretalx/common/forms/widgets.py
+#, python-brace-format
 msgid "{count} events"
 msgstr ""
 
@@ -1398,96 +1588,8 @@ msgid ""
 "corrupted image."
 msgstr ""
 
-#: pretalx/common/log.py pretalx/mail/interfaces/forms/compose.py
-#: pretalx/orga/tables/cfp.py pretalx/orga/tables/mail.py
-#: pretalx/orga/tables/speaker.py pretalx/orga/tables/submission.py
-#: pretalx/orga/templates/orga/submission/stats.html
-#: pretalx/orga/views/admin.py
-msgid "Proposals"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Custom field options"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/tables/submission.py
-#: pretalx/orga/templates/orga/review/bulk.html
-#: pretalx/orga/templates/orga/review/dashboard.html
-#: pretalx/orga/templates/orga/submission/base.html
-#: pretalx/orga/templates/orga/submission/content.html
-#: pretalx/orga/templates/orga/submission/review.html
-#: pretalx/orga/views/dashboard.py
-msgid "Reviews"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/submission/base.html
-msgid "Comments"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/tables/cfp.py
-#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#: pretalx/submission/interfaces/forms/submission.py
-#: pretalx/submission/models/access_code.py
-#: pretalx/submission/models/question.py
-msgid "Session types"
-msgstr ""
-
-#. Translators: Ideally a term that is as broad as possible, to refer to anybody who
-#. presents/owns a session. This word is also used to differentiate accepted „speakers“
-#. from not-yet-accepted „submitters“. Plural, used in headings.
-#: pretalx/common/log.py pretalx/orga/tables/submission.py
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-#: pretalx/schedule/phrases.py pretalx/submission/interfaces/exporters.py
-#: pretalx/submission/models/submission.py
-msgid "Speakers"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/base.html
-#: pretalx/orga/views/admin.py
-msgid "Users"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/views/mails.py
-msgid "Email templates"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/admin/admin.html
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/speaker/form.html
-msgid "Emails"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/base.html
-#: pretalx/orga/views/schedule.py
-msgid "Rooms"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Schedules"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Slots"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/event/domain/stages.py
-#: pretalx/orga/templates/orga/admin/user_detail.html
-#: pretalx/orga/templates/orga/mails/_placeholder_group.html
-#: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/event.py
-msgid "Event"
-msgid_plural "Events"
-msgstr[0] ""
-
-#: pretalx/common/log.py pretalx/orga/templates/orga/base.html
-msgid "Call for Proposals"
-msgstr ""
-
-#: pretalx/common/log.py pretalx/orga/tables/admin.py
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/admin.py
-#: pretalx/orga/views/organiser.py
-msgid "Teams"
+#: pretalx/common/log.py pretalx/person/models/user.py
+msgid "Account email"
 msgstr ""
 
 #: pretalx/common/log.py pretalx/common/models/mixins.py
@@ -1505,11 +1607,6 @@ msgstr ""
 msgid "Deleted"
 msgstr ""
 
-#: pretalx/common/log.py pretalx/orga/views/dashboard.py
-#: pretalx/submission/enums.py
-msgid "rejected"
-msgstr ""
-
 #: pretalx/common/log.py
 msgctxt "history log entry"
 msgid "Activated"
@@ -1525,6 +1622,38 @@ msgid "Reordered"
 msgstr ""
 
 #: pretalx/common/log.py
+msgctxt "history log entry"
+msgid "Released"
+msgstr ""
+
+#: pretalx/common/log.py pretalx/mail/enums.py
+#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
+msgctxt "email status"
+msgid "Sent"
+msgstr ""
+
+#: pretalx/common/log.py
+msgctxt "email status"
+msgid "Not sent"
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "Room hidden"
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "Room made visible"
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "State change queued"
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "Queued state change discarded"
+msgstr ""
+
+#: pretalx/common/log.py
 msgid "Option created"
 msgstr ""
 
@@ -1536,48 +1665,16 @@ msgstr ""
 msgid "Option deleted"
 msgstr ""
 
-#: pretalx/common/log.py pretalx/mail/enums.py
-#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
-msgctxt "email status"
-msgid "Sent"
+#: pretalx/common/log.py
+msgid "Signed up"
 msgstr ""
 
 #: pretalx/common/log.py
-msgid "Template created"
+msgid "Signup cancelled"
 msgstr ""
 
 #: pretalx/common/log.py
-msgid "Template modified"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Template deleted"
-msgstr ""
-
-#: pretalx/common/log.py
-msgctxt "history filter category"
-msgid "Schedule"
-msgstr ""
-
-#: pretalx/common/log.py
-msgctxt "history log entry"
-msgid "Released"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Room created"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Room modified"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "Room deleted"
-msgstr ""
-
-#: pretalx/common/log.py
-msgid "CfP modified"
+msgid "Signup deleted"
 msgstr ""
 
 #: pretalx/common/log.py
@@ -1672,6 +1769,10 @@ msgid "A team member was removed"
 msgstr ""
 
 #: pretalx/common/log.py
+msgid "The team was deleted."
+msgstr ""
+
+#: pretalx/common/log.py
 msgid "An email was created."
 msgstr ""
 
@@ -1685,6 +1786,11 @@ msgstr ""
 
 #: pretalx/common/log.py
 msgid "An email was sent."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid ""
+"An email was not sent to this speaker because they have no email address."
 msgstr ""
 
 #: pretalx/common/log.py
@@ -1748,6 +1854,18 @@ msgid "A custom field option was modified."
 msgstr ""
 
 #: pretalx/common/log.py
+msgid "A table export was added."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A table export was deleted."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A table export was modified."
+msgstr ""
+
+#: pretalx/common/log.py
 msgid "A tag was added."
 msgstr ""
 
@@ -1760,6 +1878,14 @@ msgid "A tag was modified."
 msgstr ""
 
 #: pretalx/common/log.py
+msgid "A review phase was activated."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A review phase was deleted."
+msgstr ""
+
+#: pretalx/common/log.py
 msgid "A new room was added."
 msgstr ""
 
@@ -1769,6 +1895,14 @@ msgstr ""
 
 #: pretalx/common/log.py
 msgid "A room was deleted."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A room was hidden."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A room was made visible again."
 msgstr ""
 
 #: pretalx/common/log.py
@@ -1793,6 +1927,14 @@ msgstr ""
 
 #: pretalx/common/log.py pretalx/orga/views/submission.py
 msgid "The proposal has been deleted."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A state change was queued."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The queued state change was discarded."
 msgstr ""
 
 #: pretalx/common/log.py
@@ -1936,11 +2078,33 @@ msgid "A track was modified."
 msgstr ""
 
 #: pretalx/common/log.py
+msgid "A speaker was created."
+msgstr ""
+
+#: pretalx/common/log.py
 msgid "A speaker has been marked as arrived."
 msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker has been marked as not arrived."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid ""
+"A speaker invitation was invalidated because the contact email address "
+"changed."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The speaker claimed their profile."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "A speaker was deleted."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The speaker was merged into an existing speaker account."
 msgstr ""
 
 #: pretalx/common/log.py
@@ -1953,6 +2117,10 @@ msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker information note was deleted."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "An attendee profile was deleted."
 msgstr ""
 
 #: pretalx/common/log.py
@@ -1987,6 +2155,39 @@ msgstr ""
 msgid "The user changed their email address."
 msgstr ""
 
+#: pretalx/common/log.py
+msgid "A verification email was sent."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The email address was verified."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The unverified email address was corrected."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The email verification state was set by an administrator."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "An email address change was requested."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The email address change was confirmed."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid "The email address change was cancelled."
+msgstr ""
+
+#: pretalx/common/log.py
+msgid ""
+"The email address change was cancelled because the address is already in use."
+msgstr ""
+
 #: pretalx/common/log.py pretalx/orga/tables/cfp.py
 #: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/cfp.py
 msgid "Custom field"
@@ -2004,13 +2205,36 @@ msgid "Email template"
 msgstr ""
 
 #: pretalx/common/log.py pretalx/event/models/organiser.py
-#: pretalx/orga/forms/export.py pretalx/orga/tables/signup.py
-#: pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/signup.py pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/organiser/team/update.html
-#: pretalx/person/models/user.py pretalx/submission/models/submission.py
+#: pretalx/orga/views/mails.py pretalx/submission/models/submission.py
 msgid "Email"
+msgstr ""
+
+#: pretalx/common/log.py pretalx/orga/templates/orga/admin/user_detail.html
+#: pretalx/orga/templates/orga/mails/_placeholder_group.html
+#: pretalx/orga/views/event.py
+msgid "Event"
+msgid_plural "Events"
+msgstr[0] ""
+
+#: pretalx/common/models/exports.py pretalx/event/models/event.py
+#: pretalx/event/models/organiser.py pretalx/orga/forms/submission.py
+#: pretalx/orga/tables/organiser.py pretalx/orga/tables/schedule.py
+#: pretalx/orga/tables/speaker.py pretalx/orga/templates/orga/admin/admin.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/event_list.html
+#: pretalx/orga/templates/orga/organiser/list.html
+#: pretalx/orga/templates/orga/organiser/team/update.html
+#: pretalx/orga/templates/orga/user.html
+#: pretalx/person/interfaces/forms/auth.py pretalx/person/models/auth_token.py
+#: pretalx/person/models/profile.py pretalx/person/models/user.py
+#: pretalx/schedule/models/room.py pretalx/submission/interfaces/tables.py
+#: pretalx/submission/models/review.py pretalx/submission/models/track.py
+#: pretalx/submission/models/type.py
+msgid "Name"
 msgstr ""
 
 #: pretalx/common/models/mixins.py
@@ -2052,9 +2276,14 @@ msgctxt "category of items"
 msgid "Other"
 msgstr ""
 
+#: pretalx/common/tables/columns.py
+#: pretalx/orga/templates/orga/submission/list.html
+msgid "More actions"
+msgstr ""
+
 #. Translators: This is the label on edit buttons.
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
-#: pretalx/orga/templates/orga/user.html
+#: pretalx/common/views/generic.py pretalx/orga/templates/orga/user.html
 #: pretalx/orga/templatetags/orga_edit_link.py
 msgid "Edit"
 msgstr ""
@@ -2063,17 +2292,97 @@ msgstr ""
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
 #: pretalx/orga/templates/orga/submission/delete.html
 #: pretalx/orga/templates/orga/submission/review_fragment.html
-#: pretalx/orga/templates/orga/submission/state_dropdown.html
 msgid "Delete"
-msgstr ""
-
-#: pretalx/common/tables/columns.py
-#: pretalx/orga/templates/orga/cfp/question/_form.html
-msgid "Move item"
 msgstr ""
 
 #: pretalx/common/tables/columns.py pretalx/orga/tables/cfp.py
 msgid "Copy access code link"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+#, fuzzy
+#| msgid "Language"
+msgid "All languages"
+msgstr "Bahasa"
+
+#. Translators: Used both for language selection for users, and for the language
+#. attribute of events and sessions.
+#: pretalx/common/tables/export.py pretalx/common/text/phrases.py
+#: pretalx/orga/tables/mail.py pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
+#: pretalx/submission/models/submission.py
+msgid "Language"
+msgstr "Bahasa"
+
+#: pretalx/common/tables/export.py
+msgid "List separator"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid ""
+"How multiple values in one cell are separated, for example several speakers "
+"of one session."
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Newline"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Comma"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "CSV"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Field separator"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Semicolon"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Tab"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "JSON"
+msgstr ""
+
+#: pretalx/common/tables/export.py
+msgid "Microsoft Excel"
+msgstr ""
+
+#: pretalx/common/tables/filters.py
+msgid "Search full text"
+msgstr ""
+
+#: pretalx/common/tables/log.py
+msgid "Object type"
+msgstr ""
+
+#: pretalx/common/tables/log.py
+#, fuzzy
+#| msgid "Session type"
+msgid "All object types"
+msgstr "Jenis acara"
+
+#: pretalx/common/tables/log.py pretalx/orga/forms/review.py
+msgid "Action"
+msgstr ""
+
+#: pretalx/common/tables/log.py
+#, fuzzy
+#| msgid "Session type"
+msgid "All action types"
+msgstr "Jenis acara"
+
+#: pretalx/common/tables/table.py pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/submission.py
+msgid "ID"
 msgstr ""
 
 #: pretalx/common/templates/400.html
@@ -2101,6 +2410,134 @@ msgstr ""
 msgid "We have encountered an error."
 msgstr ""
 
+#: pretalx/common/templates/common/auth/base.html
+#: pretalx/orga/templates/orga/base.html
+msgid "The pretalx logo"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/base.html
+#: pretalx/common/templates/common/base.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+msgid "The event’s logo"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#, python-format
+msgid "Your requested change to %(email)s has expired."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Confirmation links are valid for 24 hours."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+#, python-format
+msgid ""
+"Your change to %(email)s is awaiting confirmation. We have sent a "
+"confirmation link to that address."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/pending_email_notice.html
+msgid "Cancel email change"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+msgid "One more step: confirm your email address"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#: pretalx/common/text/phrases.py
+#, python-format
+msgid ""
+"We have sent a confirmation link to %(email)s. Please open that link to "
+"confirm that this address belongs to you."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+msgid "Send the email again"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+msgid "Wrong address?"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+msgid ""
+"If you mistyped your email address, you can correct it here. We will send "
+"the confirmation link to the new address instead."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verification_content.html
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Change email address"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "This link has expired"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Request a fresh link"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "This email address is already verified"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Your email address has already been confirmed."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "This email change has expired"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid ""
+"The requested email address change was not confirmed within 24 hours, so it "
+"is no longer valid. Your current address remains unchanged."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "This email address is already in use"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid ""
+"Another account is already using this email address, so the change could not "
+"be applied. Your current address remains unchanged."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Confirm your new email address"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, python-format
+msgid ""
+"You requested to change your account email address to %(email)s. Please "
+"confirm the change:"
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+#, python-format
+msgid "Please confirm that %(email)s is your email address."
+msgstr ""
+
+#: pretalx/common/templates/common/auth/verify_content.html
+msgid "Confirm email address"
+msgstr ""
+
+#: pretalx/common/templates/common/base.html
+msgid "Your local time:"
+msgstr ""
+
+#: pretalx/common/templates/common/base.html
+#, python-brace-format
+msgid "{time} ({timezone})"
+msgstr ""
+
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
 msgid "Skip link"
@@ -2109,12 +2546,6 @@ msgstr ""
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
 msgid "Skip to main content"
-msgstr ""
-
-#: pretalx/common/templates/common/base.html
-#: pretalx/orga/templates/orga/auth/base.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-msgid "The event’s logo"
 msgstr ""
 
 #: pretalx/common/templates/common/base.html
@@ -2138,6 +2569,13 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
+#: pretalx/common/templates/common/base.html
+#: pretalx/common/templates/common/forms/auth.html
+#: pretalx/orga/templates/orga/auth/login.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+msgid "Log in"
+msgstr ""
+
 #: pretalx/common/templates/common/error.html
 msgid "Take a step back"
 msgstr ""
@@ -2152,12 +2590,6 @@ msgid "I already have an account"
 msgstr ""
 
 #: pretalx/common/templates/common/forms/auth.html
-#: pretalx/orga/templates/orga/auth/login.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-msgid "Log in"
-msgstr ""
-
-#: pretalx/common/templates/common/forms/auth.html
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "I need a new account"
 msgstr ""
@@ -2167,64 +2599,91 @@ msgstr ""
 msgid "Register"
 msgstr ""
 
-#: pretalx/common/templates/common/forms/field.html pretalx/orga/forms/cfp.py
-#: pretalx/orga/templates/orga/settings/form.html
+#: pretalx/common/templates/common/forms/field.html
+#: pretalx/common/templates/common/ui/form_row.html pretalx/orga/forms/cfp.py
 msgid "Optional"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/_table.html
-msgid "Table options"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/submission/speakers.html
+msgid "Drag to reorder"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#, python-brace-format
+msgid "Moved to position {position} of {total}"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table.html
+msgid "Nothing to show here."
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Table options"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Reset to defaults"
 msgstr ""
 
-#. Translators: This is the label on save buttons.
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
-msgid "Save"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "More export options"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Print this table"
-msgstr ""
-
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Print"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Print options"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Add selected columns"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgctxt "noun: data export"
+msgid "Export"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/common/templates/common/widgets/profile_picture.html
-msgctxt "button"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
+msgid "Columns"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/schedule/models/room.py
+msgid "Hidden"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Hide column"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
+msgid "Sort"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Add"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Remove selected columns"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Sort by"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-msgctxt "button"
-msgid "Remove"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Sort direction"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Move up"
+#: pretalx/common/templates/common/includes/_table_toolbar.html
+msgid "Remove sort level"
 msgstr ""
 
-#: pretalx/common/templates/common/includes/_table.html
-msgid "Move down"
+#: pretalx/common/templates/common/includes/activity_list.html
+msgid "Log Detail"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/footer.html
@@ -2240,8 +2699,33 @@ msgstr ""
 msgid "Imprint"
 msgstr ""
 
+#: pretalx/common/templates/common/includes/modals.html
+#: pretalx/common/templates/common/ui/dialog.html
+#: pretalx/common/templates/common/widgets/profile_picture.html
+#: pretalx/orga/templates/orga/cfp/editor.html
+msgid "Close"
+msgstr ""
+
 #: pretalx/common/templates/common/includes/nonpublic.html
 msgid "This schedule-related page is non-public. Only organisers can see it."
+msgstr ""
+
+#: pretalx/common/templates/common/includes/pagination.html
+#, python-format
+msgid "Page %(page)s"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/pagination.html
+msgid "Click to jump to a page"
+msgstr ""
+
+#: pretalx/common/templates/common/includes/pagination.html
+#, python-format
+msgid "Enter a page number between 1 and %(max)s."
+msgstr ""
+
+#: pretalx/common/templates/common/includes/pagination.html
+msgid "Invalid page number."
 msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
@@ -2265,22 +2749,12 @@ msgstr ""
 msgid "<strong>%(number)s</strong> attendees signed up"
 msgstr ""
 
-#: pretalx/common/templates/common/logs.html
-msgid "Recent Changes"
+#: pretalx/common/templates/common/question_answer.html
+msgid "No file provided"
 msgstr ""
 
-#: pretalx/common/templates/common/logs.html
-#: pretalx/orga/templates/orga/event/history_detail_content.html
-msgid "This change was performed by an event organiser."
-msgstr ""
-
-#: pretalx/common/templates/common/logs.html
-msgid "View detailed changes"
-msgstr ""
-
-#: pretalx/common/templates/common/logs.html
-#: pretalx/orga/templates/orga/event/history_detail.html
-msgid "Log Detail"
+#: pretalx/common/templates/common/question_answer.html
+msgid "No response"
 msgstr ""
 
 #: pretalx/common/templates/common/redirect.html
@@ -2304,8 +2778,57 @@ msgstr ""
 msgid "Proceed to %(host)s"
 msgstr ""
 
+#: pretalx/common/templates/common/tables/filter_bar.html
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr ""
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgctxt "table filter button"
+msgid "Filter"
+msgstr ""
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+msgid "Clear all filters"
+msgstr ""
+
+#: pretalx/common/templates/common/tables/filter_bar.html
+#, python-format
+msgid "Showing %(shown)s of %(total)s results"
+msgstr ""
+
 #: pretalx/common/templates/common/widgets/biography.html
 msgid "Use a biography from another event"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/copyable_input.html
+#: pretalx/common/templatetags/copyable.py
+msgid "Copied!"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/copyable_input.html
+#: pretalx/common/templatetags/copyable.py
+msgid "Failed to copy"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/copyable_input.html
+#: pretalx/common/templatetags/copyable.py
+msgid "Copy"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/css_input.html
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/includes/sidebar_nav.html
+msgid "Toggle"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/css_input.html
+#: pretalx/event/models/event.py
+msgid "Custom Event CSS"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/css_input.html
+msgid "You can type in your CSS instead of uploading it, too."
 msgstr ""
 
 #. Translators: Text is used to describe the main text body of an email, or of
@@ -2313,7 +2836,9 @@ msgstr ""
 #. the "text" input type used in questions.
 #: pretalx/common/templates/common/widgets/markdown.html
 #: pretalx/common/text/phrases.py pretalx/mail/models/queued_mail.py
-#: pretalx/mail/models/templates.py pretalx/person/models/information.py
+#: pretalx/mail/models/templates.py pretalx/orga/forms/submission.py
+#: pretalx/person/interfaces/forms/profile.py
+#: pretalx/person/models/information.py
 msgid "Text"
 msgstr ""
 
@@ -2364,6 +2889,15 @@ msgid "Change"
 msgstr ""
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
+msgctxt "button"
+msgid "Add"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/profile_picture.html
+msgid "New picture, not saved yet"
+msgstr ""
+
+#: pretalx/common/templates/common/widgets/profile_picture.html
 msgid "Upload image"
 msgstr ""
 
@@ -2388,22 +2922,6 @@ msgstr ""
 #: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/orga/templates/orga/includes/async_download.html
 msgid "Back"
-msgstr ""
-
-#: pretalx/common/templates/common/widgets/toggle_choice.html
-msgid "Toggle value"
-msgstr ""
-
-#: pretalx/common/templatetags/copyable.py
-msgid "Copy"
-msgstr ""
-
-#: pretalx/common/templatetags/copyable.py
-msgid "Copied!"
-msgstr ""
-
-#: pretalx/common/templatetags/copyable.py
-msgid "Failed to copy"
 msgstr ""
 
 #: pretalx/common/templatetags/times.py
@@ -2437,6 +2955,11 @@ msgstr ""
 #. Translators: This is the label on buttons that trigger the sending of emails.
 #: pretalx/common/text/phrases.py
 msgid "Send"
+msgstr ""
+
+#. Translators: This is the label on save buttons.
+#: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
+msgid "Save"
 msgstr ""
 
 #: pretalx/common/text/phrases.py pretalx/submission/models/review.py
@@ -2532,6 +3055,10 @@ msgid "The password was reset."
 msgstr ""
 
 #: pretalx/common/text/phrases.py
+msgid "The pending email change has been cancelled."
+msgstr ""
+
+#: pretalx/common/text/phrases.py
 #, python-brace-format
 msgid "You can use {link_start}Markdown{link_end} here."
 msgstr ""
@@ -2545,14 +3072,6 @@ msgstr ""
 msgctxt "closing quotation mark"
 msgid "”"
 msgstr ""
-
-#. Translators: Used both for language selection for users, and for the language
-#. attribute of events and sessions.
-#: pretalx/common/text/phrases.py pretalx/orga/tables/mail.py
-#: pretalx/orga/tables/speaker.py pretalx/orga/tables/submission.py
-#: pretalx/submission/models/submission.py
-msgid "Language"
-msgstr "Bahasa"
 
 #. Translators: Used as settings/section heading
 #: pretalx/common/text/phrases.py
@@ -2605,14 +3124,6 @@ msgctxt "action: filter/narrow down results"
 msgid "Filter"
 msgstr ""
 
-#: pretalx/common/ui.py
-msgid "Documentation"
-msgstr ""
-
-#: pretalx/common/ui.py
-msgid "Go to API"
-msgstr ""
-
 #: pretalx/common/update_check.py
 msgid "pretalx update available"
 msgstr ""
@@ -2647,6 +3158,11 @@ msgstr ""
 
 #: pretalx/common/validators.py
 msgid "Please either pick some events, or grant access to all your events!"
+msgstr ""
+
+#: pretalx/common/views/generic.py
+#: pretalx/orga/templates/orga/submission/base.html
+msgid "History"
 msgstr ""
 
 #: pretalx/common/views/generic.py
@@ -2688,13 +3204,29 @@ msgstr ""
 msgid "Could not start background task. Please try again."
 msgstr ""
 
+#: pretalx/common/views/verification.py pretalx/person/validators.py
+msgid "There already exists an account for this email address."
+msgstr ""
+
+#: pretalx/common/views/verification.py pretalx/person/models/user.py
+#: pretalx/person/validators.py
+msgid "Please choose a different email address."
+msgstr ""
+
+#: pretalx/common/views/verification.py
+msgid "Your new email address is confirmed and active now."
+msgstr ""
+
+#: pretalx/common/views/verification.py
+msgid "Your email address is now verified."
+msgstr ""
+
 #: pretalx/event/domain/event.py
 #, python-brace-format
 msgid "Team {event.name}"
 msgstr ""
 
-#: pretalx/event/domain/event.py pretalx/event/domain/stages.py
-#: pretalx/orga/templates/orga/base.html
+#: pretalx/event/domain/event.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/review.html
 #: pretalx/submission/models/review.py
 msgid "Review"
@@ -2716,86 +3248,6 @@ msgstr ""
 
 #: pretalx/event/domain/mail.py
 msgid "News from your content system"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Preparation"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Configure the event"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Gather your team"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Write a CfP"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Customise email templates"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "CfP is open"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Monitor proposals"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Submit sessions for your speakers"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Invite reviewers"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Let reviewers do their work"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Accept or reject proposals"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Build your first schedule"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Release schedules as needed"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Inform your speakers about the infrastructure"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Provide a point of contact for the speakers"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Enjoy the event!"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Wrapup"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Monitor incoming feedback"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Embed session recordings if available"
-msgstr ""
-
-#: pretalx/event/domain/stages.py
-msgid "Release next event date?"
 msgstr ""
 
 #: pretalx/event/domain/team.py
@@ -2853,10 +3305,6 @@ msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Users will be able to submit proposals in these languages."
-msgstr ""
-
-#: pretalx/event/interfaces/forms/event.py
-msgid "You can type in your CSS instead of uploading it, too."
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
@@ -3027,17 +3475,9 @@ msgid ""
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
-msgid "Use languages"
-msgstr ""
-
-#: pretalx/event/interfaces/forms/event.py
-msgid "Choose all languages that your event should be available in."
-msgstr ""
-
-#: pretalx/event/interfaces/forms/event.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
 #: pretalx/orga/templates/orga/organiser/detail.html
-#: pretalx/orga/views/organiser.py
+#: pretalx/orga/views/organiser.py pretalx/person/enums.py
 msgid "Organiser"
 msgstr ""
 
@@ -3045,18 +3485,6 @@ msgstr ""
 msgid ""
 "The organiser running the event can copy settings from previous events and "
 "share team permissions across all or multiple events."
-msgstr ""
-
-#: pretalx/event/interfaces/forms/event.py
-msgid ""
-"This is the address your event will be available at. Should be short, only "
-"contain lowercase letters and numbers, and must be unique. We recommend some "
-"kind of abbreviation with less than 30 characters that can be easily "
-"remembered."
-msgstr ""
-
-#: pretalx/event/interfaces/forms/event.py
-msgid "You cannot change the slug later on!"
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
@@ -3075,10 +3503,48 @@ msgid "Do not copy"
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
+msgid "Use languages"
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "Choose all languages that your event should be available in."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py pretalx/event/models/event.py
+msgid "Your default language needs to be one of your active languages."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
 msgid ""
 "The default deadline for your Call for Proposals. You can assign additional "
 "deadlines to individual session types, which will take precedence over this "
 "deadline."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid ""
+"This is the address your event will be available at. Should be short, only "
+"contain lowercase letters and numbers, and must be unique. We recommend some "
+"kind of abbreviation with less than 30 characters that can be easily "
+"remembered."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "You cannot change the slug later on!"
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+#, python-brace-format
+msgid ""
+"Members of these teams have access to the event you are copying: {teams}."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "Their track limits will apply to the copied tracks, too."
+msgstr ""
+
+#: pretalx/event/interfaces/forms/event.py
+msgid "Give the same teams access to the new event"
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py pretalx/event/models/event.py
@@ -3095,20 +3561,6 @@ msgstr ""
 #: pretalx/event/models/event.py
 #, python-brace-format
 msgid "Invalid event slug – this slug is reserved: {value}."
-msgstr ""
-
-#: pretalx/event/models/event.py pretalx/event/models/organiser.py
-#: pretalx/orga/tables/organiser.py pretalx/orga/tables/schedule.py
-#: pretalx/orga/tables/speaker.py pretalx/orga/templates/orga/admin/admin.html
-#: pretalx/orga/templates/orga/cfp/editor.html
-#: pretalx/orga/templates/orga/organiser/team/update.html
-#: pretalx/orga/templates/orga/user.html
-#: pretalx/person/interfaces/forms/auth.py pretalx/person/models/auth_token.py
-#: pretalx/person/models/profile.py pretalx/person/models/user.py
-#: pretalx/schedule/models/room.py pretalx/submission/interfaces/tables.py
-#: pretalx/submission/models/review.py pretalx/submission/models/track.py
-#: pretalx/submission/models/type.py
-msgid "Name"
 msgstr ""
 
 #: pretalx/event/models/event.py pretalx/event/models/organiser.py
@@ -3156,10 +3608,6 @@ msgstr ""
 msgid ""
 "Provide a hex value like #00ff00 if you want to style pretalx in your "
 "event’s colour scheme."
-msgstr ""
-
-#: pretalx/event/models/event.py
-msgid "Custom Event CSS"
 msgstr ""
 
 #: pretalx/event/models/event.py
@@ -3250,10 +3698,6 @@ msgid "Graph Paper"
 msgstr ""
 
 #: pretalx/event/models/event.py
-msgid "Your default language needs to be one of your active languages."
-msgstr ""
-
-#: pretalx/event/models/event.py
 msgid "Link text"
 msgstr ""
 
@@ -3261,10 +3705,19 @@ msgstr ""
 msgid "Link URL"
 msgstr ""
 
+#: pretalx/event/models/event.py
+msgid "Open in a new tab"
+msgstr ""
+
 #: pretalx/event/models/organiser.py
 msgid ""
 "Should be short, only contain lowercase letters and numbers, and must be "
 "unique, as it is used in URLs."
+msgstr ""
+
+#: pretalx/event/models/organiser.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/organiser/list.html
+msgid "Organisers"
 msgstr ""
 
 #: pretalx/event/models/organiser.py
@@ -3323,6 +3776,13 @@ msgid ""
 "Normally, anonymisation is configured in the event review settings. This "
 "setting will <strong>override the event settings</strong> and always hide "
 "speaker names for this team."
+msgstr ""
+
+#: pretalx/event/models/organiser.py pretalx/orga/tables/admin.py
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/organiser/list.html pretalx/orga/views/admin.py
+#: pretalx/orga/views/organiser.py
+msgid "Teams"
 msgstr ""
 
 #: pretalx/event/models/organiser.py
@@ -3544,6 +4004,12 @@ msgstr ""
 
 #: pretalx/mail/domain/placeholders.py
 msgid ""
+"The link a user follows to claim the speaker profile an organiser created "
+"for them"
+msgstr ""
+
+#: pretalx/mail/domain/placeholders.py
+msgid ""
 "- First missing field\n"
 "- Second missing field"
 msgstr ""
@@ -3552,6 +4018,10 @@ msgstr ""
 msgid ""
 "The list of custom fields that the user has not responded to, as bullet "
 "points"
+msgstr ""
+
+#: pretalx/mail/domain/preview.py
+msgid "This value will be replaced based on dynamic parameters."
 msgstr ""
 
 #: pretalx/mail/domain/send.py
@@ -3595,6 +4065,10 @@ msgid "Add a speaker to a proposal (new account)"
 msgstr ""
 
 #: pretalx/mail/enums.py
+msgid "Invite a speaker (no proposal)"
+msgstr ""
+
+#: pretalx/mail/enums.py
 msgid "Add a speaker to a proposal (existing account)"
 msgstr ""
 
@@ -3610,6 +4084,22 @@ msgstr ""
 
 #: pretalx/mail/enums.py
 msgid "New schedule published"
+msgstr ""
+
+#: pretalx/mail/interfaces/filters.py
+msgctxt "email status: not yet sent"
+msgid "Pending"
+msgstr ""
+
+#: pretalx/mail/interfaces/filters.py pretalx/mail/models/queued_mail.py
+#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
+msgctxt "email status"
+msgid "Failed"
+msgstr ""
+
+#: pretalx/mail/interfaces/filters.py pretalx/orga/tables/mail.py
+msgctxt "email delivery status"
+msgid "Status"
 msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
@@ -3634,6 +4124,15 @@ msgstr ""
 msgid "Other teams"
 msgstr ""
 
+#: pretalx/mail/interfaces/forms/compose.py pretalx/orga/tables/cfp.py
+#: pretalx/orga/tables/mail.py pretalx/orga/tables/speaker.py
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/event_list.html
+#: pretalx/orga/templates/orga/submission/stats.html
+#: pretalx/orga/views/admin.py pretalx/submission/models/submission.py
+msgid "Proposals"
+msgstr ""
+
 #: pretalx/mail/interfaces/forms/compose.py
 msgid ""
 "Select proposals that should receive the email regardless of the other "
@@ -3644,6 +4143,24 @@ msgstr ""
 msgid ""
 "Select speakers that should receive the email regardless of the other "
 "filters."
+msgstr ""
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid "Managed status"
+msgstr ""
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid "Only managed"
+msgstr ""
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid "Exclude managed"
+msgstr ""
+
+#: pretalx/mail/interfaces/forms/compose.py
+msgid ""
+"If your email includes links that require a speaker account, exclude managed "
+"speakers, who do not have an account."
 msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
@@ -3768,22 +4285,6 @@ msgstr ""
 msgid "An email needs to have at least one recipient."
 msgstr ""
 
-#: pretalx/mail/interfaces/forms/queued_mail.py pretalx/orga/tables/mail.py
-msgctxt "email delivery status"
-msgid "Status"
-msgstr ""
-
-#: pretalx/mail/interfaces/forms/queued_mail.py
-msgctxt "email status: not yet sent"
-msgid "Pending"
-msgstr ""
-
-#: pretalx/mail/interfaces/forms/queued_mail.py
-#: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
-msgctxt "email status"
-msgid "Failed"
-msgstr ""
-
 #: pretalx/mail/models/queued_mail.py pretalx/orga/tables/mail.py
 #: pretalx/submission/interfaces/forms/access_code.py
 msgid "To"
@@ -3813,6 +4314,12 @@ msgstr ""
 msgid "Sent at"
 msgstr ""
 
+#: pretalx/mail/models/queued_mail.py
+#: pretalx/orga/templates/orga/admin/admin.html
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/speaker.py
+msgid "Emails"
+msgstr ""
+
 #: pretalx/mail/models/templates.py
 msgid ""
 "Change the Reply-To address if you do not want to use the default organiser "
@@ -3823,6 +4330,16 @@ msgstr ""
 msgid ""
 "Enter comma separated addresses. Will receive a blind copy of every email "
 "sent from this template. This may be a LOT!"
+msgstr ""
+
+#: pretalx/mail/models/templates.py pretalx/orga/tables/mail.py
+#: pretalx/orga/views/mails.py
+msgid "Email templates"
+msgstr ""
+
+#: pretalx/mail/models/templates.py
+msgctxt "email template: custom/user-created"
+msgid "Custom email"
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
@@ -3963,6 +4480,26 @@ msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
+msgid "Your speaker profile for {event_name}"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
+#, python-brace-format
+msgid ""
+"Hi!\n"
+"\n"
+"The organisers of {event_name} have created a speaker profile for you.\n"
+"Please follow this link to claim and review it:\n"
+"\n"
+"{invitation_link}\n"
+"\n"
+"We look forward to seeing you at {event_name}!\n"
+"\n"
+"The {event_name} organisers"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -4036,6 +4573,47 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
+msgid "[pretalx] Please confirm your email address"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
+#, python-brace-format
+msgid ""
+"Hi,\n"
+"\n"
+"please confirm that you want to use this email address for your pretalx\n"
+"account by clicking the following link:\n"
+"\n"
+"  {url}\n"
+"\n"
+"The link is valid for 24 hours. If you did not request this email, you\n"
+"can ignore it.\n"
+"\n"
+"Best regards,\n"
+"the pretalx robot"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
+msgid "[pretalx] Email address change requested"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
+#, python-brace-format
+msgid ""
+"Hi,\n"
+"\n"
+"A change of your pretalx account email address to {pending_email} has\n"
+"been requested. The change will only take effect once the new address\n"
+"has been confirmed.\n"
+"\n"
+"If you did not request this change, please change your password\n"
+"immediately.\n"
+"\n"
+"Best regards,\n"
+"the pretalx team"
+msgstr ""
+
+#: pretalx/mail/template_phrases.py
 msgid "[pretalx] Email address changed"
 msgstr ""
 
@@ -4099,6 +4677,13 @@ msgstr ""
 
 #: pretalx/mail/validators.py
 msgid "Unknown placeholder!"
+msgstr ""
+
+#: pretalx/mail/validators.py
+#, python-brace-format
+msgid ""
+"Without the {invitation_link} placeholder, the speaker has no way to claim "
+"their profile. Please leave it in the text."
 msgstr ""
 
 #: pretalx/mail/validators.py
@@ -4185,6 +4770,18 @@ msgid "Words"
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
+msgid "Maximum proposals per speaker"
+msgstr ""
+
+#: pretalx/orga/forms/cfp.py
+#, python-brace-format
+msgid ""
+"The “{field}” field is configured with a length of {length}, but it can only "
+"hold {max_length} characters. Please change its length before counting in "
+"characters."
+msgstr ""
+
+#: pretalx/orga/forms/cfp.py
 msgid "Custom label"
 msgstr ""
 
@@ -4240,7 +4837,16 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
+#, python-brace-format
+msgid "This field cannot be longer than {max_length} characters."
+msgstr ""
+
+#: pretalx/orga/forms/cfp.py
 msgid "Minimum tags cannot be greater than maximum tags."
+msgstr ""
+
+#: pretalx/orga/forms/cfp.py
+msgid "Minimum length cannot be greater than maximum length."
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
@@ -4257,131 +4863,6 @@ msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 msgid "Leave empty to use the default description."
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Export format"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "A CSV export can be opened directly in Excel and similar applications."
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "CSV export"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "JSON export"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "List separator"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid ""
-"How multiple values in one cell are separated, for example several speakers "
-"of one session."
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Newline"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Comma"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Please select a delimiter for your CSV export."
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Proposal ID"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Reviewer name"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgctxt "field: reviewer's email address"
-msgid "Reviewer email"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-#, python-brace-format
-msgid "Score in “{score_category}”"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Target group"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Speaker IDs"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "The unique ID of a speaker is used in the speaker URL and in exports"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Speaker names"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgctxt "date as in calendar date"
-msgid "date"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "time"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Median score"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Median review score, if there have been reviews yet"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Average (mean) score"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Average review score, if there have been reviews yet"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Resources provided by the speaker, either as links or as uploaded files"
-msgstr ""
-
-#: pretalx/orga/forms/export.py pretalx/orga/tables/submission.py
-msgid "Number of attendees"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Just speakers with accepted and confirmed proposals"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Proposal IDs"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Proposal titles"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "Picture"
-msgstr ""
-
-#: pretalx/orga/forms/export.py
-msgid "The link to the speaker’s profile picture"
 msgstr ""
 
 #: pretalx/orga/forms/review.py
@@ -4448,17 +4929,40 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
+msgid "Delete this speaker"
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
 msgid ""
-"The email address of the speaker holding the session. They will be invited "
-"to create an account."
+"You are removing this speaker from their only session. Deleting the profile "
+"permanently removes everything recorded about this speaker, including emails "
+"sent to them. This action cannot be undone."
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-msgid "Speaker name"
+msgid "Add this speaker without an email address"
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-msgid "The name of the speaker that should be displayed publicly."
+msgid ""
+"Without an email address, the speaker will not receive schedule updates or "
+"any other notifications."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+#: pretalx/orga/templates/orga/speaker/invite.html
+msgid "Send invitation"
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+msgid ""
+"Invite the speaker to claim their profile and manage it themselves. Without "
+"an invitation, the speaker remains managed by you: they cannot log in to see "
+"or edit their proposals, and you maintain their profile for them."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py pretalx/person/interfaces/forms/profile.py
+msgid "Subject"
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
@@ -4472,7 +4976,30 @@ msgid "The language in which the speaker will receive their invitation email."
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-msgid "Please provide an email address."
+msgid "This speaker already exists."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+msgid "This speaker profile does not exist (anymore)."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py pretalx/person/domain/profile.py
+msgid ""
+"This speaker has no contact email address, so no invitation can be sent."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+msgid ""
+"You have not provided an email address for this speaker, so they cannot be "
+"invited or notified. Please confirm that you want to add them anyway."
+msgstr ""
+
+#: pretalx/orga/forms/submission.py
+msgid "Please provide a text for the invitation email."
+msgstr ""
+
+#: pretalx/orga/forms/widgets.py
+msgid "Official translations"
 msgstr ""
 
 #: pretalx/orga/forms/widgets.py
@@ -4485,6 +5012,11 @@ msgid ""
 "vouch for their correctness and new or recently changed features might not "
 "be translated and will show in English instead. You can improve community "
 "translations at translate.pretalx.com."
+msgstr ""
+
+#: pretalx/orga/forms/widgets.py
+#, python-format
+msgid "%(percentage)s %% translated"
 msgstr ""
 
 #: pretalx/orga/phrases.py
@@ -4546,46 +5078,7 @@ msgid "Apply pending changes"
 msgstr ""
 
 #: pretalx/orga/phrases.py
-msgid "No data to be exported"
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid "You can also use the API to export or use data."
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid ""
-"Some of the general exports are only accessible for organisers, or include "
-"more information when accessed with your organiser account. If you want to "
-"access the organiser version in automatic integrations, you'll have to "
-"provide your authentication token just like in the API, like this:"
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid ""
-"Your token needs \"action\" permissions to access the predefined schedule "
-"exports via the API."
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid ""
-"Build your own custom export here, by selecting all the data you need, and "
-"the export format. CSV exports can be opened with Excel and similar "
-"applications, while JSON exports are often used for integration with other "
-"tools."
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid ""
-"pretalx provides a range of exports. If none of these match what you are "
-"looking for, you can also provide a custom plugin to export the data – "
-"please ask your administrator to install the plugin."
-msgstr ""
-
-#: pretalx/orga/phrases.py
-msgid ""
-"If you are looking for exports of proposals, sessions or schedule data, "
-"please head here:"
+msgid "Clear pending changes"
 msgstr ""
 
 #: pretalx/orga/phrases.py
@@ -4602,6 +5095,18 @@ msgstr ""
 #| msgid "Session type"
 msgid "Submissions"
 msgstr "Jenis acara"
+
+#: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/cfp.py pretalx/submission/models/access_code.py
+msgid "Access codes"
+msgstr ""
+
+#: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/views/cfp.py pretalx/orga/views/dashboard.py
+#: pretalx/submission/models/access_code.py
+#: pretalx/submission/models/question.py pretalx/submission/models/type.py
+msgid "Session types"
+msgstr ""
 
 #: pretalx/orga/tables/cfp.py
 msgctxt "number of redemptions"
@@ -4624,16 +5129,19 @@ msgstr ""
 msgid "Responses"
 msgstr ""
 
+#: pretalx/orga/tables/cfp.py pretalx/orga/tables/review.py
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/review/bulk.html
+#: pretalx/orga/templates/orga/review/dashboard.html
+#: pretalx/orga/templates/orga/submission/base.html
+#: pretalx/orga/templates/orga/submission/content.html
+#: pretalx/orga/templates/orga/submission/review.html pretalx/orga/views/cfp.py
+#: pretalx/submission/models/review.py
+msgid "Reviews"
+msgstr ""
+
 #: pretalx/orga/tables/feedback.py pretalx/submission/models/feedback.py
 msgid "Rating"
-msgstr ""
-
-#: pretalx/orga/tables/feedback.py pretalx/schedule/phrases.py
-msgid "There has been no feedback for this session yet."
-msgstr ""
-
-#: pretalx/orga/tables/feedback.py
-msgid "Nothing to show here."
 msgstr ""
 
 #: pretalx/orga/tables/mail.py
@@ -4646,8 +5154,26 @@ msgstr ""
 msgid "Send emails"
 msgstr ""
 
+#: pretalx/orga/tables/mail.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/mails/outbox_list.html
+msgid "Outbox"
+msgstr ""
+
+#: pretalx/orga/tables/mail.py
+msgid "Sending failed"
+msgstr ""
+
+#: pretalx/orga/tables/mail.py
+msgid "Recipient addresses"
+msgstr ""
+
 #: pretalx/orga/tables/mail.py
 msgid "Retry"
+msgstr ""
+
+#: pretalx/orga/tables/mail.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/mails/sent_list.html
+msgid "Sent emails"
 msgstr ""
 
 #: pretalx/orga/tables/organiser.py
@@ -4658,12 +5184,46 @@ msgstr ""
 
 #: pretalx/orga/tables/organiser.py
 #: pretalx/orga/templates/orga/admin/user_detail.html
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/tables/columns/admin_user_events.html
 #: pretalx/orga/templates/orga/user.html
 msgid "All events"
 msgstr ""
 
 #: pretalx/orga/tables/organiser.py
 msgid "Reviewer"
+msgstr ""
+
+#: pretalx/orga/tables/review.py pretalx/submission/interfaces/filters.py
+msgid "State"
+msgstr ""
+
+#: pretalx/orga/tables/review.py
+msgid "Proposal ID"
+msgstr ""
+
+#: pretalx/orga/tables/review.py
+msgid "Reviewer name"
+msgstr ""
+
+#: pretalx/orga/tables/review.py
+msgctxt "field: reviewer's email address"
+msgid "Reviewer email"
+msgstr ""
+
+#: pretalx/orga/tables/review.py
+#, python-brace-format
+msgid "Score in “{score_category}”"
+msgstr ""
+
+#: pretalx/orga/tables/schedule.py pretalx/orga/views/schedule.py
+msgid "Hide room"
+msgstr ""
+
+#: pretalx/orga/tables/schedule.py
+#: pretalx/orga/templates/orga/schedule/room/update.html
+#: pretalx/orga/views/schedule.py
+msgid "Make visible"
 msgstr ""
 
 #: pretalx/orga/tables/signup.py
@@ -4674,8 +5234,12 @@ msgstr ""
 msgid "Signed up at"
 msgstr ""
 
-#: pretalx/orga/tables/speaker.py pretalx/orga/tables/submission.py
-msgid "ID"
+#: pretalx/orga/tables/speaker.py pretalx/person/models/information.py
+msgid "Speaker information notes"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py
+msgid "Proposal count"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
@@ -4687,12 +5251,68 @@ msgstr ""
 msgid "Arrived"
 msgstr ""
 
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgid "Language"
+msgid "Invite status"
+msgstr "Bahasa"
+
+#: pretalx/orga/tables/speaker.py
+msgid "Speaker type"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py
+msgid "Can receive emails"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py
+msgid "Picture"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py
+msgid "Proposal IDs"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py
+msgid "Proposal titles"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy
+#| msgid "Language"
+msgid "Invited"
+msgstr "Bahasa"
+
+#: pretalx/orga/tables/speaker.py
+#, fuzzy, python-brace-format
+#| msgid "Language"
+msgid "Invited {date}"
+msgstr "Bahasa"
+
+#: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
+msgid "Managed"
+msgstr ""
+
+#: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
+msgid "Self-managed"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgctxt "date as in calendar date"
+msgid "date"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "time"
+msgstr ""
+
 #: pretalx/orga/tables/submission.py
 msgid "Number of speakers"
 msgstr ""
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
+#: pretalx/submission/interfaces/filters.py
 msgid "Pending invitations"
 msgstr ""
 
@@ -4700,12 +5320,41 @@ msgstr ""
 msgid "Pending state"
 msgstr ""
 
-#: pretalx/orga/tables/submission.py
+#: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
 msgid "Featured"
 msgstr ""
 
-#: pretalx/orga/tables/submission.py
+#: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
 msgid "Do not record"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Number of attendees"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Number of resources"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Image"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Speaker IDs"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Speaker emails"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+#: pretalx/orga/templates/orga/submission/base.html
+msgid "Send email to speakers"
+msgstr ""
+
+#: pretalx/orga/tables/submission.py
+msgid "Review dashboard"
 msgstr ""
 
 #: pretalx/orga/tables/submission.py
@@ -4719,6 +5368,43 @@ msgstr ""
 
 #: pretalx/orga/tables/submission.py
 msgid "Your score"
+msgstr ""
+
+#. Translators: Ideally a term that is as broad as possible, to refer to anybody who
+#. presents/owns a session. This word is also used to differentiate accepted „speakers“
+#. from not-yet-accepted „submitters“. Plural, used in headings.
+#: pretalx/orga/tables/submission.py pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/submission/speakers.html
+#: pretalx/orga/views/cfp.py pretalx/person/models/profile.py
+#: pretalx/schedule/phrases.py pretalx/submission/interfaces/exporters.py
+#: pretalx/submission/models/submission.py
+msgid "Speakers"
+msgstr ""
+
+#: pretalx/orga/tables/table_export.py
+msgid "Configuration"
+msgstr ""
+
+#: pretalx/orga/tables/table_export.py
+msgid "Download data"
+msgstr ""
+
+#: pretalx/orga/tables/table_export.py pretalx/orga/views/exports.py
+msgid "View data"
+msgstr ""
+
+#: pretalx/orga/tables/table_export.py
+#, python-brace-format
+msgid "{count} columns"
+msgstr ""
+
+#: pretalx/orga/tables/table_export.py
+#, python-brace-format
+msgid "{count} filters"
+msgstr ""
+
+#: pretalx/orga/tables/table_export.py
+msgid "sorted"
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
@@ -4785,6 +5471,10 @@ msgid "Media files"
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
+msgid "Backend"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/admin.html
 msgid "Host"
 msgstr ""
 
@@ -4831,10 +5521,6 @@ msgid "On errors, no emails will be sent."
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
-msgid "No redis server has been configured."
-msgstr ""
-
-#: pretalx/orga/templates/orga/admin/admin.html
 msgid "Redis is used as cache backend:"
 msgstr ""
 
@@ -4844,10 +5530,6 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
 msgid "Broker"
-msgstr ""
-
-#: pretalx/orga/templates/orga/admin/admin.html
-msgid "Backend"
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
@@ -4903,10 +5585,6 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/update.html
-msgid "Check for updates now"
-msgstr ""
-
-#: pretalx/orga/templates/orga/admin/update.html
 msgid "The last update check was not successful."
 msgstr ""
 
@@ -4928,6 +5606,10 @@ msgid "Last updated: %(date)s"
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/update.html
+msgid "Check for updates now"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Component"
 msgstr ""
 
@@ -4940,7 +5622,43 @@ msgid "Latest version"
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/update.html
+msgid "Status"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/update.html
+msgid "Update available"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/update.html
+msgid "Up to date"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/update.html
 msgid "Update check settings"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+msgid "Account status"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+msgid "Mark as unverified"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+msgid "Mark as verified"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+msgid "Pending email"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+msgid "expired"
+msgstr ""
+
+#: pretalx/orga/templates/orga/admin/user_detail.html
+msgid "awaiting confirmation"
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
@@ -4973,13 +5691,29 @@ msgstr ""
 msgid "Search users by name or email address"
 msgstr ""
 
-#: pretalx/orga/templates/orga/auth/base.html
+#: pretalx/orga/templates/orga/auth/reauth.html
+msgid "Welcome back"
+msgstr ""
+
+#: pretalx/orga/templates/orga/auth/reauth.html
+msgid ""
+"You have been away for a while. Please enter your password again to continue."
+msgstr ""
+
+#: pretalx/orga/templates/orga/auth/reauth.html
+msgid "Log in as someone else"
+msgstr ""
+
 #: pretalx/orga/templates/orga/base.html
-msgid "The pretalx logo"
+msgid "Toggle navigation"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "View event"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "User menu"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
@@ -5000,10 +5734,6 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-msgid "Organiser account"
-msgstr ""
-
-#: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/event_list.html
 msgid "Dashboard"
 msgstr ""
@@ -5016,29 +5746,10 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-msgid "Access codes"
-msgstr ""
-
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/submission/stats.html
-msgid "Statistics"
-msgstr ""
-
-#: pretalx/orga/templates/orga/base.html
-msgctxt "noun: data export"
-msgid "Export"
-msgstr ""
-
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/review/assignment-import.html
 #: pretalx/orga/templates/orga/review/assignment.html
 msgid "Assign reviewers"
-msgstr ""
-
-#: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/review/export.html
-msgid "Export reviews"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html pretalx/schedule/models/room.py
@@ -5049,8 +5760,19 @@ msgstr ""
 msgid "Unreleased schedule changes"
 msgstr ""
 
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
+msgid "Data"
+msgstr ""
+
 #: pretalx/orga/templates/orga/base.html
-msgid "Outbox"
+#: pretalx/orga/templates/orga/event/dashboard.html
+#: pretalx/orga/templates/orga/submission/stats.html
+msgid "Statistics"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/exports/more.html pretalx/orga/views/exports.py
+msgid "Data exports"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
@@ -5058,24 +5780,97 @@ msgid "Compose emails"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#: pretalx/orga/templates/orga/mails/sent_list.html
-msgid "Sent emails"
-msgstr ""
-
-#: pretalx/orga/templates/orga/base.html
 msgid "Templates"
-msgstr ""
-
-#: pretalx/orga/templates/orga/base.html
-msgid "Organisers"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Administration"
 msgstr ""
 
+#: pretalx/orga/templates/orga/base.html pretalx/orga/views/admin.py
+#: pretalx/person/models/user.py
+msgid "Users"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Collapse"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Keep open"
+msgstr ""
+
 #: pretalx/orga/templates/orga/base.html
 msgid "running in development mode"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Confirm action"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Something went wrong. Please close this dialog and try again."
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Search and quick actions"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Search events, sessions, speakers…"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Quick actions"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+#, fuzzy
+#| msgid "Session type"
+msgid "Go to sessions"
+msgstr "Jenis acara"
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Go to reviews"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/submission/list.html
+msgid "Add new session or proposal"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+#: pretalx/orga/templates/orga/speaker/create.html
+#: pretalx/orga/templates/orga/speaker/list.html
+msgid "Add new speaker"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Manage teams"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgctxt "command palette scope hint"
+msgid "organiser"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgid "Jump to"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgctxt "command palette footer hint"
+msgid "navigate"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgctxt "command palette footer hint"
+msgid "open"
+msgstr ""
+
+#: pretalx/orga/templates/orga/base.html
+msgctxt "command palette footer hint"
+msgid "close"
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
@@ -5119,16 +5914,7 @@ msgid "Edit Step"
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#: pretalx/orga/templates/orga/submission/speakers.html
-msgid "Drag to reorder"
-msgstr ""
-
-#: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Currently hidden"
-msgstr ""
-
-#: pretalx/orga/templates/orga/cfp/editor.html
-msgid "Session (30 minutes)"
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
@@ -5151,7 +5937,9 @@ msgstr ""
 msgid "Fields not shown to submitters. Click to add."
 msgstr ""
 
-#: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/cfp.py
+#: pretalx/orga/templates/orga/cfp/editor.html
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+#: pretalx/orga/templates/orga/settings/review.html pretalx/orga/views/cfp.py
 msgid "New custom field"
 msgstr ""
 
@@ -5214,7 +6002,33 @@ msgid "Answer option"
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
+msgid "Move item"
+msgstr ""
+
+#: pretalx/orga/templates/orga/cfp/question/_form.html
 msgid "Add a new option"
+msgstr ""
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+msgid "Once per proposal"
+msgstr ""
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+msgid ""
+"One answer per proposal, no matter how many speakers it has. Use this for "
+"information about the session and its content, like required equipment, "
+"content warnings, or intended audience."
+msgstr ""
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+msgid "Once per speaker"
+msgstr ""
+
+#: pretalx/orga/templates/orga/cfp/question/choice.html
+msgid ""
+"Each speaker answers separately. They only have to provide their answer "
+"once, even if they are part of several proposals. Use this for information "
+"about the person, like social media profiles or dietary requirements."
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
@@ -5238,9 +6052,8 @@ msgstr ""
 #: pretalx/orga/templates/orga/cfp/question/detail.html
 #, python-format
 msgid ""
-"This field has <strong>%(count)s</strong> responses, "
-"<strong>%(missing)s</strong> <a "
-"href=\"%(base_search_url)s__unanswered__\">are still missing</a>."
+"This field has <strong>%(count)s</strong> responses, <strong>%(missing)s</"
+"strong> <a href=\"%(base_search_url)s__unanswered__\">are still missing</a>."
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
@@ -5284,13 +6097,6 @@ msgstr ""
 msgid ""
 "Here you can limit who will receive reminder emails. You will be able to "
 "review emails before they are sent out."
-msgstr ""
-
-#: pretalx/orga/templates/orga/cfp/question/update.html
-msgid ""
-"This custom field already has responses from some speakers – please consider "
-"carefully if modifying it would render those answers obsolete. You could "
-"also deactivate this field and create a new one instead."
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/submissiontype/list.html
@@ -5370,22 +6176,60 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
+#, python-format
+msgid "Day %(number)s of %(total)s"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid "Live"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+#: pretalx/orga/templates/orga/event_list.html
+msgid "Not public"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+#, python-format
+msgid "Take %(event)s offline?"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+#, python-format
+msgid "Make %(event)s public?"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid ""
+"Your event will no longer be publicly visible: the schedule, session and "
+"speaker pages will only be accessible to you and your team."
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid ""
+"Your event pages, including the CfP and any released schedule, will become "
+"publicly visible."
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid "Go offline"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgctxt "event visibility: make publicly accessible"
+msgid "Go live"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
+msgid "Needs attention"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Your event is <strong>not public</strong> yet"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-msgctxt "event visibility: publicly accessible"
-msgid "live"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-msgid "Click here to change"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/dashboard.html
-#: pretalx/orga/templates/orga/submission/base.html
-msgid "History"
+msgid "Activity"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
@@ -5401,14 +6245,6 @@ msgid "History detail"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/history_detail_content.html
-msgid "Permalink"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/history_detail_content.html
-msgid "Changes"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/history_detail_content.html
 msgid "Field"
 msgstr ""
 
@@ -5420,41 +6256,12 @@ msgstr ""
 msgid "After"
 msgstr ""
 
-#: pretalx/orga/templates/orga/event/live.html
-#, python-format
-msgid "Take %(event)s offline?"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/live.html pretalx/orga/views/event.py
-msgctxt "event visibility: make publicly accessible"
-msgid "Go live"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid ""
-"Your event will no longer be publicly visible: the schedule, session and "
-"speaker pages will only be accessible to you and your team."
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid ""
-"Your event pages, including the CfP and any released schedule, will become "
-"publicly visible."
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid "Your event may not be ready for release yet!"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid "Fix me"
-msgstr ""
-
-#: pretalx/orga/templates/orga/event/live.html
-msgid "There may be easy ways to improve your event before its release!"
+#: pretalx/orga/templates/orga/event/history_detail_content.html
+msgid "Permalink"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/wizard/base.html
+#: pretalx/orga/templates/orga/event_list.html
 msgid "New event"
 msgstr ""
 
@@ -5476,11 +6283,16 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/event_list.html
-msgid "Your upcoming events"
+msgid "Date"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event_list.html
-msgid "Create a new event"
+msgctxt "event visibility: publicly accessible"
+msgid "live"
+msgstr ""
+
+#: pretalx/orga/templates/orga/event_list.html
+msgid "Your upcoming events"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event_list.html
@@ -5489,8 +6301,45 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/event_list.html
 msgid ""
+"You do not have access to any events yet. If you are helping to organise an "
+"event, ask the organisers to add you to their team."
+msgstr ""
+
+#: pretalx/orga/templates/orga/event_list.html
+msgid ""
 "You are currently in the organiser area of pretalx. To view your submitted "
 "proposals, please go directly to the event page:"
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/_tabs.html
+msgid "Saved exports"
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/_tabs.html
+msgid "Other exports"
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid "Schedule feeds"
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid "Feeds become available with the first released schedule version."
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid "Static HTML"
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/more.html
+msgid ""
+"A self-contained copy of the schedule pages, for hosting on any web server. "
+"Download builds the archive when none exists; regenerate it after schedule "
+"changes."
+msgstr ""
+
+#: pretalx/orga/templates/orga/exports/tableexport/_form.html
+msgid "Export settings"
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/async_download.html
@@ -5514,21 +6363,6 @@ msgstr ""
 msgid "Go back"
 msgstr ""
 
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-#: pretalx/orga/templates/orga/speaker/form.html
-#: pretalx/orga/views/dashboard.py
-msgid "proposal"
-msgid_plural "proposals"
-msgstr[0] ""
-
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-msgid "No proposals yet"
-msgstr ""
-
-#: pretalx/orga/templates/orga/includes/dashboard_block_event.html
-msgid "Not public"
-msgstr ""
-
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
 msgctxt "email template: acceptance notification"
 msgid "Accept email"
@@ -5542,11 +6376,6 @@ msgstr ""
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
 msgctxt "email template: schedule change notification"
 msgid "Schedule update"
-msgstr ""
-
-#: pretalx/orga/templates/orga/includes/mail_template_role.html
-msgctxt "email template: custom/user-created"
-msgid "Custom email"
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/mark_speakers_arrived.html
@@ -5567,21 +6396,45 @@ msgstr ""
 msgid "Version %(v)s"
 msgstr ""
 
-#: pretalx/orga/templates/orga/includes/review_filter_form.html
-msgid "Number of reviews"
+#: pretalx/orga/templates/orga/includes/speaker_name.html
+msgid "No account"
 msgstr ""
 
-#: pretalx/orga/templates/orga/includes/submission_filter_form.html
-#: pretalx/orga/templates/orga/speaker/list.html
-#, python-format
-msgid "List filtered by responses to custom field “%(question)s”."
+#: pretalx/orga/templates/orga/includes/speaker_name.html
+msgid "This speaker has no contact email address and cannot receive emails."
 msgstr ""
 
-#: pretalx/orga/templates/orga/includes/submission_filter_form.html
-#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#: pretalx/orga/templates/orga/speaker/list.html
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+msgid ""
+"This speaker is managed by the organisers. They have no account and cannot "
+"log in to see or edit their proposals and profile."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
 #, python-format
-msgid "Remove filter: %(value)s"
+msgid "They can receive emails at %(email)s."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+msgid "They cannot receive emails, as they have no contact email address."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+#, python-format
+msgid ""
+"An invitation to claim this profile is pending: it was sent on %(date)s."
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+msgid "Re-send account invitation"
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/speaker_state_info.html
+msgid "Invite to create account"
+msgstr ""
+
+#: pretalx/orga/templates/orga/includes/submit_row.html
+msgid "Unsaved changes"
 msgstr ""
 
 #: pretalx/orga/templates/orga/invitation.html
@@ -5631,13 +6484,9 @@ msgid "Email editor"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
+#: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/question.py
 msgid "Recipients"
-msgstr ""
-
-#: pretalx/orga/templates/orga/mails/_mail_editor.html
-#: pretalx/orga/templates/orga/submission/base.html
-msgid "Content"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
@@ -5645,17 +6494,8 @@ msgid "Advanced settings"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
-#: pretalx/orga/templates/orga/mails/mailtemplate/_form.html
-msgid "Placeholders"
-msgstr ""
-
-#: pretalx/orga/templates/orga/mails/_mail_editor.html
-msgid "Email preview"
-msgstr ""
-
-#: pretalx/orga/templates/orga/mails/_mail_editor.html
-#, python-format
-msgid "Roughly %(count)s emails will be generated."
+#: pretalx/orga/templates/orga/submission/base.html
+msgid "Content"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
@@ -5673,6 +6513,15 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
+msgid "Email preview"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/_mail_editor.html
+#, python-format
+msgid "Roughly %(count)s emails will be generated."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/_mail_editor.html
 #, python-format
 msgid "You are about to immediately send %(count)s email."
 msgid_plural "You are about to immediately send %(count)s emails."
@@ -5685,8 +6534,16 @@ msgid ""
 "to send them."
 msgstr ""
 
+#: pretalx/orga/templates/orga/mails/_placeholder_column.html
+msgid "Placeholders"
+msgstr ""
+
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
 msgid "Unavailable"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/_placeholder_group.html
+msgid "Toggle explanation"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/_placeholder_group.html
@@ -5721,20 +6578,62 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#, python-format
-msgid "Recipients filtered by responses to the custom field “%(question)s”."
+msgctxt "email recipients"
+msgid "Filters"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #, python-format
-msgid "Recipients filtered by search “%(search)s”."
-msgstr ""
+msgid "%(count)s matching session"
+msgid_plural "%(count)s matching sessions"
+msgstr[0] ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+#, python-format
+msgid "%(matching_sessions)s, with %(count)s speaker between them."
+msgid_plural "%(matching_sessions)s, with %(count)s speakers between them."
+msgstr[0] ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 msgid ""
 "Submission-level placeholders (like &#123;proposal_title}) are not available "
 "when emailing speakers directly. Select proposals or a proposal filter if "
 "you need them."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"Your email contains links that only work with a pretalx account, but some of "
+"the selected speakers have no account and cannot use them."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+#: pretalx/orga/templates/orga/schedule/release.html
+msgid "Account-only placeholders:"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+#: pretalx/orga/templates/orga/schedule/release.html
+msgid "Affected speakers:"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"Consider sending this email with “Exclude speakers without accounts”, and "
+"then a separate email without these links to the remaining speakers with "
+"“Only speakers without accounts”."
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"Your email uses proposal-specific placeholders, which are not available for "
+"directly selected speakers. No email will be created for:"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
+msgid ""
+"The following speakers have no email address, so they cannot receive this "
+"email:"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/mailtemplate/list.html
@@ -5761,10 +6660,15 @@ msgid "This email failed to send:"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
+msgid "To speakers"
+msgstr ""
+
+#: pretalx/orga/templates/orga/mails/outbox_form.html
 msgid "Copy to draft"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
+#: pretalx/orga/templates/orga/mails/sidebar_count_fragment.html
 #, python-format
 msgid "%(count)s email failed to send."
 msgid_plural "%(count)s emails failed to send."
@@ -5779,11 +6683,6 @@ msgid "Retry all failed"
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
-msgid "pending email"
-msgid_plural "pending emails"
-msgstr[0] ""
-
-#: pretalx/orga/templates/orga/mails/outbox_list.html
 msgid "Send all on this page"
 msgstr ""
 
@@ -5793,10 +6692,6 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
 msgid "Discard all"
-msgstr ""
-
-#: pretalx/orga/templates/orga/mails/outbox_list.html
-msgid "The current filters will be used when sending/discarding emails."
 msgstr ""
 
 #: pretalx/orga/templates/orga/mails/send_draft_reminders.html
@@ -5809,21 +6704,18 @@ msgid ""
 "outbox or logged first, to protect the privacy of the draft authors."
 msgstr ""
 
-#: pretalx/orga/templates/orga/organiser/list.html
-msgctxt "number of teams"
-msgid "Team"
-msgid_plural "Teams"
+#: pretalx/orga/templates/orga/mails/sidebar_count_fragment.html
+msgid "pending email"
+msgid_plural "pending emails"
 msgstr[0] ""
+
+#: pretalx/orga/templates/orga/organiser/list.html
+msgid "New organiser"
+msgstr ""
 
 #: pretalx/orga/templates/orga/organiser/list.html
 msgid "There are no organisers you can edit."
 msgstr ""
-
-#: pretalx/orga/templates/orga/organiser/speaker_list.html
-#: pretalx/orga/views/dashboard.py
-msgid "speaker"
-msgid_plural "speakers"
-msgstr[0] ""
 
 #: pretalx/orga/templates/orga/organiser/team/update.html
 msgid "Remove team member"
@@ -5974,9 +6866,6 @@ msgid "Apply"
 msgstr ""
 
 #: pretalx/orga/templates/orga/review/bulk_tag.html
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
 msgid "Select all"
 msgstr ""
 
@@ -5991,6 +6880,11 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/review/bulk_tag.html
 msgid "No proposals found matching your filters."
+msgstr ""
+
+#: pretalx/orga/templates/orga/review/dashboard.html
+#: pretalx/orga/views/review.py
+msgid "Regenerate decision emails"
 msgstr ""
 
 #: pretalx/orga/templates/orga/review/dashboard.html
@@ -6014,59 +6908,6 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/review/dashboard.html
 msgid "You don’t have reviewer permissions for this event."
-msgstr ""
-
-#: pretalx/orga/templates/orga/review/dashboard.html
-#: pretalx/orga/views/review.py
-msgid "Regenerate decision emails"
-msgstr ""
-
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Dataset"
-msgstr ""
-
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Data fields"
-msgstr ""
-
-#: pretalx/orga/templates/orga/review/export.html
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Export settings"
-msgstr ""
-
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/templates/orga/schedule/export_waiting.html
-msgid "Export schedule data"
-msgstr ""
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid "Speaker exports"
-msgstr ""
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid "Feeds become available with the first released schedule version."
-msgstr ""
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid "Static HTML"
-msgstr ""
-
-#: pretalx/orga/templates/orga/schedule/export.html
-msgid ""
-"A self-contained copy of the schedule pages, for hosting on any web server. "
-"Download builds the archive when none exists; regenerate it after schedule "
-"changes."
-msgstr ""
-
-#: pretalx/orga/templates/orga/schedule/export.html
-#: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
-#: pretalx/orga/views/speaker.py
-msgid "API"
 msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/index.html
@@ -6146,6 +6987,21 @@ msgstr ""
 msgid ""
 "This schedule release would result in <strong>no notification emails</"
 "strong> for speakers."
+msgstr ""
+
+#: pretalx/orga/templates/orga/schedule/release.html
+#, python-format
+msgid ""
+"One speaker has no email address and <strong>cannot be notified</strong>:"
+msgid_plural ""
+"%(count)s speakers have no email address and <strong>cannot be notified</"
+"strong>:"
+msgstr[0] ""
+
+#: pretalx/orga/templates/orga/schedule/release.html
+msgid ""
+"The notification email uses links that only work with a pretalx account. "
+"This link will be <strong>omitted</strong> for speakers without an account."
 msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
@@ -6255,9 +7111,15 @@ msgstr ""
 msgid "You can include a comment here."
 msgstr ""
 
+#: pretalx/orga/templates/orga/schedule/room/update.html
+msgid "This room is currently hidden. You cannot schedule sessions in it."
+msgstr ""
+
 #. Translators: Ideally a neutral term that will work for workshop, talks and special
 #. formats. Plural, used in headings.
-#: pretalx/orga/templates/orga/settings/form.html pretalx/schedule/phrases.py
+#: pretalx/orga/templates/orga/settings/form.html pretalx/orga/views/cfp.py
+#: pretalx/orga/views/speaker.py pretalx/person/interfaces/filters.py
+#: pretalx/schedule/phrases.py
 msgid "Sessions"
 msgstr ""
 
@@ -6429,22 +7291,13 @@ msgid ""
 "format:"
 msgstr ""
 
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Export speaker data"
-msgstr ""
-
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid "Schedule feeds"
-msgstr ""
-
-#: pretalx/orga/templates/orga/speaker/export.html
-msgid ""
-"You can either create exactly the export you need in the “Custom” tab, or "
-"use these pre-built exports:"
-msgstr ""
+#: pretalx/orga/templates/orga/speaker/form.html
+#: pretalx/orga/views/dashboard.py
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] ""
 
 #: pretalx/orga/templates/orga/speaker/form.html
-#: pretalx/orga/templates/orga/tables/columns/review_state.html
 msgctxt "proposal status: pending state change"
 msgid "pending"
 msgstr ""
@@ -6459,11 +7312,24 @@ msgid "Speaker Information Note"
 msgid_plural "Speaker Information Notes"
 msgstr[0] ""
 
-#: pretalx/orga/templates/orga/speaker/list.html
-#: pretalx/orga/views/dashboard.py
-msgid "submitter"
-msgid_plural "submitters"
-msgstr[0] ""
+#: pretalx/orga/templates/orga/speaker/invite.html
+#, python-format
+msgid ""
+"This will send %(name)s (%(email)s) an invitation to claim their speaker "
+"profile with their own account."
+msgstr ""
+
+#: pretalx/orga/templates/orga/speaker/invite.html
+msgid ""
+"An earlier invitation is still pending: sending this one will replace it, "
+"and the previously sent link will stop working."
+msgstr ""
+
+#: pretalx/orga/templates/orga/speaker/invite.html
+msgid ""
+"This speaker has no contact email address, so no invitation can be sent. "
+"Please add a contact email address first."
+msgstr ""
 
 #: pretalx/orga/templates/orga/submission/anonymise.html
 #: pretalx/orga/templates/orga/submission/base.html
@@ -6490,26 +7356,6 @@ msgstr ""
 msgid "Replace selection with █"
 msgstr ""
 
-#: pretalx/orga/templates/orga/submission/apply_pending.html
-#, python-format
-msgid "Apply %(count)s pending changes?"
-msgstr ""
-
-#: pretalx/orga/templates/orga/submission/apply_pending.html
-#, python-format
-msgid ""
-"Please confirm that you really want to change the state of these %(count)s "
-"proposals."
-msgstr ""
-
-#: pretalx/orga/templates/orga/submission/apply_pending.html
-msgid "There are no pending changes to apply right now."
-msgstr ""
-
-#: pretalx/orga/templates/orga/submission/base.html
-msgid "Send email to speakers"
-msgstr ""
-
 #: pretalx/orga/templates/orga/submission/base.html
 msgid "Public link"
 msgstr ""
@@ -6520,6 +7366,11 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/submission/base.html
 msgid "Secret public link"
+msgstr ""
+
+#: pretalx/orga/templates/orga/submission/base.html
+#: pretalx/submission/models/comment.py
+msgid "Comments"
 msgstr ""
 
 #: pretalx/orga/templates/orga/submission/comments.html
@@ -6536,16 +7387,6 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/submission/content.html
 msgid "Proposal"
-msgstr ""
-
-#: pretalx/orga/templates/orga/submission/list.html
-#: pretalx/orga/views/dashboard.py
-msgid "session"
-msgid_plural "sessions"
-msgstr[0] ""
-
-#: pretalx/orga/templates/orga/submission/list.html
-msgid "Add new session or proposal"
 msgstr ""
 
 #: pretalx/orga/templates/orga/submission/review.html
@@ -6625,6 +7466,12 @@ msgid "Change order"
 msgstr ""
 
 #: pretalx/orga/templates/orga/submission/speakers.html
+#: pretalx/orga/views/submission.py
+msgctxt "button"
+msgid "Remove"
+msgstr ""
+
+#: pretalx/orga/templates/orga/submission/speakers.html
 #, fuzzy
 #| msgid "Language"
 msgid "Invited on"
@@ -6634,21 +7481,12 @@ msgstr "Bahasa"
 msgid "Add speaker"
 msgstr ""
 
-#: pretalx/orga/templates/orga/submission/state_change.html
-msgid ""
-"Please confirm that you really want to change the state of this proposal."
-msgstr ""
-
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposal Statistics"
 msgstr ""
 
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposals by submission date"
-msgstr ""
-
-#: pretalx/orga/templates/orga/submission/stats.html
-msgid "Sessions by submission date"
 msgstr ""
 
 #: pretalx/orga/templates/orga/submission/stats.html
@@ -6679,7 +7517,7 @@ msgstr ""
 msgid "Sessions by state"
 msgstr ""
 
-#: pretalx/orga/templates/orga/tables/columns/queued_mail_template_info.html
+#: pretalx/orga/templates/orga/tables/columns/queued_mail_template_role.html
 msgid "Contains an attachment"
 msgstr ""
 
@@ -6728,7 +7566,6 @@ msgid "Show this proposal in the list of featured sessions."
 msgstr ""
 
 #: pretalx/orga/templates/orga/tables/columns/submission_type_name.html
-#: pretalx/orga/templates/orga/tables/columns/track_name.html
 #: pretalx/submission/models/track.py pretalx/submission/models/type.py
 msgid "Requires access code"
 msgstr ""
@@ -6837,11 +7674,6 @@ msgstr ""
 msgid "No icon"
 msgstr ""
 
-#: pretalx/orga/templates/orga/widgets/multi_languages_widget.html
-#, python-format
-msgid "%(percentage)s %% translated"
-msgstr ""
-
 #: pretalx/orga/views/admin.py
 msgid ""
 "No administrator email addresses are configured. Please set the 'email' "
@@ -6866,10 +7698,6 @@ msgstr ""
 #: pretalx/orga/views/admin.py
 #, python-brace-format
 msgid "Failed to send test email: {error}"
-msgstr ""
-
-#: pretalx/orga/views/admin.py
-msgid "Last actions"
 msgstr ""
 
 #: pretalx/orga/views/admin.py
@@ -6966,10 +7794,6 @@ msgid "no public tags exist"
 msgstr ""
 
 #: pretalx/orga/views/dashboard.py
-msgid "Go to CfP"
-msgstr ""
-
-#: pretalx/orga/views/dashboard.py
 msgid "until the CfP ends"
 msgstr ""
 
@@ -6983,13 +7807,56 @@ msgid "Send reminder"
 msgstr ""
 
 #: pretalx/orga/views/dashboard.py
+msgid "review"
+msgid_plural "reviews"
+msgstr[0] ""
+
+#: pretalx/orga/views/dashboard.py
 msgid "active reviewer"
 msgid_plural "active reviewers"
 msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
+msgid ""
+"Your CfP is open, but every track requires an access code, so nobody can "
+"submit a proposal without one."
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
+msgid ""
+"Your CfP is open, but nobody can submit a proposal without an access code."
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
 msgid "proposal is waiting for your review"
 msgid_plural "proposals are waiting for your review"
+msgstr[0] ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "Review now"
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "See changes"
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "session is still unconfirmed"
+msgid_plural "sessions are still unconfirmed"
+msgstr[0] ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "Show"
+msgstr ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "email is waiting in the outbox"
+msgid_plural "emails are waiting in the outbox"
 msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
@@ -7003,21 +7870,26 @@ msgid_plural "days since event end"
 msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
-#, python-format
-msgid "Day %(number)s of %(total)s"
-msgstr ""
-
-#: pretalx/orga/views/dashboard.py
-msgid "current schedule"
-msgstr ""
+msgid "session"
+msgid_plural "sessions"
+msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "unconfirmed"
 msgstr ""
 
+#: pretalx/orga/views/dashboard.py pretalx/submission/enums.py
+msgid "rejected"
+msgstr ""
+
 #: pretalx/orga/views/dashboard.py
-msgid "submission has pending changes"
-msgid_plural "submissions have pending changes"
+msgid "speaker"
+msgid_plural "speakers"
+msgstr[0] ""
+
+#: pretalx/orga/views/dashboard.py
+msgid "submitter"
+msgid_plural "submitters"
 msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
@@ -7051,28 +7923,6 @@ msgid "Delete event"
 msgstr ""
 
 #: pretalx/orga/views/event.py
-msgid "The CfP doesn’t have a full text yet."
-msgstr ""
-
-#: pretalx/orga/views/event.py
-msgid "The event doesn’t have a landing page text yet."
-msgstr ""
-
-#: pretalx/orga/views/event.py
-msgid ""
-"You want submitters to choose the tracks for their proposals, but you do not "
-"offer tracks for selection. Add at least one track!"
-msgstr ""
-
-#: pretalx/orga/views/event.py
-msgid "You have configured only one session type so far."
-msgstr ""
-
-#: pretalx/orga/views/event.py
-msgid "Go offline"
-msgstr ""
-
-#: pretalx/orga/views/event.py
 msgid "This event was already live."
 msgstr ""
 
@@ -7092,7 +7942,7 @@ msgstr ""
 msgid "Review scoring"
 msgstr ""
 
-#: pretalx/orga/views/event.py
+#: pretalx/orga/views/event.py pretalx/submission/models/review.py
 msgid "Review phases"
 msgstr ""
 
@@ -7129,6 +7979,10 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/event.py
+msgid "Create event"
+msgstr ""
+
+#: pretalx/orga/views/event.py
 msgid "Next step"
 msgstr ""
 
@@ -7155,6 +8009,30 @@ msgstr ""
 
 #: pretalx/orga/views/event.py
 msgid "Generate widget"
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "New export"
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "Save and download"
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "The export has been saved."
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "This export refers to a table that no longer exists."
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "Regenerate Export"
+msgstr ""
+
+#: pretalx/orga/views/exports.py
+msgid "Download ZIP"
 msgstr ""
 
 #: pretalx/orga/views/mails.py
@@ -7235,6 +8113,12 @@ msgid "Discard all from this template"
 msgstr ""
 
 #: pretalx/orga/views/mails.py
+msgid ""
+"The email could not be copied. None of the recipients can currently receive "
+"emails."
+msgstr ""
+
+#: pretalx/orga/views/mails.py
 msgid "The email has been copied, you can edit it now."
 msgstr ""
 
@@ -7274,10 +8158,6 @@ msgstr ""
 
 #: pretalx/orga/views/mails.py
 msgid "There are no recipients matching this selection."
-msgstr ""
-
-#: pretalx/orga/views/mails.py
-msgid "This value will be replaced based on dynamic parameters."
 msgstr ""
 
 #: pretalx/orga/views/mails.py
@@ -7354,6 +8234,13 @@ msgstr ""
 #: pretalx/orga/views/review.py
 #, python-brace-format
 msgid ""
+"The following speakers have no account and were not emailed automatically: "
+"{names}"
+msgstr ""
+
+#: pretalx/orga/views/review.py
+#, python-brace-format
+msgid ""
 "Success! {accepted} proposals were accepted, {rejected} proposals were "
 "rejected."
 msgstr ""
@@ -7424,23 +8311,6 @@ msgstr ""
 msgid "The reviewers were assigned successfully."
 msgstr ""
 
-#: pretalx/orga/views/review.py pretalx/orga/views/schedule.py
-#: pretalx/orga/views/speaker.py
-msgid "CSV/JSON exports"
-msgstr ""
-
-#: pretalx/orga/views/schedule.py
-msgid "Download ZIP"
-msgstr ""
-
-#: pretalx/orga/views/schedule.py
-msgid "Regenerate Export"
-msgstr ""
-
-#: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "Other exports"
-msgstr ""
-
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
 msgid "Release"
@@ -7484,6 +8354,56 @@ msgstr[0] ""
 msgid "There is or was a session scheduled in this room. It cannot be deleted."
 msgstr ""
 
+#: pretalx/orga/views/schedule.py
+msgid ""
+"Hidden rooms are no longer offered for scheduling and disappear from the "
+"schedule editor, but released schedule versions keep showing them. You can "
+"make the room visible again at any time."
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+msgid "The room has been hidden."
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+msgid "Make room visible"
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+msgid ""
+"The room will be offered for scheduling again, and will show up in the "
+"schedule editor."
+msgstr ""
+
+#: pretalx/orga/views/schedule.py
+msgid "The room is visible again."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py
+msgid "The speaker has been created."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py
+msgid ""
+"Do you really want to retract this invitation? The link in the invitation "
+"mail will stop working."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py
+msgid ""
+"Do you really want to delete this speaker profile? The profile and "
+"everything about it will be removed permanently, including all emails sent "
+"to this speaker. This action cannot be undone."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py pretalx/orga/views/submission.py
+msgid "The speaker profile has been deleted."
+msgstr ""
+
+#: pretalx/orga/views/speaker.py
+msgid "Speakers in this event"
+msgstr ""
+
 #: pretalx/orga/views/speaker.py
 msgid "New speaker information"
 msgstr ""
@@ -7494,8 +8414,13 @@ msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid ""
-"Somebody else was faster than you: this proposal was already in the state "
-"you wanted to change it to."
+"Please confirm that you really want to change the state of this proposal."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+msgid ""
+"This proposal is already in the selected state, so it cannot also be set as "
+"its pending state."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
@@ -7512,6 +8437,15 @@ msgstr ""
 msgid ""
 "This session is part of the current schedule. All its schedule slots will "
 "also be deleted. You may want to set it to the \"withdrawn\" state instead."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+msgid "Remove speaker"
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+#, python-brace-format
+msgid "Do you really want to remove {name} from this proposal?"
 msgstr ""
 
 #: pretalx/orga/views/submission.py
@@ -7570,16 +8504,107 @@ msgid "The comment has been deleted."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
+#, python-format
+msgid "Apply %(count)s pending changes?"
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+msgid "There are no pending changes to apply right now."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+#, python-format
+msgid ""
+"Please confirm that you really want to change the state of these %(count)s "
+"proposals."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
 #, python-brace-format
 msgid "Changed {count} proposal states."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+#, python-format
+msgid "Clear the pending state of %(count)d proposal?"
+msgid_plural "Clear the pending state of %(count)d proposals?"
+msgstr[0] ""
+
+#: pretalx/orga/views/submission.py
+msgid "There are no pending changes to clear right now."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+msgid "The proposals will keep the state they are in right now."
+msgstr ""
+
+#: pretalx/orga/views/submission.py
+#, python-format
+msgid "Cleared the pending state of %(count)d proposal."
+msgid_plural "Cleared the pending state of %(count)d proposals."
+msgstr[0] ""
+
+#: pretalx/orga/views/submission.py
+msgid "There were no pending changes to clear."
+msgstr ""
+
+#: pretalx/person/domain/profile.py
+msgid "This speaker already has an account and needs no invitation."
+msgstr ""
+
+#: pretalx/person/domain/verification.py
+#, python-format
+msgid "Please wait %(seconds)s more seconds before requesting another email."
+msgstr ""
+
+#: pretalx/person/enums.py
+msgid "CfP"
+msgstr ""
+
+#: pretalx/person/enums.py
+msgid "Import"
+msgstr ""
+
+#: pretalx/person/enums.py
+msgid "Verified"
+msgstr ""
+
+#: pretalx/person/enums.py
+msgid "Unverified"
 msgstr ""
 
 #: pretalx/person/interfaces/exporters.py
 msgid "Speaker CSV"
 msgstr ""
 
-#: pretalx/person/interfaces/forms/auth.py
-msgid "Password (current)"
+#: pretalx/person/interfaces/filters.py
+msgid "Role"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+msgid "Submitters"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+#: pretalx/submission/interfaces/filters.py
+msgid "Without"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+#: pretalx/submission/interfaces/filters.py
+msgid "With"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+msgid "Arrival"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+msgid "Marked as arrived"
+msgstr ""
+
+#: pretalx/person/interfaces/filters.py
+msgid "Not yet arrived"
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
@@ -7587,7 +8612,58 @@ msgid "The current password you entered was not correct."
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
+msgid "Please confirm these changes with your current password."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Password (current)"
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Log out all other sessions"
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "You stay logged in on this device."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+#, python-brace-format
+msgid ""
+"This address is not confirmed yet. To change it, use the <a {href}"
+">confirmation page</a>."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Please enter your current password to change your login data."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py pretalx/person/models/profile.py
+msgid "Contact email"
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid ""
+"Used to log in and for password resets. Emails from this event go to the "
+"contact email below when you set one."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "All emails this event sends to you go to this address."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+#: pretalx/person/interfaces/forms/profile.py
+#, python-brace-format
+msgid "Leave empty to use the account email address ({email})."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
 msgid "For security reasons, please wait 5 minutes before you try again."
+msgstr ""
+
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Keep me logged in"
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
@@ -7618,6 +8694,10 @@ msgid ""
 "before and just need to log in?"
 msgstr ""
 
+#: pretalx/person/interfaces/forms/auth.py
+msgid "Please enter your name."
+msgstr ""
+
 #: pretalx/person/interfaces/forms/auth_token.py
 msgid "Select all events"
 msgstr ""
@@ -7632,29 +8712,17 @@ msgstr "Jenis acara"
 msgid "Choose a preset or configure detailed permissions below."
 msgstr ""
 
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Non-accepted submitters"
+#: pretalx/person/interfaces/forms/profile.py
+#, python-brace-format
+msgid "Automatic ({locale})"
 msgstr ""
 
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Submitters"
+#: pretalx/person/interfaces/forms/profile.py
+msgid "Use the organisers’ version"
 msgstr ""
 
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Any arrival status"
-msgstr ""
-
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Marked as arrived"
-msgstr ""
-
-#: pretalx/person/interfaces/forms/filters.py
-msgid "Not yet arrived"
-msgstr ""
-
-#: pretalx/person/interfaces/forms/filters.py
-#: pretalx/submission/interfaces/forms/submission.py
-msgid "Search full text"
+#: pretalx/person/interfaces/forms/profile.py
+msgid "Keep your own version"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py
@@ -7671,6 +8739,10 @@ msgstr ""
 #| msgid "Version"
 msgid "API version"
 msgstr "Jenis acara"
+
+#: pretalx/person/models/auth_token.py
+msgid "API tokens"
+msgstr ""
 
 #: pretalx/person/models/auth_token.py
 msgid "Please select at least one endpoint permission."
@@ -7700,6 +8772,10 @@ msgstr ""
 msgid "Please try to keep your upload small, preferably below 16 MB."
 msgstr ""
 
+#: pretalx/person/models/profile.py pretalx/person/models/user.py
+msgid "Preferred language"
+msgstr ""
+
 #: pretalx/person/models/profile.py
 msgid "The speaker has arrived"
 msgstr ""
@@ -7713,31 +8789,11 @@ msgid "Your username must not contain HTML or other markup."
 msgstr ""
 
 #: pretalx/person/models/user.py
-msgid ""
-"Please enter the name you wish to be displayed publicly. This name will be "
-"used for all events you are participating in on this server."
-msgstr ""
-
-#: pretalx/person/models/user.py
-msgid ""
-"Used to log in and for password resets. Emails from this event go to the "
-"contact email below when you set one."
-msgstr ""
-
-#: pretalx/person/models/user.py
-msgid "Preferred language"
-msgstr ""
-
-#: pretalx/person/models/user.py pretalx/person/validators.py
-msgid "Please choose a different email address."
+msgid "Changes to the speaker name apply to this event only."
 msgstr ""
 
 #: pretalx/person/models/user.py
 msgid "Unnamed user"
-msgstr ""
-
-#: pretalx/person/validators.py
-msgid "There already exists an account for this email address."
 msgstr ""
 
 #: pretalx/schedule/domain/warnings.py
@@ -7780,17 +8836,6 @@ msgstr ""
 
 #: pretalx/schedule/interfaces/exporters.py
 msgid "iCal (your starred sessions)"
-msgstr ""
-
-#: pretalx/schedule/interfaces/forms/room.py
-msgid ""
-"Click or tap a slot to mark it as available, or use the “All day” button at "
-"the top to mark the whole day as available."
-msgstr ""
-
-#: pretalx/schedule/interfaces/forms/room.py
-#, python-brace-format
-msgid "All times are in the event timezone, {tz}."
 msgstr ""
 
 #: pretalx/schedule/interfaces/forms/room.py
@@ -7863,6 +8908,12 @@ msgid "Widget language"
 msgstr ""
 
 #: pretalx/schedule/models/room.py
+msgid ""
+"This room has sessions in the current or the planned schedule, so it can "
+"neither be deleted nor hidden."
+msgstr ""
+
+#: pretalx/schedule/models/room.py
 msgid "GUID"
 msgstr ""
 
@@ -7888,6 +8939,12 @@ msgstr ""
 msgid "How many people can fit in the room?"
 msgstr ""
 
+#: pretalx/schedule/models/room.py
+msgid ""
+"Hidden rooms are not offered for scheduling and do not show up in the "
+"schedule editor. Past schedule versions keep showing them."
+msgstr ""
+
 #: pretalx/schedule/models/schedule.py pretalx/schedule/phrases.py
 msgctxt "Version of the conference schedule"
 msgid "Version"
@@ -7895,6 +8952,16 @@ msgstr "Jenis acara"
 
 #: pretalx/schedule/models/schedule.py
 msgid "This text will be shown in the public changelog and the RSS feed."
+msgstr ""
+
+#: pretalx/schedule/models/schedule.py
+msgid "Schedules"
+msgstr ""
+
+#: pretalx/schedule/models/slot.py
+msgid ""
+"This room is hidden, so no sessions can be scheduled in it. Make it visible "
+"first."
 msgstr ""
 
 #: pretalx/schedule/models/slot.py
@@ -7955,7 +9022,7 @@ msgid "All times in %(tz)s"
 msgstr ""
 
 #: pretalx/schedule/phrases.py
-msgid "The speaker's profile picture"
+msgid "There has been no feedback for this session yet."
 msgstr ""
 
 #: pretalx/schedule/templates/schedule/speaker_notification.txt
@@ -7966,6 +9033,14 @@ msgstr ""
 #: pretalx/schedule/templates/schedule/speaker_notification.txt
 #, python-format
 msgid "- Your session “%(title)s” has been moved to %(start)s in %(location)s"
+msgstr ""
+
+#: pretalx/schedule/validators/schedule.py
+msgid "Schedule versions cannot contain slashes or be “.” or “..”."
+msgstr ""
+
+#: pretalx/schedule/validators/schedule.py
+msgid "This version name is reserved, please choose a different one."
 msgstr ""
 
 #: pretalx/schedule/validators/schedule.py
@@ -8226,6 +9301,65 @@ msgstr ""
 msgid "Custom fields data"
 msgstr ""
 
+#: pretalx/submission/interfaces/filters.py
+msgid "Answered"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+msgid "Not answered"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+#, python-brace-format
+msgid "Pending {state}"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/interfaces/forms/question.py
+msgid "Accepted or confirmed speakers"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/interfaces/forms/question.py
+msgid "Confirmed speakers"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+#: pretalx/submission/models/submission.py pretalx/submission/phrases.py
+msgid "Track"
+msgstr "Topik bahasan"
+
+#: pretalx/submission/interfaces/filters.py
+msgid "All tracks"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+#, fuzzy
+#| msgid "Session type"
+msgid "All session types"
+msgstr "Jenis acara"
+
+#: pretalx/submission/interfaces/filters.py pretalx/submission/models/signup.py
+msgid "Signup state"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+#, python-brace-format
+msgid "Reviews: {low}–{high}"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+msgid "Number of reviews"
+msgstr ""
+
+#: pretalx/submission/interfaces/filters.py
+msgid "Pending state changes"
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/access_code.py
+msgid "This access code is already in use. Please choose another one."
+msgstr ""
+
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
 msgid "Access code for the {event_name} CfP"
@@ -8276,6 +9410,24 @@ msgid "All speakers"
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
+#, python-brace-format
+msgid "Allowed file types: {extensions}."
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/question.py
+#: pretalx/submission/models/question.py
+#, fuzzy
+#| msgid "Session type"
+msgid "Allowed file types"
+msgstr "Jenis acara"
+
+#: pretalx/submission/interfaces/forms/question.py
+msgid ""
+"Check a group to allow all of its file types. Leave everything unchecked to "
+"allow all file types."
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/question.py
 msgid ""
 "You can upload options here, one option per line. To use multiple languages, "
 "please upload a JSON file with a list of options:"
@@ -8294,10 +9446,6 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
-msgid "Could not read file."
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/question.py
 msgid "JSON file does not contain a list."
 msgstr ""
 
@@ -8307,14 +9455,6 @@ msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid "You cannot replace options without uploading new ones."
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/question.py
-msgid "Accepted or confirmed speakers"
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/question.py
-msgid "Confirmed speakers"
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
@@ -8396,6 +9536,10 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/review.py
+msgid "A score cannot be used twice in the same review category."
+msgstr ""
+
+#: pretalx/submission/interfaces/forms/review.py
 msgid "No score"
 msgstr ""
 
@@ -8414,19 +9558,6 @@ msgstr ""
 msgid ""
 "If you have co-speakers, please add their email addresses here, and we will "
 "invite them to create an account."
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/submission.py
-msgid "Proposal states"
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/submission.py
-msgid "exclude pending"
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/submission.py
-#, python-brace-format
-msgid "Pending {state}"
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/submission.py
@@ -8449,11 +9580,6 @@ msgstr ""
 #: pretalx/submission/interfaces/forms/submission.py
 #: pretalx/submission/interfaces/forms/type.py
 msgid "minutes"
-msgstr ""
-
-#: pretalx/submission/interfaces/forms/submission.py
-#: pretalx/submission/models/signup.py
-msgid "Signup state"
 msgstr ""
 
 #: pretalx/submission/interfaces/forms/track.py
@@ -8531,10 +9657,6 @@ msgstr ""
 
 #: pretalx/submission/models/question.py
 msgid "Field type"
-msgstr ""
-
-#: pretalx/submission/models/question.py
-msgid "Do you require an answer from every speaker or for every session?"
 msgstr ""
 
 #: pretalx/submission/models/question.py
@@ -8638,6 +9760,26 @@ msgid "Maximum value"
 msgstr ""
 
 #: pretalx/submission/models/question.py
+msgid "Minimum number of options"
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Minimum number of options that have to be selected."
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Maximum number of options"
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Maximum number of options that can be selected."
+msgstr ""
+
+#: pretalx/submission/models/question.py
+msgid "Leave empty to allow all supported file types."
+msgstr ""
+
+#: pretalx/submission/models/question.py
 msgid "Publish answers"
 msgstr ""
 
@@ -8666,7 +9808,7 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/models/question.py
-msgid "Options"
+msgid "Custom field options"
 msgstr ""
 
 #: pretalx/submission/models/resource.py
@@ -8765,10 +9907,6 @@ msgstr ""
 msgid "Proposal title"
 msgstr ""
 
-#: pretalx/submission/models/submission.py pretalx/submission/phrases.py
-msgid "Track"
-msgstr "Topik bahasan"
-
 #: pretalx/submission/models/submission.py
 msgid "Proposal state"
 msgstr ""
@@ -8833,13 +9971,13 @@ msgid "Show tag publicly"
 msgstr ""
 
 #: pretalx/submission/models/tag.py
-msgid ""
-"Public tags can be selected by submitters in the CfP if you activate the "
-"tags field."
+msgid "Public tags are shown in the schedule and on session pages."
 msgstr ""
 
 #: pretalx/submission/models/tag.py
-msgid "Public tags are shown in the schedule and on session pages."
+msgid ""
+"Public tags can be selected by submitters in the CfP if you activate the "
+"tags field."
 msgstr ""
 
 #: pretalx/submission/models/track.py
@@ -8869,36 +10007,6 @@ msgid ""
 "code."
 msgstr ""
 
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{name} (1 day)"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{name} ({duration} days)"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "1 hour, {minutes} minutes"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{hours} hours, {minutes} minutes"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{hours} hours"
-msgstr ""
-
-#: pretalx/submission/models/type.py
-#, python-brace-format
-msgid "{name} ({duration} minutes)"
-msgstr ""
-
 #: pretalx/submission/phrases.py
 msgctxt "proposal status"
 msgid "in review"
@@ -8919,6 +10027,43 @@ msgid "This speaker is not a speaker of the given submission."
 msgstr ""
 
 #: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid "Please select exactly {count} options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid "Please select between {min} and {max} options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid "Please select at least {min} options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid "Please select at most {max} options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid "You selected {count} options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+msgid ""
+"Minimum number of options cannot be greater than maximum number of options."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid ""
+"This custom field only has {count} options, so it cannot require {min} of "
+"them."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
 msgid "Please select a deadline after which the field should become mandatory."
 msgstr ""
 
@@ -8928,6 +10073,15 @@ msgstr ""
 
 #: pretalx/submission/validators/question.py
 msgid "This identifier is already used for a different option."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+msgid "Please provide a list of file types."
+msgstr ""
+
+#: pretalx/submission/validators/question.py
+#, python-brace-format
+msgid "Unknown file type: {types}"
 msgstr ""
 
 #: pretalx/submission/validators/resource.py
