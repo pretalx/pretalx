@@ -1516,7 +1516,7 @@ msgstr ""
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "持续时间"
 
 #: pretalx/common/forms/tables.py
@@ -3490,12 +3490,12 @@ msgstr "复制配置从"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"你可以在这里从先前的活动中复制设置，例如邮件设置、会期类型和电子邮件模板。请"
-"在创建活动后检查这些设置！"
+"你可以在这里从该组织者先前的活动中复制设置，例如邮件设置、会期类型和电子邮件"
+"模板。请在创建活动后检查这些设置！"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5467,8 +5467,8 @@ msgid "ID"
 msgstr "GUID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "接受的提案"
+msgid "Accepted proposal count"
+msgstr "接受的提案数量"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6520,8 +6520,9 @@ msgstr "根据问题 “%(question)s” 的答案过滤的列表。"
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "移除过滤器"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "移除过滤器: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -8085,12 +8086,13 @@ msgid "Send reminder"
 msgstr "发送提醒"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "活跃的审查者"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "活跃的审查者"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -8127,8 +8129,8 @@ msgstr "未确认"
 #: pretalx/orga/views/dashboard.py
 #, fuzzy
 #| msgid "Apply pending changes"
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
 msgstr[0] "应用待定更改"
 msgstr[1] "应用待定更改"
 
@@ -8609,8 +8611,8 @@ msgid "Regenerate Export"
 msgstr "重新生成导出"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "更多出口"
+msgid "Other exports"
+msgstr "其他导出"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8843,7 +8845,7 @@ msgstr "未到达"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

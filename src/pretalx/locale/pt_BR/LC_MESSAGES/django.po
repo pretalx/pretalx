@@ -1523,7 +1523,7 @@ msgstr "Ordenar por"
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "Duração"
 
 #: pretalx/common/forms/tables.py
@@ -3434,13 +3434,13 @@ msgstr "Copiar configuração de"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Você pode copiar as configurações de eventos anteriores aqui, como "
-"configurações de e-mail, tipos de sessão e modelos de e-mail. Por favor, "
-"verifique essas configurações quando o evento for criado!"
+"Você pode copiar as configurações de eventos anteriores desta organização "
+"aqui, como configurações de e-mail, tipos de sessão e modelos de e-mail. Por "
+"favor, verifique essas configurações quando o evento for criado!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5429,8 +5429,8 @@ msgid "ID"
 msgstr "ID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Propostas aceitas"
+msgid "Accepted proposal count"
+msgstr "Contagem de propostas aceitas"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6444,8 +6444,9 @@ msgstr "Lista filtrada por respostas ao campo personalizado “%(question)s”."
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Remover filtro"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Remover filtro: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -8021,14 +8022,16 @@ msgid "Send reminder"
 msgstr "Enviar lembrete"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Revisoras ativas"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "revisora ativa"
+msgstr[1] "revisoras ativas"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "proposta está aguardando sua revisão."
-msgstr[1] "propostas estão aguardando sua revisão."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "proposta está aguardando sua revisão"
+msgstr[1] "propostas estão aguardando sua revisão"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -8061,10 +8064,10 @@ msgid "unconfirmed"
 msgstr "não confirmado"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "submissão com mudanças pendentes"
-msgstr[1] "submissões com mudanças pendentes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "submissão tem mudanças pendentes"
+msgstr[1] "submissões têm mudanças pendentes"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8527,8 +8530,8 @@ msgid "Regenerate Export"
 msgstr "Gerar novamente exportação"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "Mais exportações"
+msgid "Other exports"
+msgstr "Outras exportações"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8757,7 +8760,7 @@ msgstr "Ainda não presente"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

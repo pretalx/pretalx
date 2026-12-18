@@ -1485,7 +1485,7 @@ msgstr ""
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "時間長度"
 
 #: pretalx/common/forms/tables.py
@@ -3390,12 +3390,12 @@ msgstr "複製組態"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"您可以在此處複製以前活動的設定，例如郵件設定、議程型態和電子郵件範本。建立活"
-"動後，請檢查這些設定！"
+"您可以在此處複製此主辦單位以前活動的設定，例如郵件設定、議程型態和電子郵件範"
+"本。建立活動後，請檢查這些設定！"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5312,8 +5312,8 @@ msgid "ID"
 msgstr "GUID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "已接受的議程投稿"
+msgid "Accepted proposal count"
+msgstr "已接受的議程投稿數量"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6304,8 +6304,9 @@ msgstr "按自訂欄位「%(question)s」的回應篩選的清單。"
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "移除篩選器"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "移除篩選器：%(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7789,13 +7790,14 @@ msgid "Send reminder"
 msgstr "傳送提醒"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "活躍的審稿者"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "活躍的審稿者"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "份議程投稿正在等待您的審稿。"
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "份議程投稿正在等待您的審稿"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7826,8 +7828,8 @@ msgid "unconfirmed"
 msgstr "未確認"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
 msgstr[0] "份議程投稿有待處理的變更"
 
 #: pretalx/orga/views/dashboard.py
@@ -8272,8 +8274,8 @@ msgid "Regenerate Export"
 msgstr "重新產生匯出"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "更多匯出"
+msgid "Other exports"
+msgstr "其他匯出"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8493,7 +8495,7 @@ msgstr "尚未到達"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

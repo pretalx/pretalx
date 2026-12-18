@@ -1489,8 +1489,8 @@ msgid "Sort by"
 msgstr "Сортувати за"
 
 #: pretalx/common/forms/tables.py
-msgid "Direction"
-msgstr "Напрямок"
+msgid "Sort direction"
+msgstr "Напрямок сортування"
 
 #: pretalx/common/forms/tables.py
 msgid "Then by"
@@ -3342,13 +3342,13 @@ msgstr "Скопіювати налаштування з"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Тут ви можете скопіювати налаштування з попередніх заходів, такі як "
-"налаштування електронної пошти, типи сесій та шаблони листів. Будь ласка, "
-"перевірте ці налаштування після створення заходу!"
+"Тут ви можете скопіювати налаштування з попередніх заходів цього "
+"організатора, такі як налаштування електронної пошти, типи сесій та шаблони "
+"листів. Будь ласка, перевірте ці налаштування після створення заходу!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5286,8 +5286,8 @@ msgid "ID"
 msgstr "ID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Прийняті пропозиції"
+msgid "Accepted proposal count"
+msgstr "Кількість прийнятих пропозицій"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6259,8 +6259,9 @@ msgstr ""
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Видалити фільтр"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Видалити фільтр: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7839,15 +7840,18 @@ msgid "Send reminder"
 msgstr "Надіслати нагадування"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Активні рецензенти"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "активний рецензент"
+msgstr[1] "активні рецензенти"
+msgstr[2] "активних рецензентів"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "пропозиція очікує на ваш перегляд."
-msgstr[1] "пропозиції очікують на ваш перегляд."
-msgstr[2] "пропозицій очікують на ваш перегляд."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "пропозиція очікує на ваш перегляд"
+msgstr[1] "пропозиції очікують на ваш перегляд"
+msgstr[2] "пропозицій очікують на ваш перегляд"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7882,11 +7886,11 @@ msgid "unconfirmed"
 msgstr "непідтверджено"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "пропозиція з очікуваними змінами"
-msgstr[1] "пропозиції з очікуваними змінами"
-msgstr[2] "пропозицій з очікуваними змінами"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "пропозиція має очікувані зміни"
+msgstr[1] "пропозиції мають очікувані зміни"
+msgstr[2] "пропозицій мають очікувані зміни"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8360,8 +8364,8 @@ msgid "Regenerate Export"
 msgstr "Відновити експорт"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "Більше експортів"
+msgid "Other exports"
+msgstr "Інші експорти"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8590,7 +8594,7 @@ msgstr "Ще не прибув(ла)"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

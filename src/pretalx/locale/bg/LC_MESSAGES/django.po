@@ -1447,8 +1447,8 @@ msgid "Sort by"
 msgstr "Сортирай по"
 
 #: pretalx/common/forms/tables.py
-msgid "Direction"
-msgstr "Посока"
+msgid "Sort direction"
+msgstr "Посока на сортиране"
 
 #: pretalx/common/forms/tables.py
 msgid "Then by"
@@ -3276,13 +3276,13 @@ msgstr "Копирайте конфигурацията от"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Тук може да копирате настройки от предишни събития като такива за поща, "
-"видове сесии и шаблони. За всеки случай ги проверете след създаването на "
-"събитието!"
+"Тук може да копирате настройки от предишни събития на този организатор като "
+"такива за поща, видове сесии и шаблони. За всеки случай ги проверете след "
+"създаването на събитието!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5210,8 +5210,8 @@ msgid "ID"
 msgstr "Идентификатор"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Приети предложения"
+msgid "Accepted proposal count"
+msgstr "Брой приети предложения"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6174,8 +6174,9 @@ msgstr "Списък, филтриран по отговорите на допъ
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Изчистване на филтър"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Изчистване на филтър: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7743,14 +7744,16 @@ msgid "Send reminder"
 msgstr "Изпращане на напомняне"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Действащи рецензенти"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "действащ рецензент"
+msgstr[1] "действащи рецензенти"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "предложение чака рецензията Ви."
-msgstr[1] "предложения чакат рецензиите Ви."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "предложение чака рецензията Ви"
+msgstr[1] "предложения чакат рецензиите Ви"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7783,10 +7786,10 @@ msgid "unconfirmed"
 msgstr "непотвърдено"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "Предложение с чакащи промени"
-msgstr[1] "Предложения с чакащи промени"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "предложение има чакащи промени"
+msgstr[1] "предложения имат чакащи промени"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8240,8 +8243,8 @@ msgid "Regenerate Export"
 msgstr "Генериране на изнасянето наново"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "Още видове изнасяния"
+msgid "Other exports"
+msgstr "Други видове изнасяния"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8473,7 +8476,7 @@ msgstr "Не е пристигнал още"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr "Пълнотекстово търсене"
 
 #: pretalx/person/models/auth_token.py

@@ -1581,7 +1581,7 @@ msgstr ""
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "المدة"
 
 #: pretalx/common/forms/tables.py
@@ -3621,13 +3621,13 @@ msgstr "نسخ الرسم من"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"يمكنك نسخ الإعدادات من الأحداث السابقة هنا ، مثل إعدادات البريد وأنواع "
-"الجلسات وقوالب البريد الإلكتروني. يرجى التحقق من هذه الإعدادات بمجرد إنشاء "
-"الحدث!"
+"يمكنك نسخ الإعدادات من الأحداث السابقة لهذا المنظم هنا ، مثل إعدادات البريد "
+"وأنواع الجلسات وقوالب البريد الإلكتروني. يرجى التحقق من هذه الإعدادات بمجرد "
+"إنشاء الحدث!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5592,8 +5592,8 @@ msgid "ID"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "المقترحات المقبولة"
+msgid "Accepted proposal count"
+msgstr "عدد المقترحات المقبولة"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6674,8 +6674,9 @@ msgstr "قائمة تمت فرزها من خلال إجابات السؤال “
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "حذف خصائص الفلترة"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "حذف خصائص الفلترة: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -8377,18 +8378,24 @@ msgid "Send reminder"
 msgstr "إرسال تذكير"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr ""
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "المقترح ينتظر تقييمك."
-msgstr[1] "المقترح ينتظر تقييمك."
-msgstr[2] "المقترحان ينتظران تقييمك."
-msgstr[3] "المقترحات ينتظر تقييمك."
-msgstr[4] "المقترحات ينتظر تقييمك."
-msgstr[5] "المقترحات ينتظر تقييمك."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "المقترح ينتظر تقييمك"
+msgstr[1] "المقترح ينتظر تقييمك"
+msgstr[2] "المقترحان ينتظران تقييمك"
+msgstr[3] "المقترحات ينتظر تقييمك"
+msgstr[4] "المقترحات ينتظر تقييمك"
+msgstr[5] "المقترحات ينتظر تقييمك"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -8431,8 +8438,8 @@ msgid "unconfirmed"
 msgstr "تم التأكيد"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
@@ -8944,7 +8951,7 @@ msgstr "إعادة إنشاء التصدير"
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
 #, fuzzy
 #| msgid "Speaker exports"
-msgid "More exports"
+msgid "Other exports"
 msgstr "تصدير قائمة المتحدثين"
 
 #: pretalx/orga/views/schedule.py
@@ -9187,7 +9194,7 @@ msgstr "لم يحضر بعد"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

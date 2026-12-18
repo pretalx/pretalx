@@ -1531,7 +1531,7 @@ msgstr ""
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "Thời lượng"
 
 #: pretalx/common/forms/tables.py
@@ -3495,13 +3495,13 @@ msgstr "Sao chép cấu hình từ"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Quý vị có thể sao chép cài đặt từ các hội thảo trước đó tại đây, chẳng hạn "
-"như cài đặt email, loại phiên và mẫu email. Vui lòng kiểm tra các cài đặt đó "
-"sau khi hội thảo đã được tạo!"
+"Quý vị có thể sao chép cài đặt từ các hội thảo trước đó của Ban tổ chức này "
+"tại đây, chẳng hạn như cài đặt email, loại phiên và mẫu email. Vui lòng kiểm "
+"tra các cài đặt đó sau khi hội thảo đã được tạo!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5476,8 +5476,8 @@ msgid "ID"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Đề xuất được chấp nhận"
+msgid "Accepted proposal count"
+msgstr "Số lượng đề xuất được chấp nhận"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6504,8 +6504,9 @@ msgstr "Danh sách lọc theo phản hồi cho trường tuỳ biến “%(quest
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Bỏ lọc"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Bỏ lọc: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -8069,13 +8070,14 @@ msgid "Send reminder"
 msgstr "Đặt lời nhắc"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Những người bình duyệt còn hoạt động"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "người bình duyệt còn hoạt động"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "bài đề xuất tham luận đang chờ quý vị bình duyệt."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "bài đề xuất tham luận đang chờ quý vị bình duyệt"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -8109,8 +8111,8 @@ msgstr ""
 #: pretalx/orga/views/dashboard.py
 #, fuzzy
 #| msgid "Apply pending changes"
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
 msgstr[0] "Thực thi các thay đổi đang chờ"
 
 #: pretalx/orga/views/dashboard.py
@@ -8558,7 +8560,7 @@ msgid "Regenerate Export"
 msgstr "Tái tạo dữ liệu xuất"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
+msgid "Other exports"
 msgstr ""
 
 #: pretalx/orga/views/schedule.py
@@ -8790,7 +8792,7 @@ msgstr "Vắng mặt"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

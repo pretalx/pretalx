@@ -1553,7 +1553,7 @@ msgstr ""
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "Duur"
 
 #: pretalx/common/forms/tables.py
@@ -3561,13 +3561,13 @@ msgstr "Kopieer de configuratie van het formulier"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Je kunt hier instellingen van vorige evenementen kopiëren, zoals "
-"mailinstellingen, sessietypes en e-mailsjablonen. Controleer deze "
-"instellingen zodra het evenement is aangemaakt!"
+"Je kunt hier instellingen van vorige evenementen van deze organisator "
+"kopiëren, zoals mailinstellingen, sessietypes en e-mailsjablonen. Controleer "
+"deze instellingen zodra het evenement is aangemaakt!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5638,8 +5638,8 @@ msgid "ID"
 msgstr "GUID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Geaccepteerde Voorstellen"
+msgid "Accepted proposal count"
+msgstr "Aantal geaccepteerde voorstellen"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6702,8 +6702,9 @@ msgstr "Lijst gefilterd op antwoorden op de vraag “%(question)s”."
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Verwijder filter"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Verwijder filter: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -8311,14 +8312,16 @@ msgid "Send reminder"
 msgstr "Stuur herinnering"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Actieve beoordelaars"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "actieve beoordelaar"
+msgstr[1] "actieve beoordelaars"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "Voorstel wacht op je recentie."
-msgstr[1] "Voorstellen wachten op je recentie."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "Voorstel wacht op je recentie"
+msgstr[1] "Voorstellen wachten op je recentie"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -8353,8 +8356,8 @@ msgstr "Onbevestigd"
 #: pretalx/orga/views/dashboard.py
 #, fuzzy
 #| msgid "Apply pending changes"
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
 msgstr[0] "Pas wijzigingen toe"
 msgstr[1] "Pas wijzigingen toe"
 
@@ -8841,8 +8844,8 @@ msgid "Regenerate Export"
 msgstr "Regenereren export"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "Meer exports"
+msgid "Other exports"
+msgstr "Andere exports"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -9087,7 +9090,7 @@ msgstr "Niet gearriveerd"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

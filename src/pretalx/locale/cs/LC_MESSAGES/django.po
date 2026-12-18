@@ -1444,8 +1444,8 @@ msgid "Sort by"
 msgstr "Řazení"
 
 #: pretalx/common/forms/tables.py
-msgid "Direction"
-msgstr "Směr"
+msgid "Sort direction"
+msgstr "Směr řazení"
 
 #: pretalx/common/forms/tables.py
 msgid "Then by"
@@ -3270,13 +3270,13 @@ msgstr "Zkopírovat konfiguraci z"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Zde můžete zkopírovat z předchozích událostí, a to včetně typů přednášek a "
-"nastavení e-mailů nebo jejich šablon. Po vytvoření události prosím tato "
-"nastavení zkontrolujte."
+"Zde můžete zkopírovat z předchozích událostí tohoto organizátora, a to "
+"včetně typů přednášek a nastavení e-mailů nebo jejich šablon. Po vytvoření "
+"události prosím tato nastavení zkontrolujte."
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5180,8 +5180,8 @@ msgid "ID"
 msgstr "ID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Přijaté přihlášky"
+msgid "Accepted proposal count"
+msgstr "Počet přijatých přihlášek"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6147,8 +6147,9 @@ msgstr ""
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Zrušit filtr"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Zrušit filtr: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7706,15 +7707,18 @@ msgid "Send reminder"
 msgstr "Odeslat připomenutí"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Aktivní kontrolující"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "aktivní kontrolující"
+msgstr[1] "aktivní kontrolující"
+msgstr[2] "aktivních kontrolujících"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "přihláška čeká na vaši kontrolu."
-msgstr[1] "přihlášky čekají na vaši kontrolu."
-msgstr[2] "přihlášek čeká na vaši kontrolu."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "přihláška čeká na vaši kontrolu"
+msgstr[1] "přihlášky čekají na vaši kontrolu"
+msgstr[2] "přihlášek čeká na vaši kontrolu"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7749,11 +7753,11 @@ msgid "unconfirmed"
 msgstr "nepotvrzeno"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "přihláška s čekajícími změnami"
-msgstr[1] "přihlášky s čekajícími změnami"
-msgstr[2] "přihlášek s čekajícími změnami"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "přihláška má čekající změny"
+msgstr[1] "přihlášky mají čekající změny"
+msgstr[2] "přihlášek má čekající změny"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8203,7 +8207,7 @@ msgid "Regenerate Export"
 msgstr "Znovu vygenerovat export"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
+msgid "Other exports"
 msgstr "Další exporty"
 
 #: pretalx/orga/views/schedule.py
@@ -8429,7 +8433,7 @@ msgstr "Zatím nepřijel(a)"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr "Vyhledávání"
 
 #: pretalx/person/models/auth_token.py

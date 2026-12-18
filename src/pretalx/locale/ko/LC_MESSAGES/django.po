@@ -1417,8 +1417,8 @@ msgid "Sort by"
 msgstr "정렬 기준"
 
 #: pretalx/common/forms/tables.py
-msgid "Direction"
-msgstr "방향"
+msgid "Sort direction"
+msgstr "정렬 방향"
 
 #: pretalx/common/forms/tables.py
 msgid "Then by"
@@ -3224,13 +3224,13 @@ msgstr "다음에서 설정 복사"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"이곳에서 이전 행사의 설정을 복사할 수 있습니다. 예를 들어 메일 설정, 세션 "
-"유형 및 이메일 템플릿 등이 있습니다. 행사가 생성된 후 해당 설정을 확인해 "
-"주세요!"
+"이곳에서 이 주최자의 이전 행사 설정을 복사할 수 있습니다. 예를 들어 메일 설"
+"정, 세션 유형 및 이메일 템플릿 등이 있습니다. 행사가 생성된 후 해당 설정을 확"
+"인해 주세요!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5092,8 +5092,8 @@ msgid "ID"
 msgstr "ID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "수락된 제안서"
+msgid "Accepted proposal count"
+msgstr "수락된 제안서 수"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6046,8 +6046,9 @@ msgstr "사용자 정의 필드 “%(question)s”에 대한 응답으로 필터
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "필터 제거"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "필터 제거: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7548,13 +7549,14 @@ msgid "Send reminder"
 msgstr "알림 보내기"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "활성 리뷰어"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "활성 리뷰어"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "제안서가 귀하의 리뷰를 기다리고 있습니다."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "제안서가 귀하의 리뷰를 기다리고 있습니다"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7585,9 +7587,9 @@ msgid "unconfirmed"
 msgstr "확정되지 않음"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "변경 사항이 보류 중인 제출"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "제출에 보류 중인 변경 사항이 있습니다"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8023,8 +8025,8 @@ msgid "Regenerate Export"
 msgstr "내보내기 재생성"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "더 많은 내보내기"
+msgid "Other exports"
+msgstr "기타 내보내기"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8245,7 +8247,7 @@ msgstr "아직 도착하지 않음"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr "전체 텍스트 검색"
 
 #: pretalx/person/models/auth_token.py

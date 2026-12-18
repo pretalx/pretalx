@@ -1526,7 +1526,7 @@ msgstr ""
 #: pretalx/common/forms/tables.py
 #, fuzzy
 #| msgid "Duration"
-msgid "Direction"
+msgid "Sort direction"
 msgstr "Varaktighet"
 
 #: pretalx/common/forms/tables.py
@@ -3454,9 +3454,9 @@ msgstr "Kopiera konfiguration från"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
@@ -5164,7 +5164,7 @@ msgid "ID"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
+msgid "Accepted proposal count"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
@@ -6115,8 +6115,9 @@ msgstr ""
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Ta bort filter"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Ta bort filter: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7567,12 +7568,14 @@ msgid "Send reminder"
 msgstr ""
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr ""
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -7607,8 +7610,8 @@ msgid "unconfirmed"
 msgstr ""
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -8075,7 +8078,7 @@ msgid "Regenerate Export"
 msgstr ""
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
+msgid "Other exports"
 msgstr ""
 
 #: pretalx/orga/views/schedule.py
@@ -8305,7 +8308,7 @@ msgstr ""
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py

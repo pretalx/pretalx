@@ -1485,8 +1485,8 @@ msgid "Sort by"
 msgstr "Ταξινόμηση κατά"
 
 #: pretalx/common/forms/tables.py
-msgid "Direction"
-msgstr "Κατεύθυνση"
+msgid "Sort direction"
+msgstr "Κατεύθυνση ταξινόμησης"
 
 #: pretalx/common/forms/tables.py
 msgid "Then by"
@@ -3339,13 +3339,13 @@ msgstr "Αντιγραφή διαμόρφωσης από"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Μπορείτε να αντιγράψετε ρυθμίσεις από προηγούμενα συμβάντα εδώ, όπως "
-"ρυθμίσεις αλληλογραφίας, τύπους περιόδου σύνδεσης και πρότυπα email. Ελέγξτε "
-"αυτές τις ρυθμίσεις μόλις δημιουργηθεί το συμβάν!"
+"Μπορείτε να αντιγράψετε ρυθμίσεις από προηγούμενα συμβάντα αυτού του "
+"διοργανωτή εδώ, όπως ρυθμίσεις αλληλογραφίας, τύπους περιόδου σύνδεσης και "
+"πρότυπα email. Ελέγξτε αυτές τις ρυθμίσεις μόλις δημιουργηθεί το συμβάν!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5310,8 +5310,8 @@ msgid "ID"
 msgstr "Αναγνωριστικό"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Αποδεκτές προτάσεις"
+msgid "Accepted proposal count"
+msgstr "Πλήθος αποδεκτών προτάσεων"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6292,8 +6292,9 @@ msgstr ""
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Αφαιρέστε το φίλτρο"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Αφαιρέστε το φίλτρο: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7890,14 +7891,16 @@ msgid "Send reminder"
 msgstr "Αποστολή υπενθύμισης"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Ενεργοί κριτικοί"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "ενεργός κριτικός"
+msgstr[1] "ενεργοί κριτικοί"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "η πρόταση περιμένει την κριτική σας."
-msgstr[1] "προτάσεις περιμένουν την κριτική σας."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "η πρόταση περιμένει την κριτική σας"
+msgstr[1] "προτάσεις περιμένουν την κριτική σας"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7930,10 +7933,10 @@ msgid "unconfirmed"
 msgstr "μη επιβεβαιωμένο"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "υποβολή με εκκρεμείς αλλαγές"
-msgstr[1] "υποβολές με εκκρεμείς αλλαγές"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "υποβολή έχει εκκρεμείς αλλαγές"
+msgstr[1] "υποβολές έχουν εκκρεμείς αλλαγές"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8397,8 +8400,8 @@ msgid "Regenerate Export"
 msgstr "Αναδημιουργία Εξαγώμενου"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "Περισσότερες εξαγωγές"
+msgid "Other exports"
+msgstr "Άλλες εξαγωγές"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8633,7 +8636,7 @@ msgstr "Δεν έχει φτάσει ακόμη"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr "Αναζήτηση πλήρους κειμένου"
 
 #: pretalx/person/models/auth_token.py

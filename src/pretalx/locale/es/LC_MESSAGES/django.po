@@ -1466,8 +1466,8 @@ msgid "Sort by"
 msgstr "Ordenar por"
 
 #: pretalx/common/forms/tables.py
-msgid "Direction"
-msgstr "Dirección"
+msgid "Sort direction"
+msgstr "Dirección de ordenación"
 
 #: pretalx/common/forms/tables.py
 msgid "Then by"
@@ -3309,14 +3309,14 @@ msgstr "Copiar configuración desde"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
-"You can copy settings from previous events here, such as email settings, "
-"session types, and email templates. Please check those settings once the "
-"event has been created!"
+"You can copy settings from this organiser’s previous events here, such as "
+"email settings, session types, and email templates. Please check those "
+"settings once the event has been created!"
 msgstr ""
-"Aquí puedes copiar la configuración de los eventos anteriores, como la "
-"configuración de correo, los tipos de sesión y las plantillas de correo "
-"electrónico. ¡Por favor verifique esos ajustes una vez que se haya creado el "
-"evento!"
+"Aquí puedes copiar la configuración de los eventos anteriores de este "
+"organizador, como la configuración de correo, los tipos de sesión y las "
+"plantillas de correo electrónico. ¡Por favor verifique esos ajustes una vez "
+"que se haya creado el evento!"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Do not copy"
@@ -5271,8 +5271,8 @@ msgid "ID"
 msgstr "ID"
 
 #: pretalx/orga/tables/speaker.py
-msgid "Accepted Proposals"
-msgstr "Propuestas aceptadas"
+msgid "Accepted proposal count"
+msgstr "Recuento de propuestas aceptadas"
 
 #: pretalx/orga/tables/speaker.py
 #: pretalx/orga/templates/orga/tables/columns/speaker_arrived.html
@@ -6253,8 +6253,9 @@ msgstr "Lista filtrada por respuestas a campo personalizado “%(question)s”."
 #: pretalx/orga/templates/orga/includes/submission_filter_form.html
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/speaker/list.html
-msgid "Remove filter"
-msgstr "Eliminar filtro"
+#, python-format
+msgid "Remove filter: %(value)s"
+msgstr "Eliminar filtro: %(value)s"
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7846,14 +7847,16 @@ msgid "Send reminder"
 msgstr "Enviar recordatorio"
 
 #: pretalx/orga/views/dashboard.py
-msgid "Active reviewers"
-msgstr "Revisores activos"
+msgid "active reviewer"
+msgid_plural "active reviewers"
+msgstr[0] "revisor activo"
+msgstr[1] "revisores activos"
 
 #: pretalx/orga/views/dashboard.py
-msgid "proposal is waiting for your review."
-msgid_plural "proposals are waiting for your review."
-msgstr[0] "propuesta está esperando tu revisión."
-msgstr[1] "propuestas están esperando tu revisión."
+msgid "proposal is waiting for your review"
+msgid_plural "proposals are waiting for your review"
+msgstr[0] "propuesta está esperando tu revisión"
+msgstr[1] "propuestas están esperando tu revisión"
 
 #: pretalx/orga/views/dashboard.py
 msgid "day until event start"
@@ -7886,10 +7889,10 @@ msgid "unconfirmed"
 msgstr "no confirmada"
 
 #: pretalx/orga/views/dashboard.py
-msgid "submission with pending changes"
-msgid_plural "submissions with pending changes"
-msgstr[0] "envío de propuesta con cambio pendiente"
-msgstr[1] "envíos de propuesta con cambios pendientes"
+msgid "submission has pending changes"
+msgid_plural "submissions have pending changes"
+msgstr[0] "envío de propuesta tiene cambios pendientes"
+msgstr[1] "envíos de propuesta tienen cambios pendientes"
 
 #: pretalx/orga/views/dashboard.py
 msgid "sent email"
@@ -8348,8 +8351,8 @@ msgid "Regenerate Export"
 msgstr "Exportación regenerada"
 
 #: pretalx/orga/views/schedule.py pretalx/orga/views/speaker.py
-msgid "More exports"
-msgstr "Más exportaciones"
+msgid "Other exports"
+msgstr "Otras exportaciones"
 
 #: pretalx/orga/views/schedule.py
 msgctxt "action: publish the schedule"
@@ -8583,7 +8586,7 @@ msgstr "No llegado aún"
 
 #: pretalx/person/interfaces/forms/filters.py
 #: pretalx/submission/interfaces/forms/submission.py
-msgid "Full text search"
+msgid "Search full text"
 msgstr "Búsqueda de texto completo"
 
 #: pretalx/person/models/auth_token.py
