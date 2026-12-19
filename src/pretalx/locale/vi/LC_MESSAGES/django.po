@@ -45,10 +45,8 @@ msgid "Schedule changes"
 msgstr "Xem thay đổi lịch trình"
 
 #: pretalx/agenda/templates/agenda/changelog.html
-#, fuzzy
-#| msgid "New schedule version"
 msgid "Go to this schedule version"
-msgstr "Phiên bản lịch hội thảo mới"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have new sessions!"
@@ -79,10 +77,8 @@ msgid "We have moved a session around: "
 msgstr "Chúng tôi đã dịch chuyển phiên: "
 
 #: pretalx/agenda/templates/agenda/featured.html
-#, fuzzy
-#| msgid "Featured sessions text"
 msgid "Featured sessions"
-msgstr "Thông tin các phiên nổi bật"
+msgstr "Các phiên nổi bật"
 
 #: pretalx/agenda/templates/agenda/featured.html
 msgid "Welcome to our list of featured sessions!"
@@ -151,42 +147,34 @@ msgid "You can’t give feedback for this session at this time."
 msgstr "Hiện tại quý vị không thể đưa ra phản hồi cho phiên này."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "required"
 msgid "You’re signed up"
-msgstr "bắt buộc"
+msgstr "Quý vị đã đăng ký"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Cancel signup"
 msgstr "Huỷ đăng ký"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Session types"
 msgid "Session is full"
-msgstr "Loại phiên"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Signup required"
 msgstr "Yêu cầu đăng ký"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Sign up to attend"
-msgstr "chờ được mời"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "You cannot sign up for this session with this account."
 msgstr "Quý vị không thể đăng ký dự phiên này với tài khoản hiện tại."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy, python-format
-#| msgctxt "Shown at the bottom of lists, always > 1 elements."
-#| msgid "%(count)s elements"
+#, python-format
 msgid "%(count)s place left"
 msgid_plural "%(count)s places left"
-msgstr[0] "%(count)s yếu tố"
+msgstr[0] ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Cancel your signup?"
@@ -198,10 +186,12 @@ msgid ""
 "Are you sure you want to cancel your signup for “%(title)s”? Your spot will "
 "be freed up for other attendees."
 msgstr ""
+"Quý vị có chắc chắn muốn huỷ đăng ký dự “%(title)s” không? Chỗ của quý vị sẽ "
+"được dành cho người tham dự khác."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Keep signup"
-msgstr ""
+msgstr "Giữ đăng ký"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "You are signed up!"
@@ -230,18 +220,12 @@ msgid "Done!"
 msgstr "Hoàn thành!"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Favourite this session"
 msgid "Sign up for this session"
-msgstr "Đưa phiên này vào danh sách yêu thích"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid ""
-#| "Please confirm that you really want to change the state of this proposal."
 msgid "Please confirm that you want to sign up for this session."
 msgstr ""
-"Vui lòng xác nhận rằng bạn thực sự muốn thay đổi trạng thái của đề xuất này."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
@@ -299,10 +283,8 @@ msgstr "Phiên này hiện đã hết chỗ."
 #: pretalx/submission/interfaces/forms/submission.py
 #: pretalx/submission/models/submission.py pretalx/submission/models/track.py
 #: pretalx/submission/models/type.py
-#, fuzzy
-#| msgid "required"
 msgid "Requires signup"
-msgstr "bắt buộc"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/speaker.html
 #: pretalx/agenda/views/schedule.py
@@ -323,23 +305,17 @@ msgid "Remove this session from your favourites"
 msgstr "Loại phiên này khỏi danh mục yêu thích"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Save"
 msgid "Saved"
-msgstr "Ghi"
+msgstr "Đã lưu"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
 #: pretalx/common/templates/common/includes/activity_list.html
-#, fuzzy
-#| msgid "Log in"
 msgid "Details"
-msgstr "Đăng nhập"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Favourite this session"
 msgid "Around this session"
-msgstr "Đưa phiên này vào danh sách yêu thích"
+msgstr ""
 
 #: pretalx/agenda/views/ascii.py
 msgid "No speakers"
@@ -369,16 +345,12 @@ msgid "Yes"
 msgstr "Có"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Media files"
 msgid "Clear filters"
-msgstr "File đa phương tiện"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Media files"
 msgid "Close filters"
-msgstr "File đa phương tiện"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "Dismiss"
@@ -403,33 +375,24 @@ msgid "Filters"
 msgstr "Bộ lọc"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Skip for now"
 msgid "Jump to now"
-msgstr "Bỏ qua"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py pretalx/common/plugins.py
 msgid "Languages"
 msgstr "Ngôn ngữ"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Dates and location"
 msgid "No location"
-msgstr "Thời gian và địa điểm"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "proposal is waiting for your review."
-#| msgid_plural "proposals are waiting for your review."
 msgid "No sessions match your current filters."
-msgstr "bài đề xuất tham luận đang chờ quý vị bình duyệt."
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Do not copy"
 msgid "Not recorded"
-msgstr "Không sao chép"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 #: pretalx/common/templates/common/powered_by.html
@@ -443,7 +406,6 @@ msgid "Recording"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
 msgid "Resource"
 msgstr "Tài liệu hỗ trợ"
 
@@ -454,10 +416,8 @@ msgid "Rooms"
 msgstr "Phòng"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "There was an error sending the mail. Please try again later."
 msgid "An error occurred while loading the schedule. Please try again later."
-msgstr "Đã xảy ra lỗi khi gửi thư. Vui lòng thử lại sau."
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "The schedule is not yet available. Please check back later!"
@@ -473,26 +433,20 @@ msgstr "Đăng ký"
 
 #: pretalx/agenda/views/schedule.py
 #: pretalx/orga/templates/orga/submission/base.html
-#, fuzzy
-#| msgid "Signal"
 msgid "Signup"
-msgstr "Tín hiệu"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "Only sessions requiring signup"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Hide question"
 msgid "Hide full sessions"
-msgstr "Ẩn câu hỏi"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "There was an error sending the email. Please try again later."
 msgid "Your signed-up sessions could not be loaded. Please try again later."
-msgstr "Đã xảy ra lỗi khi gửi thư. Vui lòng thử lại sau."
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py pretalx/orga/forms/review.py
 #: pretalx/orga/tables/submission.py pretalx/orga/templates/orga/base.html
@@ -503,17 +457,12 @@ msgid "Tags"
 msgstr "Thẻ"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Event"
-#| msgid_plural "Events"
 msgid "Event timezone"
-msgstr "Hội thảo"
+msgstr "Múi giờ của sự kiện"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Timezone"
 msgid "Your timezone"
-msgstr "Múi giờ"
+msgstr "Múi giờ của quý vị"
 
 #: pretalx/agenda/views/schedule.py
 msgid "Toggle favourites filter"
@@ -537,16 +486,12 @@ msgid "The session “{title}” at {event}"
 msgstr "Phiên “{title}” của Hội thảo {event}"
 
 #: pretalx/agenda/views/talk.py
-#, fuzzy
-#| msgid "Your account has now been deleted."
 msgid "Your signup has been cancelled."
-msgstr "Tài khoản của quý vị đã được xoá."
+msgstr ""
 
 #: pretalx/api/views/schedule.py pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "A new schedule version was released."
 msgid "This schedule version was already released."
-msgstr "Một bản lịch hội thảo mới đã được công bố."
+msgstr ""
 
 #: pretalx/cfp/flow/base.py
 msgid "Your file upload could not be processed. Please try again."
@@ -740,10 +685,9 @@ msgid "Please select at most {max} tags."
 msgstr "Vui lòng chọn nhiều nhất {max} từ khoá."
 
 #: pretalx/cfp/forms.py
-#, fuzzy, python-brace-format
-#| msgid "You wrote {count} words."
+#, python-brace-format
 msgid "You selected {count} tags."
-msgstr "Quý vị đã viết {count} từ."
+msgstr ""
 
 #: pretalx/cfp/phrases.py
 msgid ""
@@ -811,16 +755,10 @@ msgid_plural ""
 msgstr[0] ""
 
 #: pretalx/cfp/phrases.py
-#, fuzzy
-#| msgid ""
-#| "This proposal cannot be confirmed at this time – please contact us if you "
-#| "think this is an error."
 msgid ""
 "This proposal cannot be edited at this time. Please contact the organisers "
 "if you need to make changes."
 msgstr ""
-"Hiện tại không thể chốt phiên này - vui lòng liên lạc với chúng tôi nếu quý "
-"vị cho rằng đây là sai sót."
 
 #: pretalx/cfp/phrases.py
 msgctxt "field: speaker's email address"
@@ -929,15 +867,12 @@ msgstr "Các đề xuất đã đóng"
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 #: pretalx/cfp/templates/cfp/event/claim_auth.html
-#, fuzzy
 msgid "Claim your speaker profile"
-msgstr "Email của diễn giả"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "The invitation has been sent."
 msgid "This invitation link is not valid"
-msgstr "Thư mời đã được gửi!"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 msgid ""
@@ -946,9 +881,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
 msgid "Merge your speaker profiles"
-msgstr "Email của diễn giả"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 #: pretalx/cfp/templates/cfp/event/claim_auth.html
@@ -964,22 +898,16 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "Organisers"
 msgid "Organiser version"
-msgstr "Ban Tổ chức"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "Installed version"
 msgid "Your version"
-msgstr "Phiên bản cài đặt"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "My profile"
 msgid "Merge profiles"
-msgstr "Hồ sơ của tôi"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html pretalx/common/forms/fields.py
 #: pretalx/common/templates/common/widgets/profile_picture.html
@@ -1407,10 +1335,8 @@ msgstr "Xin mời nộp đề xuất ngay hôm nay!"
 #: pretalx/common/templates/common/auth/verify_content.html
 #: pretalx/orga/templates/orga/auth/verification.html
 #: pretalx/orga/templates/orga/auth/verify.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm your email address"
-msgstr "Email của Ban Tổ chức"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 msgid "Resources will be publicly visible unless marked as private."
@@ -1474,10 +1400,8 @@ msgid "Retract invitation"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#, fuzzy
-#| msgid "Confirmed speakers"
 msgid "Invite co-speaker"
-msgstr "Diễn giả đã xác nhận"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/tables/cfp.py
@@ -1496,10 +1420,8 @@ msgstr "Thời lượng"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/templates/orga/submission/signup.html
-#, fuzzy
-#| msgid "Attendee feedback"
 msgid "Attendees"
-msgstr "Phản hồi của đại biểu tham dự"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 msgid "Show signup list"
@@ -1546,10 +1468,8 @@ msgstr "Quý vị có chắc không? Vui lòng đánh dấu vào ô"
 
 #: pretalx/cfp/views/user.py pretalx/orga/views/speaker.py
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "The invitation to the review team was retracted."
 msgid "The invitation has been retracted."
-msgstr "Lời mời tham gia Ban bình duyệt đã được rút lại."
+msgstr "Lời mời đã được rút lại."
 
 #: pretalx/cfp/views/user.py
 msgid "You cannot accept this invitation."
@@ -1560,16 +1480,12 @@ msgid "Images"
 msgstr ""
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Documentation"
 msgid "Documents"
-msgstr "Tài liệu hướng dẫn"
+msgstr ""
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Answer options"
 msgid "Presentations"
-msgstr "Tùy chọn trả lời"
+msgstr ""
 
 #: pretalx/common/files.py
 msgid "Spreadsheets"
@@ -1580,10 +1496,8 @@ msgid "Archives"
 msgstr ""
 
 #: pretalx/common/forms/exports.py
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Save export"
-msgstr "Xuất danh sách diễn giả"
+msgstr ""
 
 #: pretalx/common/forms/exports.py
 msgid ""
@@ -1596,11 +1510,8 @@ msgid "Export format"
 msgstr "Định dạng dữ liệu xuất"
 
 #: pretalx/common/forms/exports.py pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgctxt "button: enable plugin"
-#| msgid "Enable"
 msgid "Table"
-msgstr "Cho phép"
+msgstr ""
 
 #: pretalx/common/forms/exports.py
 msgid ""
@@ -1628,36 +1539,28 @@ msgid "Could not read file."
 msgstr "Không đọc được file."
 
 #: pretalx/common/forms/fields.py
-#, fuzzy
-#| msgid "Please provide a review score!"
 msgid "Please provide a profile picture!"
-msgstr "Vui lòng cho điểm bình duyệt!"
+msgstr ""
 
 #: pretalx/common/forms/fields.py
 msgid "Invalid picture selection."
 msgstr ""
 
 #: pretalx/common/forms/fields.py
-#, fuzzy
-#| msgid "No file provided"
 msgid "No file was uploaded."
-msgstr "Chưa có file nào"
+msgstr "Chưa có file nào được tải lên."
 
 #: pretalx/common/forms/fields.py
 msgid "Please upload an image file (JPG, PNG, GIF, or WebP)."
 msgstr ""
 
 #: pretalx/common/forms/fields.py
-#, fuzzy
-#| msgid "Permission denied."
 msgid "Form submission failed."
-msgstr "Quyền bị từ chối."
+msgstr ""
 
 #: pretalx/common/forms/fields.py
-#, fuzzy
-#| msgid "Please provide a valid email address."
 msgid "Please enter only valid email addresses:"
-msgstr "Vui lòng cung cấp một địa chỉ email hợp lệ."
+msgstr ""
 
 #: pretalx/common/forms/fields.py
 msgid "Please enter only valid domains:"
@@ -1696,16 +1599,12 @@ msgid "You are trying to change read-only data."
 msgstr "Quý vị đang cố sửa dữ liệu chỉ đọc."
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "New password"
 msgid "Show password"
-msgstr "Mật khẩu mới"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "New password"
 msgid "Hide password"
-msgstr "Mật khẩu mới"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid ""
@@ -1721,22 +1620,16 @@ msgid "Your passwords don’t match."
 msgstr "Mật khẩu không khớp nhau."
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "A proposal resource was deleted."
 msgid "No file selected"
-msgstr "Tài liệu phụ trợ cho đề xuất tham luận đã được xoá."
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Media files"
 msgid "Choose file"
-msgstr "File đa phương tiện"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Current queue length"
 msgid "Current file"
-msgstr "Chiều dài hàng đợi hiện tại"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Remove"
@@ -1747,10 +1640,8 @@ msgid "Undo"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Please write at least {min_length} words."
 msgid "Please select an option."
-msgstr "Vui lòng viết ít nhất {min_length} từ."
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "This colour has good contrast in both light and dark mode."
@@ -1792,20 +1683,17 @@ msgid "Show all 24 hours"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Mark speaker as arrived"
 msgid "Marked as available"
-msgstr "Đánh dấu này diễn giả này đã có mặt"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Marked as available (no rooms open)"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy, python-brace-format
-#| msgid "Upcoming events"
+#, python-brace-format
 msgid "{count} events"
-msgstr "Sự kiện sắp diễn ra"
+msgstr ""
 
 #: pretalx/common/image.py
 msgid ""
@@ -1820,11 +1708,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/log.py pretalx/person/models/user.py
-#, fuzzy
-#| msgctxt "email template: acceptance notification"
-#| msgid "Accept email"
 msgid "Account email"
-msgstr "Email chấp nhận"
+msgstr ""
 
 #: pretalx/common/log.py pretalx/common/models/mixins.py
 #: pretalx/orga/tables/admin.py
@@ -1838,35 +1723,27 @@ msgid "Modified"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted"
-msgstr "Xoá"
+msgstr "Đã xoá"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Activate field"
 msgctxt "history log entry"
 msgid "Activated"
-msgstr "Kích hoạt trường"
+msgstr "Đã kích hoạt"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Deactivate event"
 msgctxt "history log entry"
 msgid "Deactivated"
-msgstr "Hủy kích hoạt hội thảo"
+msgstr "Đã hủy kích hoạt"
 
 #: pretalx/common/log.py
 msgid "Reordered"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Release"
 msgctxt "history log entry"
 msgid "Released"
-msgstr "Công bố"
+msgstr "Đã công bố"
 
 #: pretalx/common/log.py pretalx/mail/enums.py
 #: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
@@ -1875,23 +1752,17 @@ msgid "Sent"
 msgstr "Đã gửi"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Not answered"
 msgctxt "email status"
 msgid "Not sent"
-msgstr "Chưa trả lời"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Room deleted"
 msgid "Room hidden"
-msgstr "Phòng đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was modified."
 msgid "Room made visible"
-msgstr "Một kênh hội thảo đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "State change queued"
@@ -1902,38 +1773,28 @@ msgid "Queued state change discarded"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Optional"
 msgid "Option created"
-msgstr "Không bắt buộc"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "Option modified"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Optional"
 msgid "Option deleted"
-msgstr "Không bắt buộc"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Sign up"
 msgid "Signed up"
-msgstr "Đăng ký"
+msgstr "Đã đăng ký"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "canceled"
 msgid "Signup cancelled"
-msgstr "huỷ"
+msgstr "Đã huỷ đăng ký"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Optional"
 msgid "Signup deleted"
-msgstr "Không bắt buộc"
+msgstr ""
 
 #: pretalx/common/log.py
 #, python-brace-format
@@ -1987,10 +1848,8 @@ msgid "The event was deactivated."
 msgstr "Hội thảo này đã được tạm ngưng."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was deactivated."
 msgid "The event was deleted."
-msgstr "Hội thảo này đã được tạm ngưng."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A plugin was disabled."
@@ -2005,16 +1864,12 @@ msgid "The event was modified."
 msgstr "Hội thảo này đã được chỉnh sửa."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A session type was deleted."
 msgid "The invitation was accepted."
-msgstr "Một loại phiên hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A session type was deleted."
 msgid "An invitation was retracted."
-msgstr "Một loại phiên hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "An invitation was sent."
@@ -2033,10 +1888,8 @@ msgid "A team member was removed"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was deactivated."
 msgid "The team was deleted."
-msgstr "Hội thảo này đã được tạm ngưng."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "An email was created."
@@ -2076,10 +1929,8 @@ msgid "An email template was modified."
 msgstr "Mẫu email đã được sửa."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The organiser {name} was deleted."
 msgid "The organiser was deleted."
-msgstr "Ban Tổ chức {name} đã bị xoá."
+msgstr "Ban Tổ chức đã bị xoá."
 
 #: pretalx/common/log.py
 msgid "A custom field was added."
@@ -2094,22 +1945,16 @@ msgid "A custom field was modified."
 msgstr "Đã sửa một trường tuỳ chỉnh."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A custom field was added."
 msgid "A custom field was activated."
-msgstr "Đã thêm một trường tuỳ chỉnh."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A custom field was deleted."
 msgid "A custom field was deactivated."
-msgstr "Đã xoá một trường tuỳ chỉnh."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was cancelled."
 msgid "The custom field order was changed."
-msgstr "Đề xuất tham luận đã được huỷ."
+msgstr ""
 
 #: pretalx/common/log.py pretalx/orga/views/cfp.py
 msgid "The CfP configuration was reset to defaults."
@@ -2128,22 +1973,16 @@ msgid "A custom field option was modified."
 msgstr "Đã sửa một lựa chọn trường tuỳ chỉnh."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was added."
 msgid "A table export was added."
-msgstr "Một thẻ đã được bổ sung."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "A table export was deleted."
-msgstr "Một thẻ đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was modified."
 msgid "A table export was modified."
-msgstr "Một thẻ đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A tag was added."
@@ -2158,44 +1997,32 @@ msgid "A tag was modified."
 msgstr "Một thẻ đã được chỉnh sửa."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The review phase “{name}” was activated."
 msgid "A review phase was activated."
-msgstr "Bước bình duyệt \"{name}\" đã được kích hoạt."
+msgstr "Một bước bình duyệt đã được kích hoạt."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was deleted."
 msgid "A review phase was deleted."
-msgstr "Một kênh hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A new room was added."
 msgstr "Một phòng mới đã được bổ sung."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was modified."
 msgid "A room was modified."
-msgstr "Một kênh hội thảo đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was deleted."
 msgid "A room was deleted."
-msgstr "Một kênh hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A new room was added."
 msgid "A room was hidden."
-msgstr "Một phòng mới đã được bổ sung."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was modified."
 msgid "A room was made visible again."
-msgstr "Một kênh hội thảo đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A new schedule version was released."
@@ -2222,16 +2049,12 @@ msgid "The proposal has been deleted."
 msgstr "Đề xuất tham luận đã được xoá."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "A state change was queued."
-msgstr "Một thẻ đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Your draft was discarded."
 msgid "The queued state change was discarded."
-msgstr "Dự thảo của quý vị đã được huỷ."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The proposal was rejected."
@@ -2250,22 +2073,16 @@ msgid "A proposal resource was modified."
 msgstr "Tài liệu phụ trợ cho đề xuất tham luận đã được chỉnh sửa."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was deleted."
 msgid "A review was deleted."
-msgstr "Một kênh hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was modified."
 msgid "A review was modified."
-msgstr "Email đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was added."
 msgid "A review was added."
-msgstr "Một kênh hội thảo đã được bổ sung."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker was added to the proposal."
@@ -2276,10 +2093,8 @@ msgid "A speaker was invited to the proposal."
 msgstr "Một diễn giả đã được mời tham gia đề xuất tham luận."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was cancelled."
 msgid "The speaker order was changed."
-msgstr "Đề xuất tham luận đã được huỷ."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker was removed from the proposal."
@@ -2290,16 +2105,12 @@ msgid "A speaker invitation was sent."
 msgstr "Thư mời diễn giả đã được gửi."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A session type was deleted."
 msgid "A speaker invitation was accepted."
-msgstr "Một loại phiên hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A session type was deleted."
 msgid "A speaker invitation was retracted."
-msgstr "Một loại phiên hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The proposal was unconfirmed."
@@ -2314,34 +2125,24 @@ msgid "The proposal was withdrawn."
 msgstr "Một đề xuất tham luận đã được rút lại."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was modified."
 msgid "A custom field response was modified."
-msgstr "Một câu hỏi đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was added."
 msgid "A custom field response was added."
-msgstr "Một câu hỏi đã được bổ sung."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A question was modified."
 msgid "A custom field response was removed."
-msgstr "Một câu hỏi đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A proposal resource was added."
 msgid "A proposal comment was added."
-msgstr "Tài liệu phụ trợ cho đề xuất tham luận đã được bổ sung."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A proposal resource was deleted."
 msgid "A proposal comment was deleted."
-msgstr "Tài liệu phụ trợ cho đề xuất tham luận đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A session type was added."
@@ -2380,10 +2181,8 @@ msgid "An attendee cancelled their signup."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "An attendee signup was deleted."
-msgstr "Một thẻ đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A track was added."
@@ -2398,10 +2197,8 @@ msgid "A track was modified."
 msgstr "Một kênh hội thảo đã được chỉnh sửa."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was created."
 msgid "A speaker was created."
-msgstr "Email đã được soạn thảo."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker has been marked as arrived."
@@ -2412,139 +2209,98 @@ msgid "A speaker has been marked as not arrived."
 msgstr "Một diễn giả được ghi chú là chưa đến hội thảo."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A speaker invitation was sent to {email}."
 msgid ""
 "A speaker invitation was invalidated because the contact email address "
 "changed."
-msgstr "Thư mời diễn giả đã được gửi tới {email}."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was modified."
 msgid "The speaker claimed their profile."
-msgstr "Hội thảo này đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was deleted."
 msgid "A speaker was deleted."
-msgstr "Một kênh hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Add a speaker to a proposal (existing account)"
 msgid "The speaker was merged into an existing speaker account."
-msgstr "Thêm người nói vào đề xuất (tài khoản đã có)"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Speaker Information Note"
-#| msgid_plural "Speaker Information Notes"
 msgid "A speaker information note was added."
-msgstr "Ghi chú thông tin dành cho diễn giả"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A session type was modified."
 msgid "A speaker information note was modified."
-msgstr "Một loại phiên hội thảo đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A session type was deleted."
 msgid "A speaker information note was deleted."
-msgstr "Một loại phiên hội thảo đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "An attendee profile was deleted."
-msgstr "Một thẻ đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The API token was reset."
 msgid "The API token was created."
-msgstr "Mã API token đã được tạo lại."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The API token was reset."
 msgstr "Mã API token đã được tạo lại."
 
 #: pretalx/common/log.py pretalx/orga/views/person.py
-#, fuzzy
-#| msgid "The API token was reset."
 msgid "The API token was revoked."
-msgstr "Mã API token đã được tạo lại."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The API token was reset."
 msgid "The API token was modified."
-msgstr "Mã API token đã được tạo lại."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The API token was reset."
 msgid "The API token was upgraded to the latest version."
-msgstr "Mã API token đã được tạo lại."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The password was modified."
 msgstr "Mật khẩu đã được chỉnh sửa."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was modified."
 msgid "The speaker was modified."
-msgstr "Hội thảo này đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The addressed user’s email address"
 msgid "The user changed their email address."
-msgstr "Email của người dùng được giải quyết"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was sent."
 msgid "A verification email was sent."
-msgstr "Email đã được gửi."
+msgstr "Email xác thực đã được gửi."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Enter one email address per line."
 msgid "The email address was verified."
-msgstr "Nhập một địa chỉ email trên mỗi dòng."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The addressed user’s email address"
 msgid "The unverified email address was corrected."
-msgstr "Email của người dùng được giải quyết"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The email verification state was set by an administrator."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email template was deleted."
 msgid "An email address change was requested."
-msgstr "Mẫu email đã được xoá."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was confirmed."
 msgid "The email address change was confirmed."
-msgstr "Đề xuất tham luận đã được xác nhận sẽ thuyết trình."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was cancelled."
 msgid "The email address change was cancelled."
-msgstr "Đề xuất tham luận đã được huỷ."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid ""
@@ -2553,10 +2309,8 @@ msgstr ""
 
 #: pretalx/common/log.py pretalx/orga/tables/cfp.py
 #: pretalx/orga/templates/orga/cfp/editor.html pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "Custom Mail"
 msgid "Custom field"
-msgstr "Email tuỳ chỉnh"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "Response to custom field"
@@ -2603,9 +2357,8 @@ msgid "Name"
 msgstr "Tên"
 
 #: pretalx/common/models/mixins.py
-#, fuzzy
 msgid "Updated"
-msgstr "ngày"
+msgstr ""
 
 #: pretalx/common/models/settings.py
 msgid ""
@@ -2646,10 +2399,8 @@ msgstr "Khác"
 
 #: pretalx/common/tables/columns.py
 #: pretalx/orga/templates/orga/submission/list.html
-#, fuzzy
-#| msgid "Last actions"
 msgid "More actions"
-msgstr "Các thao tác gần nhất"
+msgstr ""
 
 #. Translators: This is the label on edit buttons.
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
@@ -2670,10 +2421,8 @@ msgid "Copy access code link"
 msgstr "Copy đường dẫn mã truy cập"
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "Use languages"
 msgid "All languages"
-msgstr "Sử dụng ngôn ngữ"
+msgstr ""
 
 #. Translators: Used both for language selection for users, and for the language
 #. attribute of events and sessions.
@@ -2709,21 +2458,16 @@ msgid "CSV"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "List separator"
 msgid "Field separator"
-msgstr "Ký hiệu tách danh sách"
+msgstr ""
 
 #: pretalx/common/tables/export.py
 msgid "Semicolon"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgctxt "proposal tag for organising"
-#| msgid "Tag"
 msgid "Tab"
-msgstr "Thẻ"
+msgstr ""
 
 #: pretalx/common/tables/export.py
 msgid "JSON"
@@ -2738,28 +2482,20 @@ msgid "Search full text"
 msgstr ""
 
 #: pretalx/common/tables/log.py
-#, fuzzy
-#| msgid "New type"
 msgid "Object type"
-msgstr "Loại mới"
+msgstr ""
 
 #: pretalx/common/tables/log.py
-#, fuzzy
-#| msgid "Session types"
 msgid "All object types"
-msgstr "Loại phiên"
+msgstr ""
 
 #: pretalx/common/tables/log.py pretalx/orga/forms/review.py
-#, fuzzy
-#| msgid "Actions"
 msgid "Action"
 msgstr "Hành động"
 
 #: pretalx/common/tables/log.py
-#, fuzzy
-#| msgid "Session types"
 msgid "All action types"
-msgstr "Loại phiên"
+msgstr ""
 
 #: pretalx/common/tables/table.py pretalx/orga/tables/speaker.py
 #: pretalx/orga/tables/submission.py
@@ -2825,16 +2561,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/pending_email_notice.html
-#, fuzzy
-#| msgid "Schedule update"
 msgid "Cancel email change"
-msgstr "Cập nhật lịch hội thảo"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "The addressed user’s email address"
 msgid "One more step: confirm your email address"
-msgstr "Email của người dùng được giải quyết"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 #: pretalx/common/text/phrases.py
@@ -2845,16 +2577,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Send email"
 msgid "Send the email again"
-msgstr "Gửi email"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Contact address"
 msgid "Wrong address?"
-msgstr "Địa chỉ liên hệ"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 msgid ""
@@ -2864,10 +2592,8 @@ msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Change email address"
-msgstr "Email của Ban Tổ chức"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid "This link has expired"
@@ -2882,16 +2608,12 @@ msgid "This email address is already verified"
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "No celery workers have been configured."
 msgid "Your email address has already been confirmed."
-msgstr "Không có celery workers nào được cấu hình."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This page has ceased to be."
 msgid "This email change has expired"
-msgstr "Trang này không còn tồn tại."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid ""
@@ -2900,10 +2622,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This page has ceased to be."
 msgid "This email address is already in use"
-msgstr "Trang này không còn tồn tại."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid ""
@@ -2912,10 +2632,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm your new email address"
-msgstr "Email của Ban Tổ chức"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 #, python-format
@@ -2925,16 +2643,13 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy, python-format
-#| msgid "Please enter at least one email address!"
+#, python-format
 msgid "Please confirm that %(email)s is your email address."
-msgstr "Vui lòng nhập ít nhất một địa chỉ email!"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm email address"
-msgstr "Email của Ban Tổ chức"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 msgid "Your local time:"
@@ -2947,10 +2662,8 @@ msgstr ""
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Public link"
 msgid "Skip link"
-msgstr "Liên kết công khai"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
@@ -2975,10 +2688,8 @@ msgstr "Dành cho Ban Tổ chức"
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Log in"
 msgid "Log out"
-msgstr "Đăng nhập"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/common/templates/common/forms/auth.html
@@ -2992,11 +2703,8 @@ msgid "Take a step back"
 msgstr ""
 
 #: pretalx/common/templates/common/error.html
-#, fuzzy
-#| msgid "Event"
-#| msgid_plural "Events"
 msgid "Event home"
-msgstr "Hội thảo"
+msgstr ""
 
 #: pretalx/common/templates/common/forms/auth.html
 #: pretalx/orga/templates/orga/cfp/editor.html
@@ -3036,10 +2744,8 @@ msgid "Nothing to show here."
 msgstr "Không có gì để hiển thị ở đây."
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Upload options"
 msgid "Table options"
-msgstr "Lựa chọn tải lên"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 #: pretalx/orga/templates/orga/cfp/editor.html
@@ -3047,22 +2753,16 @@ msgid "Reset to defaults"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Response options"
 msgid "More export options"
-msgstr "Tùy chọn phản hồi"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Imprint"
 msgid "Print"
-msgstr "Dường dẫn thông tin hội thảo"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Answer options"
 msgid "Print options"
-msgstr "Tùy chọn trả lời"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 msgctxt "noun: data export"
@@ -3097,22 +2797,16 @@ msgid "Sort by"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Duration"
 msgid "Sort direction"
-msgstr "Thời lượng"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Remove team member"
 msgid "Remove sort level"
-msgstr "Bỏ một thành viên tiểu ban"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/activity_list.html
-#, fuzzy
-#| msgid "Log in"
 msgid "Log Detail"
-msgstr "Đăng nhập"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/footer.html
 #, python-format
@@ -3146,10 +2840,8 @@ msgid "Page %(page)s"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy
-#| msgid "Click here to change"
 msgid "Click to jump to a page"
-msgstr "Nhấp chuột vào đây để thay đổi"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
 #, python-format
@@ -3157,10 +2849,8 @@ msgid "Enter a page number between 1 and %(max)s."
 msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy
-#| msgid "Invalidate and regenerate"
 msgid "Invalid page number."
-msgstr "Vô hiệu hóa và tái tạo"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
 #, python-format
@@ -3224,10 +2914,8 @@ msgid "Filter"
 msgstr "Lọc"
 
 #: pretalx/common/templates/common/tables/filter_bar.html
-#, fuzzy
-#| msgid "Media files"
 msgid "Clear all filters"
-msgstr "File đa phương tiện"
+msgstr ""
 
 #: pretalx/common/templates/common/tables/filter_bar.html
 #, python-format
@@ -3296,14 +2984,10 @@ msgid "Strikethrough"
 msgstr ""
 
 #: pretalx/common/templates/common/widgets/markdown.html
-#, fuzzy
-#| msgid "Header image"
 msgid "Header"
-msgstr "Hỉnh ảnh tiêu đề"
+msgstr "Tiêu đề"
 
 #: pretalx/common/templates/common/widgets/markdown.html
-#, fuzzy
-#| msgid "Links"
 msgid "Link"
 msgstr "Liên kết"
 
@@ -3339,28 +3023,20 @@ msgid "New picture, not saved yet"
 msgstr ""
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
-#, fuzzy
-#| msgid "Header image"
 msgid "Upload image"
-msgstr "Hỉnh ảnh tiêu đề"
+msgstr ""
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
-#, fuzzy
-#| msgid "Click here to change"
 msgid "Click or drag"
-msgstr "Nhấp chuột vào đây để thay đổi"
+msgstr ""
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
-#, fuzzy
-#| msgid "Profile picture"
 msgid "Your other pictures"
-msgstr "Ảnh hồ sơ"
+msgstr ""
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
-#, fuzzy
-#| msgid "Remove filter"
 msgid "Remove picture"
-msgstr "Bỏ lọc"
+msgstr ""
 
 #: pretalx/common/templates/common/widgets/profile_picture.html
 msgid "Apply Crop"
@@ -3428,10 +3104,8 @@ msgstr ""
 "tác được!"
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
-#| msgid "The user has been deleted."
 msgid "The item has been deleted."
-msgstr "Người dùng này đã bị xoá."
+msgstr ""
 
 #: pretalx/common/text/phrases.py
 msgid "Your changes have been saved."
@@ -3511,9 +3185,8 @@ msgid "The password was reset."
 msgstr "Mật khẩu đã được đặt lại."
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
 msgid "The pending email change has been cancelled."
-msgstr "Hội thảo này đã được tạo mới."
+msgstr ""
 
 #: pretalx/common/text/phrases.py
 #, python-brace-format
@@ -3646,16 +3319,12 @@ msgid "History"
 msgstr "Lịch sử"
 
 #: pretalx/common/views/generic.py
-#, fuzzy
-#| msgid "Your changes have been saved."
 msgid "Some changes could not be saved."
-msgstr "Các thay đổi của bạn đã được lưu."
+msgstr ""
 
 #: pretalx/common/views/generic.py
-#, fuzzy
-#| msgid "Newline"
 msgid "New"
-msgstr "Dòng mới"
+msgstr ""
 
 #: pretalx/common/views/mixins.py
 msgid "ManagementForm data is missing or has been tampered with."
@@ -3675,10 +3344,8 @@ msgid "The task has been completed."
 msgstr ""
 
 #: pretalx/common/views/mixins.py
-#, fuzzy
-#| msgid "There was an error sending the mail. Please try again later."
 msgid "An error occurred. Please try again."
-msgstr "Đã xảy ra lỗi khi gửi thư. Vui lòng thử lại sau."
+msgstr ""
 
 #: pretalx/common/views/mixins.py
 #: pretalx/orga/templates/orga/includes/async_progress.html
@@ -3704,16 +3371,13 @@ msgid "Your new email address is confirmed and active now."
 msgstr ""
 
 #: pretalx/common/views/verification.py
-#, fuzzy
-#| msgid "Enter one email address per line."
 msgid "Your email address is now verified."
-msgstr "Nhập một địa chỉ email trên mỗi dòng."
+msgstr ""
 
 #: pretalx/event/domain/event.py
-#, fuzzy, python-brace-format
-#| msgid "Team name"
+#, python-brace-format
 msgid "Team {event.name}"
-msgstr "Tên nhóm"
+msgstr ""
 
 #: pretalx/event/domain/event.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/review.html
@@ -3765,16 +3429,12 @@ msgid "You have been invited to an organiser team"
 msgstr "Quý vị được mời tham dự một nhóm thuộc Ban Tổ chức"
 
 #: pretalx/event/domain/team.py
-#, fuzzy
-#| msgid "You are a member of this team"
 msgid "This user is already a member of the team."
-msgstr "Quý vị là thành viên của Tiểu ban"
+msgstr ""
 
 #: pretalx/event/domain/team.py
-#, fuzzy
-#| msgid "You have been assigned to this proposal"
 msgid "This user has already been invited to the team."
-msgstr "Quý vị đã được giao bình duyệt đề xuất này"
+msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
 #: pretalx/schedule/interfaces/forms/widget.py
@@ -3946,10 +3606,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
-#, fuzzy
-#| msgid "Session types"
 msgid "Session types requiring signup"
-msgstr "Loại phiên"
+msgstr "Loại phiên yêu cầu đăng ký"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
@@ -4186,10 +3844,8 @@ msgstr ""
 "tiếp tục được hiển thị và không bị kéo dài."
 
 #: pretalx/event/models/event.py
-#, fuzzy
-#| msgid "Preview email"
 msgid "Preview image"
-msgstr "Xem trước email"
+msgstr ""
 
 #: pretalx/event/models/event.py
 msgid ""
@@ -4616,10 +4272,8 @@ msgid "This value will be replaced based on dynamic parameters."
 msgstr ""
 
 #: pretalx/mail/domain/send.py
-#, fuzzy
-#| msgid "You can’t give feedback for this session at this time."
 msgid "You cannot send emails at this time."
-msgstr "Hiện tại quý vị không thể đưa ra phản hồi cho phiên này."
+msgstr ""
 
 #: pretalx/mail/domain/send.py
 msgid "This email has been sent already. It cannot be sent again."
@@ -4658,10 +4312,8 @@ msgid "Add a speaker to a proposal (new account)"
 msgstr "Thêm diễn giả vào đề xuất (tài khoản mới)"
 
 #: pretalx/mail/enums.py
-#, fuzzy
-#| msgid "Add a speaker to a proposal (new account)"
 msgid "Invite a speaker (no proposal)"
-msgstr "Thêm diễn giả vào đề xuất (tài khoản mới)"
+msgstr ""
 
 #: pretalx/mail/enums.py
 msgid "Add a speaker to a proposal (existing account)"
@@ -4674,10 +4326,8 @@ msgstr "Lời nhắc về trường tuỳ biến"
 
 #: pretalx/mail/enums.py
 #: pretalx/orga/templates/orga/mails/send_draft_reminders.html
-#, fuzzy
-#| msgid "Create proposal"
 msgid "Draft proposal reminder"
-msgstr "Tạo đề xuất tham luận"
+msgstr ""
 
 #: pretalx/mail/enums.py
 msgid "New schedule published"
@@ -4695,8 +4345,6 @@ msgid "Failed"
 msgstr ""
 
 #: pretalx/mail/interfaces/filters.py pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "State"
 msgctxt "email delivery status"
 msgid "Status"
 msgstr "Trạng thái"
@@ -4954,10 +4602,8 @@ msgstr ""
 
 #: pretalx/mail/models/templates.py pretalx/orga/tables/mail.py
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Email template"
 msgid "Email templates"
-msgstr "Mẫu email"
+msgstr "Các mẫu email"
 
 #: pretalx/mail/models/templates.py
 msgctxt "email template: custom/user-created"
@@ -5187,27 +4833,12 @@ msgstr ""
 "Ban tổ chức {event}"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "You have been added to a proposal for {event_name}"
+#, python-brace-format
 msgid "Your speaker profile for {event_name}"
-msgstr "Quý vị vừa được thêm vào đề xuất tham luận cho Hội thảo {event_name}"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "You have been added to a proposal of {event_name}, titled "
-#| "“{proposal_title}”.\n"
-#| "The organisers have created a speaker profile for you – please follow "
-#| "this link to claim and review it:\n"
-#| "\n"
-#| "{invitation_link}\n"
-#| "\n"
-#| "Afterwards, you can edit your profile and see the state of your "
-#| "proposal.\n"
-#| "\n"
-#| "The {event} orga crew"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -5220,19 +4851,6 @@ msgid ""
 "\n"
 "The {event_name} organisers"
 msgstr ""
-"Xin chào!\n"
-"\n"
-"Quý vị đã được thêm vào đề xuất cho {event_name}, có tiêu đề là "
-"“{proposal_title}”.\n"
-"Ban Tổ chức đã tạo hồ sơ diễn giả cho quý vị – vui lòng theo liên kết này để "
-"nhận và xem lại hồ sơ:\n"
-"\n"
-"{invitation_link}\n"
-"\n"
-"Sau đó, quý vị có thể chỉnh sửa hồ sơ của mình và xem trạng thái đề xuất của "
-"quý vị.\n"
-"\n"
-"Ban tổ chức {event}"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5260,24 +4878,11 @@ msgstr ""
 "Ban tổ chức {event_name}"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "Submit a proposal"
 msgid "Reminder: Submit your proposal"
-msgstr "Gửi đề xuất"
+msgstr "Lời nhắc: Hãy gửi đề xuất của quý vị"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "We have received your proposal “{submission_title}” to\n"
-#| "{event_name}. We will notify you once we have had time to consider all\n"
-#| "proposals, but until then you can see and edit your proposal at\n"
-#| "{submission_url}.\n"
-#| "\n"
-#| "Please do not hesitate to contact us if you have any questions!\n"
-#| "\n"
-#| "The {event_name} organisers"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -5292,18 +4897,6 @@ msgid ""
 "\n"
 "The {event_name} organisers"
 msgstr ""
-"Xin chào!\n"
-"\n"
-"Chúng tôi đã nhận được đề xuất của quý vị “{submission_title}” để\n"
-"{event_name}. Chúng tôi sẽ thông báo cho quý vị khi chúng tôi có thời gian "
-"để xem xét tất cả\n"
-"Đề xuất, nhưng cho đến lúc đó quý vị có thể xem và chỉnh sửa đề xuất của "
-"mình tại\n"
-"{submission_url}.\n"
-"\n"
-"Xin đừng ngần ngại liên hệ với chúng tôi nếu quý vị có bất kỳ câu hỏi nào!\n"
-"\n"
-"Ban tổ chức {event_name}"
 
 #: pretalx/mail/template_phrases.py
 msgid "Password recovery"
@@ -5344,10 +4937,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "Please provide an email address."
 msgid "[pretalx] Please confirm your email address"
-msgstr "Vui lòng cung cấp một địa chỉ email."
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5367,10 +4958,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "Email addresses"
 msgid "[pretalx] Email address change requested"
-msgstr "Địa chỉ email"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5389,10 +4978,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "Email addresses"
 msgid "[pretalx] Email address changed"
-msgstr "Địa chỉ email"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5553,10 +5140,8 @@ msgstr ""
 "khác."
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Allow submitters to share their proposal publicly"
 msgid "Allow speakers to edit their proposals and profiles"
-msgstr "Cho phép người nộp bài chia sẻ đề xuất của họ một cách công khai"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 #: pretalx/orga/templates/orga/organiser/team/_form.html
@@ -5594,11 +5179,8 @@ msgid "Words"
 msgstr "Từ"
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "speaker"
-#| msgid_plural "speakers"
 msgid "Maximum proposals per speaker"
-msgstr "diễn giả"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 #, python-brace-format
@@ -5609,16 +5191,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Custom Mail"
 msgid "Custom label"
-msgstr "Email tuỳ chỉnh"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Leave empty to use the default duration for the session type."
 msgid "Leave empty to use the default label."
-msgstr "Để trống để sử dụng thời lượng mặc định cho loại phiên."
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/submission/models/question.py
@@ -5630,10 +5208,8 @@ msgid "Additional instructions shown below the field."
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Availability"
 msgid "Visibility"
-msgstr "Thời gian có thể thuyết trình"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py pretalx/orga/templates/orga/cfp/editor.html
 msgid "Required"
@@ -5648,27 +5224,20 @@ msgid "Maximum length"
 msgstr "Độ dài tối đa"
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "speaker"
-#| msgid_plural "speakers"
 msgid "Maximum speakers"
-msgstr "diễn giả"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 msgid "Maximum number of speakers per proposal (including submitter)."
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Minimum length"
 msgid "Minimum tags"
-msgstr "Độ dài tối thiểu"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Maximum length"
 msgid "Maximum tags"
-msgstr "Độ dài tối đa"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 msgid ""
@@ -5677,10 +5246,9 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy, python-brace-format
-#| msgid "Please write at most {max_length} characters."
+#, python-brace-format
 msgid "This field cannot be longer than {max_length} characters."
-msgstr "Vui lòng viết nhiều nhất {max_length} ký tự."
+msgstr "Trường này không được dài quá {max_length} ký tự."
 
 #: pretalx/orga/forms/cfp.py
 msgid "Minimum tags cannot be greater than maximum tags."
@@ -5695,22 +5263,16 @@ msgid "Step title"
 msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Leave empty to use the default duration for the session type."
 msgid "Leave empty to use the default title."
-msgstr "Để trống để sử dụng thời lượng mặc định cho loại phiên."
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Description"
 msgid "Step description"
-msgstr "Miêu tả chi tiết"
+msgstr "Mô tả bước"
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Leave empty to use the default duration for the session type."
 msgid "Leave empty to use the default description."
-msgstr "Để trống để sử dụng thời lượng mặc định cho loại phiên."
+msgstr ""
 
 #: pretalx/orga/forms/review.py
 msgid "Assign proposals to reviewers"
@@ -5722,13 +5284,11 @@ msgstr "Chỉ định người bình duyệt cho các đề xuất"
 
 #: pretalx/orga/forms/review.py
 msgid "Add tags"
-msgstr ""
+msgstr "Thêm thẻ"
 
 #: pretalx/orga/forms/review.py
-#, fuzzy
-#| msgid "Remove"
 msgid "Remove tags"
-msgstr "Loại bỏ"
+msgstr "Loại bỏ thẻ"
 
 #: pretalx/orga/forms/review.py
 msgid "Replace current assignments"
@@ -5784,9 +5344,8 @@ msgstr ""
 "công khai quyết định của mình."
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
 msgid "Delete this speaker"
-msgstr "Xoá mẫu"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5796,10 +5355,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Please provide an email address."
 msgid "Add this speaker without an email address"
-msgstr "Vui lòng cung cấp một địa chỉ email."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5809,10 +5366,8 @@ msgstr ""
 
 #: pretalx/orga/forms/submission.py
 #: pretalx/orga/templates/orga/speaker/invite.html
-#, fuzzy
-#| msgid "Pending invitation"
 msgid "Send invitation"
-msgstr "Lời mời đang chờ xử lý"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5834,16 +5389,12 @@ msgid "The language in which the speaker will receive their invitation email."
 msgstr "Ngôn ngữ mà diễn giả sẽ nhận được trong email mời."
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "This speaker also appears in:"
 msgid "This speaker already exists."
-msgstr "Diễn giả này cũng thuyết trình ở phiên:"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "This page does not exist."
 msgid "This speaker profile does not exist (anymore)."
-msgstr "Trang không tồn tại."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py pretalx/person/domain/profile.py
 msgid ""
@@ -5857,16 +5408,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Please provide a valid email address."
 msgid "Please provide a text for the invitation email."
-msgstr "Vui lòng cung cấp một địa chỉ email hợp lệ."
+msgstr ""
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid "Community translations"
 msgid "Official translations"
-msgstr "Các bản dịch từ cộng đồng"
+msgstr ""
 
 #: pretalx/orga/forms/widgets.py
 msgid "Community translations"
@@ -5954,10 +5501,8 @@ msgid "Apply pending changes"
 msgstr "Thực thi các thay đổi đang chờ"
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid "Apply pending changes"
 msgid "Clear pending changes"
-msgstr "Thực thi các thay đổi đang chờ"
+msgstr ""
 
 #: pretalx/orga/phrases.py
 msgid "This field is currently active, it will be asked during submission."
@@ -6000,10 +5545,8 @@ msgid "Go to pre-filled CfP form"
 msgstr "Đi đến mẫu Thông báo mời viết Đề xuất tham luận đã điền sẵn"
 
 #: pretalx/orga/tables/cfp.py pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "Default"
 msgid "Make default"
-msgstr "Mặc định"
+msgstr "Đặt làm mặc định"
 
 #: pretalx/orga/tables/cfp.py
 msgid "Responses"
@@ -6025,8 +5568,6 @@ msgid "Rating"
 msgstr ""
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Templates"
 msgid "Template"
 msgstr "Mẫu"
 
@@ -6042,22 +5583,16 @@ msgid "Outbox"
 msgstr "Hộp thư đi"
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Send emails"
 msgid "Sending failed"
-msgstr "Gửi email"
+msgstr ""
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Recipients"
 msgid "Recipient addresses"
-msgstr "Người nhận"
+msgstr "Địa chỉ người nhận"
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Abstract"
 msgid "Retry"
-msgstr "Tóm tắt"
+msgstr ""
 
 #: pretalx/orga/tables/mail.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/mails/sent_list.html
@@ -6105,10 +5640,8 @@ msgid "Score in “{score_category}”"
 msgstr "Điểm trong {score_category}"
 
 #: pretalx/orga/tables/schedule.py pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "New room"
 msgid "Hide room"
-msgstr "Phòng mới"
+msgstr ""
 
 #: pretalx/orga/tables/schedule.py
 #: pretalx/orga/templates/orga/schedule/room/update.html
@@ -6117,27 +5650,20 @@ msgid "Make visible"
 msgstr ""
 
 #: pretalx/orga/tables/signup.py
-#, fuzzy
-#| msgid "Description"
 msgid "Position"
-msgstr "Miêu tả chi tiết"
+msgstr ""
 
 #: pretalx/orga/tables/signup.py
 msgid "Signed up at"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py pretalx/person/models/information.py
-#, fuzzy
-#| msgid "Speaker Information Note"
-#| msgid_plural "Speaker Information Notes"
 msgid "Speaker information notes"
 msgstr "Ghi chú thông tin dành cho diễn giả"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Proposal not found"
 msgid "Proposal count"
-msgstr "Không tìm thấy đề xuất"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Accepted proposal count"
@@ -6149,23 +5675,16 @@ msgid "Arrived"
 msgstr "Có mặt"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Invite language"
 msgid "Invite status"
-msgstr "Ngôn ngữ thư mời"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Speaker name"
 msgid "Speaker type"
-msgstr "Tên diễn giả"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgctxt "action: preview the email before sending"
-#| msgid "Preview email"
 msgid "Can receive emails"
-msgstr "Xem trước email"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Picture"
@@ -6180,16 +5699,13 @@ msgid "Proposal titles"
 msgstr "Tiêu đề của đề xuất"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Invitation"
 msgid "Invited"
-msgstr "Thư mời"
+msgstr "Đã mời"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy, python-brace-format
-#| msgid "Invitation"
+#, python-brace-format
 msgid "Invited {date}"
-msgstr "Thư mời"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
 msgid "Managed"
@@ -6209,10 +5725,8 @@ msgid "time"
 msgstr "giờ"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
 msgid "Number of speakers"
-msgstr "Số nhận xét bình duyệt"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/speakers.html
@@ -6221,32 +5735,24 @@ msgid "Pending invitations"
 msgstr "Lời mời đang chờ xử lý"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending state"
-msgstr "chờ được mời"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
 msgid "Featured"
 msgstr "Nổi bật"
 
 #: pretalx/orga/tables/submission.py pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Do not copy"
 msgid "Do not record"
-msgstr "Không sao chép"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
 msgid "Number of attendees"
-msgstr "Số nhận xét bình duyệt"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
 msgid "Number of resources"
-msgstr "Số nhận xét bình duyệt"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 msgid "Image"
@@ -6257,11 +5763,8 @@ msgid "Speaker IDs"
 msgstr "Mã số (ID) của diễn giả"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgctxt "field: speaker's email address"
-#| msgid "Speaker email"
 msgid "Speaker emails"
-msgstr "Email của diễn giả"
+msgstr "Email của các diễn giả"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/base.html
@@ -6269,10 +5772,8 @@ msgid "Send email to speakers"
 msgstr "Gửi email tới diễn giả"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Review Phase"
 msgid "Review dashboard"
-msgstr "Vòng bình duyệt"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/submission/interfaces/forms/review.py
@@ -6299,34 +5800,26 @@ msgid "Speakers"
 msgstr "Diễn giả"
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgid "Configuration reference"
 msgid "Configuration"
-msgstr "Tham khảo cấu hình"
+msgstr "Cấu hình"
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgid "Download"
 msgid "Download data"
-msgstr "Tải về"
+msgstr "Tải dữ liệu về"
 
 #: pretalx/orga/tables/table_export.py pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "View event"
 msgid "View data"
-msgstr "Xem hội thảo"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy, python-brace-format
-#| msgid "Upcoming events"
+#, python-brace-format
 msgid "{count} columns"
-msgstr "Sự kiện sắp diễn ra"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy, python-brace-format
-#| msgid "Upcoming events"
+#, python-brace-format
 msgid "{count} filters"
-msgstr "Sự kiện sắp diễn ra"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
 msgid "sorted"
@@ -6422,20 +5915,16 @@ msgid "No email password has been set."
 msgstr "Chưa thiết lập mật khẩu email."
 
 #: pretalx/orga/templates/orga/admin/admin.html
-#, fuzzy
-#| msgid "Send email"
 msgid "Send test email"
-msgstr "Gửi email"
+msgstr "Gửi email thử nghiệm"
 
 #: pretalx/orga/templates/orga/admin/admin.html
 msgid "Sends a test email to the configured administrator email addresses."
 msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
-#, fuzzy
-#| msgid "No celery workers have been configured."
 msgid "No administrator email addresses have been configured."
-msgstr "Không có celery workers nào được cấu hình."
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
 msgid "System"
@@ -6558,62 +6047,44 @@ msgid "Latest version"
 msgstr "Phiên bản mới nhất"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
-#| msgid "State"
 msgid "Status"
 msgstr "Trạng thái"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
-#| msgid "pretalx update available"
 msgid "Update available"
-msgstr "Có phiên bản pretalx mới"
+msgstr "Có bản cập nhật mới"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
 msgid "Up to date"
-msgstr "ngày"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/update.html
 msgid "Update check settings"
 msgstr "Cài đặt kiểm tra cập nhật"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Account"
 msgid "Account status"
-msgstr "Tài khoản"
+msgstr "Trạng thái tài khoản"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Mark speaker as arrived"
 msgid "Mark as unverified"
-msgstr "Đánh dấu này diễn giả này đã có mặt"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Mark speaker as arrived"
 msgid "Mark as verified"
-msgstr "Đánh dấu này diễn giả này đã có mặt"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "pending email"
-#| msgid_plural "pending emails"
 msgid "Pending email"
 msgstr "email đang chờ gửi"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Required"
 msgid "expired"
-msgstr "Bắt buộc"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Additional information"
 msgid "awaiting confirmation"
-msgstr "Thông tin khác"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
 msgid "Last login"
@@ -6642,14 +6113,10 @@ msgid "User hasn't submitted any proposals"
 msgstr "Người dùng chưa nộp đề xuất nào"
 
 #: pretalx/orga/templates/orga/admin/user_list.html
-#, fuzzy
-#| msgid "The addressed user’s email address"
 msgid "Search users by name or email address"
-msgstr "Email của người dùng được giải quyết"
+msgstr ""
 
 #: pretalx/orga/templates/orga/auth/reauth.html
-#, fuzzy
-#| msgid "Welcome back!"
 msgid "Welcome back"
 msgstr "Chào mừng quý vị quay lại!"
 
@@ -6671,10 +6138,8 @@ msgid "View event"
 msgstr "Xem hội thảo"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Username"
 msgid "User menu"
-msgstr "Tên tài khoản (username)"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "You’re using pretalx as a superuser. This is not recommended."
@@ -6725,16 +6190,12 @@ msgid "Speaker Information"
 msgstr "Thông tin dành cho diễn giả"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Release schedules as needed"
 msgid "Unreleased schedule changes"
-msgstr "Công bố các phiên bản lịch hội thảo nếu cần"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "Dataset"
 msgid "Data"
-msgstr "Bộ dữ liệu"
+msgstr "Dữ liệu"
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/event/dashboard.html
@@ -6744,10 +6205,8 @@ msgstr "Thống kê"
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/exports/more.html pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Data exports"
-msgstr "Xuất danh sách diễn giả"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Compose emails"
@@ -6779,10 +6238,8 @@ msgid "running in development mode"
 msgstr "chạy ở chế độ phát triển phần mềm"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Confirm deletion"
 msgid "Confirm action"
-msgstr "Xác nhận xoá"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Something went wrong. Please close this dialog and try again."
@@ -6797,21 +6254,16 @@ msgid "Search events, sessions, speakers…"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Last actions"
 msgid "Quick actions"
-msgstr "Các thao tác gần nhất"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Show featured sessions"
 msgid "Go to sessions"
-msgstr "Hiển thị các phiên nổi bật"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
 msgid "Go to reviews"
-msgstr "Đến API"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/list.html
@@ -6821,29 +6273,21 @@ msgstr "Thêm một phiên hoặc một đề xuất"
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/speaker/create.html
 #: pretalx/orga/templates/orga/speaker/list.html
-#, fuzzy
-#| msgid "Add speaker"
 msgid "Add new speaker"
-msgstr "Thêm diễn giả"
+msgstr "Thêm diễn giả mới"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Other teams"
 msgid "Manage teams"
-msgstr "Các nhóm khác"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Organiser"
 msgctxt "command palette scope hint"
 msgid "organiser"
 msgstr "Ban Tổ chức"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Skip for now"
 msgid "Jump to"
-msgstr "Bỏ qua"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgctxt "command palette footer hint"
@@ -6856,8 +6300,6 @@ msgid "open"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Close"
 msgctxt "command palette footer hint"
 msgid "close"
 msgstr "Đóng"
@@ -6869,10 +6311,8 @@ msgstr "Soạn Thông báo mời viết Đề xuất Tham luận"
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 #: pretalx/orga/templates/orga/cfp/text.html
-#, fuzzy
-#| msgid "Settings"
 msgid "CfP Settings"
-msgstr "Cài đặt"
+msgstr "Cài đặt CfP"
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid ""
@@ -6881,64 +6321,48 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Click here to change"
 msgid "Click to edit"
-msgstr "Nhấp chuột vào đây để thay đổi"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "This step shows the login/registration form and cannot be customized."
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "A session type was modified."
 msgid "No session fields configured."
-msgstr "Một loại phiên hội thảo đã được chỉnh sửa."
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "No redis server has been configured."
 msgid "No speaker fields configured."
-msgstr "Chưa có máy chủ redis nào được cấu hình."
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "No fields configured for this step. Add fields from the sidebar."
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Edit template"
 msgid "Edit Step"
-msgstr "Sửa mẫu"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Currently hidden"
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "This session will not be recorded."
 msgid "This field cannot be removed."
-msgstr "Phiên này sẽ được ghi lại."
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Activate field"
 msgid "Deactivate field"
-msgstr "Kích hoạt trường"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Remove filter"
 msgid "Remove field"
-msgstr "Bỏ lọc"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Availability"
 msgid "Available Fields"
-msgstr "Thời gian có thể thuyết trình"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Fields not shown to submitters. Click to add."
@@ -6951,26 +6375,20 @@ msgid "New custom field"
 msgstr "Trường tuỳ biến mới"
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Session types"
 msgid "Session fields"
-msgstr "Loại phiên"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Speaker email"
 msgid "Speaker fields"
-msgstr "Email của diễn giả"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "All fields are in use."
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Configure rooms"
 msgid "Configure Field"
-msgstr "Cấu hình phòng hội thảo"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Type"
@@ -6981,10 +6399,8 @@ msgid "Target"
 msgstr "Mục tiêu"
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Hide field"
 msgid "Edit field"
-msgstr "Ẩn trường"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
 msgid ""
@@ -7014,10 +6430,8 @@ msgid "Upload options"
 msgstr "Lựa chọn tải lên"
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
-#, fuzzy
-#| msgid "Answer to question"
 msgid "Answer option"
-msgstr "Câu trả lời"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/_form.html
 msgid "Move item"
@@ -7028,10 +6442,8 @@ msgid "Add a new option"
 msgstr "Thêm một tùy chọn mới"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
-#, fuzzy
-#| msgid "Open proposal"
 msgid "Once per proposal"
-msgstr "Mở đề xuất"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
 msgid ""
@@ -7041,10 +6453,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
-#, fuzzy
-#| msgid "Confirmed speakers"
 msgid "Once per speaker"
-msgstr "Diễn giả đã xác nhận"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
 msgid ""
@@ -7064,10 +6474,8 @@ msgid "Activate field"
 msgstr "Kích hoạt trường"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
-#, fuzzy
-#| msgid "Download ZIP"
 msgid "Download all files"
-msgstr "Tải file ZIP"
+msgstr "Tải về tất cả các file"
 
 #: pretalx/orga/templates/orga/cfp/question/detail.html
 msgid "Nobody has responded to this field at the moment."
@@ -7250,10 +6658,9 @@ msgid "Take %(event)s offline?"
 msgstr "Ngừng công bố %(event)s?"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy, python-format
-#| msgid "Take %(event)s offline?"
+#, python-format
 msgid "Make %(event)s public?"
-msgstr "Ngừng công bố %(event)s?"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid ""
@@ -7289,10 +6696,8 @@ msgid "Your event is <strong>not public</strong> yet"
 msgstr "Hội thảo của quý vị hiện <strong>chưa công khai</strong>"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy
-#| msgid "Activate field"
 msgid "Activity"
-msgstr "Kích hoạt trường"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Full history"
@@ -7303,10 +6708,8 @@ msgid "Event History"
 msgstr "Lịch sử hội thảo"
 
 #: pretalx/orga/templates/orga/event/history_detail.html
-#, fuzzy
-#| msgid "History"
 msgid "History detail"
-msgstr "Lịch sử"
+msgstr "Chi tiết lịch sử"
 
 #: pretalx/orga/templates/orga/event/history_detail_content.html
 msgid "Field"
@@ -7321,10 +6724,8 @@ msgid "After"
 msgstr ""
 
 #: pretalx/orga/templates/orga/event/history_detail_content.html
-#, fuzzy
-#| msgid "Permissions"
 msgid "Permalink"
-msgstr "Quyền"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/wizard/base.html
 #: pretalx/orga/templates/orga/event_list.html
@@ -7382,10 +6783,8 @@ msgstr ""
 "bản thân quý vị đã nộp, vui lòng truy cập trực tiếp vào chính của hội thảo:"
 
 #: pretalx/orga/templates/orga/exports/_tabs.html
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Saved exports"
-msgstr "Xuất danh sách diễn giả"
+msgstr ""
 
 #: pretalx/orga/templates/orga/exports/_tabs.html
 msgid "Other exports"
@@ -7419,20 +6818,16 @@ msgid "Export settings"
 msgstr "Xuất cài đặt"
 
 #: pretalx/orga/templates/orga/includes/async_download.html
-#, fuzzy
-#| msgid "Regenerate Export"
 msgid "Generating download."
-msgstr "Tái tạo dữ liệu xuất"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/async_download.html
 msgid "This may take a moment."
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/async_download.html
-#, fuzzy
-#| msgid "Download ZIP"
 msgid "Download ready!"
-msgstr "Tải file ZIP"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/async_progress.html
 #, python-format
@@ -7477,10 +6872,8 @@ msgid "Version %(v)s"
 msgstr "Phiên bản %(v)s"
 
 #: pretalx/orga/templates/orga/includes/speaker_name.html
-#, fuzzy
-#| msgid "Your Account"
 msgid "No account"
-msgstr "Tài khoản"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_name.html
 msgid "This speaker has no contact email address and cannot receive emails."
@@ -7502,29 +6895,22 @@ msgid "They cannot receive emails, as they have no contact email address."
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy, python-format
-#| msgid "An invitation to the event orga was sent."
+#, python-format
 msgid ""
 "An invitation to claim this profile is pending: it was sent on %(date)s."
-msgstr "Lời mời tham dự hội thảo orga đã được gửi."
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy
-#| msgid "Pending invitation"
 msgid "Re-send account invitation"
-msgstr "Lời mời đang chờ xử lý"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy
-#| msgid "I need a new account"
 msgid "Invite to create account"
-msgstr "Tôi cần một tài khoản mới"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/submit_row.html
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "Unsaved changes"
-msgstr "Xem thay đổi lịch trình"
+msgstr ""
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7685,18 +7071,15 @@ msgstr ""
 "không hiển thị trong danh sách email đã gửi."
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#, fuzzy
-#| msgid "Filters"
 msgctxt "email recipients"
 msgid "Filters"
 msgstr "Bộ lọc"
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#, fuzzy, python-format
-#| msgid "Favourite this session"
+#, python-format
 msgid "%(count)s matching session"
 msgid_plural "%(count)s matching sessions"
-msgstr[0] "Đưa phiên này vào danh sách yêu thích"
+msgstr[0] ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #, python-format
@@ -7719,17 +7102,13 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "Unknown placeholder!"
 msgid "Account-only placeholders:"
-msgstr "Nơi giữ chỗ không xác định được!"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "Add speaker"
 msgid "Affected speakers:"
-msgstr "Thêm diễn giả"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 msgid ""
@@ -7776,17 +7155,12 @@ msgid "This email was sent on %(timestamp)s."
 msgstr "Email này được gửi vào hồi %(timestamp)s."
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "This page has ceased to be."
 msgid "This email failed to send:"
-msgstr "Trang này không còn tồn tại."
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "speaker"
-#| msgid_plural "speakers"
 msgid "To speakers"
-msgstr "Diễn giả"
+msgstr "Gửi diễn giả"
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
 msgid "Copy to draft"
@@ -7794,11 +7168,10 @@ msgstr "Sao sang bản nháp"
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
 #: pretalx/orga/templates/orga/mails/sidebar_count_fragment.html
-#, fuzzy, python-format
-#| msgid "Roughly %(count)s emails will be generated."
+#, python-format
 msgid "%(count)s email failed to send."
 msgid_plural "%(count)s emails failed to send."
-msgstr[0] "Khoảng %(count)s email sẽ được tạo ra."
+msgstr[0] ""
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
 msgid "Show failed"
@@ -7838,10 +7211,8 @@ msgid_plural "pending emails"
 msgstr[0] "email đang chờ gửi"
 
 #: pretalx/orga/templates/orga/organiser/list.html
-#, fuzzy
-#| msgid "An organiser"
 msgid "New organiser"
-msgstr "Thành viên Ban Tổ chức"
+msgstr ""
 
 #: pretalx/orga/templates/orga/organiser/list.html
 msgid "There are no organisers you can edit."
@@ -7999,10 +7370,8 @@ msgstr "Không còn đề xuất nào quý vị cần bình duyệt!"
 
 #: pretalx/orga/templates/orga/review/bulk.html
 #: pretalx/orga/templates/orga/review/dashboard.html
-#, fuzzy
-#| msgid "Total proposals"
 msgid "Bulk tag proposals"
-msgstr "Tổng số đề xuất"
+msgstr ""
 
 #: pretalx/orga/templates/orga/review/bulk.html pretalx/orga/views/cards.py
 msgid "You don’t seem to have any proposals yet."
@@ -8034,11 +7403,8 @@ msgid "Current Tags"
 msgstr ""
 
 #: pretalx/orga/templates/orga/review/bulk_tag.html
-#, fuzzy
-#| msgid "proposal is waiting for your review."
-#| msgid_plural "proposals are waiting for your review."
 msgid "No proposals found matching your filters."
-msgstr "bài đề xuất tham luận đang chờ quý vị bình duyệt."
+msgstr ""
 
 #: pretalx/orga/templates/orga/review/dashboard.html
 #: pretalx/orga/views/review.py
@@ -8207,10 +7573,8 @@ msgid "Attendee signup"
 msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "Sessions, proposals, speakers"
 msgid "Sessions with room to spare"
-msgstr "Phiên, đề xuất, diễn giả"
+msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid ""
@@ -8260,11 +7624,10 @@ msgid "Attendees will not be notified automatically!"
 msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid "Roughly %(count)s emails will be generated."
+#, python-format
 msgid "%(count)s attendee will not be notified."
 msgid_plural "%(count)s attendees will not be notified."
-msgstr[0] "Khoảng %(count)s email sẽ được tạo ra."
+msgstr[0] ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid "Public changelog"
@@ -8675,10 +8038,8 @@ msgid "Other proposals by this speaker:"
 msgstr "Các đề xuất khác của diễn giả này:"
 
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "Changelog"
 msgid "Change order"
-msgstr "Danh sác những thay đổi"
+msgstr ""
 
 #: pretalx/orga/templates/orga/submission/speakers.html
 #: pretalx/orga/views/submission.py
@@ -8687,10 +8048,8 @@ msgid "Remove"
 msgstr "Loại bỏ"
 
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "Invitation"
 msgid "Invited on"
-msgstr "Thư mời"
+msgstr ""
 
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgid "Add speaker"
@@ -8788,20 +8147,16 @@ msgid "Requires access code"
 msgstr "Yêu cầu mã truy cập"
 
 #: pretalx/orga/templates/orga/tables/columns/timesince.html
-#, fuzzy
-#| msgid "Tag"
 msgid "ago"
-msgstr "Thẻ"
+msgstr ""
 
 #: pretalx/orga/templates/orga/tables/review_table.html
 msgid "Go!"
 msgstr "Bắt đầu!"
 
 #: pretalx/orga/templates/orga/token_edit.html
-#, fuzzy
-#| msgid "API Token"
 msgid "Edit API token"
-msgstr "API Token"
+msgstr "Sửa API Token"
 
 #: pretalx/orga/templates/orga/token_edit.html
 msgid ""
@@ -8832,10 +8187,8 @@ msgstr ""
 "a>. Để tìm hiểu thêm, vui lòng xem tài liệu <a %(docurl)s> API</a>."
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgid "API Token"
 msgid "Your API tokens"
-msgstr "API Token"
+msgstr "API Token của quý vị"
 
 #: pretalx/orga/templates/orga/user.html
 msgctxt "API token version"
@@ -8843,10 +8196,8 @@ msgid "Version"
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgid "Capacity"
 msgid "Capabilities"
-msgstr "Công suất"
+msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
 msgid "Last used"
@@ -8863,10 +8214,8 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
 #: pretalx/person/interfaces/forms/auth_token.py
-#, fuzzy
-#| msgid "Send all"
 msgid "Read all endpoints"
-msgstr "Gửi tất cả"
+msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
 #: pretalx/person/interfaces/forms/auth_token.py
@@ -8874,16 +8223,12 @@ msgid "Read and write all endpoints"
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgid "Custom Mail"
 msgid "Custom"
-msgstr "Email tuỳ chỉnh"
+msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgid "Permissions"
 msgid "No permissions"
-msgstr "Quyền"
+msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
 msgid "Revoke"
@@ -8894,10 +8239,8 @@ msgid "You do not have any API tokens yet."
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgid "Create a new event"
 msgid "Create new token"
-msgstr "Tạo hội thảo mới"
+msgstr ""
 
 #: pretalx/orga/templates/orga/widgets/icon_option.html
 #: pretalx/submission/enums.py
@@ -8911,10 +8254,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/admin.py
-#, fuzzy
-#| msgid "pretalx website"
 msgid "pretalx test email"
-msgstr "Website pretalx"
+msgstr ""
 
 #: pretalx/orga/views/admin.py
 msgid ""
@@ -9021,20 +8362,16 @@ msgid "only one language configured"
 msgstr ""
 
 #: pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "Update checks are disabled."
 msgid "tracks are disabled"
-msgstr "Kiểm tra cập nhật đã bị vô hiệu hóa."
+msgstr ""
 
 #: pretalx/orga/views/cfp.py
 msgid "no tracks exist"
 msgstr ""
 
 #: pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "not public yet"
 msgid "no public tags exist"
-msgstr "chưa công khai"
+msgstr ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "until the CfP ends"
@@ -9050,11 +8387,9 @@ msgid "Send reminder"
 msgstr "Đặt lời nhắc"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Preview"
 msgid "review"
 msgid_plural "reviews"
-msgstr[0] "Xem trước"
+msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "active reviewer"
@@ -9078,30 +8413,22 @@ msgid_plural "proposals are waiting for your review"
 msgstr[0] "bài đề xuất tham luận đang chờ quý vị bình duyệt"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Review"
 msgid "Review now"
-msgstr "Bình duyệt"
+msgstr "Bình duyệt ngay"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Apply pending changes"
 msgid "submission has pending changes"
 msgid_plural "submissions have pending changes"
-msgstr[0] "Thực thi các thay đổi đang chờ"
+msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "See changes"
-msgstr "Xem thay đổi lịch trình"
+msgstr ""
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "A session type was modified."
 msgid "session is still unconfirmed"
 msgid_plural "sessions are still unconfirmed"
-msgstr[0] "Một loại phiên hội thảo đã được chỉnh sửa."
+msgstr[0] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "Show"
@@ -9234,10 +8561,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "Can create events"
 msgid "Create event"
-msgstr "Có thể khởi tạo hội thảo"
+msgstr "Khởi tạo hội thảo"
 
 #: pretalx/orga/views/event.py
 msgid "Next step"
@@ -9269,22 +8594,16 @@ msgid "Generate widget"
 msgstr "Tạo tiện ích"
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "JSON export"
 msgid "New export"
-msgstr "Xuất dạng JSON"
+msgstr ""
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "Save and send"
 msgid "Save and download"
-msgstr "Ghi và gửi"
+msgstr ""
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "The event has been added."
 msgid "The export has been saved."
-msgstr "Hội thảo này đã được tạo mới."
+msgstr ""
 
 #: pretalx/orga/views/exports.py
 msgid "This export refers to a table that no longer exists."
@@ -9299,10 +8618,8 @@ msgid "Download ZIP"
 msgstr "Tải file ZIP"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Send emails"
 msgid "Sending emails"
-msgstr "Gửi email"
+msgstr "Đang gửi email"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -9368,10 +8685,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Save and next"
 msgid "Save and retry"
-msgstr "Ghi và tiếp tục"
+msgstr ""
 
 #: pretalx/orga/views/mails.py
 msgid "Save and send"
@@ -9392,10 +8707,8 @@ msgid "The email has been copied, you can edit it now."
 msgstr ""
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Compose emails"
 msgid "Composing emails"
-msgstr "Soạn email"
+msgstr "Đang soạn email"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -9418,11 +8731,10 @@ msgid "Preview email"
 msgstr "Xem trước email"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "Send out reminders"
+#, python-brace-format
 msgid "Send {count} email now"
 msgid_plural "Send {count} emails now"
-msgstr[0] "Gửi lời nhắc nhở"
+msgstr[0] ""
 
 #: pretalx/orga/views/mails.py
 msgid "Send to outbox"
@@ -9448,10 +8760,8 @@ msgid "New custom template"
 msgstr "Mẫu tuỳ biến mới"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Email template"
 msgid "New email template"
-msgstr "Mẫu email"
+msgstr "Mẫu email mới"
 
 #: pretalx/orga/views/organiser.py
 msgid "The invitations have been sent."
@@ -9488,10 +8798,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/organiser.py
-#, fuzzy
-#| msgid "The organiser {name} was deleted."
 msgid "The organiser and all related data have been deleted."
-msgstr "Ban Tổ chức {name} đã bị xoá."
+msgstr ""
 
 #: pretalx/orga/views/person.py
 msgid ""
@@ -9502,10 +8810,8 @@ msgstr ""
 "hiển thị lại:"
 
 #: pretalx/orga/views/person.py
-#, fuzzy
-#| msgid "The event has been added."
 msgid "The API token has been upgraded."
-msgstr "Hội thảo này đã được tạo mới."
+msgstr ""
 
 #: pretalx/orga/views/person.py
 msgid "You are now an administrator instead of a superuser."
@@ -9536,22 +8842,18 @@ msgid "We were unable to change the state of all {count} proposals."
 msgstr ""
 
 #: pretalx/orga/views/review.py
-#, fuzzy
-#| msgid "A proposal resource was deleted."
 msgid "No proposals were selected."
-msgstr "Tài liệu phụ trợ cho đề xuất tham luận đã được xoá."
+msgstr ""
 
 #: pretalx/orga/views/review.py
-#, fuzzy, python-brace-format
-#| msgid "Accept or reject proposals"
+#, python-brace-format
 msgid "Added tags to {count} proposals."
-msgstr "Chấp nhận hoặc từ chối đề xuất tham luận"
+msgstr ""
 
 #: pretalx/orga/views/review.py
-#, fuzzy, python-brace-format
-#| msgid "A speaker was removed from the proposal."
+#, python-brace-format
 msgid "Removed tags from {count} proposals."
-msgstr "Một diễn giả đã được bỏ ra khỏi đề xuất tham luận."
+msgstr ""
 
 #: pretalx/orga/views/review.py
 #, python-brace-format
@@ -9646,10 +8948,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "The proposal has been deleted."
 msgid "The room has been hidden."
-msgstr "Đề xuất tham luận đã được xoá."
+msgstr ""
 
 #: pretalx/orga/views/schedule.py
 msgid "Make room visible"
@@ -9666,17 +8966,14 @@ msgid "The room is visible again."
 msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
 msgid "The speaker has been created."
-msgstr "Người dùng này đã được kích hoạt."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "Do you really want to withdraw your proposal?"
 msgid ""
 "Do you really want to retract this invitation? The link in the invitation "
 "mail will stop working."
-msgstr "Quý vị thực sự muốn thu hồi đề xuất của mình?"
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
 msgid ""
@@ -9686,27 +8983,18 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/speaker.py pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "The proposal has been deleted."
 msgid "The speaker profile has been deleted."
-msgstr "Đề xuất tham luận đã được xoá."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "Speaker information"
 msgid "Speakers in this event"
-msgstr "Thông tin dành cho diễn giả"
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "Speaker information"
 msgid "New speaker information"
-msgstr "Thông tin dành cho diễn giả"
+msgstr "Thông tin mới dành cho diễn giả"
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "Speaker Information Note"
-#| msgid_plural "Speaker Information Notes"
 msgid "Speaker Information Notes"
 msgstr "Ghi chú thông tin dành cho diễn giả"
 
@@ -9739,16 +9027,13 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "Confirmed speakers"
 msgid "Remove speaker"
-msgstr "Diễn giả đã xác nhận"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-brace-format
-#| msgid "Do you really want to withdraw your proposal?"
+#, python-brace-format
 msgid "Do you really want to remove {name} from this proposal?"
-msgstr "Quý vị thực sự muốn thu hồi đề xuất của mình?"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The speaker has been removed from the proposal."
@@ -9759,16 +9044,13 @@ msgid "The speaker was not part of this proposal."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "Abstract"
 msgid "Retract"
-msgstr "Tóm tắt"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-brace-format
-#| msgid "Do you really want to withdraw your proposal?"
+#, python-brace-format
 msgid "Do you really want to retract the invitation for {email}?"
-msgstr "Quý vị thực sự muốn thu hồi đề xuất của mình?"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The speaker has been added to the proposal."
@@ -9805,10 +9087,8 @@ msgid "Your comment on “{title}”"
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "The event has been added."
 msgid "The comment has been deleted."
-msgstr "Hội thảo này đã được tạo mới."
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 #, python-format
@@ -9834,34 +9114,28 @@ msgid "Changed {count} proposal states."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-format
-#| msgid "Current state of your proposal:"
+#, python-format
 msgid "Clear the pending state of %(count)d proposal?"
 msgid_plural "Clear the pending state of %(count)d proposals?"
-msgstr[0] "Trạng thái hiện tại của đề xuất:"
+msgstr[0] ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "There are no pending changes to apply right now."
 msgid "There are no pending changes to clear right now."
-msgstr "Hiện tại không có thay đổi nào đang chờ thực thi."
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The proposals will keep the state they are in right now."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-format
-#| msgid "Current state of your proposal:"
+#, python-format
 msgid "Cleared the pending state of %(count)d proposal."
 msgid_plural "Cleared the pending state of %(count)d proposals."
-msgstr[0] "Trạng thái hiện tại của đề xuất:"
+msgstr[0] ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "There are no pending changes to apply right now."
 msgid "There were no pending changes to clear."
-msgstr "Hiện tại không có thay đổi nào đang chờ thực thi."
+msgstr ""
 
 #: pretalx/person/domain/profile.py
 msgid "This speaker already has an account and needs no invitation."
@@ -9877,9 +9151,6 @@ msgid "CfP"
 msgstr ""
 
 #: pretalx/person/enums.py
-#, fuzzy
-#| msgctxt "action: import data"
-#| msgid "Import"
 msgid "Import"
 msgstr "Nhập"
 
@@ -9900,10 +9171,8 @@ msgid "Role"
 msgstr ""
 
 #: pretalx/person/interfaces/filters.py
-#, fuzzy
-#| msgid "Submit sessions for your speakers"
 msgid "Submitters"
-msgstr "Gửi các phiên hội thảo tới diễn giả"
+msgstr ""
 
 #: pretalx/person/interfaces/filters.py
 #: pretalx/submission/interfaces/filters.py
@@ -9912,28 +9181,20 @@ msgstr ""
 
 #: pretalx/person/interfaces/filters.py
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Withdraw"
 msgid "With"
-msgstr "Thu hồi"
+msgstr ""
 
 #: pretalx/person/interfaces/filters.py
-#, fuzzy
-#| msgid "Arrived"
 msgid "Arrival"
 msgstr "Có mặt"
 
 #: pretalx/person/interfaces/filters.py
-#, fuzzy
-#| msgid "Mark speaker as arrived"
 msgid "Marked as arrived"
-msgstr "Đánh dấu này diễn giả này đã có mặt"
+msgstr "Đã đánh dấu có mặt"
 
 #: pretalx/person/interfaces/filters.py
-#, fuzzy
-#| msgid "Not arrived"
 msgid "Not yet arrived"
-msgstr "Vắng mặt"
+msgstr "Chưa có mặt"
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid "The current password you entered was not correct."
@@ -9948,16 +9209,12 @@ msgid "Password (current)"
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Favourite this session"
 msgid "Log out all other sessions"
-msgstr "Đưa phiên này vào danh sách yêu thích"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "You are signed up for this session."
 msgid "You stay logged in on this device."
-msgstr "Quý vị đã đăng ký dự phiên này."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 #, python-brace-format
@@ -9971,10 +9228,8 @@ msgid "Please enter your current password to change your login data."
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py pretalx/person/models/profile.py
-#, fuzzy
-#| msgid "Contact us"
 msgid "Contact email"
-msgstr "Liên hệ"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid ""
@@ -9988,10 +9243,9 @@ msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 #: pretalx/person/interfaces/forms/profile.py
-#, fuzzy, python-brace-format
-#| msgid "Leave empty to use the default duration for the session type."
+#, python-brace-format
 msgid "Leave empty to use the account email address ({email})."
-msgstr "Để trống để sử dụng thời lượng mặc định cho loại phiên."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid "For security reasons, please wait 5 minutes before you try again."
@@ -10030,16 +9284,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Gather your team"
 msgid "Please enter your name."
-msgstr "Tập hợp nhóm"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth_token.py
-#, fuzzy
-#| msgid "Select all"
 msgid "Select all events"
-msgstr "Chọn tất cả"
+msgstr "Chọn tất cả hội thảo"
 
 #: pretalx/person/interfaces/forms/auth_token.py
 msgid "Customise permissions and endpoints"
@@ -10063,36 +9313,24 @@ msgid "Keep your own version"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid ""
-#| "Apply permissions to all events by this organiser (including newly "
-#| "created ones)"
 msgid "Valid for all events you have access to (including newly created ones)"
 msgstr ""
-"Áp dụng quyền cho tất cả các hội thảo của Ban tổ chức này (bao gồm cả những "
-"hội thảo mới tạo)"
 
 #: pretalx/person/models/auth_token.py
 msgid "Expiry date"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid "Installed version"
 msgid "API version"
-msgstr "Phiên bản cài đặt"
+msgstr ""
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid "API Token"
 msgid "API tokens"
 msgstr "API Token"
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid "Please write at least {min_length} words."
 msgid "Please select at least one endpoint permission."
-msgstr "Vui lòng viết ít nhất {min_length} từ."
+msgstr ""
 
 #: pretalx/person/models/information.py
 msgid "All accepted speakers"
@@ -10127,10 +9365,8 @@ msgid "The speaker has arrived"
 msgstr ""
 
 #: pretalx/person/models/profile.py
-#, fuzzy
-#| msgid "Confirmed speakers"
 msgid "Unnamed speaker"
-msgstr "Diễn giả đã xác nhận"
+msgstr ""
 
 #: pretalx/person/models/user.py
 msgid "Your username must not contain HTML or other markup."
@@ -10183,10 +9419,8 @@ msgid "iCal (full event)"
 msgstr ""
 
 #: pretalx/schedule/interfaces/exporters.py
-#, fuzzy
-#| msgid "Welcome to our list of featured sessions!"
 msgid "iCal (your starred sessions)"
-msgstr "Danh mục các phiên nổi bật!"
+msgstr ""
 
 #: pretalx/schedule/interfaces/forms/room.py
 msgid ""
@@ -10249,20 +9483,13 @@ msgstr ""
 "tất cả các ngày."
 
 #: pretalx/schedule/interfaces/forms/widget.py
-#, fuzzy
-#| msgid "Limit days"
 msgid "Limit rooms"
-msgstr "Ngày giới hạn"
+msgstr ""
 
 #: pretalx/schedule/interfaces/forms/widget.py
-#, fuzzy
-#| msgid ""
-#| "You can limit the days shown in the widget. Leave empty to show all days."
 msgid ""
 "You can limit the rooms shown in the widget. Leave empty to show all rooms."
 msgstr ""
-"Quý vị có thể giới hạn số ngày hiển thị trong tiện ích. Để trống để hiển thị "
-"tất cả các ngày."
 
 #: pretalx/schedule/interfaces/forms/widget.py
 msgid "Widget language"
@@ -10330,10 +9557,8 @@ msgid "The room this session is scheduled in, if any"
 msgstr ""
 
 #: pretalx/schedule/models/slot.py
-#, fuzzy
-#| msgid "Session type"
 msgid "Slot type"
-msgstr "Loại phiên hội thảo"
+msgstr ""
 
 #: pretalx/schedule/models/slot.py
 msgid ""
@@ -10401,12 +9626,8 @@ msgid "Schedule versions cannot contain slashes or be “.” or “..”."
 msgstr ""
 
 #: pretalx/schedule/validators/schedule.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This version name is reserved, please choose a different one."
 msgstr ""
-"Phiên bản lịch trình hội thảo đã được sử dụng, vui lòng chọn phiên bản khác."
 
 #: pretalx/schedule/validators/schedule.py
 msgid "This schedule version was used already, please choose a different one."
@@ -10414,16 +9635,12 @@ msgstr ""
 "Phiên bản lịch trình hội thảo đã được sử dụng, vui lòng chọn phiên bản khác."
 
 #: pretalx/schedule/validators/slot.py
-#, fuzzy
-#| msgid "The event end cannot be before the start."
 msgid "Scheduled times cannot be before the event starts."
-msgstr "Sự kiện không thể kết thúc trước khi bắt đầu."
+msgstr ""
 
 #: pretalx/schedule/validators/slot.py
-#, fuzzy
-#| msgid "The end time has to be after the start time."
 msgid "Scheduled times cannot be after the event ends."
-msgstr "Thời gian kết thúc phải sau thời gian bắt đầu."
+msgstr ""
 
 #: pretalx/schedule/validators/slot.py
 msgid "The end time has to be after the start time."
@@ -10510,10 +9727,8 @@ msgid "Simplified Chinese"
 msgstr ""
 
 #: pretalx/submission/domain/access_code.py
-#, fuzzy
-#| msgid "The access code has been sent."
 msgid "This access code can no longer be used."
-msgstr "Mã truy cập đã được gửi."
+msgstr ""
 
 #: pretalx/submission/domain/review.py
 msgid "Only the last review phase may be open-ended."
@@ -10535,16 +9750,12 @@ msgid "Attendee signup is not enabled for this event."
 msgstr ""
 
 #: pretalx/submission/domain/signup.py
-#, fuzzy
-#| msgid "This session will not be recorded."
 msgid "This session does not require attendee signup."
-msgstr "Phiên này sẽ được ghi lại."
+msgstr ""
 
 #: pretalx/submission/domain/signup.py
-#, fuzzy
-#| msgid "You can’t give feedback for this session at this time."
 msgid "You cannot sign up for this session."
-msgstr "Hiện tại quý vị không thể đưa ra phản hồi cho phiên này."
+msgstr ""
 
 #: pretalx/submission/domain/submission.py
 msgid ""
@@ -10563,8 +9774,6 @@ msgid "confirmed"
 msgstr "đã xác nhận"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "canceled"
 msgctxt "attendee signup status"
 msgid "cancelled"
 msgstr "huỷ"
@@ -10639,10 +9848,8 @@ msgid "Bluesky"
 msgstr ""
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "Discard"
 msgid "Discord"
-msgstr "Huỷ"
+msgstr ""
 
 #: pretalx/submission/enums.py
 msgid "GitHub"
@@ -10653,21 +9860,16 @@ msgid "Instagram"
 msgstr ""
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "Links"
 msgid "LinkedIn"
-msgstr "Liên kết"
+msgstr ""
 
 #: pretalx/submission/enums.py
 msgid "Mastodon"
 msgstr ""
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "Submitter"
-#| msgid_plural "Submitters"
 msgid "Twitter"
-msgstr "Người nộp bài"
+msgstr ""
 
 #: pretalx/submission/enums.py
 msgid "Website"
@@ -10683,16 +9885,12 @@ msgid "{} minutes, #{}, {}, {}"
 msgstr "{} phút, #{}, {}, {}"
 
 #: pretalx/submission/interfaces/exporters.py
-#, fuzzy
-#| msgid "Custom Mail"
 msgid "Custom fields data"
-msgstr "Email tuỳ chỉnh"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Answer"
 msgid "Answered"
-msgstr "Trả lời"
+msgstr "Đã trả lời"
 
 #: pretalx/submission/interfaces/filters.py
 msgid "Not answered"
@@ -10719,21 +9917,16 @@ msgid "Track"
 msgstr "Kênh hội thảo"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
 msgid "All tracks"
-msgstr "Sử dụng kênh"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Session types"
 msgid "All session types"
-msgstr "Loại phiên"
+msgstr "Tất cả loại phiên"
 
 #: pretalx/submission/interfaces/filters.py pretalx/submission/models/signup.py
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Signup state"
-msgstr "chờ được mời"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
 #, python-brace-format
@@ -10745,18 +9938,12 @@ msgid "Number of reviews"
 msgstr "Số nhận xét bình duyệt"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "pending Invitation"
 msgid "Pending state changes"
-msgstr "chờ được mời"
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This access code is already in use. Please choose another one."
 msgstr ""
-"Phiên bản lịch trình hội thảo đã được sử dụng, vui lòng chọn phiên bản khác."
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -10825,10 +10012,8 @@ msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Session types"
 msgid "Allowed file types"
-msgstr "Loại phiên"
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid ""
@@ -10947,10 +10132,8 @@ msgstr ""
 "duyệt có thể được tạo hoặc chỉnh sửa."
 
 #: pretalx/submission/interfaces/forms/review.py
-#, fuzzy
-#| msgid "Can change event settings"
 msgid "Change this in the CfP settings"
-msgstr "Có thể thay đổi cài đặt của hội thảo"
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/review.py
 #, python-brace-format
@@ -11017,26 +10200,16 @@ msgid "State"
 msgstr "Trạng thái"
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can limit the days shown in the widget. Leave empty to show all days."
 msgid ""
 "You can restrict the access code to one or more tracks, or leave it open for "
 "all non-restricted tracks."
 msgstr ""
-"Quý vị có thể giới hạn số ngày hiển thị trong tiện ích. Để trống để hiển thị "
-"tất cả các ngày."
 
 #: pretalx/submission/models/access_code.py
-#, fuzzy
-#| msgid ""
-#| "You can limit the days shown in the widget. Leave empty to show all days."
 msgid ""
 "You can restrict the access code to one or more session types, or leave it "
 "open for all non-restricted session types."
 msgstr ""
-"Quý vị có thể giới hạn số ngày hiển thị trong tiện ích. Để trống để hiển thị "
-"tất cả các ngày."
 
 #: pretalx/submission/models/access_code.py
 msgid "You can set or change this date later to invalidate the access code."
@@ -11090,10 +10263,8 @@ msgid "Comment"
 msgstr "Bình luận"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "New type"
 msgid "Field type"
-msgstr "Loại mới"
+msgstr ""
 
 #: pretalx/submission/models/question.py
 msgid "Set a deadline to make this field required after the given date."
@@ -11108,48 +10279,29 @@ msgid "Set a deadline to stop changes to responses after the given date."
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "required"
 msgid "Field required"
-msgstr "bắt buộc"
+msgstr "Trường bắt buộc"
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit the days shown in the widget. Leave empty to show all days."
 msgid ""
 "You can limit this field to some tracks. Leave empty to apply to all tracks."
 msgstr ""
-"Quý vị có thể giới hạn số ngày hiển thị trong tiện ích. Để trống để hiển thị "
-"tất cả các ngày."
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit the days shown in the widget. Leave empty to show all days."
 msgid ""
 "You can limit this field to some session types. Leave empty to apply to all "
 "session types."
 msgstr ""
-"Quý vị có thể giới hạn số ngày hiển thị trong tiện ích. Để trống để hiển thị "
-"tất cả các ngày."
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid ""
-#| "You can limit the days shown in the widget. Leave empty to show all days."
 msgid ""
 "You can limit this field to specific teams. Only members of these teams will "
 "be able to see responses."
 msgstr ""
-"Quý vị có thể giới hạn số ngày hiển thị trong tiện ích. Để trống để hiển thị "
-"tất cả các ngày."
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Limit days"
 msgid "Limit access"
-msgstr "Ngày giới hạn"
+msgstr ""
 
 #: pretalx/submission/models/question.py
 msgctxt "display label for custom field"
@@ -11175,12 +10327,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "The slug may only contain letters, numbers, dots and dashes."
 msgid ""
 "The identifier may only contain letters, numbers, dots, dashes, and "
 "underscores."
-msgstr "Slug chỉ có thể chứa chữ cái, số, dấu chấm và dấu gạch ngang."
+msgstr ""
+"Mã định danh chỉ có thể chứa chữ cái, số, dấu chấm, dấu gạch ngang và dấu "
+"gạch dưới."
 
 #: pretalx/submission/models/question.py
 msgid "active"
@@ -11233,10 +10385,8 @@ msgid "Maximum number of options that can be selected."
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Leave empty to use the default duration for the session type."
 msgid "Leave empty to allow all supported file types."
-msgstr "Để trống để sử dụng thời lượng mặc định cho loại phiên."
+msgstr ""
 
 #: pretalx/submission/models/question.py
 msgid "Publish answers"
@@ -11267,10 +10417,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Custom fields"
 msgid "Custom field options"
-msgstr "Trường tuỳ chỉnh"
+msgstr ""
 
 #: pretalx/submission/models/resource.py
 msgid "Publicly visible resource"
@@ -11389,16 +10537,12 @@ msgid "Override whether attendees must sign up to attend this session."
 msgstr ""
 
 #: pretalx/submission/models/submission.py
-#, fuzzy
-#| msgid "Attendee feedback"
 msgid "Attendee capacity"
-msgstr "Phản hồi của đại biểu tham dự"
+msgstr ""
 
 #: pretalx/submission/models/submission.py
-#, fuzzy
-#| msgid "Override WIP schedule with this version"
 msgid "Override the room capacity for this session."
-msgstr "Ghi đè lịch trình WIP bằng phiên bản này"
+msgstr ""
 
 #: pretalx/submission/models/submission.py
 msgid "Show this session in public list of featured sessions."
@@ -11418,10 +10562,9 @@ msgid "{title_in_quotes} by {list_of_speakers}"
 msgstr ""
 
 #: pretalx/submission/models/submission.py
-#, fuzzy, python-brace-format
-#| msgid "Invite to team {team} for {email}"
+#, python-brace-format
 msgid "Invite to {submission} for {email}"
-msgstr "Mời người có {email} vào nhóm {team}"
+msgstr ""
 
 #: pretalx/submission/models/tag.py pretalx/submission/phrases.py
 msgctxt "proposal tag for organising"
@@ -11493,34 +10636,29 @@ msgid "This speaker is not a speaker of the given submission."
 msgstr ""
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please write at least {min_length} words."
+#, python-brace-format
 msgid "Please select exactly {count} options."
-msgstr "Vui lòng viết ít nhất {min_length} từ."
+msgstr ""
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select between {min} and {max} tags."
+#, python-brace-format
 msgid "Please select between {min} and {max} options."
-msgstr "Vui lòng chọn từ {min} đến {max} từ khoá."
+msgstr "Vui lòng chọn từ {min} đến {max} lựa chọn."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select at least {min} tags."
+#, python-brace-format
 msgid "Please select at least {min} options."
-msgstr "Vui lòng chọn ít nhất {min} từ khoá."
+msgstr "Vui lòng chọn ít nhất {min} lựa chọn."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select at most {max} tags."
+#, python-brace-format
 msgid "Please select at most {max} options."
-msgstr "Vui lòng chọn nhiều nhất {max} từ khoá."
+msgstr "Vui lòng chọn nhiều nhất {max} lựa chọn."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "You wrote {count} words."
+#, python-brace-format
 msgid "You selected {count} options."
-msgstr "Quý vị đã viết {count} từ."
+msgstr ""
 
 #: pretalx/submission/validators/question.py
 msgid ""
@@ -11539,32 +10677,21 @@ msgid "Please select a deadline after which the field should become mandatory."
 msgstr "Vui lòng chọn thời hạn mà sau đó trường này sẽ trở thành bắt buộc."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This identifier is already used for a different question."
 msgstr ""
-"Phiên bản lịch trình hội thảo đã được sử dụng, vui lòng chọn phiên bản khác."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This identifier is already used for a different option."
 msgstr ""
-"Phiên bản lịch trình hội thảo đã được sử dụng, vui lòng chọn phiên bản khác."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid "Please provide a review score!"
 msgid "Please provide a list of file types."
-msgstr "Vui lòng cho điểm bình duyệt!"
+msgstr ""
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Unknown user: {}"
+#, python-brace-format
 msgid "Unknown file type: {types}"
-msgstr "Người dùng không xác định: {}"
+msgstr ""
 
 #: pretalx/submission/validators/resource.py
 msgid "Please either provide a link or upload a file, you cannot do both!"
@@ -11594,16 +10721,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/submission/validators/speaker.py
-#, fuzzy
-#| msgid "The name(s) of all speakers in this proposal."
 msgid "This person is already a speaker on this proposal."
-msgstr "Tên của tất cả diễn giả trong đề xuất tham luận này."
+msgstr ""
 
 #: pretalx/submission/validators/speaker.py
-#, fuzzy
-#| msgid "You have been assigned to this proposal"
 msgid "This person has already been invited to this proposal."
-msgstr "Quý vị đã được giao bình duyệt đề xuất này"
+msgstr ""
 
 #: pretalx/submission/validators/submission.py
 msgid "Slot count may only be 1 in this event."

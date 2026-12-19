@@ -140,10 +140,8 @@ msgid "Cancel signup"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Session type"
 msgid "Session is full"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Signup required"
@@ -267,11 +265,9 @@ msgstr ""
 
 #: pretalx/agenda/templates/agenda/speaker.html
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Session type"
 msgid "Session"
 msgid_plural "Sessions"
-msgstr[0] "Jenis acara"
+msgstr[0] ""
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
 msgid "This session’s header image"
@@ -358,8 +354,6 @@ msgid "Jump to now"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py pretalx/common/plugins.py
-#, fuzzy
-#| msgid "Language"
 msgid "Languages"
 msgstr "Bahasa"
 
@@ -837,11 +831,8 @@ msgid "Organiser version"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgctxt "Version of the conference schedule"
-#| msgid "Version"
 msgid "Your version"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 msgid "Merge profiles"
@@ -2300,10 +2291,8 @@ msgid "Copy access code link"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "Language"
 msgid "All languages"
-msgstr "Bahasa"
+msgstr "Semua bahasa"
 
 #. Translators: Used both for language selection for users, and for the language
 #. attribute of events and sessions.
@@ -2365,20 +2354,16 @@ msgid "Object type"
 msgstr ""
 
 #: pretalx/common/tables/log.py
-#, fuzzy
-#| msgid "Session type"
 msgid "All object types"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/common/tables/log.py pretalx/orga/forms/review.py
 msgid "Action"
 msgstr ""
 
 #: pretalx/common/tables/log.py
-#, fuzzy
-#| msgid "Session type"
 msgid "All action types"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/common/tables/table.py pretalx/orga/tables/speaker.py
 #: pretalx/orga/tables/submission.py
@@ -4966,10 +4951,8 @@ msgid "Subject"
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Language"
 msgid "Invite language"
-msgstr "Bahasa"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid "The language in which the speaker will receive their invitation email."
@@ -5091,10 +5074,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/tables/admin.py pretalx/submission/interfaces/exporters.py
-#, fuzzy
-#| msgid "Session type"
 msgid "Submissions"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/orga/tables/cfp.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/views/cfp.py pretalx/submission/models/access_code.py
@@ -5252,10 +5233,8 @@ msgid "Arrived"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Language"
 msgid "Invite status"
-msgstr "Bahasa"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Speaker type"
@@ -5278,16 +5257,13 @@ msgid "Proposal titles"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Language"
 msgid "Invited"
-msgstr "Bahasa"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy, python-brace-format
-#| msgid "Language"
+#, python-brace-format
 msgid "Invited {date}"
-msgstr "Bahasa"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
 msgid "Managed"
@@ -5825,10 +5801,8 @@ msgid "Quick actions"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Session type"
 msgid "Go to sessions"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Go to reviews"
@@ -5944,10 +5918,8 @@ msgid "New custom field"
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
-#, fuzzy
-#| msgid "Session type"
 msgid "Session fields"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/editor.html
 msgid "Speaker fields"
@@ -7472,10 +7444,8 @@ msgid "Remove"
 msgstr ""
 
 #: pretalx/orga/templates/orga/submission/speakers.html
-#, fuzzy
-#| msgid "Language"
 msgid "Invited on"
-msgstr "Bahasa"
+msgstr ""
 
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgid "Add speaker"
@@ -7613,12 +7583,9 @@ msgid "Your API tokens"
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgctxt "Version of the conference schedule"
-#| msgid "Version"
 msgctxt "API token version"
 msgid "Version"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
 msgid "Capabilities"
@@ -7652,10 +7619,8 @@ msgid "Custom"
 msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
-#, fuzzy
-#| msgid "Session type"
 msgid "No permissions"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/orga/templates/orga/user.html
 msgid "Revoke"
@@ -8703,10 +8668,8 @@ msgid "Select all events"
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth_token.py
-#, fuzzy
-#| msgid "Session type"
 msgid "Customise permissions and endpoints"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth_token.py
 msgid "Choose a preset or configure detailed permissions below."
@@ -8734,11 +8697,8 @@ msgid "Expiry date"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgctxt "Version of the conference schedule"
-#| msgid "Version"
 msgid "API version"
-msgstr "Jenis acara"
+msgstr "Versi API"
 
 #: pretalx/person/models/auth_token.py
 msgid "API tokens"
@@ -8948,7 +8908,7 @@ msgstr ""
 #: pretalx/schedule/models/schedule.py pretalx/schedule/phrases.py
 msgctxt "Version of the conference schedule"
 msgid "Version"
-msgstr "Jenis acara"
+msgstr "Versi"
 
 #: pretalx/schedule/models/schedule.py
 msgid "This text will be shown in the public changelog and the RSS feed."
@@ -8969,10 +8929,8 @@ msgid "The room this session is scheduled in, if any"
 msgstr ""
 
 #: pretalx/schedule/models/slot.py
-#, fuzzy
-#| msgid "Session type"
 msgid "Slot type"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/schedule/models/slot.py
 msgid ""
@@ -9334,10 +9292,8 @@ msgid "All tracks"
 msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Session type"
 msgid "All session types"
-msgstr "Jenis acara"
+msgstr "Semua jenis acara"
 
 #: pretalx/submission/interfaces/filters.py pretalx/submission/models/signup.py
 msgid "Signup state"
@@ -9416,10 +9372,8 @@ msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Session type"
 msgid "Allowed file types"
-msgstr "Jenis acara"
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid ""

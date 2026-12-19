@@ -85,10 +85,8 @@ msgid "We have moved a session around: "
 msgstr "Bir oturumun yerini değiştirdik: "
 
 #: pretalx/agenda/templates/agenda/featured.html
-#, fuzzy
-#| msgid "We have new sessions!"
 msgid "Featured sessions"
-msgstr "Yeni oturumlarımız var!"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/featured.html
 msgid "Welcome to our list of featured sessions!"
@@ -2450,10 +2448,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/pending_email_notice.html
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "Cancel email change"
-msgstr "İzlence değişiklikleri"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 msgid "One more step: confirm your email address"
@@ -5696,10 +5692,8 @@ msgid "Search users by name or email address"
 msgstr ""
 
 #: pretalx/orga/templates/orga/auth/reauth.html
-#, fuzzy
-#| msgid "Feedback"
 msgid "Welcome back"
-msgstr "Geri bildirim"
+msgstr ""
 
 #: pretalx/orga/templates/orga/auth/reauth.html
 msgid ""
@@ -6436,10 +6430,8 @@ msgid "Invite to create account"
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/submit_row.html
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "Unsaved changes"
-msgstr "İzlence değişiklikleri"
+msgstr ""
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7859,10 +7851,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "See changes"
-msgstr "İzlence değişiklikleri"
+msgstr ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "session is still unconfirmed"

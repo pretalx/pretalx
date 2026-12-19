@@ -47,10 +47,8 @@ msgid "Schedule changes"
 msgstr "Αλλαγές προγράμματος"
 
 #: pretalx/agenda/templates/agenda/changelog.html
-#, fuzzy
-#| msgid "New schedule version"
 msgid "Go to this schedule version"
-msgstr "Νέα έκδοση προγράμματος"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have new sessions!"
@@ -81,10 +79,8 @@ msgid "We have moved a session around: "
 msgstr "Μεταφέραμε μια συνεδρία γύρω από: "
 
 #: pretalx/agenda/templates/agenda/featured.html
-#, fuzzy
-#| msgid "Featured sessions text"
 msgid "Featured sessions"
-msgstr "Επιλεγμένο κείμενο συνεδριών"
+msgstr "Προτεινόμενες συνεδρίες"
 
 #: pretalx/agenda/templates/agenda/featured.html
 msgid "Welcome to our list of featured sessions!"
@@ -154,8 +150,6 @@ msgstr ""
 "Δεν μπορείτε να υποβάλετε σχόλια για αυτήν τη συνεδρία αυτήν τη στιγμή."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "You are signed up!"
 msgid "You’re signed up"
 msgstr "Έχετε εγγραφεί!"
 
@@ -164,20 +158,16 @@ msgid "Cancel signup"
 msgstr "Ακύρωση συμμετοχής"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Sessions"
 msgid "Session is full"
-msgstr "Συνεδρίες"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Signup required"
 msgstr "Απαιτείται δήλωση συμμετοχής"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Signup state"
 msgid "Sign up to attend"
-msgstr "Κατάσταση δήλωσης συμμετοχής"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "You cannot sign up for this session with this account."
@@ -186,13 +176,11 @@ msgstr ""
 "λογαριασμό."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy, python-format
-#| msgctxt "Shown at the bottom of lists, always > 1 elements."
-#| msgid "%(count)s elements"
+#, python-format
 msgid "%(count)s place left"
 msgid_plural "%(count)s places left"
-msgstr[0] "%(count)s στοιχεία"
-msgstr[1] "%(count)s στοιχεία"
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Cancel your signup?"
@@ -323,27 +311,21 @@ msgid "Remove this session from your favourites"
 msgstr "Αφαιρέστε αυτή τη συνεδρία από τις αγαπημένες σας"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Saved!"
 msgid "Saved"
 msgstr "Αποθηκεύτηκε!"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
 #: pretalx/common/templates/common/includes/activity_list.html
-#, fuzzy
-#| msgid "Log Detail"
 msgid "Details"
-msgstr "Λεπτομέρειες καταγραφής"
+msgstr "Λεπτομέρειες"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Favourite this session"
 msgid "Around this session"
-msgstr "Προσθέστε αυτή τη συνεδρία στις αγαπημένες"
+msgstr ""
 
 #: pretalx/agenda/views/ascii.py
 msgid "No speakers"
-msgstr "Χωρίς ηχεία"
+msgstr "Χωρίς ομιλητές"
 
 #: pretalx/agenda/views/schedule.py
 msgid "Our schedule is not live yet."
@@ -487,16 +469,12 @@ msgid "Tags"
 msgstr "Ετικέτες"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Event home"
 msgid "Event timezone"
-msgstr "Αρχική σελίδα εκδήλωσης"
+msgstr "Η ζώνη ώρας της εκδήλωσης"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Timezone"
 msgid "Your timezone"
-msgstr "Ζώνη ώρας"
+msgstr "Η ζώνη ώρας σας"
 
 #: pretalx/agenda/views/schedule.py
 msgid "Toggle favourites filter"
@@ -524,10 +502,8 @@ msgid "Your signup has been cancelled."
 msgstr "Η δήλωση συμμετοχής σας ακυρώθηκε."
 
 #: pretalx/api/views/schedule.py pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "A new schedule version was released."
 msgid "This schedule version was already released."
-msgstr "Δημιουργήθηκε μια νέα έκδοση του προγράμματος."
+msgstr ""
 
 #: pretalx/cfp/flow/base.py
 msgid "Your file upload could not be processed. Please try again."
@@ -897,14 +873,8 @@ msgstr ""
 "%(until_string)s από τώρα."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy
-#| msgid ""
-#| "This session type will only be shown to submitters with a matching access "
-#| "code."
 msgid "Submissions are only possible with an access code."
 msgstr ""
-"Αυτός ο τύπος συνεδρίας θα εμφανίζεται μόνο σε υποβάλλοντες με αντίστοιχο "
-"κωδικό πρόσβασης."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -917,15 +887,12 @@ msgstr "Οι προτάσεις έχουν κλείσει"
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 #: pretalx/cfp/templates/cfp/event/claim_auth.html
-#, fuzzy
 msgid "Claim your speaker profile"
-msgstr "Email ομιλητή"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "The team invitation was sent again."
 msgid "This invitation link is not valid"
-msgstr "Η πρόσκληση της ομάδας στάλθηκε ξανά."
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 msgid ""
@@ -934,9 +901,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
 msgid "Merge your speaker profiles"
-msgstr "Email ομιλητή"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 #: pretalx/cfp/templates/cfp/event/claim_auth.html
@@ -952,22 +918,16 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "Organisers"
 msgid "Organiser version"
-msgstr "Οργανωτές"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "API version"
 msgid "Your version"
-msgstr "Έκδοση API"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "My profile"
 msgid "Merge profiles"
-msgstr "Το προφίλ μου"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html pretalx/common/forms/fields.py
 #: pretalx/common/templates/common/widgets/profile_picture.html
@@ -1404,10 +1364,8 @@ msgstr "Υποβάλετε κάτι τώρα!"
 #: pretalx/common/templates/common/auth/verify_content.html
 #: pretalx/orga/templates/orga/auth/verification.html
 #: pretalx/orga/templates/orga/auth/verify.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm your email address"
-msgstr "Διεύθυνση email διοργανωτή"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 msgid "Resources will be publicly visible unless marked as private."
@@ -1552,22 +1510,16 @@ msgid "You cannot accept this invitation."
 msgstr "Δεν μπορείτε να δεχθείτε αυτή την πρόσκληση."
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Pages"
 msgid "Images"
-msgstr "Σελίδες"
+msgstr ""
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Documentation"
 msgid "Documents"
-msgstr "Documentation"
+msgstr ""
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Print options"
 msgid "Presentations"
-msgstr "Επιλογές εκτύπωσης"
+msgstr ""
 
 #: pretalx/common/files.py
 msgid "Spreadsheets"
@@ -1578,10 +1530,8 @@ msgid "Archives"
 msgstr ""
 
 #: pretalx/common/forms/exports.py
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Save export"
-msgstr "Εξαγωγές ηχείων"
+msgstr ""
 
 #: pretalx/common/forms/exports.py
 msgid ""
@@ -1594,11 +1544,8 @@ msgid "Export format"
 msgstr "Μορφή εξαγωγής"
 
 #: pretalx/common/forms/exports.py pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgctxt "button: enable plugin"
-#| msgid "Enable"
 msgid "Table"
-msgstr "Ενεργοποίηση"
+msgstr ""
 
 #: pretalx/common/forms/exports.py
 msgid ""
@@ -1713,22 +1660,16 @@ msgid "Your passwords don’t match."
 msgstr "Οι κωδικοί σας δεν ταιριάζουν."
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "No proposals were selected."
 msgid "No file selected"
-msgstr "Δεν επιλέχθηκαν προτάσεις."
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Close filters"
 msgid "Choose file"
-msgstr "Κλείσιμο φίλτρων"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Currently hidden"
 msgid "Current file"
-msgstr "Προς το παρόν κρυφό"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Remove"
@@ -1779,7 +1720,7 @@ msgstr "Όλες οι ώρες είναι στη ζώνη ώρας συμβάν�
 
 #: pretalx/common/forms/widgets.py
 msgid "All day"
-msgstr ""
+msgstr "Όλη η ημέρα"
 
 #: pretalx/common/forms/widgets.py
 msgid "No rooms open"
@@ -1790,10 +1731,8 @@ msgid "Show all 24 hours"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Marked as arrived"
 msgid "Marked as available"
-msgstr "Επισημάνθηκε ως αφιχθείς"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Marked as available (no rooms open)"
@@ -1821,11 +1760,8 @@ msgstr ""
 "είτε κατεστραμμένη εικόνα."
 
 #: pretalx/common/log.py pretalx/person/models/user.py
-#, fuzzy
-#| msgctxt "email template: acceptance notification"
-#| msgid "Accept email"
 msgid "Account email"
-msgstr "Αποδοχή email"
+msgstr ""
 
 #: pretalx/common/log.py pretalx/common/models/mixins.py
 #: pretalx/orga/tables/admin.py
@@ -1868,23 +1804,17 @@ msgid "Sent"
 msgstr "Απεσταλμένα"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Not answered"
 msgctxt "email status"
 msgid "Not sent"
-msgstr "Δεν απαντήθηκε"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Room deleted"
 msgid "Room hidden"
-msgstr "Διαγράφηκε αίθουσα"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Room modified"
 msgid "Room made visible"
-msgstr "Τροποποιήθηκε αίθουσα"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "State change queued"
@@ -1907,23 +1837,16 @@ msgid "Option deleted"
 msgstr "Διαγράφηκε επιλογή"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Sign up"
 msgid "Signed up"
-msgstr "Δήλωση συμμετοχής"
+msgstr "Έγινε δήλωση συμμετοχής"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgctxt "attendee signup status"
-#| msgid "cancelled"
 msgid "Signup cancelled"
-msgstr "ακυρώθηκε"
+msgstr "Ακυρώθηκε δήλωση συμμετοχής"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Option deleted"
 msgid "Signup deleted"
-msgstr "Διαγράφηκε επιλογή"
+msgstr ""
 
 #: pretalx/common/log.py
 #, python-brace-format
@@ -2017,10 +1940,8 @@ msgid "A team member was removed"
 msgstr "Αφαιρέθηκε μέλος της ομάδας"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was deleted."
 msgid "The team was deleted."
-msgstr "Η εκδήλωση διαγράφηκε."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "An email was created."
@@ -2105,22 +2026,16 @@ msgid "A custom field option was modified."
 msgstr "Τροποποιήθηκε επιλογή προσαρμοσμένου πεδίου."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was added."
 msgid "A table export was added."
-msgstr "Προστέθηκε μια ετικέτα."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "A table export was deleted."
-msgstr "Μια ετικέτα διαγράφηκε."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was modified."
 msgid "A table export was modified."
-msgstr "Τροποποιήθηκε μια ετικέτα."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A tag was added."
@@ -2135,16 +2050,12 @@ msgid "A tag was modified."
 msgstr "Τροποποιήθηκε μια ετικέτα."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The review phase “{name}” was activated."
 msgid "A review phase was activated."
-msgstr "Ενεργοποιήθηκε η φάση αξιολόγησης «{name}»."
+msgstr "Ενεργοποιήθηκε μια φάση αξιολόγησης."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A review was deleted."
 msgid "A review phase was deleted."
-msgstr "Διαγράφηκε αξιολόγηση."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A new room was added."
@@ -2159,16 +2070,12 @@ msgid "A room was deleted."
 msgstr "Διαγράφηκε αίθουσα."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A new room was added."
 msgid "A room was hidden."
-msgstr "Προστέθηκε μία νεά αίθουσα."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A room was modified."
 msgid "A room was made visible again."
-msgstr "Τροποποιήθηκε αίθουσα."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A new schedule version was released."
@@ -2195,17 +2102,12 @@ msgid "The proposal has been deleted."
 msgstr "Η πρόταση διαγράφηκε."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "A state change was queued."
-msgstr "Μια ετικέτα διαγράφηκε."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The email has been discarded."
-#| msgid_plural "{count} emails have been discarded."
 msgid "The queued state change was discarded."
-msgstr "Το mail έχει διαγραφεί."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The proposal was rejected."
@@ -2348,10 +2250,8 @@ msgid "A track was modified."
 msgstr "Τροποποιήθηκε ένα κομμάτι."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was created."
 msgid "A speaker was created."
-msgstr "Δημιουργήθηκε ένα email."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker has been marked as arrived."
@@ -2362,30 +2262,22 @@ msgid "A speaker has been marked as not arrived."
 msgstr "Ένας ομιλητής έχει επισυμανθεί ώς απών."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A speaker invitation was sent to {email}."
 msgid ""
 "A speaker invitation was invalidated because the contact email address "
 "changed."
-msgstr "Στάλθηκε πρόσκληση ομιλητή στη διεύθυνση {email}."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The speaker was modified."
 msgid "The speaker claimed their profile."
-msgstr "Τροποποιήθηκε ο ομιλητής."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was deleted."
 msgid "A speaker was deleted."
-msgstr "Ένα κομμάτι διαγράφηκε."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Add a speaker to a proposal (existing account)"
 msgid "The speaker was merged into an existing speaker account."
-msgstr "Προσθήκη ομιλητή σε πρόταση (υπάρχων λογαριασμός)"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker information note was added."
@@ -2400,10 +2292,8 @@ msgid "A speaker information note was deleted."
 msgstr "Διαγράφηκε σημείωση πληροφοριών ομιλητή."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An attendee signup was deleted."
 msgid "An attendee profile was deleted."
-msgstr "Διαγράφηκε δήλωση συμμετοχής παρευρισκόμενου."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The API token was created."
@@ -2438,45 +2328,32 @@ msgid "The user changed their email address."
 msgstr "Ο χρήστης άλλαξε τη διεύθυνση email του."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was sent."
 msgid "A verification email was sent."
-msgstr "Στάλθηκε ένα email."
+msgstr "Στάλθηκε ένα email επαλήθευσης."
 
 #: pretalx/common/log.py
-#, fuzzy
 msgid "The email address was verified."
-msgstr "Διεύθυνση email διοργανωτή"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The user changed their email address."
 msgid "The unverified email address was corrected."
-msgstr "Ο χρήστης άλλαξε τη διεύθυνση email του."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The team invitation was sent again."
 msgid "The email verification state was set by an administrator."
-msgstr "Η πρόσκληση της ομάδας στάλθηκε ξανά."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email template was deleted."
 msgid "An email address change was requested."
-msgstr "Διαγράφηκε ένα πρότυπο αλληλογραφίας."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was confirmed."
 msgid "The email address change was confirmed."
-msgstr "Η πρόταση επιβεβαιώθηκε."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was cancelled."
 msgid "The email address change was cancelled."
-msgstr "Η πρόταση ακυρώθηκε."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid ""
@@ -2576,10 +2453,8 @@ msgstr "Άλλο"
 
 #: pretalx/common/tables/columns.py
 #: pretalx/orga/templates/orga/submission/list.html
-#, fuzzy
-#| msgid "Last actions"
 msgid "More actions"
-msgstr "Τελευταίες ενέργειες"
+msgstr ""
 
 #. Translators: This is the label on edit buttons.
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
@@ -2600,10 +2475,8 @@ msgid "Copy access code link"
 msgstr "Αντιγραφή συνδέσμου κωδικού πρόσβασης"
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "Use languages"
 msgid "All languages"
-msgstr "Χρήση γλωσσών"
+msgstr ""
 
 #. Translators: Used both for language selection for users, and for the language
 #. attribute of events and sessions.
@@ -2639,21 +2512,16 @@ msgid "CSV"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "List separator"
 msgid "Field separator"
-msgstr "Διαχωριστικό λίστας"
+msgstr ""
 
 #: pretalx/common/tables/export.py
 msgid "Semicolon"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgctxt "proposal tag for organising"
-#| msgid "Tag"
 msgid "Tab"
-msgstr "Ετικέτα"
+msgstr ""
 
 #: pretalx/common/tables/export.py
 msgid "JSON"
@@ -2748,16 +2616,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/pending_email_notice.html
-#, fuzzy
-#| msgid "View detailed changes"
 msgid "Cancel email change"
-msgstr "Προβολή λεπτομερών αλλαγών"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Search users by name or email address"
 msgid "One more step: confirm your email address"
-msgstr "Αναζήτηση χρηστών με όνομα ή διεύθυνση email"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 #: pretalx/common/text/phrases.py
@@ -2768,16 +2632,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Send test email"
 msgid "Send the email again"
-msgstr "Αποστολή δοκιμαστικού email"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Contact address"
 msgid "Wrong address?"
-msgstr "Διεύθυνση Επικοινωνίας"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 msgid ""
@@ -2787,10 +2647,8 @@ msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Change email address"
-msgstr "Διεύθυνση email διοργανωτή"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid "This link has expired"
@@ -2801,22 +2659,16 @@ msgid "Request a fresh link"
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This email had been sent already."
 msgid "This email address is already verified"
-msgstr "Το mail έχει ήδη σταλεί."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "No administrator email addresses have been configured."
 msgid "Your email address has already been confirmed."
-msgstr "Δεν έχουν διαμορφωθεί διευθύνσεις email διαχειριστών."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This email had been sent already."
 msgid "This email change has expired"
-msgstr "Το mail έχει ήδη σταλεί."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid ""
@@ -2825,10 +2677,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This email had been sent already."
 msgid "This email address is already in use"
-msgstr "Το mail έχει ήδη σταλεί."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid ""
@@ -2837,10 +2687,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm your new email address"
-msgstr "Διεύθυνση email διοργανωτή"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 #, python-format
@@ -2850,27 +2698,22 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy, python-format
+#, python-format
 msgid "Please confirm that %(email)s is your email address."
-msgstr "Δώστε μια έγκυρη διεύθυνση email!"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm email address"
-msgstr "Διεύθυνση email διοργανωτή"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
-#, fuzzy
-#| msgid "Your proposal:"
 msgid "Your local time:"
-msgstr "Η πρότασή σου:"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
-#, fuzzy, python-brace-format
-#| msgid "{name} ({duration} days)"
+#, python-brace-format
 msgid "{time} ({timezone})"
-msgstr "{name} ({duration} ημέρες)"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
@@ -2965,10 +2808,8 @@ msgid "Reset to defaults"
 msgstr "Επαναφορά προεπιλογών"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Response options"
 msgid "More export options"
-msgstr "Επιλογές απάντησης"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Print"
@@ -2990,10 +2831,8 @@ msgstr "Στήλες"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 #: pretalx/schedule/models/room.py
-#, fuzzy
-#| msgid "Hidden rooms"
 msgid "Hidden"
-msgstr "Κρυφά δωμάτια"
+msgstr "Σε απόκρυψη"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Hide column"
@@ -3001,10 +2840,8 @@ msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 #: pretalx/orga/templates/orga/exports/tableexport/_form.html
-#, fuzzy
-#| msgid "Sort by"
 msgid "Sort"
-msgstr "Ταξινόμηση κατά"
+msgstr "Ταξινόμηση"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Add"
@@ -3019,10 +2856,8 @@ msgid "Sort direction"
 msgstr "Κατεύθυνση ταξινόμησης"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Remove team member"
 msgid "Remove sort level"
-msgstr "Αφαιρέστε μέλος της ομάδας"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/activity_list.html
 msgid "Log Detail"
@@ -3060,10 +2895,8 @@ msgid "Page %(page)s"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy
-#| msgid "Click here to change"
 msgid "Click to jump to a page"
-msgstr "Κάντε κλικ εδώ για αλλαγή"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
 #, python-format
@@ -3071,10 +2904,8 @@ msgid "Enter a page number between 1 and %(max)s."
 msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy
-#| msgid "Invalidate and regenerate"
 msgid "Invalid page number."
-msgstr "Ακύρωση κι αναδημιουργία"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
 #, python-format
@@ -3139,16 +2970,13 @@ msgid "Filter"
 msgstr "Φίλτρο"
 
 #: pretalx/common/templates/common/tables/filter_bar.html
-#, fuzzy
-#| msgid "Clear filters"
 msgid "Clear all filters"
-msgstr "Εκκαθάριση φίλτρων"
+msgstr "Εκκαθάριση όλων των φίλτρων"
 
 #: pretalx/common/templates/common/tables/filter_bar.html
-#, fuzzy, python-format
-#| msgid "Processing %(current)s of %(total)s…"
+#, python-format
 msgid "Showing %(shown)s of %(total)s results"
-msgstr "Επεξεργασία %(current)s από %(total)s…"
+msgstr ""
 
 #: pretalx/common/templates/common/widgets/biography.html
 msgid "Use a biography from another event"
@@ -3172,10 +3000,8 @@ msgstr "αντίγραφο"
 #: pretalx/common/templates/common/widgets/css_input.html
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/includes/sidebar_nav.html
-#, fuzzy
-#| msgid "Toggle value"
 msgid "Toggle"
-msgstr "Εναλλαγή τιμής"
+msgstr "Εναλλαγή"
 
 #: pretalx/common/templates/common/widgets/css_input.html
 #: pretalx/event/models/event.py
@@ -3421,10 +3247,8 @@ msgid "The password was reset."
 msgstr "Πραγματοποιήθηκε επαναφορά κωδικού πρόσβασης."
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
-#| msgid "The new page has been created."
 msgid "The pending email change has been cancelled."
-msgstr "Η νέα σελίδα έχει δημιουργηθεί."
+msgstr ""
 
 #: pretalx/common/text/phrases.py
 #, python-brace-format
@@ -3615,9 +3439,8 @@ msgid "Your new email address is confirmed and active now."
 msgstr ""
 
 #: pretalx/common/views/verification.py
-#, fuzzy
 msgid "Your email address is now verified."
-msgstr "Διεύθυνση email διοργανωτή"
+msgstr ""
 
 #: pretalx/event/domain/event.py
 #, python-brace-format
@@ -4258,7 +4081,7 @@ msgid ""
 msgstr ""
 "Κανονικά, η ανωνυμοποίηση διαμορφώνεται στις ρυθμίσεις ελέγχου συμβάντος. "
 "Αυτή η ρύθμιση <strong>παρακάμπτει τις ρυθμίσεις συμβάντων</strong> και "
-"πάντα θα κρύβει τα ονόματα των ηχείων για αυτήν την ομάδα."
+"πάντα θα κρύβει τα ονόματα των ομιλητών για αυτήν την ομάδα."
 
 #: pretalx/event/models/organiser.py pretalx/orga/tables/admin.py
 #: pretalx/orga/templates/orga/base.html
@@ -4579,10 +4402,8 @@ msgid "Add a speaker to a proposal (new account)"
 msgstr "Προσθήκη ομιλητή σε πρόταση (νέος λογαριασμός)"
 
 #: pretalx/mail/enums.py
-#, fuzzy
-#| msgid "Add a speaker to a proposal (new account)"
 msgid "Invite a speaker (no proposal)"
-msgstr "Προσθήκη ομιλητή σε πρόταση (νέος λογαριασμός)"
+msgstr ""
 
 #: pretalx/mail/enums.py
 msgid "Add a speaker to a proposal (existing account)"
@@ -4676,10 +4497,8 @@ msgid "Only managed"
 msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
-#, fuzzy
-#| msgid "exclude pending"
 msgid "Exclude managed"
-msgstr "εξαίρεση εκκρεμών"
+msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
 msgid ""
@@ -4981,7 +4800,7 @@ msgstr ""
 "Λυπούμαστε που σας λέμε ότι δεν μπορούμε να δεχτούμε την πρότασή σας\n"
 "“{submission_title}” στο {event_name}. Απλώς ήταν πάρα πολλά υπέροχα\n"
 "προτάσεις - ελπίζουμε να σας δούμε στο {event_name} ως συμμετέχοντα\n"
-"ενός ηχείου!\n"
+"αντί για ομιλητή!\n"
 "\n"
 "Οι διοργανωτές {event_name}"
 
@@ -5114,27 +4933,12 @@ msgstr ""
 "Η οργανωτική ομάδα του {event}"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "You have been added to a proposal for {event_name}"
+#, python-brace-format
 msgid "Your speaker profile for {event_name}"
-msgstr "Προστεθήκατε σε πρόταση για την εκδήλωση {event_name}"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "You have been added to a proposal of {event_name}, titled "
-#| "“{proposal_title}”.\n"
-#| "The organisers have created a speaker profile for you – please follow "
-#| "this link to claim and review it:\n"
-#| "\n"
-#| "{invitation_link}\n"
-#| "\n"
-#| "Afterwards, you can edit your profile and see the state of your "
-#| "proposal.\n"
-#| "\n"
-#| "The {event} orga crew"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -5147,19 +4951,6 @@ msgid ""
 "\n"
 "The {event_name} organisers"
 msgstr ""
-"Γεια σας!\n"
-"\n"
-"Προστεθήκατε σε μια πρόταση για την εκδήλωση {event_name} με τίτλο "
-"«{proposal_title}».\n"
-"Οι οργανωτές δημιούργησαν ένα προφίλ ομιλητή για εσάς. Ακολουθήστε τον "
-"σύνδεσμο για να το αποδεχτείτε και να το ελέγξετε:\n"
-"\n"
-"{invitation_link}\n"
-"\n"
-"Στη συνέχεια μπορείτε να επεξεργαστείτε το προφίλ σας και να δείτε την "
-"κατάσταση της πρότασης.\n"
-"\n"
-"Η οργανωτική ομάδα του {event}"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5280,25 +5071,11 @@ msgstr ""
 "η ομάδα του pretalx"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "Please provide an email address."
 msgid "[pretalx] Please confirm your email address"
-msgstr "Εισαγάγετε μια διεύθυνση email."
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi {name},\n"
-#| "\n"
-#| "you have requested a new password for your pretalx account.\n"
-#| "To reset your password, click on the following link:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "If this wasn’t you, you can just ignore this email.\n"
-#| "\n"
-#| "All the best,\n"
-#| "the pretalx robot"
+#, python-brace-format
 msgid ""
 "Hi,\n"
 "\n"
@@ -5313,25 +5090,10 @@ msgid ""
 "Best regards,\n"
 "the pretalx robot"
 msgstr ""
-"Γεια {name},\n"
-"\n"
-"έχετε ζητήσει νέο κωδικό πρόσβασης για τον λογαριασμό σας pretalx.\n"
-"Για να επαναφέρετε τον κωδικό πρόσβασής σας, κάντε κλικ στον παρακάτω "
-"σύνδεσμο:\n"
-"\n"
-"  {url}\n"
-"\n"
-"Εάν δεν ήσασταν εσείς, μπορείτε απλώς να αγνοήσετε αυτό το μήνυμα "
-"ηλεκτρονικού ταχυδρομείου.\n"
-"\n"
-"Τα καλύτερα,\n"
-"το ρομπότ pretalx"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "[pretalx] Email address changed"
 msgid "[pretalx] Email address change requested"
-msgstr "[pretalx] Αλλαγή διεύθυνσης email"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5564,10 +5326,8 @@ msgid "Words"
 msgstr "Λόγια"
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Maximum speakers"
 msgid "Maximum proposals per speaker"
-msgstr "Μέγιστος αριθμός ομιλητών"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 #, python-brace-format
@@ -5636,20 +5396,17 @@ msgstr ""
 "δημόσιες ετικέτες θα εμφανίζονται στους υποβάλλοντες."
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy, python-brace-format
-#| msgid "Please write at most {max_length} characters."
+#, python-brace-format
 msgid "This field cannot be longer than {max_length} characters."
-msgstr "Γράψτε το πολύ {max_length} χαρακτήρες."
+msgstr "Αυτό το πεδίο δεν μπορεί να υπερβαίνει τους {max_length} χαρακτήρες."
 
 #: pretalx/orga/forms/cfp.py
 msgid "Minimum tags cannot be greater than maximum tags."
 msgstr "Ο ελάχιστος αριθμός ετικετών δεν μπορεί να υπερβαίνει τον μέγιστο."
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Minimum tags cannot be greater than maximum tags."
 msgid "Minimum length cannot be greater than maximum length."
-msgstr "Ο ελάχιστος αριθμός ετικετών δεν μπορεί να υπερβαίνει τον μέγιστο."
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 msgid "Step title"
@@ -5736,15 +5493,13 @@ msgid ""
 "in one go once you are ready to make your decisions public."
 msgstr ""
 "Εάν επισημάνετε τις αλλαγές κατάστασης ως εκκρεμείς, δεν θα είναι ορατές "
-"αμέσως στα ηχεία. Μπορείτε πάντα να εφαρμόσετε αλλαγές σε εκκρεμότητα για "
-"ορισμένες ή όλες τις προτάσεις με μια κίνηση μόλις είστε έτοιμοι να "
+"αμέσως στους ομιλητές. Μπορείτε πάντα να εφαρμόσετε αλλαγές σε εκκρεμότητα "
+"για ορισμένες ή όλες τις προτάσεις με μια κίνηση μόλις είστε έτοιμοι να "
 "δημοσιοποιήσετε τις αποφάσεις σας."
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Delete a page"
 msgid "Delete this speaker"
-msgstr "Διαγραφή σελίδας"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5754,10 +5509,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Please provide an email address."
 msgid "Add this speaker without an email address"
-msgstr "Εισαγάγετε μια διεύθυνση email."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5767,10 +5520,8 @@ msgstr ""
 
 #: pretalx/orga/forms/submission.py
 #: pretalx/orga/templates/orga/speaker/invite.html
-#, fuzzy
-#| msgid "Resend invitation"
 msgid "Send invitation"
-msgstr "Εκ νέου αποστολή πρόσκλησης"
+msgstr "Αποστολή πρόσκλησης"
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5792,16 +5543,12 @@ msgid "The language in which the speaker will receive their invitation email."
 msgstr "Η γλώσσα στην οποία θα λάβει ο ομιλητής το email πρόσκλησης."
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "This speaker also appears in:"
 msgid "This speaker already exists."
-msgstr "Αυτό το ηχείο εμφανίζεται επίσης σε:"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "This page does not exist."
 msgid "This speaker profile does not exist (anymore)."
-msgstr "Αυτή η σελίδα δεν υπάρχει."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py pretalx/person/domain/profile.py
 msgid ""
@@ -5815,16 +5562,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Please provide a valid email address."
 msgid "Please provide a text for the invitation email."
-msgstr "Παρακαλώ δώστε μια έγκυρη ηλεκτρονική διεύθυνση."
+msgstr ""
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid "Community translations"
 msgid "Official translations"
-msgstr "Μεταφράσεις κοινότητας"
+msgstr ""
 
 #: pretalx/orga/forms/widgets.py
 msgid "Community translations"
@@ -5917,10 +5660,8 @@ msgid "Apply pending changes"
 msgstr "Εφαρμόστε αλλαγές σε εκκρεμότητα"
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid "Apply pending changes"
 msgid "Clear pending changes"
-msgstr "Εφαρμόστε αλλαγές σε εκκρεμότητα"
+msgstr ""
 
 #: pretalx/orga/phrases.py
 msgid "This field is currently active, it will be asked during submission."
@@ -5999,16 +5740,12 @@ msgid "Outbox"
 msgstr "Εξερχόμενα"
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Sending emails"
 msgid "Sending failed"
-msgstr "Αποστολή email"
+msgstr ""
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Recipients"
 msgid "Recipient addresses"
-msgstr "Παραλήπτες"
+msgstr "Διευθύνσεις παραληπτών"
 
 #: pretalx/orga/tables/mail.py
 msgid "Retry"
@@ -6060,10 +5797,8 @@ msgid "Score in “{score_category}”"
 msgstr "Βαθμολογία σε “{score_category}”"
 
 #: pretalx/orga/tables/schedule.py pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "Hidden rooms"
 msgid "Hide room"
-msgstr "Κρυφά δωμάτια"
+msgstr "Απόκρυψη αίθουσας"
 
 #: pretalx/orga/tables/schedule.py
 #: pretalx/orga/templates/orga/schedule/room/update.html
@@ -6080,16 +5815,12 @@ msgid "Signed up at"
 msgstr "Ημερομηνία εγγραφής"
 
 #: pretalx/orga/tables/speaker.py pretalx/person/models/information.py
-#, fuzzy
-#| msgid "Speaker Information Notes"
 msgid "Speaker information notes"
 msgstr "Σημειώσεις πληροφοριών ομιλητή"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Proposal not found"
 msgid "Proposal count"
-msgstr "Η πρόταση δε βρέθηκε"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Accepted proposal count"
@@ -6101,23 +5832,16 @@ msgid "Arrived"
 msgstr "Έφτασε"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Invite language"
 msgid "Invite status"
-msgstr "Γλώσσα πρόσκλησης"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Speaker name"
 msgid "Speaker type"
-msgstr "Όνομα ομιλητή"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgctxt "action: preview the email before sending"
-#| msgid "Preview email"
 msgid "Can receive emails"
-msgstr "Προεπισκόπηση email"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Picture"
@@ -6132,16 +5856,13 @@ msgid "Proposal titles"
 msgstr "Τίτλοι προτάσεων"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Invited on"
 msgid "Invited"
-msgstr "Ημερομηνία πρόσκλησης"
+msgstr "Προσκλήθηκε"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy, python-brace-format
-#| msgid "Invited on"
+#, python-brace-format
 msgid "Invited {date}"
-msgstr "Ημερομηνία πρόσκλησης"
+msgstr "Προσκλήθηκε στις {date}"
 
 #: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
 msgid "Managed"
@@ -6187,10 +5908,8 @@ msgid "Number of attendees"
 msgstr "Αριθμός συμμετεχόντων"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
 msgid "Number of resources"
-msgstr "Αριθμός κριτικών"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 msgid "Image"
@@ -6198,14 +5917,11 @@ msgstr ""
 
 #: pretalx/orga/tables/submission.py
 msgid "Speaker IDs"
-msgstr "Ταυτότητες ηχείων"
+msgstr "Ταυτότητες ομιλητών"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgctxt "field: speaker's email address"
-#| msgid "Speaker email"
 msgid "Speaker emails"
-msgstr "Email ομιλητή"
+msgstr "Email ομιλητών"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/base.html
@@ -6213,10 +5929,8 @@ msgid "Send email to speakers"
 msgstr "Αποστολή email στους ομιλητές"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Review scoring"
 msgid "Review dashboard"
-msgstr "Αξιολόγηση της βαθμολογίας"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/submission/interfaces/forms/review.py
@@ -6243,34 +5957,26 @@ msgid "Speakers"
 msgstr "Ομιλητές"
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgid "Configuration reference"
 msgid "Configuration"
-msgstr "Αναφορά διαμόρφωσης"
+msgstr "Διαμόρφωση"
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgid "Download"
 msgid "Download data"
-msgstr "Λήψη"
+msgstr "Λήψη δεδομένων"
 
 #: pretalx/orga/tables/table_export.py pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "View event"
 msgid "View data"
-msgstr "Προβολή εκδήλωσης"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy, python-brace-format
-#| msgid "{count} events"
+#, python-brace-format
 msgid "{count} columns"
-msgstr "{count} εκδηλώσεις"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy, python-brace-format
-#| msgid "{count} events"
+#, python-brace-format
 msgid "{count} filters"
-msgstr "{count} εκδηλώσεις"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
 msgid "sorted"
@@ -6507,57 +6213,40 @@ msgid "Status"
 msgstr "Κατάσταση"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
-#| msgid "pretalx update available"
 msgid "Update available"
-msgstr "διαθέσιμη ενημέρωση pretalx"
+msgstr "Διαθέσιμη ενημέρωση"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
-#| msgid "Updated"
 msgid "Up to date"
-msgstr "Ενημερώθηκε"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/update.html
 msgid "Update check settings"
 msgstr "Ενημερώστε τις ρυθμίσεις ελέγχου"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Account"
 msgid "Account status"
-msgstr "λογαριασμός"
+msgstr "Κατάσταση λογαριασμού"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Marked as arrived"
 msgid "Mark as unverified"
-msgstr "Επισημάνθηκε ως αφιχθείς"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Marked as arrived"
 msgid "Mark as verified"
-msgstr "Επισημάνθηκε ως αφιχθείς"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "pending email"
-#| msgid_plural "pending emails"
 msgid "Pending email"
 msgstr "αλληλογραφία που εκκρεμεί"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Required"
 msgid "expired"
-msgstr "Υποχρεωτικό"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Additional information"
 msgid "awaiting confirmation"
-msgstr "Πρόσθετες πληροφορίες"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
 msgid "Last login"
@@ -6590,8 +6279,6 @@ msgid "Search users by name or email address"
 msgstr "Αναζήτηση χρηστών με όνομα ή διεύθυνση email"
 
 #: pretalx/orga/templates/orga/auth/reauth.html
-#, fuzzy
-#| msgid "Welcome back!"
 msgid "Welcome back"
 msgstr "Καλωσορίσατε πίσω!"
 
@@ -6605,20 +6292,16 @@ msgid "Log in as someone else"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Toggle value"
 msgid "Toggle navigation"
-msgstr "Εναλλαγή τιμής"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "View event"
 msgstr "Προβολή εκδήλωσης"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Username"
 msgid "User menu"
-msgstr "Όνομα χρήστη"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "You’re using pretalx as a superuser. This is not recommended."
@@ -6673,10 +6356,8 @@ msgid "Unreleased schedule changes"
 msgstr "Μη δημοσιευμένες αλλαγές προγράμματος"
 
 #: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "Dataset"
 msgid "Data"
-msgstr "Σύνολο δεδομένων"
+msgstr "Δεδομένα"
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/event/dashboard.html
@@ -6686,10 +6367,8 @@ msgstr "Στατιστική"
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/exports/more.html pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "Other exports"
 msgid "Data exports"
-msgstr "Άλλες εξαγωγές"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Compose emails"
@@ -6713,20 +6392,16 @@ msgid "Collapse"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Keep signup"
 msgid "Keep open"
-msgstr "Διατήρηση εγγραφής"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "running in development mode"
 msgstr "εκτέλεση σε περιβάλλον ανάπτυξης"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Confirm deletion"
 msgid "Confirm action"
-msgstr "Επιβεβαίωση διαγραφής"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Something went wrong. Please close this dialog and try again."
@@ -6741,21 +6416,16 @@ msgid "Search events, sessions, speakers…"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Last actions"
 msgid "Quick actions"
-msgstr "Τελευταίες ενέργειες"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Show featured sessions"
 msgid "Go to sessions"
-msgstr "Εμφάνιση επιλεγμένων συνεδριών"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
 msgid "Go to reviews"
-msgstr "Go to API"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/list.html
@@ -6765,29 +6435,21 @@ msgstr "Προσθήκη νέας συνεδρίας ή πρότασης"
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/speaker/create.html
 #: pretalx/orga/templates/orga/speaker/list.html
-#, fuzzy
-#| msgid "Add speaker"
 msgid "Add new speaker"
-msgstr "Προσθήκη ηχείου"
+msgstr "Προσθήκη νέου ομιλητή"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Other teams"
 msgid "Manage teams"
-msgstr "Άλλες ομάδες"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Organiser"
 msgctxt "command palette scope hint"
 msgid "organiser"
 msgstr "Διοργανωτής"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Jump to now"
 msgid "Jump to"
-msgstr "Μετάβαση στο τώρα"
+msgstr "Μετάβαση σε"
 
 #: pretalx/orga/templates/orga/base.html
 msgctxt "command palette footer hint"
@@ -6795,15 +6457,11 @@ msgid "navigate"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "CfP open"
 msgctxt "command palette footer hint"
 msgid "open"
-msgstr "CfP ανοιχτό"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Close"
 msgctxt "command palette footer hint"
 msgid "close"
 msgstr "Κλείσε"
@@ -6955,10 +6613,8 @@ msgid "Add a new option"
 msgstr "Προσθέστε μια νέα επιλογή"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
-#, fuzzy
-#| msgid "per proposal"
 msgid "Once per proposal"
-msgstr "ανά πρόταση"
+msgstr "Μία φορά ανά πρόταση"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
 msgid ""
@@ -6968,10 +6624,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
-#, fuzzy
-#| msgid "per speaker"
 msgid "Once per speaker"
-msgstr "ανά ομιλητή"
+msgstr "Μία φορά ανά ομιλητή"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
 msgid ""
@@ -7175,10 +6829,9 @@ msgid "Take %(event)s offline?"
 msgstr "Να τεθεί η εκδήλωση %(event)s εκτός σύνδεσης;"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy, python-format
-#| msgid "Take %(event)s offline?"
+#, python-format
 msgid "Make %(event)s public?"
-msgstr "Να τεθεί η εκδήλωση %(event)s εκτός σύνδεσης;"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid ""
@@ -7214,11 +6867,8 @@ msgid "Your event is <strong>not public</strong> yet"
 msgstr "Η εκδήλωσή σας <strong>δεν είναι δημόσια</strong> ακόμη"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy
-#| msgctxt "history log entry"
-#| msgid "Activated"
 msgid "Activity"
-msgstr "Ενεργοποιήθηκε"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Full history"
@@ -7306,10 +6956,8 @@ msgstr ""
 "που έχετε υποβάλει, μεταβείτε απευθείας στη σελίδα της εκδήλωσης:"
 
 #: pretalx/orga/templates/orga/exports/_tabs.html
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Saved exports"
-msgstr "Εξαγωγές ηχείων"
+msgstr ""
 
 #: pretalx/orga/templates/orga/exports/_tabs.html
 msgid "Other exports"
@@ -7398,10 +7046,8 @@ msgid "Version %(v)s"
 msgstr "Έκδοση %(v)s"
 
 #: pretalx/orga/templates/orga/includes/speaker_name.html
-#, fuzzy
-#| msgid "Your Account"
 msgid "No account"
-msgstr "Ο λογαριασμός σας"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_name.html
 msgid "This speaker has no contact email address and cannot receive emails."
@@ -7423,29 +7069,22 @@ msgid "They cannot receive emails, as they have no contact email address."
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy, python-format
-#| msgid "An invitation to the event orga was sent."
+#, python-format
 msgid ""
 "An invitation to claim this profile is pending: it was sent on %(date)s."
-msgstr "Η πρόσκληση στην εκδήλωση έχει αποσταλεί."
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy
-#| msgid "Resend invitation"
 msgid "Re-send account invitation"
-msgstr "Εκ νέου αποστολή πρόσκλησης"
+msgstr "Εκ νέου αποστολή πρόσκλησης λογαριασμού"
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy
-#| msgid "I need a new account"
 msgid "Invite to create account"
-msgstr "Χρειάζομαι νέο λογαριασμό"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/submit_row.html
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "Unsaved changes"
-msgstr "Αλλαγές προγράμματος"
+msgstr ""
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7618,12 +7257,11 @@ msgid "Filters"
 msgstr "Φίλτρα"
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#, fuzzy, python-format
-#| msgid "Favourite this session"
+#, python-format
 msgid "%(count)s matching session"
 msgid_plural "%(count)s matching sessions"
-msgstr[0] "Προσθέστε αυτή τη συνεδρία στις αγαπημένες"
-msgstr[1] "Προσθέστε αυτή τη συνεδρία στις αγαπημένες"
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #, python-format
@@ -7650,17 +7288,13 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "Unknown placeholder!"
 msgid "Account-only placeholders:"
-msgstr "Άγνωστο πεδίο αντικατάστασης!"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "All rejected speakers"
 msgid "Affected speakers:"
-msgstr "Όλοι οι ομιλητές που απορρίφθηκαν"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 msgid ""
@@ -7712,10 +7346,8 @@ msgid "This email failed to send:"
 msgstr "Η αποστολή αυτού του email απέτυχε:"
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "No speakers"
 msgid "To speakers"
-msgstr "Χωρίς ηχεία"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
 msgid "Copy to draft"
@@ -7769,9 +7401,8 @@ msgstr[0] "αλληλογραφία που εκκρεμεί"
 msgstr[1] "μήνυμα που εκκρεμεί"
 
 #: pretalx/orga/templates/orga/organiser/list.html
-#, fuzzy
 msgid "New organiser"
-msgstr "Διοργανωτής"
+msgstr "Νέος διοργανωτής"
 
 #: pretalx/orga/templates/orga/organiser/list.html
 msgid "There are no organisers you can edit."
@@ -8019,7 +7650,7 @@ msgstr "Εκτύπωση καρτελών"
 
 #: pretalx/orga/templates/orga/schedule/index.html
 msgid "Resend speaker notifications"
-msgstr "Επανάληψη αποστολής ειδοποιήσεων ηχείων"
+msgstr "Επανάληψη αποστολής ειδοποιήσεων ομιλητών"
 
 #: pretalx/orga/templates/orga/schedule/index.html
 msgid ""
@@ -8240,10 +7871,8 @@ msgid "You can include a comment here."
 msgstr "Μπορείτε να προσθέσετε ένα σχόλιο εδώ."
 
 #: pretalx/orga/templates/orga/schedule/room/update.html
-#, fuzzy
-#| msgid "You are currently viewing an older schedule version."
 msgid "This room is currently hidden. You cannot schedule sessions in it."
-msgstr "Αυτήν τη στιγμή βλέπετε μια παλαιότερη έκδοση χρονοδιαγράμματος."
+msgstr ""
 
 #. Translators: Ideally a neutral term that will work for workshop, talks and special
 #. formats. Plural, used in headings.
@@ -8664,7 +8293,7 @@ msgstr "Ημερομηνία πρόσκλησης"
 
 #: pretalx/orga/templates/orga/submission/speakers.html
 msgid "Add speaker"
-msgstr "Προσθήκη ηχείου"
+msgstr "Προσθήκη ομιλητή"
 
 #: pretalx/orga/templates/orga/submission/stats.html
 msgid "Proposal Statistics"
@@ -9010,12 +8639,10 @@ msgid "Send reminder"
 msgstr "Αποστολή υπενθύμισης"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Preview"
 msgid "review"
 msgid_plural "reviews"
-msgstr[0] "Προεπισκόπηση"
-msgstr[1] "Προεπισκόπηση"
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "active reviewer"
@@ -9041,10 +8668,8 @@ msgstr[0] "η πρόταση περιμένει την κριτική σας"
 msgstr[1] "προτάσεις περιμένουν την κριτική σας"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Review"
 msgid "Review now"
-msgstr "Αξιολόγηση"
+msgstr "Αξιολόγηση τώρα"
 
 #: pretalx/orga/views/dashboard.py
 msgid "submission has pending changes"
@@ -9053,18 +8678,14 @@ msgstr[0] "υποβολή έχει εκκρεμείς αλλαγές"
 msgstr[1] "υποβολές έχουν εκκρεμείς αλλαγές"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "See changes"
-msgstr "Αλλαγές προγράμματος"
+msgstr ""
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "No session fields configured."
 msgid "session is still unconfirmed"
 msgid_plural "sessions are still unconfirmed"
-msgstr[0] "Δεν έχουν διαμορφωθεί πεδία συνεδριών."
-msgstr[1] "Δεν έχουν διαμορφωθεί πεδία συνεδριών."
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "Show"
@@ -9209,10 +8830,8 @@ msgstr ""
 "διοργανωτή για περαιτέρω βοήθεια."
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "Can create events"
 msgid "Create event"
-msgstr "Μπορεί να δημιουργήσει εκδηλώσεις"
+msgstr "Δημιουργία εκδήλωσης"
 
 #: pretalx/orga/views/event.py
 msgid "Next step"
@@ -9250,22 +8869,16 @@ msgid "Generate widget"
 msgstr "Δημιουργία γραφικού στοιχείου"
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "JSON export"
 msgid "New export"
-msgstr "Εξαγωγή JSON"
+msgstr ""
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "Save and send"
 msgid "Save and download"
-msgstr "Αποθήκευση και αποστολή"
+msgstr ""
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "The tag has been saved."
 msgid "The export has been saved."
-msgstr "Η ετικέτα έχει αποθηκευτεί."
+msgstr ""
 
 #: pretalx/orga/views/exports.py
 msgid "This export refers to a table that no longer exists."
@@ -9643,10 +9256,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "The email has been sent."
 msgid "The room has been hidden."
-msgstr "Το email έχει σταλεί."
+msgstr ""
 
 #: pretalx/orga/views/schedule.py
 msgid "Make room visible"
@@ -9663,18 +9274,16 @@ msgid "The room is visible again."
 msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "The page has been created."
 msgid "The speaker has been created."
-msgstr "Η σελίδα έχει δημιουργηθεί."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "Do you really want to retract the invitation for {email}?"
 msgid ""
 "Do you really want to retract this invitation? The link in the invitation "
 "mail will stop working."
-msgstr "Θέλετε σίγουρα να ανακαλέσετε την πρόσκληση προς {email};"
+msgstr ""
+"Θέλετε σίγουρα να ανακαλέσετε αυτή την πρόσκληση; Ο σύνδεσμος στο email της "
+"πρόσκλησης θα πάψει να λειτουργεί."
 
 #: pretalx/orga/views/speaker.py
 msgid ""
@@ -9684,15 +9293,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/speaker.py pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "The proposal has been deleted."
 msgid "The speaker profile has been deleted."
-msgstr "Η πρόταση διαγράφηκε."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
 msgid "Speakers in this event"
-msgstr "Πληροφορίες για τον Ομιλητή"
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
 msgid "New speaker information"
@@ -9737,16 +9343,13 @@ msgstr ""
 "σε «αποσύρθηκε»."
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "No speakers"
 msgid "Remove speaker"
-msgstr "Χωρίς ηχεία"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-brace-format
-#| msgid "Do you really want to withdraw your proposal?"
+#, python-brace-format
 msgid "Do you really want to remove {name} from this proposal?"
-msgstr "Θέλετε πραγματικά να αποσύρετε την πρότασή σας;"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The speaker has been removed from the proposal."
@@ -9827,36 +9430,30 @@ msgid "Changed {count} proposal states."
 msgstr "Άλλαξε {count} καταστάσεις πρότασης."
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-format
-#| msgid "Current state of your proposal:"
+#, python-format
 msgid "Clear the pending state of %(count)d proposal?"
 msgid_plural "Clear the pending state of %(count)d proposals?"
-msgstr[0] "Τρέχουσα κατάσταση της πρότασής σας:"
-msgstr[1] "Τρέχουσα κατάσταση της πρότασής σας:"
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "There are no pending changes to apply right now."
 msgid "There are no pending changes to clear right now."
-msgstr "Δεν υπάρχουν εκκρεμείς αλλαγές για εφαρμογή αυτήν τη στιγμή."
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The proposals will keep the state they are in right now."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-format
-#| msgid "We were unable to change the state of {count} proposals."
+#, python-format
 msgid "Cleared the pending state of %(count)d proposal."
 msgid_plural "Cleared the pending state of %(count)d proposals."
-msgstr[0] "Δεν ήταν δυνατή η αλλαγή της κατάστασης των {count} προτάσεων."
-msgstr[1] "Δεν ήταν δυνατή η αλλαγή της κατάστασης των {count} προτάσεων."
+msgstr[0] ""
+msgstr[1] ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "There are no pending changes to apply right now."
 msgid "There were no pending changes to clear."
-msgstr "Δεν υπάρχουν εκκρεμείς αλλαγές για εφαρμογή αυτήν τη στιγμή."
+msgstr ""
 
 #: pretalx/person/domain/profile.py
 msgid "This speaker already has an account and needs no invitation."
@@ -9876,10 +9473,8 @@ msgid "Import"
 msgstr "Εισαγωγή"
 
 #: pretalx/person/enums.py
-#, fuzzy
-#| msgid "Modified"
 msgid "Verified"
-msgstr "Τροποποιήθηκε"
+msgstr ""
 
 #: pretalx/person/enums.py
 msgid "Unverified"
@@ -9904,16 +9499,12 @@ msgstr ""
 
 #: pretalx/person/interfaces/filters.py
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Withdraw"
 msgid "With"
-msgstr "Απόσυρση"
+msgstr ""
 
 #: pretalx/person/interfaces/filters.py
-#, fuzzy
-#| msgid "Arrived"
 msgid "Arrival"
-msgstr "Έφτασε"
+msgstr "Άφιξη"
 
 #: pretalx/person/interfaces/filters.py
 msgid "Marked as arrived"
@@ -9936,16 +9527,12 @@ msgid "Password (current)"
 msgstr "Κωδικός πρόσβασης (τρέχων)"
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Sign up for this session"
 msgid "Log out all other sessions"
-msgstr "Δήλωση συμμετοχής σε αυτή τη συνεδρία"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "You are signed up for this session."
 msgid "You stay logged in on this device."
-msgstr "Έχετε εγγραφεί σε αυτή τη συνεδρία."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 #, python-brace-format
@@ -9959,10 +9546,8 @@ msgid "Please enter your current password to change your login data."
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py pretalx/person/models/profile.py
-#, fuzzy
-#| msgid "Contact us"
 msgid "Contact email"
-msgstr "Επικοινωνήστε μαζί μας"
+msgstr "Email επικοινωνίας"
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid ""
@@ -9979,10 +9564,9 @@ msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 #: pretalx/person/interfaces/forms/profile.py
-#, fuzzy, python-brace-format
-#| msgid "Leave empty to use the default label."
+#, python-brace-format
 msgid "Leave empty to use the account email address ({email})."
-msgstr "Αφήστε κενό για χρήση της προεπιλεγμένης ετικέτας."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid "For security reasons, please wait 5 minutes before you try again."
@@ -10025,10 +9609,8 @@ msgstr ""
 "θέλετε απλά να συνδεθείτε;"
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Please enter only valid domains:"
 msgid "Please enter your name."
-msgstr "Εισαγάγετε μόνο έγκυρα ονόματα τομέα:"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth_token.py
 msgid "Select all events"
@@ -10072,10 +9654,8 @@ msgid "API version"
 msgstr "Έκδοση API"
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid "Your API tokens"
 msgid "API tokens"
-msgstr "Τα API tokens σας"
+msgstr "API tokens"
 
 #: pretalx/person/models/auth_token.py
 msgid "Please select at least one endpoint permission."
@@ -10087,7 +9667,7 @@ msgstr "Όλοι δεκτοί ομιλητές"
 
 #: pretalx/person/models/information.py
 msgid "Only confirmed speakers"
-msgstr "Μόνο επιβεβαιωμένα ηχεία"
+msgstr "Μόνο επιβεβαιωμένοι ομιλητές"
 
 #: pretalx/person/models/information.py
 msgid "Leave empty to show this information to all tracks."
@@ -10286,9 +9866,9 @@ msgid ""
 "Information relevant for speakers scheduled in this room, for example room "
 "size, special directions, available adaptors for video input …"
 msgstr ""
-"Πληροφορίες σχετικές για ηχεία που έχουν προγραμματιστεί σε αυτό το δωμάτιο, "
-"για παράδειγμα μέγεθος δωματίου, ειδικές οδηγίες, διαθέσιμοι προσαρμογείς "
-"για είσοδο βίντεο…"
+"Πληροφορίες σχετικές για ομιλητές που έχουν προγραμματιστεί σε αυτό το "
+"δωμάτιο, για παράδειγμα μέγεθος δωματίου, ειδικές οδηγίες, διαθέσιμοι "
+"προσαρμογείς για είσοδο βίντεο…"
 
 #: pretalx/schedule/models/room.py
 msgid "Capacity"
@@ -10407,13 +9987,8 @@ msgid "Schedule versions cannot contain slashes or be “.” or “..”."
 msgstr ""
 
 #: pretalx/schedule/validators/schedule.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This version name is reserved, please choose a different one."
 msgstr ""
-"Αυτή η έκδοση χρονοδιαγράμματος χρησιμοποιήθηκε ήδη, επιλέξτε μια "
-"διαφορετική."
 
 #: pretalx/schedule/validators/schedule.py
 msgid "This schedule version was used already, please choose a different one."
@@ -10686,10 +10261,8 @@ msgid "Custom fields data"
 msgstr "Δεδομένα προσαρμοσμένων πεδίων"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Answer"
 msgid "Answered"
-msgstr "Απάντηση"
+msgstr "Απαντήθηκε"
 
 #: pretalx/submission/interfaces/filters.py
 msgid "Not answered"
@@ -10708,7 +10281,7 @@ msgstr "Αποδεκτοί ή επιβεβαιωμένοι ομιλητές"
 #: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/interfaces/forms/question.py
 msgid "Confirmed speakers"
-msgstr "Επιβεβαιωμένα ηχεία"
+msgstr "Επιβεβαιωμένοι ομιλητές"
 
 #: pretalx/submission/interfaces/filters.py
 #: pretalx/submission/models/submission.py pretalx/submission/phrases.py
@@ -10716,15 +10289,12 @@ msgid "Track"
 msgstr "Πίστα"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
 msgid "All tracks"
-msgstr "Χρησιμοποιήστε κομμάτια"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Session types"
 msgid "All session types"
-msgstr "Τύποι συνεδριών"
+msgstr "Όλοι οι τύποι συνεδριών"
 
 #: pretalx/submission/interfaces/filters.py pretalx/submission/models/signup.py
 msgid "Signup state"
@@ -10740,19 +10310,12 @@ msgid "Number of reviews"
 msgstr "Αριθμός κριτικών"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Pending state"
 msgid "Pending state changes"
-msgstr "Κατάσταση εκκρεμότητας"
+msgstr "Εκκρεμείς αλλαγές κατάστασης"
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This access code is already in use. Please choose another one."
 msgstr ""
-"Αυτή η έκδοση χρονοδιαγράμματος χρησιμοποιήθηκε ήδη, επιλέξτε μια "
-"διαφορετική."
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -10823,10 +10386,8 @@ msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "All object types"
 msgid "Allowed file types"
-msgstr "Όλοι οι τύποι αντικειμένων"
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid ""
@@ -11234,10 +10795,8 @@ msgid "Maximum number of options that can be selected."
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Leave empty to include proposals of all session types."
 msgid "Leave empty to allow all supported file types."
-msgstr "Αφήστε κενό για να συμπεριλάβετε προτάσεις όλων των τύπων συνεδρίας."
+msgstr ""
 
 #: pretalx/submission/models/question.py
 msgid "Publish answers"
@@ -11520,41 +11079,36 @@ msgid "This speaker is not a speaker of the given submission."
 msgstr "Αυτός ο ομιλητής δεν συμμετέχει στη συγκεκριμένη πρόταση."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select exactly {count} tags."
+#, python-brace-format
 msgid "Please select exactly {count} options."
-msgstr "Επιλέξτε ακριβώς {count} ετικέτες."
+msgstr "Επιλέξτε ακριβώς {count} επιλογές."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select between {min} and {max} tags."
+#, python-brace-format
 msgid "Please select between {min} and {max} options."
-msgstr "Επιλέξτε από {min} έως {max} ετικέτες."
+msgstr "Επιλέξτε από {min} έως {max} επιλογές."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select at least {min} tags."
+#, python-brace-format
 msgid "Please select at least {min} options."
-msgstr "Επιλέξτε τουλάχιστον {min} ετικέτες."
+msgstr "Επιλέξτε τουλάχιστον {min} επιλογές."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select at most {max} tags."
+#, python-brace-format
 msgid "Please select at most {max} options."
-msgstr "Επιλέξτε το πολύ {max} ετικέτες."
+msgstr "Επιλέξτε το πολύ {max} επιλογές."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "You selected {count} tags."
+#, python-brace-format
 msgid "You selected {count} options."
-msgstr "Επιλέξατε {count} ετικέτες."
+msgstr "Επιλέξατε {count} επιλογές."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid "Minimum tags cannot be greater than maximum tags."
 msgid ""
 "Minimum number of options cannot be greater than maximum number of options."
-msgstr "Ο ελάχιστος αριθμός ετικετών δεν μπορεί να υπερβαίνει τον μέγιστο."
+msgstr ""
+"Ο ελάχιστος αριθμός επιλογών δεν μπορεί να υπερβαίνει τον μέγιστο αριθμό "
+"επιλογών."
 
 #: pretalx/submission/validators/question.py
 #, python-brace-format
@@ -11576,16 +11130,13 @@ msgid "This identifier is already used for a different option."
 msgstr "Αυτό το αναγνωριστικό χρησιμοποιείται ήδη για άλλη επιλογή."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid "Please provide a profile picture!"
 msgid "Please provide a list of file types."
-msgstr "Παρακαλούμε προσθέστε φωτογραφία προφίλ!"
+msgstr ""
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Unknown user: {}"
+#, python-brace-format
 msgid "Unknown file type: {types}"
-msgstr "Αγνωστος χρήστης: {}"
+msgstr ""
 
 #: pretalx/submission/validators/resource.py
 msgid "Please either provide a link or upload a file, you cannot do both!"

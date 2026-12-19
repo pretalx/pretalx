@@ -46,10 +46,8 @@ msgid "Schedule changes"
 msgstr "Зміни розкладу"
 
 #: pretalx/agenda/templates/agenda/changelog.html
-#, fuzzy
-#| msgid "New schedule version"
 msgid "Go to this schedule version"
-msgstr "Нова версія розкладу"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/changelog_block.html
 msgid "We have new sessions!"
@@ -80,10 +78,8 @@ msgid "We have moved a session around: "
 msgstr "Ми перенесли сесію: "
 
 #: pretalx/agenda/templates/agenda/featured.html
-#, fuzzy
-#| msgid "Featured sessions text"
 msgid "Featured sessions"
-msgstr "Текст рекомендованих сесій"
+msgstr "Рекомендовані сесії"
 
 #: pretalx/agenda/templates/agenda/featured.html
 msgid "Welcome to our list of featured sessions!"
@@ -149,52 +145,40 @@ msgid "You can’t give feedback for this session at this time."
 msgstr "Наразі ви не можете залишити відгук для цієї сесії."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Required"
 msgid "You’re signed up"
-msgstr "Необхідно"
+msgstr "Ви записані"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Cancel"
 msgid "Cancel signup"
-msgstr "Скасувати"
+msgstr "Скасувати запис"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Sessions"
 msgid "Session is full"
-msgstr "Сесії"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Signup required"
 msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Pending state"
 msgid "Sign up to attend"
-msgstr "Статус «в очікуванні»"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "You can’t give feedback for this session at this time."
 msgid "You cannot sign up for this session with this account."
-msgstr "Наразі ви не можете залишити відгук для цієї сесії."
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy, python-format
-#| msgctxt "Shown at the bottom of lists, always > 1 elements."
-#| msgid "%(count)s elements"
+#, python-format
 msgid "%(count)s place left"
 msgid_plural "%(count)s places left"
-msgstr[0] "%(count)s елементів"
-msgstr[1] "%(count)s елементів"
-msgstr[2] "%(count)s елементів"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Cancel your signup?"
-msgstr ""
+msgstr "Скасувати ваш запис?"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #, python-format
@@ -202,10 +186,12 @@ msgid ""
 "Are you sure you want to cancel your signup for “%(title)s”? Your spot will "
 "be freed up for other attendees."
 msgstr ""
+"Ви впевнені, що хочете скасувати запис на «%(title)s»? Ваше місце "
+"звільниться для інших учасників."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Keep signup"
-msgstr ""
+msgstr "Зберегти запис"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "You are signed up!"
@@ -214,10 +200,8 @@ msgstr ""
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/agenda/templates/agenda/session_block.html
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Don’t record this session."
 msgid "You are signed up for this session."
-msgstr "Не записувати цю доповідь."
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 msgid "Add it to your calendar so you don’t forget!"
@@ -236,18 +220,12 @@ msgid "Done!"
 msgstr "Готово!"
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid "Don’t record this session."
 msgid "Sign up for this session"
-msgstr "Не записувати цю доповідь."
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
-#, fuzzy
-#| msgid ""
-#| "Please confirm that you really want to change the state of this proposal."
 msgid "Please confirm that you want to sign up for this session."
 msgstr ""
-"Будь ласка, підтвердіть, що ви дійсно хочете змінити статус цієї пропозиції."
 
 #: pretalx/agenda/templates/agenda/includes/signup.html
 #: pretalx/common/text/phrases.py pretalx/orga/templates/orga/cfp/editor.html
@@ -294,10 +272,8 @@ msgstr "%(minutes)s хв"
 
 #: pretalx/agenda/templates/agenda/session_block.html
 #: pretalx/agenda/views/schedule.py pretalx/submission/domain/signup.py
-#, fuzzy
-#| msgid "The session has been scheduled."
 msgid "This session is currently full."
-msgstr "Сесію заплановано."
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/session_block.html
 #: pretalx/agenda/views/schedule.py pretalx/orga/tables/submission.py
@@ -306,10 +282,8 @@ msgstr "Сесію заплановано."
 #: pretalx/submission/interfaces/forms/submission.py
 #: pretalx/submission/models/submission.py pretalx/submission/models/track.py
 #: pretalx/submission/models/type.py
-#, fuzzy
-#| msgid "Required"
 msgid "Requires signup"
-msgstr "Необхідно"
+msgstr ""
 
 #: pretalx/agenda/templates/agenda/speaker.html
 #: pretalx/agenda/views/schedule.py
@@ -332,23 +306,17 @@ msgid "Remove this session from your favourites"
 msgstr "Видалити цю сесію з улюблених"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Save"
 msgid "Saved"
-msgstr "Зберегти"
+msgstr "Збережено"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
 #: pretalx/common/templates/common/includes/activity_list.html
-#, fuzzy
-#| msgid "Log Detail"
 msgid "Details"
-msgstr "Деталі журналу"
+msgstr "Деталі"
 
 #: pretalx/agenda/templates/agenda/talk.html pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Favourite this session"
 msgid "Around this session"
-msgstr "Додати цю сесію до улюблених"
+msgstr ""
 
 #: pretalx/agenda/views/ascii.py
 msgid "No speakers"
@@ -382,10 +350,8 @@ msgid "Clear filters"
 msgstr "Очистити фільтри"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Clear filters"
 msgid "Close filters"
-msgstr "Очистити фільтри"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "Dismiss"
@@ -416,10 +382,8 @@ msgid "Languages"
 msgstr "Мови"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Dates and location"
 msgid "No location"
-msgstr "Дати та місце проведення"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "No sessions match your current filters."
@@ -441,10 +405,8 @@ msgid "Recording"
 msgstr "Запис"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Resources"
 msgid "Resource"
-msgstr "Матеріали"
+msgstr "Матеріал"
 
 #: pretalx/agenda/views/schedule.py pretalx/orga/tables/schedule.py
 #: pretalx/orga/templates/orga/base.html pretalx/orga/views/schedule.py
@@ -466,33 +428,25 @@ msgid "Show results"
 msgstr "Показати результати"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Signal"
 msgid "Sign up"
-msgstr "Сигнал"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 #: pretalx/orga/templates/orga/submission/base.html
-#, fuzzy
-#| msgid "Signal"
 msgid "Signup"
-msgstr "Сигнал"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
 msgid "Only sessions requiring signup"
 msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Schedule session"
 msgid "Hide full sessions"
-msgstr "Запланувати сесію"
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Export file not found. Please try again."
 msgid "Your signed-up sessions could not be loaded. Please try again later."
-msgstr "Файл експорту не знайдено. Будь ласка, спробуйте ще раз."
+msgstr ""
 
 #: pretalx/agenda/views/schedule.py pretalx/orga/forms/review.py
 #: pretalx/orga/tables/submission.py pretalx/orga/templates/orga/base.html
@@ -503,17 +457,12 @@ msgid "Tags"
 msgstr "Теги"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Event"
-#| msgid_plural "Events"
 msgid "Event timezone"
-msgstr "Захід"
+msgstr "Часовий пояс події"
 
 #: pretalx/agenda/views/schedule.py
-#, fuzzy
-#| msgid "Timezone"
 msgid "Your timezone"
-msgstr "Часовий пояс"
+msgstr "Ваш часовий пояс"
 
 #: pretalx/agenda/views/schedule.py
 msgid "Toggle favourites filter"
@@ -537,22 +486,16 @@ msgid "The session “{title}” at {event}"
 msgstr "Доповідь «{title}» на {event}"
 
 #: pretalx/agenda/views/talk.py
-#, fuzzy
-#| msgid "Your account has now been deleted."
 msgid "Your signup has been cancelled."
-msgstr "Ваш акаунт було видалено."
+msgstr ""
 
 #: pretalx/api/views/schedule.py pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "A new schedule version was released."
 msgid "This schedule version was already released."
-msgstr "Випущено нову версію розкладу."
+msgstr ""
 
 #: pretalx/cfp/flow/base.py
-#, fuzzy
-#| msgid "Export file not found. Please try again."
 msgid "Your file upload could not be processed. Please try again."
-msgstr "Файл експорту не знайдено. Будь ласка, спробуйте ще раз."
+msgstr ""
 
 #: pretalx/cfp/flow/steps.py
 msgid "Please add at least one resource."
@@ -910,13 +853,8 @@ msgstr ""
 "сьогодні."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
-#, fuzzy
-#| msgid ""
-#| "This session type will only be shown to submitters with a matching access "
-#| "code."
 msgid "Submissions are only possible with an access code."
 msgstr ""
-"Цей тип сесії буде видимим лише для доповідачів із відповідним кодом доступу."
 
 #: pretalx/cfp/templates/cfp/event/cfp.html
 #: pretalx/cfp/templates/cfp/event/index.html
@@ -933,10 +871,8 @@ msgid "Claim your speaker profile"
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "The team invitation was sent again."
 msgid "This invitation link is not valid"
-msgstr "Запрошення до команди надіслано повторно."
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 msgid ""
@@ -945,10 +881,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "The speaker's profile picture"
 msgid "Merge your speaker profiles"
-msgstr "Світлина спікера"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
 #: pretalx/cfp/templates/cfp/event/claim_auth.html
@@ -964,22 +898,16 @@ msgid ""
 msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "Organisers"
 msgid "Organiser version"
-msgstr "Організатори"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "API version"
 msgid "Your version"
-msgstr "Версія API"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html
-#, fuzzy
-#| msgid "My profile"
 msgid "Merge profiles"
-msgstr "Мій профіль"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/event/claim.html pretalx/common/forms/fields.py
 #: pretalx/common/templates/common/widgets/profile_picture.html
@@ -1408,10 +1336,8 @@ msgstr "Надішліть щось прямо зараз!"
 #: pretalx/common/templates/common/auth/verify_content.html
 #: pretalx/orga/templates/orga/auth/verification.html
 #: pretalx/orga/templates/orga/auth/verify.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm your email address"
-msgstr "Електронна адреса організатора"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/submission_resources_form.html
 msgid "Resources will be publicly visible unless marked as private."
@@ -1499,16 +1425,12 @@ msgstr "Тривалість"
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 #: pretalx/orga/templates/orga/submission/signup.html
-#, fuzzy
-#| msgid "Attendee feedback"
 msgid "Attendees"
-msgstr "Відгуки учасників"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
-#, fuzzy
-#| msgid "Show results"
 msgid "Show signup list"
-msgstr "Показати результати"
+msgstr ""
 
 #: pretalx/cfp/templates/cfp/includes/user_submission_header.html
 msgid ""
@@ -1563,16 +1485,12 @@ msgid "Images"
 msgstr ""
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Documentation"
 msgid "Documents"
-msgstr "Документація"
+msgstr ""
 
 #: pretalx/common/files.py
-#, fuzzy
-#| msgid "Response options"
 msgid "Presentations"
-msgstr "Варіанти відповіді"
+msgstr ""
 
 #: pretalx/common/files.py
 msgid "Spreadsheets"
@@ -1583,10 +1501,8 @@ msgid "Archives"
 msgstr ""
 
 #: pretalx/common/forms/exports.py
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Save export"
-msgstr "Експорти доповідачів"
+msgstr ""
 
 #: pretalx/common/forms/exports.py
 msgid ""
@@ -1599,11 +1515,8 @@ msgid "Export format"
 msgstr "Формат експорту"
 
 #: pretalx/common/forms/exports.py pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgctxt "button: enable plugin"
-#| msgid "Enable"
 msgid "Table"
-msgstr "Увімкнути"
+msgstr ""
 
 #: pretalx/common/forms/exports.py
 msgid ""
@@ -1650,10 +1563,8 @@ msgid "Form submission failed."
 msgstr "Надсилання форми не вдалося."
 
 #: pretalx/common/forms/fields.py
-#, fuzzy
-#| msgid "Please provide a valid email address."
 msgid "Please enter only valid email addresses:"
-msgstr "Будь ласка, вкажіть дійсну адресу електронної пошти."
+msgstr ""
 
 #: pretalx/common/forms/fields.py
 msgid "Please enter only valid domains:"
@@ -1717,22 +1628,16 @@ msgid "Your passwords don’t match."
 msgstr "Ваші паролі не співпадають."
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "No proposals were selected."
 msgid "No file selected"
-msgstr "Жодну пропозицію не вибрано."
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Clear filters"
 msgid "Choose file"
-msgstr "Очистити фільтри"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Currently hidden"
 msgid "Current file"
-msgstr "Наразі приховано"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Remove"
@@ -1775,7 +1680,7 @@ msgstr "Всі часи вказані в часовому поясі події
 
 #: pretalx/common/forms/widgets.py
 msgid "All day"
-msgstr ""
+msgstr "Увесь день"
 
 #: pretalx/common/forms/widgets.py
 msgid "No rooms open"
@@ -1786,10 +1691,8 @@ msgid "Show all 24 hours"
 msgstr ""
 
 #: pretalx/common/forms/widgets.py
-#, fuzzy
-#| msgid "Marked as arrived"
 msgid "Marked as available"
-msgstr "Позначено як прибувший"
+msgstr ""
 
 #: pretalx/common/forms/widgets.py
 msgid "Marked as available (no rooms open)"
@@ -1817,11 +1720,8 @@ msgstr ""
 "або пошкоджений."
 
 #: pretalx/common/log.py pretalx/person/models/user.py
-#, fuzzy
-#| msgctxt "email template: acceptance notification"
-#| msgid "Accept email"
 msgid "Account email"
-msgstr "Прийняти електронну пошту"
+msgstr ""
 
 #: pretalx/common/log.py pretalx/common/models/mixins.py
 #: pretalx/orga/tables/admin.py
@@ -1849,10 +1749,8 @@ msgid "Deactivated"
 msgstr "Деактивовано"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Unordered list"
 msgid "Reordered"
-msgstr "Список без нумерації"
+msgstr ""
 
 #: pretalx/common/log.py
 msgctxt "history log entry"
@@ -1871,16 +1769,12 @@ msgid "Not sent"
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Room deleted"
 msgid "Room hidden"
-msgstr "Кімнату видалено"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Room modified"
 msgid "Room made visible"
-msgstr "Кімнату змінено"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "State change queued"
@@ -1903,22 +1797,16 @@ msgid "Option deleted"
 msgstr "Опцію видалено"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Signal"
 msgid "Signed up"
-msgstr "Сигнал"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Cancelled"
 msgid "Signup cancelled"
-msgstr "Скасовано"
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Option deleted"
 msgid "Signup deleted"
-msgstr "Опцію видалено"
+msgstr ""
 
 #: pretalx/common/log.py
 #, python-brace-format
@@ -1931,16 +1819,14 @@ msgid "The organiser {name} was deleted."
 msgstr "Організатора {name} видалено."
 
 #: pretalx/common/log.py
-#, fuzzy, python-brace-format
-#| msgid "The access code has been sent."
+#, python-brace-format
 msgid "The access code has been sent to {email}."
-msgstr "Код доступу надіслано."
+msgstr "Код доступу надіслано на {email}."
 
 #: pretalx/common/log.py
-#, fuzzy, python-brace-format
-#| msgid "The event was deactivated."
+#, python-brace-format
 msgid "The review phase “{name}” was activated."
-msgstr "Подію деактивовано."
+msgstr ""
 
 #: pretalx/common/log.py
 #, python-brace-format
@@ -2014,10 +1900,8 @@ msgid "A team member was removed"
 msgstr "Учасника команди видалено"
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was deleted."
 msgid "The team was deleted."
-msgstr "Подію видалено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "An email was created."
@@ -2073,22 +1957,16 @@ msgid "A custom field was modified."
 msgstr "Додаткове поле змінено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A custom field was added."
 msgid "A custom field was activated."
-msgstr "Додано додаткове поле."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A custom field was deleted."
 msgid "A custom field was deactivated."
-msgstr "Додаткове поле видалено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The speaker order was changed."
 msgid "The custom field order was changed."
-msgstr "Порядок доповідачів змінено."
+msgstr ""
 
 #: pretalx/common/log.py pretalx/orga/views/cfp.py
 msgid "The CfP configuration was reset to defaults."
@@ -2107,22 +1985,16 @@ msgid "A custom field option was modified."
 msgstr "Опцію додаткового поля змінено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was added."
 msgid "A table export was added."
-msgstr "Тег додано."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "A table export was deleted."
-msgstr "Тег видалено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was modified."
 msgid "A table export was modified."
-msgstr "Тег змінено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A tag was added."
@@ -2137,16 +2009,12 @@ msgid "A tag was modified."
 msgstr "Тег змінено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The event was deactivated."
 msgid "A review phase was activated."
-msgstr "Подію деактивовано."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A review was deleted."
 msgid "A review phase was deleted."
-msgstr "Оцінку видалено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A new room was added."
@@ -2161,16 +2029,12 @@ msgid "A room was deleted."
 msgstr "Кімнату видалено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A new room was added."
 msgid "A room was hidden."
-msgstr "Додано нову кімнату."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A room was modified."
 msgid "A room was made visible again."
-msgstr "Кімнату змінено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A new schedule version was released."
@@ -2197,17 +2061,12 @@ msgid "The proposal has been deleted."
 msgstr "Пропозицію видалено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "A state change was queued."
-msgstr "Тег видалено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The email has been discarded."
-#| msgid_plural "{count} emails have been discarded."
 msgid "The queued state change was discarded."
-msgstr "{count} лист було видалено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The proposal was rejected."
@@ -2334,10 +2193,8 @@ msgid "An attendee cancelled their signup."
 msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "An attendee signup was deleted."
-msgstr "Тег видалено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A track was added."
@@ -2352,10 +2209,8 @@ msgid "A track was modified."
 msgstr "Трек змінено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was created."
 msgid "A speaker was created."
-msgstr "Електронний лист створено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker has been marked as arrived."
@@ -2366,30 +2221,22 @@ msgid "A speaker has been marked as not arrived."
 msgstr "Доповідача позначено як відсутнього."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A speaker invitation was sent to {email}."
 msgid ""
 "A speaker invitation was invalidated because the contact email address "
 "changed."
-msgstr "Запрошення для доповідача надіслано на {email}."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The speaker was modified."
 msgid "The speaker claimed their profile."
-msgstr "Доповідача змінено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A track was deleted."
 msgid "A speaker was deleted."
-msgstr "Трек видалено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Add a speaker to a proposal (existing account)"
 msgid "The speaker was merged into an existing speaker account."
-msgstr "Додати доповідача до пропозиції (існуючий обліковий запис)"
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "A speaker information note was added."
@@ -2404,10 +2251,8 @@ msgid "A speaker information note was deleted."
 msgstr "Примітку з інформацією про доповідача видалено."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "A tag was deleted."
 msgid "An attendee profile was deleted."
-msgstr "Тег видалено."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The API token was created."
@@ -2422,10 +2267,8 @@ msgid "The API token was revoked."
 msgstr "API-токен відкликано."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The API token was revoked."
 msgid "The API token was modified."
-msgstr "API-токен відкликано."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid "The API token was upgraded to the latest version."
@@ -2444,46 +2287,32 @@ msgid "The user changed their email address."
 msgstr "Користувач змінив свою електронну адресу."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email was sent."
 msgid "A verification email was sent."
-msgstr "Електронний лист надіслано."
+msgstr "Лист для підтвердження надіслано."
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "Enter one email address per line."
 msgid "The email address was verified."
-msgstr "Вводьте по одній електронній адресі на рядок."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The user changed their email address."
 msgid "The unverified email address was corrected."
-msgstr "Користувач змінив свою електронну адресу."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The team invitation was sent again."
 msgid "The email verification state was set by an administrator."
-msgstr "Запрошення до команди надіслано повторно."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "An email template was deleted."
 msgid "An email address change was requested."
-msgstr "Шаблон електронного листа видалено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was confirmed."
 msgid "The email address change was confirmed."
-msgstr "Пропозицію підтверджено."
+msgstr ""
 
 #: pretalx/common/log.py
-#, fuzzy
-#| msgid "The proposal was cancelled."
 msgid "The email address change was cancelled."
-msgstr "Пропозицію скасовано."
+msgstr ""
 
 #: pretalx/common/log.py
 msgid ""
@@ -2584,10 +2413,8 @@ msgstr "Інше"
 
 #: pretalx/common/tables/columns.py
 #: pretalx/orga/templates/orga/submission/list.html
-#, fuzzy
-#| msgid "Last actions"
 msgid "More actions"
-msgstr "Останні дії"
+msgstr ""
 
 #. Translators: This is the label on edit buttons.
 #: pretalx/common/tables/columns.py pretalx/common/text/phrases.py
@@ -2608,10 +2435,8 @@ msgid "Copy access code link"
 msgstr "Скопіювати посилання з кодом доступу"
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "Use languages"
 msgid "All languages"
-msgstr "Обирати мови"
+msgstr ""
 
 #. Translators: Used both for language selection for users, and for the language
 #. attribute of events and sessions.
@@ -2647,21 +2472,16 @@ msgid "CSV"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgid "List separator"
 msgid "Field separator"
-msgstr "Роздільник списку"
+msgstr ""
 
 #: pretalx/common/tables/export.py
 msgid "Semicolon"
 msgstr ""
 
 #: pretalx/common/tables/export.py
-#, fuzzy
-#| msgctxt "proposal tag for organising"
-#| msgid "Tag"
 msgid "Tab"
-msgstr "Тег"
+msgstr ""
 
 #: pretalx/common/tables/export.py
 msgid "JSON"
@@ -2755,16 +2575,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/pending_email_notice.html
-#, fuzzy
-#| msgid "View detailed changes"
 msgid "Cancel email change"
-msgstr "Переглянути детальні зміни"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Search users by name or email address"
 msgid "One more step: confirm your email address"
-msgstr "Шукати користувачів за іменем або електронною адресою"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 #: pretalx/common/text/phrases.py
@@ -2775,16 +2591,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Send test email"
 msgid "Send the email again"
-msgstr "Надіслати тестовий лист"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
-#, fuzzy
-#| msgid "Contact address"
 msgid "Wrong address?"
-msgstr "Контактна адреса"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 msgid ""
@@ -2794,10 +2606,8 @@ msgstr ""
 
 #: pretalx/common/templates/common/auth/verification_content.html
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Change email address"
-msgstr "Електронна адреса організатора"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid "This link has expired"
@@ -2808,22 +2618,16 @@ msgid "Request a fresh link"
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This email had been sent already."
 msgid "This email address is already verified"
-msgstr "Цей лист уже було надіслано."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "No celery workers have been configured."
 msgid "Your email address has already been confirmed."
-msgstr "Celery-воркери не налаштовані."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This email had been sent already."
 msgid "This email change has expired"
-msgstr "Цей лист уже було надіслано."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid ""
@@ -2832,10 +2636,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "This email had been sent already."
 msgid "This email address is already in use"
-msgstr "Цей лист уже було надіслано."
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 msgid ""
@@ -2844,10 +2646,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm your new email address"
-msgstr "Електронна адреса організатора"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
 #, python-format
@@ -2857,33 +2657,27 @@ msgid ""
 msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy, python-format
-#| msgid "Please enter at least one email address!"
+#, python-format
 msgid "Please confirm that %(email)s is your email address."
-msgstr "Введіть хоча б одну електронну адресу!"
+msgstr ""
 
 #: pretalx/common/templates/common/auth/verify_content.html
-#, fuzzy
-#| msgid "Organiser email address"
 msgid "Confirm email address"
-msgstr "Електронна адреса організатора"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 msgid "Your local time:"
 msgstr ""
 
 #: pretalx/common/templates/common/base.html
-#, fuzzy, python-brace-format
-#| msgid "{name} ({duration} days)"
+#, python-brace-format
 msgid "{time} ({timezone})"
-msgstr "{name} ({duration} днів)"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Public link"
 msgid "Skip link"
-msgstr "Публічне посилання"
+msgstr ""
 
 #: pretalx/common/templates/common/base.html
 #: pretalx/orga/templates/orga/base.html
@@ -2923,11 +2717,8 @@ msgid "Take a step back"
 msgstr ""
 
 #: pretalx/common/templates/common/error.html
-#, fuzzy
-#| msgid "Event"
-#| msgid_plural "Events"
 msgid "Event home"
-msgstr "Захід"
+msgstr ""
 
 #: pretalx/common/templates/common/forms/auth.html
 #: pretalx/orga/templates/orga/cfp/editor.html
@@ -2976,22 +2767,16 @@ msgid "Reset to defaults"
 msgstr "Скинути до стандартних налаштувань"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Response options"
 msgid "More export options"
-msgstr "Варіанти відповіді"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Imprint"
 msgid "Print"
-msgstr "Реквізити"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Response options"
 msgid "Print options"
-msgstr "Варіанти відповіді"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 msgctxt "noun: data export"
@@ -3014,10 +2799,8 @@ msgstr ""
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 #: pretalx/orga/templates/orga/exports/tableexport/_form.html
-#, fuzzy
-#| msgid "Sort by"
 msgid "Sort"
-msgstr "Сортувати за"
+msgstr "Сортування"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
 msgid "Add"
@@ -3032,10 +2815,8 @@ msgid "Sort direction"
 msgstr "Напрямок сортування"
 
 #: pretalx/common/templates/common/includes/_table_toolbar.html
-#, fuzzy
-#| msgid "Remove team member"
 msgid "Remove sort level"
-msgstr "Видалити члена команди"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/activity_list.html
 msgid "Log Detail"
@@ -3072,10 +2853,8 @@ msgid "Page %(page)s"
 msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
-#, fuzzy
-#| msgid "Click here to change"
 msgid "Click to jump to a page"
-msgstr "Натисніть тут, щоб змінити"
+msgstr ""
 
 #: pretalx/common/templates/common/includes/pagination.html
 #, python-format
@@ -3149,16 +2928,13 @@ msgid "Filter"
 msgstr "Фільтр"
 
 #: pretalx/common/templates/common/tables/filter_bar.html
-#, fuzzy
-#| msgid "Clear filters"
 msgid "Clear all filters"
-msgstr "Очистити фільтри"
+msgstr "Очистити всі фільтри"
 
 #: pretalx/common/templates/common/tables/filter_bar.html
-#, fuzzy, python-format
-#| msgid "Step %(current)s of %(total)s"
+#, python-format
 msgid "Showing %(shown)s of %(total)s results"
-msgstr "Крок %(current)s із %(total)s"
+msgstr ""
 
 #: pretalx/common/templates/common/widgets/biography.html
 msgid "Use a biography from another event"
@@ -3182,10 +2958,8 @@ msgstr "Скопіювати"
 #: pretalx/common/templates/common/widgets/css_input.html
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/includes/sidebar_nav.html
-#, fuzzy
-#| msgid "Toggle value"
 msgid "Toggle"
-msgstr "Увімкнути/вимкнути"
+msgstr "Перемкнути"
 
 #: pretalx/common/templates/common/widgets/css_input.html
 #: pretalx/event/models/event.py
@@ -3423,9 +3197,8 @@ msgid "The password was reset."
 msgstr "Пароль було скинуто."
 
 #: pretalx/common/text/phrases.py
-#, fuzzy
 msgid "The pending email change has been cancelled."
-msgstr "Подію додано."
+msgstr ""
 
 #: pretalx/common/text/phrases.py
 #, python-brace-format
@@ -3581,16 +3354,12 @@ msgid "Export failed. Please try again."
 msgstr "Не вдалося виконати експорт. Спробуйте знову."
 
 #: pretalx/common/views/mixins.py
-#, fuzzy
-#| msgid "The item has been deleted."
 msgid "The task has been completed."
-msgstr "Елемент було видалено."
+msgstr ""
 
 #: pretalx/common/views/mixins.py
-#, fuzzy
-#| msgid "Export failed. Please try again."
 msgid "An error occurred. Please try again."
-msgstr "Не вдалося виконати експорт. Спробуйте знову."
+msgstr ""
 
 #: pretalx/common/views/mixins.py
 #: pretalx/orga/templates/orga/includes/async_progress.html
@@ -3599,10 +3368,8 @@ msgid "Processing"
 msgstr ""
 
 #: pretalx/common/views/mixins.py
-#, fuzzy
-#| msgid "Export file not found. Please try again."
 msgid "Could not start background task. Please try again."
-msgstr "Файл експорту не знайдено. Будь ласка, спробуйте ще раз."
+msgstr ""
 
 #: pretalx/common/views/verification.py pretalx/person/validators.py
 msgid "There already exists an account for this email address."
@@ -3618,10 +3385,8 @@ msgid "Your new email address is confirmed and active now."
 msgstr ""
 
 #: pretalx/common/views/verification.py
-#, fuzzy
-#| msgid "Enter one email address per line."
 msgid "Your email address is now verified."
-msgstr "Вводьте по одній електронній адресі на рядок."
+msgstr ""
 
 #: pretalx/event/domain/event.py
 #, python-brace-format
@@ -3678,16 +3443,12 @@ msgid "You have been invited to an organiser team"
 msgstr "Вас запрошено до команди організаторів"
 
 #: pretalx/event/domain/team.py
-#, fuzzy
-#| msgid "You are a member of this team"
 msgid "This user is already a member of the team."
-msgstr "Ви є членом цієї команди"
+msgstr ""
 
 #: pretalx/event/domain/team.py
-#, fuzzy
-#| msgid "This person has already been invited to this proposal."
 msgid "This user has already been invited to the team."
-msgstr "Цю особу вже запросили до цієї пропозиції."
+msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
 #: pretalx/schedule/interfaces/forms/widget.py
@@ -3803,10 +3564,8 @@ msgid "Select a font for headings and buttons."
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
-#, fuzzy
-#| msgid "Text"
 msgid "Text font"
-msgstr "Текст"
+msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
 msgid "Ask search engines not to index the event pages"
@@ -3858,10 +3617,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/event/interfaces/forms/event.py
-#, fuzzy
-#| msgid "Session types"
 msgid "Session types requiring signup"
-msgstr "Типи сесій"
+msgstr "Типи сесій, що потребують запису"
 
 #: pretalx/event/interfaces/forms/event.py
 msgid ""
@@ -3898,11 +3655,9 @@ msgstr ""
 "всіх доповідачів."
 
 #: pretalx/event/interfaces/forms/event.py
-#, fuzzy
-#| msgid "Make default"
 msgctxt "default choice in a menu"
 msgid "Default"
-msgstr "Зробити за замовчуванням"
+msgstr "За замовчуванням"
 
 #: pretalx/event/interfaces/forms/event.py
 #, python-brace-format
@@ -4540,11 +4295,9 @@ msgstr "Чернетка"
 
 #: pretalx/mail/enums.py
 #: pretalx/orga/templates/orga/mails/includes/mail_status_badge.html
-#, fuzzy
-#| msgid "pending"
 msgctxt "email status"
 msgid "Sending"
-msgstr "очікується"
+msgstr ""
 
 #: pretalx/mail/enums.py
 msgid "Acknowledge proposal submission"
@@ -4567,10 +4320,8 @@ msgid "Add a speaker to a proposal (new account)"
 msgstr "Додати доповідача до пропозиції (новий обліковий запис) ✅"
 
 #: pretalx/mail/enums.py
-#, fuzzy
-#| msgid "Add a speaker to a proposal (new account)"
 msgid "Invite a speaker (no proposal)"
-msgstr "Додати доповідача до пропозиції (новий обліковий запис) ✅"
+msgstr ""
 
 #: pretalx/mail/enums.py
 msgid "Add a speaker to a proposal (existing account)"
@@ -4662,10 +4413,8 @@ msgid "Only managed"
 msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
-#, fuzzy
-#| msgid "exclude pending"
 msgid "Exclude managed"
-msgstr "не враховувати в очікуванні"
+msgstr ""
 
 #: pretalx/mail/interfaces/forms/compose.py
 msgid ""
@@ -5087,27 +4836,12 @@ msgstr ""
 "Організатори {event}"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid "You have been added to a proposal for {event_name}"
+#, python-brace-format
 msgid "Your speaker profile for {event_name}"
-msgstr "Вас додано до пропозиції для {event_name}"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi!\n"
-#| "\n"
-#| "You have been added to a proposal of {event_name}, titled "
-#| "“{proposal_title}”.\n"
-#| "The organisers have created a speaker profile for you – please follow "
-#| "this link to claim and review it:\n"
-#| "\n"
-#| "{invitation_link}\n"
-#| "\n"
-#| "Afterwards, you can edit your profile and see the state of your "
-#| "proposal.\n"
-#| "\n"
-#| "The {event} orga crew"
+#, python-brace-format
 msgid ""
 "Hi!\n"
 "\n"
@@ -5120,18 +4854,6 @@ msgid ""
 "\n"
 "The {event_name} organisers"
 msgstr ""
-"Вітаємо!\n"
-"\n"
-"Вас додано до пропозиції для {event_name}, з назвою «{proposal_title}».\n"
-"Організатори створили для вас профіль доповідача – будь ласка, перейдіть за "
-"цим посиланням, щоб отримати до нього доступ і переглянути його:\n"
-"\n"
-"{invitation_link}\n"
-"\n"
-"Після цього ви зможете редагувати свій профіль та переглядати стан вашої "
-"пропозиції.\n"
-"\n"
-"Організатори {event}"
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5249,25 +4971,11 @@ msgstr ""
 "команда pretalx"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "Please provide an email address."
 msgid "[pretalx] Please confirm your email address"
-msgstr "Будь ласка, вкажіть електронну адресу."
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Hi {name},\n"
-#| "\n"
-#| "you have requested a new password for your pretalx account.\n"
-#| "To reset your password, click on the following link:\n"
-#| "\n"
-#| "  {url}\n"
-#| "\n"
-#| "If this wasn’t you, you can just ignore this email.\n"
-#| "\n"
-#| "All the best,\n"
-#| "the pretalx robot"
+#, python-brace-format
 msgid ""
 "Hi,\n"
 "\n"
@@ -5282,23 +4990,10 @@ msgid ""
 "Best regards,\n"
 "the pretalx robot"
 msgstr ""
-"Привіт, {name},\n"
-"\n"
-"ви запросили новий пароль для свого облікового запису pretalx.\n"
-"Щоб скинути пароль, натисніть на наступне посилання:\n"
-"\n"
-"{url}\n"
-"\n"
-"Якщо це були не ви, просто ігноруйте цей лист.\n"
-"\n"
-"Усього найкращого,\n"
-"робот pretalx"
 
 #: pretalx/mail/template_phrases.py
-#, fuzzy
-#| msgid "[pretalx] Email address changed"
 msgid "[pretalx] Email address change requested"
-msgstr "[pretalx] Електронну адресу змінено"
+msgstr ""
 
 #: pretalx/mail/template_phrases.py
 #, python-brace-format
@@ -5531,10 +5226,8 @@ msgid "Words"
 msgstr "Слова"
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Maximum speakers"
 msgid "Maximum proposals per speaker"
-msgstr "Максимальна кількість доповідачів"
+msgstr ""
 
 #: pretalx/orga/forms/cfp.py
 #, python-brace-format
@@ -5603,10 +5296,9 @@ msgstr ""
 "Додаткові інструкції під полем. Лише публічні теги видимі для учасників."
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy, python-brace-format
-#| msgid "Please write at most {max_length} characters."
+#, python-brace-format
 msgid "This field cannot be longer than {max_length} characters."
-msgstr "Будь ласка, напишіть не більше ніж {max_length} символів."
+msgstr "Це поле не може бути довшим за {max_length} символів."
 
 #: pretalx/orga/forms/cfp.py
 msgid "Minimum tags cannot be greater than maximum tags."
@@ -5614,11 +5306,8 @@ msgstr ""
 "Мінімальна кількість тегів не може перевищувати максимальну кількість тегів."
 
 #: pretalx/orga/forms/cfp.py
-#, fuzzy
-#| msgid "Minimum tags cannot be greater than maximum tags."
 msgid "Minimum length cannot be greater than maximum length."
 msgstr ""
-"Мінімальна кількість тегів не може перевищувати максимальну кількість тегів."
 
 #: pretalx/orga/forms/cfp.py
 msgid "Step title"
@@ -5706,9 +5395,8 @@ msgstr ""
 "рішення."
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
 msgid "Delete this speaker"
-msgstr "Видалити подію"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5718,10 +5406,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Please provide an email address."
 msgid "Add this speaker without an email address"
-msgstr "Будь ласка, вкажіть електронну адресу."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5731,10 +5417,8 @@ msgstr ""
 
 #: pretalx/orga/forms/submission.py
 #: pretalx/orga/templates/orga/speaker/invite.html
-#, fuzzy
-#| msgid "Pending invitation"
 msgid "Send invitation"
-msgstr "Запрошення очікує підтвердження"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
 msgid ""
@@ -5756,16 +5440,12 @@ msgid "The language in which the speaker will receive their invitation email."
 msgstr "Мова, якою доповідач отримає лист-запрошення."
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "This speaker also appears in:"
 msgid "This speaker already exists."
-msgstr "Цей спікер також бере участь у:"
+msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "This page does not exist."
 msgid "This speaker profile does not exist (anymore)."
-msgstr "Цієї сторінки не існує."
+msgstr ""
 
 #: pretalx/orga/forms/submission.py pretalx/person/domain/profile.py
 msgid ""
@@ -5779,16 +5459,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/forms/submission.py
-#, fuzzy
-#| msgid "Please provide a valid email address."
 msgid "Please provide a text for the invitation email."
-msgstr "Будь ласка, вкажіть дійсну адресу електронної пошти."
+msgstr ""
 
 #: pretalx/orga/forms/widgets.py
-#, fuzzy
-#| msgid "Community translations"
 msgid "Official translations"
-msgstr "Переклади спільноти"
+msgstr ""
 
 #: pretalx/orga/forms/widgets.py
 msgid "Community translations"
@@ -5876,10 +5552,8 @@ msgid "Apply pending changes"
 msgstr "Застосувати зміни"
 
 #: pretalx/orga/phrases.py
-#, fuzzy
-#| msgid "Apply pending changes"
 msgid "Clear pending changes"
-msgstr "Застосувати зміни"
+msgstr ""
 
 #: pretalx/orga/phrases.py
 msgid "This field is currently active, it will be asked during submission."
@@ -5958,22 +5632,16 @@ msgid "Outbox"
 msgstr "Вихідні"
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Send emails"
 msgid "Sending failed"
-msgstr "Надіслати листи"
+msgstr ""
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Recipients"
 msgid "Recipient addresses"
-msgstr "Отримувачі"
+msgstr "Адреси отримувачів"
 
 #: pretalx/orga/tables/mail.py
-#, fuzzy
-#| msgid "Retract"
 msgid "Retry"
-msgstr "Забрати назад"
+msgstr ""
 
 #: pretalx/orga/tables/mail.py pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/mails/sent_list.html
@@ -6021,10 +5689,8 @@ msgid "Score in “{score_category}”"
 msgstr "Оцінка в категорії «{score_category}»"
 
 #: pretalx/orga/tables/schedule.py pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "New room"
 msgid "Hide room"
-msgstr "Нова кімната"
+msgstr ""
 
 #: pretalx/orga/tables/schedule.py
 #: pretalx/orga/templates/orga/schedule/room/update.html
@@ -6033,26 +5699,20 @@ msgid "Make visible"
 msgstr ""
 
 #: pretalx/orga/tables/signup.py
-#, fuzzy
-#| msgid "Description"
 msgid "Position"
-msgstr "Опис"
+msgstr ""
 
 #: pretalx/orga/tables/signup.py
 msgid "Signed up at"
 msgstr ""
 
 #: pretalx/orga/tables/speaker.py pretalx/person/models/information.py
-#, fuzzy
-#| msgid "Speaker Information Notes"
 msgid "Speaker information notes"
 msgstr "Нотатки про доповідача"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Proposal not found"
 msgid "Proposal count"
-msgstr "Пропозицію не знайдено"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Accepted proposal count"
@@ -6064,23 +5724,16 @@ msgid "Arrived"
 msgstr "Прибув"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Invite language"
 msgid "Invite status"
-msgstr "Мова запрошення"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Speaker name"
 msgid "Speaker type"
-msgstr "Ім’я доповідача"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgctxt "action: preview the email before sending"
-#| msgid "Preview email"
 msgid "Can receive emails"
-msgstr "Попередній перегляд листа"
+msgstr ""
 
 #: pretalx/orga/tables/speaker.py
 msgid "Picture"
@@ -6095,16 +5748,13 @@ msgid "Proposal titles"
 msgstr "Назви пропозицій"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy
-#| msgid "Invited on"
 msgid "Invited"
-msgstr "Запрошено на"
+msgstr "Запрошено"
 
 #: pretalx/orga/tables/speaker.py
-#, fuzzy, python-brace-format
-#| msgid "Invited on"
+#, python-brace-format
 msgid "Invited {date}"
-msgstr "Запрошено на"
+msgstr "Запрошено {date}"
 
 #: pretalx/orga/tables/speaker.py pretalx/person/interfaces/filters.py
 msgid "Managed"
@@ -6146,16 +5796,12 @@ msgid "Do not record"
 msgstr "Не записувати"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
 msgid "Number of attendees"
-msgstr "Кількість оцінок"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Number of reviews"
 msgid "Number of resources"
-msgstr "Кількість оцінок"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 msgid "Image"
@@ -6166,11 +5812,8 @@ msgid "Speaker IDs"
 msgstr "ID доповідачів"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgctxt "field: speaker's email address"
-#| msgid "Speaker email"
 msgid "Speaker emails"
-msgstr "Електронна адреса спікера"
+msgstr "Електронні адреси спікерів"
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/orga/templates/orga/submission/base.html
@@ -6178,10 +5821,8 @@ msgid "Send email to speakers"
 msgstr "Надіслати електронний лист доповідачам"
 
 #: pretalx/orga/tables/submission.py
-#, fuzzy
-#| msgid "Review scoring"
 msgid "Review dashboard"
-msgstr "Оцінювання рецензій"
+msgstr ""
 
 #: pretalx/orga/tables/submission.py
 #: pretalx/submission/interfaces/forms/review.py
@@ -6208,34 +5849,26 @@ msgid "Speakers"
 msgstr "Доповідачі"
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgid "Configuration reference"
 msgid "Configuration"
-msgstr "Довідник налаштувань"
+msgstr "Конфігурація"
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy
-#| msgid "Download"
 msgid "Download data"
-msgstr "Завантажити"
+msgstr "Завантажити дані"
 
 #: pretalx/orga/tables/table_export.py pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "View event"
 msgid "View data"
-msgstr "Переглянути захід"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy, python-brace-format
-#| msgid "{count} events"
+#, python-brace-format
 msgid "{count} columns"
-msgstr "{count} подій"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
-#, fuzzy, python-brace-format
-#| msgid "{count} events"
+#, python-brace-format
 msgid "{count} filters"
-msgstr "{count} подій"
+msgstr ""
 
 #: pretalx/orga/tables/table_export.py
 msgid "sorted"
@@ -6341,10 +5974,8 @@ msgstr ""
 "Надсилає тестовий лист на налаштовані електронні адреси адміністраторів."
 
 #: pretalx/orga/templates/orga/admin/admin.html
-#, fuzzy
-#| msgid "No celery workers have been configured."
 msgid "No administrator email addresses have been configured."
-msgstr "Celery-воркери не налаштовані."
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/admin.html
 msgid "System"
@@ -6471,57 +6102,40 @@ msgid "Status"
 msgstr "Статус"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
-#| msgid "pretalx update available"
 msgid "Update available"
-msgstr "Доступне оновлення pretalx"
+msgstr "Доступне оновлення"
 
 #: pretalx/orga/templates/orga/admin/update.html
-#, fuzzy
-#| msgid "Updated"
 msgid "Up to date"
-msgstr "Оновлено"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/update.html
 msgid "Update check settings"
 msgstr "Налаштування перевірки оновлень"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Account"
 msgid "Account status"
-msgstr "Акаунт"
+msgstr "Статус акаунта"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Marked as arrived"
 msgid "Mark as unverified"
-msgstr "Позначено як прибувший"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Marked as arrived"
 msgid "Mark as verified"
-msgstr "Позначено як прибувший"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "pending email"
-#| msgid_plural "pending emails"
 msgid "Pending email"
 msgstr "лист в черзі"
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Required"
 msgid "expired"
-msgstr "Необхідно"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
-#, fuzzy
-#| msgid "Additional information"
 msgid "awaiting confirmation"
-msgstr "Додаткова інформація"
+msgstr ""
 
 #: pretalx/orga/templates/orga/admin/user_detail.html
 msgid "Last login"
@@ -6554,8 +6168,6 @@ msgid "Search users by name or email address"
 msgstr "Шукати користувачів за іменем або електронною адресою"
 
 #: pretalx/orga/templates/orga/auth/reauth.html
-#, fuzzy
-#| msgid "Welcome back!"
 msgid "Welcome back"
 msgstr "Ласкаво просимо назад!"
 
@@ -6569,20 +6181,16 @@ msgid "Log in as someone else"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Toggle value"
 msgid "Toggle navigation"
-msgstr "Увімкнути/вимкнути"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "View event"
 msgstr "Переглянути захід"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Username"
 msgid "User menu"
-msgstr "Ім'я користувача"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "You’re using pretalx as a superuser. This is not recommended."
@@ -6636,10 +6244,8 @@ msgid "Unreleased schedule changes"
 msgstr "Неопубліковані зміни розкладу"
 
 #: pretalx/orga/templates/orga/base.html pretalx/orga/views/cfp.py
-#, fuzzy
-#| msgid "Dataset"
 msgid "Data"
-msgstr "Датасет"
+msgstr "Дані"
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/event/dashboard.html
@@ -6649,10 +6255,8 @@ msgstr "Статистика"
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/exports/more.html pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "Other exports"
 msgid "Data exports"
-msgstr "Інші експорти"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Compose emails"
@@ -6684,10 +6288,8 @@ msgid "running in development mode"
 msgstr "запущено в режимі розробки"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Confirm deletion"
 msgid "Confirm action"
-msgstr "Підтвердити видалення"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 msgid "Something went wrong. Please close this dialog and try again."
@@ -6702,21 +6304,16 @@ msgid "Search events, sessions, speakers…"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Last actions"
 msgid "Quick actions"
-msgstr "Останні дії"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Show featured sessions"
 msgid "Go to sessions"
-msgstr "Відображати рекомендовані сесії"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
 msgid "Go to reviews"
-msgstr "Перейти до API"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/submission/list.html
@@ -6726,29 +6323,21 @@ msgstr "Додати нову доповідь або пропозицію"
 #: pretalx/orga/templates/orga/base.html
 #: pretalx/orga/templates/orga/speaker/create.html
 #: pretalx/orga/templates/orga/speaker/list.html
-#, fuzzy
-#| msgid "Add speaker"
 msgid "Add new speaker"
-msgstr "Додати доповідача"
+msgstr "Додати нового доповідача"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Other teams"
 msgid "Manage teams"
-msgstr "Інші команди"
+msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Organiser"
 msgctxt "command palette scope hint"
 msgid "organiser"
 msgstr "Організатор"
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Jump to now"
 msgid "Jump to"
-msgstr "До поточного часу"
+msgstr "Перейти до"
 
 #: pretalx/orga/templates/orga/base.html
 msgctxt "command palette footer hint"
@@ -6761,8 +6350,6 @@ msgid "open"
 msgstr ""
 
 #: pretalx/orga/templates/orga/base.html
-#, fuzzy
-#| msgid "Close"
 msgctxt "command palette footer hint"
 msgid "close"
 msgstr "Закрити"
@@ -6909,10 +6496,8 @@ msgid "Add a new option"
 msgstr "Додати новий варіант"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
-#, fuzzy
-#| msgid "per proposal"
 msgid "Once per proposal"
-msgstr "на пропозицію"
+msgstr "Один раз на пропозицію"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
 msgid ""
@@ -6922,10 +6507,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
-#, fuzzy
-#| msgid "per speaker"
 msgid "Once per speaker"
-msgstr "на доповідача"
+msgstr "Один раз на доповідача"
 
 #: pretalx/orga/templates/orga/cfp/question/choice.html
 msgid ""
@@ -7122,10 +6705,9 @@ msgid "Take %(event)s offline?"
 msgstr "Зняти %(event)s з публікації?"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy, python-format
-#| msgid "Take %(event)s offline?"
+#, python-format
 msgid "Make %(event)s public?"
-msgstr "Зняти %(event)s з публікації?"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid ""
@@ -7161,11 +6743,8 @@ msgid "Your event is <strong>not public</strong> yet"
 msgstr "Ваш захід ще <strong>не опубліковано</strong>"
 
 #: pretalx/orga/templates/orga/event/dashboard.html
-#, fuzzy
-#| msgctxt "history log entry"
-#| msgid "Activated"
 msgid "Activity"
-msgstr "Активовано"
+msgstr ""
 
 #: pretalx/orga/templates/orga/event/dashboard.html
 msgid "Full history"
@@ -7253,10 +6832,8 @@ msgstr ""
 "пропозиції, будь ласка, перейдіть безпосередньо на сторінку заходу:"
 
 #: pretalx/orga/templates/orga/exports/_tabs.html
-#, fuzzy
-#| msgid "Speaker exports"
 msgid "Saved exports"
-msgstr "Експорти доповідачів"
+msgstr ""
 
 #: pretalx/orga/templates/orga/exports/_tabs.html
 msgid "Other exports"
@@ -7301,16 +6878,13 @@ msgid "Download ready!"
 msgstr "Файл готовий до завантаження!"
 
 #: pretalx/orga/templates/orga/includes/async_progress.html
-#, fuzzy, python-format
-#| msgid "Step %(current)s of %(total)s"
+#, python-format
 msgid "Processing %(current)s of %(total)s…"
-msgstr "Крок %(current)s із %(total)s"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/async_progress.html
-#, fuzzy
-#| msgid "Welcome back!"
 msgid "Go back"
-msgstr "Ласкаво просимо назад!"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/mail_template_role.html
 msgctxt "email template: acceptance notification"
@@ -7346,10 +6920,8 @@ msgid "Version %(v)s"
 msgstr "Версія %(v)s"
 
 #: pretalx/orga/templates/orga/includes/speaker_name.html
-#, fuzzy
-#| msgid "Your Account"
 msgid "No account"
-msgstr "Ваш акаунт"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_name.html
 msgid "This speaker has no contact email address and cannot receive emails."
@@ -7377,22 +6949,16 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy
-#| msgid "Retract invitation"
 msgid "Re-send account invitation"
-msgstr "Скасувати запрошення"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/speaker_state_info.html
-#, fuzzy
-#| msgid "I need a new account"
 msgid "Invite to create account"
-msgstr "Хочу створити новий обліковий запис"
+msgstr ""
 
 #: pretalx/orga/templates/orga/includes/submit_row.html
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "Unsaved changes"
-msgstr "Зміни розкладу"
+msgstr ""
 
 #: pretalx/orga/templates/orga/invitation.html
 msgid "Invitation"
@@ -7494,13 +7060,12 @@ msgid "Roughly %(count)s emails will be generated."
 msgstr "Приблизно буде згенеровано %(count)s листів."
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
-#, fuzzy, python-format
-#| msgid "Do you really want to send {count} emails?"
+#, python-format
 msgid "You are about to immediately send %(count)s email."
 msgid_plural "You are about to immediately send %(count)s emails."
-msgstr[0] "Ви дійсно хочете надіслати {count} листів?"
-msgstr[1] "Ви дійсно хочете надіслати {count} листів?"
-msgstr[2] "Ви дійсно хочете надіслати {count} листів?"
+msgstr[0] "Ви збираєтеся негайно надіслати %(count)s лист."
+msgstr[1] "Ви збираєтеся негайно надіслати %(count)s листи."
+msgstr[2] "Ви збираєтеся негайно надіслати %(count)s листів."
 
 #: pretalx/orga/templates/orga/mails/_mail_editor.html
 msgid ""
@@ -7563,13 +7128,12 @@ msgid "Filters"
 msgstr "Фільтри"
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
-#, fuzzy, python-format
-#| msgid "Favourite this session"
+#, python-format
 msgid "%(count)s matching session"
 msgid_plural "%(count)s matching sessions"
-msgstr[0] "Додати цю сесію до улюблених"
-msgstr[1] "Додати цю сесію до улюблених"
-msgstr[2] "Додати цю сесію до улюблених"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #, python-format
@@ -7594,17 +7158,13 @@ msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "Unknown placeholder!"
 msgid "Account-only placeholders:"
-msgstr "Невідомий плейсхолдер!"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "All accepted speakers"
 msgid "Affected speakers:"
-msgstr "Усі прийняті доповідачі"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/compose_session_mail_form.html
 msgid ""
@@ -7651,16 +7211,12 @@ msgid "This email was sent on %(timestamp)s."
 msgstr "Цей лист було надіслано в %(timestamp)s."
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "This mail had been sent already."
 msgid "This email failed to send:"
-msgstr "Цей лист уже було надіслано."
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
-#, fuzzy
-#| msgid "No speakers"
 msgid "To speakers"
-msgstr "Немає доповідачів"
+msgstr ""
 
 #: pretalx/orga/templates/orga/mails/outbox_form.html
 msgid "Copy to draft"
@@ -7668,13 +7224,12 @@ msgstr "Скопіювати в чернетку"
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
 #: pretalx/orga/templates/orga/mails/sidebar_count_fragment.html
-#, fuzzy, python-format
-#| msgid "{count} emails have been sent."
+#, python-format
 msgid "%(count)s email failed to send."
 msgid_plural "%(count)s emails failed to send."
-msgstr[0] "Надіслано {count} електронних листів."
-msgstr[1] "Надіслано {count} електронних листів."
-msgstr[2] "Надіслано {count} електронних листів."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/templates/orga/mails/outbox_list.html
 msgid "Show failed"
@@ -7716,10 +7271,8 @@ msgstr[1] "листа в черзі"
 msgstr[2] "листів в черзі"
 
 #: pretalx/orga/templates/orga/organiser/list.html
-#, fuzzy
-#| msgid "Organiser"
 msgid "New organiser"
-msgstr "Організатор"
+msgstr "Новий організатор"
 
 #: pretalx/orga/templates/orga/organiser/list.html
 msgid "There are no organisers you can edit."
@@ -8108,10 +7661,8 @@ msgid "Attendee signup"
 msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy
-#| msgid "Sessions, proposals, speakers"
 msgid "Sessions with room to spare"
-msgstr "Сесії, пропозиції, доповідачі"
+msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid ""
@@ -8161,13 +7712,12 @@ msgid "Attendees will not be notified automatically!"
 msgstr ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
-#, fuzzy, python-format
-#| msgid "Roughly %(count)s emails will be generated."
+#, python-format
 msgid "%(count)s attendee will not be notified."
 msgid_plural "%(count)s attendees will not be notified."
-msgstr[0] "Приблизно буде згенеровано %(count)s листів."
-msgstr[1] "Приблизно буде згенеровано %(count)s листів."
-msgstr[2] "Приблизно буде згенеровано %(count)s листів."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/templates/orga/schedule/release.html
 msgid "Public changelog"
@@ -8186,10 +7736,8 @@ msgid "You can include a comment here."
 msgstr "Тут можна залишити коментар."
 
 #: pretalx/orga/templates/orga/schedule/room/update.html
-#, fuzzy
-#| msgid "You are currently viewing an older schedule version."
 msgid "This room is currently hidden. You cannot schedule sessions in it."
-msgstr "Ви зараз переглядаєте старішу версію розкладу."
+msgstr ""
 
 #. Translators: Ideally a neutral term that will work for workshop, talks and special
 #. formats. Plural, used in headings.
@@ -8698,10 +8246,8 @@ msgid "Go!"
 msgstr "Пуск!"
 
 #: pretalx/orga/templates/orga/token_edit.html
-#, fuzzy
-#| msgid "Your API tokens"
 msgid "Edit API token"
-msgstr "Ваші токени API"
+msgstr ""
 
 #: pretalx/orga/templates/orga/token_edit.html
 msgid ""
@@ -8870,11 +8416,9 @@ msgid "This session type is in use in a proposal and cannot be deleted."
 msgstr "Цей тип сесії використовується у пропозиції і не може бути видалений."
 
 #: pretalx/orga/views/cfp.py
-#, fuzzy, python-brace-format
-#| msgid "Are you sure you want to resend the invitation to this user?"
+#, python-brace-format
 msgid "Are you sure you want to make “{name}” the default session type?"
 msgstr ""
-"Ви впевнені, що хочете надіслати запрошення цьому користувачу повторно?"
 
 #: pretalx/orga/views/cfp.py
 msgid "New track"
@@ -8940,13 +8484,11 @@ msgid "Send reminder"
 msgstr "Надіслати нагадування"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Preview"
 msgid "review"
 msgid_plural "reviews"
-msgstr[0] "Попередній перегляд"
-msgstr[1] "Попередній перегляд"
-msgstr[2] "Попередній перегляд"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "active reviewer"
@@ -8974,10 +8516,8 @@ msgstr[1] "пропозиції очікують на ваш перегляд"
 msgstr[2] "пропозицій очікують на ваш перегляд"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Review"
 msgid "Review now"
-msgstr "Рецензія"
+msgstr "Рецензувати зараз"
 
 #: pretalx/orga/views/dashboard.py
 msgid "submission has pending changes"
@@ -8987,19 +8527,15 @@ msgstr[1] "пропозиції мають очікувані зміни"
 msgstr[2] "пропозицій мають очікувані зміни"
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "Schedule changes"
 msgid "See changes"
-msgstr "Зміни розкладу"
+msgstr ""
 
 #: pretalx/orga/views/dashboard.py
-#, fuzzy
-#| msgid "No session fields configured."
 msgid "session is still unconfirmed"
 msgid_plural "sessions are still unconfirmed"
-msgstr[0] "Поля сесій не налаштовано."
-msgstr[1] "Поля сесій не налаштовано."
-msgstr[2] "Поля сесій не налаштовано."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/views/dashboard.py
 msgid "Show"
@@ -9151,10 +8687,8 @@ msgstr ""
 "для подальшої допомоги."
 
 #: pretalx/orga/views/event.py
-#, fuzzy
-#| msgid "Can create events"
 msgid "Create event"
-msgstr "Може створювати заходи"
+msgstr "Створити захід"
 
 #: pretalx/orga/views/event.py
 msgid "Next step"
@@ -9190,22 +8724,16 @@ msgid "Generate widget"
 msgstr "Згенерувати віджет"
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "JSON export"
 msgid "New export"
-msgstr "Експорт у JSON"
+msgstr ""
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "Save and send"
 msgid "Save and download"
-msgstr "Зберегти та надіслати"
+msgstr ""
 
 #: pretalx/orga/views/exports.py
-#, fuzzy
-#| msgid "The event has been added."
 msgid "The export has been saved."
-msgstr "Подію додано."
+msgstr ""
 
 #: pretalx/orga/views/exports.py
 msgid "This export refers to a table that no longer exists."
@@ -9220,10 +8748,8 @@ msgid "Download ZIP"
 msgstr "Завантажити ZIP"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Send emails"
 msgid "Sending emails"
-msgstr "Надіслати листи"
+msgstr "Надсилання листів"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -9252,10 +8778,8 @@ msgid "The email has been sent."
 msgstr "Електронний лист було надіслано."
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "An email was sent."
 msgid "No emails to send."
-msgstr "Електронний лист надіслано."
+msgstr ""
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -9299,10 +8823,8 @@ msgstr ""
 "текст."
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Save and next"
 msgid "Save and retry"
-msgstr "Зберегти і далі"
+msgstr ""
 
 #: pretalx/orga/views/mails.py
 msgid "Save and send"
@@ -9323,10 +8845,8 @@ msgid "The email has been copied, you can edit it now."
 msgstr "Лист скопійовано, тепер ви можете його редагувати."
 
 #: pretalx/orga/views/mails.py
-#, fuzzy
-#| msgid "Compose emails"
 msgid "Composing emails"
-msgstr "Створити листи"
+msgstr "Створення листів"
 
 #: pretalx/orga/views/mails.py
 #, python-brace-format
@@ -9351,13 +8871,12 @@ msgid "Preview email"
 msgstr "Попередній перегляд листа"
 
 #: pretalx/orga/views/mails.py
-#, fuzzy, python-brace-format
-#| msgid "Send out reminders"
+#, python-brace-format
 msgid "Send {count} email now"
 msgid_plural "Send {count} emails now"
-msgstr[0] "Надіслати нагадування"
-msgstr[1] "Надіслати нагадування"
-msgstr[2] "Надіслати нагадування"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/views/mails.py
 msgid "Send to outbox"
@@ -9485,11 +9004,9 @@ msgid "Removed tags from {count} proposals."
 msgstr "Теги видалено з {count} пропозицій."
 
 #: pretalx/orga/views/review.py
-#, fuzzy, python-brace-format
-#| msgctxt "proposal status"
-#| msgid "in review"
+#, python-brace-format
 msgid "{name}'s review"
-msgstr "На рецензуванні"
+msgstr ""
 
 #: pretalx/orga/views/review.py
 msgid "Your review"
@@ -9586,10 +9103,8 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/schedule.py
-#, fuzzy
-#| msgid "The email has been sent."
 msgid "The room has been hidden."
-msgstr "Електронний лист було надіслано."
+msgstr ""
 
 #: pretalx/orga/views/schedule.py
 msgid "Make room visible"
@@ -9606,17 +9121,16 @@ msgid "The room is visible again."
 msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
 msgid "The speaker has been created."
-msgstr "Елемент було видалено."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "Do you really want to retract the invitation for {email}?"
 msgid ""
 "Do you really want to retract this invitation? The link in the invitation "
 "mail will stop working."
-msgstr "Ви справді хочете відкликати запрошення для {email}?"
+msgstr ""
+"Ви справді хочете відкликати це запрошення? Посилання в листі із запрошенням "
+"перестане працювати."
 
 #: pretalx/orga/views/speaker.py
 msgid ""
@@ -9626,16 +9140,12 @@ msgid ""
 msgstr ""
 
 #: pretalx/orga/views/speaker.py pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "The proposal has been deleted."
 msgid "The speaker profile has been deleted."
-msgstr "Пропозицію видалено."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
-#, fuzzy
-#| msgid "A speaker invitation was sent."
 msgid "Speakers in this event"
-msgstr "Запрошення для доповідача надіслано."
+msgstr ""
 
 #: pretalx/orga/views/speaker.py
 msgid "New speaker information"
@@ -9678,16 +9188,13 @@ msgstr ""
 "видалені. Можливо, варто замість цього перевести її в стан «відкликано»."
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "No speakers"
 msgid "Remove speaker"
-msgstr "Немає доповідачів"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-brace-format
-#| msgid "Do you really want to withdraw your proposal?"
+#, python-brace-format
 msgid "Do you really want to remove {name} from this proposal?"
-msgstr "Ви справді хочете відкликати свою пропозицію?"
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The speaker has been removed from the proposal."
@@ -9768,38 +9275,32 @@ msgid "Changed {count} proposal states."
 msgstr "Змінено {count} станів пропозицій."
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-format
-#| msgid "We were unable to change the state of {count} proposals."
+#, python-format
 msgid "Clear the pending state of %(count)d proposal?"
 msgid_plural "Clear the pending state of %(count)d proposals?"
-msgstr[0] "Не вдалося змінити статус {count} пропозицій."
-msgstr[1] "Не вдалося змінити статус {count} пропозицій."
-msgstr[2] "Не вдалося змінити статус {count} пропозицій."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "There are no pending changes to apply right now."
 msgid "There are no pending changes to clear right now."
-msgstr "Наразі немає змін, які можна застосувати."
+msgstr ""
 
 #: pretalx/orga/views/submission.py
 msgid "The proposals will keep the state they are in right now."
 msgstr ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy, python-format
-#| msgid "We were unable to change the state of {count} proposals."
+#, python-format
 msgid "Cleared the pending state of %(count)d proposal."
 msgid_plural "Cleared the pending state of %(count)d proposals."
-msgstr[0] "Не вдалося змінити статус {count} пропозицій."
-msgstr[1] "Не вдалося змінити статус {count} пропозицій."
-msgstr[2] "Не вдалося змінити статус {count} пропозицій."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: pretalx/orga/views/submission.py
-#, fuzzy
-#| msgid "There are no pending changes to apply right now."
 msgid "There were no pending changes to clear."
-msgstr "Наразі немає змін, які можна застосувати."
+msgstr ""
 
 #: pretalx/person/domain/profile.py
 msgid "This speaker already has an account and needs no invitation."
@@ -9819,10 +9320,8 @@ msgid "Import"
 msgstr "Імпорт"
 
 #: pretalx/person/enums.py
-#, fuzzy
-#| msgid "Modified"
 msgid "Verified"
-msgstr "Змінено"
+msgstr ""
 
 #: pretalx/person/enums.py
 msgid "Unverified"
@@ -9847,16 +9346,12 @@ msgstr ""
 
 #: pretalx/person/interfaces/filters.py
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Withdraw"
 msgid "With"
-msgstr "Відкликати"
+msgstr ""
 
 #: pretalx/person/interfaces/filters.py
-#, fuzzy
-#| msgid "Arrived"
 msgid "Arrival"
-msgstr "Прибув"
+msgstr "Прибуття"
 
 #: pretalx/person/interfaces/filters.py
 msgid "Marked as arrived"
@@ -9879,16 +9374,12 @@ msgid "Password (current)"
 msgstr "Пароль (поточний)"
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Don’t record this session."
 msgid "Log out all other sessions"
-msgstr "Не записувати цю доповідь."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Don’t record this session."
 msgid "You stay logged in on this device."
-msgstr "Не записувати цю доповідь."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 #, python-brace-format
@@ -9902,10 +9393,8 @@ msgid "Please enter your current password to change your login data."
 msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py pretalx/person/models/profile.py
-#, fuzzy
-#| msgid "Contact us"
 msgid "Contact email"
-msgstr "Зв’яжіться з нами"
+msgstr "Контактна електронна адреса"
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid ""
@@ -9921,10 +9410,9 @@ msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 #: pretalx/person/interfaces/forms/profile.py
-#, fuzzy, python-brace-format
-#| msgid "Leave empty to use the default label."
+#, python-brace-format
 msgid "Leave empty to use the account email address ({email})."
-msgstr "Залиште порожнім, щоб використати мітку за замовчуванням."
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth.py
 msgid "For security reasons, please wait 5 minutes before you try again."
@@ -9968,10 +9456,8 @@ msgstr ""
 "реєструвалися раніше і просто потрібно увійти?"
 
 #: pretalx/person/interfaces/forms/auth.py
-#, fuzzy
-#| msgid "Gather your team"
 msgid "Please enter your name."
-msgstr "Зберіть вашу команду"
+msgstr ""
 
 #: pretalx/person/interfaces/forms/auth_token.py
 msgid "Select all events"
@@ -9999,14 +9485,8 @@ msgid "Keep your own version"
 msgstr ""
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid ""
-#| "Apply permissions to all events by this organiser (including newly "
-#| "created ones)"
 msgid "Valid for all events you have access to (including newly created ones)"
 msgstr ""
-"Застосувати права до всіх заходів цього організатора (включно з "
-"новоствореними)"
 
 #: pretalx/person/models/auth_token.py
 msgid "Expiry date"
@@ -10017,16 +9497,12 @@ msgid "API version"
 msgstr "Версія API"
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid "Your API tokens"
 msgid "API tokens"
-msgstr "Ваші токени API"
+msgstr "Токени API"
 
 #: pretalx/person/models/auth_token.py
-#, fuzzy
-#| msgid "Please select at least {min} tags."
 msgid "Please select at least one endpoint permission."
-msgstr "Будь ласка, виберіть щонайменше {min} тегів."
+msgstr ""
 
 #: pretalx/person/models/information.py
 msgid "All accepted speakers"
@@ -10338,11 +9814,8 @@ msgid "Schedule versions cannot contain slashes or be “.” or “..”."
 msgstr ""
 
 #: pretalx/schedule/validators/schedule.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This version name is reserved, please choose a different one."
-msgstr "Ця версія розкладу вже використовувалася, будь ласка, оберіть іншу."
+msgstr ""
 
 #: pretalx/schedule/validators/schedule.py
 msgid "This schedule version was used already, please choose a different one."
@@ -10441,10 +9914,8 @@ msgid "Simplified Chinese"
 msgstr "Спрощена китайська"
 
 #: pretalx/submission/domain/access_code.py
-#, fuzzy
-#| msgid "The access code has been sent."
 msgid "This access code can no longer be used."
-msgstr "Код доступу надіслано."
+msgstr ""
 
 #: pretalx/submission/domain/review.py
 msgid "Only the last review phase may be open-ended."
@@ -10469,16 +9940,12 @@ msgid "Attendee signup is not enabled for this event."
 msgstr ""
 
 #: pretalx/submission/domain/signup.py
-#, fuzzy
-#| msgid "This session will not be recorded."
 msgid "This session does not require attendee signup."
-msgstr "Ця сесія не буде записуватися."
+msgstr ""
 
 #: pretalx/submission/domain/signup.py
-#, fuzzy
-#| msgid "You cannot send emails at this time."
 msgid "You cannot sign up for this session."
-msgstr "Наразі надсилати електронні листи неможливо."
+msgstr ""
 
 #: pretalx/submission/domain/submission.py
 msgid ""
@@ -10499,8 +9966,6 @@ msgid "confirmed"
 msgstr "підтверджено"
 
 #: pretalx/submission/enums.py
-#, fuzzy
-#| msgid "Cancelled"
 msgctxt "attendee signup status"
 msgid "cancelled"
 msgstr "Скасовано"
@@ -10620,10 +10085,8 @@ msgid "Answered"
 msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Not arrived"
 msgid "Not answered"
-msgstr "Не надійшло"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
 #, python-brace-format
@@ -10646,22 +10109,16 @@ msgid "Track"
 msgstr "Трек"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Use tracks"
 msgid "All tracks"
-msgstr "Використовувати треки"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Session types"
 msgid "All session types"
-msgstr "Типи сесій"
+msgstr "Усі типи сесій"
 
 #: pretalx/submission/interfaces/filters.py pretalx/submission/models/signup.py
-#, fuzzy
-#| msgid "Pending state"
 msgid "Signup state"
-msgstr "Статус «в очікуванні»"
+msgstr ""
 
 #: pretalx/submission/interfaces/filters.py
 #, python-brace-format
@@ -10673,17 +10130,12 @@ msgid "Number of reviews"
 msgstr "Кількість оцінок"
 
 #: pretalx/submission/interfaces/filters.py
-#, fuzzy
-#| msgid "Pending state"
 msgid "Pending state changes"
-msgstr "Статус «в очікуванні»"
+msgstr "Зміни статусу в очікуванні"
 
 #: pretalx/submission/interfaces/forms/access_code.py
-#, fuzzy
-#| msgid ""
-#| "This schedule version was used already, please choose a different one."
 msgid "This access code is already in use. Please choose another one."
-msgstr "Ця версія розкладу вже використовувалася, будь ласка, оберіть іншу."
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/access_code.py
 #, python-brace-format
@@ -10751,10 +10203,8 @@ msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "All object types"
 msgid "Allowed file types"
-msgstr "Всі типи об’єктів"
+msgstr ""
 
 #: pretalx/submission/interfaces/forms/question.py
 msgid ""
@@ -11163,11 +10613,8 @@ msgid "Maximum number of options that can be selected."
 msgstr ""
 
 #: pretalx/submission/models/question.py
-#, fuzzy
-#| msgid "Leave empty to show this information for all proposal types."
 msgid "Leave empty to allow all supported file types."
 msgstr ""
-"Залиште порожнім, щоб показати цю інформацію для всіх типів пропозицій."
 
 #: pretalx/submission/models/question.py
 msgid "Publish answers"
@@ -11331,16 +10778,12 @@ msgid "Override whether attendees must sign up to attend this session."
 msgstr ""
 
 #: pretalx/submission/models/submission.py
-#, fuzzy
-#| msgid "Attendee feedback"
 msgid "Attendee capacity"
-msgstr "Відгуки учасників"
+msgstr ""
 
 #: pretalx/submission/models/submission.py
-#, fuzzy
-#| msgid "There has been no feedback for this session yet."
 msgid "Override the room capacity for this session."
-msgstr "Для цієї сесії поки що немає відгуків."
+msgstr ""
 
 #: pretalx/submission/models/submission.py
 msgid "Show this session in public list of featured sessions."
@@ -11436,48 +10879,39 @@ msgid "State"
 msgstr "Статус"
 
 #: pretalx/submission/validators/feedback.py
-#, fuzzy
-#| msgid "The speaker was not part of this proposal."
 msgid "This speaker is not a speaker of the given submission."
-msgstr "Доповідач не був частиною цієї пропозиції."
+msgstr "Цей доповідач не є доповідачем цієї пропозиції."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select exactly {count} tags."
+#, python-brace-format
 msgid "Please select exactly {count} options."
-msgstr "Будь ласка, виберіть {count} тегів."
+msgstr "Будь ласка, виберіть рівно {count} опцій."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select between {min} and {max} tags."
+#, python-brace-format
 msgid "Please select between {min} and {max} options."
-msgstr "Будь ласка, виберіть від {min} до {max} тегів."
+msgstr "Будь ласка, виберіть від {min} до {max} опцій."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select at least {min} tags."
+#, python-brace-format
 msgid "Please select at least {min} options."
-msgstr "Будь ласка, виберіть щонайменше {min} тегів."
+msgstr "Будь ласка, виберіть щонайменше {min} опцій."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Please select at most {max} tags."
+#, python-brace-format
 msgid "Please select at most {max} options."
-msgstr "Будь ласка, виберіть не більше ніж {max} тегів."
+msgstr "Будь ласка, виберіть не більше ніж {max} опцій."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "You selected {count} tags."
+#, python-brace-format
 msgid "You selected {count} options."
-msgstr "Ви обрали {count} тегів."
+msgstr "Ви обрали {count} опцій."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid "Minimum tags cannot be greater than maximum tags."
 msgid ""
 "Minimum number of options cannot be greater than maximum number of options."
 msgstr ""
-"Мінімальна кількість тегів не може перевищувати максимальну кількість тегів."
+"Мінімальна кількість опцій не може перевищувати максимальну кількість опцій."
 
 #: pretalx/submission/validators/question.py
 #, python-brace-format
@@ -11500,16 +10934,13 @@ msgid "This identifier is already used for a different option."
 msgstr "Цей ідентифікатор уже використовується для іншої опції."
 
 #: pretalx/submission/validators/question.py
-#, fuzzy
-#| msgid "Please provide a profile picture!"
 msgid "Please provide a list of file types."
-msgstr "Будь ласка, додайте фото профілю!"
+msgstr ""
 
 #: pretalx/submission/validators/question.py
-#, fuzzy, python-brace-format
-#| msgid "Unknown user: {}"
+#, python-brace-format
 msgid "Unknown file type: {types}"
-msgstr "Невідомий користувач: {}"
+msgstr ""
 
 #: pretalx/submission/validators/resource.py
 msgid "Please either provide a link or upload a file, you cannot do both!"
