@@ -293,7 +293,7 @@ class ReviewForm(ReadOnlyFlag, forms.ModelForm):
     def build_score_field(
         self, category, read_only=False, initial=None, hide_optional=False
     ):
-        choices = [("-", _("No score"))] if not category.required else []
+        choices = [("", _("No score"))] if not category.required else []
         choices.extend(
             (
                 score.id,
@@ -332,10 +332,8 @@ class ReviewForm(ReadOnlyFlag, forms.ModelForm):
         for category in self.categories:
             key = f"score_{category.id}"
             score = cleaned_data.get(key)
-            if score not in ("", "-", None):
+            if score not in ("", None):
                 selected_scores.append(score)
-            if score == "-":
-                cleaned_data[key] = ""
 
         try:
             validate_review_scores_present(self.event, selected_scores)

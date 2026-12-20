@@ -307,10 +307,8 @@ class XLSXSerializer(TableSerializer):
                         worksheet.write_string(
                             last_row, col, value, wrap if "\n" in value else None
                         )
-                    text = value
                 elif isinstance(value, bool):
                     worksheet.write_boolean(last_row, col, value, checkbox)
-                    text = "TRUE" if value else "FALSE"
                 elif isinstance(value, (dt.date, dt.time)):
                     cell_format, pattern = next(
                         (cell_format, pattern)
