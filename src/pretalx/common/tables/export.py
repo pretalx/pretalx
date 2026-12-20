@@ -218,11 +218,6 @@ class XLSXSerializer(TableSerializer):
             return None
         return name
 
-    @staticmethod
-    def text_width(text):
-        # Capping at 100 chars because we won't show much more anyway
-        return max(cell_autofit_width(line[:100]) for line in text.split("\n"))
-
     def format_value(self, value):
         if isinstance(value, (list, tuple, set)):
             delimiter = LIST_DELIMITERS.get(self.options.get("list_delimiter"), "\n")
@@ -286,13 +281,13 @@ class XLSXSerializer(TableSerializer):
 
         rows = table.as_values()
         headers = [str(header) for header in next(rows)]
-        # autofit() does not work in constant_memory mode, so we track width while writing.
-        # We add 16 pixels for the filter button, like xlsxwriter does.
-        widths = {
-            col: self.text_width(header) + 16 for col, header in enumerate(headers)
-        }
+        worksheet.autofilter(0, 0, 0, len(headers) - 1)
         for col, header in enumerate(headers):
             worksheet.write_string(0, col, header, bold)
+        # In constant memory mode, autofit() only sees the current row, so we call it every row.
+        # Setting filters early makes it account for the filter button.
+        worksheet.autofit(max_width=500)
+        datetime_columns = set()
         last_row = 0
         for last_row, row in enumerate(rows, start=1):
             for col, raw in enumerate(row):
@@ -316,16 +311,21 @@ class XLSXSerializer(TableSerializer):
                         if isinstance(value, value_type)
                     )
                     worksheet.write_datetime(last_row, col, value, cell_format)
-                    text = value.strftime(pattern)
+                    if isinstance(value, dt.datetime) and col not in datetime_columns:
+                        # autofit() defaults to 68px for dates, but that doesn’t fit datetimes
+                        datetime_columns.add(col)
+                        worksheet.set_column_pixels(
+                            col,
+                            col,
+                            max(
+                                cell_autofit_width(value.strftime(pattern)),
+                                cell_autofit_width(headers[col]) + 16,
+                            ),
+                        )
                 else:
                     worksheet.write_number(last_row, col, value)
-                    text = str(value)
-                widths[col] = max(widths[col], self.text_width(text))
+            worksheet.autofit(max_width=500)
         worksheet.autofilter(0, 0, last_row, len(headers) - 1)
-        for col, width in widths.items():
-            # 64 is the default column width. Capping at 500 to keep the table sane.
-            if width > 64:
-                worksheet.set_column_pixels(col, col, min(width, 500))
         workbook.close()
 
 

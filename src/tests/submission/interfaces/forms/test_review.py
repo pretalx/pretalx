@@ -344,7 +344,7 @@ def test_review_form_init_builds_score_fields_per_category():
     ]
     optional_field = form.fields[f"score_{optional_cat.id}"]
     assert optional_field.required is False
-    assert [choice for choice, _ in optional_field.choices][0] == "-"
+    assert [choice for choice, _ in optional_field.choices][0] == ""
     assert "hide-optional" not in optional_field.widget.attrs.get("class", "")
     assert [field.name for field in form.get_score_fields()] == [
         f"score_{required_cat.id}",
@@ -404,7 +404,7 @@ def test_review_form_clean_enforces_mandatory_and_valid_scores():
     assert form.is_valid(), form.errors
     assert form.cleaned_data[f"score_{cat.id}"] == str(scores[cat][1].id)
 
-    form = build("-")
+    form = build("")
     assert not form.is_valid()
     assert list(form.errors) == ["__all__"]
     assert form.cleaned_data[f"score_{cat.id}"] == ""
@@ -424,7 +424,7 @@ def test_review_form_save_creates_updates_and_clears_scores():
     cat1, cat2 = categories
     chosen_score = scores[cat1][2]
 
-    def build(text, score1, score2="-", instance=None):
+    def build(text, score1, score2="", instance=None):
         return ReviewForm(
             event=event,
             user=user,
@@ -458,7 +458,7 @@ def test_review_form_save_creates_updates_and_clears_scores():
     assert updated.text == "Updated review"
     assert set(updated.scores.all()) == {new_score, scores[cat2][1]}
 
-    form = build("No score", "-", "-", review)
+    form = build("No score", "", "", review)
     assert form.is_valid(), form.errors
     cleared = form.save()
 
