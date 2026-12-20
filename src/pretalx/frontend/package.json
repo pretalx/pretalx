@@ -18,7 +18,7 @@
     "lint:fix": "cd schedule-editor && eslint . --fix && cd ../schedule && eslint src --fix && cd ../shared && eslint -c ../schedule/eslint.config.js . --fix",
     "lint:static": "cd ../../.. && biome ci --config-path=src/pretalx/frontend src/pretalx/static",
     "lint:static:fix": "cd ../../.. && biome check --write --config-path=src/pretalx/frontend src/pretalx/static",
-    "i18n:extract": "cd schedule-editor && npx i18next-parser 'src/**/*.vue' -c i18next-parser.config.cjs",
+    "i18n:extract": "cd schedule-editor && i18next-cli extract",
     "i18n:convert2gettext": "cd schedule-editor && i18next-conv -l en -s locales/en/translation.json -t locales/en/translation.po"
   },
   "dependencies": {
@@ -37,8 +37,8 @@
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "~10.13.0",
     "eslint-plugin-vue-pug": "1.0.0-alpha.6",
+    "i18next-cli": "^1.99.1",
     "i18next-conv": "^17.0.0",
-    "i18next-parser": "^9.4.0",
     "pug": "^3.0.4",
     "stylus": "^0.64.0",
     "vite": "^8.4.0"
