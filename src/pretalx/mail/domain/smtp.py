@@ -185,7 +185,7 @@ def build_message(
         reply_to=reply_to,
     )
     if html is not None:
-        inliner = css_inline.CSSInliner(keep_style_tags=False)
+        inliner = css_inline.CSSInliner(keep_uninlined_css="none", link_tags="remove")
         email.attach_alternative(content=inliner.inline(html), mimetype="text/html")
 
     if attachments:
