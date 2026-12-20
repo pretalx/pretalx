@@ -108,6 +108,7 @@
               "box-decoration-break",
               "field-sizing",
               "hyphenate-limit-chars",
+              "hyphenate-limit-lines",
               "line-clamp",
               "orphans",
               "position-anchor",
