@@ -72,7 +72,7 @@ event_router.register(
     basename="speaker_information",
 )
 
-organiser_router = routers.DefaultRouter()
+organiser_router = routers.SimpleRouter()
 organiser_router.register("teams", team.TeamViewSet, basename="team")
 
 
