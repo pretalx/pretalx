@@ -9,6 +9,7 @@ Release Notes
 The following changes will be part of the upcoming pretalx release.
 For already released changes, head over here:
 
+- :bug:`api` Requests to ``/api/organisers/<organiser>/`` now return a 404 response instead of failing with a server error.
 - :announcement:`admin` pretalx no longer minifies HTML. Compressing responses in your reverse proxy (for example ``gzip on;`` in nginx, or ``encode`` in Caddy) is the better option, as it is faster and more efficient in most cases, and does not keep the pretalx processes busy.
 - :bug:`cfp` Custom field labels that organisers have configured to end in a colon no longer show a doubled or stray colon where it would be out of place.
 - :feature:`cfp` Keynote presentations (``.key``) are now an allowed file format for session resources and custom file fields.
